@@ -1,0 +1,48 @@
+== çek bağlı, sonra kart, sonra çek düzenlenir (not) devirsiz
+   sunucu: [{"no":"FIS2026000000002","open":500,"planId":"","pay":"overdue"},{"no":"FIS2026000000001","open":900,"planId":"","pay":"overdue"}] → ekranda seçilebilir: 2
+   çek 200 BAĞLI
+   Ocak'ta açılan, 28.12 tarihli kart 1200 200 
+   çek düzenle 200 
+   bakiye 1200 gec 300 şüph 100 kart ["0→40000","0→40000","0→40000"]
+== çek bağlı, sonra kart, sonra çek düzenlenir (not) DEVİRLİ
+   sunucu: [{"no":"FIS2026000000002","open":500,"planId":"","pay":"overdue"},{"no":"FIS2026000000001","open":900,"planId":"","pay":"overdue"}] → ekranda seçilebilir: 2
+   çek 200 BAĞLI
+   Ocak'ta açılan, 28.12 tarihli kart 1200 200 
+   çek düzenle 200 
+   bakiye 1200 gec 300 şüph 100 kart ["0→40000","0→40000","0→40000"]
+== çek bağlı, sonra kart, sonra çek tutarı 250 olur devirsiz
+   sunucu: [{"no":"FIS2026000000002","open":500,"planId":"","pay":"overdue"},{"no":"FIS2026000000001","open":900,"planId":"","pay":"overdue"}] → ekranda seçilebilir: 2
+   çek 200 BAĞLI
+   Ocak'ta açılan, 28.12 tarihli kart 1100 200 
+   çek düzenle 200 
+   bakiye 1150 gec 116.66 şüph 300 kart ["0→36666","0→36666","0→36668"]
+== çek bağlı, sonra kart, sonra çek tutarı 250 olur DEVİRLİ
+   sunucu: [{"no":"FIS2026000000002","open":500,"planId":"","pay":"overdue"},{"no":"FIS2026000000001","open":900,"planId":"","pay":"overdue"}] → ekranda seçilebilir: 2
+   çek 200 BAĞLI
+   Ocak'ta açılan, 28.12 tarihli kart 1100 200 
+   çek düzenle 200 
+   DURDU devir 2026-12-31: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı. İlk 2 fark: Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari A” carisi: beklenen borç yönünde 850,00 TL, bulunan borç yönünde 1.100,00 TL; Yeni yılda 128 Şüpheli Ticari Alacaklar — “Cari A” carisi: beklenen borç yönünde 300,00 TL, bulunan borç yönünde 50,00 TL.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir 
+== tahsilat bağlı, sonra kart, sonra tahsilat tutarı 250 olur devirsiz
+   sunucu: [{"no":"FIS2026000000002","open":500,"planId":"","pay":"overdue"},{"no":"FIS2026000000001","open":900,"planId":"","pay":"overdue"}] → ekranda seçilebilir: 2
+   tahsilat 200 200 BAĞLI 
+   Ocak'ta açılan, 28.12 tarihli kart 1100 200 
+   satır bağı {"inv":"invoice-39486e75-a824-47c3-a9ae-4d66f0f6d4d4","created":"2027-01-04T10:00:00.009Z"}
+   tahsilat düzenle 200 
+   bakiye 1150 gec 366.66 şüph 50 kart ["0→36666","0→36666","0→36668"]
+== tahsilat bağlı, sonra kart, sonra tahsilat tutarı 250 olur DEVİRLİ
+   sunucu: [{"no":"FIS2026000000002","open":500,"planId":"","pay":"overdue"},{"no":"FIS2026000000001","open":900,"planId":"","pay":"overdue"}] → ekranda seçilebilir: 2
+   tahsilat 200 200 BAĞLI 
+   Ocak'ta açılan, 28.12 tarihli kart 1100 200 
+   satır bağı {"inv":"invoice-931ecb06-4bb5-490d-a15d-98084ed7b563","created":"2027-01-04T10:00:00.010Z"}
+   tahsilat düzenle 200 
+   bakiye 1150 gec 366.66 şüph 50 kart ["0→36666","0→36666","0→36668"]
+== Aralık'ta bağlı tahsilat, sonra kart, Ocak'ta tahsilatın tarihi 04.01 yapılır devirsiz
+   Aralık tahsilatı 200
+   satır bağı {"inv":"invoice-c6517c00-9eea-4fa2-81dc-37c5e0d9f8d2","created":"2026-12-20T10:00:00.021Z"}
+   tahsilat düzenle 200 
+   bakiye 1200 gec 300 şüph 100 kart ["0→40000","0→40000","0→40000"]
+== Aralık'ta bağlı tahsilat, sonra kart, Ocak'ta tahsilatın tarihi 04.01 yapılır DEVİRLİ
+   Aralık tahsilatı 200
+   satır bağı {"inv":"invoice-e63234af-14d6-4253-901d-83b4559c557a","created":"2026-12-20T10:00:00.020Z"}
+   tahsilat düzenle 200 
+   bakiye 1200 gec 300 şüph 100 kart ["0→40000","0→40000","0→40000"]

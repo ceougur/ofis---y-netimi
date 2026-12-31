@@ -8,7 +8,7 @@ Planlar: 7 → `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/devir-belge/plan.
 2. **13/3-p2.8**: Devri Yenile'den sonra kart, iptal edilmiş alışın fiyatına dönmesin (`server/lib/devir/renew.mjs` renewedCardPrice).
 3. **13/6-p5.5**: planlı banka işleminin tahmini bankadan çıkacak tutar olsun: masraf + BSMV 105, faiz − stopaj 850, transfer ücreti 5,25 ayrı kalem (`server/lib/bank/vouchers.mjs`). Her hücre Gerçekleştir'in çektiğiyle eşit.
 4. **13/1-k1.92 (= ET-49)**: 200'den çok belge seçilince hepsi işlensin (istemci 200'lük parçalar, sıra korunur; sunucu fazlasını 400 ile söyler). Ekranda 205 taslakla denenir: numaralar tarih sırasında, kalan 0, tek sonuç cümlesi.
-5. **BEKLER**: 13/3-p2.6 (aynı fiyatlı iki alışın eskisi düzeltilince kart fiyatı) ve 13/3-p2.10. Yanıt "YANITLAR" bölümüne yazılınca, 2'den sonra.
+5. **BEKLER**: 13/3-p2.6 (aynı fiyatlı iki alışın eskisi düzeltilince kart fiyatı; S-258-25) ve 13/3-p2.10 (S-258-26, öneri: böyle kalsın). Yanıt "YANITLAR" bölümüne yazılınca, 2'den sonra.
 
 ## YANITLAR (ana oturum doldurur)
 _(kullanıcı yanıtı bekleniyor)_

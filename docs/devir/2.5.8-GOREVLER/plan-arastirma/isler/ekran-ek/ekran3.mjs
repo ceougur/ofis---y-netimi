@@ -1,0 +1,17 @@
+// node ekran2.mjs <kök> — zil söz günü, kapatılmış kart, kredi hesabının bankası, valör boşaltma, iki çakışmalı görüşme notu, sonu boşluklu not
+const kok=process.argv[2];const {BUGUN,MODAL,UST,W,ortam}=await import(kok+"/test/e2e/gider-255-ortak.mjs");
+const o=await ortam("ek258b");const {api,must}=o;const D=process.env.EKRAN_DIR;
+const C=await o.cari("Ayşe Demir","customer");const S=await o.cari("Söz Veren","customer");
+await must("borç",api.post(`${W}/accounts/${S}/entries`,{kind:"debt",amount:"300",date:"2026-10-01",dueDate:"2026-11-02",expectedDate:"2026-11-12"}));
+const ac=(b,n,k,m={})=>must(n,api.post(`${W}/bank/accounts`,{bankName:b,name:n,kind:k,currency:"TRY",opening:{date:"2026-01-01",amount:"5000",confirmed:true},...m}));
+const z=(await ac("Ziraat Bankası","Vadesiz","demand")).id,g=(await ac("Garanti BBVA","Ticari","demand")).id;await ac("Garanti BBVA","İhtiyaç Kredisi","loan",{opening:{date:"2026-01-01",amount:"1000",confirmed:true}});
+const tr=await must("transfer",api.post(`${W}/bank/transfers`,{type:"transfer",accountId:z,toAccountId:g,amount:"500",date:"2026-11-02",valueDate:"2026-11-04",feeAmount:"0"}));
+const f=await must("fatura",api.post(`${W}/invoices`,{kind:"sale",accountId:C,issueDate:"2026-10-05",lines:[{name:"Hizmet",qty:9,unitPrice:100,vatRate:0}],payment:{cash:[],cheques:[],endorse:[],rest:"installments",installments:{count:3,firstDue:"2026-11-20",everyMonths:1}},force:true}));
+const pl=(await must("c",api.get(`${W}/accounts/${C}`))).plans[0];
+const sn=await must("senet",api.post(`${W}/cheques`,{direction:"in",instrument:"note",accountId:C,planId:pl.id,amount:"300",issueDate:"2026-10-06",dueDate:"2026-12-06",serialNo:"S-1"}));
+const kal=(await must("k",api.get(`${W}/plans/${pl.id}`))).totals.remaining;await must("kapat",api.put(`${W}/plans/${pl.id}`,{status:"closed",closeRemaining:kal}));
+const page=await o.giris();await page.setViewportSize({width:1366,height:900});
+const adim=async(ad,fn)=>{try{console.log(`■ ${ad}:`,await fn());}catch(e){console.log(`■ ${ad}: HATA ${String(e.message).split("\n")[0].slice(0,220)}`);}await page.screenshot({path:`${D}/${ad}.png`}).catch(()=>null);await o.kapat().catch(()=>null);};
+await adim("senet",async()=>{await page.evaluate(id=>void window.HOF.cheques.open({id}),sn.id);await page.waitForTimeout(1200);const b=page.locator(`${UST} [data-cheques] [data-act="edit"]`).first();await b.click();await page.waitForTimeout(1500);return page.evaluate(s=>{const x=document.querySelector(`${s} [name="planId"]`);return x?x.options[x.selectedIndex]?.textContent+" (değer "+(x.value?"dolu":"boş")+")":"Taksite Say kutusu yok";},UST);});
+await adim("kredi",async()=>{await page.evaluate(()=>void window.HOF.bank.open());await page.waitForTimeout(1200);console.log("  düğmeler",(await page.evaluate(s=>[...document.querySelectorAll(`${s} button`)].map(b=>b.innerText.trim()).filter(Boolean).join("|"),UST)).slice(0,400));await page.locator(`${UST} button:has-text("Hareketler")`).first().click();await page.waitForTimeout(900);const b=page.locator(`${UST} [data-act="new-other"], ${UST} button:has-text("Diğer")`).first();await b.click();await page.waitForTimeout(900);await page.selectOption(`${UST} [name="type"]`,"loan_repay");await page.waitForTimeout(400);return page.evaluate(s=>{const x=document.querySelector(`${s} [name="accountId"]`);return x.options[x.selectedIndex].textContent;},UST);});
+console.log("sayfa hataları",o.hatalar.length,o.hatalar.slice(0,2));await o.browser.close();process.exit(0);

@@ -1,0 +1,14 @@
+yeni defterle açıldı; toplam ileti 1 (Ali 1; Veli'nin bekleyen işi gitmemeli)
+Ali (almıştı)        400 Gönderilebilecek kişi yok (seçilenlerin hepsi elendi — Daha Önce Gönderildi: 1). Bu kişilere bu dönem daha önce gönderildi; yeniden göndermek için yen
+Veli (bekliyordu)    200 toplu iş açıldı
+Can (hiç)            200 toplu iş açıldı
+toplam ileti 3
+file:///tmp/claude-0/s/464153500745/scratchpad/plan258/isler/rapor-ek/et51b.mjs:11
+const l = (await ctx.api.get("/api/workspace/whatsapp/batches")).data.data.batches; console.log(JSON.stringify(l.map(x => x.stateLabel))); await ctx.server.close(); await fake.close(); process.exit(0);
+                                                                                                                 ^
+
+TypeError: Cannot read properties of undefined (reading 'map')
+    at file:///tmp/claude-0/s/464153500745/scratchpad/plan258/isler/rapor-ek/et51b.mjs:11:114
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.23.5

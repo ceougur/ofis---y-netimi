@@ -1,0 +1,8 @@
+devirsiz {
+ "ESKI": "açık satır 2 → 0 · bakiye 0 gecikmiş 0/0 · Mutabakat yeşil",
+ "FARKLI": "açık satır 2 → 500,00 TL · bakiye 500 gecikmiş 50000/0 · Mutabakat yeşil"
+}
+devirli  {
+ "ESKI": "açık satır 2 → 0 · bakiye 0 gecikmiş 0/0 · Mutabakat yeşil",
+ "FARKLI": "açık satır 2 → 500,00 TL · bakiye 500 gecikmiş 50000/0 · Mutabakat yeşil"
+}

@@ -1,0 +1,25 @@
+## temel
+devir done ""
+devirli Toplam 900 Kalan 600 kendi 900 form 900 ödenen 0 iade 300 gecikmiş 300 taksit 0/300 300/300 300/300 · bakiye 600
+ plans [{"id":"plan-598edb24-f844-435c-a4ad-0df68cba886f","total":900,"status":"active","c":1,"i":"","o":60000}]
+ entries [{"id":"devir-2026-kart-plan-598edb24-f844-435c-a4ad-0df68cba886f","plan_id":"plan-598edb24-f844-435c-a4ad-0df68cba886f","item_id":null,"kind":"in","amount":0,"date":"2027-01-01","note":"Devir Açılışı","receipt_no":null,"created_by":"user-3720e84b-fe90-4b52-acbe-51621a2847e5","created_at":"2027-01-01T00:00:00.000Z","updated_by":null,"updated_at":null,"cheque_id":"","opening":1,"method":"cash","fin_ref":"","event_id":"","devir_run":"devir-2026-58fd99f7"}]
+ items [{"id":"item-fcf8c595-8d88-447a-9c6d-d6a9a4304ebd","seq":1,"due_date":"2026-10-15","amount":300,"note":""},{"id":"item-a85204af-ac03-4e73-a44b-da206ffad9f9","seq":2,"due_date":"2027-01-15","amount":300,"note":""},{"id":"item-dc1c8499-32e4-4475-8575-d5ce5403d984","seq":3,"due_date":"2027-04-15","amount":300,"note":""}]
+ refs [{"id":"devir-2026-58fd99f7:plans:plan-598edb24-f844-435c-a4ad-0df68cba886f:invoice_id","devir_run":"devir-2026-58fd99f7","src_table":"plans","src_id":"plan-598edb24-f844-435c-a4ad-0df68cba886f","field":"invoice_id","year":"2026","doc_no":"FIS2026000000001","doc_date":"2026-08-01","archive_id":"invoice-1fdaf98a-b65d-4994-a731-7744cf4ac673","created_at":"2027-01-05T09:00:00.000Z"}]
+ inv []
+devirli karttan 900 → 200   | Toplam 900 Kalan 0 kendi 0 form 0 ödenen 600 iade 300 gecikmiş 0 taksit 0/0 0/0 0/0 · bakiye -300
+ikiz Toplam 900 Kalan 600 kendi 600 form 600 ödenen 0 iade 300 gecikmiş 300 taksit 0/0 300/300 300/300 · bakiye 600
+ikiz karttan 900 → 409 plan-overpay Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 600,00 TL, girilen 900,00 TL, fazlası 300,00 TL; yeni tahsila | Toplam 900 Kalan 600 kendi 600 form 600 ödenen 0 iade 300 gecikmiş 300 taksit 0/0 300/300 300/300 · bakiye 600
+ikiz karttan 600 → 200   | Toplam 900 Kalan 0 kendi 0 form 0 ödenen 600 iade 300 gecikmiş 0 taksit 0/0 0/0 0/0 · bakiye 0
+## kilitsiz
+devir done ""
+devirli Toplam 600 Kalan 600 kendi 600 form 600 ödenen 0 iade 0 gecikmiş 300 taksit 300/300 300/300 · bakiye 600
+ plans [{"id":"plan-786bf9d6-8d96-486e-a447-6ebcd99c957c","total":600,"status":"active","c":1,"i":"","o":60000}]
+ entries [{"id":"devir-2026-kart-plan-786bf9d6-8d96-486e-a447-6ebcd99c957c","plan_id":"plan-786bf9d6-8d96-486e-a447-6ebcd99c957c","item_id":null,"kind":"in","amount":0,"date":"2027-01-01","note":"Devir Açılışı","receipt_no":null,"created_by":"user-def4fd54-4bff-47bb-bdc4-fd0ecba8bb2f","created_at":"2027-01-01T00:00:00.000Z","updated_by":null,"updated_at":null,"cheque_id":"","opening":1,"method":"cash","fin_ref":"","event_id":"","devir_run":"devir-2026-fbff22e3"}]
+ items [{"id":"item-9522ab42-816e-4f74-b59a-da09c8e3c161","seq":2,"due_date":"2027-01-15","amount":300,"note":""},{"id":"item-f9202086-404c-4c09-9f7d-6aeadea55077","seq":3,"due_date":"2027-04-15","amount":300,"note":""}]
+ refs [{"id":"devir-2026-fbff22e3:plans:plan-786bf9d6-8d96-486e-a447-6ebcd99c957c:invoice_id","devir_run":"devir-2026-fbff22e3","src_table":"plans","src_id":"plan-786bf9d6-8d96-486e-a447-6ebcd99c957c","field":"invoice_id","year":"2026","doc_no":"FIS2026000000001","doc_date":"2026-08-01","archive_id":"invoice-5501d2e0-febd-44e6-b77c-b41035d637e7","created_at":"2027-01-05T09:00:00.000Z"}]
+ inv []
+devirli karttan 900 → 409 plan-overpay Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 600,00 TL, girilen 900,00 TL, fazlası 300,00 TL; yeni tahsila | Toplam 600 Kalan 600 kendi 600 form 600 ödenen 0 iade 0 gecikmiş 300 taksit 300/300 300/300 · bakiye 600
+devirli karttan 600 → 200   | Toplam 600 Kalan 0 kendi 0 form 0 ödenen 600 iade 0 gecikmiş 0 taksit 0/0 0/0 · bakiye 0
+ikiz Toplam 600 Kalan 600 kendi 600 form - ödenen 0 iade 0 gecikmiş 300 taksit 300/300 300/300 · bakiye 600
+ikiz karttan 900 → 409 plan-overpay Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 600,00 TL, girilen 900,00 TL, fazlası 300,00 TL; yeni tahsila | Toplam 600 Kalan 600 kendi 600 form - ödenen 0 iade 0 gecikmiş 300 taksit 300/300 300/300 · bakiye 600
+ikiz karttan 600 → 200   | Toplam 600 Kalan 0 kendi 0 form - ödenen 600 iade 0 gecikmiş 0 taksit 0/0 0/0 · bakiye 0

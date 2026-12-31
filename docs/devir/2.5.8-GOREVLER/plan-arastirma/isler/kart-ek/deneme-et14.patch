@@ -1,0 +1,126 @@
+diff -ru a/server/app.mjs b/server/app.mjs
+--- a/server/app.mjs	2026-12-28 18:25:32.206639393 +0000
++++ b/server/app.mjs	2026-12-31 03:33:05.249261355 +0000
+@@ -627,7 +627,7 @@
+   // "/api/workspace/plans/:id" kalıbından önce kaydedilir (yönlendirici ilk eşleşeni seçer).
+   context.planTransfer = registerPlanTransfer(router, { ...context, plans: () => context.plans, accounts: () => context.accounts });
+   context.plans = registerPlanRoutes(router, { ...context, accounts: () => context.accounts, cheques: () => context.cheques, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module });
+-  context.accounts = registerAccountRoutes(router, { ...context, plans: () => context.plans, cheques: () => context.cheques, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module, doubtful: () => context.doubtful });
++  context.accounts = registerAccountRoutes(router, { ...context, stock: () => context.stock, plans: () => context.plans, cheques: () => context.cheques, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module, doubtful: () => context.doubtful });
+   // Şüpheli Ticari Alacaklar (2.3.0 İz 1; plan §3.11b): cari kartının 128/129 işlemleri; cari servisine (bakiye, Değersiz Alacak satırı) istek anında ulaşır.
+   context.doubtful = registerDoubtfulRoutes(router, { ...context, accounts: () => context.accounts, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module });
+   context.openingReview = registerOpeningReviewRoutes(router, context); // 2.5.0 Ç5-A: KG-16 "Açılış Olabilir" uçları (routes/opening-review.mjs)
+diff -ru a/server/routes/accounts.mjs b/server/routes/accounts.mjs
+--- a/server/routes/accounts.mjs	2026-12-28 18:25:32.231411309 +0000
++++ b/server/routes/accounts.mjs	2026-12-31 03:33:05.330893489 +0000
+@@ -64,7 +64,7 @@
+ 
+ const MONEY_FORMAT = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+ 
+-export function registerAccountRoutes(router, { store, bank, auth, audit, events, trash, config = {}, dataset = null, cash = null, period = null, plans = () => null, cheques = () => null, invoices = () => null, bankModule = () => null, doubtful = () => null, now: clock = systemClock, companies = null, companyId = "" }) {
++export function registerAccountRoutes(router, { store, bank, auth, audit, events, trash, config = {}, dataset = null, cash = null, period = null, plans = () => null, stock = () => null, cheques = () => null, invoices = () => null, bankModule = () => null, doubtful = () => null, now: clock = systemClock, companies = null, companyId = "" }) {
+   const invoiceModule = () => (typeof invoices === "function" ? invoices() : invoices) || null;
+   // İş saati (v2.1.0): context.now (config.now); sahte saatli testlerde de tek kaynak.
+   const now = () => clock().toISOString();
+@@ -2915,7 +2915,12 @@
+           if (review && columns.review) store.run(`UPDATE account_entries SET opening_review = ?${columns.gate ? ", opening_review_gate = ?" : ""} WHERE id = ?`, ...(columns.gate ? [review, review] : [review]), item.ref);
+         }
+         // 2.5.7 (A28): silmenin küçülttüğü kart borçla birlikte döner.
+-        if (payload.kind === "debt" && payload.cards) cards = plans()?.regrowForDebt?.(user, account.id, payload.cards, "Borç Yaz geri yüklendi") || [];
++        if (payload.kind === "debt" && payload.cards) {
++          // 2.5.8: silme ile geri yükleme arasında girilen stok iadesinin kestiği taksitler, borç hiç silinmemiş gibi yeniden kesilir.
++          const regrow = recut => plans()?.regrowForDebt?.(user, account.id, payload.cards, "Borç Yaz geri yüklendi", recut) || [];
++          const since = item.deleted_at || "";
++          cards = stock().recutReturns(user, account.id, since, recutStock => invoiceModule().recutReturns(user, account.id, since, recutInvoices => regrow(() => [...recutInvoices(), ...recutStock()])));
++        }
+         trash.markRestored(item.id, user);
+         audit(user, "account.entry.restored", item.ref, { accountId: account.id, kind: payload.kind, amount, date: payload.date, method, invoiceId, droppedInvoice: payload.invoiceId && !invoiceId ? payload.invoiceId : "", refundOf, droppedRefund: payload.refundOf && !refundOf ? payload.refundOf : "" });
+       },
+diff -ru a/server/routes/invoices.mjs b/server/routes/invoices.mjs
+--- a/server/routes/invoices.mjs	2026-12-28 18:25:32.240473853 +0000
++++ b/server/routes/invoices.mjs	2026-12-31 03:33:05.325269423 +0000
+@@ -3673,6 +3673,25 @@
+     }
+   }
+ 
++  // 2.5.8: since'ten sonra yazılmış iade faturalarının kapsayan karttan kestiği tutar geri konur, action yapılır, aynı tutar bugünkü kesme sırasıyla (vadesi en önce gelen açık taksitten) yeniden kesilir.
++  function recutReturns(user, accountId, since, action) {
++    const touched = { plans: new Set() };
++    const rows = store.all("SELECT id, payment_json AS paymentJson FROM invoices WHERE account_id = ? AND +kind = 'sale_return' AND +status = 'issued' AND created_at > ? AND payment_json LIKE '%coverCuts%' ORDER BY rowid", accountId, since);
++    for (const row of [...rows].reverse()) restoreCuts(user, row, touched, "Borç geri yüklendi");
++    return action(() => {
++      for (const row of rows) {
++        const cuts = {};
++        const items = {};
++        for (const [planId, cut] of Object.entries(parseJson(row.paymentJson, {}).coverCuts || {})) {
++          const log = [];
++          const done = plans().shrinkPlan(user, planId, Number(cut) || 0, "Borç geri yüklendi", { log });
++          if (done > 0) [cuts[planId], items[planId]] = [done, log];
++        }
++        store.run("UPDATE invoices SET payment_json = json_set(payment_json, '$.coverCuts', json(?), '$.coverCutItems', json(?)) WHERE id = ?", JSON.stringify(cuts), JSON.stringify(items), row.id);
++      }
++      return [...touched.plans];
++    });
++  }
+   // Kesimi kesin reddedecek e-Belge sorunları (satıcı, alıcı, iade referansı, tür karışımı). Hesaplama ucu (calc) da aynısını döner (B7).
+   function issueBlockers(doc) {
+     if (doc.profile === "KAGIT" || !doc.meta.own) return [];
+@@ -6938,5 +6957,5 @@
+     doc.paymentDraft = {};
+     return writeDraft(user, doc);
+   }
+-  return { pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
++  return { recutReturns, pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
+ }
+diff -ru a/server/routes/plans.mjs b/server/routes/plans.mjs
+--- a/server/routes/plans.mjs	2026-12-28 18:25:32.244306095 +0000
++++ b/server/routes/plans.mjs	2026-12-31 03:33:05.321725899 +0000
+@@ -2546,8 +2546,9 @@
+   }
+   // Silinen Borç Yaz Silinenler'den dönünce: silmenin karttan kestiği taksitler kendi vade ve notuyla geri gelir, silmenin kapattığı kart yeniden açılır (stok iadesinin silinmesiyle aynı yol). Kart hiç
+   // silinmemiş gibi olur; arada başka kart açılmışsa kartların görünen Kalan'ı carinin borcunu aşmasın diye fazlası bu karttan geri alınır (trimCovers — silmedeki ölçünün aynısı; öbür kartlar değişmez).
+-  function regrowForDebt(user, accountId, cuts, note) {
++  function regrowForDebt(user, accountId, cuts, note, recut = null) {
+     const ids = [];
++    const trims = [];
+     for (const [planId, row] of Object.entries(cuts && typeof cuts === "object" ? cuts : {})) {
+       const plan = store.get("SELECT total, status, close_rule AS closeRule FROM plans WHERE id = ? AND deleted_at IS NULL AND account_id = ? AND covers_balance = 1", planId, accountId);
+       const amount = plan ? roundMoney(Number(row?.cut) || 0) : 0;
+@@ -2559,8 +2560,10 @@
+       if (!growForInvoice(user, planId, amount, roundMoney((Number(plan.total) || 0) + amount), note, { items: Array.isArray(row.items) ? row.items : null, unplanned: Number(row.rest) || 0 })) continue;
+       ids.push(planId);
+       const others = store.all("SELECT id FROM plans WHERE account_id = ? AND deleted_at IS NULL AND id <> ?", accountId, planId).map(other => other.id);
+-      trimCovers(accountId, user, note, { keep: others, limit: amount });
++      trims.push({ keep: others, limit: amount });
+     }
++    if (recut) ids.push(...recut());
++    for (const options of trims) trimCovers(accountId, user, note, options);
+     return ids;
+   }
+   // Cari adı/telefonu değişince, adı/telefonu eski cariyle aynı olan kartlar da güncellenir (farklı adlı kart dokunulmaz).
+diff -ru a/server/routes/stock.mjs b/server/routes/stock.mjs
+--- a/server/routes/stock.mjs	2026-12-28 18:25:32.248449482 +0000
++++ b/server/routes/stock.mjs	2026-12-31 03:33:05.322348126 +0000
+@@ -452,6 +452,15 @@
+     audit(user, RETURN_CUTS, moveId, { accountId: record.accountId || "", cuts: {}, items: {}, undone: true });
+     return grown;
+   }
++  // since'ten sonra yazılmış, kartı kesmiş stok iadelerinin kesimi geri alınır, action yapılır, iadeler yazım sırasıyla kartı yeniden keser (Düzelt'teki undoReturnCuts → trimReturn ile aynı yol).
++  function recutReturns(user, accountId, since, action) {
++    const moves = store.all("SELECT m.id, m.item_id AS itemId, m.kind, m.qty, m.unit_price AS unitPrice, m.amount, m.reason, m.note FROM stock_moves m WHERE m.account_id = ? AND m.kind = 'in' AND m.reason = 'return' AND m.pay = 'account' AND m.created_at > ? ORDER BY m.created_at, m.rowid", accountId, since);
++    const undone = [...moves].reverse().filter(move => undoReturnCuts(user, move.id, "Borç geri yüklendi").length);
++    return action(() => undone.reverse().flatMap(move => {
++      const item = store.get("SELECT id, name, unit FROM stock_items WHERE id = ?", move.itemId) || { name: "", unit: "" };
++      return trimReturn(user, move.id, accountId, accountNote(item, move)).map(plan => plan.id);
++    }));
++  }
+   function syncAccount(user, item, moveId, move, previousAccountId = "") {
+     const service = accounts();
+     if (!service?.stockEntry) return [];
+@@ -954,5 +963,5 @@
+     return `${row.m}|${row.i}`;
+   };
+ 
+-  return { alerts, deletedList, restoreDeleted, restoreMove, fingerprint, list, detail, invoiceStock, itemRow };
++  return { alerts, recutReturns, deletedList, restoreDeleted, restoreMove, fingerprint, list, detail, invoiceStock, itemRow };
+ }

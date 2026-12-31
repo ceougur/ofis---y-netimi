@@ -1,0 +1,22 @@
+tohum 1 bağlı 32 bağsız 1 red 8
+DURDU devir 2026-12-31: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı. İlk 2 fark: Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari T15” carisi: beklenen borç yönünde 300,00 TL, bulunan borç yönünde 500,00 TL; Yeni yılda 128 Şüpheli Ticari Alacaklar — “Cari T15” carisi: beklenen borç yönünde 200,00 TL, bulunan 0,00 TL.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada progra
+
+'stopped' !== 'done'
+
+   T15 01.12 fatura 400 v20.12 | 05.12 fatura 1200 v20.12 | 07.12 bağsız tahsilat 100 | 10.12 mevcut borç kartı 900/2 | 20.12 şüpheli 300 | 02.01 tahsilat 600 (r0.67) | 04.01 tahsilat 400 (r0.73)
+tohum 3 bağlı 32 bağsız 1 red 8
+FARK 2027-01-20 T03 [140000,5000,60000,[["20000→55000","0→75000"]]] [140000,25000,40000,[["20000→55000","0→75000"]]] · 01.12 fatura 800 v20.12 | 05.12 fatura 1100 v10.12 | 07.12 bağsız tahsilat 200 | 10.12 mevcut borç kartı 1500/2 | 20.12 şüpheli 600 | 02.01 çek 200 (r0.06) | 04.01 tahsilat 100 (r0.07)
+FARK 2027-01-20 T11 [60000,0,60000,[["60000→30000"]]] [60000,10000,50000,[["60000→30000"]]] · 01.12 fatura 800 v10.12 | 05.12 fatura 400 v15.01 | 07.12 bağsız tahsilat 300 | 09.12 şüpheli 800 | 12.12 mevcut borç kartı 900/1 | 02.01 çek 300 (r0.63)
+FARK 2027-02-20 T03 [140000,80000,60000,[["20000→55000","0→75000"]]] [140000,100000,40000,[["20000→55000","0→75000"]]] · 01.12 fatura 800 v20.12 | 05.12 fatura 1100 v10.12 | 07.12 bağsız tahsilat 200 | 10.12 mevcut borç kartı 1500/2 | 20.12 şüpheli 600 | 02.01 çek 200 (r0.06) | 04.01 tahsilat 100 (r0.07)
+FARK 2027-02-20 T11 [60000,0,60000,[["60000→30000"]]] [60000,10000,50000,[["60000→30000"]]] · 01.12 fatura 800 v10.12 | 05.12 fatura 400 v15.01 | 07.12 bağsız tahsilat 300 | 09.12 şüpheli 800 | 12.12 mevcut borç kartı 900/1 | 02.01 çek 300 (r0.63)
+DEVİR GEÇTİ, fark 4
+tohum 4 bağlı 35 bağsız 1 red 8
+DEVİR GEÇTİ, fark 0
+tohum 7 bağlı 37 bağsız 0 red 9
+FARK 2027-01-20 T21 [10000,0,10000,[["20000→10000"]]] [10000,0,0,[["20000→10000"]]] · 01.12 fatura 600 v20.12 | 05.12 fatura 400 v20.12 | 07.12 bağsız tahsilat 300 | 20.12 şüpheli 300 | 02.01 tahsilat 200 (r0.77) | 04.01 mevcut borç kartı 300/1 | 04.01 tahsilat 400 (r0.73)
+FARK 2027-02-20 T21 [10000,0,10000,[["20000→10000"]]] [10000,10000,0,[["20000→10000"]]] · 01.12 fatura 600 v20.12 | 05.12 fatura 400 v20.12 | 07.12 bağsız tahsilat 300 | 20.12 şüpheli 300 | 02.01 tahsilat 200 (r0.77) | 04.01 mevcut borç kartı 300/1 | 04.01 tahsilat 400 (r0.73)
+DEVİR GEÇTİ, fark 2
+tohum 1 bağlı 28 bağsız 5 red 8
+DEVİR GEÇTİ, fark 0
+tohum 6 bağlı 28 bağsız 4 red 5
+DEVİR GEÇTİ, fark 0

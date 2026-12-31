@@ -1,0 +1,68 @@
+--- a/server/routes/report-center.mjs
++++ b/server/routes/report-center.mjs
+@@ -235,6 +235,8 @@
+   return out;
+ }
+ 
++const OTHER_EXPENSE_GL = new Set(["760", "770", "780", "653", "654", "656", "659", "660", "681", "689"]);
++const OTHER_EXPENSE_NAMES = Object.freeze({ "Cari (alacak yaz)": "Alacak Yaz", Kasa: "Kasa Çıkışı", "Banka fişi": "Banka Fişi (Masraf, Diğer Gider)" });
+ export function registerReportCenter(router, { store, auth, audit, dataset, tax = () => null, company = () => null, cash = () => null, accounts = () => null, plans = () => null, stock = () => null, cheques = () => null, invoices = () => null, overview = () => null, ledger = () => null, integrity = () => null, doubtful = () => null, money: moneyApi = null, bankAccounts = null, now: clock = systemClock, offload = null, sharedStore = null, companies = null, companyId = "", financialStatements = () => null }) {
+   const today = () => isoDay(clock());
+   // 2.4.7 (müşteri isteği 6a; kullanıcı 28.10.2026 "hatırlansın"): Ayrıntılı Cari Ekstre'de gizlenen kolonlar KİŞİ BAŞINA, sunucuda hatırlanır — aynı kullanıcı
+@@ -2623,14 +2625,14 @@
+       id: "gider-raporu",
+       group: "Fatura",
+       title: "Gider Raporu (Türüne Göre)",
+-      description: "Hizmet ve gider alış faturalarının ve gider ödemelerinin gider türüne (kira, elektrik, internet, danışmanlık, demirbaş…) ve aya göre KDV hariç toplamı.",
++      description: "Hizmet ve gider alış faturalarının ve gider ödemelerinin gider türüne (kira, elektrik, internet, danışmanlık, demirbaş…) ve aya göre KDV hariç toplamı; faturasız öbür giderler (Kasa çıkışı, banka masrafı, Diğer Gider, Alacak Yaz) kendi adıyla.",
+       params: ["range"],
+       preset: "thisYear",
+       build(query) {
+         const range = rangeOf(query, "thisYear");
+         // Adlar tek listeden (fatura türleri + Gider Ödemesi'nin Maaş ve Personel'i). Türü yazılmamış kalem 770.90'dadır: "Diğer Giderler" seçilmiş türüyle karışmaz (S-MMI-4 = A).
+         const labels = new Map([...Object.entries(EXPENSES).map(([code, item]) => [code, item.label]), ...EXPENSE_CHOICES.map(item => [item.code, item.label])]);
+-        const labelOf = row => labels.get(row.code) || (!row.code && row.account === "770.90" ? "Sınıflandırılmamış" : labels.get("other"));
++        const labelOf = row => row.name || labels.get(row.code) || (!row.code && row.account === "770.90" ? "Sınıflandırılmamış" : labels.get("other"));
+         // v2.1.0 (R2): gruplama l.expense_code ile ("GROUP BY code" takma ad yerine invoice_lines.code kolonunu alıyor, bütün türler tek satırda
+         // birleşiyordu); KDV'li banka masrafı ve komisyon faturasının türleri adıyla.
+         const list = store.all(
+@@ -2658,6 +2660,22 @@
+           target.net = roundMoney(target.net + row.minor / 100);
+           target.payments = (target.payments || 0) + row.payments;
+         }
++        // Faturasız öbür giderler (Alacak Yaz, Kasa çıkışı, banka masrafı, Diğer Gider, komisyon, Değersiz…): defterin gider satırlarından, işlemin adıyla — Gelir Tablosu ile aynı kaynak.
++        // Fatura ve Gider Ödemesi yukarıda türüyle yazıldı, burada atlanır.
++        for (const entry of ledger().book({ from: range.from, to: range.to })) {
++          if ((range.from && entry.date < range.from) || (range.to && entry.date > range.to) || /^(invoice|voucher-close)/.test(entry.id) || entry.source === "Cari (gider karşılığı)") continue;
++          for (const line of entry.lines) {
++            if (!OTHER_EXPENSE_GL.has(line.account)) continue;
++            const own = { month: entry.date.slice(0, 7), code: "", name: OTHER_EXPENSE_NAMES[entry.source] || entry.source, account: line.sub || line.account, net: 0, vat: 0, count: 0 };
++            const key = `${own.month}|*${own.name}|${own.account}`;
++            const target = byKey.get(key) || own;
++            if (target === own) {
++              list.push(own);
++              byKey.set(key, own);
++            }
++            target.net = roundMoney(target.net + (line.debit - line.credit) / 100);
++          }
++        }
+         list.sort((a, b) => (a.month === b.month ? b.net - a.net : a.month < b.month ? -1 : 1));
+         const total = roundMoney(list.reduce((sum, row) => sum + row.net, 0));
+         return {
+@@ -2780,11 +2798,13 @@
+         const status = ["active", "closed", "all"].includes(query.planStatus) ? query.planStatus : "active";
+         const data = plans().list(admin, { status, sort: "no" });
+         const stateText = { active: "Açık", done: "Bitti", overdue: "Gecikmiş", closed: "Kapatıldı" };
++        // Kart penceresindeki kutularla aynı ad; sütun yalnız o yolla kapanan tutar varsa. Toplam = Ödenen + bunlar + Kalan.
++        const others = [["İade ile Kapanan", "returned"], ["Alacak Yaz ile Kapanan", "nettedNote"], ["Alış ile Kapanan", "nettedBuy"]].filter(([, field]) => data.plans.some(plan => (plan.totals[field] || 0) > 0.005));
+         return {
+           subtitle: { active: "Açık kartlar", closed: "Kapatılan kartlar", all: "Tüm kartlar" }[status],
+-          headers: ["No", "Ad", "Cari", "Grup", "Kayıt", "Toplam", "Ödenen", "Kalan", "Geciken", "Sıradaki Vade", "Durum"],
+-          types: ["", "", "", "", "", "money", "money", "money", "money", "", ""],
+-          rows: data.plans.map(plan => [plan.refNo, plan.name, plan.accountName, [plan.groupName, plan.subgroupName].filter(Boolean).join(" › "), dayText(plan.registeredOn), money(plan.totals.total), money(plan.totals.paid), money(plan.totals.remaining), plan.totals.overdue ? money(plan.totals.overdue) : "", plan.next ? `${dayText(plan.next.dueDate)} · ${tl(plan.next.remaining)}` : "", (plan.returnedAll && plan.state === "done" ? "İade Edildi" : stateText[plan.state]) || plan.state]),
++          headers: ["No", "Ad", "Cari", "Grup", "Kayıt", "Toplam", "Ödenen", ...others.map(([name]) => name), "Kalan", "Geciken", "Sıradaki Vade", "Durum"],
++          types: ["", "", "", "", "", "money", "money", ...others.map(() => "money"), "money", "money", "", ""],
++          rows: data.plans.map(plan => [plan.refNo, plan.name, plan.accountName, [plan.groupName, plan.subgroupName].filter(Boolean).join(" › "), dayText(plan.registeredOn), money(plan.totals.total), money(plan.totals.paid), ...others.map(([, field]) => money(plan.totals[field] || 0)), money(plan.totals.remaining), plan.totals.overdue ? money(plan.totals.overdue) : "", plan.next ? `${dayText(plan.next.dueDate)} · ${tl(plan.next.remaining)}` : "", (plan.returnedAll && plan.state === "done" ? "İade Edildi" : stateText[plan.state]) || plan.state]),
+           summary: [["Kart", String(data.totals.count)], ["Toplam", money(data.totals.total)], ["Ödenen", money(data.totals.paid)], ["Kalan", money(data.totals.remaining)], ["Geciken", money(data.totals.overdue)]],
+         };
+       },

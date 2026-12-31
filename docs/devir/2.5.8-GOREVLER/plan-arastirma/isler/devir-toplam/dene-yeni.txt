@@ -1,0 +1,143 @@
+
+A5
+  kart B/A: 3600/1250 = 2350
+  liste B/A: 3600/1250
+  supheli: 3000: tahsil 700 değersiz 500 kalan 1800 Şüpheli Alacakta
+  satış açık: 0 belge açık 0 gecikmiş 0
+  alış açık: 0 belge açık 0 gecikmiş 0
+  tümü: 0 belge açık 0 gecikmiş 0
+  not: 
+
+KISMI
+  kart B/A: 6000/1300 = 4700
+  liste B/A: 6000/1300
+  supheli: 3000: tahsil 800 değersiz 500 kalan 1700 Şüpheli Alacakta
+  satış açık: 0 belge açık 0 gecikmiş 0
+  alış açık: 0 belge açık 0 gecikmiş 0
+  tümü: 0 belge açık 0 gecikmiş 0
+  not: 
+
+COZ
+  kart B/A: 2000/0 = 2000
+  liste B/A: 2000/0
+  supheli: 700: tahsil 0 değersiz 0 kalan 0 Şüpheliden Çıkarıldı | 900: tahsil 0 değersiz 0 kalan 900 Şüpheli Alacakta
+           devirli 900: tahsil 0 değersiz 0 kalan 900 Şüpheli Alacakta   <<< FARK
+  satış açık: 0 belge açık 0 gecikmiş 0
+  alış açık: 0 belge açık 0 gecikmiş 0
+  tümü: 0 belge açık 0 gecikmiş 0
+  not: 
+
+TAMAM
+  kart B/A: 1000/1000 = 0
+            devirli 600/600 = 0   <<< FARK
+  liste B/A: 1000/1000
+             devirli 600/600   <<< FARK
+  supheli: 1000: tahsil 0 değersiz 1000 kalan 0 Değersiz Yazıldı
+  satış açık: 0 belge açık 0 gecikmiş 0
+  alış açık: 0 belge açık 0 gecikmiş 0
+  tümü: 0 belge açık 0 gecikmiş 0
+  not: 
+
+FAT
+  kart B/A: 1500/500 = 1000
+            devirli 1000/0 = 1000   <<< FARK
+  liste B/A: 1500/500
+             devirli 1000/0   <<< FARK
+  supheli: 1500: tahsil 0 değersiz 500 kalan 1000 Şüpheli Alacakta
+  satış açık: 1 belge açık 1000 gecikmiş 1000
+  alış açık: 0 belge açık 0 gecikmiş 0
+  tümü: 1 belge açık 1000 gecikmiş 1000
+  not: 
+
+KDV
+  kart B/A: 3000/1000 = 2000
+            devirli 2000/0 = 2000   <<< FARK
+  liste B/A: 3000/1000
+             devirli 2000/0   <<< FARK
+  supheli: 3000: tahsil 0 değersiz 1000 kalan 2000 Şüpheli Alacakta | KDV payı(600) 100
+  satış açık: 1 belge açık 2000 gecikmiş 2000
+  alış açık: 0 belge açık 0 gecikmiş 0
+  tümü: 1 belge açık 2000 gecikmiş 2000
+  not: 
+
+K1
+  kart B/A: 800/0 = 800
+  liste B/A: 800/0
+  supheli: 
+  satış açık: 1 belge açık 800 gecikmiş 800
+  alış açık: 0 belge açık 0 gecikmiş 0
+  tümü: 1 belge açık 800 gecikmiş 800
+  not: 
+
+K2
+  kart B/A: 800/100 = 700
+  liste B/A: 800/100
+  supheli: 
+  satış açık: 2 belge açık 700 gecikmiş 700
+  alış açık: 0 belge açık 0 gecikmiş 0
+  tümü: 2 belge açık 700 gecikmiş 700
+  not: 
+
+AL
+  kart B/A: 0/650 = -650
+  liste B/A: 0/650
+  supheli: 
+  satış açık: 0 belge açık 0 gecikmiş 0
+  alış açık: 1 belge açık 650 gecikmiş 650
+  tümü: 1 belge açık 650 gecikmiş 650
+  not: 
+
+TK
+  kart B/A: 900/100 = 800
+  liste B/A: 900/100
+  supheli: 
+  satış açık: 1 belge açık 800 gecikmiş 800
+  alış açık: 0 belge açık 0 gecikmiş 0
+  tümü: 1 belge açık 800 gecikmiş 800
+  not: 
+
+NET
+  kart B/A: 400/400 = 0
+            devirli 0/0 = 0   <<< FARK
+  liste B/A: 400/400
+             devirli 0/0   <<< FARK
+  supheli: 
+  satış açık: 1 belge açık 400 gecikmiş 400
+  alış açık: 1 belge açık 400 gecikmiş 400
+  tümü: 2 belge açık 800 gecikmiş 800
+  not: 
+
+YENI
+  kart B/A: 1100/170 = 930
+  liste B/A: 1100/170
+  supheli: 
+  satış açık: 2 belge açık 1100 gecikmiş 200
+  alış açık: 2 belge açık 170 gecikmiş 100
+  tümü: 4 belge açık 1270 gecikmiş 300
+  not: Mahsup adayları: fatura A623465A36781-2026-11-10 100 · fatura A623465A36781-2027-01-10 70 / Mahsup adayları: fatura FIS2026000000007 200 · fatura FIS2027000000001 900
+       devirli Mahsup adayları: fatura A8A5120CC97EF-2027-01-10 70 / Mahsup adayları: fatura FIS2027000000001 900 · Satış Faturası FIS2026000000007 (Devir: FIS2026000000007 (05.11.2026)) 200   <<< FARK
+
+IAD
+  kart B/A: 600/200 = 400
+  liste B/A: 600/200
+  supheli: 
+  satış açık: 1 belge açık 400 gecikmiş 400
+  alış açık: 0 belge açık 0 gecikmiş 0
+  tümü: 2 belge açık 400 gecikmiş 400
+  not: 
+
+rapor
+  toplam: ["TOPLAM","","","","11.400,00 TL","0,00 TL","1.500,00 TL","2.500,00 TL","7.400,00 TL",""]
+
+kutu
+  satis: 10 belge açık 7200 gecikmiş 6300
+  alis: 4 belge açık 1220 gecikmiş 1150
+  gecen: 9 belge açık 6300 gecikmiş 6300
+  kismi: 0 belge açık 0 gecikmiş 0
+  yil26: 9 belge açık 6300 gecikmiş 6300
+
+mizan
+  120: 7630
+  128: 7400
+  659: 3500
+       devirli 600   <<< FARK

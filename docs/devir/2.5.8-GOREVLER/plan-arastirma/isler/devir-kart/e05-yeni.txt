@@ -1,0 +1,38 @@
+A 01-10 AYNI bak 600 gec 0 kart 600/600 [0→300 0→300] açıkF 
+A 01-20 AYNI bak 900 gec 300 kart 900/900 [0→300 0→300 0→300] açıkF 
+A 02-20 AYNI bak 900 gec 600 kart 900/900 [0→300 0→300 0→300] açıkF 
+A 05-12 AYNI bak 900 gec 900 kart 900/900 [0→300 0→300 0→300] açıkF 
+B 01-10 AYNI bak 300 gec 0 kart 600/300 [300→0 0→300] açıkF 
+B 01-20 AYNI bak 600 gec 0 kart 900/600 [300→0 0→300 0→300] açıkF 
+B 02-20 AYNI bak 600 gec 300 kart 900/600 [300→0 0→300 0→300] açıkF 
+B 05-12 AYNI bak 600 gec 600 kart 900/600 [300→0 0→300 0→300] açıkF 
+C 01-10 AYNI bak 400 gec 0 kart 400/400 [0→100 0→300] açıkF 
+C 01-20 AYNI bak 700 gec 300 kart 700/700 [0→300 0→100 0→300] açıkF 
+C 02-20 AYNI bak 700 gec 400 kart 700/700 [0→300 0→100 0→300] açıkF 
+C 05-12 AYNI bak 700 gec 700 kart 700/700 [0→300 0→100 0→300] açıkF 
+D 01-10 AYNI bak 300 gec 0 kart 600/300 [300→0 0→300] açıkF 
+D 01-20 AYNI bak 600 gec 0 kart 900/600 [300→0 0→300 0→300] açıkF 
+D 02-20 AYNI bak 600 gec 300 kart 900/600 [300→0 0→300 0→300] açıkF 
+D 05-12 AYNI bak 600 gec 600 kart 900/600 [300→0 0→300 0→300] açıkF 
+E 01-10 AYNI bak 600 gec 0 kart 600/600 [0→300 0→300] açıkF 
+E 01-20 AYNI bak 900 gec 300 kart 900/900 [0→300 0→300 0→300] açıkF 
+E 02-20 AYNI bak 900 gec 600 kart 900/900 [0→300 0→300 0→300] açıkF 
+E 05-12 AYNI bak 900 gec 900 kart 900/900 [0→300 0→300 0→300] açıkF 
+F 01-10 FARK
+     devirsiz bak 600 gec 0 kart 600/600 [0→300 0→300] açıkF 
+     devirli  bak 600 gec 0 kart 900/600 [300→0 0→300 0→300] açıkF 
+F 01-20 AYNI bak 900 gec 300 kart 900/900 [0→300 0→300 0→300] açıkF 
+F 02-20 AYNI bak 900 gec 600 kart 900/900 [0→300 0→300 0→300] açıkF 
+F 05-12 AYNI bak 900 gec 900 kart 900/900 [0→300 0→300 0→300] açıkF 
+G 01-10 AYNI bak 400 gec 400 kart 0/0 [] açıkF 400
+G 01-20 AYNI bak 1300 gec 700 kart 900/900 [0→300 0→300 0→300] açıkF 400
+G 02-20 AYNI bak 1300 gec 1000 kart 900/900 [0→300 0→300 0→300] açıkF 400
+G 05-12 AYNI bak 1300 gec 1300 kart 900/900 [0→300 0→300 0→300] açıkF 400
+I 01-10 AYNI bak 600 gec 0 kart 600/600 [0→300 0→300] açıkF 
+I 01-20 AYNI bak 900 gec 100 kart 900/900 [0→300 0→300 0→300] açıkF 
+I 02-20 AYNI bak 900 gec 400 kart 900/900 [0→300 0→300 0→300] açıkF 
+I 05-12 AYNI bak 900 gec 700 kart 900/900 [0→300 0→300 0→300] açıkF 
+J 01-10 AYNI bak 600 gec 0 kart 600/600 [0→300 0→300] açıkF 
+J 01-20 AYNI bak 600 gec 0 kart 600/600 [0→300 0→300] açıkF 
+J 02-20 AYNI bak 600 gec 300 kart 600/600 [0→300 0→300] açıkF 
+J 05-12 AYNI bak 600 gec 600 kart 600/600 [0→300 0→300] açıkF 

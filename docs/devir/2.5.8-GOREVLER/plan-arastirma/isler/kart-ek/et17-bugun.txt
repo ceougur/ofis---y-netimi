@@ -1,0 +1,12 @@
+mevcut borç kartı · düğmesiz alış: bakiye 600 Kalan 600 taksitler 0/300/300 gecikmiş 12-05: 0 01-05: 300 02-05: 600
+mevcut borç kartı · Mahsup Et: bakiye 600 Kalan 600 taksitler 300/300/0 gecikmiş 12-05: 300 01-05: 600 02-05: 600
+mevcut borç kartı · cariden tahsilat 300: bakiye 600 Kalan 600 taksitler 0/300/300 gecikmiş 12-05: 0 01-05: 300 02-05: 600
+mevcut borç kartı · Alacak Yaz 300: bakiye 600 Kalan 600 taksitler 0/300/300 gecikmiş 12-05: 0 01-05: 300 02-05: 600
+mevcut borç kartı · Mahsup Et + sonra 300 tahsilat: bakiye 300 Kalan 300 taksitler 0/300/0 gecikmiş 12-05: 0 01-05: 300 02-05: 300
+mevcut borç kartı · alış karttan ÖNCE + Mahsup Et: bakiye 600 Kalan 600 taksitler 200/200/200 gecikmiş 12-05: 200 01-05: 400 02-05: 600
+taksitli fatura · düğmesiz alış: bakiye 600 Kalan 600 taksitler 0/300/300 gecikmiş 12-05: 0 01-05: 300 02-05: 600
+taksitli fatura · Mahsup Et: HATA Mahsup Et 409 Taksitli fatura mahsup edilmez; kendi taksit kartıyla kapanır (tahsilat ya da iade taksit kartından girilir).
+taksitli fatura · cariden tahsilat 300: bakiye 600 Kalan 600 taksitler 0/300/300 gecikmiş 12-05: 0 01-05: 300 02-05: 600
+taksitli fatura · Alacak Yaz 300: bakiye 600 Kalan 600 taksitler 0/300/300 gecikmiş 12-05: 0 01-05: 300 02-05: 600
+taksitli fatura · Mahsup Et + sonra 300 tahsilat: HATA Mahsup Et 409 Taksitli fatura mahsup edilmez; kendi taksit kartıyla kapanır (tahsilat ya da iade taksit kartından girilir).
+taksitli fatura · alış karttan ÖNCE + Mahsup Et: HATA Mahsup Et 409 Taksitli fatura mahsup edilmez; kendi taksit kartıyla kapanır (tahsilat ya da iade taksit kartından girilir).

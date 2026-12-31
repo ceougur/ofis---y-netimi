@@ -1,0 +1,24 @@
+// ET-16 ve ET-28 ekrandan: node ekran.mjs <ağaç>
+const agac = process.argv[2]; const { BUGUN, MODAL, UST, W, ortam } = await import(`${agac}/test/e2e/gider-255-ortak.mjs`);
+const o = await ortam("kart-ek"); const { api, must } = o; const B = `${W}`;
+const cari = async (name, ek = {}) => (await must("cari", api.post(`${B}/accounts`, { name, type: "customer", phone: "0500 111 22 33", registeredOn: "2026-01-10", ...ek }))).id;
+const kayit = (C, kind, amount) => must(kind, api.post(`${B}/accounts/${C}/entries`, { kind, amount: String(amount), date: BUGUN, method: "cash", similarOk: true, cashForce: true, note: kind }));
+const kart = (C, name, firstDue) => must("kart", api.post(`${B}/plans`, { name, registeredOn: BUGUN, total: "300", accountId: C, mode: "auto", count: "3", firstDue, coversBalance: true }));
+const C1 = await cari("Ahmet Eski"), C2 = await cari("Borçlu Eski"); await kayit(C2, "debt", 500);
+const C3 = await cari("Çekli Eski"); await kayit(C3, "debt", 300); const A = await kart(C3, "A Kartı", "2026-12-01"); await kayit(C3, "debt", 300); const K = await kart(C3, "B Kartı", "2027-03-01");
+const ch = await must("çek", api.post(`${B}/cheques`, { direction: "in", instrument: "cheque", serialNo: "C-1", amount: "100", dueDate: "2027-01-10", issueDate: BUGUN, accountId: C3, bank: "Deneme", planId: K.id ?? K.plan.id, force: true }));
+const chId = ch.id || ch.cheque.id; const kal = async p => { const t = (await must("k", api.get(`${B}/plans/${p.id ?? p.plan.id}`))).totals; return `${t.remaining} (karttan ${t.ownPaid ?? t.paidIn}; çekin kartı ${(await must("ç", api.get(`${B}/cheques/${chId}`))).planId ? "var" : "yok"})`; };
+await o.giris(); const page = o.page; page.on("response", async r => { if (r.request().method() === "PUT" && r.url().includes("cheques")) console.log("   PUT", r.status(), "planId" in JSON.parse(r.request().postData()) ? "planId=" + JSON.stringify(JSON.parse(r.request().postData()).planId).slice(0, 12) : "planId yok"); }); const F = ".hof-plan-form";
+const form = () => page.evaluate(f => { const d = document.querySelector(f), g = n => d.querySelector(`[name="${n}"]`); const y = g("registeredOn").closest(".hof-field"); return { etiket: y.querySelector("span").textContent, tarih: g("registeredOn").value, yardim: y.querySelector("small")?.textContent, kaynak: g("source")?.value }; }, F);
+const ac = async C => { await o.kart(C); await page.waitForTimeout(400); await page.click(`${MODAL} [data-act="newPlan"], ${MODAL} [data-account-act="newPlan"]`); await page.waitForTimeout(900); };
+if (process.argv[3] !== "cek") {
+await ac(C1); console.log("1 borçsuz eski müşteri:", JSON.stringify(await form())); await page.screenshot({ path: "ekran-et16-form.png" });
+await page.fill(`${F} [name="firstDue"]`, "2026-10-01"); await page.press(`${F} [name="firstDue"]`, "Tab"); console.log("  ilk vade 01.10:", JSON.stringify((await form()).tarih));
+await page.fill(`${F} [name="firstDue"]`, "2026-12-05"); await page.press(`${F} [name="firstDue"]`, "Tab"); await page.fill(`${F} [name="total"]`, "6000"); await page.fill(`${F} [name="count"]`, "3"); await page.click(`${F} button[type="submit"]`); await page.waitForTimeout(1500);
+console.log("  defter:", JSON.stringify((await must("c", api.get(`${B}/accounts/${C1}`))).ledger.map(x => [x.date, x.debit])), "kart penceresi:", await page.$$eval("dt", xs => xs.filter(x => /Tarihi/.test(x.textContent)).map(x => `${x.textContent}: ${x.nextElementSibling.textContent}`))); await page.screenshot({ path: "ekran-et16-kart.png" });
+await page.reload(); await page.waitForTimeout(1500); await ac(C2); console.log("2 borcu olan:", JSON.stringify(await form())); await page.selectOption(`${F} [name="source"]`, "new"); console.log("  Yeni Borç seçilince:", JSON.stringify(await form())); await page.selectOption(`${F} [name="source"]`, "balance"); console.log("  geri Mevcut:", (await form()).tarih);
+}
+await page.reload(); await page.waitForTimeout(1500); console.log("3 çek önce: A", await kal(A), "B", await kal(K));
+const cekDuzenle = async sec => { await page.evaluate(id => window.HOF.cheques.open({ id }), chId).catch(e => console.log("aç", e.message)); await page.waitForTimeout(900); await page.locator(`${MODAL} button`, { hasText: "Düzenle" }).first().click(); await page.waitForSelector(`${UST} [name="planId"]`, { timeout: 8000 }); if (sec !== undefined) await page.selectOption(`${UST} [name="planId"]`, sec); await page.click(`${UST} button[type="submit"]`); await page.waitForTimeout(1500); };
+await cekDuzenle(); console.log("  dokunmadan kaydet: A", await kal(A), "B", await kal(K)); await page.reload(); await page.waitForTimeout(1500);
+await cekDuzenle(""); console.log("  Hayır seçip kaydet: A", await kal(A), "B", await kal(K)); await page.screenshot({ path: "ekran-et28.png" }); process.exit(0);

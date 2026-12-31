@@ -1,0 +1,2 @@
+tohum 3: 20 ikiz · dağılım farkı 8 · Gecikmiş farkı 7 · Kalan farkı 2 · Mutabakat mutabakat: 404 {"ok":false,
+tohum 3: 20 ikiz · dağılım farkı 0 · Gecikmiş farkı 0 · Kalan farkı 0 · Mutabakat mutabakat: 404 {"ok":false,

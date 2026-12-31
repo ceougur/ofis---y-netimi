@@ -1,0 +1,27 @@
+## stokiade AYNI
+  hiç       : 12-01 100→100 · 01-01 120→120 | 11-25 bakiye 220 gecikmiş 0 Kalan 220/220 | 12-15 bakiye 220 gecikmiş 100 Kalan 220/220 | 01-15 bakiye 220 gecikmiş 220 Kalan 220/220
+  silindi+geri: 12-01 100→100 · 01-01 120→120 | 11-25 bakiye 220 gecikmiş 0 Kalan 220/220 | 12-15 bakiye 220 gecikmiş 100 Kalan 220/220 | 01-15 bakiye 220 gecikmiş 220 Kalan 220/220
+## stokiadeVadesiz AYNI
+  hiç       : 12-01 100→100 · 01-01 120→120 | 11-25 bakiye 220 gecikmiş 0 Kalan 220/220 | 12-15 bakiye 220 gecikmiş 100 Kalan 220/220 | 01-15 bakiye 220 gecikmiş 220 Kalan 220/220
+  silindi+geri: 12-01 100→100 · 01-01 120→120 | 11-25 bakiye 220 gecikmiş 0 Kalan 220/220 | 12-15 bakiye 220 gecikmiş 100 Kalan 220/220 | 01-15 bakiye 220 gecikmiş 220 Kalan 220/220
+## stokiadeVadeSonra AYNI
+  hiç       : 12-01 100→100 · 01-01 120→120 | 11-25 bakiye 220 gecikmiş 0 Kalan 220/220 | 12-15 bakiye 220 gecikmiş 100 Kalan 220/220 | 01-15 bakiye 220 gecikmiş 220 Kalan 220/220
+  silindi+geri: 12-01 100→100 · 01-01 120→120 | 11-25 bakiye 220 gecikmiş 0 Kalan 220/220 | 12-15 bakiye 220 gecikmiş 100 Kalan 220/220 | 01-15 bakiye 220 gecikmiş 220 Kalan 220/220
+## faturaiade AYNI
+  hiç       : 12-01 60→60 · 01-01 160→160 | 11-25 bakiye 220 gecikmiş 0 Kalan 220/220 | 12-15 bakiye 220 gecikmiş 60 Kalan 220/220 | 01-15 bakiye 220 gecikmiş 220 Kalan 220/220
+  silindi+geri: 12-01 60→60 · 01-01 160→160 | 11-25 bakiye 220 gecikmiş 0 Kalan 220/220 | 12-15 bakiye 220 gecikmiş 60 Kalan 220/220 | 01-15 bakiye 220 gecikmiş 220 Kalan 220/220
+## alacak AYNI
+  hiç       : 12-01 160→60 · 01-01 160→160 | 11-25 bakiye 220 gecikmiş 0 Kalan 220/320 | 12-15 bakiye 220 gecikmiş 60 Kalan 220/320 | 01-15 bakiye 220 gecikmiş 220 Kalan 220/320
+  silindi+geri: 12-01 160→60 · 01-01 160→160 | 11-25 bakiye 220 gecikmiş 0 Kalan 220/320 | 12-15 bakiye 220 gecikmiş 60 Kalan 220/320 | 01-15 bakiye 220 gecikmiş 220 Kalan 220/320
+## tahsilat AYNI
+  hiç       : 12-01 160→60 · 01-01 160→160 | 11-25 bakiye 220 gecikmiş 0 Kalan 220/320 | 12-15 bakiye 220 gecikmiş 60 Kalan 220/320 | 01-15 bakiye 220 gecikmiş 220 Kalan 220/320
+  silindi+geri: 12-01 160→60 · 01-01 160→160 | 11-25 bakiye 220 gecikmiş 0 Kalan 220/320 | 12-15 bakiye 220 gecikmiş 60 Kalan 220/320 | 01-15 bakiye 220 gecikmiş 220 Kalan 220/320
+## karttan AYNI
+  hiç       : 12-01 160→60 · 01-01 160→160 | 11-25 bakiye 220 gecikmiş 0 Kalan 220/320 | 12-15 bakiye 220 gecikmiş 60 Kalan 220/320 | 01-15 bakiye 220 gecikmiş 220 Kalan 220/320
+  silindi+geri: 12-01 160→60 · 01-01 160→160 | 11-25 bakiye 220 gecikmiş 0 Kalan 220/320 | 12-15 bakiye 220 gecikmiş 60 Kalan 220/320 | 01-15 bakiye 220 gecikmiş 220 Kalan 220/320
+## hic AYNI
+  hiç       : 12-01 160→160 · 01-01 160→160 | 11-25 bakiye 320 gecikmiş 0 Kalan 320/320 | 12-15 bakiye 320 gecikmiş 160 Kalan 320/320 | 01-15 bakiye 320 gecikmiş 320 Kalan 320/320
+  silindi+geri: 12-01 160→160 · 01-01 160→160 | 11-25 bakiye 320 gecikmiş 0 Kalan 320/320 | 12-15 bakiye 320 gecikmiş 160 Kalan 320/320 | 01-15 bakiye 320 gecikmiş 320 Kalan 320/320
+## stokiade3 AYNI
+  hiç       : 12-01 80→80 · 01-01 40→40 · 02-01 100→100 | 11-25 bakiye 220 gecikmiş 0 Kalan 220/220 | 12-15 bakiye 220 gecikmiş 80 Kalan 220/220 | 01-15 bakiye 220 gecikmiş 120 Kalan 220/220
+  silindi+geri: 12-01 80→80 · 01-01 40→40 · 02-01 100→100 | 11-25 bakiye 220 gecikmiş 0 Kalan 220/220 | 12-15 bakiye 220 gecikmiş 80 Kalan 220/220 | 01-15 bakiye 220 gecikmiş 120 Kalan 220/220

@@ -1,0 +1,66 @@
+--- a/server/lib/whatsapp/defter.mjs
++++ b/server/lib/whatsapp/defter.mjs
+@@ -240,7 +240,24 @@
+ /**
+  * @param {{ dir: string, log?: object, fault?: (op: string, row?: object) => boolean }} options fault: testlerde kesinti (true → o yazım düşer; "disk dolu")
+  */
+-export function openWaLedger({ dir, log = console, fault = null }) {
++// Dosya bozuk (SQLite 11 CORRUPT / 26 NOTADB): program yine açılır, WhatsApp gönderimi KAPALI. Bozuk dosyaya dokunulmaz, yerine boş dosya konmaz (önceki gönderimler
++// unutulup aynı kişiye ikinci ileti gitmesin). Bellekte boş defter: probeWritable false → işçi yürümez, kanca 503 (Meta yeniden dener); claim ve openBatch reddeder.
++const isBrokenFile = error => [11, 26].includes((Number(error?.errcode) || 0) & 0xff);
++export function openWaLedger(options) {
++  try {
++    return openLedgerFile(options);
++  } catch (error) {
++    if (!isBrokenFile(error)) throw error;
++    const file = path.join(options.dir, WA_LEDGER_FILE);
++    options.log?.error?.(`WhatsApp gönderim kaydı okunamadı (${file}); program açılıyor, WhatsApp gönderimi kapalı`, error);
++    const refuse = () => {
++      throw Object.assign(new Error("WhatsApp gönderim kaydı okunamıyor"), { code: "WA_LEDGER_BROKEN" });
++    };
++    return Object.assign(buildWaLedger(openDatabase(":memory:"), { ...options, file, log: options.log || console, fault: null }), { broken: true, probeWritable: () => false, openBatch: refuse, claim: refuse });
++  }
++}
++
++function openLedgerFile({ dir, log = console, fault = null }) {
+   mkdirSync(dir, { recursive: true });
+   const file = path.join(dir, WA_LEDGER_FILE);
+   const db = openDatabase(file);
+--- a/server/lib/whatsapp/queue.mjs
++++ b/server/lib/whatsapp/queue.mjs
+@@ -69,6 +69,7 @@
+   company: "Şirket dosyası başka bir program tarafından kullanılıyor; gönderim bekliyor.",
+   ledger: "WhatsApp gönderim defteri başka bir program tarafından kullanılıyor; gönderim bekliyor.",
+ });
++const LEDGER_BROKEN = "WhatsApp gönderim kaydı okunamıyor (dosya bozulmuş); aynı kişiye ikinci ileti gitmesin diye gönderim kapalı. Programın öbür bölümleri çalışır. Destek hattını arayın.";
+ // Kesin durum: medya Meta'dan silinir (S3 A). "Meta Bekletti" kesin değil (aynı medya yeniden kullanılır, §7a 14).
+ const FINAL = ["delivered", "read", "failed", "expired", "canceled", "skipped", "stopped"];
+ // Geçici hata: iş 30 sn → 2 dk → 15 dk (3 deneme), sonra Başarısız (§7a 15); toplu işte art arda 5 → duraklar.
+@@ -298,7 +299,7 @@
+     // İş P2: arka plan işçisi şirket dosyasını kilitli gördü (İş P1 işareti) ve bu toplu işte gidecek ileti var → ekranda neden. Yalnız SÜREN toplu iş: duraklatılmış iş
+     // kullanıcıyı bekler (gönderim kilidi beklemiyor), Devam Et'in kendi hatası görünür. İşaret kalkınca (≤ 30 sn) not da kalkar.
+     const open = OPEN_JOB.reduce((sum, state) => sum + (c[state] || 0), 0);
+-    const lockNote = row.state === "running" && open > 0 && lockShown ? LOCK_NOTES[lockShown] : null;
++    const lockNote = row.state === "running" && open > 0 && lockShown ? (ledger.broken ? LEDGER_BROKEN : LOCK_NOTES[lockShown]) : null;
+     const actor = store.get("SELECT display_name AS name FROM users WHERE id = ?", row.created_by)?.name || "";
+     return {
+       id: row.id,
+@@ -723,6 +724,7 @@
+   // "Gönder" onay işaretlenene dek pasif kalır); toplu iş açma reddeder.
+   // T2-8: aynı engel süren toplu işte de geçerlidir — Devam Et reddedilir, işçi her adımda ve ileti isteğinden hemen önce denetler (pauseCode / pauseReason).
+   function startBlock() {
++    if (ledger.broken) return { code: "whatsapp-ledger-broken", message: LEDGER_BROKEN, pauseCode: "ledger", pauseReason: LEDGER_BROKEN };
+     // 2.5.0 W-1(a) / W-2: bağlantının süresi doldu (Meta 190 ya da bitiş anı geçti) ya da bağlantı kaldırılıyor — yeni gönderim başlatılamaz, süren toplu iş duraklar
+     // (Yeniden Bağla → Devam Et). Neden görünür Türkçe yazı (lib/whatsapp/connection.mjs sendBlock).
+     const link = connection.sendBlock?.();
+--- a/server/app.mjs
++++ b/server/app.mjs
+@@ -757,7 +757,7 @@
+   // 2.5.0 D2: arşiv örneğinin kuyruğu da (canlı şirketin kuyruğu işçide kayıtlı kalır); bakım kipinde açılan şirket kaydolur ama işçi kip bitene dek yürütmez (writeLock).
+   if (context.whatsapp.queue && !quietGate) {
+     if (inMaintenance()) queueRecoverPending = true;
+-    else recoverWhatsappQueue();
++    else if (!whatsapp.ledger.broken) recoverWhatsappQueue(); // boş defterle toparlama süren işleri yanlış kapatırdı
+     whatsapp.registry.set(companyId, context.whatsapp.connection.summary());
+     whatsapp.scheduler.register(companyId, context.whatsapp.queue);
+     undo.push(() => whatsapp.scheduler.unregister(companyId)); // yalnız bu örnek kaydettiyse (kayıttan hemen sonra)

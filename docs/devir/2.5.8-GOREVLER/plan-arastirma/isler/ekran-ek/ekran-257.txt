@@ -1,0 +1,12 @@
+■ stok: 05.11.2026 Çıkış Kasa’ya tahsil edildi · Ofis yöneticisi 2 48 ₺300,00 ₺600,00 ✎×
+■ cek-liste: 2 evrak · ₺800,00
+■ fatura-duzenle: [
+ "ÖDEME + Nakit + Havale / EFT + Kredi Kartı + Çek / Senet Portföyden Ciro Et Kalanın Tamamını Öde Kalan ₺1.200,00: Açık Hesap (Vadeli) Vade Tarihi Tedarikçiye borç olarak kalır; Vade Takip'te görünür.",
+ "uyarı yok",
+ "FİYAT 1500 →",
+ "uyarı yok"
+]
+■ fatura-sil: Sil kapalı: Bu belge Ekim 2026 KDV'sine girdi ve o ayın KDV mahsubu yapıldı; silinmez. İptal Et'i kullanın: belge “İptal Edildi” olarak kalır, ters kayıt iptal gününe yazılır.
+■ kart-odeme: × OPERASYON Banka Genel Bakış Hesaplar Hareketler POS Ayarlar ← Hesaplar Ziraat Bankası · World ZIR-KART Etkin Kredi Kartı · TL · Alt Hesap 309.01 Borç -₺60,00 ✓ Bakiye Doğrulandı BAĞLI BANKA HESABI Ziraat Bankası · Vadesiz (ZIR-TL) KART LİMİTİ ₺10.000,00 AÇILIŞTAKİ BORÇ ₺40,00 · 01.01.2026 · BNK-2026-000002 EKSİ BAKİYE DENETİMİ
+■ cari-form-hata: "Ad Soyad / Unvan" alanı boş bırakılamaz. → ad yazılınca: ""Ad Soyad / Unvan" alanı boş bırakılamaz."
+sayfa hataları 0 []

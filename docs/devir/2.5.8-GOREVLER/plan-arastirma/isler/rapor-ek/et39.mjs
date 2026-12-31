@@ -1,0 +1,5 @@
+const agac = process.argv[2]; process.env.HUKUK_LICENSE_URL = "http://127.0.0.1:9";
+const { phonesIn } = await import(`${agac}/server/lib/insight/cells.mjs`); const { waNumber } = await import(`${agac}/server/lib/whatsapp/alici.mjs`);
+const { kutuNumarasi, kartNumaralari } = await import(`${agac}/test/fixtures/numara-okuyucular.mjs`);
+for (const t of ["+49 1512 3456789", "+49 1512 3456789 (2)", "+49 1512 3456789-12", "+49 1512 34567-89", "+33 6 12-34-56-78", "+49 1512 3456789 (iş)", "+44 (0)7500 123456", "0500 111 22 33 (2)", "0500 111 22 33", "+90 500 111 22 33", "+1 (505) 123-4567", "+49 15", "0049 1512 3456789-12", "+47 912 34 567-12", "+49 1512 3456789 (0500 111 22 33)",  "0212 555 1122"]) {
+  const w = waNumber(t), v = phonesIn(t); console.log(t.padEnd(26), "WhatsApp:", (w.valid ? w.wa : `YOK (${w.reason})`).padEnd(48), "Kime kutusu:", String(kutuNumarasi(t) || "YOK").padEnd(16), "kart düğmesi:", kartNumaralari(t).join() || "YOK", "| Veri Sağlığı:", v.valid ? "geçerli" : v.invalid ? "GEÇERSİZ" : "-"); }

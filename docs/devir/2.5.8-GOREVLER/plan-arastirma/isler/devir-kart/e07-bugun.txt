@@ -1,0 +1,30 @@
+A 01-20 borç-alacak=ikiz · bakiye FARK
+    ikiz   bak 600 gec 400 kart [["0→20000","0→20000","0→20000"]] [top,ödenen,iade,kalan] 0 açıkF [] yaş [["50","200","200","200","0","0","","","400","600"]]  
+    bakiye bak 600 gec 400 kart [["20000→0","0→20000","0→20000"]] [top,ödenen,iade,kalan] 0 açıkF [] yaş [["19","200","400","0","0","0","200","","400","600"]]
+A 02-20 borç-alacak=ikiz · bakiye FARK
+    ikiz   bak 600 gec 600 kart [["0→20000","0→20000","0→20000"]] [top,ödenen,iade,kalan] [[600,0,0,600,"",600]] açıkF [] yaş [["81","0","200","200","200","0","","","600","600"]]  
+    bakiye bak 600 gec 600 kart [["20000→0","0→20000","0→20000"]] [top,ödenen,iade,kalan] [[600,200,0,400,"",400]] açıkF [] yaş [["50","0","200","400","0","0","200","","600","600"]]
+B 01-20 borç-alacak=ikiz · bakiye=ikiz
+B 02-20 borç-alacak=ikiz · bakiye=ikiz
+C 01-20 borç-alacak=ikiz · bakiye=ikiz
+C 02-20 borç-alacak=ikiz · bakiye FARK
+    ikiz   bak 400 gec 400 kart [["20000→0","0→20000","0→20000"]] [top,ödenen,iade,kalan] [[600,0,0,400,"",400]] açıkF [] yaş [["50","0","200","200","0","0","","","400","400"]]  
+    bakiye bak 400 gec 400 kart [["20000→0","0→20000","0→20000"]] [top,ödenen,iade,kalan] [[600,200,0,400,"",400]] açıkF [] yaş [["50","0","200","200","0","0","","","400","400"]]
+D 01-20 borç-alacak=ikiz · bakiye=ikiz
+D 02-20 borç-alacak=ikiz · bakiye FARK
+    ikiz   bak 400 gec 400 kart [["20000→0","0→20000","0→20000"]] [top,ödenen,iade,kalan] [[600,0,0,400,"",400]] açıkF [] yaş [["50","0","200","200","0","0","","","400","400"]]  
+    bakiye bak 400 gec 400 kart [["20000→0","0→20000","0→20000"]] [top,ödenen,iade,kalan] [[600,200,0,400,"",400]] açıkF [] yaş [["50","0","200","200","0","0","","","400","400"]]
+E 01-20 borç-alacak=ikiz · bakiye=ikiz
+E 02-20 borç-alacak=ikiz · bakiye=ikiz
+F 01-20 borç-alacak=ikiz · bakiye=ikiz
+F 02-20 borç-alacak=ikiz · bakiye=ikiz
+G 01-20 borç-alacak=ikiz · bakiye FARK
+    ikiz   bak 300 gec 100 kart [["10000→10000","20000→0","0→20000"]] [top,ödenen,iade,kalan] 0 açıkF [] yaş [["50","200","0","100","0","0","","","100","300"]]  
+    bakiye bak 300 gec 100 kart [["20000→0","10000→10000","0→20000"]] [top,ödenen,iade,kalan] 0 açıkF [] yaş [["19","200","100","0","0","0","","","100","300"]]
+G 02-20 borç-alacak=ikiz · bakiye FARK
+    ikiz   bak 300 gec 300 kart [["10000→10000","20000→0","0→20000"]] [top,ödenen,iade,kalan] [[600,300,0,300,"",300]] açıkF [] yaş [["81","0","200","0","100","0","","","300","300"]]  
+    bakiye bak 300 gec 300 kart [["20000→0","10000→10000","0→20000"]] [top,ödenen,iade,kalan] [[600,300,0,300,"",300]] açıkF [] yaş [["50","0","200","100","0","0","","","300","300"]]
+I 01-20 borç-alacak=ikiz · bakiye=ikiz
+I 02-20 borç-alacak=ikiz · bakiye=ikiz
+K 01-20 borç-alacak=ikiz · bakiye=ikiz
+K 02-20 borç-alacak=ikiz · bakiye=ikiz

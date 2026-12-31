@@ -1,0 +1,5 @@
+1. gönderim 200 {"ok":true,"data":{"batch":{"id":"wab-9da0f595-930e-4007-b6cb-2d21854c9e24","kind":"statement","kindLabel":"Ekstre","template":"destekofis_ekstre","period":{"fr
+Meta'ya giden ileti: 1
+2. toplu iş açıldı, gönderilmeden program kapanıyor 200
+dosya var: true
+PROGRAM AÇILMADI: ERR_SQLITE_ERROR file is not a database

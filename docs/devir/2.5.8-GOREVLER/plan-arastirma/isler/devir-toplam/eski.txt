@@ -1,0 +1,6 @@
+devirden önce (eski kod): kart 3600/550=3050 · şüpheli tahsil 0 değersiz 500 kalan 2500 · Fatura kutusu satış 1400 alış 650 · Mutabakat yeşil
+devirden sonra (eski kod): kart 6100/3050=3050 · şüpheli tahsil 500 değersiz 0 kalan 2500 · Fatura kutusu satış 0 alış 0 · Mutabakat yeşil
+yeni kodla açıldı, 700 tahsilat: kart 6100/3750=2350 · şüpheli tahsil 700 değersiz 500 kalan 1800 · Fatura kutusu satış 1400 alış 650 · Mutabakat yeşil
+Devri Yenile (düzeltmesiz): kart 3600/1250=2350 · şüpheli tahsil 700 değersiz 500 kalan 1800 · Fatura kutusu satış 1400 alış 650 · Mutabakat yeşil
+2027'de 200 Değersiz: kart 3600/1450=2150 · şüpheli tahsil 700 değersiz 700 kalan 1600 · Fatura kutusu satış 1400 alış 650 · Mutabakat yeşil
+ikinci devir: kart 3050/900=2150 · şüpheli tahsil 700 değersiz 700 kalan 1600 · Fatura kutusu satış 1400 alış 650 · Mutabakat yeşil

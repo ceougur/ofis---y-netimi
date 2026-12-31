@@ -1,0 +1,8 @@
+■ zil: İlk vade 06.12.2026 | Tahsil Edilecek Borç (Ödeme Sözü) · söz günü 12.11.2026 · ₺300,00 | 2. taksit · vade 05.11.2026 · ₺300,00 | 3. taksit · vade 05.11.2026 · ₺300,00
+■ senet: HATA locator.click: Timeout 12000ms exceeded.
+  düğmeler ×|Genel Bakış|Hesaplar|Hareketler|POS|Ayarlar|Tüm Hareketler
+■ kredi: HATA locator.click: Timeout 12000ms exceeded.
+■ valor: Düzeltildi: BNK-2026-000004 ters kaydedildi, yeni işlem BNK-2026-000006.
+×
+■ not: pencere yok
+sayfa hataları 0 []

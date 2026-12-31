@@ -1,0 +1,57 @@
+
+AY
+  aday: Alacak Yaz 600
+    devirli aday: Alacak Yaz 200  <<< FARK
+  mahsup 600: 200 
+    devirli mahsup 200: 200   <<< FARK
+  açık: 05.12.2026 Alacak (Satış) 400,00 TL | 09.01.2027 Alacak (Satış) 300,00 TL
+    devirli açık: 05.12.2026 Alacak (Satış) 400,00 TL | 09.01.2027 Alacak (Satış) 700,00 TL  <<< FARK
+  2027-01-20 bakiye 700 gecikmiş 400 açık 400+300
+    devirli 2027-01-20 bakiye 700 gecikmiş 0 açık 400+700  <<< FARK
+  2027-02-20 bakiye 700 gecikmiş 400 açık 400+300
+    devirli 2027-02-20 bakiye 700 gecikmiş 0 açık 400+700  <<< FARK
+
+AY2
+  aday: Alacak Yaz 600
+    devirli aday: yok  <<< FARK
+  mahsup 600: 200 
+    devirli açık: 05.12.2026 Alacak (Satış) 600,00 TL | 09.01.2027 Alacak (Satış) 900,00 TL  <<< FARK
+  açık: 05.12.2026 Alacak (Satış) 600,00 TL | 09.01.2027 Alacak (Satış) 300,00 TL
+    devirli 2027-01-20 bakiye 900 gecikmiş 0 açık 600+900  <<< FARK
+  2027-01-20 bakiye 900 gecikmiş 600 açık 600+300
+    devirli 2027-02-20 bakiye 900 gecikmiş 0 açık 600+900  <<< FARK
+  2027-02-20 bakiye 900 gecikmiş 600 açık 600+300
+    devirli undefined  <<< FARK
+
+AY3
+  aday: Alacak Yaz 600
+    devirli aday: yok  <<< FARK
+  mahsup 250: 200 
+    devirli aday: yok  <<< FARK
+  aday: Alacak Yaz 350
+    devirli açık: 05.12.2026 Alacak (Satış) 300,00 TL | 09.01.2027 Alacak (Satış) 900,00 TL  <<< FARK
+  mahsup 350: 200 
+    devirli 2027-01-20 bakiye 600 gecikmiş 0 açık 300+900  <<< FARK
+  açık: 05.12.2026 Alacak (Satış) 300,00 TL | 09.01.2027 Alacak (Satış) 300,00 TL
+    devirli 2027-02-20 bakiye 600 gecikmiş 0 açık 300+900  <<< FARK
+  2027-01-20 bakiye 600 gecikmiş 350 açık 300+300
+    devirli undefined  <<< FARK
+  2027-02-20 bakiye 600 gecikmiş 350 açık 300+300
+    devirli undefined  <<< FARK
+
+BY
+  aday: Borç Yaz 600
+    devirli aday: Borç Yaz 200  <<< FARK
+  mahsup 600: 200 
+    devirli mahsup 200: 200   <<< FARK
+  açık: 05.12.2026 Borç (Alış) 300,00 TL | 09.01.2027 Borç (Alış) 300,00 TL
+    devirli açık: 05.12.2026 Borç (Alış) 300,00 TL | 09.01.2027 Borç (Alış) 700,00 TL  <<< FARK
+  2027-01-20 bakiye -600 gecikmiş 0 açık 
+  2027-02-20 bakiye -600 gecikmiş 0 açık 
+
+SADE
+  aday: Alacak Yaz 600
+  mahsup 600: 200 
+  açık: 09.01.2027 Alacak (Satış) 300,00 TL
+  2027-01-20 bakiye 300 gecikmiş 0 açık 300
+  2027-02-20 bakiye 300 gecikmiş 0 açık 300

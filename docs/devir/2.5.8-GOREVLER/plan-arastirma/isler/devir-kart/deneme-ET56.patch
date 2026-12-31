@@ -1,0 +1,55 @@
+diff --git a/server/lib/update-orchestrator.mjs b/server/lib/update-orchestrator.mjs
+index 06c71ef..c8bbe2c 100644
+--- a/server/lib/update-orchestrator.mjs
++++ b/server/lib/update-orchestrator.mjs
+@@ -43,7 +43,7 @@ const summarize = found =>
+     ? { version: found.version, notes: found.manifest.notes, releasedAt: found.manifest.releasedAt, size: found.manifest.package.size, channel: found.manifest.channel, releaseUrl: found.releaseUrl || null }
+     : null;
+ 
+-export function createUpdateOrchestrator({ updater, controller, appsDir, runningVersion, runningDir = null, log, retryDelays = [60_000, 180_000, 600_000, 1_200_000], trialTimeoutMs = 90_000, periodicCheckMs = PERIODIC_CHECK_MS, periodicJitterMs = PERIODIC_JITTER_MS, deferRecheckMs = DEFER_RECHECK_MS, startupCheckMs = STARTUP_CHECK_MS, quietTime = isQuietTime, random = Math.random, applyDelayMs = 400 }) {
++export function createUpdateOrchestrator({ updater, controller, appsDir, runningVersion, runningDir = null, log, retryDelays = [60_000, 180_000, 600_000, 1_200_000], trialTimeoutMs = 90_000, periodicCheckMs = PERIODIC_CHECK_MS, periodicJitterMs = PERIODIC_JITTER_MS, deferRecheckMs = DEFER_RECHECK_MS, startupCheckMs = STARTUP_CHECK_MS, quietTime = isQuietTime, random = Math.random, applyDelayMs = 400, waitingSwap = () => false }) {
+   const status = { state: "idle", progress: null, lastFound: null, lastFoundAt: 0, lastResult: null, incompatible: null, lastError: null, skipped: [] };
+   const aborter = new AbortController();
+   let job = null;
+@@ -65,7 +65,8 @@ export function createUpdateOrchestrator({ updater, controller, appsDir, running
+   const held = () => {
+     const at = Date.now();
+     for (const [key, until] of holds) if (until <= at) holds.delete(key);
+-    return holds.size > 0;
++    // 2.5.8 ET-56: ilk şirketin hazırlanmış devri / geri yüklemesi açılışta ÇALIŞAN sürümle uygulanır; uygulanana kadar güncelleme kurulmaz.
++    return holds.size > 0 || waitingSwap();
+   };
+   // Bulunan sürüm çalışan uygulamadan gerçekten yeni mi? (Servis yöneticisi yeniden başlamadan sürüm değişmiş olabilir.)
+   const newer = found => Boolean(found?.version) && compareVersions(found.version, controller.appVersion()) > 0;
+@@ -380,6 +381,10 @@ export function createUpdateOrchestrator({ updater, controller, appsDir, running
+       if (ready) status.lastResult = { outcome: "failed", version: ready.version, reason: `Hazırdaki paket kurulmadı: ${ready.reason}`, at: now() };
+       return false;
+     }
++    if (waitingSwap()) {
++      log.info(`Hazır güncelleme (${ready.found.version}) bekletildi: önce ilk şirketin yıl sonu devri ya da geri yüklemesi uygulanıyor.`);
++      return false;
++    }
+     let target = ready.found;
+     controller.setPhase("updating", `${target.version} sürümü kuruluyor`);
+     log.info(`Açılışta hazır güncelleme var (${target.version}); kurmadan önce son denetim (en çok ${Math.round(startupCheckMs / 1000)} sn).`);
+diff --git a/server/supervisor.mjs b/server/supervisor.mjs
+index 7c9e88f..c482d7f 100644
+--- a/server/supervisor.mjs
++++ b/server/supervisor.mjs
+@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
+ import { detectInstall, packageVersion } from "./lib/app-layout.mjs";
+ import { BACKUP_NAME, createBackup, readBackupIdentity } from "./lib/backup.mjs";
+ import { ROOT_COMPANY_ID } from "./lib/companies.mjs";
+-import { companiesOnDisk } from "./lib/company-backups.mjs";
++import { companiesOnDisk, RESTORE_MARKER } from "./lib/company-backups.mjs";
+ import { resolveDbPath } from "./lib/db-path.mjs";
+ import { openDatabase } from "./lib/db.mjs";
+ import { startDiscoveryResponder } from "./lib/discovery.mjs";
+@@ -464,6 +464,7 @@ export async function startSupervisor(options = {}) {
+       ...(timings.deferRecheckMs !== undefined ? { deferRecheckMs: timings.deferRecheckMs } : {}),
+       ...(timings.startupCheckMs !== undefined ? { startupCheckMs: timings.startupCheckMs } : {}),
+       ...(options.quietTime ? { quietTime: options.quietTime } : {}),
++      waitingSwap: () => existsSync(path.join(dataDir, RESTORE_MARKER)),
+     });
+   }
+   const updateUnavailable = layout.installed

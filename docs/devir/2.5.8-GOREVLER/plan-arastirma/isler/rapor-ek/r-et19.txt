@@ -1,0 +1,8 @@
+yanıt {"id":"account-29c6583f-73a0-4dfa-8c34-744c8de6f958","refNo":"4","type":"customer","name":"ödeme Normal Cariye","phone":"","email":"","address":"","re
+sonradan 'Normal Cari Hesaba İşle': 404 {"ok":false,"error":"Hareket bulunamadı. Başka biri silmiş olabilir."}
+önce ödeme               bakiye 400 | gecikmiş 10000/0 | şüpheli tutar 400 kalan 300 tahsil 100
+önce şüpheli             bakiye 400 | gecikmiş 10000/0 | şüpheli tutar 400 kalan 300 tahsil 100
+ertesi gün şüpheli       bakiye 400 | gecikmiş 0/0 | şüpheli tutar 400 kalan 400 tahsil 0
+ödeme Normal Cariye      bakiye 400 | gecikmiş 10000/0 | şüpheli tutar 400 kalan 300 tahsil 100
+yalnız şüpheli           bakiye 500 | gecikmiş 10000/0 | şüpheli tutar 400 kalan 400 tahsil 0
+mizan 120 400 128 1700

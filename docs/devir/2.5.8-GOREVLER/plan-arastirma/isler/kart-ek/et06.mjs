@@ -1,0 +1,28 @@
+// ET-06: 900'lük taksitli satış (3×300), kilit, 300'lük iade, yıl devri, yeni yılda karttan tahsilat. devirli ↔ ikiz (devirsiz). [süzgeç]: temel,peşin,ikitahsilat
+const agac = process.argv[2], suz = process.argv[3] || "", R = agac + "/test/";
+const { previewOf } = await import(R + "fixtures/devir-d4b1-ortak.mjs"); const { at, waitJob } = await import(R + "fixtures/devir-d4b2-ortak.mjs"); const { liveOf } = await import(R + "fixtures/devir-d4c1-ortak.mjs");
+const { degersiz } = await import(R + "fixtures/degersiz-kdv-255-ortak.mjs"); const { dosyaAc, islemler } = await import(R + "fixtures/fatura-255-ortak.mjs"); const { removeTestDir } = await import(R + "helpers.mjs");
+const { DatabaseSync } = await import("node:sqlite");
+async function kos(ad, { kilit = true, oncekiOdeme = 0, iade = "3", yeniIade = "", dene: tutarlar = [900, 600], covers = false }) {
+  const D = await dosyaAc("2026-08-01"); D.tik(); console.log("##", ad);
+  try {
+    const company = (await D.ok("s", D.api.post("/api/companies", { name: "Devirli", select: false }))).company.id; const F = { devirli: company, ikiz: "sirket-001" }, p = {}, k = {};
+    for (const [a, id] of Object.entries(F)) { p[a] = degersiz(islemler(D.srv.app, D.api, { adres: u => at(u, id) })); k[a] = {}; p[a].sql = (s, ...x) => { const db = new DatabaseSync(liveOf({ server: { app: D.srv.app }, api: D.api }, id), { readOnly: true }); try { return db.prepare(s).all(...x); } finally { db.close(); } }; }
+    const her = async f => { for (const a of Object.keys(F)) await f(p[a], k[a], a); };
+    await her(async (q, x) => { x.B = await q.cari("A33"); x.f = await q.fatura(x.B, "2026-08-01", { net: 900, kdv: 0, qty: 9, payment: covers ? {} : { rest: "installments", installments: { count: 3, firstDue: "2026-10-15", everyMonths: 3 } } }); x.line = (await q.oku(`invoices/${x.f}`)).lines[0].id; if (covers) await D.ok("kart", D.api.post(at("/api/workspace/plans", F[Object.keys(F).find(a => p[a] === q)]), { name: "Kart", registeredOn: "2026-08-01", total: "900", accountId: x.B, mode: "auto", count: "3", firstDue: "2026-10-15", everyMonths: "3", coversBalance: true })); x.plan = ((await q.oku("plans")).plans || []).find(y => y.accountId === x.B).id; });
+    if (kilit) { D.gun("2026-10-05"); await her(async q => { await q.mahsup("2026-08").catch(() => 0); await q.kilit("2026-09-30"); }); }
+    if (oncekiOdeme) { D.gun("2026-10-20"); await her(async (q, x) => { const r = await q.dene(`plans/${x.plan}/entries`, { kind: "in", amount: String(oncekiOdeme), date: "2026-10-20", method: "cash", cashForce: true }); if (r.status !== 200) console.log("önce", r.status, r.error); }); }
+    D.gun("2026-11-05"); await her(async (q, x) => { const r = await q.dene("invoices", { kind: "sale_return", accountId: x.B, originalId: x.f, issueDate: "2026-11-05", lines: [{ originLineId: x.line, qty: iade, unitPrice: 100, vatRate: 0 }], issue: true }); if (r.status !== 200) console.log("iade", r.status, r.error); });
+    D.gun("2027-01-05"); const pr = await previewOf(D.api, { company, cutoff: "2026-12-31" }); const st = await D.api.post("/api/admin/devir/uygula", { company, cutoff: "2026-12-31", option: "borc-alacak", previewId: pr.id }); if (st.status !== 200) return console.log("devir", JSON.stringify(st.data).slice(0, 500)); const j = await waitJob(D.api, st.data.id); console.log("devir", j.state, JSON.stringify(j.nedenler || j.error || "").slice(0, 300));
+    if (yeniIade) { D.gun("2027-01-10"); await her(async (q, x, a) => { const r = await q.dene("invoices", { kind: "sale_return", accountId: x.B, originalId: x.f, issueDate: "2027-01-10", lines: [{ originLineId: x.line, qty: yeniIade, unitPrice: 100, vatRate: 0 }], issue: true }); console.log(a, "yeni yıl iadesi", r.status, r.error || ""); }); }
+    D.gun("2027-01-28");
+    await her(async (q, x, a) => {
+      const say = async () => { const z = await q.oku(`plans/${x.plan}`), y = z.plan || z, t = y.totals; return `Toplam ${t.total} Kalan ${t.remaining} kendi ${t.ownRemaining} form ${y.collectLeft ?? "-"} ödenen ${t.paid} iade ${t.returned} gecikmiş ${t.overdue} taksit ${(y.items || []).map(i => `${i.remaining}/${i.ownRemaining}`).join(" ")} · bakiye ${(await q.oku(`accounts/${x.B}`)).totals.balance}`; };
+      console.log(a, await say()); if (process.env.DOK && a === "devirli") { console.log(" plans", JSON.stringify(q.sql("SELECT id,total,status,covers_balance c,invoice_id i,devir_open_minor o FROM plans"))); console.log(" entries", JSON.stringify(q.sql("SELECT * FROM plan_entries"))); console.log(" items", JSON.stringify(q.sql("SELECT id,seq,due_date,amount,note FROM plan_items"))); console.log(" refs", JSON.stringify(q.sql("SELECT * FROM archive_refs"))); console.log(" inv", JSON.stringify(q.sql("SELECT id,kind,status,payment_json FROM invoices"))); }
+      for (const m of tutarlar) { const r = await q.dene(`plans/${x.plan}/entries`, { kind: "in", amount: String(m), date: "2027-01-28", method: "cash", cashForce: true }); console.log(a, "karttan", m, "→", r.status, r.code || "", String(r.error || "").slice(0, 130), "|", await say()); if (r.status === 200) break; }
+    });
+  } catch (e) { console.log("HATA", String(e.stack).slice(0, 600)); } finally { await D.close(); removeTestDir(D.yer.root); }
+}
+const T = { temel: { }, kilitsiz: { kilit: false }, onceodeme: { oncekiOdeme: 300, dene: [600, 300] }, yeniiade: { yeniIade: "2", dene: [900, 600, 400] }, tamiade: { iade: "9", dene: [300] }, kapsar: { covers: true }, onceodeme700: { oncekiOdeme: 700, dene: [300, 200, 100] }, ikiiade: { iade: '2', yeniIade: '2', dene: [900, 600, 500] } };
+for (const [ad, o] of Object.entries(T)) if (!suz || suz.split(",").includes(ad)) await kos(ad, o);
+process.exit(0);

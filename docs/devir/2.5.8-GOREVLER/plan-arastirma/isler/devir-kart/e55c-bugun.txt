@@ -1,0 +1,52 @@
+== iki fatura; tahsilat 200 birinciye bağlı; sonra 28.12 tarihli 1.200 kart devirsiz
+   sunucu: [{"no":"FIS2026000000002","open":500,"planId":"","pay":"overdue"},{"no":"FIS2026000000001","open":900,"planId":"","pay":"overdue"}] → ekranda seçilebilir: 2
+   tahsilat 200 200 BAĞLI 
+   Ocak'ta açılan, 28.12 tarihli kart 1200 200 
+   bakiye 1200 gec 300 şüph 100 kart ["0→40000","0→40000","0→40000"]
+== iki fatura; tahsilat 200 birinciye bağlı; sonra 28.12 tarihli 1.200 kart DEVİRLİ
+   sunucu: [{"no":"FIS2026000000002","open":500,"planId":"","pay":"overdue"},{"no":"FIS2026000000001","open":900,"planId":"","pay":"overdue"}] → ekranda seçilebilir: 2
+   tahsilat 200 200 BAĞLI 
+   Ocak'ta açılan, 28.12 tarihli kart 1200 200 
+   bakiye 1200 gec 300 şüph 100 kart ["0→40000","0→40000","0→40000"]
+== aynısı, şüphelisiz devirsiz
+   sunucu: [{"no":"FIS2026000000002","open":500,"planId":"","pay":"overdue"},{"no":"FIS2026000000001","open":900,"planId":"","pay":"overdue"}] → ekranda seçilebilir: 2
+   tahsilat 200 200 BAĞLI 
+   Ocak'ta açılan, 28.12 tarihli kart 1200 200 
+   bakiye 1200 gec 400 şüph 0 kart ["0→40000","0→40000","0→40000"]
+== aynısı, şüphelisiz DEVİRLİ
+   sunucu: [{"no":"FIS2026000000002","open":500,"planId":"","pay":"overdue"},{"no":"FIS2026000000001","open":900,"planId":"","pay":"overdue"}] → ekranda seçilebilir: 2
+   tahsilat 200 200 BAĞLI 
+   Ocak'ta açılan, 28.12 tarihli kart 1200 200 
+   bakiye 1200 gec 400 şüph 0 kart ["0→40000","0→40000","0→40000"]
+== kısmî kart 500, faturaya bağlı 600 tahsilat (fazla) devirsiz
+   sunucu: [{"no":"FIS2026000000001","open":400,"planId":"","pay":"overdue"}] → ekranda seçilebilir: 1
+   tahsilat 600 200 BAĞLI 
+   bakiye 300 gec 50 şüph 0 kart ["20000→5000","0→25000"]
+== kısmî kart 500, faturaya bağlı 600 tahsilat (fazla) DEVİRLİ
+   sunucu: [{"no":"FIS2026000000001","open":400,"planId":"","pay":"overdue"}] → ekranda seçilebilir: 1
+   tahsilat 600 200 BAĞLI 
+   bakiye 300 gec 50 şüph 0 kart ["20000→5000","0→25000"]
+== kısmî kart 500, şüpheli 600, bağlı 600 devirsiz
+   sunucu: [{"no":"FIS2026000000001","open":400,"planId":"","pay":"overdue"}] → ekranda seçilebilir: 1
+   tahsilat 600 200 BAĞLI 
+   bakiye 300 gec 0 şüph 200 kart ["20000→5000","0→25000"]
+== kısmî kart 500, şüpheli 600, bağlı 600 DEVİRLİ
+   sunucu: [{"no":"FIS2026000000001","open":400,"planId":"","pay":"overdue"}] → ekranda seçilebilir: 1
+   tahsilat 600 200 BAĞLI 
+   bakiye 300 gec 0 şüph 200 kart ["20000→5000","0→25000"]
+== kartsız, şüpheli 300, bağlı 1.000 (fazla tahsilat) devirsiz
+   sunucu: [{"no":"FIS2026000000001","open":900,"planId":"","pay":"overdue"}] → ekranda seçilebilir: 1
+   tahsilat 1000 409 BAĞLI Normal cari hesaba işlenecek kısım (700,00 TL; 1.000,00 TL tahsilatın 300,00 TL'si faturanın şüpheli alacaktaki payından düşüyor) carinin şüpheli dışı borç bakiyesini (600,00 TL) aşıyor; fazlası şüphe
+   bakiye 900 gec 600 şüph 300 kart undefined
+== kartsız, şüpheli 300, bağlı 1.000 (fazla tahsilat) DEVİRLİ
+   sunucu: [{"no":"FIS2026000000001","open":900,"planId":"","pay":"overdue"}] → ekranda seçilebilir: 1
+   tahsilat 1000 409 BAĞLI Normal cari hesaba işlenecek kısım (700,00 TL; 1.000,00 TL tahsilatın 300,00 TL'si faturanın şüpheli alacaktaki payından düşüyor) carinin şüpheli dışı borç bakiyesini (600,00 TL) aşıyor; fazlası şüphe
+   bakiye 900 gec 600 şüph 300 kart undefined
+== kısmî kart 800, şüpheli 300, bağlı 100 devirsiz
+   sunucu: [{"no":"FIS2026000000001","open":100,"planId":"","pay":"overdue"}] → ekranda seçilebilir: 1
+   tahsilat 100 200 BAĞLI 
+   bakiye 800 gec 200 şüph 200 kart ["0→40000","0→40000"]
+== kısmî kart 800, şüpheli 300, bağlı 100 DEVİRLİ
+   sunucu: [{"no":"FIS2026000000001","open":100,"planId":"","pay":"overdue"}] → ekranda seçilebilir: 1
+   tahsilat 100 200 BAĞLI 
+   bakiye 800 gec 200 şüph 200 kart ["0→40000","0→40000"]

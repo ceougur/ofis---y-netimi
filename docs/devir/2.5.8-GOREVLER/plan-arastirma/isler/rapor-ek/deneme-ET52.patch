@@ -1,0 +1,31 @@
+--- a/server/lib/companies.mjs
++++ b/server/lib/companies.mjs
+@@ -431,7 +431,7 @@
+     const allowed = ids.filter(id => known.has(id));
+     // 2.5.5 E12 (S-255-SIRKET-YETKI): yetkili olduğu şirketlerin hepsi silinmiş kullanıcı 001'e DÜŞMEZ (001'in kayıtlarını görür ve oraya yazardı).
+     // Yetki kaydı hiç olmayan, okunamayan ya da boş (bütün kutuları elle kaldırılmış) kullanıcı eskisi gibi 001'dedir.
+-    return allowed.length || ids.length ? allowed : [ROOT_COMPANY_ID];
++    return allowed.length || ids.length || raw === "[]" ? allowed : [ROOT_COMPANY_ID]; // "[]": yönetici bütün kutuları kaldırmış
+   }
+   const canAccess = (user, id) => accessOf(user).includes(id);
+   // Yetkili olduğu şirket kalmayan kullanıcıda "" (app.mjs dispatchApp 403 company-none verir).
+--- a/server/routes/ledger.mjs
++++ b/server/routes/ledger.mjs
+@@ -2,6 +2,7 @@
+ // Kasa'dan düşen hareket ana defterde de yoktur), yevmiyeyi ve mizanı kurar, mutabakat kapısını çalıştırır.
+ //   GET /api/workspace/ledger?from=&to=  → mizan + mutabakat (Finans raporları yetkisi)
+ // Rapor merkezi "Hesap Planı Mizanı", "Yevmiye Defteri" ve "Defter Mutabakatı" raporlarını bu servisten üretir.
++import { canUser } from "../lib/permissions.mjs";
+ import { ledgerInvoiceSql } from "../lib/invoice-cancel.mjs";
+ import { ACCOUNT_PLAN, CHART, EXPORT_EXEMPTIONS, journal, moneyAccount, reconcile, trialBalance } from "../lib/general-ledger.mjs";
+ import { DOUBTFUL_GL } from "../lib/doubtful-gl.mjs";
+@@ -841,7 +842,8 @@
+   // unlock (2.5.1 S-KD2-3): etkin düzeltme fişi varken Kilidi Kaldır pasif ve nedeni (ekran yazısı) — kart bunu gösterir; sunucu PUT'ta yine reddeder. enErken (2.5.2 S-KLDK-1 = A): kilidin
+   // fiş yerinde kalarak geri alınabileceği en erken gün (etkin fişlerin düzelttiği günlerin en geçi) — Son Kapalı Gün (Dahil) ile o güne kadar geri alma serbest.
+   router.get("/api/workspace/ledger/lock", async ({ req, res }) => {
+-    auth.requirePermission(req, "overview.view");
++    // Finans Raporları yetkisi olmayan yalnız devredilmiş yılın son gününü okur ("Bu dönem arşivde" notu); kilit ve nedenleri yetkiyle.
++    if (!canUser(auth.requireUser(req), "overview.view")) return ok(res, { devirBase: period?.devirBase?.() || "" });
+     const lockedUntil = period?.lockedUntil() || "";
+     // 2.5.2 D4a tur 2: devir tabanı varken Kilidi Kaldır pasif, nedeni ekranda (PUT yine reddeder); kart en erken günü de bilir (devirBase). KİLİT TUR 4a (S-KLDK-1 = A) ile birleşim:
+     // devir engeli öncelikli (enErken taşımaz → yanıtta yer almaz); Kural Farkı Düzeltme Fişi engelinde fişin düzelttiği en geç gün (enErken) aynen.

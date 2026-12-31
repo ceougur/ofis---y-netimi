@@ -1,0 +1,118 @@
+--- a/server/routes/invoices.mjs
++++ b/server/routes/invoices.mjs
+@@ -56,7 +56,7 @@
+ import { keptOf, mergeFloor } from "../lib/number-floor.mjs";
+ import { systemClock } from "../lib/clock.mjs";
+ import { RESTORE_NOTICE_KEY } from "../lib/company-backups.mjs";
+-import { attachDevirSide } from "../lib/devir/open-items.mjs";
++import { attachDevirSide, devirOpenInvoiceItems, kalemBelgesi } from "../lib/devir/open-items.mjs";
+ import { archiveInvoiceToken, archiveReturnCandidates, archiveYearsOf, closedArchives, parseArchiveInvoiceId, parseKalemInvoiceId, readArchiveInvoice, writeReturnArchiveRef } from "../lib/devir/archive-invoices.mjs";
+ import { samePrice } from "../lib/stock-price.mjs";
+ 
+@@ -1858,13 +1858,43 @@
+       totals.open = roundMoney(totals.open + (row.open || 0));
+       if (row.payState === "overdue") totals.overdue = roundMoney(totals.overdue + (row.open || 0));
+     }
+-    const out = { invoices: withArchivedOriginals(invoices), totals, tabCounts: tabCounts(query.account), canManage: canUser(user, "invoices.manage") };
++    const carried = page && !page.offset ? carriedOf(query) : null;
++    const out = { ...(carried ? { carried } : {}), invoices: withArchivedOriginals(invoices), totals, tabCounts: tabCounts(query.account), canManage: canUser(user, "invoices.manage") };
+     // Gözden geçirme 2.4.3 (S2): "Tümünü Gönder" düğmesinin sayısı Gönderilecekler'in tamamı (sekme sayısı; cari süzgecinden bağımsız — sunucu
+     // bütün bekleyenleri eski tarihliden başlayarak gönderir).
+     if (query.tab === "pending") out.pendingTotal = query.account ? tabCounts("").pending : out.tabCounts.pending;
+     if (page) out.total = shaped.length;
+     return out;
+   }
++  /** Geçen yıldan devreden açık faturalar ({ count, open, overdue }): listede satırı yoktur (belge arşivde), Açık Bakiye'de ve Fatura kutusunda sayılır. Süzgeç listeninkiyle aynı. */
++  function carriedOf(query) {
++    if (legacyClosing || query.ids?.length || query.item || query.profile || query.kind || !["", "issued"].includes(query.status) || !["", "all", "sale", "purchase", "returns"].includes(query.tab) || !hasHistoryOrItems()) return null;
++    const cards = carriedCards();
++    const day = today();
++    const items = devirOpenInvoiceItems(store, day, { entryStates: () => allEntryStates(), returns: ["", "all", "returns"].includes(query.tab) });
++    for (const card of cards) {
++      const states = [...(allObligations()?.get(card.accountId)?.installments.get(card.planId)?.entries() || [])];
++      const open = roundMoney(states.reduce((sum, [, state]) => sum + (Number(state.remaining) || 0), 0));
++      const late = states.some(([itemId, state]) => state.remaining > 0.005 && card.dues.get(itemId) && card.dues.get(itemId) < day);
++      if (open > 0.005) items.push({ ...card, side: "sale", open, state: late ? "overdue" : open < card.payable - 0.005 ? "partial" : "open" });
++    }
++    const needle = String(query.q || "").toLocaleLowerCase("tr-TR").trim();
++    const rows = items.filter(item =>
++      (!query.side || (item.side === query.side && !item.isReturn)) && (query.tab === "returns" ? item.isReturn : !["sale", "purchase"].includes(query.tab) || item.side === query.tab) &&
++      (!query.account || item.accountId === query.account) && (!query.from || item.issueDate >= query.from) && (!query.to || item.issueDate <= query.to) &&
++      (!needle || `${item.number} ${item.accountName}`.toLocaleLowerCase("tr-TR").includes(needle)) &&
++      (!query.pay || query.pay === "open" || item.state === (query.pay === "unpaid" ? "open" : query.pay)));
++    const sum = list => roundMoney(list.reduce((total, item) => total + item.open, 0));
++    return rows.length ? { count: rows.length, open: sum(rows), overdue: sum(rows.filter(item => item.state === "overdue")) } : null;
++  }
++  const hasHistoryOrItems = () => Boolean(period?.devirBase?.());
++  // Taksitli faturanın kartı yeni yıldadır, faturası arşivde (archive_refs).
++  function carriedCards() {
++    const cards = store.all(`SELECT p.id AS planId, p.account_id AS accountId, p.total AS payable, a.name AS accountName, r.doc_no AS number, r.doc_date AS issueDate
++      FROM archive_refs r JOIN plans p ON p.id = r.src_id AND p.deleted_at IS NULL JOIN accounts a ON a.id = p.account_id AND a.deleted_at IS NULL WHERE r.src_table = 'plans' AND r.field = 'invoice_id' AND r.archive_id <> ''`);
++    const dues = cards.length ? store.all("SELECT id, plan_id AS planId, due_date AS dueDate FROM plan_items WHERE plan_id IN (SELECT value FROM json_each(?))", JSON.stringify(cards.map(card => card.planId))) : [];
++    return cards.map(card => ({ ...card, dues: new Map(dues.filter(item => item.planId === card.planId).map(item => [item.id, item.dueDate])) }));
++  }
+   // Sekme sayıları (cari kartından açıldıysa o carininkiler).
+   function tabCounts(accountId = "") {
+     const unsent = unsentSql();
+@@ -5354,7 +5384,8 @@
+       .filter(entry => !invoiceShareKey(entry.id) && !cardShareKey(entry.id) && !isSummaryRow(entry.id));
+     const devirStates = rowsOfKind.some(entry => invoiceItemKey(entry.id)) ? devirStatesOf(row.accountId) : null;
+     const leftOf = entry => (devirStates && invoiceItemKey(entry.id) ? devirStates.get(entry.id)?.remaining || 0 : roundMoney(Number(entry.amount) - (used.get(entry.id) || 0)));
+-    const entries = rowsOfKind.map(entry => ({ ...entry, label: entry.kind === "credit" ? "Alacak Yaz" : "Borç Yaz", left: leftOf(entry) })).filter(entry => entry.left > 0.004);
++    const entryLabel = entry => (invoiceItemKey(entry.id) ? `${entry.kind === "credit" ? "Alış" : "Satış"} Faturası ${kalemBelgesi(entry.note).no}`.trim() : entry.kind === "credit" ? "Alacak Yaz" : "Borç Yaz");
++    const entries = rowsOfKind.map(entry => ({ ...entry, label: entryLabel(entry), left: leftOf(entry) })).filter(entry => entry.left > 0.004);
+     const offsets = store.all(`${OFFSET_SQL} WHERE invoice_id = ? OR (counter_type = 'invoice' AND counter_id = ?) ORDER BY date, created_at`, row.id, row.id).map(offset => ({ ...offset, label: offsetLabel(offset.invoiceId === row.id ? offset : { ...offset, counterType: "invoice", counterId: offset.invoiceId }) }));
+     // open: Mahsup sınırı (faturanın kendi açığı; DEĞİŞMEZ). suggest: formun önerdiği ve "Açık tutar" diye gösterdiği — GÖSTERİLEN açık (S230 = A).
+     return { invoiceId: row.id, open: state?.open ?? row.tryPayable, suggest: shownState(row, state)?.open ?? row.tryPayable, side, invoices, entries, offsets, canManage: canUser(user, "invoices.manage") };
+--- a/client/assets/hof-overview.js
++++ b/client/assets/hof-overview.js
+@@ -114,7 +114,10 @@
+     const out = [];
+     if (HOF.can("invoices.view")) {
+       const label = HOF.uiLabel?.("side.invoices", "Fatura") || "Fatura";
+-      const t = extra.open?.totals;
++      // Geçen yıldan devreden açık faturanın listede satırı yoktur (belge arşivde); toplamı "carried" ile gelir.
++      const carried = extra.open?.carried || { count: 0, open: 0, overdue: 0 };
++      const t = extra.open?.totals && { open: extra.open.totals.open + carried.open, overdue: extra.open.totals.overdue + carried.overdue };
++      const openCount = (extra.open?.total || 0) + carried.count;
+       out.push(
+         t
+           ? {
+@@ -122,8 +125,8 @@
+               label,
+               badge: extra.invoices?.total,
+               value: moneyHtml(t.open, { compact: true }),
+-              sub: `${extra.open.total ? "Açık satış faturası" : "Açık satış faturası yok"}${t.overdue > 0.005 ? `<br>${flag(`${shortMoney(t.overdue)} vadesi geçmiş`, true)}` : ""}`,
+-              title: `Ödenmemiş ${count(extra.open.total)} satış faturasının kalanı ${money(t.open)}; vadesi geçmiş ${money(t.overdue)}. ${label} penceresindeki Açık Bakiye ve Vadesi Geçmiş ile aynıdır (taksitli faturalar dahil).`,
++              sub: `${openCount ? "Açık satış faturası" : "Açık satış faturası yok"}${t.overdue > 0.005 ? `<br>${flag(`${shortMoney(t.overdue)} vadesi geçmiş`, true)}` : ""}`,
++              title: `Ödenmemiş ${count(openCount)} satış faturasının kalanı ${money(t.open)}; vadesi geçmiş ${money(t.overdue)}. ${label} penceresindeki Açık Bakiye ve Vadesi Geçmiş ile aynıdır (taksitli${carried.count ? " ve geçen yıldan devreden" : ""} faturalar dahil).`,
+             }
+           : waiting("invoices", label, extra.open),
+       );
+--- a/client/assets/hof-invoices.js
++++ b/client/assets/hof-invoices.js
+@@ -372,6 +372,7 @@
+       .join("");
+     const selected = view.selected.size;
+     const selIds = [...view.selected].join(",");
++    const carried = data?.carried || { count: 0, open: 0, overdue: 0 };
+     const tile = (label, value, tone = "", note = "") => `<div class="hof-rep-stat ${tone}"><span>${esc(label)}</span><strong>${esc(money(value || 0))}</strong>${note ? `<small>${esc(note)}</small>` : ""}</div>`;
+     const accountChip = view.account ? `<span class="hof-inv-filter-chip">Cari: <b>${esc(view.account.name)}</b><button type="button" data-act="clear-account" aria-label="Cari süzgecini kaldır" title="Cari süzgecini kaldır">×</button></span>` : "";
+     // Birleşik tur 7 (DK-B6 DÜŞÜK-4 + kullanıcı notu 12.11 12:54): tarih süzgecine YAZARKEN her geçerli ara değerde (yıl 0002, 0020, 0202, 2026) liste yeniden yüklenip
+@@ -389,7 +390,7 @@
+         </div></div>
+       <div class="hof-inv-tabs" role="tablist" aria-label="Fatura listeleri">${tabs.map(([id, label]) => `<button type="button" role="tab" class="hof-rep-chip ${view.tab === id ? "is-on" : ""}" aria-selected="${view.tab === id}" data-tab="${id}">${label}${id !== "inbox" && counts[id] ? ` <b>${counts[id].toLocaleString("tr-TR")}</b>` : ""}</button>`).join("")}</div>
+       ${restoreBanner(data)}
+-      ${t ? `<div class="hof-rep-stats">${tile("Toplam (KDV Dahil)", t.payable, "", `${t.issued.toLocaleString("tr-TR")} belge`)}${tile("KDV", t.vat)}${tile("Açık Bakiye", t.open, t.open > 0 ? "is-receivable" : "")}${tile("Vadesi Geçmiş", t.overdue, t.overdue > 0 ? "is-payable" : "")}</div>` : ""}
++      ${t ? `<div class="hof-rep-stats">${tile("Toplam (KDV Dahil)", t.payable, "", `${t.issued.toLocaleString("tr-TR")} belge`)}${tile("KDV", t.vat)}${tile("Açık Bakiye", t.open + carried.open, t.open + carried.open > 0 ? "is-receivable" : "")}${tile("Vadesi Geçmiş", t.overdue + carried.overdue, t.overdue + carried.overdue > 0 ? "is-payable" : "")}</div>${carried.count ? `<p class="hof-rep-note">Açık Bakiye'nin ${esc(money(carried.open))} tutarı geçen yıldan devreden ${carried.count.toLocaleString("tr-TR")} faturanındır; bu faturalar listede yer almaz, dökümü <button type="button" class="hof-link-button" data-act="carried">Açık Faturalar</button> raporundadır.</p>` : ""}` : ""}
+       <div class="hof-plans-filters hof-chq-filters hof-inv-filters">
+         <div class="hof-rep-presets" role="group" aria-label="Tarih">${PRESETS.map(([id, label]) => `<button type="button" class="hof-rep-chip ${view.preset === id && (id || (!view.from && !view.to)) ? "is-on" : ""}" data-preset="${id}">${label}</button>`).join("")}</div>
+         <span data-list-dates style="display: contents"><label class="hof-rep-date"><span>Başlangıç</span><input type="date" data-filter="from" value="${esc(view.from)}"></label>
+@@ -523,6 +524,7 @@
+     if (view.mode === "form") return formClick(event, target);
+     const act = target.dataset.act;
+     if (!act) return;
++    if (act === "carried") return HOF.reportCenter?.open("acik-faturalar");
+     if (act === "new") return showPick("", view.account);
+     if (act === "send-pending") return sendPending();
+     if (act === "send-selected") return sendSelected();

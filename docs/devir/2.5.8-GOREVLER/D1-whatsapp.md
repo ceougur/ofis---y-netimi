@@ -18,7 +18,12 @@ Ayrıntı ve gerekçe: `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/whatsapp/
 - "KİME KAÇ KEZ" ilkesi değişmez; bu iş ileti göndermez. Uçsuz (eski) kapıcı "uç yok" sayılır: 200 + HTML başarı değildir.
 
 ## BEKLER
-20 (Meta arızasında seyrek sorma): kullanıcı yanıtı gelmeden yazılmaz.
+20 (Meta arızasında seyrek sorma; S-258-24), ET-39 (yurt dışı numaranın sonundaki "(2)" ve "-12"; S-258-22), ET-51 (gönderim kaydı bozulunca program açılsın; S-258-23): kullanıcı yanıtı "YANITLAR"da yazılı değilse dokunulmaz.
+Planlar: `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/whatsapp/plan.md` (20) · `…/isler/rapor-ek/plan.md` (ET-39, ET-51). Her biri ayrı commit; 16 bunlarsız da tek başına yayımlanabilir kalır.
+ET-51'de önce denenir: e-Belge kullanım kaydı (`server/app.mjs:280`) bozulursa program açılıyor mu? Açılmıyorsa düzeltilmez, raporda bulgu olarak sorulur.
+
+## YANITLAR (ana oturum doldurur)
+_(kullanıcı yanıtı bekleniyor)_
 
 ## Bitti ölçüsü
 `test/whatsapp-yenileme-258.test.mjs` ve `test/kapi-wa-yenile-258.test.mjs` planda sayılan bütün hücrelerle; whatsapp-w7-bagla-248'e dört hücre. Sahte Meta dolmuş anahtarı ve başka uygulamanınkini reddeder (ders 61). Planın "Komşular" listesi yeşil. Ekran görüntüsü: Bağlantı Süresi'nin üç hâli (yenilenir, deneme düştü, son 7 gün).

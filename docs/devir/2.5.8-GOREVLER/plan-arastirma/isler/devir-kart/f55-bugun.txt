@@ -1,0 +1,10 @@
+tohum 1 bağlı 28 bağsız 5 red 8
+DEVİR GEÇTİ, fark 0
+tohum 2 bağlı 30 bağsız 4 red 5
+DEVİR GEÇTİ, fark 0
+tohum 3 bağlı 26 bağsız 7 red 6
+DEVİR GEÇTİ, fark 0
+tohum 4 bağlı 33 bağsız 3 red 6
+DEVİR GEÇTİ, fark 0
+tohum 5 bağlı 34 bağsız 5 red 2
+DEVİR GEÇTİ, fark 0

@@ -1,0 +1,18 @@
+ekran (planId gönderilmez): 200 
+   önce A Kalan 300 B Kalan 200 bakiye 500/0 çekin kartı var
+   sonra A Kalan 300 B Kalan 200 bakiye 500/0 çekin kartı var; 15 Aralık gecikmiş 100
+çözüm (planId boş): 200 
+   önce A Kalan 300 B Kalan 200 bakiye 500/0 çekin kartı var
+   sonra A Kalan 200 B Kalan 300 bakiye 500/0 çekin kartı yok; 15 Aralık gecikmiş 0
+başka cari, planId gönderilmez: 400 Seçilen taksit kartı bu cariye ait değil.
+   önce A Kalan 300 B Kalan 200 bakiye 500/0 çekin kartı var
+   sonra A Kalan 300 B Kalan 200 bakiye 500/0 çekin kartı var; 15 Aralık gecikmiş 100
+başka cari, planId boş: 200 
+   önce A Kalan 300 B Kalan 200 bakiye 500/0 çekin kartı var
+   sonra A Kalan 300 B Kalan 300 bakiye 600/-100 çekin kartı yok; 15 Aralık gecikmiş 100
+fatura seçildi, planId gönderilmez: 400 Taksit kartına sayılan evrak faturaya bağlanmaz; Taksite Say'ı ya da Kapatılacak Fatura'yı seçin.
+   önce A Kalan 300 B Kalan 200 bakiye 600/0 çekin kartı var
+   sonra A Kalan 300 B Kalan 200 bakiye 600/0 çekin kartı var; 15 Aralık gecikmiş 200
+fatura seçildi, planId boş: 200 
+   önce A Kalan 300 B Kalan 200 bakiye 600/0 çekin kartı var
+   sonra A Kalan 300 B Kalan 300 bakiye 600/0 çekin kartı yok; 15 Aralık gecikmiş 100

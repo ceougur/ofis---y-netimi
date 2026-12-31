@@ -1,0 +1,24 @@
+--- a/server/lib/devir/plan.mjs
++++ b/server/lib/devir/plan.mjs
+@@ -586,6 +586,21 @@
+       row.credit -= minor;
+     }
+   }
++  // Şüpheliye alma / çıkarma cari ekstresinde satır değildir: özet satırlar onu saymaz (açık şüpheli tutar kendi satırındadır), 128'e yazılan tahsilat ve Değersiz sayılır. K bakiyeleri değişmez.
++  for (const entry of entries) {
++    const id = String(entry.id);
++    const moved = id.startsWith("doubtful-take:");
++    if (id.startsWith("doubtful-release:")) continue;
++    for (const line of entry.lines || []) {
++      if (!line.party || (moved ? !CH_ACCOUNTS.has(line.account) : line.account !== "128")) continue;
++      const info = parties.get(line.party);
++      const row = chByParty.get(line.party)?.get(CH_OF_TYPE[info?.type] || "120");
++      if (!row) continue;
++      const minor = moved ? Number(line.credit) || 0 : -(Number(line.credit) || 0);
++      row.debit -= minor;
++      row.credit -= minor;
++    }
++  }
+   const accounts = [];
+   const netByParty = new Map();
+   const allParties = [...new Set([...parties.keys(), ...chByParty.keys(), ...(facts.obligations ? facts.obligations.keys() : [])])].sort(cmp);

@@ -1,0 +1,23 @@
+== tahsilat şüpheli true
+   Kapatılacak Fatura listesi: [{"id":"invoice-3346f245-a636-4aa8-8c2f-22a5aa40d691","no":"FIS2026000000001","kalan":0}]
+   tahsilat tahsilat faturaya bağlı 200 {"id":"account-4126ff53-9524-41af-ab83-8735c36463b7","refNo":"1","type":"customer","name":"Cari A","phone":"","email":"","address":"","registeredOn":"
+  devirsiz 2027-01-20 bakiye 700 gec 0 şüph 300 kart {"satirlar":["20000→10000","0→30000","0→30000"],"kendi":[30000,30000,30000],"kalan":70000,"toplam":90000} yaş [["Cari A","10","600,00 TL","100,00 TL","0,00 TL","0,00 TL","0,00 TL","","300,00 TL","100,00 TL","700,00 TL"]] açıkF []
+  devirsiz 2027-02-20 bakiye 700 gec 100 şüph 300 kart {"satirlar":["20000→10000","0→30000","0→30000"],"kendi":[30000,30000,30000],"kalan":70000,"toplam":90000} yaş [["Cari A","41","300,00 TL","300,00 TL","100,00 TL","0,00 TL","0,00 TL","","300,00 TL","400,00 TL","700,00 TL"]] açıkF []
+   120/128 40000 30000
+   Kapatılacak Fatura listesi: [{"id":"invoice-4993cf6a-f477-4426-b3ce-1add0c7acce3","no":"FIS2026000000001","kalan":0}]
+   tahsilat tahsilat faturaya bağlı 200 {"id":"account-e6240f1c-78bc-471e-9a06-f454c1b0a9f9","refNo":"1","type":"customer","name":"Cari A","phone":"","email":"","address":"","registeredOn":"
+  DEVİRLİ  2027-01-20 bakiye 700 gec 0 şüph 300 kart {"satirlar":["20000→10000","0→30000","0→30000"],"kendi":[30000,30000,30000],"kalan":70000,"toplam":90000} yaş [["Cari A","10","600,00 TL","100,00 TL","0,00 TL","0,00 TL","0,00 TL","","300,00 TL","100,00 TL","700,00 TL"]] açıkF []
+  DEVİRLİ  2027-02-20 bakiye 700 gec 100 şüph 300 kart {"satirlar":["20000→10000","0→30000","0→30000"],"kendi":[30000,30000,30000],"kalan":70000,"toplam":90000} yaş [["Cari A","41","300,00 TL","300,00 TL","100,00 TL","0,00 TL","0,00 TL","","300,00 TL","400,00 TL","700,00 TL"]] açıkF []
+   120/128 40000 30000
+== cek şüpheli true
+   Kapatılacak Fatura listesi: [{"id":"invoice-ff3fec86-95c1-497a-bbad-2200a5f9cbd6","no":"FIS2026000000001","kalan":0}]
+   tahsilat cek faturaya bağlı 200 {"id":"cheque-0cdacde5-3a1a-4a19-84d7-a7f8106b481a","direction":"in","instrument":"cheque","serialNo":"M1","bank":"Ziraat","drawer":"","accountId":"ac
+  devirsiz 2027-01-20 bakiye 700 gec 0 şüph 300 kart {"satirlar":["20000→10000","0→30000","0→30000"],"kendi":[30000,30000,30000],"kalan":70000,"toplam":90000} yaş [["Cari A","10","800,00 TL","100,00 TL","0,00 TL","0,00 TL","0,00 TL","","300,00 TL","100,00 TL","900,00 TL"]] açıkF []
+  devirsiz 2027-02-20 bakiye 700 gec 100 şüph 300 kart {"satirlar":["20000→10000","0→30000","0→30000"],"kendi":[30000,30000,30000],"kalan":70000,"toplam":90000} yaş [["Cari A","41","500,00 TL","300,00 TL","100,00 TL","0,00 TL","0,00 TL","","300,00 TL","400,00 TL","900,00 TL"]] açıkF []
+   120/128 40000 30000
+   Kapatılacak Fatura listesi: [{"id":"invoice-ce2cef30-2313-4750-b1cd-e13e9c6473d2","no":"FIS2026000000001","kalan":0}]
+   tahsilat cek faturaya bağlı 200 {"id":"cheque-811e4d6b-92b9-4afd-94b0-5bddecd3d4d6","direction":"in","instrument":"cheque","serialNo":"M1","bank":"Ziraat","drawer":"","accountId":"ac
+  devirli true DURDU devir 2026-12-31: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı. İlk 2 fark: Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari A” carisi: beklenen borç yönünde 400,00 TL, bulunan borç yönünde 600,00 TL; Yeni yılda 128 Şüpheli Ticari Alacaklar — “Cari A” carisi: beklenen borç yönünde 300,00 TL, bulunan borç yönünde 100,00 TL.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu a
+
+'stopped' !== 'done'
+

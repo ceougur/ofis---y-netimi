@@ -1,0 +1,22 @@
+diff --git a/server/routes/invoices.mjs b/server/routes/invoices.mjs
+index 0879ae5..0c5072c 100644
+--- a/server/routes/invoices.mjs
++++ b/server/routes/invoices.mjs
+@@ -3655,8 +3655,16 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+   function undoReturnCuts(user, returnRow, touched, note, { ownWithoutRecord = true } = {}) {
+     restoreCuts(user, { id: returnRow.id }, touched, note);
+     const original = store.get("SELECT id, plan_id AS planId, payment_json AS paymentJson FROM invoices WHERE id = ?", returnRow.originalId);
+-    if (!original?.planId) return;
+     const ownItems = parseJson(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", returnRow.id)?.j, {}).ownCutItems;
++    if (!original && ownItems && typeof ownItems === "object") {
++      // 2.5.8 ET-05: devirden ONCE yazilmis iadenin asil faturasi arsivde
++      for (const [planId, items] of Object.entries(ownItems)) {
++        const cut = Array.isArray(items) ? roundMoney(items.reduce((sum, item) => sum + (Number(item?.take) || 0), 0)) : 0;
++        const total = Number(store.get("SELECT total FROM plans WHERE id = ? AND deleted_at IS NULL", planId)?.total);
++        if (cut > 0.005 && Number.isFinite(total) && plans()?.growForInvoice?.(user, planId, cut, roundMoney(total + cut), note, { items })) touched.plans.add(planId);
++      }
++    }
++    if (!original?.planId) return;
+     const restore = ownItems && Array.isArray(ownItems[original.planId]) ? ownItems[original.planId] : null;
+     if (restore || ownWithoutRecord) ownCard(user, original, touched, note, { restore });
+   }

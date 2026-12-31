@@ -1,21 +1,28 @@
-# 2.5.8 / KART — taksit kartı: Kalan, silip geri yükleme, plan değişince uyarı, pazarlık indirimi (1, 2, 13/2-p3.184, 9, 10, 21 + ET-06, ET-14, ET-16, ET-17, ET-28)
+# 2.5.8 / KART — taksit kartı: Kalan, silip geri yükleme, plan değişince uyarı, borcun günü, pazarlık indirimi (1, 2, 13/2-p3.184, 9, 10, 21, ET-14, ET-16, ET-17, ET-28)
 
 Ad: `kart` · Dal: `ajan-258-kart` · Taban: ana oturumun verdiği commit (ürün kodu v2.5.7). Önce `docs/devir/2.5.8-GOREVLER/ORTAK-KOD.md` okunur. PARA ÇEKİRDEĞİ. GÖÇ YOK.
-Bu iş İKİ PARÇADIR ve iki ayrı ajanla yapılır (ders 46: tur başına temiz ajan): parça A ilk dalgada, parça B ondan sonra yeni ajanla.
+Bu iş ÜÇ PARÇADIR, her parça yeni ajanla (ders 46): A ilk dalgada, B ve C sırayla ondan sonra.
 
 ## PARÇA A (ilk dalga; soru beklemez) — sıra SABİT, her adım ayrı commit
 Planlar: `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/kart-sayi/plan.md` (1 ve 2) · `…/isler/sinirlar/plan.md` (13/2-p3.184) · `…/isler/kart-ekran/plan.md` (10).
 1. **1**: iki kartı da kısmen bölünmüş müşteride kartların Kalan'ı (toplam bakiyeyi aşmaz, 1.000 olması gereken 700 görünmez).
-2. **1-İ ve 1-K** (soru; 1 ile AYNI turda, yanıtı "YANITLAR"da yazılıysa): stoktan iade bir kartı bitirince artanın iki kez düşmesi · karttan alınan paranın iki kartta birden sayılması. 1-İ'ye hayır denirse `deneme-soru-I-B.patch` hâli.
+2. **1-İ ve 1-K** (1-İ → S-258-14, 1-K → S-258-10; 1 ile AYNI turda): stoktan iade bir kartı bitirince artanın iki kez düşmesi · karttan alınan paranın iki kartta birden sayılması. 1-İ'ye hayır denirse `deneme-soru-I-B.patch` hâli.
+   DİKKAT (rastgele denetim, tohum 201): 1'in düzeltmesi 1-K'nin A'sı OLMADAN, karttan tahsilatlı bir müşteride (201/47) bugün tutan Kalan toplamını bozuyor; A ile bozulan 0. 1-K'ye A denmezse o müşteri önce açıklanır, bozulan 0 olmadan birleşmez (ders 64).
    2. iş ÇIKTI (2.5.7'de düzelmiş): yalnız M1–M7 hücreleri yeni teste girer.
 3. **13/2-p3.184**: kart açıldığı gün indirim yazılmışsa borç silinince kart da küçülür (`server/routes/plans.mjs` debtCovers).
 4. **10**: faturada plan değişince elle verilen vade ve notun silineceğini pencere söyler (davranış değişmez).
 
-## PARÇA B (yanıtlardan ve A birleştikten sonra, yeni ajan) — sıra SABİT
-Planlar: `…/isler/kart-ekran/plan.md` (9) · `…/isler/indirim/plan.md` (21) · `…/isler/kart-ek/plan.md` (ET-06, 14, 16, 17, 28).
-5. **9** (soru): silinen kart geri gelir. 1'den ÖNCE yapılmaz: Kalan zaten bakiyeyi aşan iki kartta toplam denetimi haksız reddeder.
-6. **ET-06, ET-14, ET-28, ET-16, ET-17** (soru): yanıtı "YANITLAR"da yazılı olanlar.
-7. **21** (soru, S-258-5'in biçimi): taksitte pazarlık indirimi. En son yapılır; borç sırasının girdisine dokunur.
+## PARÇA B (A birleştikten sonra, yeni ajan) — sıra SABİT; hepsi soru, yanıtı "YANITLAR"da yazılı olan yapılır
+Planlar: `…/isler/kart-ekran/plan.md` (9) · `…/isler/kart-ek/plan.md` (ET-14, 16, 17, 28) · `…/isler/indirim/plan.md` (21).
+5. **9** (S-258-12): silinen kart geri gelir. 1'den ÖNCE yapılmaz: Kalan zaten bakiyeyi aşan iki kartta toplam denetimi haksız reddeder.
+6. **ET-14** (S-258-14): geri yüklenen borç, araya giren iadeyi hiç silinmemiş gibi böler (taramadaki yön tersti: bugün 160, doğrusu 100). 1 birleştikten sonra iki kalan fark (bölünmemiş kısımlı kart) yeniden koşulur.
+7. **ET-28** (S-258-14): çekte Taksite Say "Hayır" bağı kaldırır; aynı kökten iki 400 hatası (cari değiştirme, Kapatılacak Fatura seçme) da kapanır (`client/assets/hof-cheques.js`). Kalıcı ekran testi AKAN saatle.
+8. **ET-16** (S-258-8): Yeni Borç kartının tarihi bugün, adı "Borç Tarihi"; Mevcut Borç'ta carinin tarihi aynen. Tek kart, Toplu Taksitlendir ve Excel yolu birlikte. Beklentisi değişen: duzeltmeler-212, senaryo-212 (2.0.12).
+9. **21** (S-258-7; S-258-5'in biçimi): taksitte pazarlık indirimi. Borç sırasının girdisine dokunur.
+
+## PARÇA C (B birleştikten sonra, ayrı tur) — **ET-17** (S-258-9): Mahsup Et ilk taksitten düşsün
+Para kuralı, kâhin bakımı ister. Önce elle beklenen tablo (dört yol × üç gün; eşit olmayan taksit, 250'lik alış), devredilmiş ve eski mahsuplu dosyadaki etkisi okunur; tutmazsa DÖNGÜ FRENİ.
+ET-06 bu ajanda DEĞİL: DEVİR'in ikinci parçasında (kök neden kilit + devir, `routes/invoices.mjs` ve `lib/devir/history.mjs`).
 
 ## YANITLAR (ana oturum doldurur)
 _(kullanıcı yanıtı bekleniyor)_

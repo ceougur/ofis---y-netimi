@@ -1,0 +1,17 @@
+  tek kart, ekranın bugünkü hali (kayıt günü): defter 2026-01-10 +6.000 Kart · 3 taksit · kart 2026-01-10 · bakiye 6.000 gecikmiş 0
+  Gelir Tablosu Ocak: ["","Brüt Satışlar","0,00 TL","6.000,00 TL"]
+  Gelir Tablosu Kasım: undefined
+  tek kart, tarih gönderilmez: defter 2026-01-10 +6.000 Kart · 3 taksit · kart 2026-01-10 · bakiye 6.000 gecikmiş 0
+  Mevcut Borç (borç 05.11): defter 2026-01-10 -0 Kart · 3 taksit · 6.000, | 2026-11-05 +6.000 debt · kart 2026-01-10 · bakiye 6.000 gecikmiş 0
+  toplu, herkese aynı tutar: defter 2026-01-10 +9.000 Toplu A · 3 taksit · kart 2026-01-10 · bakiye 9.000 gecikmiş 0
+  toplu, mevcut borç: defter 2026-01-10 -0 Toplu B · 3 taksit · 900 | 2026-11-05 +900 debt · kart 2026-01-10 · bakiye 900 gecikmiş 0
+  Excel, tarih kolonu yok, mevcut cari: defter 2026-01-10 +6.000 Excel Kişi · 3 taksit · kart 2026-01-10 · bakiye 6.000 gecikmiş 0
+  taksitli fatura: defter 2026-11-05 +900 Satış Faturası FIS202600 | 2026-11-05 -0 Fatura · 3 taksit · 900, · kart 2026-11-05 · bakiye 900 gecikmiş 0
+  stoktan taksitli satış: defter 2026-01-10 -0 Stok · 2 taksit · 200,00 | 2026-11-05 +200 Stok satışı: Kablo 20 Ad · kart 2026-01-10 · bakiye 200 gecikmiş 0
+  tek kart bugünle, ilk vade 01.10 (geçmiş): RET 400 İlk Vade (01.10.2026) işlem tarihinden (05.11.2026) önce olamaz.
+  5 Ocak 2027, kilit yok, tek kart: defter 2026-01-10 +6.000 Kart · 3 taksit · kart 2026-01-10 · bakiye 6.000 gecikmiş 0
+  Gelir Tablosu 2027: ["","Brüt Satışlar","35.000,00 TL","0,00 TL"]
+  Gelir Tablosu 2026: ["","Brüt Satışlar","0,00 TL","35.000,00 TL"]
+  yıl kilitliyken tek kart: RET 409 Kartın Kayıt Tarihi 10.01.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.01.2027 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 09.01.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 31.12.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.
+  yıl kilitliyken toplu: RET 409 Kartın Kayıt Tarihi 10.01.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.01.2027 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 09.01.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 31.12.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.
+  kilit sonrası: defter  · kart  · bakiye 0 gecikmiş 0

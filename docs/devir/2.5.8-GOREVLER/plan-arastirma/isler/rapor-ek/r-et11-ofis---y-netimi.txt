@@ -1,0 +1,7 @@
+aynı gider, KDV'li 1.200, 3 gün sonra          → uyarı yok
+ödeme KDV'siz tutarla yazılmış (net 1.200)     → uyarı yok
+başka ayın faturası 1.340 net                  → uyarı yok
+aynı tutar, 60 gün sonra                       → uyarı yok
+başka cari, aynı tutar                         → uyarı yok
+uyarıya bakılmadan kaydedilince: elektrik gideri 2.200,00 TL bakiye -1200
+ödemede kutu kaldırıldı 404 {"ok":false,"error":"Endpoint bulunamadı."} → elektrik gideri 2.200,00 TL bakiye -1200

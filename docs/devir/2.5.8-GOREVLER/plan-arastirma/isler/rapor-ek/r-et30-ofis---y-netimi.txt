@@ -1,0 +1,3 @@
+tek sayfa, Nil: note:Nil ile görüşüldü | phone:05001112233 | lien:Nil araç haczi
+Mehmet Başka'nın kartı: note:Nil ile görüşüldü | phone:05001112233 | lien:Nil araç haczi | note:Mehmet ile görüşüldü | phone:05001114455 | lien:Mehmet araç haczi
+Nil Er'in kartı: note:Nil ile görüşüldü | phone:05001112233 | lien:Nil araç haczi | note:Mehmet ile görüşüldü | phone:05001114455 | lien:Mehmet araç haczi

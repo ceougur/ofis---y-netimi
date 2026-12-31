@@ -1,0 +1,16 @@
++49 1512 3456789           WhatsApp: 4915123456789                                    Kime kutusu: 4915123456789    kart düğmesi: 4915123456789 | Veri Sağlığı: GEÇERSİZ
++49 1512 3456789 (2)       WhatsApp: 49151234567892                                   Kime kutusu: 49151234567892   kart düğmesi: 49151234567892 | Veri Sağlığı: GEÇERSİZ
++49 1512 3456789-12        WhatsApp: 491512345678912                                  Kime kutusu: 491512345678912  kart düğmesi: 491512345678912 | Veri Sağlığı: GEÇERSİZ
++49 1512 34567-89          WhatsApp: 4915123456789                                    Kime kutusu: 4915123456789    kart düğmesi: 4915123456789 | Veri Sağlığı: GEÇERSİZ
++33 6 12-34-56-78          WhatsApp: 33612345678                                      Kime kutusu: 33612345678      kart düğmesi: 33612345678 | Veri Sağlığı: GEÇERSİZ
++49 1512 3456789 (iş)      WhatsApp: 4915123456789                                    Kime kutusu: 4915123456789    kart düğmesi: 4915123456789 | Veri Sağlığı: GEÇERSİZ
++44 (0)7500 123456         WhatsApp: 447500123456                                     Kime kutusu: 447500123456     kart düğmesi: 447500123456 | Veri Sağlığı: GEÇERSİZ
+0500 111 22 33 (2)         WhatsApp: YOK (Numara eksik ya da fazla haneli)            Kime kutusu: YOK              kart düğmesi: 905001112233 | Veri Sağlığı: GEÇERSİZ
+0500 111 22 33             WhatsApp: 905001112233                                     Kime kutusu: 905001112233     kart düğmesi: 905001112233 | Veri Sağlığı: geçerli
++90 500 111 22 33          WhatsApp: 905001112233                                     Kime kutusu: 905001112233     kart düğmesi: 905001112233 | Veri Sağlığı: geçerli
++1 (505) 123-4567          WhatsApp: 15051234567                                      Kime kutusu: 15051234567      kart düğmesi: 15051234567 | Veri Sağlığı: GEÇERSİZ
++49 15                     WhatsApp: YOK (Numara biçimi tanınmadı)                    Kime kutusu: YOK              kart düğmesi: YOK | Veri Sağlığı: -
+0049 1512 3456789-12       WhatsApp: 491512345678912                                  Kime kutusu: 491512345678912  kart düğmesi: 905123456789 | Veri Sağlığı: GEÇERSİZ
++47 912 34 567-12          WhatsApp: 479123456712                                     Kime kutusu: 479123456712     kart düğmesi: 479123456712 | Veri Sağlığı: GEÇERSİZ
++49 1512 3456789 (0500 111 22 33) WhatsApp: YOK (Numara biçimi tanınmadı)                    Kime kutusu: YOK              kart düğmesi: 4915123456789,905001112233 | Veri Sağlığı: GEÇERSİZ
+0212 555 1122              WhatsApp: YOK (Sabit hat (WhatsApp cep numarası değil))    Kime kutusu: YOK              kart düğmesi: YOK | Veri Sağlığı: geçerli

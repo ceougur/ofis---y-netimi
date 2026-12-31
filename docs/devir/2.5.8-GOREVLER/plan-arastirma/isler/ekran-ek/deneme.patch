@@ -1,0 +1,560 @@
+diff -ruN /home/user/ofis---y-netimi/client/assets/hof-accounts.js kopya/client/assets/hof-accounts.js
+--- /home/user/ofis---y-netimi/client/assets/hof-accounts.js	2026-12-28 18:25:32.188473850 +0000
++++ kopya/client/assets/hof-accounts.js	2026-12-31 03:26:38.595101517 +0000
+@@ -1215,6 +1215,8 @@
+           if (view.id === fresh.id) applyAccount(fresh);
+           throw new Error("Bu cari siz düzenlerken başka biri tarafından değiştirildi; güncel hâli yüklendi. Değiştirdiğiniz alanlar formda duruyor; kontrol edip yeniden kaydedin.");
+         }
++        const hane = String(data.phone || "").replace(/\D/g, "").length;
++        if (hane && hane < 10 && data.phone !== (account?.phone || "")) HOF.toast(`Telefon ${hane} haneli, eksik olabilir. WhatsApp ile yazabilmek için alan koduyla 10 hane gerekir (05xx xxx xx xx).`, { type: "info", timeout: 9000 });
+         HOF.toast(options.savedMessage || (account ? "Cari güncellendi." : "Cari açıldı."), { type: "success", ...(options.savedMessage ? { timeout: 8000 } : {}) });
+         if (typeof options.onSaved === "function") {
+           HOF.emit("accounts-changed", { accountId: result.id });
+@@ -2327,8 +2329,7 @@
+         if (!Object.values(roles).includes("name")) throw new Error("Ad Soyad / Unvan kolonunu seçin.");
+         const typeMap = form ? typeChoices(form) : {};
+         const result = await HOF.importApi("/api/workspace/accounts/import", { method: "POST", body: { matrix, headerAt: preview.headerAt, roles, type: data.type, typeMap, mode: data.mode, groupName: data.groupName, openingSide: data.openingSide || "auto", fileName }, requestId });
+-        view.status = "all";
+-        view.mode = "list";
++        Object.assign(view, { status: "all", mode: "list", q: "", type: "", group: "", subgroup: "", balance: "all" });
+         if (!modal) open();
+         else {
+           renderList();
+diff -ruN /home/user/ofis---y-netimi/client/assets/hof-alerts.js kopya/client/assets/hof-alerts.js
+--- /home/user/ofis---y-netimi/client/assets/hof-alerts.js	2026-12-26 19:43:28.689835563 +0000
++++ kopya/client/assets/hof-alerts.js	2026-12-31 03:16:08.305236947 +0000
+@@ -232,7 +232,7 @@
+             : `${item.days} GÜN SONRA ${soonWord} VAR`,
+         title: who(item),
+         when: item.state === "overdue" ? `${Math.abs(item.days)} gün gecikti` : item.state === "month" ? "Bu ay" : item.state === "today" ? "Bugün" : item.days === 1 ? "Yarın" : `${item.days} gün kaldı`,
+-        text: `${item.caseNo && item.person ? `${item.caseNo} · ` : ""}${item.label}${item.note ? ` · ${item.note}` : ""} · ${item.kind === "month" ? item.dueText : `vade ${item.dueText}`} · ${amount}`,
++        text: `${item.caseNo && item.person ? `${item.caseNo} · ` : ""}${item.label}${item.note ? ` · ${item.note}` : ""} · ${item.kind === "month" ? item.dueText : `${/\(Ödeme Sözü\)$/.test(item.label || "") ? "söz günü" : "vade"} ${item.dueText}`} · ${amount}`,
+         caseKey: item.caseKey,
+         tab: item.tab,
+         planId: item.planId || "",
+diff -ruN /home/user/ofis---y-netimi/client/assets/hof-bank.js kopya/client/assets/hof-bank.js
+--- /home/user/ofis---y-netimi/client/assets/hof-bank.js	2026-12-28 18:25:32.192473850 +0000
++++ kopya/client/assets/hof-bank.js	2026-12-31 03:16:08.429020159 +0000
+@@ -2062,6 +2062,7 @@
+         if (kind === "transfer") {
+           Object.assign(body, { toAccountId: data.toAccountId, channel: data.channel || "" });
+           if (mode !== "plan" && String(data.valueDate || "").trim()) body.valueDate = data.valueDate;
++          else if (mode === "correct") body.valueDate = data.date; // boşaltılan valör = işlem tarihi
+           const fee = String(data.feeAmount || "").trim();
+           body.feeAmount = fee || "0";
+           if (fee) Object.assign(body, { feeTax: data.feeTax, feeType: data.feeType, ...(data.feeTax !== "none" && String(data.feeRate || "").trim() ? { feeRate: data.feeRate } : {}) });
+@@ -2074,6 +2075,12 @@
+             if (mode === "correct") return api(`/events/${encodeURIComponent(card.id)}/correct`, { method: "POST", body: payload, requestId });
+             return api(kind === "transfer" ? "/transfers" : "/vouchers", { method: "POST", body: payload, requestId });
+           };
++          if (mode === "create" && kind === "card_payment") {
++            const target = accounts.find(account => account.id === data.cardAccountId);
++            const debt = Math.max(0, -Number(target?.balanceMinor || 0));
++            const over = previewMinor(data.amount) - debt;
++            if (target && over > 0 && !(await HOF.confirm({ title: "Kart Borcundan Fazla Ödeme", message: `${accountOption(target).label} kartının borcu ${fmt(debt)}. Ödeme kaydedilirse ${fmt(over)} kartta alacak olarak kalır.`, confirmLabel: "Yine de Kaydet", cancelLabel: "Vazgeç" }))) return true;
++          }
+           const result = await withConfirms(send);
+           afterWrite();
+           if (mode === "plan") {
+@@ -2178,7 +2185,8 @@
+       if (select && kind !== lastType) {
+         const allowed = accounts.filter(account => mainKinds(kind, mode).includes(account.kind));
+         const current = select.value || accountId;
+-        const pick = allowed.find(account => account.id === current) || allowed.find(account => account.kind === "demand") || allowed[0];
++        const loanBank = LOAN_KINDS.has(kind) ? accounts.find(account => account.id === field("loanAccountId")?.value)?.bankName : "";
++        const pick = allowed.find(account => account.id === current && !loanBank) || allowed.find(account => loanBank && account.bankName === loanBank) || allowed.find(account => account.id === current) || allowed.find(account => account.kind === "demand") || allowed[0];
+         select.innerHTML = allowed.map(account => `<option value="${esc(account.id)}" ${account.id === pick?.id ? "selected" : ""}>${esc(accountOption(account).label)}</option>`).join("");
+         const gl = field("gl");
+         const options = kind === "other_in" ? meta.gl?.income || [] : kind === "other_out" ? meta.gl?.expense || [] : [];
+diff -ruN /home/user/ofis---y-netimi/client/assets/hof-boot.js kopya/client/assets/hof-boot.js
+--- /home/user/ofis---y-netimi/client/assets/hof-boot.js	2026-12-26 19:43:28.695355297 +0000
++++ kopya/client/assets/hof-boot.js	2026-12-31 03:16:08.329184380 +0000
+@@ -187,7 +187,7 @@
+       return HOF.toast(`Not silinmedi. ${degisti} Silecekseniz kaydı yeniden açıp son notu görerek silin.`, { type: "error" });
+     }
+     const both = await HOF.confirm({
+-      title: "Bu Kaydın Notu Değişti",
++      title: openRecord() === press.open ? "Bu Kaydın Notu Değişti" : "Kaydın Notu Değişti",
+       message: `${degisti} Sizin yazınız: “${kisa(press.text)}”. İkisi birlikte kaydedilsin mi? Vazgeçerseniz yazınız kaydedilmez${openRecord() === press.open ? ", kutuda durur" : ""}.`,
+       confirmLabel: "İkisini Birlikte Kaydet",
+     });
+@@ -196,17 +196,18 @@
+       return;
+     }
+     const filled = fillNoteBox(press, other);
+-    HOF.saveNote(caseKey, `${other}\n${press.text}`, other);
++    HOF.saveNote(caseKey, `${other}\n${press.text}`, other, press);
+     if (!filled) notePresses.get(caseKey).known = press.known; // kutuya konamayan not görülmüş sayılmaz: sonraki basış onu silmez, yine sorulur
+   }
+   // seen: kutunun açılıştaki yazısı (pakette hofB0). Gidemeyen basıştan sonra o yazı merkezde değildir: o basışın gördüğü not gönderilir (tarayıcıda duran not değil — onu eşitleme getirmiş,
+   // kullanıcı görmemiş olabilir).
+-  HOF.saveNote = (key, text, seen) => {
++  const plainNote = value => String(value ?? "").replace(/\r\n/g, "\n").trim(); // sunucu notu kırparak saklar
++  HOF.saveNote = (key, text, seen, sahip = null) => {
+     const caseKey = String(key);
+     const notes = parseNotes(localGet(NOTES_KEY));
+     const last = notePresses.get(caseKey);
+     const base = last?.failed && last.text === seen ? last.seen : seen;
+-    const press = { text, open: openRecord(), title: HOF.selectedCase?.()?.title || caseKey, seen: base, known: new Set([...(last?.known || []), base, text]), before: notes[caseKey], prior: last?.text === notes[caseKey] ? last : null, failed: false };
++    const press = { text, open: sahip?.open ?? openRecord(), title: sahip?.title ?? (HOF.selectedCase?.()?.title || caseKey), seen: base, known: new Set([...(last?.known || []), base, text]), before: notes[caseKey], prior: last?.text === notes[caseKey] ? last : null, failed: false };
+     localNote(caseKey, text); // tarayıcının deposu kapalıysa hata pakete döner ("Not kaydedilemedi")
+     notePresses.set(caseKey, press);
+     const send = from =>
+@@ -214,7 +215,7 @@
+         () => notePresses.get(caseKey) === press && HOF.toast("Görüşme notu kaydedildi; tüm bilgisayarlarda görünür.", { type: "success" }), // yanıt beklenirken yeniden basıldıysa sonucu son basış söyler
+         error => {
+           const other = error?.data?.code === "case-note-stale" ? error.data : null;
+-          if (other && press.known.has(other.note)) return send(other.note); // kendi gördüğü ya da yazdığı not (yoldaki önceki basışı düşmüş olabilir): başkasınınki ezilmiyor, sorulmaz
++          if (other && [...press.known].some(text => plainNote(text) === plainNote(other.note))) return send(other.note); // kendi gördüğü ya da yazdığı not (yoldaki önceki basışı düşmüş olabilir): başkasınınki ezilmiyor, sorulmaz
+           if (other) return notePresses.get(caseKey) === press ? mergeNote(caseKey, press, other) : void (press.failed = true);
+           press.failed = true;
+           if (notePresses.get(caseKey) === press) HOF.toast(`Not merkezi sunucuya kaydedilemedi: ${error.message}`, { type: "error", timeout: 6000 });
+diff -ruN /home/user/ofis---y-netimi/client/assets/hof-cheques.js kopya/client/assets/hof-cheques.js
+--- /home/user/ofis---y-netimi/client/assets/hof-cheques.js	2026-12-26 19:43:28.695355297 +0000
++++ kopya/client/assets/hof-cheques.js	2026-12-31 03:26:38.588846737 +0000
+@@ -180,7 +180,7 @@
+         <input type="search" data-filter="q" value="${esc(view.q)}" placeholder="No, banka, kişi, not ara…" aria-label="Ara">
+       </div>
+       ${data ? `<div class="hof-rep-table"><table class="hof-table hof-chq-table"><thead><tr><th>Vade</th><th>Evrak</th><th>No / Banka</th><th>Kimden / Kime</th><th>Durum</th><th class="num">Tutar</th></tr></thead><tbody>${rows || `<tr><td colspan="6" class="hof-empty">${view.status === "open" && !view.q ? "Portföyde evrak yok. “+ Çek / senet al” ile ekleyin." : "Bu süzgeçte evrak yok."}</td></tr>`}</tbody></table></div>
+-        <p class="hof-rep-note">${data.total.toLocaleString("tr-TR")} evrak · ${esc(money(data.listed.amount))}${data.hasMore ? ` · <button type="button" class="hof-link-button" data-act="more">Daha Fazla Göster</button>` : ""}</p>` : HOF.listPending(view.listError)}`, "[data-list-dates]", { pending: background });
++        <p class="hof-rep-note">${data.total.toLocaleString("tr-TR")} evrak · ${data.listed.in && data.listed.out ? `alınan ${esc(money(data.listed.in))} · verilen ${esc(money(data.listed.out))}` : esc(money(data.listed.amount))}${data.hasMore ? ` · <button type="button" class="hof-link-button" data-act="more">Daha Fazla Göster</button>` : ""}</p>` : HOF.listPending(view.listError)}`, "[data-list-dates]", { pending: background });
+   }
+ 
+   // ---------- Kart ----------
+@@ -302,9 +302,9 @@
+           if (direction !== "in" || !account?.id) return;
+           try {
+             const detail = await HOF.api(`/api/workspace/accounts/${encodeURIComponent(account.id)}`);
+-            const active = (detail.plans || []).filter(plan => plan.status === "active");
++            const active = (detail.plans || []).filter(plan => plan.status === "active" || (cheque?.planId && plan.id === cheque.planId));
+             if (!active.length) return;
+-            planSlot.innerHTML = HOF.fieldHtml({ name: "planId", label: "Taksite Say (isteğe bağlı)", type: "select", value: cheque?.planId || "", options: [{ value: "", label: "Hayır — carinin borcundan düş" }, ...active.map(plan => ({ value: plan.id, label: `${plan.name} · kalan ${money(plan.totals.remaining)}${plan.next ? ` · sıradaki ${HOF.formatDate(plan.next.dueDate)}` : ""}` }))], help: "Seçilen karttaki en eski açık taksitten başlayarak ödenmiş sayılır; çek karşılıksız çıkarsa taksit yeniden açılır." });
++            planSlot.innerHTML = HOF.fieldHtml({ name: "planId", label: "Taksite Say (isteğe bağlı)", type: "select", value: cheque?.planId || "", options: [{ value: "", label: "Hayır — carinin borcundan düş" }, ...active.map(plan => ({ value: plan.id, label: plan.status !== "active" ? `${plan.name} · Kapatılmış Kart` : `${plan.name} · kalan ${money(plan.totals.remaining)}${plan.next ? ` · sıradaki ${HOF.formatDate(plan.next.dueDate)}` : ""}` }))], help: "Seçilen karttaki en eski açık taksitten başlayarak ödenmiş sayılır; çek karşılıksız çıkarsa taksit yeniden açılır." });
+             planSlot.hidden = false;
+           } catch {
+             // taksit kartları okunamazsa seçim gösterilmez
+diff -ruN /home/user/ofis---y-netimi/client/assets/hof-core.js kopya/client/assets/hof-core.js
+--- /home/user/ofis---y-netimi/client/assets/hof-core.js	2026-12-25 11:27:48.228216461 +0000
++++ kopya/client/assets/hof-core.js	2026-12-31 03:16:08.310804600 +0000
+@@ -526,7 +526,7 @@
+       // (HOF.bank.withConfirms: hesabın adı ve bakiyesiyle, işlemin adıyla "Yine de İptal Et / Sil / Geri Yükle"). Burada yalnız Kasa sorulur.
+       if (error.data?.accountId) throw error;
+       // Yola göre başlık ve öneri (Nakit Kasa, Banka, Kredi Kartı). "Engelle" ayarında sunucu cash-blocked döner, sorulmaz.
+-      const where = { cash: ["Kasa Eksiye Düşecek", "Ödeme bankadan ya da başka bir kasadan yapıldıysa yolu değiştirin."], bank: ["Banka Bakiyesi Eksiye Düşecek", "Hesapta kredili mevduat varsa ya da tahsilat henüz girilmediyse kaydedebilirsiniz."], card: ["Kredi Kartı Bakiyesi Eksiye Düşecek", "İade tutarını ve ödeme yolunu kontrol edin."] }[error.data?.method] || ["Bakiye Eksiye Düşecek", ""];
++      const where = { cash: ["Kasa Eksiye Düşecek", "Ödeme bankadan ya da kredi kartıyla yapıldıysa ödeme yolunu değiştirin."], bank: ["Banka Bakiyesi Eksiye Düşecek", "Hesapta kredili mevduat varsa ya da tahsilat henüz girilmediyse kaydedebilirsiniz."], card: ["Kredi Kartı Bakiyesi Eksiye Düşecek", "İade tutarını ve ödeme yolunu kontrol edin."] }[error.data?.method] || ["Bakiye Eksiye Düşecek", ""];
+       // v2.0.26 (G7): silmede sunucu nedeni söyler ("… silinince Nakit Kasa'dan … düşer"); yol değiştirme önerisi silmeye uymaz.
+       // 2. gözden geçirme İ5: düzeltmede de sunucu nedeni söyler (explained: "… düzeltilince …"); öneri eklenmez.
+       const explained = removing || error.data?.explained === true;
+@@ -1728,6 +1728,7 @@
+           const select = event.target.closest?.("select[data-choice]");
+           if (select && select.value === OTHER_CHOICE) HOF.freeChoice(select);
+         });
++        form.addEventListener("input", () => (error.textContent = ""));
+         form.addEventListener("submit", async event => {
+           event.preventDefault();
+           error.textContent = "";
+diff -ruN /home/user/ofis---y-netimi/client/assets/hof-invoices.js kopya/client/assets/hof-invoices.js
+--- /home/user/ofis---y-netimi/client/assets/hof-invoices.js	2026-12-28 18:25:32.197643024 +0000
++++ kopya/client/assets/hof-invoices.js	2026-12-31 03:19:06.545030747 +0000
+@@ -728,7 +728,8 @@
+       calcError: "",
+       returnHits: null,
+       returnQuery: "",
+-      portfolio: null,
++      portfolio: modify?.payment?.endorse?.length ? (modify.cheques || []).filter(item => modify.payment.endorse.includes(item.id)) : null,
++      portfolioOwn: Boolean(modify?.payment?.endorse?.length), // Düzenle: belgenin kendi ciro çekleri; portföyün kalanı "Portföyden Ciro Et" ile gelir
+       busy: false,
+       modifyId: modify?.id || "",
+       // 2.5.5 G2: formun açıldığı andaki sürüm — arada başkası kaydettiyse sunucu reddeder (Kopyala ve yeni belgede yok).
+@@ -1450,7 +1451,7 @@
+       form.kind === "purchase" && chequeOk
+         ? form.portfolio
+           ? form.portfolio.length
+-            ? `<div class="hof-inv-endorse"><b>Portföyden Ciro Edilecek Çek / Senet</b>${form.portfolio.map(item => `<label class="hof-rep-check"><input type="checkbox" data-endorse="${esc(item.id)}" ${form.pay.endorse.includes(item.id) ? "checked" : ""}> ${esc(item.instrumentLabel || "Çek")} ${esc(item.serialNo || "")} · ${esc(item.party || item.accountName || "")} · vade ${esc(HOF.formatDate(item.dueDate))} · <b>${esc(money(item.amount))}</b></label>`).join("")}</div>`
++            ? `<div class="hof-inv-endorse"><b>Portföyden Ciro Edilecek Çek / Senet</b>${form.portfolio.map(item => `<label class="hof-rep-check"><input type="checkbox" data-endorse="${esc(item.id)}" ${form.pay.endorse.includes(item.id) ? "checked" : ""}> ${esc(item.instrumentLabel || "Çek")} ${esc(item.serialNo || "")} · ${item.party || item.accountName ? `${esc(item.party || item.accountName)} · ` : ""}vade ${esc(HOF.formatDate(item.dueDate))} · <b>${esc(money(item.amount))}</b></label>`).join("")}</div>`
+             : '<p class="hof-muted">Portföyde ciro edilebilecek evrak yok.</p>'
+           : ""
+         : "";
+@@ -1460,7 +1461,7 @@
+       <div class="hof-inv-pay-add">
+         ${payWays(form.kind).map(method => `<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="pay-add-cash" data-method="${esc(method)}">+ ${esc(methodLabel(method))}</button>`).join("")}
+         ${chequeOk ? `<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="pay-add-cheque">+ Çek / Senet</button>` : ""}
+-        ${form.kind === "purchase" && chequeOk && !form.portfolio ? '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="pay-endorse">Portföyden Ciro Et</button>' : ""}
++        ${form.kind === "purchase" && chequeOk && (!form.portfolio || form.portfolioOwn) ? '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="pay-endorse">Portföyden Ciro Et</button>' : ""}
+         <button type="button" class="hof-button hof-button-small" data-act="pay-rest" ${restOf(form) > 0.004 ? "" : "disabled"}>${esc(restVerb(form))}</button>
+       </div>
+       <div class="hof-inv-pay-choose" data-pay-choose hidden><span>Kalan <b data-pay-choose-amount>${esc(money(Math.max(0, restOf(form))))}</b> hangi yolla ${paySign() > 0 ? "tahsil edilsin" : "ödensin"}?</span>${payWays(form.kind).map(method => `<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="pay-rest-method" data-method="${esc(method)}">${esc(methodLabel(method))}</button>`).join("")}<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="pay-rest-cancel">Vazgeç</button></div>
+@@ -2530,7 +2531,8 @@
+     if (act === "pay-endorse") {
+       try {
+         const data = await HOF.api("/api/workspace/invoices/portfolio");
+-        form.portfolio = (data.cheques || []).filter(item => item.accountId !== form.account?.id);
++        form.portfolio = [...(form.portfolioOwn ? form.portfolio || [] : []), ...(data.cheques || []).filter(item => item.accountId !== form.account?.id)];
++        form.portfolioOwn = false;
+       } catch (error) {
+         HOF.toastError(error);
+         form.portfolio = [];
+@@ -2913,7 +2915,7 @@
+       <div class="hof-chq-actions" role="toolbar" aria-label="Belge işlemleri">
+         <span class="hof-plan-toolgroup">${office().outputButtons ? office().outputButtons(pdfUrl(doc), "card", `${doc.status === "draft" ? "Proforma" : kindLabel(doc.kind)} - PDF`) : `<a class="hof-button hof-button-small hof-button-ghost" href="${esc(pdfUrl(doc))}" target="_blank" rel="noopener">PDF</a>`}${phone && doc.status === "issued" ? `<button type="button" class="hof-button hof-button-small hof-button-ghost hof-whatsapp" data-act="whatsapp" data-wa="${esc(phone)}">WhatsApp</button>` : ""}${doc.status === "issued" && isOwn(doc.kind) ? `<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="email" data-mail="${esc(email)}" title="${email ? `${esc(email)} adresine e-posta penceresi açılır; PDF indirilir` : "Cari kartında e-posta adresi yok"}">E-Posta</button>` : ""}</span>
+         ${canPayDoc(doc) ? `<span class="hof-plan-toolgroup"><button type="button" class="hof-button hof-button-small" data-act="pay">${sideOf(doc.kind) === "sale" ? "+ Tahsilat Ekle" : "+ Ödeme Yap"}</button></span>` : ""}
+-        ${doc.canManage ? `<span class="hof-plan-toolgroup">${doc.canEdit ? '<button type="button" class="hof-button hof-button-small" data-act="edit">Düzenle ve Kaydet</button>' : ""}${doc.status === "issued" ? `<button type="button" class="hof-button hof-button-small" data-act="modify" ${doc.canModify ? "" : "disabled"} title="${esc(doc.modifyBlock || "Belgeyi düzeltip yeniden kaydedin; numara değişmez, stok, cari, Kasa ve taksit kayıtları yeni hale göre yazılır")}">Düzenle</button>` : ""}${!ret ? '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="copy" title="Aynı cari ve kalemlerle yeni belge">Kopyala</button>' : ""}${doc.canRepeat ? `<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="${doc.repeat ? "repeat-stop" : "repeat"}" title="${doc.repeat ? "Tekrar emrini durdur" : "Abonelik, kira, aidat: her dönem taslak hazırlanır"}">${doc.repeat ? "Tekrarı Durdur" : "Tekrarla"}</button>` : ""}${doc.status === "draft" || doc.status === "cancelled" || doc.status === "issued" ? `<button type="button" class="hof-button hof-button-small hof-button-danger-ghost" data-act="delete" ${doc.canDelete ? "" : "disabled"} title="${esc(doc.deleteBlock || (doc.status === "draft" ? "Taslağı Silinenler'e gönder" : "Bütün etkileri geri alınır, belge Silinenler'e gider"))}">Sil</button>` : ""}${doc.status === "issued" ? `<button type="button" class="hof-button hof-button-small hof-button-danger-ghost" data-act="cancel" ${doc.canCancel ? "" : "disabled"} title="${esc(doc.cancelBlock || "Bütün etkileri geri alınır; numara korunur")}">İptal Et</button>` : ""}${doc.canLocalCancel ? '<button type="button" class="hof-button hof-button-small hof-button-danger-ghost" data-act="local-cancel" title="Entegratöre ulaşılamıyorsa: belge yalnız programda iptal edilir (yetkili)">Yalnız Programda İptal Et</button>' : ""}</span>` : ""}
++        ${doc.canManage ? `<span class="hof-plan-toolgroup">${doc.canEdit ? '<button type="button" class="hof-button hof-button-small" data-act="edit">Düzenle ve Kaydet</button>' : ""}${doc.status === "issued" ? `<button type="button" class="hof-button hof-button-small" data-act="modify" ${doc.canModify ? "" : "disabled"} title="${esc(doc.modifyBlock || "Belgeyi düzeltip yeniden kaydedin; numara değişmez, stok, cari, Kasa ve taksit kayıtları yeni hale göre yazılır")}">Düzenle</button>` : ""}${!ret ? '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="copy" title="Aynı cari ve kalemlerle yeni belge">Kopyala</button>' : ""}${doc.canRepeat ? `<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="${doc.repeat ? "repeat-stop" : "repeat"}" title="${doc.repeat ? "Tekrar emrini durdur" : "Abonelik, kira, aidat: her dönem taslak hazırlanır"}">${doc.repeat ? "Tekrarı Durdur" : "Tekrarla"}</button>` : ""}${doc.status === "draft" || doc.status === "cancelled" || doc.status === "issued" ? `<button type="button" class="hof-button hof-button-small hof-button-danger-ghost" data-act="delete" ${doc.canDelete ? "" : "disabled"} title="${esc(doc.deleteBlock || (doc.status === "draft" ? "Taslağı Silinenler'e gönder" : "Bütün etkileri geri alınır, belge Silinenler'e gider"))}">Sil</button>` : ""}${doc.status === "issued" ? `<button type="button" class="hof-button hof-button-small hof-button-danger-ghost" data-act="cancel" ${doc.canCancel ? "" : "disabled"} title="${esc(doc.cancelBlock || "Bütün etkileri geri alınır; numara korunur, Ana Defter'e ters kayıt yazılır")}">İptal Et</button>` : ""}${doc.canLocalCancel ? '<button type="button" class="hof-button hof-button-small hof-button-danger-ghost" data-act="local-cancel" title="Entegratöre ulaşılamıyorsa: belge yalnız programda iptal edilir (yetkili)">Yalnız Programda İptal Et</button>' : ""}</span>` : ""}
+         ${eTools}
+       </div>
+       ${blocksHtml(doc)}
+@@ -3273,7 +3275,7 @@
+       ? `${count > 1 ? "Taslaklar" : "Taslak"} deftere işlenmemişti; Silinenler'e gider, oradan geri alınabilir.`
+       : status === "cancelled"
+         ? "Belge zaten iptal edilmişti (etkisiz); listeden kalkar, Silinenler'e gider."
+-        : "Bütün etkileri birlikte geri alınır (stok, cari borç/alacak, peşin tahsilat/ödeme ve Kasa, çek/senet, taksit kartı); belge Silinenler'e gider, geri yüklenirse “İptal Edildi” olarak etkisiz döner. Serinin son numarasıysa sayaç geri alınır; aradaysa numarada boşluk kalır.";
++        : "Bütün etkileri birlikte geri alınır (stok, cari borç/alacak, peşin tahsilat/ödeme ve Kasa, çek/senet, taksit kartı); belge Silinenler'e gider, geri yüklenirse “İptal Edildi” olarak etkisiz döner. Belgenin numarası kullanılmış sayılır, yeni belgeye verilmez; yalnız entegratöre hiç gitmemiş son e-Belge numarası yeniden kullanılır.";
+   function deleteForm(doc) {
+     HOF.formModal({
+       title: `${docTitle(doc)} Silinsin mi?`,
+@@ -3377,7 +3379,7 @@
+     HOF.formModal({
+       title: `${docs.length.toLocaleString("tr-TR")} Belge İptal Edilsin mi?`,
+       eyebrow: "TOPLU İPTAL",
+-      intro: "Her belgenin bütün etkileri birlikte geri alınır: stok, cari borç/alacak, peşin tahsilat/ödeme (Kasa), çek/senet ve taksit kartı. Numaralar korunur. İadesi olan, kilitli dönemdeki ya da çeki tahsil edilmiş belge iptal edilmez; nedeni bildirilir.",
++      intro: "Her belgenin bütün etkileri birlikte geri alınır: stok, cari borç/alacak, peşin tahsilat/ödeme (Kasa), çek/senet ve taksit kartı. Numaralar korunur; Ana Defter'de belgelerin kaydı kalır, iptal günüyle ters kayıt yazılır. İadesi olan, kilitli dönemdeki ya da çeki tahsil edilmiş belge iptal edilmez; nedeni bildirilir.",
+       fields: [{ name: "reason", label: "İptal Nedeni", maxlength: 300, placeholder: "ör. Yanlış cariye kaydedildi", autofocus: true }, ...(posCount ? [posOutcomeField(posCount)] : [])],
+       submitLabel: "Seçilenleri İptal Et",
+       onSubmit: async data => {
+diff -ruN /home/user/ofis---y-netimi/client/assets/hof-plans.js kopya/client/assets/hof-plans.js
+--- /home/user/ofis---y-netimi/client/assets/hof-plans.js	2026-12-28 18:25:32.201368693 +0000
++++ kopya/client/assets/hof-plans.js	2026-12-31 03:16:08.333020153 +0000
+@@ -253,7 +253,7 @@
+         }
+       }
+       list.innerHTML = hits.length
+-        ? hits.map(row => `<li role="option" data-key="${esc(row.__hofKey)}"><b>${esc(recordLabel(row))}</b><small>${esc(String(row.__sheet || "").trim())}</small></li>`).join("")
++        ? hits.map(row => `<li role="option" data-key="${esc(row.__hofKey)}"><b>${esc(recordLabel(row))}</b><small>${esc([String(row.__sheet || "").trim(), HOF.workspace?.extractPhones?.(Object.entries(row).filter(([name]) => !name.startsWith("__")).map(([, cell]) => cell).join(" · "))?.[0]].filter(Boolean).join(" · "))}</small></li>`).join("")
+         : '<li class="is-empty">Eşleşen kayıt yok</li>';
+       list.hidden = false;
+     };
+diff -ruN /home/user/ofis---y-netimi/client/assets/hof-stock.js kopya/client/assets/hof-stock.js
+--- /home/user/ofis---y-netimi/client/assets/hof-stock.js	2026-12-28 18:25:32.202247643 +0000
++++ kopya/client/assets/hof-stock.js	2026-12-31 03:16:53.729292302 +0000
+@@ -200,7 +200,7 @@
+   }
+ 
+   // ---------- Kart ----------
+-  const payText = move => (move.pay === "cash" ? (move.kind === "in" ? (move.reason === "return" ? "Kasa’dan iade edildi" : "Kasa’dan ödendi") : move.reason === "preturn" ? "Kasa’ya iade alındı" : "Kasa’ya tahsil edildi") : move.pay === "account" ? `Cari: ${move.accountName || "—"}` : "");
++  const payText = move => (move.pay === "cash" && (move.method || "cash") !== "cash" ? `${HOF.methodLabel(move.method, move.kind === "out" || move.reason === "return" ? "in" : "out")} ile ${move.kind === "in" ? (move.reason === "return" ? "iade edildi" : "ödendi") : move.reason === "preturn" ? "iade alındı" : "tahsil edildi"}` : move.pay === "cash" ? (move.kind === "in" ? (move.reason === "return" ? "Kasa’dan iade edildi" : "Kasa’dan ödendi") : move.reason === "preturn" ? "Kasa’ya iade alındı" : "Kasa’ya tahsil edildi") : move.pay === "account" ? `Cari: ${move.accountName || "—"}` : "");
+   function renderCard() {
+     const root = body();
+     const item = view.item;
+diff -ruN /home/user/ofis---y-netimi/client/assets/hof-table.js kopya/client/assets/hof-table.js
+--- /home/user/ofis---y-netimi/client/assets/hof-table.js	2026-12-28 18:25:32.202661958 +0000
++++ kopya/client/assets/hof-table.js	2026-12-31 03:16:08.311146494 +0000
+@@ -232,7 +232,7 @@
+       onSubmit: async (data, modal, opened) => {
+         // Değişmeyen değer düzeltme sayılmaz: yazılsaydı Excel / Sheets'ten sonra gelen yeni değer bu kayıtta görünmezdi.
+         if (data.value === opened.value) return;
+-        const body = { sourceName: HOF.sourceName(), caseKey: info.key, field: info.field, value: data.value, expectedVersion: current ? current.version : 0, previous: current ? current.value : info.value };
++        const body = { sourceName: HOF.sourceName(), caseKey: info.key, field: info.field, value: data.value, expectedVersion: current ? current.version : 0, ...(computed(formula) && !current ? {} : { previous: current ? current.value : info.value }) };
+         try {
+           await HOF.api("/api/workspace/overrides", { method: "POST", body });
+         } catch (error) {
+diff -ruN /home/user/ofis---y-netimi/server/app.mjs kopya/server/app.mjs
+--- /home/user/ofis---y-netimi/server/app.mjs	2026-12-28 18:25:32.206639393 +0000
++++ kopya/server/app.mjs	2026-12-31 03:26:38.601028764 +0000
+@@ -759,6 +759,7 @@
+     if (inMaintenance()) queueRecoverPending = true;
+     else recoverWhatsappQueue();
+     whatsapp.registry.set(companyId, context.whatsapp.connection.summary());
++    context.whatsapp.queue.recordError = error => errorLog.recordJob("WhatsApp gönderimi", error);
+     whatsapp.scheduler.register(companyId, context.whatsapp.queue);
+     undo.push(() => whatsapp.scheduler.unregister(companyId)); // yalnız bu örnek kaydettiyse (kayıttan hemen sonra)
+   }
+diff -ruN /home/user/ofis---y-netimi/server/lib/account-ledger.mjs kopya/server/lib/account-ledger.mjs
+--- /home/user/ofis---y-netimi/server/lib/account-ledger.mjs	2026-12-25 11:27:48.294373387 +0000
++++ kopya/server/lib/account-ledger.mjs	2026-12-31 03:16:53.738013218 +0000
+@@ -39,13 +39,15 @@
+   for (const entry of ledger.book({ from: okumaBasi, to })) {
+     if ((to && entry.date > to) || entry.date < okumaBasi) continue;
+     const once = from && entry.date < from;
++    // Karşı satırın carisi (Kasa / Banka satırında paranın kimden geldiği, kime gittiği): yalnız maddede tek cari varsa. Bakiye ve süzgeç satırın kendi carisinden.
++    const kisiler = once ? [] : [...new Set(entry.lines.map(line => line.party).filter(Boolean))];
+     for (const line of entry.lines) {
+       if (!hesapta(line) || (partySet && !partySet.has(line.party))) continue;
+       if (once) {
+         devredenMinor += line.debit - line.credit;
+         continue;
+       }
+-      satirlar.push({ id: entry.id, tarih: entry.date, islem: entry.source, aciklama: entry.text || "", account: line.account, sub: line.sub || "", party: line.party || "", borcMinor: line.debit, alacakMinor: line.credit, bakiyeMinor: 0 });
++      satirlar.push({ id: entry.id, tarih: entry.date, islem: entry.source, aciklama: entry.text || "", account: line.account, sub: line.sub || "", party: line.party || "", ...(!line.party && kisiler.length === 1 ? { maddeParty: kisiler[0] } : {}), borcMinor: line.debit, alacakMinor: line.credit, bakiyeMinor: 0 });
+       donem.borcMinor += line.debit;
+       donem.alacakMinor += line.credit;
+     }
+diff -ruN /home/user/ofis---y-netimi/server/lib/bank/accounts.mjs kopya/server/lib/bank/accounts.mjs
+--- /home/user/ofis---y-netimi/server/lib/bank/accounts.mjs	2026-12-28 18:25:32.209929363 +0000
++++ kopya/server/lib/bank/accounts.mjs	2026-12-31 03:16:08.301231019 +0000
+@@ -644,7 +644,7 @@
+     // pasife alınırsa para pasif hesaba sessizce geçerdi. Önce POS → Bekleyenleri Yeni Hesaba Taşı.
+     if (status !== "active") {
+       const waiting = store.get("SELECT COUNT(DISTINCT s.id) AS n FROM pos_items i JOIN pos_sales s ON s.id = i.sale_id WHERE i.status = 'pending' AND s.bank_account_id = ?", row.id);
+-      if (Number(waiting?.n) > 0) throw new HttpError(409, `${row.bank_name} · ${row.name} hesabına geçecek bekleyen POS tutarı var (${waiting.n} işlem); pasife alınamaz. Önce POS → Bekleyenleri Yeni Hesaba Taşı ile başka bir hesaba taşıyın.`, { code: "bank-pos-pending" });
++      if (Number(waiting?.n) > 0) throw new HttpError(409, `${row.bank_name} · ${row.name} hesabına geçecek bekleyen POS tutarı var (${waiting.n} işlem); pasife alınamaz. Önce Banka → POS'ta bu POS'un Düzenle'sinden Bağlı Banka Hesabı'nı değiştirin, sonra aynı satırda çıkan Bekleyenleri Yeni Hesaba Taşı'ya basın.`, { code: "bank-pos-pending" });
+     }
+     bank.post({
+       user, module: "bank", op: "update", prev: { status: row.status },
+diff -ruN /home/user/ofis---y-netimi/server/lib/whatsapp/scheduler.mjs kopya/server/lib/whatsapp/scheduler.mjs
+--- /home/user/ofis---y-netimi/server/lib/whatsapp/scheduler.mjs	2026-12-05 15:50:08.882151729 +0000
++++ kopya/server/lib/whatsapp/scheduler.mjs	2026-12-31 03:26:38.596098244 +0000
+@@ -73,6 +73,7 @@
+         result = await queue.step();
+       } catch (error) {
+         log.error?.(`WhatsApp işçisi (${key}) hata verdi`, error);
++        queue.recordError?.(error); // şirketin Hata Kaydı'na (Destek Dosyası)
+         result = { did: true };
+       }
+       if (result.did) {
+diff -ruN /home/user/ofis---y-netimi/server/routes/cheques.mjs kopya/server/routes/cheques.mjs
+--- /home/user/ofis---y-netimi/server/routes/cheques.mjs	2026-12-28 18:25:32.237139489 +0000
++++ kopya/server/routes/cheques.mjs	2026-12-31 03:17:39.689683473 +0000
+@@ -183,7 +183,7 @@
+     if (manage && !canEditCore) {
+       if (cheque.deposited) coreNote = depositNote;
+       else if (invoiceArchive) coreNote = archiveLockText(invoiceArchive, "yalnız vade, no, banka ve açıklama değiştirilebilir; tutar, cari ve tarih faturadan gelir, evrak silinemez");
+-      else if (cheque.invoiceId) coreNote = `Bu evrak ${cheque.invoiceNumber || "bir fatura"} ile kaydedildi; yalnız vade, no, banka ve açıklama değiştirilebilir. Tutar, cari ve tarih faturadan gelir; değiştirmek için faturayı iptal edin.`;
++      else if (cheque.invoiceId) coreNote = `Bu evrak ${cheque.invoiceNumber || "bir fatura"} ile kaydedildi; yalnız vade, no, banka ve açıklama değiştirilebilir. Tutar, cari ve tarih faturadan gelir; değiştirmek için faturayı açıp Düzenle'yi kullanın.`;
+       else if (history.length > 1)
+         coreNote = `İşlem görmüş evrakta yalnız vade, no, banka ve açıklama değiştirilebilir. Tutar, cari ve tarih için önce son işlemi geri alın.${
+           undoLocked ? ` Son işlem (${EVENT_LABELS[last.kind] || last.kind}, ${dayText(last.date)}) kapatılmış (kilitli) dönemde (${dayText(lock)} ve öncesi); geri almak için önce yönetici dönem kilidini açmalı.`
+@@ -274,7 +274,7 @@
+       created: (a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0),
+     }[sort];
+     out.sort(compare);
+-    const listed = out.reduce((acc, row) => ({ count: acc.count + 1, amount: roundMoney(acc.amount + row.amount) }), { count: 0, amount: 0 });
++    const listed = out.reduce((acc, row) => ({ ...acc, count: acc.count + 1, amount: roundMoney(acc.amount + row.amount), [row.direction]: roundMoney(acc[row.direction] + row.amount) }), { count: 0, amount: 0, in: 0, out: 0 });
+     // Doğrulama tur 2 (plan §3.14 "Portföyde ile Bankada Tahsilde ayrı"): özetin "Portföyde (alınan)"ı (in.open) tahsildeki evrakı içermez — pencere,
+     // PDF ve Çek / Senet Portföyü raporu aynı sayıyı gösterir; tahsildeki "deposited"ta. Vade kümeleri (gecikmiş, bugün, 7 gün) tahsildekini de sayar.
+     const summary = portfolioSummary(rows, day);
+@@ -339,7 +339,7 @@
+   // geri al, sil, düzenle): vazgeçilen kalan (689) kilitli günde değişirdi.
+   const CLOSED_CARD = "Bu evrakın sayıldığı taksit tahsilatı değiştirilemez (karşılıksız, geri alma, silme ve düzenleme kartı değiştirir).";
+   // first (2.5.5 S-255-12): Düzenle ile yeniden yazılan faturanın evrakında cari satırının ilk yazıldığı an ve yazan { at, by }.
+-  function applyEffects(user, cheque, planned, { first = null } = {}) {
++  function applyEffects(user, cheque, planned, { first = null, receipt = null } = {}) {
+     const done = [];
+     for (const effect of planned) {
+       if (effect.type === "account-entry") {
+@@ -358,7 +358,7 @@
+         if (!plan) throw new HttpError(409, "Çekin sayıldığı taksit kartı silinmiş. Çekte taksit kartını kaldırın.");
+         plans()?.assertCloseOpen?.(plan.id, CLOSED_CARD);
+         const id = newId("entry");
+-        const receiptNo = plans()?.receiptSeq ? plans().receiptSeq() : null;
++        const receiptNo = receipt ?? (plans()?.receiptSeq ? plans().receiptSeq() : null);
+         const itemId = effect.itemId && store.get("SELECT 1 AS found FROM plan_items WHERE id = ? AND plan_id = ?", effect.itemId, plan.id) ? effect.itemId : null;
+         // K8 (plan §3.10/3; yargıç 2.3.0 #1, 15.10.2026): çekle sayılan taksit tahsilatı da kartın kalanına bakar — ödenmiş kart 409 plan-paid,
+         // kalanı aşan 409 plan-overpay, ödenmiş taksit 409 installment-paid (routes/plans.mjs assertRoom ile aynı kodlar/metinler). Çek yolunda
+@@ -519,9 +519,10 @@
+   // Aynı seri numaralı (aynı yön, tür ve banka) kayıt varsa yanlışlıkla ikinci kez girilmesin.
+   function assertUnique(input, exceptId = "") {
+     if (!input.serialNo) return;
++    // Verilen çekte banka adı hesaptan gelir; hesabın adı değişmiş olabilir: aynı hesabın aynı no'lu çeki de aynı çektir.
+     const twin = store.get(
+-      "SELECT id FROM cheques WHERE deleted_at IS NULL AND serial_no = ? AND direction = ? AND instrument = ? AND bank = ? COLLATE NOCASE AND id <> ?",
+-      input.serialNo, input.direction, input.instrument, input.bank, exceptId,
++      "SELECT id FROM cheques WHERE deleted_at IS NULL AND serial_no = ? AND direction = ? AND instrument = ? AND (bank = ? COLLATE NOCASE OR (? <> '' AND instrument = 'cheque' AND bank_account_id = ?)) AND id <> ?",
++      input.serialNo, input.direction, input.instrument, input.bank, input.bankAccountId || "", input.bankAccountId || "", exceptId,
+     );
+     if (twin) throw new HttpError(409, `${INSTRUMENTS[input.instrument]} No ${input.serialNo}${input.bank ? ` (${input.bank})` : ""} zaten kayıtlı.`, { code: "cheque-duplicate", id: twin.id });
+   }
+@@ -646,7 +647,7 @@
+       if (coreChange || (body.dueDate !== undefined && text(body.dueDate) !== previous.dueDate)) collections.assertNotDeposited(previous, "tutarı, carisi, tarihi ve vadesi değiştirilemez");
+       const previousArchive = invoiceArchiveOf(previous);
+       if (coreChange && previousArchive) throw new HttpError(409, archiveLockText(previousArchive, "tutarı, carisi ve tarihi değiştirilemez"), { code: "invoice-linked", invoiceId: previous.invoiceId, archive: previousArchive });
+-      if (coreChange && previous.invoiceId) throw new HttpError(409, `Bu evrak ${previous.invoiceNumber || "bir fatura"} ile kaydedildi; tutarı, carisi ve tarihi faturadan gelir. Değiştirmek için faturayı iptal edin.`, { code: "invoice-linked", invoiceId: previous.invoiceId });
++      if (coreChange && previous.invoiceId) throw new HttpError(409, `Bu evrak ${previous.invoiceNumber || "bir fatura"} ile kaydedildi; tutarı, carisi ve tarihi faturadan gelir. Değiştirmek için faturayı açıp Düzenle'yi kullanın.`, { code: "invoice-linked", invoiceId: previous.invoiceId });
+       if (coreChange && history.length > 1) throw new HttpError(409, "Tahsil, ciro ya da ödeme yapılmış evrakın tutarı, carisi ve tarihi değiştirilemez. Önce son işlemi geri alın.");
+       // v2.0.26 (A6): kapanmış dönemdeki evrakın tutarı, carisi, kartı ve tarihi değişmez; yeni tarih de kilitli/ileri olamaz.
+       if (coreChange) period?.assertOpen(previous.issueDate, "Bu çek/senet");
+@@ -673,11 +674,12 @@
+       if (coreChange) {
+         // Tek olaylı (alındı/verildi) kayıt: eski defter etkileri geri alınır, yenileri yazılır (aynı işlem bloğunda).
+         const oldEffects = effectsOf(first);
++        const receipt = oldEffects.filter(effect => effect.table === "plan_entries" && effect.op === "insert").map(effect => store.get("SELECT receipt_no AS no FROM plan_entries WHERE id = ?", effect.id)?.no).find(Boolean) ?? null; // verilmiş makbuzun numarası değişmez
+         revertEffects(oldEffects, user);
+         const cheque = { ...previous, ...input };
+         const kind = initialEvent(previous.direction);
+         const posted = oldEffects.length > 0 || !first.note.startsWith("Açılış");
+-        const effects = posted ? applyEffects(user, cheque, plannedEffects(cheque, kind, { date: input.issueDate, note: noteFor(cheque, kind) })) : [];
++        const effects = posted ? applyEffects(user, cheque, plannedEffects(cheque, kind, { date: input.issueDate, note: noteFor(cheque, kind) }), { receipt }) : [];
+         // Faturayla kaydedilen evrakın bağı (cheques.invoice_id) faturanındır, değişmez; UX18 bağı (yalnız olay) yeni değeriyle.
+         store.run("UPDATE cheque_events SET date = ?, amount = ?, account_id = ?, effects_json = ?, invoice_id = ? WHERE id = ?", input.issueDate, input.amount, input.accountId, JSON.stringify(effects), previous.invoiceId || nextBond, first.id);
+         touched = { accountIds: [...touchedBy(oldEffects).accountIds, ...touchedBy(effects).accountIds], planIds: [...touchedBy(oldEffects).planIds, ...touchedBy(effects).planIds] };
+@@ -873,7 +875,7 @@
+       types: ["", "", "", "", "", "", "", "money"],
+       rows: rows.map(row => [dayText(row.dueDate), row.directionLabel, row.instrumentLabel, row.serialNo, row.bank, row.status === "endorsed" ? `${row.party} → ${row.endorseAccountName}` : row.party, row.statusLabel, tl(row.amount)]),
+       summary: [
+-        ["Listelenen", `${data.listed.count} · ${tl(data.listed.amount)}`],
++        ["Listelenen", `${data.listed.count} · ${data.listed.in && data.listed.out ? `alınan ${tl(data.listed.in)} · verilen ${tl(data.listed.out)}` : tl(data.listed.amount)}`],
+         ["Portföyde (alınan)", `${data.summary.in.open.count} · ${tl(data.summary.in.open.amount)}`],
+         ["Bankada Tahsilde", `${data.summary.deposited.count} · ${tl(data.summary.deposited.amount)}`],
+         ["Ödenecek (verilen)", `${data.summary.out.open.count} · ${tl(data.summary.out.open.amount)}`],
+diff -ruN /home/user/ofis---y-netimi/server/routes/companies.mjs kopya/server/routes/companies.mjs
+--- /home/user/ofis---y-netimi/server/routes/companies.mjs	2026-12-28 18:25:32.237139489 +0000
++++ kopya/server/routes/companies.mjs	2026-12-31 03:26:55.030594931 +0000
+@@ -256,7 +256,7 @@
+     const sum = key => (rows.some(row => row[key] !== null) ? roundMoney(rows.reduce((total, row) => total + (Number(row[key]) || 0), 0)) : null);
+     // POS sütunları yalnız seçilen şirketlerden birinde POS tanımlıysa (ANLIK DURUM'daki POS kutusu gibi) ve banka sütunlarını gören kullanıcıya.
+     const posShown = showBank && rows.some(row => row.posDefined);
+-    const headers = ["Şirket", "Nakit Kasa", K10_LABELS.realBank, ...(posShown ? [K10_LABELS.posPending, K10_LABELS.posBlocked] : []), K10_LABELS.debt, K10_LABELS.unassigned, "Cari Alacak", "Cari Borç", "Gecikmiş Borç", "Stok Değeri", "Açık Satış Faturası", "Açık Alış Faturası", "Bu Ay Satış", "Bu Ay Alış"];
++    const headers = ["Şirket", "Nakit Kasa", K10_LABELS.realBank, ...(posShown ? [K10_LABELS.posPending, K10_LABELS.posBlocked] : []), K10_LABELS.debt, K10_LABELS.unassigned, "Toplam Alacak (Çek / Senet Dahil)", "Toplam Borç (Çek / Senet Dahil)", "Gecikmiş Borç", "Stok Değeri", "Açık Satış Faturası", "Açık Alış Faturası", "Bu Ay Satış", "Bu Ay Alış"];
+     const keys = ["cash", "realBank", ...(posShown ? ["posNet", "posBlocked"] : []), "bankDebt", "bankUnassigned", "receivable", "payable", "overdue", "stock", "invoiceOpenSale", "invoiceOpenPurchase", "monthSale", "monthPurchase"];
+     const table = rows.map(row => [`${row.code} · ${row.name}`, ...keys.map(key => row[key])]);
+     const totals = ["TOPLAM", ...keys.map(sum)];
+@@ -279,7 +279,7 @@
+       headers: report.headers,
+       types: ["text", ...report.keys.map(() => "money")],
+       rows: [...report.table.map(row => row.map((cell, index) => (index ? moneyCell(cell) : cell))), report.totals.map((cell, index) => (index ? moneyCell(cell) : cell))],
+-      summary: [["Şirket", String(report.rows.length)], ["Toplam Nakit Kasa", tl(report.totals[1])], ...(report.bankVisible ? [[`Toplam ${K10_LABELS.realBank}`, tl(report.totals[2])]] : []), ["Toplam Cari Alacak", tl(report.totals[report.keys.indexOf("receivable") + 1])], ["Toplam Cari Borç", tl(report.totals[report.keys.indexOf("payable") + 1])]],
++      summary: [["Şirket", String(report.rows.length)], ["Toplam Nakit Kasa", tl(report.totals[1])], ...(report.bankVisible ? [[`Toplam ${K10_LABELS.realBank}`, tl(report.totals[2])]] : []), ["Toplam Alacak (Çek / Senet Dahil)", tl(report.totals[report.keys.indexOf("receivable") + 1])], ["Toplam Borç (Çek / Senet Dahil)", tl(report.totals[report.keys.indexOf("payable") + 1])]],
+       officeName: store.setting("office.name", ""),
+       userName: user.display_name || user.username || "",
+       brand: config.productName,
+diff -ruN /home/user/ofis---y-netimi/server/routes/invoices.mjs kopya/server/routes/invoices.mjs
+--- /home/user/ofis---y-netimi/server/routes/invoices.mjs	2026-12-28 18:25:32.240473853 +0000
++++ kopya/server/routes/invoices.mjs	2026-12-31 03:17:39.692661177 +0000
+@@ -1086,7 +1086,12 @@
+   // gelir ("Taksit Tahsilatı · N. taksit", N saklanan sıra — kuyruğun girdisi bayt bayt aynı kalır); GÖSTERİLEN metin görünen numarayla (lib/plan-item-no.mjs). Yalnız fatura
+   // penceresi (detay) — liste satırlarının kapatanları ekranda yazılmaz.
+   const PLAN_IN_LABEL = /^(Taksit Tahsilatı|Açılış \(devir\))( · \d+\. taksit)?$/;
+-  function numberedClosers(closers) {
++  function numberedClosers(closers, rowId = "") {
++    closers = (closers || []).map(item => {
++      if (item.mode !== "offset" || !String(item.id || "").startsWith("offset:")) return item;
++      const offset = store.get("SELECT invoice_id AS invoiceId, counter_type AS counterType, counter_id AS counterId FROM invoice_offsets WHERE id = ?", item.id.slice(7));
++      return offset?.counterType === "invoice" && offset.counterId === rowId ? { ...item, label: offsetLabel({ ...offset, counterId: offset.invoiceId }) } : item; // karşı belgenin kartında asıl belgenin adı
++    });
+     const ids = (closers || []).filter(item => String(item.id || "").startsWith("plan-entry:") && PLAN_IN_LABEL.test(item.label || "")).map(item => item.id.slice(11));
+     if (!ids.length) return closers;
+     const entries = new Map(store.all("SELECT id, plan_id AS planId, item_id AS itemId, opening FROM plan_entries WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify([...new Set(ids)])).map(entry => [entry.id, entry]));
+@@ -1404,6 +1409,7 @@
+       for (const item of keepCheques.values()) item.place = store.get("SELECT created_at AS at, created_by AS by FROM account_entries WHERE source = 'cheque' AND source_id = ? ORDER BY created_at, rowid LIMIT 1", item.id) || null;
+       // 2.5.5 S-255-12 = A ("Ödeme ilk faturada kalsın."): satırlar silinip yeniden yazılır; düzenlemeden ÖNCE durdukları yeri korusunlar diye ilk satırın anı ve yazanı taşınır. Faturanın kesim
+       // anı (issued_at) kullanılmaz: önceki sürümde düzenlenip sırası kaymış fatura kendiliğinden yer değiştirmesin. Cari değiştiyse cari satırları yeni caride sona yazılır, stok yerinde kalır.
++      const oldEndorsed = new Set(store.all("SELECT cheque_id AS id FROM cheque_events WHERE invoice_id = ? AND kind = 'endorse'", existing.id).map(item => item.id));
+       const firstMove = store.get("SELECT created_at AS at, created_by AS by FROM account_entries WHERE source = 'invoice' AND source_id = ? ORDER BY created_at, rowid LIMIT 1", existing.id) || null;
+       const first = doc.account.id === existing.accountId ? firstMove : null;
+       reverseEffects(user, existing, touched, { force, edit: true, keepPlanId: keepPlan?.id || "" });
+@@ -1419,7 +1425,7 @@
+       const recut = existing.kind === "sale_return" && (existing.originalId || doc.original?.archived) && !sameReturn;
+       if (recut) undoReturnCuts(user, existing, touched, `İade düzenlendi ${existing.number}`, { ownWithoutRecord: false });
+       const pre = recut ? originalStateOf(doc.original, existing.accountId) : null;
+-      const written = writeIssued(user, doc, payment, { id: existing.id, force, edit: existing, pre, keepEvents, keepers, keepPlan, oldCard, keepCheques, sameReturn, first, firstMove });
++      const written = writeIssued(user, doc, payment, { id: existing.id, force, edit: existing, pre, keepEvents, keepers, keepPlan, oldCard, keepCheques, sameReturn, first, firstMove, oldEndorsed });
+       // 2.5.0 İzleyen tur 2 — S241 = A (tasarım §20.1): Düzenle azalışlarının kaydı (payment_json.editCuts; kuyruk ve kapama defteri her kaydı faturaya gelen iade gibi okur — lib/cover-scope.mjs
+       // withEditCuts). writeIssued ödeme alanını formdan yeniden yazar: önceki kayıtlar taşınır (artışta en yeniden geriye azalır — artan tutar kartı büyütmez, faturanın vadesiyle ayrı
+       // açık durur: S242 = A); cari değişince ya da fatura taksitliye dönünce kayıtlar düşer (BİLİNEN SINIR §20.1). Yeni azalış kaydı kart payının azalışı ölçüldükten SONRA eklenir
+@@ -1594,7 +1600,7 @@
+     }
+     return {
+       ...shaped,
+-      closers: numberedClosers(returnInstallmentClosers(row, shaped.closers)),
++      closers: numberedClosers(returnInstallmentClosers(row, shaped.closers), row.id),
+       updatedAt: versionOfRow(row),
+       party: parseJson(row.partyJson, {}),
+       seller: parseJson(row.sellerJson, {}),
+@@ -3680,7 +3686,7 @@
+   }
+   // MM1: yazılan referans 16 karakter ama harf/rakam dışı (ör. "/") ise ayrıca söylenir.
+   const returnRefShape = doc => (doc.returnRef && doc.returnRef.length === 16 && !RETURN_REF.test(doc.returnRef) ? ["İade Edilen Belge No (e-Belge Referansı) yalnız harf (A–Z) ve rakam içermeli."] : []);
+-  function writeIssued(user, doc, payment, { id = null, force = {}, defer = false, edit = null, pre = undefined, keepEvents = null, keepers = null, keepPlan = null, oldCard = null, keepCheques = null, sameReturn = false, first = null, firstMove = null } = {}) {
++  function writeIssued(user, doc, payment, { id = null, force = {}, defer = false, edit = null, pre = undefined, keepEvents = null, keepers = null, keepPlan = null, oldCard = null, keepCheques = null, sameReturn = false, first = null, firstMove = null, oldEndorsed = null } = {}) {
+     const s = doc.settings;
+     const meta = doc.meta;
+     // "Kes, Sonra Gönder" (e-Belge): bütün etkiler şimdi işlenir; resmî numara entegratöre gönderilirken verilir.
+@@ -3904,7 +3910,7 @@
+       }
+       if (writtenCheques.length) cheques().invoiceCheques.assertDistinct(writtenCheques);
+       for (const item of payment.endorse) {
+-        const endorsed = cheques().invoiceCheques.endorse(user, item.id, { accountId: doc.account.id, date: doc.date, invoiceId, note: number, first });
++        const endorsed = cheques().invoiceCheques.endorse(user, item.id, { accountId: doc.account.id, date: doc.date, invoiceId, note: number, first: oldEndorsed?.has(item.id) ? first : null });
+         touched.cheques.chequeIds.push(endorsed.id);
+         for (const effect of endorsed.effects) if (effect.accountId) touched.accounts.add(effect.accountId);
+       }
+@@ -4309,8 +4315,16 @@
+   // Uyarılar (engellemez): VUK md. 231 — fatura, malın teslimi / hizmetin yapılmasından itibaren 7 gün içinde düzenlenir.
+   const DAY = 86_400_000;
+   const daysBetween = (from, to) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY);
+-  function docWarnings(doc) {
++  function docWarnings(doc, edited = null) {
+     const out = [];
++    // Mahsubu yapılmış ayın KDV'si değişiyorsa kaydetmeden önce söylenir (mahsup kendiliğinden değişmez).
++    const vatOf = (month, kind, vat) => (vatOffsetActive(month) && vat > 0.004 ? { month, kind, vat } : null);
++    const after = vatOf(vatMonthOf({ kind: doc.kind, vatPeriod: doc.vatPeriod || "", issueDate: doc.date }), doc.kind, c2(doc.money.vat));
++    const before = edited ? vatOf(vatMonthOf(edited), edited.kind, Number(edited.tryVat) || 0) : null;
++    if (JSON.stringify(after) !== JSON.stringify(before)) {
++      const months = [...new Set([before?.month, after?.month].filter(Boolean))].sort();
++      out.push(`${monthNames(months)} KDV mahsubu yapılmış. Kaydederseniz o ayın KDV'si değişir, yapılmış mahsup fişi eski tutarla kalır. Kayıttan sonra Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresine bakın; ay “Mahsuptan Sonra Değişti” görünüyorsa mahsubu geri alıp yeniden yapın.`);
++    }
+     if (!doc.meta.own) return out;
+     if (aliasMissing(doc)) out.push(`Alıcının e-Fatura posta kutusu (PK) seçilmemiş; belge gönderilemez. ${ALIAS_HINT}`);
+     if (doc.despatchDate && daysBetween(doc.despatchDate, doc.date) > 7) out.push(`İrsaliye (teslim) tarihinden ${daysBetween(doc.despatchDate, doc.date)} gün sonra kesiliyor; fatura teslimden itibaren 7 gün içinde düzenlenmeli (VUK 231).`);
+@@ -4605,7 +4619,7 @@
+       // 31f U5: sorunlardan biri kimliği bilinmeyen alıcının (11111111111) tutar sınırı mı — form "gerçek alıcı gerekir" ipucunu YALNIZ o zaman yazar;
+       // öbür eksiklerde (il, ad…) 11111111111'li caride de "Cariyi Düzenle" çıkar. Sınırın kendisi (ANONYMOUS_LIMIT) değişmez.
+       partyLimit: buyerIssues.some(issue => issue.limit),
+-      warnings: docWarnings(doc),
++      warnings: docWarnings(doc, edited ? invoiceRow(edited.id) : null),
+       sellerProblems: doc.profile === "KAGIT" || !doc.meta.own ? [] : sellerProblems(doc.profile, doc.settings),
+       dueDays: Number(doc.account.dueDays) || Number(doc.settings.defaults.dueDays) || 0,
+       nextNumber: doc.meta.own ? nextNumber(seriesFor(doc.kind, doc.profile, doc.settings), Number(doc.date.slice(0, 4)), doc.settings).number : "",
+diff -ruN /home/user/ofis---y-netimi/server/routes/report-center.mjs kopya/server/routes/report-center.mjs
+--- /home/user/ofis---y-netimi/server/routes/report-center.mjs	2026-12-28 18:25:32.244473853 +0000
++++ kopya/server/routes/report-center.mjs	2026-12-31 03:16:08.310140184 +0000
+@@ -2326,7 +2326,7 @@
+         const docRows = list.map(row =>
+           row.kind === "bad-debt"
+             ? [monthLabel(row.month), KIND[row.kind], "", String(row.count), "", money(roundMoney(row.minor / 100)), ""]
+-            : [monthLabel(row.month), KIND[row.kind] || row.kind, `%${row.rate}`, String(row.count), money(roundMoney(row.net)), money(roundMoney(row.vat)), money(roundMoney(row.withheld))],
++            : [monthLabel(row.month), KIND[row.kind] || row.kind, `%${row.rate}`, String(row.kind.startsWith("x-") ? -row.count : row.count), money(roundMoney(row.net)), money(roundMoney(row.vat)), money(roundMoney(row.withheld))],
+         );
+         const lira = minor => money(roundMoney(minor / 100));
+         const vatLine = (month, label, minor) => [month, label, "", "", "", lira(minor), ""];
+diff -ruN /home/user/ofis---y-netimi/server/routes/reports-defter.mjs kopya/server/routes/reports-defter.mjs
+--- /home/user/ofis---y-netimi/server/routes/reports-defter.mjs	2026-12-25 11:27:48.336907315 +0000
++++ kopya/server/routes/reports-defter.mjs	2026-12-31 03:16:08.383170931 +0000
+@@ -28,7 +28,7 @@
+ 
+ /** Satırlardaki cari kimliği → "Ad · Cari No" (numarasızda yalnız ad); "plan:<kart>" → kartın adı. Tablo başına tek sorgu; silinmişin adı da gelir (geçmiş maddesi durur). */
+ function cariAdlari(store, satirlar) {
+-  const idler = [...new Set(satirlar.map(satir => satir.party).filter(Boolean))];
++  const idler = [...new Set(satirlar.map(satir => satir.party || satir.maddeParty).filter(Boolean))];
+   const kartlar = idler.filter(id => id.startsWith(PLAN_PARTY)).map(id => id.slice(PLAN_PARTY.length));
+   const cariler = idler.filter(id => !id.startsWith(PLAN_PARTY));
+   const adlar = new Map();
+@@ -117,7 +117,7 @@
+         const rows = bos ? [] : [[ctx.openingDay(from), "Devreden", "", "", "", "", "", tutar(Math.abs(devredenMinor)), yon(devredenMinor)]];
+         for (const satir of satirlar) {
+           rows.push([
+-            ctx.dayText(satir.tarih), satir.islem, satir.aciklama, hesapHucresi(satir, { id: satir.id }, baglam), adlar.get(satir.party) || "",
++            ctx.dayText(satir.tarih), satir.islem, satir.aciklama, hesapHucresi(satir, { id: satir.id }, baglam), adlar.get(satir.party || satir.maddeParty) || "",
+             satir.borcMinor ? tutar(satir.borcMinor) : "", satir.alacakMinor ? tutar(satir.alacakMinor) : "", tutar(Math.abs(satir.bakiyeMinor)), yon(satir.bakiyeMinor),
+           ]);
+         }
+diff -ruN /home/user/ofis---y-netimi/server/routes/stock.mjs kopya/server/routes/stock.mjs
+--- /home/user/ofis---y-netimi/server/routes/stock.mjs	2026-12-28 18:25:32.248449482 +0000
++++ kopya/server/routes/stock.mjs	2026-12-31 03:16:53.729825973 +0000
+@@ -14,7 +14,7 @@
+ import { posMetaOf } from "../lib/bank/pos.mjs";
+ import { canUser } from "../lib/permissions.mjs";
+ import { dayText, isoDay, unplannedCut } from "../lib/plans.mjs";
+-import { methodInput } from "../lib/pay-method.mjs";
++import { methodInput, methodLabel } from "../lib/pay-method.mjs";
+ import { createReportHeader } from "../lib/report-header.mjs";
+ import { tablePdf, tl } from "../lib/report-pdf.mjs";
+ import { unitLabel } from "../lib/units.mjs";
+@@ -666,7 +666,7 @@
+   router.get("/api/workspace/stock/:id/hareketler.pdf", async ({ req, res, params, url }) => {
+     const user = auth.requirePermission(req, "stock.view");
+     const item = detail(params.id, user);
+-    const payText = move => (move.pay === "cash" ? (move.kind === "in" ? (move.reason === "return" ? "Kasa'dan iade edildi" : "Kasa'dan ödendi") : move.reason === "preturn" ? "Kasa'ya iade alındı" : "Kasa'ya tahsil") : move.pay === "account" ? `Cari: ${move.accountName}` : "");
++    const payText = move => (move.pay === "cash" && (move.method || "cash") !== "cash" ? `${methodLabel(move.method, move.kind === "out" || move.reason === "return" ? "in" : "out")} ile ${move.kind === "in" ? (move.reason === "return" ? "iade edildi" : "ödendi") : move.reason === "preturn" ? "iade alındı" : "tahsil"}` : move.pay === "cash" ? (move.kind === "in" ? (move.reason === "return" ? "Kasa'dan iade edildi" : "Kasa'dan ödendi") : move.reason === "preturn" ? "Kasa'ya iade alındı" : "Kasa'ya tahsil") : move.pay === "account" ? `Cari: ${move.accountName}` : "");
+     const pdf = tablePdf({
+       now: clock(),
+       title: `Stok Hareketleri · ${item.name}`,

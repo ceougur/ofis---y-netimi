@@ -1,0 +1,14 @@
+--- a/server/lib/bank/doubtful.mjs
++++ b/server/lib/bank/doubtful.mjs
+@@ -1280,6 +1280,11 @@
+       id, account.id, date, minor, reason, note, cheque?.id || "", event.id, byId(user), stamp(),
+     );
+     bank.assertWrittenNonMoney("doubtful_receivables", id);
++    // Şüpheliye alınmadan önce, aynı gün yazılmış tahsilat alınan tutardan düşmez ("sonradan gelen tahsilat" değildir): Normal Cari Hesaba İşle işareti konur (formdaki kutunun aynısı,
++    // sonradan kaldırılabilir). Carinin başka açık şüpheli kaydı varsa dokunulmaz (tahsilat o kaydın olabilir).
++    if (!room.openMinor)
++      for (const row of store.all("SELECT id FROM account_entries WHERE account_id = ? AND kind = 'in' AND date = ? AND source = '' AND invoice_id = '' AND doubtful_skip = 0", account.id, date))
++        store.run("UPDATE account_entries SET doubtful_skip = 1, updated_by = ?, updated_at = ? WHERE id = ?", byId(user), stamp(), row.id);
+     const record = recordRow(id);
+     return { record: view(record, stateOf(record).state, stateOf(record).allocations), event, account, minor, date, reason, note };
+   }

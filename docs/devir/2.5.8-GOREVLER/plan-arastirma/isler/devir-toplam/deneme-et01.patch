@@ -1,0 +1,50 @@
+--- a/server/lib/doubtful-gl.mjs
++++ b/server/lib/doubtful-gl.mjs
+@@ -99,7 +99,9 @@
+   // Değersiz birlikte — ayrımı arşivde; d4a5-tasarim.md 'Kısa tasarım / 2b').
+   const open = devirOpenOf(record);
+   const remaining = open === null ? record.amountMinor : open;
+-  return { taken: record.amountMinor, collected: Math.max(0, record.amountMinor - remaining), writtenOff: 0, released: 0, remaining, provision: 0, provisionAdded: 0, provisionReleased: 0, provisionUsed: 0, lost: 0, closedOn: "", lastCreditDate: "", collectedSameDay: 0, collectedOnCloseDay: 0 };
++  const closed = Math.max(0, record.amountMinor - remaining);
++  const writtenOff = open === null ? 0 : Math.min(closed, Math.max(0, Number(record.devirWrittenOffMinor) || 0));
++  return { taken: record.amountMinor, collected: closed - writtenOff, writtenOff, released: 0, remaining, provision: 0, provisionAdded: 0, provisionReleased: 0, provisionUsed: 0, lost: 0, closedOn: "", lastCreditDate: "", collectedSameDay: 0, collectedOnCloseDay: 0 };
+ };
+ 
+ /**
+--- a/server/lib/bank/doubtful.mjs
++++ b/server/lib/bank/doubtful.mjs
+@@ -22,7 +22,7 @@
+ import { doubtfulBefore } from "../obligation-queue.mjs";
+ import { DEVIR_YEARS_KEY, devirYearsOfSetting } from "../devir/archives.mjs";
+ import { withArchiveDb } from "../devir/archive-invoices.mjs";
+-import { hasHistory, readHistory } from "../devir/history.mjs";
++import { hasHistory, readHistories, readHistory } from "../devir/history.mjs";
+ 
+ export const DOUBTFUL_TABLES = Object.freeze(["doubtful_receivables", "doubtful_provisions"]);
+ export const DOUBTFUL_TYPES = Object.freeze(new Set(["doubtful_take", "doubtful_release", "doubtful_provision", "doubtful_writeoff"]));
+@@ -81,6 +81,17 @@
+   };
+ };
+ 
++/** Devirle gelen kayıtta geçen yıl yazılmış Değersiz (devrin geçmişinden); geçmişi olmayan caride hepsi Tahsil Edilen görünür (önceki davranış). */
++function addPastWriteOffs(store, records) {
++  const cut = records.filter(record => record.devirDate && record.devirOpenMinor < record.amountMinor);
++  if (!cut.length || !hasHistory(store)) return;
++  const histories = readHistories(store, cut.map(record => record.party));
++  for (const record of cut) {
++    const minor = (histories.get(record.party)?.lines || []).reduce((sum, line) => (line.origin === "doubtful" && line.sourceId === record.id ? sum + Math.round((Number(line.credit) || 0) * 100) : sum), 0);
++    if (minor > 0) record.devirWrittenOffMinor = minor;
++  }
++}
++
+ /**
+  * Yevmiyenin ve beklenenlerin kayıtları: silinmemiş carinin iptal edilmemiş kayıtları ve etkin karşılıkları. parties: yalnız bu cariler
+  * (dokunulan varlıklar süzgeci; routes/ledger.mjs rows). Tablo yoksa boş.
+@@ -95,6 +106,7 @@
+   const records = list
+     ? store.all(`${RECORD_SQL.replace("FROM doubtful_receivables d", "FROM json_each(?) j CROSS JOIN doubtful_receivables d ON d.account_id = j.value")} WHERE +a.deleted_at IS NULL AND +d.status <> 'cancelled' ORDER BY d.date, d.rowid`, list).map(controlOf(store))
+     : store.all(`${RECORD_SQL} WHERE +a.deleted_at IS NULL AND +d.status <> 'cancelled' ORDER BY d.date, d.rowid`).map(controlOf(store));
++  addPastWriteOffs(store, records);
+   const provisions = list
+     ? store.all(
+         `SELECT p.id, p.doubtful_id AS recordId, p.date, p.amount_minor AS amountMinor, p.note, p.status, p.event_id AS eventId, COALESCE(e.no, '') AS eventNo

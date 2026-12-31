@@ -1,0 +1,23 @@
+// ET-16: 10.01.2026'da kayıtlı cari, 05.11.2026'da her yoldan taksit kartı: borç hangi güne yazılıyor?
+import { ac, W, TL, L, agac } from "./ortak.mjs";
+const P = await ac("2026-11-05"); const { api, ok } = P; const R = { registeredOn: "2026-01-10" };
+const satir = async (ad, C) => { const c = await P.oku(C); console.log(`  ${ad}: defter ${c.ledger.map(x => `${x.date} ${x.debit ? "+" + TL(x.debit) : "-" + TL(x.credit)} ${String(x.note || x.type || "").slice(0, 24)}`).join(" | ")} · kart ${(c.plans || []).map(p => p.registeredOn).join(",")} · bakiye ${TL(c.totals.balance)} gecikmiş ${TL(c.totals.overdueDebt)}`); };
+const ay = async (ad, from, to) => { const g = await ok("gt", api.get(`${W}report-center/gelir-tablosu?preset=custom&from=${from}&to=${to}`)); const r = (g.rows || g.report?.rows || []).find(x => JSON.stringify(x).includes("Satış")); console.log(`  Gelir Tablosu ${ad}: ${JSON.stringify(r)}`); };
+const dene = async (ad, pr) => { const r = await pr; if (r.status >= 300) console.log(`  ${ad}: RET ${r.status} ${r.error || JSON.stringify(r.data).slice(0, 300)}`); return r; };
+// tek kart, ekranın gönderdiği (carinin tarihi) / tarihsiz / bugün
+{ const C = await P.cari("Tek Eski", "customer", R); await P.kart(C, "2026-01-10", 6000, 3, "2026-12-05", false); await satir("tek kart, ekranın bugünkü hali (kayıt günü)", C); }
+await ay("Ocak", "2026-01-01", "2026-01-31"); await ay("Kasım", "2026-11-01", "2026-11-30");
+{ const C = await P.cari("Tek Tarihsiz", "customer", R); await P.kart(C, undefined, 6000, 3, "2026-12-05", false); await satir("tek kart, tarih gönderilmez", C); }
+{ const C = await P.cari("Mevcut", "customer", R); await P.kayit(C, "debt", 6000, "2026-11-05"); await P.kart(C, "2026-01-10", 6000, 3, "2026-12-05", true); await satir("Mevcut Borç (borç 05.11)", C); }
+{ const a = await P.cari("Toplu A", "customer", R), b = await P.cari("Toplu B", "customer", R); await ok("toplu", api.post(`${W}accounts/bulk-plan`, { ids: [a], amountMode: "fixed", total: "9000", count: "3", firstDue: "2026-12-05", everyMonths: "1" })); await satir("toplu, herkese aynı tutar", a); await P.kayit(b, "debt", 900, "2026-11-05"); await ok("toplu2", api.post(`${W}accounts/bulk-plan`, { ids: [b], amountMode: "balance", count: "3", firstDue: "2026-12-05", everyMonths: "1" })); await satir("toplu, mevcut borç", b); }
+{ const C = await P.cari("Excel Kişi", "customer", { ...R, phone: "0500 111 22 33" }); const matrix = [["Ad Soyad", "Telefon", "Toplam Tutar", "Taksit Sayısı", "İlk Vade"], ["Excel Kişi", "0500 111 22 33", "6000", "3", "05.12.2026"]]; const pv = await ok("ön", api.post(`${W}plans/import/preview`, { matrix })); await ok("excel", api.post(`${W}plans/import`, { matrix, headerAt: pv.headerAt, roles: pv.roles, fileName: "k.xlsx" })); await satir("Excel, tarih kolonu yok, mevcut cari", C); }
+{ const C = await P.cari("Fatura", "customer", R); await P.fat(C, "2026-11-05", [L("Mal", 1, 900)], { rest: "installments", installments: { count: 3, firstDue: "2026-12-05", everyMonths: 1 } }); await satir("taksitli fatura", C); }
+{ const C = await P.cari("Stok", "customer", R); const I = (await ok("ürün", api.post(`${W}stock`, { name: "Kablo", unit: "Adet", salePrice: "10" }))).id; await ok("giriş", api.post(`${W}stock/${I}/moves`, { kind: "in", qty: "100", unitPrice: "5", pay: "none", date: "2026-11-05" })); await ok("satış", api.post(`${W}stock/${I}/moves`, { kind: "out", qty: "20", unitPrice: "10", pay: "account", accountId: C, date: "2026-11-05", installments: { count: 2, firstDue: "2026-12-05", everyMonths: 1 } })); await satir("stoktan taksitli satış", C); }
+{ const C = await P.cari("Gec", "customer", R); await dene("tek kart bugünle, ilk vade 01.10 (geçmiş)", api.post(`${W}plans`, { name: "Kart", registeredOn: "2026-11-05", total: "6000", accountId: C, mode: "auto", count: "3", firstDue: "2026-10-01" })); }
+// Ocak 2027, devir yok
+P.gun("2027-01-05");
+const O = await P.cari("Ocak", "customer", R); await P.kart(O, "2026-01-10", 6000, 3, "2027-02-05", false); await satir("5 Ocak 2027, kilit yok, tek kart", O); await ay("2027", "2027-01-01", "2027-12-31"); await ay("2026", "2026-01-01", "2026-12-31");
+const O2 = await P.cari("Ocak Kilit", "customer", R); await ok("kilit", api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31" }));
+await dene("yıl kilitliyken tek kart", api.post(`${W}plans`, { name: "Kart", registeredOn: "2026-01-10", total: "6000", accountId: O2, mode: "auto", count: "3", firstDue: "2027-02-05" }));
+await dene("yıl kilitliyken toplu", api.post(`${W}accounts/bulk-plan`, { ids: [O2], amountMode: "fixed", total: "9000", count: "3", firstDue: "2027-02-05", everyMonths: "1", skipExisting: false })); await satir("kilit sonrası", O2);
+await P.kapat(); process.exit(0);

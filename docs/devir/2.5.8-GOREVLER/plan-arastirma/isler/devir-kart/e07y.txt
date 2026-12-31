@@ -1,0 +1,3 @@
+eski devir: geçmiş satırı 0 {"bakiye":60000,"gecikmis":"40000/0","supheli":0,"kart":"60000/20000/0/40000"}
+Devri Yenile 1 done "" geçmiş 1 {"bakiye":60000,"gecikmis":"40000/0","supheli":0,"kart":"60000/0/0/60000"}
+Devri Yenile 2 done "" geçmiş 1 {"bakiye":60000,"gecikmis":"40000/0","supheli":0,"kart":"60000/0/0/60000"}

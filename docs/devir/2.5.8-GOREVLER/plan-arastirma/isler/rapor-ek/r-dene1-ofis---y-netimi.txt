@@ -1,0 +1,38 @@
+banka hesabı 200 {"id":"bacc-6b3c37ac-ce6a-4965-ac44-b1ea36fbb0d2","code":"ZIR-TL","gl":"102","glSub":"102.01","kind":"demand","kindLabel":"Vadesiz","bankName":"Ziraat Bankası","name":"Ana Hesap","label":"Ziraat Bankası · Ana Hesap","currency":"TRY","iban":"","ibanText":"","accountNo":"","branchName":"","branchCode":"","swift":"","holder":"","description":"","openingDate":"2026-11-01","balanceConfirmed":true,"creditLimitMi
+diğer gider 200 {"id":"ev-0myazs4uu0000-4561940d-ca5f-49e2","no":"BNK-2026-000003","type":"other_out","typeLabel":"Diğer Gider","status":"active","statusLabel":"Etkin","date":"2026-11-02","valueDate":"","direction":"out","tryMinor":40000,"amountMinor":40000,"currency":"TRY","method":"bank","description":"Aidat","reference":"","channel":"","origin":"manual","internal":false,"account":{"id":"bacc-6b3c37ac-ce6a-4965-ac44-b1ea36
+kasa çıkışı 200 {"id":"cash-1f9ad3e2-44f2-4c18-8a8b-2f3391ee6073"}
+fatura ön hesap 200 {"kind":"purchase","profile":"KAGIT","profileLabel":"Kâğıt Fatura","profiles":[{"id":"KAGIT","label":"Kâğıt Fatura"}],"typeCode":"SATIS","currency":"TRY","rate":1,"stoppageRate":0,"lines":[{"net":1000,"vat":200,"withheld":0,"gross":1200,"payable":1200,"discount":0,"base":1000,"goods":false,"account":"770","originLineId":""}],"totals":{"base":1000,"discount":0,"baseNet":1000,"discountNet":0,"net":1000
+uyarılar: []
+fatura kaydı 200 {"id":"invoice-e8f317aa-fa54-460d-a869-9acbbd353921","kind":"purchase","kindLabel":"Alış Faturası","scenario":"expense_purchase","scenarioLabel":"Hizmet ve Gider Alışı","status":"issued","statusLabel":"Kaydedildi","number":"ELK2026000000001","displayNo":"ELK2026000000001","internalNumber":false,"ettn":"af050be7-3d17-4aed-8044-66146d0aedfe","issueDate":"2026-11-05","issueTime":"10:00","accountId":"accoun
+Elektrik A.Ş. bakiye -1200
+
+## Gider Raporu
+Ay | Gider Türü | Hesap | Belge | Gider Ödemesi | Tutar (KDV Hariç) | KDV | Pay
+  Kasım 2026 | Kira | 770 | 0 | 1 | 10.000,00 TL | 0,00 TL | %82
+  Kasım 2026 | Elektrik, Su ve Doğalgaz | 770 | 1 | 1 | 2.200,00 TL | 200,00 TL | %18
+  F TOPLAM |  |  | 1 | 2 | 12.200,00 TL | 200,00 TL | 
+  özet [["Toplam Gider","12.200,00 TL"]] []
+
+## Gelir Tablosu
+   | Brüt Satışlar | 0,00 TL | 5.000,00 TL
+  602 | Diğer Gelirler (Taksitli Satış, Kayıt Tahsilatları) | 0,00 TL | 5.000,00 TL
+  602.90 | Sınıflandırılmamış | 0,00 TL | 5.000,00 TL
+   | Satış İndirimleri (−) | 0,00 TL | 30,00 TL
+  611 | Satış İskontoları | 0,00 TL | 30,00 TL
+   | Net Satışlar | 0,00 TL | 4.970,00 TL
+   | Brüt Satış Kârı (Zararı) | 0,00 TL | 4.970,00 TL
+   | Faaliyet Giderleri (−) | 0,00 TL | 12.320,00 TL
+  632 | Genel Yönetim Giderleri | 0,00 TL | 12.320,00 TL
+  770 | Genel Yönetim Giderleri | 0,00 TL | 12.200,00 TL
+  770.90 | Sınıflandırılmamış Kasa / Banka Giderleri | 0,00 TL | 120,00 TL
+   | Faaliyet Kârı (Zararı) | 0,00 TL | -7.350,00 TL
+   | Diğer Faaliyetlerden Olağan Gider ve Zararlar (−) | 0,00 TL | 400,00 TL
+  659 | Diğer Olağan Gider ve Zararlar | 0,00 TL | 400,00 TL
+   | Olağan Kâr (Zarar) | 0,00 TL | -7.750,00 TL
+   | Dönem Kârı (Zararı) | 0,00 TL | -7.750,00 TL
+
+## Taksit Kartları
+No | Ad | Cari | Grup | Kayıt | Toplam | Ödenen | Kalan | Geciken | Sıradaki Vade | Durum
+  1 | Kart | Kartlı Müşteri |  | 05.11.2026 | 600,00 TL | 100,00 TL | 350,00 TL |  | 01.01.2027 · 150,00 TL | Açık
+  F TOPLAM |  |  |  |  | 600,00 TL | 100,00 TL | 350,00 TL |  |  | 
+  özet [["Kart","1"],["Toplam","600,00 TL"],["Ödenen","100,00 TL"],["Kalan","350,00 TL"],["Geciken","0,00 TL"]] []

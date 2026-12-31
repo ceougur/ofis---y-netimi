@@ -1,0 +1,68 @@
+diff -ru a/server/lib/devir/history.mjs b/server/lib/devir/history.mjs
+--- a/server/lib/devir/history.mjs	2026-12-28 18:25:32.218519859 +0000
++++ b/server/lib/devir/history.mjs	2026-12-31 03:33:19.846262999 +0000
+@@ -677,6 +677,23 @@
+   const history = accountId && hasHistory(store) ? readHistory(store, accountId, { tolerant: true }) : null;
+   return history ? ids.filter(id => heldReturn(history, id, planId)).map(id => ({ id, number: history.numbers.get(id) || "", date: history.lines.find(line => line.origin === "invoice" && line.sourceId === id)?.date || "" })) : [];
+ }
++/** Mevcut Borç kartının (keptCovers) kapanmış yılın kilidinde yazılmış, arşive ayrılmış iadeleri: [{ id, originalId, date }]; asıl faturanın günüyle (originDay). */
++export function pastCoverKept(store, accountId, planId) {
++  const history = accountId && hasHistory(store) ? readHistory(store, accountId, { tolerant: true }) : null;
++  const plansOf = value => (Array.isArray(value) ? value : Object.keys(value || {}));
++  const dayOf = id => history.lines.find(line => line.origin === "invoice" && line.sourceId === id)?.date || "";
++  return (history?.invoices || []).filter(row => row.kind === "sale_return" && row.status === "issued" && Number(row.lockMark) === 1 && row.keptCovers && plansOf(typeof row.keptCovers === "string" ? JSON.parse(row.keptCovers) : row.keptCovers).includes(planId)).map(row => ({ id: row.id, date: dayOf(row.id), originDay: dayOf(row.originalId) }));
++}
++/** Kapanmış yılın kilidinde kartın faturasına yazılmış, arşive ayrılmış iadelerin kartta tutulan payı (net: parası geri verilen kısım düşülür): [{ id, date, amount, items }]; yazım sırasıyla. */
++export function pastCardHeld(store, accountId, planId) {
++  const history = accountId && hasHistory(store) ? readHistory(store, accountId, { tolerant: true }) : null;
++  if (!history) return [];
++  return history.invoices.filter(row => row.status === "issued" && Number(row.lockMark) === 1 && heldReturn(history, row.id, planId)).map(row => {
++    const lines = history.lines.filter(line => line.origin === "invoice" && line.sourceId === row.id);
++    const cuts = typeof row.heldCuts === "string" ? JSON.parse(row.heldCuts) : row.heldCuts;
++    return { id: row.id, originalId: row.originalId, date: lines[0]?.date || "", amount: roundMoney(lines.reduce((sum, line) => sum + (line.credit || 0) - (line.debit || 0), 0)), ...(Array.isArray(cuts?.[planId]) ? { items: cuts[planId] } : {}) };
++  });
++}
+ /**
+  * Devrin yeni yıl işleminde, açılışlar yazıldıktan SONRA (collected: collectHistory'nin budamadan önce topladığı). Cari başına TEK satır; önceki devrin satırı budamada silinmiştir.
+  * queue: { buildObligations, devirSideOf, nettedAt, openCardPieces } (lib/obligation-queue.mjs), input: yeni yıl kopyasının createObligationInput örneği. Dönüş: { satir, isaretli, nedenler: { alan: adet } }.
+diff -ru a/server/routes/invoices.mjs b/server/routes/invoices.mjs
+--- a/server/routes/invoices.mjs	2026-12-28 18:25:32.240473853 +0000
++++ b/server/routes/invoices.mjs	2026-12-31 03:33:19.857081470 +0000
+@@ -33,7 +33,7 @@
+ import { PAY_STATES, settleInvoices } from "../lib/invoice-settle.mjs";
+ import { CLOSER_MODES, bondLockOf, buildObligations, devirSideOf, doubtfulHoldings, lockChainOf } from "../lib/obligation-queue.mjs";
+ import { cardShareKey, invoiceItemKey, invoiceShareKey } from "../lib/devir/doubtful-piece.mjs";
+-import { isSummaryRow } from "../lib/devir/history.mjs";
++import { isSummaryRow, pastCardHeld, pastCoverKept } from "../lib/devir/history.mjs";
+ import { planInLabel, planItemNumbers } from "../lib/plan-item-no.mjs";
+ import { createObligationInput, lockPrintOf } from "../lib/obligation-input.mjs";
+ import { editCutsOf } from "../lib/cover-scope.mjs";
+@@ -2670,8 +2670,10 @@
+     if (!plan?.covers || plan.invoiceId || !plan.accountId) return "";
+     // Asıl fatura arşivdeyse günü iadenin arşiv başvurusunda (devirli = devirsiz).
+     const rows = store.all("SELECT r.id, r.issue_date AS date, r.payment_json AS j, r.original_id AS originalId, o.issue_date AS od FROM invoices r LEFT JOIN invoices o ON o.id = r.original_id WHERE r.account_id = ? AND r.kind = 'sale_return' AND r.status = 'issued' AND r.payment_json LIKE '%keptCovers%' ORDER BY r.rowid", plan.accountId);
+-    if (!rows.length) return "";
+     const bond = bondLockNow();
++    const past = pastCoverKept(store, plan.accountId, planId).find(row => underLock(bond, row.originDay, row.date)); // 2.5.8 (ET-06): iade devredilmiş yılda
++    if (past) return past.id;
++    if (!rows.length) return "";
+     const hit = rows.find(row => lockAwareOf(row.j) && keptPlansOf(parseJson(row.j, {})).includes(planId) && underLock(bond, String(row.od || archiveRefOfReturn(row.id, row.originalId)?.date || ""), String(row.date || "")));
+     return hit ? hit.id : "";
+   }
+@@ -2776,12 +2778,14 @@
+   function archivedCardHeld(planId) {
+     let ref = null;
+     try {
+-      ref = store.get("SELECT archive_id AS a FROM archive_refs WHERE src_table = 'plans' AND src_id = ? AND field = 'invoice_id' AND archive_id <> ''", planId);
++      ref = store.get("SELECT archive_id AS a, doc_date AS day FROM archive_refs WHERE src_table = 'plans' AND src_id = ? AND field = 'invoice_id' AND archive_id <> ''", planId);
+       if (!ref) return null;
+       const rows = store.all(`SELECT i.id, i.issue_date AS date, i.payable_total AS amount, i.payment_json AS j, r.doc_date AS originDay FROM archive_refs r JOIN invoices i ON i.id = r.src_id
+         WHERE r.src_table = 'invoices' AND r.field = 'original_id' AND r.archive_id = ? AND i.kind = 'sale_return' AND i.status = 'issued' ORDER BY i.rowid`, ref.a);
+       const bond = bondLockNow();
+-      const returns = [];
++      // 2.5.8 (ET-06): iade de devredilmiş yıldaysa arşivdedir — payı devrin geçmişinden okunur.
++      const accountId = store.get("SELECT account_id AS a FROM plans WHERE id = ?", planId)?.a || "";
++      const returns = pastCardHeld(store, accountId, planId).filter(ret => ret.originalId === ref.a && ret.amount > 0.005 && underLock(bond, String(ref.day || ""), ret.date)).map(({ originalId, ...ret }) => ret);
+       for (const ret of rows) {
+         if (!lockAwareOf(ret.j) || !underLock(bond, String(ret.originDay || ""), ret.date)) continue;
+         const amount = roundMoney(Math.max(0, (Number(ret.amount) || 0) - refundOf(ret.id)));

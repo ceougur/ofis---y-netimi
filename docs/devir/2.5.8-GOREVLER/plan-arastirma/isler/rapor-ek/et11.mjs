@@ -1,0 +1,23 @@
+// ET-11: Gider Ödemesi + aynı giderin faturası. node et11.mjs <ağaç>
+process.env.HUKUK_LICENSE_URL = "http://127.0.0.1:9";
+const agac = process.argv[2];
+const { boot } = await import(`${agac}/test/banka-210-ortak.mjs`); const { islemler, saat } = await import(`${agac}/test/fixtures/para-254-ortak.mjs`); const { createLogger } = await import(`${agac}/server/lib/logger.mjs`);
+const s = saat("2026-11-02"); const side = await boot({ log: createLogger("silent"), now: s.now });
+const company = (await side.api.post("/api/companies", { name: "Deneme" })).data.company.id; const p = islemler(side.api, company);
+const fat = (C, no, net, gun, goods = false) => ({ kind: "purchase", accountId: C, issueDate: gun, number: no, lines: [{ name: "Hizmet", qty: 1, unitPrice: net, vatRate: 20, goods, expenseCode: "utilities" }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true });
+const el = await p.cari("Elektrik A.Ş.", "supplier"), ev = await p.cari("Ev Sahibi", "supplier");
+const od = await p.kayit(el, "out", 1200, "2026-11-02", { expense: true, expenseCode: "utilities" });
+await p.kayit(ev, "out", 10000, "2026-11-02", { expense: true, expenseCode: "rent" });
+s.gun("2027-01-10");
+const uyar = async (ad, f) => { const r = await p.ok(ad, p.api.post(p.w("invoices/calc"), f)); console.log(ad.padEnd(46), "→", r.warnings.length ? r.warnings.join(" / ") : "uyarı yok"); };
+await uyar("aynı gider, KDV'li 1.200, 3 gün sonra", fat(el, "E1", 1000, "2026-11-05"));
+await uyar("ödeme KDV'siz tutarla yazılmış (net 1.200)", fat(el, "E2", 1200, "2026-11-05"));
+await uyar("başka ayın faturası 1.340 net", fat(el, "E3", 1340, "2026-12-05"));
+await uyar("aynı tutar, 60 gün sonra", fat(el, "E4", 1000, "2027-01-05"));
+await uyar("başka cari, aynı tutar", fat(ev, "E5", 1000, "2026-11-05"));
+const gider = async () => { const r = await p.rapor("gider-raporu", "from=2026-11-01&to=2026-11-30"); return r.rows.filter(x => /Elektrik/.test(x[1])).map(x => x[r.headers.indexOf("Tutar (KDV Hariç)")]).join(); };
+await p.ok("fatura", p.api.post(p.w("invoices"), fat(el, "E1", 1000, "2026-11-05")));
+console.log("uyarıya bakılmadan kaydedilince: elektrik gideri", await gider(), "bakiye", (await p.oku(el)).bakiye / 100);
+const odId = (await p.ok("c", p.api.get(p.w(`accounts/${el}`)))).ledger.find(l => l.debit === 1200).id; const r = await p.api.put(p.w(`accounts/${el}/entries/${odId}`), { kind: "out", amount: "1200", date: "2026-11-02", method: "cash", note: "x", expense: false, similarOk: true, cashForce: true });
+console.log("ödemede kutu kaldırıldı", r.status, JSON.stringify(r.data).slice(0, 120), "→ elektrik gideri", await gider(), "bakiye", (await p.oku(el)).bakiye / 100);
+process.exit(0);

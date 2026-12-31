@@ -1,0 +1,20 @@
+--- a/server/routes/invoices.mjs
++++ b/server/routes/invoices.mjs
+@@ -4309,8 +4309,17 @@
+   // Uyarılar (engellemez): VUK md. 231 — fatura, malın teslimi / hizmetin yapılmasından itibaren 7 gün içinde düzenlenir.
+   const DAY = 86_400_000;
+   const daysBetween = (from, to) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY);
++  /** Alış faturasının gideri aynı cariye Gider Ödemesi olarak zaten yazılmış olabilir: ödemenin tutarı faturanın ödenecek, KDV'li ya da KDV'siz tutarına eşit, tarihi 45 gün yakınında. */
++  function expenseTwin(doc) {
++    if (!doc.computed.lines.some((line, index) => !doc.lines[index].goods)) return [];
++    const amounts = [doc.money.payable, doc.money.net + doc.money.vat, doc.money.net];
++    const row = store.all("SELECT p.amount, p.date FROM account_entries e JOIN account_entries p ON p.id = e.source_id WHERE e.account_id = ? AND e.source = 'expense' ORDER BY p.date DESC", doc.account.id)
++      .find(item => Math.abs(daysBetween(item.date, doc.date)) <= 45 && amounts.includes(Math.round(item.amount * 100)));
++    return row ? [`Bu cariye ${dayText(row.date)} tarihinde ${tl(row.amount)} Gider Ödemesi yazılmış. Bu fatura aynı giderinse gider iki kez yazılır: o ödemeyi düzeltip Gider Ödemesi kutusunun işaretini kaldırın.`] : [];
++  }
+   function docWarnings(doc) {
+     const out = [];
++    if (doc.kind === "purchase") out.push(...expenseTwin(doc));
+     if (!doc.meta.own) return out;
+     if (aliasMissing(doc)) out.push(`Alıcının e-Fatura posta kutusu (PK) seçilmemiş; belge gönderilemez. ${ALIAS_HINT}`);
+     if (doc.despatchDate && daysBetween(doc.despatchDate, doc.date) > 7) out.push(`İrsaliye (teslim) tarihinden ${daysBetween(doc.despatchDate, doc.date)} gün sonra kesiliyor; fatura teslimden itibaren 7 gün içinde düzenlenmeli (VUK 231).`);

@@ -1,0 +1,24 @@
+// ekranın süzgeci: item.open > 0.004 && !planId (client/assets/hof-accounts.js openInvoiceOptions). Kart önce / tahsilat önce sıraları.
+process.env.HUKUK_LICENSE_URL = "http://127.0.0.1:9";
+const kok = process.argv[2]; const X = await import(`${kok}/test/fixtures/ikiz-255-ortak.mjs`); const { fatura, borcKarti, elle, kos, g, once, supheli } = X; const j = x => JSON.stringify(x);
+const ekran = async (p, o) => { const r = await p.ok("s", p.api.get(p.w(`invoices?tab=all&status=issued&pay=open&side=sale&account=${o.C}&limit=200`))); const ham = (r.invoices || []).map(i => ({ no: i.displayNo, open: i.open, remaining: i.remaining, planId: i.planId || "", pay: i.payState || i.payment })); console.log("   sunucu:", j(ham), "→ ekranda seçilebilir:", ham.filter(i => !i.planId && i.open > 0.004).length); return r.invoices || []; };
+const yaz = gun => once(elle(gun, async (p, o) => { const l = await ekran(p, o); const f = l[0]; const secilir = f && !f.planId && f.open > 0.004;
+  const r = await p.api.post(p.w(`accounts/${o.C}/entries`), { kind: "in", amount: "200", date: g(gun), method: "cash", similarOk: true, cashForce: true, invoiceId: secilir ? f.id : "" }); console.log("   tahsilat", r.status, secilir ? "BAĞLI" : "bağsız (ekran sunmadı)", (r.data?.error || "").slice(0, 200)); }));
+const tah=(gun,tutar)=>once(elle(gun,async(p,o)=>{const l=await ekran(p,o);const f=l.find(x=>x.id===o.f[0].id);const sec=f&&!f.planId&&f.open>0.004;const r=await p.api.post(p.w(`accounts/${o.C}/entries`),{kind:"in",amount:String(tutar),date:g(gun),method:"cash",similarOk:true,cashForce:true,invoiceId:sec?f.id:""});console.log("   tahsilat",tutar,r.status,sec?"BAĞLI":"bağsız",(r.error||"").slice(0,200));}));
+const kart=(kayit,toplam,n)=>once(elle("04.01",async(p,o)=>{const r=await p.api.post(p.w("plans"),{name:"Kart",registeredOn:g(kayit),total:String(toplam),accountId:o.C,mode:"auto",count:String(n),firstDue:g("10.01"),coversBalance:true});console.log("   Ocak'ta açılan,",kayit,"tarihli kart",toplam,r.status,(r.error||"").slice(0,200));if(r.status<300)o.k.push(r.data.id??r.data.plan.id);}));
+
+const cekYaz=(gun,tutar,k="cek")=>once(elle(gun,async(p,o)=>{const l=await ekran(p,o);const f=l.find(x=>x.id===o.f[0].id);const b={direction:"in",instrument:"cheque",accountId:o.C,amount:String(tutar),issueDate:g(gun),dueDate:g("01.03"),serialNo:"Z1",bank:"Ziraat",planId:"",invoiceId:f.open>0.004?f.id:""};const r=await p.api.post(p.w("cheques"),b);o.cid=r.data.id;o.cb=b;console.log("   çek",r.status,b.invoiceId?"BAĞLI":"bağsız");}));
+const cekDuz=(gun,ek)=>once(elle(gun,async(p,o)=>{const x0=(await p.api.get(p.w("cheques/"+o.cid))).data;const x=x0.cheque||x0;const r=await p.api.put(p.w("cheques/"+o.cid),{...o.cb,...ek,updatedAt:x.updatedAt});console.log("   çek düzenle",r.status,(r.error||"").slice(0,300));}));
+const tahDuz=(gun,ek)=>once(elle(gun,async(p,o)=>{const c=(await p.api.get(p.w("accounts/"+o.C))).data;const e=(c.entries||[]).find(x=>x.kind==="in");console.log("   satır bağı",j({inv:e?.invoiceId,created:e?.createdAt}));const r=await p.api.put(p.w(`accounts/${o.C}/entries/${e.id}`),{kind:"in",amount:String(e.amount),date:e.date,method:"cash",note:e.note,invoiceId:e.invoiceId||"",similarOk:true,cashForce:true,updatedAt:e.updatedAt,...ek});console.log("   tahsilat düzenle",r.status,(r.error||"").slice(0,300));}));
+const iki=[fatura("01.12",900,"10.12"),fatura("15.12",500,"25.12"),supheli("20.12",300)];
+const S={
+ "çek bağlı, sonra kart, sonra çek düzenlenir (not)":[...iki,cekYaz("04.01",200),kart("28.12",1200,3),cekDuz("04.01",{note:"x"})],
+ "çek bağlı, sonra kart, sonra çek tutarı 250 olur":[...iki,cekYaz("04.01",200),kart("28.12",1100,3),cekDuz("04.01",{amount:"250"})],
+ "çek 250 olunca duran devir; çare: çek düzenle, Otomatik":[...iki,cekYaz("04.01",200),kart("28.12",1100,3),cekDuz("04.01",{amount:"250"}),cekDuz("04.01",{amount:"250",invoiceId:""})],
+ "tahsilat bağlı, sonra kart, sonra tahsilat tutarı 250 olur":[...iki,tah("04.01",200),kart("28.12",1100,3),tahDuz("04.01",{amount:"250"})],
+ "Aralık'ta bağlı tahsilat, sonra kart, Ocak'ta tahsilatın tarihi 04.01 yapılır":[...iki,elle("20.12",async(p,o)=>{const f=o.f[0];const r=await p.api.post(p.w(`accounts/${o.C}/entries`),{kind:"in",amount:"200",date:g("20.12"),method:"cash",similarOk:true,cashForce:true,invoiceId:f.id});console.log("   Aralık tahsilatı",r.status);}),borcKarti("22.12","22.12",1200,3,"10.01"),tahDuz("04.01",{date:g("04.01")})],
+};
+for (const [ad, adim] of Object.entries(S)) for (const devirli of [false, true]) { console.log("==", ad, devirli ? "DEVİRLİ" : "devirsiz");
+  try { const r = await kos({ devirli, hucreler: { A: { adim } }, okumalar: ["2027-01-20"], raporlu: false }); const v = r["2027-01-20"].A; console.log("   bakiye", v.bakiye / 100, "gec", v.gecikmis / 100, "şüph", v.supheli / 100, "kart", j(v.kartlar[0]?.satirlar)); }
+  catch (e) { console.log("   DURDU", String(e.message).slice(0, 700)); } }
+process.exit(0);

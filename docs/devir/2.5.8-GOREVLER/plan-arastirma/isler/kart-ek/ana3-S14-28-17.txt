@@ -1,0 +1,10 @@
+## S17
+  900 taksitli satış (3×300) + 300 alış mahsupsuz: 5 Ocak bakiye 600 gecikmiş 300 kart Kalan 600
+  900 taksitli satış (3×300) + 300 alış Mahsup Et 200: 5 Ocak bakiye 600 gecikmiş 600 kart Kalan 600
+## S14
+  hiç silinmedi: bakiye 220 gecikmiş 100 kart 100→100 · 120→120
+  borç silindi → iade → geri yüklendi: bakiye 220 gecikmiş 160 kart 160→160 · 60→60
+## S28
+  çek taksite sayılı: kart Kalan 200 planId var
+  Düzenle, gövdede planId yok (ekranın "Hayır" seçilince gönderdiği): 200  kart Kalan 200
+  Düzenle, gövdede planId boş: 200  kart Kalan 200

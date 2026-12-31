@@ -1,0 +1,18 @@
+CEKNO ilk 200 | ikinci 409 | ad değişti 200 | aynı no 200  | öbür bankanın 777'si 200 | tedarikçi bakiyesi 300
+KDV değişmeden []
+KDV fiyat 1000→1500 []
+KDV yeni Mart alışı []
+KDV yeni Nisan alışı []
+KDV düzenle 200 
+KDV Özeti 200 [["Hesaplanan KDV (391) (İadeler Düşülmüş)","600,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","300,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","300,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Mart 2026"],["Mahsuptan Sonra Değişen Ay","Mart 2026 (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin)"]]
+KART borç 40, ödeme 100: 200  kart bakiyesi 6000
+MAKBUZ [[1,200]] → tutar düzeltildi 200 [[2,250]] → sonraki tahsilat [[2,250],[3,50]]
+CIRO yazan [{"source":"invoice","ad":"Ofis yöneticisi"},{"source":"cheque","ad":"Ofis yöneticisi"}]
+CIRO düzenle 200  ödeme ["cheque-38d1893b-eca9-4401-9e79-a967807ebac9"] çek [["PRT-1",250.25,true]] cari satırları [["Fatura",0,1200,[]],["Çek / Senet",250.25,0,[]]]
+DEFTER 200 [["20.04.2026","Devreden","","","","","","50,00 TL","Borç"],["20.04.2026","Cari tahsilat","in 700","100","","700,00 TL","","750,00 TL","Borç"]] | 120 [["20.04.2026","Devreden","","","","","","3.949,75 TL","Borç"],["20.04.2026","Cari tahsilat","in 700","120","Ayşe Demir · 7","","700,00 TL","3.249,75 TL","Borç"]] 
+BELGE 200 [["Mayıs 2026","Satış","%20","3","600,00 TL","120,00 TL","0,00 TL"],["Mayıs 2026","İptal Edilen Satış Faturası","%20","1","-300,00 TL","-60,00 TL","0,00 TL"]] [["","TOPLAM Satış","","4","300,00 TL","60,00 TL","0,00 TL"],["","Önceki Dönemden Devreden KDV","","","","0,00 TL",""],["","Ödenecek KDV","","","","60,00 TL",""],["","Sonraki Döneme Devreden KDV","","","","0,00 TL",""]]
+MAHSUP 200  satış FIS2026000000006 kartında [["Mahsup · Alış DNZ-117",300]] alış kartında [["Mahsup · Alış DNZ-117",300]]
+LISTE {"count":5,"amount":800.25}
+STOK 200 [["in","none","cash"],["out","cash","bank"]] pdf 200
+VALOR 200  göndermeden 200 true işlem tarihi gönderilince 200  
+Mutabakat 200 true []

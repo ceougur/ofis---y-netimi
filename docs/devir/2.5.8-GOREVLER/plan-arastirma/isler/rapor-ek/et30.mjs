@@ -1,0 +1,14 @@
+process.env.HUKUK_LICENSE_URL = "http://127.0.0.1:9";
+const agac = process.argv[2]; const { boot, must } = await import(`${agac}/test/banka-210-ortak.mjs`); const { createLogger } = await import(`${agac}/server/lib/logger.mjs`);
+const W = "/api/workspace"; const side = await boot({ log: createLogger("silent") }); const api = side.api;
+const ctx = { yukle: async (name, sheets, mode) => { const st = await must(name, api.post(`${W}/dataset/stage`, { kind: "excel", fileName: `${name}.xlsx`, sheets })); await must(name, api.post(`${W}/dataset/commit`, { stageId: st.stageId, mode, name, confirm: true })); }, tablo: (name, ...rows) => ({ name, matrix: [["Dosya No", "Müvekkil", "Durum"], ...rows.map(([no, kisi]) => [no, kisi, "Açık"])] }) };
+const say = async () => (await must("s", api.get(`${W}/sessions`))); const sayfalar = async () => { const d = await say(); return d.sessions || d; };
+const gec = async ad => must(ad, api.post(`${W}/sessions/select`, { key: (await sayfalar()).find(x => x.name === ad).key }));
+const gecmis = async () => { const d = await must("g", api.get(`${W}/cases/${encodeURIComponent("2026/12")}/activity`)); return d.items.map(i => `${i.type}:${i.text || i.phone || i.title}${i.unsure ? " (kime ait belli değil)" : ""}`).join(" | ") || "boş"; };
+const yaz = async (kim, tel) => { const k = `${W}/cases/${encodeURIComponent("2026/12")}`; await must("not", api.post(`${k}/notes`, { note: `${kim} ile görüşüldü` })); await must("tel", api.post(`${k}/phones`, { phone: tel, label: "Cep" })); await must("haciz", api.post(`${k}/liens`, { title: `${kim} araç haczi`, placedAt: "2026-10-01" })); };
+await ctx.yukle("Dosyalar", [ctx.tablo("Açık İşler", ["2026/12", "Nil Er"])], "replace"); const ilk = (await sayfalar()).find(x => x.current).name;
+await yaz("Nil", "05001112233");
+console.log("tek sayfa, Nil:", await gecmis());
+const eskiSil = process.argv[3] === "eski"; if (eskiSil) side.db.prepare("UPDATE audit_events SET payload_json = json_remove(payload_json, '$.caseSource') WHERE type LIKE 'case.%.created'").run();
+await ctx.yukle("Rehber", [ctx.tablo("Rehber", ["2026/12", "Mehmet Başka"])], "session"); await yaz("Mehmet", "05001114455");
+console.log("Mehmet Başka'nın kartı:", await gecmis()); await gec(ilk); console.log("Nil Er'in kartı:", await gecmis()); process.exit(0);

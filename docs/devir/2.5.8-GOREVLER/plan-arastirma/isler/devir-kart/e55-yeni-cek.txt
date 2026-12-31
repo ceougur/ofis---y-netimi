@@ -1,0 +1,11 @@
+== cek şüpheli true
+   Kapatılacak Fatura listesi: [{"id":"invoice-b74ec592-095c-4520-a37a-c5b92acf1ea2","no":"FIS2026000000001","kalan":0}]
+   tahsilat cek faturaya bağlı 200 {"id":"cheque-802c9f10-3340-45ef-98cf-18ea5aa7bb20","direction":"in","instrument":"cheque","serialNo":"M1","bank":"Ziraat","drawer":"","accountId":"ac
+  devirsiz 2027-01-20 bakiye 700 gec 0 şüph 300 kart {"satirlar":["20000→10000","0→30000","0→30000"],"kendi":[30000,30000,30000],"kalan":70000,"toplam":90000} yaş [["Cari A","10","800,00 TL","100,00 TL","0,00 TL","0,00 TL","0,00 TL","","300,00 TL","100,00 TL","900,00 TL"]] açıkF []
+  devirsiz 2027-02-20 bakiye 700 gec 100 şüph 300 kart {"satirlar":["20000→10000","0→30000","0→30000"],"kendi":[30000,30000,30000],"kalan":70000,"toplam":90000} yaş [["Cari A","41","500,00 TL","300,00 TL","100,00 TL","0,00 TL","0,00 TL","","300,00 TL","400,00 TL","900,00 TL"]] açıkF []
+   120/128 40000 30000
+   Kapatılacak Fatura listesi: [{"id":"invoice-5e112304-910d-4022-8887-5a4c28a88839","no":"FIS2026000000001","kalan":0}]
+   tahsilat cek faturaya bağlı 200 {"id":"cheque-cd1b85e6-8c6f-411f-add2-9bae108f4438","direction":"in","instrument":"cheque","serialNo":"M1","bank":"Ziraat","drawer":"","accountId":"ac
+  DEVİRLİ  2027-01-20 bakiye 700 gec 0 şüph 300 kart {"satirlar":["20000→10000","0→30000","0→30000"],"kendi":[30000,30000,30000],"kalan":70000,"toplam":90000} yaş [["Cari A","10","800,00 TL","100,00 TL","0,00 TL","0,00 TL","0,00 TL","","300,00 TL","100,00 TL","900,00 TL"]] açıkF []
+  DEVİRLİ  2027-02-20 bakiye 700 gec 100 şüph 300 kart {"satirlar":["20000→10000","0→30000","0→30000"],"kendi":[30000,30000,30000],"kalan":70000,"toplam":90000} yaş [["Cari A","41","500,00 TL","300,00 TL","100,00 TL","0,00 TL","0,00 TL","","300,00 TL","400,00 TL","900,00 TL"]] açıkF []
+   120/128 40000 30000

@@ -1,0 +1,4 @@
+■ senet: Taksite Say kutusu yok
+  düğmeler ×|Genel Bakış|Hesaplar|Hareketler|POS|Ayarlar|Tüm Hareketler
+■ kredi: Ziraat Bankası · Vadesiz (ZIR-TL)
+sayfa hataları 0 []

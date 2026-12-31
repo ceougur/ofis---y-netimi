@@ -1,0 +1,21 @@
+1 borçsuz eski müşteri: {"etiket":"Borç Tarihi*","tarih":"2026-11-05","yardim":"Borç carinin hesabına bu tarihte yazılır.","kaynak":"new"}
+  ilk vade 01.10: "2026-10-01"
+  defter: [["2026-11-05",6000]] kart penceresi: [ 'Borç Tarihi: 05.11.2026' ]
+2 borcu olan: {"etiket":"Kayıt Tarihi*","tarih":"2026-01-10","yardim":"Kişinin kayıt tarihi (cari kartındakiyle aynı).","kaynak":"balance"}
+  Yeni Borç seçilince: {"etiket":"Borç Tarihi*","tarih":"2026-11-05","yardim":"Borç carinin hesabına bu tarihte yazılır.","kaynak":"new"}
+  geri Mevcut: 2026-01-10
+3 çek önce: A 300 B 200
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.click: Timeout 12000ms exceeded.
+Call log:
+[2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [data-act="edit"], .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [data-chq-act="edit"]')[22m
+
+    at cekDuzenle (/tmp/claude-0/s/464153500745/scratchpad/plan258/isler/kart-ek/ekran.mjs:20:181)
+    at async file:///tmp/claude-0/s/464153500745/scratchpad/plan258/isler/kart-ek/ekran.mjs:21:1 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5

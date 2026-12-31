@@ -1,0 +1,43 @@
+tohum 1 bağlı 32 bağsız 1 red 8
+DURDU devir 2026-12-31: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı. İlk 3 fark: Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari T04” carisi: beklenen borç yönünde 700,00 TL, bulunan borç yönünde 800,00 TL; Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari T15” carisi: beklenen borç yönünde 300,00 TL, bulunan borç yönünde 500,00 TL; Yeni yılda 128 Şüpheli Ticari Alacaklar — “Cari T04” carisi: beklenen borç yönünde 100,00 TL, bulunan 0,00 TL (ve 1 fark daha).","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali
+
+'stopped' !== 'done'
+
+   T04 01.12 fatura 1000 v20.12 | 09.12 şüpheli 100 | 12.12 mevcut borç kartı 1000/1 | 02.01 çek 200 (r0.47)
+   T15 01.12 fatura 400 v20.12 | 05.12 fatura 1200 v20.12 | 07.12 bağsız tahsilat 100 | 10.12 mevcut borç kartı 900/2 | 20.12 şüpheli 300 | 02.01 tahsilat 600 (r0.67) | 04.01 tahsilat 400 (r0.73)
+tohum 2 bağlı 34 bağsız 0 red 8
+DEVİR GEÇTİ, fark 0
+tohum 3 bağlı 32 bağsız 1 red 8
+DURDU devir 2026-12-31: Mutabakat: işlem geri alındı (Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüpheli ≥ 0)). · [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı. İlk 3 fark: Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari T15” carisi: beklenen borç yönünde 200,00 TL, bulunan borç yönünde 400,00 TL; Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari T22” carisi: beklenen borç yönünde 100,00 TL, bulunan borç yönünde 400,00 TL; Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari T20” carisi: beklenen borç yönünde 1.000,00 TL, bulunan borç yönünde 1.100,00 TL (ve 3 fark daha).","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program 
+
+'stopped' !== 'done'
+
+   T15 01.12 fatura 600 v20.12 | 05.12 fatura 400 v20.12 | 10.12 mevcut borç kartı 600/2 | 20.12 şüpheli 200 | 02.01 çek 600 (r0.56)
+   T20 01.12 fatura 800 v20.12 | 05.12 fatura 800 v10.12 | 09.12 şüpheli 100 | 12.12 mevcut borç kartı 1400/3 | 02.01 çek 500 (r0.02)
+   T22 01.12 fatura 500 v10.12 | 05.12 fatura 300 v20.12 | 09.12 şüpheli 300 | 12.12 mevcut borç kartı 800/2 | 02.01 çek 400 (r0.71)
+tohum 4 bağlı 35 bağsız 1 red 8
+DEVİR GEÇTİ, fark 0
+tohum 5 bağlı 39 bağsız 0 red 4
+FARK 2027-01-20 T02 [60000,0,20000,[["33333→0","6667→26666","0→33334"]]] [60000,0,0,[["33333→0","6667→26666","0→33334"]]] · 01.12 fatura 500 v15.01 | 05.12 fatura 1000 v10.12 | 07.12 bağsız tahsilat 200 | 09.12 şüpheli 200 | 12.12 mevcut borç kartı 1000/3 | 02.01 tahsilat 600 (r0.04) | 04.01 çek 100 (r0.11)
+FARK 2027-01-20 T20 [60000,0,50000,[["10000→13333","0→23333","0→23334"]]] [60000,0,40000,[["10000→13333","0→23333","0→23334"]]] · 01.12 fatura 500 v10.12 | 05.12 fatura 400 v15.01 | 07.12 bağsız tahsilat 200 | 20.12 şüpheli 500 | 02.01 tahsilat 500 (r0.28) | 04.01 mevcut borç kartı 700/3 | 04.01 tahsilat 100 (r0.88)
+FARK 2027-02-20 T02 [60000,6666,20000,[["33333→0","6667→26666","0→33334"]]] [60000,26666,0,[["33333→0","6667→26666","0→33334"]]] · 01.12 fatura 500 v15.01 | 05.12 fatura 1000 v10.12 | 07.12 bağsız tahsilat 200 | 09.12 şüpheli 200 | 12.12 mevcut borç kartı 1000/3 | 02.01 tahsilat 600 (r0.04) | 04.01 çek 100 (r0.11)
+FARK 2027-02-20 T20 [60000,0,50000,[["10000→13333","0→23333","0→23334"]]] [60000,0,40000,[["10000→13333","0→23333","0→23334"]]] · 01.12 fatura 500 v10.12 | 05.12 fatura 400 v15.01 | 07.12 bağsız tahsilat 200 | 20.12 şüpheli 500 | 02.01 tahsilat 500 (r0.28) | 04.01 mevcut borç kartı 700/3 | 04.01 tahsilat 100 (r0.88)
+DEVİR GEÇTİ, fark 4
+tohum 6 bağlı 32 bağsız 0 red 5
+DURDU devir 2026-12-31: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı. İlk 3 fark: Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari T02” carisi: beklenen borç yönünde 800,00 TL, bulunan borç yönünde 700,00 TL; Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari T13” carisi: beklenen borç yönünde 600,00 TL, bulunan borç yönünde 800,00 TL; Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari T10” carisi: beklenen borç yönünde 1.500,00 TL, bulunan borç yönünde 1.700,00 TL (ve 3 fark daha).","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program 
+
+'stopped' !== 'done'
+
+   T02 01.12 fatura 500 v20.12 | 05.12 fatura 1100 v20.12 | 07.12 bağsız tahsilat 100 | 09.12 şüpheli 500 | 12.12 mevcut borç kartı 1200/1 | 02.01 tahsilat 400 (r0.26) | 04.01 tahsilat 200 (r0.89)
+   T10 01.12 fatura 1100 v10.12 | 05.12 fatura 1000 v10.12 | 07.12 bağsız tahsilat 100 | 09.12 şüpheli 300 | 12.12 mevcut borç kartı 1500/3 | 02.01 çek 300 (r0.62)
+   T13 01.12 fatura 700 v10.12 | 05.12 fatura 1200 v10.12 | 07.12 bağsız tahsilat 300 | 09.12 şüpheli 800 | 12.12 mevcut borç kartı 800/3 | 02.01 tahsilat 500 (r0.66)
+tohum 7 bağlı 37 bağsız 0 red 9
+FARK 2027-01-20 T21 [10000,0,10000,[["20000→10000"]]] [10000,0,0,[["20000→10000"]]] · 01.12 fatura 600 v20.12 | 05.12 fatura 400 v20.12 | 07.12 bağsız tahsilat 300 | 20.12 şüpheli 300 | 02.01 tahsilat 200 (r0.77) | 04.01 mevcut borç kartı 300/1 | 04.01 tahsilat 400 (r0.73)
+FARK 2027-02-20 T21 [10000,0,10000,[["20000→10000"]]] [10000,10000,0,[["20000→10000"]]] · 01.12 fatura 600 v20.12 | 05.12 fatura 400 v20.12 | 07.12 bağsız tahsilat 300 | 20.12 şüpheli 300 | 02.01 tahsilat 200 (r0.77) | 04.01 mevcut borç kartı 300/1 | 04.01 tahsilat 400 (r0.73)
+DEVİR GEÇTİ, fark 2
+tohum 8 bağlı 39 bağsız 0 red 7
+DURDU devir 2026-12-31: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı. İlk 2 fark: Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari T08” carisi: beklenen borç yönünde 200,00 TL, bulunan borç yönünde 500,00 TL; Yeni yılda 128 Şüpheli Ticari Alacaklar — “Cari T08” carisi: beklenen borç yönünde 500,00 TL, bulunan borç yönünde 200,00 TL.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","
+
+'stopped' !== 'done'
+
+   T08 01.12 fatura 900 v10.12 | 05.12 fatura 1000 v20.12 | 07.12 bağsız tahsilat 200 | 10.12 mevcut borç kartı 1600/2 | 20.12 şüpheli 700 | 02.01 tahsilat 500 (r0.67) | 04.01 çek 500 (r0.51)

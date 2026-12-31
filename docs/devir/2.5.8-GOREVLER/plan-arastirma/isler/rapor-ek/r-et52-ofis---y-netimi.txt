@@ -1,0 +1,4 @@
+bütün şirket kutuları boş kişi, cari listesi         200 {"ok":true,"data":{"accounts":[],"totals":{"count":0,"debtor":0,"creditor":0,"debtorCount":0,"creditorCount":0,"balance":0,"overdue":0,"overdueCount":0,"planRemaining":0,
+muhasebeci Birleşik Rapor adresi                     200 {"ok":true,"data":{"headers":["Şirket","Nakit Kasa","Gerçek Banka","Kart ve Kredi Borcu","Hesabı Atanmamış Eski Hareketler","Cari Alacak","Cari Borç","Gecikmiş Borç","Sto
+devirden sonra avukat: devredilen yılın son günü     403 {"ok":false,"error":"Bu işlem için yetkiniz yok.","code":"FORBIDDEN","permission":"overview.view"}
+devirden sonra yönetici                              200 {"lockedUntil":"2026-12-31","today":"2027-01-05","frozenThrough":"2026-12-31","freeze":{"running":false,"phase":"","done":0,"total":0,"run":0,"error":"","coverage":"2026-

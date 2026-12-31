@@ -1,0 +1,12 @@
+■ stok: 05.11.2026 Çıkış Havale / EFT ile tahsil edildi · Ofis yöneticisi 2 48 ₺300,00 ₺600,00 ✎×
+■ cek-liste: 2 evrak · alınan ₺100,00 · verilen ₺700,00
+■ fatura-duzenle: [
+ "ÖDEME Portföyden Ciro Edilecek Çek / Senet Çek PRT-1 · vade 12.12.2026 · ₺250,25 + Nakit + Havale / EFT + Kredi Kartı + Çek / Senet Portföyden Ciro Et Kalanın Tamamını Öde Kalan ₺949,75: Açık Hesap (Vadeli) Vade Tarihi Tedarikçiye borç olarak kalır; Vade Takip'te görünür.",
+ "uyarı yok",
+ "FİYAT 1500 →",
+ "Ekim 2026 KDV mahsubu yapılmış. Kaydederseniz o ayın KDV'si değişir, yapılmış mahsup fişi eski tutarla kalır. Kayıttan sonra Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresine bakın; ay “Mahsuptan Sonra Değişti” görünüyorsa mahsubu geri alıp yeniden yapın."
+]
+■ fatura-sil: Sil kapalı: Bu belge Ekim 2026 KDV'sine girdi ve o ayın KDV mahsubu yapıldı; silinmez. İptal Et'i kullanın: belge “İptal Edildi” olarak kalır, ters kayıt iptal gününe yazılır.
+■ kart-odeme: × ONAY Kart Borcundan Fazla Ödeme Ziraat Bankası · World (ZIR-KART) kartının borcu ₺40,00. Ödeme kaydedilirse ₺60,00 kartta alacak olarak kalır. Vazgeç Yine de Kaydet
+■ cari-form-hata: "Ad Soyad / Unvan" alanı boş bırakılamaz. → ad yazılınca: ""
+sayfa hataları 0 []

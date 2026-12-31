@@ -1,0 +1,5 @@
+3 çek önce: A 300 (karttan 0; çekin kartı var) B 200 (karttan 100; çekin kartı var)
+   PUT 200 planId="plan-cad418
+  dokunmadan kaydet: A 300 (karttan 0; çekin kartı var) B 200 (karttan 100; çekin kartı var)
+   PUT 200 planId=""
+  Hayır seçip kaydet: A 300 (karttan 0; çekin kartı yok) B 200 (karttan 0; çekin kartı yok)

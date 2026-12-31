@@ -1,0 +1,64 @@
+--- a/server/routes/invoices.mjs
++++ b/server/routes/invoices.mjs
+@@ -33,7 +33,7 @@
+ import { PAY_STATES, settleInvoices } from "../lib/invoice-settle.mjs";
+ import { CLOSER_MODES, bondLockOf, buildObligations, devirSideOf, doubtfulHoldings, lockChainOf } from "../lib/obligation-queue.mjs";
+ import { cardShareKey, invoiceItemKey, invoiceShareKey } from "../lib/devir/doubtful-piece.mjs";
+-import { isSummaryRow } from "../lib/devir/history.mjs";
++import { hasHistory, historyRows, isSummaryRow, readHistory, sourceOf } from "../lib/devir/history.mjs";
+ import { planInLabel, planItemNumbers } from "../lib/plan-item-no.mjs";
+ import { createObligationInput, lockPrintOf } from "../lib/obligation-input.mjs";
+ import { editCutsOf } from "../lib/cover-scope.mjs";
+@@ -56,7 +56,7 @@
+ import { keptOf, mergeFloor } from "../lib/number-floor.mjs";
+ import { systemClock } from "../lib/clock.mjs";
+ import { RESTORE_NOTICE_KEY } from "../lib/company-backups.mjs";
+-import { attachDevirSide, devirOpenInvoiceItems, kalemBelgesi } from "../lib/devir/open-items.mjs";
++import { attachDevirSide, devirOpenInvoiceItems, kalemBelgesi, openReopened, reopenedOf } from "../lib/devir/open-items.mjs";
+ import { archiveInvoiceToken, archiveReturnCandidates, archiveYearsOf, closedArchives, parseArchiveInvoiceId, parseKalemInvoiceId, readArchiveInvoice, writeReturnArchiveRef } from "../lib/devir/archive-invoices.mjs";
+ import { samePrice } from "../lib/stock-price.mjs";
+ 
+@@ -4452,7 +4452,9 @@
+        FROM account_entries e WHERE e.account_id = ? AND e.kind = ? AND e.devir_run <> '' AND e.id LIKE 'devir-____-kalem-inv:%' ORDER BY e.due_date, e.id`,
+       accountId, kind,
+     );
+-    const kuyruk = rows.length ? devirStatesOf(accountId) : null;
++    const past = hasHistory(store);
++    const kuyruk = rows.length || past ? devirStatesOf(accountId) : null;
++    if (past) rows.push(...reopenedOf(store, accountId, kuyruk).filter(row => row.kind === kind).map(row => ({ ...row, openingDate: `${Number(row.id.slice(6, 10)) + 1}-01-01`, paid: 0 })));
+     const kurus = value => Math.round((Number(value) || 0) * 100);
+     const out = [];
+     for (const row of rows) {
+@@ -5382,8 +5384,22 @@
+     const rowsOfKind = store
+       .all("SELECT id, kind, amount, date, note FROM account_entries WHERE account_id = ? AND source = '' AND kind = ? ORDER BY date, created_at", row.accountId, entryKind)
+       .filter(entry => !invoiceShareKey(entry.id) && !cardShareKey(entry.id) && !isSummaryRow(entry.id));
+-    const devirStates = rowsOfKind.some(entry => invoiceItemKey(entry.id)) ? devirStatesOf(row.accountId) : null;
+-    const leftOf = entry => (devirStates && invoiceItemKey(entry.id) ? devirStates.get(entry.id)?.remaining || 0 : roundMoney(Number(entry.amount) - (used.get(entry.id) || 0)));
++    const past = hasHistory(store);
++    const devirStates = past || rowsOfKind.some(entry => invoiceItemKey(entry.id)) ? devirStatesOf(row.accountId) : null;
++    if (past) rowsOfKind.push(...reopenedOf(store, row.accountId, devirStates).filter(item => item.kind === entryKind).map(item => ({ id: item.id, kind: item.kind, amount: item.amount, date: `${Number(item.id.slice(6, 10)) + 1}-01-01`, note: item.note })));
++    // Geçen yılın Alacak / Borç Yaz'ı: seçilebilen tutar devirsizdeki gibi satırın kendi tutarı eksi mahsupları (31.12'de başka belgeye netleşmiş kısmı da serbesttir; mahsup netleşmeyi çözer).
++    const old = past ? readHistory(store, row.accountId) : null;
++    for (const line of old?.lines || []) {
++      if (line.origin !== "account" || line.kind !== entryKind) continue;
++      const known = rowsOfKind.find(entry => sourceOf(entry.id) === line.id);
++      const full = roundMoney((line.debit || line.credit) - old.offsets.filter(offset => offset.counterType === "entry" && offset.counterId === line.id).reduce((sum, offset) => sum + offset.amount, 0));
++      if (known) known.full = full;
++      else {
++        const id = `devir-${old.year}-kalem-line:${line.id}`;
++        rowsOfKind.push({ id, kind: line.kind, amount: full, full, date: `${Number(old.year) + 1}-01-01`, note: historyRows(store, [{ id, accountId: row.accountId }]).get(id)?.note || "" });
++      }
++    }
++    const leftOf = entry => (entry.full !== undefined ? roundMoney(entry.full - (used.get(entry.id) || 0)) : devirStates && invoiceItemKey(entry.id) ? devirStates.get(entry.id)?.remaining || 0 : roundMoney(Number(entry.amount) - (used.get(entry.id) || 0)));
+     const entryLabel = entry => (invoiceItemKey(entry.id) ? `${entry.kind === "credit" ? "Alış" : "Satış"} Faturası ${kalemBelgesi(entry.note).no}`.trim() : entry.kind === "credit" ? "Alacak Yaz" : "Borç Yaz");
+     const entries = rowsOfKind.map(entry => ({ ...entry, label: entryLabel(entry), left: leftOf(entry) })).filter(entry => entry.left > 0.004);
+     const offsets = store.all(`${OFFSET_SQL} WHERE invoice_id = ? OR (counter_type = 'invoice' AND counter_id = ?) ORDER BY date, created_at`, row.id, row.id).map(offset => ({ ...offset, label: offsetLabel(offset.invoiceId === row.id ? offset : { ...offset, counterType: "invoice", counterId: offset.invoiceId }) }));
+@@ -5410,6 +5426,7 @@
+     if (date < row.issueDate || (counterType === "invoice" && date < counter.issueDate) || (counterType === "entry" && date < counter.date)) throw new HttpError(409, "Mahsup tarihi iki belgenin tarihinden önce olamaz.", { code: "offset-date-before" });
+     const id = newId("offset");
+     store.tx(() => {
++      if (counterType === "entry" && sourceOf(counterId) !== counterId) openReopened(store, row.accountId, counterId, user.id, now());
+       store.run("INSERT INTO invoice_offsets (id, account_id, invoice_id, counter_type, counter_id, amount, date, note, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", id, row.accountId, row.id, counterType, counterId, amount, date, note, user.id, now());
+       audit(user, "invoice.offset", row.id, { number: row.number, counterType, counterId, amount, date, note });
+     });
