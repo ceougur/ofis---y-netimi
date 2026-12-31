@@ -92,7 +92,7 @@ import { rollbackRootDevirSync } from "./lib/devir/swap.mjs";
 import { resolveDbPath } from "./lib/db-path.mjs";
 import { createReportRunner } from "./lib/report-runner.mjs";
 import { USAGE_MONTHS, journalRowsOf, summarizeUsage, windowMonths } from "./lib/einvoice/kullanim.mjs";
-import { openUsageLedger } from "./lib/einvoice/kullanim-defteri.mjs";
+import { openUsageLedger, USAGE_NOTICE_KEY } from "./lib/einvoice/kullanim-defteri.mjs";
 import { USAGE_BACKUP_TABLE } from "./lib/backup.mjs";
 import { isoDay } from "./lib/plans.mjs";
 import { MOBILE_PREFIX, captureResponse, isPhone, resolveMobile, transformMobile } from "./lib/mobile.mjs";
@@ -102,6 +102,7 @@ import { mobileSyncFromConfig } from "./lib/mobile-sync.mjs";
 import { registerMobileAdminRoutes } from "./routes/mobile-admin.mjs";
 import { registerMobileTunnelRoutes } from "./routes/mobile-tunnel.mjs";
 import { attachTunnel } from "./lib/tunnel/attach.mjs";
+import { renewalDue } from "./lib/whatsapp/connection.mjs";
 import { createWhatsappHub } from "./lib/whatsapp/hub.mjs";
 import { createWhatsappHook, isHookRequest } from "./lib/whatsapp/hook.mjs";
 import { createWriteLock } from "./lib/write-lock.mjs";
@@ -356,6 +357,8 @@ function buildApp(overrides, opening) {
   }
   // 2.4.7 E4 (S4): açılışta bütün şirketlerin izi kullanım defterine aktarılır (önceki çalışmada deftere eklenemeyen satır tamamlanır).
   if (!hub) syncUsageAll();
+  // 2.5.8 (S-258-23): bozuk sayaç yeniden kuruldu → yöneticiye bir kez (routes/invoices.mjs edoc-usage-notice; "Anladım" siler).
+  if (usageLedger.rebuilt && !hub && !writeGate) store.setSetting(USAGE_NOTICE_KEY, JSON.stringify({ at: new Date(config.now()).toISOString(), file: usageLedger.rebuilt }));
   // 2.0.21 öncesinden gelen şirketler (gözden geçirme bulgusu): veri dosyası olan her şirket "açılmış" sayılır; dosyası
   // sonradan kaybolursa sessizce boş veri tabanı açılmaz (2.0.21'deki ilk açılışını beklemeden). BS-7: yeni şemalı 001'e yazılmaz.
   if (!hub && !schemaGate) {
@@ -407,6 +410,8 @@ function buildApp(overrides, opening) {
   let queueRecoverPending = false;
   const recoverWhatsappQueue = () => {
     queueRecoverPending = false;
+    // 2.5.8 (S-258-23): bozuk gönderim kaydının yerindeki boş defterle toparlama süren işleri yanlış kapatırdı; kayıt kenara alınınca toparlanır (whatsapp.recoverQueues).
+    if (whatsapp.ledger.broken || quietGate || !context.whatsapp.queue) return;
     try {
       const recovered = context.whatsapp.queue.recover();
       if (Object.values(recovered).some(Boolean)) log.info?.(`WhatsApp gönderim kuyruğu açılışta toparlandı: ${JSON.stringify(recovered)}`);
@@ -561,6 +566,9 @@ function buildApp(overrides, opening) {
         }
       },
       counts: ({ from = "" } = {}) => usageLedger.counts({ from, companyId }),
+      // Kurulumun tek bildirimi: ortak katmanın deposunda.
+      notice: () => Boolean((hub ? hub.store : store).setting(USAGE_NOTICE_KEY, "")),
+      clearNotice: () => (hub ? hub.store : store).run("DELETE FROM settings WHERE key = ?", USAGE_NOTICE_KEY),
     },
   };
   if (stagedRestore?.devir?.yenile) {
@@ -764,6 +772,12 @@ function buildApp(overrides, opening) {
     whatsapp.registry.set(companyId, context.whatsapp.connection.summary());
     whatsapp.scheduler.register(companyId, context.whatsapp.queue);
     undo.push(() => whatsapp.scheduler.unregister(companyId)); // yalnız bu örnek kaydettiyse (kayıttan hemen sonra)
+  }
+  if (!hub) {
+    whatsapp.recoverQueues = () => {
+      recoverWhatsappQueue();
+      for (const child of children.values()) child.recoverWhatsappQueue();
+    };
   }
   openFault("after-register");
   // ANLIK DURUM (v2.0.7): Kasa, Cari, Stok ve Çek/Senet'in kendi hesaplarını okur (tek kaynak); raporlar.
@@ -1415,6 +1429,24 @@ function buildApp(overrides, opening) {
     }
   }
 
+  // 2.5.8: bu süreçte açılmamış şirketin WhatsApp belirteci bitişe 30 gün kala yenilensin diye şirket açılır (posDueCompanies kalıbı; yenilemeyi kendi kuyruğunun bakım turu
+  // yapar). Açılışta ve günde bir. Salt okunur lisansta ve kapıcı adresi yokken yenileme yapılamaz → açılmaz.
+  let waRenewTimer = null;
+  function renewWhatsappCompanies() {
+    if (hub || closed || !license.writable() || !context.mobileSync?.enabled?.()) return;
+    for (const company of companies.list()) {
+      if (!company || company.id === companyId || children.has(company.id) || company.deletedAt || company.deleted_at || maintenance?.has(company.id)) continue;
+      try {
+        const value = withCompanyDb(company, temp => temp.prepare("SELECT value FROM settings WHERE key = 'whatsapp.meta'").get()?.value ?? "");
+        if (!renewalDue(value, new Date(config.now()).getTime())) continue;
+        appFor(company);
+        log.info?.(`WhatsApp bağlantısı yenilenecek şirket açıldı: ${company.code} · ${company.name}`);
+      } catch (error) {
+        log.warn?.(`WhatsApp bağlantı süresi denetimi: ${company.code} okunamadı (${error.message})`);
+      }
+    }
+  }
+
   // Otomatik yedek (v2.0.20): ortak katmanda tek zamanlayıcı BÜTÜN şirketleri yedekler — bu açılışta hiç açılmamış şirket
   // de (veri tabanı kısa süreliğine salt okunur açılır); her şirket kendi klasörüne.
   const stopBackups = config.scheduleBackups && !hub
@@ -1682,6 +1714,8 @@ function buildApp(overrides, opening) {
     },
     mobileRemote: context.mobileRemote,
     mobileSync: context.mobileSync, // 2.4.7 M3
+    recoverWhatsappQueue,
+    renewWhatsappCompanies, // 2.5.8: günlük tarama (testler elle çağırır)
     whatsapp, // 2.4.8 W2: defter, işçi, bağlantı kaydı (testler ve araçlar)
     // Uzaktan erişim dinleyicisi (2.4.7 M2): yalnız yerel döngü adresinde (tünel istemcisi aynı bilgisayardan bağlanır); ofis ağına açılmaz.
     listenRemote(port = 0, host = "127.0.0.1") {
@@ -1705,6 +1739,9 @@ function buildApp(overrides, opening) {
           if (!hub) {
             whatsapp.scheduler.start();
             setImmediate(openWhatsappCompanies);
+            setImmediate(renewWhatsappCompanies);
+            waRenewTimer ||= setInterval(renewWhatsappCompanies, 24 * 3_600_000);
+            waRenewTimer.unref?.();
           }
           if (!hub && overrides.posQueue !== false) {
             posQueue.start();
@@ -1728,6 +1765,7 @@ function buildApp(overrides, opening) {
       if (!hub) await whatsapp.scheduler.stop();
       posQueue.stop();
       clearInterval(posHubTimer);
+      clearInterval(waRenewTimer);
       stopBackups();
       clearInterval(sessionTimer);
       clearInterval(context.integrity?.scanTimer);

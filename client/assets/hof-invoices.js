@@ -4365,4 +4365,25 @@
       else refreshOpen();
     }, 400);
   });
+
+  // 2.5.8 (S-258-23 = A): bozulan e-Belge sayacı yeniden kuruldu — yöneticiye bir kez. "Anladım" denene kadar sonraki açılışta yeniden gösterilir.
+  HOF.whenReady(() => {
+    if (!HOF.can("system.manage")) return;
+    setTimeout(async () => {
+      const answer = await HOF.api("/api/admin/edoc-usage-notice", { background: true }).catch(() => null);
+      if (!answer?.show) return;
+      const notice = HOF.modal({
+        title: "e-Belge Gönderim Sayacı Yeniden Kuruldu",
+        eyebrow: "BİLGİ",
+        size: "small",
+        body: `<p class="hof-modal-text" data-edoc-usage-notice>Sayacın dosyası bozulmuştu (örneğin elektrik kesintisinde). Program bozuk dosyayı kenara koydu ve sayacı şirketlerinizin kayıtlarından yeniden kurdu. Faturalarınız ve gönderimleriniz değişmedi; yapmanız gereken bir şey yok.</p>
+        <p class="hof-modal-text">Verisi sıfırlanmış ya da eski bir yedekten geri yüklenmiş şirketin önceki gönderim sayısı eksik görünebilir.</p>
+        <div class="hof-actions"><button type="button" class="hof-button" data-edoc-usage-ok>Anladım</button></div>`,
+      });
+      notice.dialog.querySelector("[data-edoc-usage-ok]").addEventListener("click", () => {
+        notice.close();
+        HOF.api("/api/admin/edoc-usage-notice", { method: "DELETE", background: true }).catch(() => null);
+      });
+    }, 2500);
+  });
 })();
