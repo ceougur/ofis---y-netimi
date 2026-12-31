@@ -37,15 +37,13 @@ with open(os.path.join(BURASI, "model.py"), encoding="utf-8") as _d:
 
 SURE = 't["gecerlilik"] and self.bugun > t["gecerlilik"]:'
 SAY = 'if ad == haric or f["siparis"] != siparis or f["silindi"]:'
-GUN_PARASI = "        avans += sum(t for tg, t in tahsilatlar if tg == g)\n"
 SECIM_HESABI = 'if g <= f["tarih"]]'
-YENI_BORC = "acik += [k for k in kume if k[1] == g]"
 # (ad, bozulan kural, [(eski metin, yeni metin), ...])
 MUTASYONLAR = [
     ("m01", "K2.1 geçerlilik gününün kendisi geçersiz", [(SURE, SURE.replace(">", ">="))]),
-    ("m02", "K2.1 son günün kabulü onay ister", [('self.bugun > t["gecerlilik"], tarih > t["gecerlilik"]', 'self.bugun >= t["gecerlilik"], tarih >= t["gecerlilik"]')]),
-    ("m03", "K2.3 siparişe dönmüş teklif kilitsiz", [('if d == "Kabul Edildi":\n            raise Red("siparise_donmus")\n        if d == "Kabul Edildi, S', 'if d == "Kabul Edildi, S')]),
-    ("m04", "K2.4 kabulde miktar 0,001 artırılabilir", [('if m > t["satirlar"][satir]["miktar"] and', 'if m > t["satirlar"][satir]["miktar"] + 1 and')]),
+    ('m02', 'K2.1 son günün kabulü onay ister', [('self.bugun > t["gecerlilik"] and not o', 'self.bugun >= t["gecerlilik"] and not o')]),
+    ('m03', 'K2.3 siparişe dönmüş teklif kilitsiz', [('            n.append("siparise_donmus")', '            pass')]),
+    ('m04', 'K2.4 kabulde miktar 0,001 artırılabilir', [('if m > t["satirlar"][satir]["miktar"]:', 'if m > t["satirlar"][satir]["miktar"] + 1:')]),
     ("m05", "K2.4 kabul teklifin aslını değiştirir", [('copy.deepcopy(t["satirlar"])', 't["satirlar"]')]),
     ("m06", "K3.3 taslak faturalanan sayılır", [("tas += m", "fat += m")]),
     ("m07", "K3.2 kalan eksi gösterilir", [('kalan = max(0, r["miktar"] - fat)', 'kalan = r["miktar"] - fat')]),
@@ -59,43 +57,79 @@ MUTASYONLAR = [
     ("m14", "K3.9 belge kendini de sayar", [(SAY, 'if f["siparis"] != siparis or f["silindi"]:')]),
     ("m15", "K3.9 fazla sınırı bir binde kayık", [('if toplam > self.siparisler[siparis]["satirlar"][satir]["miktar"]:', 'if toplam > self.siparisler[siparis]["satirlar"][satir]["miktar"] + 1:')]),
     ("m16", "K3.6 iade kalana döner", [('self.susan[("cari", f["cari"])] = "iade', 'f["bag"] = {k: v - 1000 for k, v in f["bag"].items()}\n        self.susan[("cari", f["cari"])] = "iade')]),
-    ("m17", "K3.7 her kopya bağ taşır", [('bagli = k["durum"] == "iptal" and bool(k["bag"])', 'bagli = bool(k["bag"])')]),
-    ("m18", "K3.7 iptal edilmişin kopyası bağ taşımaz", [('bagli = k["durum"] == "iptal" and bool(k["bag"])', "bagli = False")]),
+    ('m17', 'K3.7 her kopya bağ taşır', [('if k["durum"] == "iptal" and k["bag"] and not tekrar:', 'if k["bag"]:')]),
+    ('m18', 'K3.7 iptal edilmişin kopyası bağ taşımaz', [('if k["durum"] == "iptal" and k["bag"] and not tekrar:', 'if False:')]),
     ("m19", "K3.8 ürünü değişen satır kopmaz", [('if r.get("urun", sr["urun"]) == sr["urun"] and', "if")]),
     ("m20", "K3.8 birimi değişen satır kopmaz", [(' and r.get("birim", sr["birim"]) == sr["birim"]:', ":")]),
-    ("m21", "K3.11 geri yüklemede fazla sorulmaz", [('self._fazla_mi(f["siparis"], f["bag"], f["durum"], haric=ad) and not o.get("onay")', "False")]),
-    ("m22", "K4.4 kapalı siparişe fatura yazılır", [('        if s["kapali"]:\n            raise Red("siparis_kapali")\n        return s', "        return s")]),
+    ('m21', 'K3.11 geri yüklemede fazla sorulmaz', [('if self._fazla_mi(f["siparis"], bag, f["durum"], haric=ad) and not o.get("onay"):', 'if False:')]),
+    ('m22', 'K4.4 kapalı siparişe fatura yazılır', [('            n.append("siparis_silinmis")\n        if s["kapali"]:\n            n.append("siparis_kapali")', '            n.append("siparis_silinmis")')]),
     ("m23", "K4.2 kapatılan her siparişin adı Kapatıldı", [('return "Kapatıldı" if faturali else "İptal Edildi"', 'return "Kapatıldı"')]),
     ("m24", "K4.2 tamamlanmış sipariş kapatılır", [('not in ("Açık", "Kısmen Faturalandı")', 'not in ("Açık", "Kısmen Faturalandı", "Tamamlandı")')]),
     ("m25", "K4.7 Siparişte kapatılmışı da sayar", [('if not s["kapali"] and not s["silindi"]:', 'if not s["silindi"]:')]),
     ("m26", "K4.7 Siparişte silinmişi de sayar", [('if not s["kapali"] and not s["silindi"]:', 'if not s["kapali"]:')]),
-    ("m27", "K4.5 miktar faturalananın altına iner", [('if yeni[k]["miktar"] < fat:', 'if yeni[k]["miktar"] < fat - 1:')]),
+    ('m27', 'K4.5 miktar faturalananın altına iner', [('yeni[k]["miktar"] < fat:', 'yeni[k]["miktar"] < fat - 1:')]),
     ("m28", "K4.5 taslaktaki satır silinir", [("if fat or tas:", "if fat:")]),
     ("m29", "K4.6 taslağı olan sipariş silinir", [('if self._bagli_belgeler(o["siparis"]):', 'if self._bagli_belgeler(o["siparis"], ("fatura",)):')]),
-    ("m30", "K4.6 teklifin ikinci siparişi geri yüklenir", [('raise Red("baska_siparis_yasiyor")', "pass")]),
-    ("m31", "K4.6 siparişi silinmiş fatura geri yüklenir", [('                raise Red("siparis_silinmis")\n            taslak', "                pass\n            taslak")]),
+    ('m30', 'K4.6 teklifin ikinci siparişi geri yüklenir', [('n.append("baska_siparis_yasiyor")', 'pass')]),
+    ('m31', 'K4.6 siparişi silinmiş fatura geri yüklenir', [('                n.append("siparis_silinmis")\n            elif', '                pass\n            elif')]),
     ("m32", "K5.1 numara yazıldığı günün yılından", [('self._numara("teklif", t)', 'self._numara("teklif", self.bugun)')]),
-    ("m33", "K5.2 silinen numara yeniden verilir", [('(SORU 2)")\n        t["silindi"] = True', '(SORU 2)")\n        t["silindi"] = True\n        self.sayac[("teklif", t["no"]["yil"])] -= 1')]),
+    ('m33', 'K5.2 silinen numara yeniden verilir', [('# N2: reddedilmiş teklif silinir\n', '# N2\n        self.sayac[("teklif", t["no"]["yil"])] -= 1\n')]),
     ("m34", "K6.1 geçen yılın faturası sayılmaz", [(SAY, SAY[:-1] + ' or (self.kesim and f["tarih"] <= self.kesim):')]),
-    ("m35", "K6.2 yenileme çalışmasında teklif / sipariş yazılır", [('        if self.yenileme:\n            raise Red("yenileme")\n\n', "        return\n\n")]),
-    ("m36", "K7.2 sıra belge tarihine göre", [("acik.sort()", "acik.sort(key=lambda k: (k[1], k[0]))")]),
-    ("m37", "K7.2 eşit vadede yeni belge önce", [("acik.sort()", "acik.sort(key=lambda k: (k[0], -k[1].toordinal()))")]),
-    ("m38", "K7.2 günü gelmemiş taksitler sıraya girmez", [("            d = min(avans, kalan[k])\n", "            d = min(avans, kalan[k]) if k[0] <= g else 0\n")]),
-    ("m39", "K7.3 kapanmış borç sonraki borç yüzünden açılır", [(YENI_BORC, "acik = list(kume)")]),
-    ("m40", "K7.3 aynı günde para önce sayılır", [(GUN_PARASI, "        gp = sum(t for tg, t in tahsilatlar if tg == g)\n        for k in acik:\n            if k[1] < g:\n"
-                                                              "                d = min(gp, kalan[k])\n                kalan[k] -= d\n                gp -= d\n        avans += gp\n")]),
+    ('m35', 'K6.2, N10 yenilemede teklif / sipariş yazılır', [('return ["yenileme"] if self.yenileme else []', 'return []')]),
+    ('m36', 'K7.2 sıra belge tarihine göre', [('key=lambda b: (b[2], b[1], b[3], b[0][1])', 'key=lambda b: (b[1], b[2], b[3], b[0][1])')]),
+    ('m37', 'K7.2 eşit vadede yeni belge önce', [('key=lambda b: (b[2], b[1], b[3], b[0][1])', 'key=lambda b: (b[2], -b[1].toordinal(), b[3], b[0][1])')]),
+    ('m38', 'K7.2 günü gelmemiş taksitler sıraya girmez', [('d = min(para, kalan[b[0]])', 'd = min(para, kalan[b[0]]) if b[2] <= g else 0')]),
+    ('m39', 'K7.3 kapanmış borç sonraki borç yüzünden açılır', [('acik = sorted(acik + dogan,', 'acik = sorted([b for b in borclar if kalan[b[0]]],')]),
+    ('m40', 'K7.3 aynı günde para önce sayılır', [('        avans = ode(avans, sorted(dogan, key=lambda b: (b[3], b[0][1])))\n', '        avans = ode(avans + ode(sum(t for tg, t in tahsilatlar if tg == g), acik), sorted(dogan, key=lambda b: (b[3], b[0][1])))\n'), ('        avans += ode(sum(t for tg, t in tahsilatlar if tg == g), acik)\n', '')]),
     ("m41", "K7.4 seçim siparişsizde de işaretli gelir", [("secim = bool(siparis)", "secim = True")]),
     ("m42", "K7.4 seçim siparişlide işaretsiz gelir", [("secim = bool(siparis)", "secim = False")]),
     ("m43", "K7.6 fatura günü alınan para sayılmaz", [(SECIM_HESABI, 'if g < f["tarih"]]')]),
     ("m44", "K7.6 sonradan alınan para da kaporadır", [(SECIM_HESABI, "if True]"), (', paralar, son_gun=f["tarih"])', ", paralar)")]),
     ("m45", "K7.6 eski borca bakılmaz", [("borclar = borclar + [", "borclar = [")]),
     ("m46", "K7.6 sınır peşin düşülmemiş toplam", [('        net = f["toplam"] - f["pesin"]\n        borclar = borclar', '        net = f["toplam"]\n        borclar = borclar')]),
-    ("m47", "K7.7 düşen kısmın vadesi ilk taksit", [('sonuc.append(((ad, 0), f["tarih"], f["tarih"], f["dusen"]))', 'sonuc.append(((ad, 0), f["tarih"], f["plan"]["ilkVade"], f["dusen"]))')]),
+    ('m47', 'K7.7 düşen kısmın vadesi ilk taksit', [('sonuc.append(((ad, 0), f["tarih"], f["tarih"], f["yazim"], f["dusen"]))', 'sonuc.append(((ad, 0), f["tarih"], f["plan"]["ilkVade"], f["yazim"], f["dusen"]))')]),
     ("m48", "K7.8 kuruş farkı ilk taksitte", [("[pay] * (adet - 1) + [tutar - pay * (adet - 1)]", "[tutar - pay * (adet - 1)] + [pay] * (adet - 1)")]),
-    ("m49", "K7.9 hiçbir şey değişmese de kart yeniden bölünür", [("            if degisti:\n", "            if True:\n")]),
-    ("m50", "K7.9 toplam değişince düşen avans eski kalır", [("            if degisti:\n", "            if False:\n")]),
+    ('m49', 'K7.9 hiçbir şey değişmese de kart yeniden bölünür', [('            if degisti:                       # N18', '            if True:                       # N18')]),
+    ('m50', 'K7.9 toplam değişince düşen avans eski kalır', [('            if degisti:                       # N18', '            if False:                       # N18')]),
     ("m51", "K7.9 peşin değişikliği sayılmaz", [('for a in ("toplam", "pesin", "plan", "secim")', 'for a in ("toplam", "plan", "secim")')]),
-    ("m52", "K7.5 taksitlenecekten peşin düşülmez", [('d["taksitlenecek"] = None if bilinmez else tutar_yaz(net - f["dusen"])', 'd["taksitlenecek"] = None if bilinmez else tutar_yaz(f["toplam"] - f["dusen"])')]),
+    ('m52', 'K7.5 taksitlenecekten peşin düşülmez', [('d["taksitlenecek"] = None if neden else tutar_yaz(net - f["dusen"])', 'd["taksitlenecek"] = None if neden else tutar_yaz(f["toplam"] - f["dusen"])')]),
+    ('m53', 'N1 siparişi silinmiş teklif kilitli kalır', [('        if self._teklifin_siparisi(ad):\n            n.append', '        if self._teklifin_siparisi(ad) or self.teklifler[ad]["kabul"]:\n            n.append')]),
+    ('m54', 'N2 reddedilmiş teklif silinmez', [('self._teklif_kilidi(o["teklif"], red_de=False)', 'self._teklif_kilidi(o["teklif"])')]),
+    ('m55', 'N3 geçerlilik siparişin tarihine göre', [('self.bugun > t["gecerlilik"] and not o', 'tarih > t["gecerlilik"] and not o')]),
+    ('m56', 'N3 düzenlemede geçerlilik tarihten önce olabilir', [('if son and son < tarih:', 'if False:')]),
+    ('m57', 'N4 tamamlanmış sipariş düzenlenmez', [('        bagli = self._bagli_belgeler(ad)\n        if "cari" in o and', '        if self.siparis_durumu(ad) == "Tamamlandı":\n            n.append("siparis_kapali")\n        bagli = self._bagli_belgeler(ad)\n        if "cari" in o and')]),
+    ('m58', 'N5 faturalı satırın ürünü değişir', [('if (fat or tas) and (yeni[k]["urun"]', 'if False and (yeni[k]["urun"]')]),
+    ('m59', 'N5 karşılığı kalmayan satır bağlı döner', [('if k in sr and (sr[k]["urun"], sr[k]["birim"]) == f["bagUrun"][k]}', 'if k in sr}')]),
+    ('m60', 'N6 azaltılmayan satır da faturalanana bakar', [('if yeni[k]["miktar"] < r["miktar"] and yeni', 'if yeni')]),
+    ('m61', 'N7 silinmiş taslakta fazla sorusu fatura kuralıyla', [('self._fazla_mi(f["siparis"], bag, f["durum"], haric=ad)', 'self._fazla_mi(f["siparis"], bag, "fatura", haric=ad)')]),
+    ('m62', 'N7 kapalı siparişin taslağı düzenlenir', [('if taslak and f["bag"] and self._al("siparis", siparis)["kapali"]:', 'if False:')]),
+    ('m63', 'N9 kesim gününün kendisi açık', [('elif self.kesim and any(t <= self.kesim', 'elif self.kesim and any(t < self.kesim')]),
+    ('m64', 'N9 kesimden eski taslakla devir yapılır', [('            raise Red("kesim_oncesi_taslak")', '            pass')]),
+    ('m65', 'N10 yenilemede siparişten fatura kesilir', [('            s = self._al("siparis", siparis)\n            if self.yenileme:\n                n.append("yenileme")', '            s = self._al("siparis", siparis)\n            if self.yenileme:\n                pass')]),
+    ('m66', 'N11 iadeli faturaya dokunulur', [('return any(i["fatura"] == ad and not i["iptal"] for i in self.iadeler.values())', 'return False')]),
+    ('m67', 'N11 carisi değişmiş siparişe kopya bağlanır', [('if not s["silindi"] and s["cari"] == k["cari"]:', 'if not s["silindi"]:')]),
+    ('m68', 'N11 iptal edilmiş fatura silinir', [('            n.append("iptal_edilmis")\n        if self._iadeli(o["fatura"]):', '            pass\n        if self._iadeli(o["fatura"]):')]),
+    ('m69', 'N12 silinmiş fatura da sırada sayılır', [('if f["no"] and not f["silindi"] and', 'if f["no"] and')]),
+    ('m70', 'N12 iptal edilmiş fatura sırada sayılmaz', [('if f["no"] and not f["silindi"] and', 'if f["no"] and not f["silindi"] and f["durum"] != "iptal" and')]),
+    ('m71', 'N12 düzenlemede bir sonraki faturaya bakılmaz', [(' or bool(sonra) and min(sonra)[1] < tarih', '')]),
+    ('m72', 'N13 ilk vade fatura günü de reddedilir', [('return bool(vade) and vade < f["tarih"]', 'return bool(vade) and vade <= f["tarih"]')]),
+    ('m73', 'N13 taslak yazılırken de bakılır', [('        if f["durum"] == "fatura":\n            self._kayit_nedenleri(f, n)', '        if True:\n            self._kayit_nedenleri(f, n)')]),
+    ('m74', 'N14 iptal edilenin peşini alacak kalır', [('return belge - sum(t for _, t in self._paralar(cari))', 'return belge - sum(t for _, t in self._paralar(cari)) - sum(f["pesin"] for f in self.faturalar.values() if f["cari"] == cari and (f["silindi"] or f["durum"] == "iptal"))')]),
+    ('m75', 'N15 taksit payı en yakına yuvarlanır', [('pay = tutar // adet', 'pay = (2 * tutar + adet) // (2 * adet)')]),
+    ('m76', "N16 vade günü 28'e çekilir", [('min(g.day, son)', 'min(g.day, 28)')]),
+    ('m77', 'N17 para sayılmış fatura taksitlenir', [('n.append("odeme_sayilmis")', 'pass')]),
+    ('m78', 'N17 kendi peşini de engel sayılır', [('return kalan[(ad, 0)] < f["toplam"] - f["pesin"]', 'return kalan[(ad, 0)] < f["toplam"]')]),
+    ('m79', 'N17 sonradan taksitlemede seçim işaretsiz gelir', [('            yeni["secim"] = bool(siparis)', '            yeni["secim"] = False')]),
+    ('m80', 'N18 yalnız tarihi değişende düşen avans yeniden bulunur', [('for a in ("toplam", "pesin", "plan", "secim")', 'for a in ("toplam", "pesin", "plan", "secim", "tarih")')]),
+    ('m81', 'N18 carisi değişende düşen avans eski kalır', [('degisti = tasindi or any', 'degisti = any')]),
+    ('m82', 'N19 düşen kısım kendi ilk taksitinden sonra', [('key=lambda b: (b[2], b[1], b[3], b[0][1])', 'key=lambda b: (b[2], b[1], b[3], -b[0][1])')]),
+    ('m83', 'N20 eşitlikte sonra yazılan önce', [('key=lambda b: (b[2], b[1], b[3], b[0][1])', 'key=lambda b: (b[2], b[1], -b[3], b[0][1])')]),
+    ('m84', 'N21 bekleyen avans vade sırasıyla gider', [('        avans = ode(avans, sorted(dogan, key=lambda b: (b[3], b[0][1])))\n', '        avans = ode(avans, sorted(dogan, key=lambda b: (b[2], b[3], b[0][1])))\n')]),
+    ('m85', 'N22 düzenlenen borç sona gider', [('b["tarih"], b["vade"] = yeni, vade\n', 'b["tarih"], b["vade"], b["yazim"] = yeni, vade, self._sirala()\n')]),
+    ('m86', 'N22 geri yüklenen fatura sona gider', [('f["silindi"], f["bag"] = False, bag ', 'f["yazim"], f["silindi"], f["bag"] = self._sirala(), False, bag ')]),
+    ('m87', 'N22 carisi değişen fatura eski sırasını korur', [('if tasindi and not taslak:', 'if False:')]),
+    ('m88', 'N22 taslak yazıldığı andaki sırayı alır', [('"no": None, "yazim": None}', '"no": None, "yazim": self._sirala()}'), ('f["durum"], f["no"], f["yazim"] = "fatura", self._numara("fatura", f["tarih"]), self._sirala()', 'f["durum"], f["no"] = "fatura", self._numara("fatura", f["tarih"])')]),
+    ('m89', 'N23 yalnız ilk neden yazılır', [('raise Red(*dict.fromkeys(n))', 'raise Red(n[0])')]),
 ]
 
 
@@ -150,11 +184,11 @@ def mutasyon(liste):
 # ------------------------------ ikinci para hesabı (model.dagit'ten ayrı düzen: tek tek para, tek tek borç)
 
 def saf(borclar, paralar):
-    """borclar: [[ad, belge, vade, tutar]] · paralar: [[gün, tutar]] → {ad: kalan}, artan"""
-    olay = [(b[1], 0, b[2], i) for i, b in enumerate(borclar)] + [(p[0], 1, p[0], i) for i, p in enumerate(paralar)]
+    """borclar: [[(ad, parça), belge, vade, tutar, yazılış]] · paralar: [[gün, tutar]] → {(ad, parça): kalan}, artan. Doğan borca kese yazılış sırasıyla (N21)."""
+    olay = [(b[1], 0, b[4], b[0][1], i) for i, b in enumerate(borclar)] + [(p[0], 1, 0, 0, i) for i, p in enumerate(paralar)]
     kalan = [b[3] for b in borclar]
     dogan, kese = [], 0
-    for _, tur, _, i in sorted(olay):
+    for _, tur, _, _, i in sorted(olay):
         if tur == 0:
             v = min(kese, kalan[i])
             kese -= v
@@ -166,7 +200,7 @@ def saf(borclar, paralar):
                 acik = [j for j in dogan if kalan[j]]
                 if not acik:
                     break
-                j = min(acik, key=lambda q: (borclar[q][2], borclar[q][1]))
+                j = min(acik, key=lambda q: (borclar[q][2], borclar[q][1], borclar[q][4], borclar[q][0][1]))
                 v = min(para, kalan[j])
                 kalan[j] -= v
                 para -= v
@@ -181,18 +215,18 @@ def cari_borclari(m, d, cari, haric=None):
         if b["cari"] != cari or b["silindi"]:
             continue
         if b["plan"]:
-            k += [[(ad, i), b["tarih"], M.gun(t["vade"]), M.kurus(t["tutar"])] for i, t in enumerate(d["digerBorclar"][ad]["taksitler"], 1)]
+            k += [[(ad, i), b["tarih"], M.gun(t["vade"]), M.kurus(t["tutar"]), b["yazim"]] for i, t in enumerate(d["digerBorclar"][ad]["taksitler"], 1)]
         else:
-            k.append([(ad, 0), b["tarih"], b["vade"] or b["tarih"], b["tutar"]])
+            k.append([(ad, 0), b["tarih"], b["vade"] or b["tarih"], b["tutar"], b["yazim"]])
     for ad, f in m.faturalar.items():
         if ad == haric or f["cari"] != cari or f["silindi"] or f["durum"] != "fatura":
             continue
         c = d["faturalar"][ad]
         if f["plan"]:
-            k.append([(ad, 0), f["tarih"], f["tarih"], M.kurus(c["dusenAvans"])])
-            k += [[(ad, i), f["tarih"], M.gun(t["vade"]), M.kurus(t["tutar"])] for i, t in enumerate(c["taksitler"], 1)]
+            k.append([(ad, 0), f["tarih"], f["tarih"], M.kurus(c["dusenAvans"]), f["yazim"]])
+            k += [[(ad, i), f["tarih"], M.gun(t["vade"]), M.kurus(t["tutar"]), f["yazim"]] for i, t in enumerate(c["taksitler"], 1)]
         else:
-            k.append([(ad, 0), f["tarih"], f["vade"] or f["tarih"], f["toplam"] - f["pesin"]])
+            k.append([(ad, 0), f["tarih"], f["vade"] or f["tarih"], f["toplam"] - f["pesin"], f["yazim"]])
     return k
 
 
@@ -218,9 +252,7 @@ def rastgele(tohum, islem, sayac):
         if "sus" in d:
             continue
         son = d
-        for cari in ("M1", "M2"):
-            if cari not in m.cariler:
-                continue
+        for cari in [c for c in m.cariler if c != "M3"]:
             bor = cari_borclari(m, d, cari)
             par = [[t["tarih"], t["tutar"]] for t in m.tahsilatlar.values() if t["cari"] == cari and not t["silindi"]]
             kal, artan = saf(bor, par)
@@ -243,9 +275,9 @@ def rastgele(tohum, islem, sayac):
         f = m.faturalar.get(ad)
         if r["sonuc"] == "kabul" and f and f["durum"] == "fatura" and f["plan"] and f["cari"] != "M3":
             net = f["toplam"] - f["pesin"]
-            bor = [b for b in cari_borclari(m, d, f["cari"], ad) if b[1] <= f["tarih"]] + [["BU", f["tarih"], f["tarih"], net]]
+            bor = [b for b in cari_borclari(m, d, f["cari"], ad) if b[1] <= f["tarih"]] + [[("BU", 0), f["tarih"], f["tarih"], net, f["yazim"]]]
             par = [[t["tarih"], t["tutar"]] for t in m.tahsilatlar.values() if t["cari"] == f["cari"] and not t["silindi"] and t["tarih"] <= f["tarih"]]
-            beklenen = net - saf(bor, par)[0]["BU"] if f["secim"] else 0
+            beklenen = net - saf(bor, par)[0][("BU", 0)] if f["secim"] else 0
             sayac["dusen"] += 1
             sayac["dusenSifirdanBuyuk"] += beklenen > 0
             if M.tutar_yaz(beklenen) != d["faturalar"][ad]["dusenAvans"]:
