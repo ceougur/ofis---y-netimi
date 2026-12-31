@@ -1,0 +1,37 @@
+// S56: 001'in devri hazırlandıktan sonra program, veri düzenini değiştiren yeni sürümle açılırsa ne olur? node s56.mjs <asıl> <kopya71>
+import { mkdirSync, existsSync, readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+const [asil, yeni, kip = "yeni"] = process.argv.slice(2);
+const A = await import(path.join(asil, "test/fixtures/devir-d4b2-ortak.mjs"));
+const side = await A.boot({ now: A.NOW });
+const api = side.api;
+await A.basicScenario(api, A.ROOT);
+const bak = async (a, ek = "") => {
+  const list = (await a.get("/api/workspace/accounts" + ek)).data;
+  const s = (list.accounts || list.items || []).map(x => `${x.name}:${x.balance}`).join(" ");
+  const c = (await a.get("/api/workspace/cash" + ek)).data;
+  return `cari ${s} · kasa ${c.balance ?? c.totals?.balance ?? JSON.stringify(c).slice(0, 80)}`;
+};
+console.log("devirden önce:", await bak(api));
+const { job } = await A.takas(api);
+console.log("devir işi:", job.state, "·", job.takas?.yontem, "·", job.uyarilar?.[0]?.metin?.slice(0, 260));
+const { dataDir, backupDir } = side.server;
+await side.server.app.close();
+const kok = kip === "yeni" ? yeni : asil;
+const H = await import(path.join(kok, "test/helpers.mjs"));
+const O = await import(path.join(kok, "test/banka-210-ortak.mjs"));
+const server = await H.startTestServer({ dataDir, backupDir, now: A.NOW });
+const st = server.app.stagedRestore;
+console.log(`açılış (${kip}):`, JSON.stringify({ ok: st?.ok, error: st?.error, code: st?.code }));
+const api2 = O.apiOf(await H.loginAdmin(server));
+console.log("açılıştan sonra:", await bak(api2));
+const d = await api2.get("/api/admin/devir");
+console.log("devir ekranı:", d.status, JSON.stringify(d.data).slice(0, 1500));
+const ls = (await import("node:sqlite")).DatabaseSync;
+const db = new ls(server.app.config.dbPath, { readOnly: true });
+console.log("devir.years:", db.prepare("SELECT value FROM settings WHERE key='devir.years'").get()?.value || "yok", "· sürüm", db.prepare("PRAGMA user_version").get().user_version);
+console.log("devir.lastSwap:", (db.prepare("SELECT value FROM settings WHERE key='devir.lastSwap'").get()?.value || "yok").slice(0, 900));
+db.close();
+console.log("arşiv kaydı:", JSON.stringify(server.app.companies.archiveOf(A.ROOT, A.YEAR) || null)?.slice(0, 200));
+await server.app.close();
+process.exit(0);

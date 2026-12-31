@@ -1,0 +1,6 @@
+devirden sonra Açık Faturalar satırı 2
+oturumda Mahsup Et 31.12: 200 
+kilit geri alınınca: 409 Karşı fatura bu carinin açık, karşı yöndeki faturası olmalı.
+Bitir done 
+sonra Açık Faturalar satırı 0
+Mutabakat yeşil

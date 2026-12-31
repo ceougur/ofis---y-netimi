@@ -1,0 +1,8 @@
+(Use `node --trace-warnings ...` to show where the warning was created)
+(Use `node --trace-warnings ...` to show where the warning was created)
+(Use `node --trace-warnings ...` to show where the warning was created)
+===== true sadece-bakiye
+cekdonen {"bak":600,"gec":600,"debit":600,"credit":0,"sup":[],"kart":[[600,200,0,400,400]],"af":[]} ocakGec 400
+h34 {"bak":400,"gec":400,"debit":400,"credit":0,"sup":[],"kart":[[600,200,0,400,400]],"af":[]} ocakGec 200
+sontaksit {"bak":1200,"gec":1200,"debit":1200,"credit":0,"sup":[],"kart":[[600,300,0,300,300]],"af":["01.11.2026|FIS2026000000002|Alacak (Satış)|Cari sontaksit|01.11.2026|900,00 TL|900,00 TL|111 gün|90+ Gün"]} ocakGec 1200
+rapor {"h":["Cari No","Cari","Neden","Tarih","Tutar","Karşılık","Tahsil Edilen","Değersiz","Kalan","Durum"],"r":[]} 
