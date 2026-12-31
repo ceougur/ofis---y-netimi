@@ -4,7 +4,7 @@
 // dökümü yanlış borçtan okuyan "bütünüyle iade" hücresinde, karttan alınan parayı öbür karta yazan "B kartından" hücrelerinde düşer.
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
-import { DEVIR_GUNU, MAYIS, OCAK, SUBAT, alis, elle, g, iade, karttan, kos, parcaliFatura, supheli, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
+import { DEVIR_GUNU, MAYIS, OCAK, SUBAT, alis, elle, g, iade, kartiKapat, karttan, kos, parcaliFatura, supheli, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
 
 const iptal = (gun, sira) => elle(gun, (p, o) => p.iptal(o.f[sira].id));
 const elleKart = (gun, toplam, taksitler, ek = {}) => elle(gun, async (p, o) => {
@@ -55,6 +55,8 @@ const H = {
   "iki kart kısmen, alış 300, 700": { mayis: 0, adim: AB([alis("10.11", 300), tahsilat("11.11", 700)]), bekle: [0, 0, 200, [600, 300, 0, [0]], [600, 400, 200, [0]]] },
   "iki kart kısmen, 700 yazılıp silinir": { mayis: 900, adim: AB([tahsilat("10.11", 700), tahsilatSil("11.11")]), bekle: [600, 600, 1200, [600, 0, 600, [300]], [600, 0, 600, [300]]] },
   "iki kart kısmen, 700, 100'ü şüpheli": { mayis: null, adim: AB([tahsilat("10.11", 700), supheli("11.11", 100)]), bekle: [0, 0, 500, [600, 400, 200, [0]], [600, 300, 300, [0]]] },
+  "iki kart kısmen, 700, ikincisi Borçta Kalsın": { mayis: 200, adim: AB([tahsilat("10.11", 700), kartiKapat("11.11", 1)]), bekle: [0, 0, 500, [600, 400, 200, [0]], [600, 300, 300, [0]]] },
+  "iki kart kısmen, 700, birincisi Borçta Kalsın": { mayis: 200, adim: AB([tahsilat("10.11", 700), kartiKapat("11.11", 0)]), bekle: [0, 0, 500, [600, 400, 200, [0]], [600, 300, 300, [0]]] },
   "iki fatura, 700, ikincisi iptal": { mayis: 0, adim: ABf([tahsilat("10.11", 700), iptal("11.11", 1)]), bekle: [0, 0, -100, [600, 600, 0, [0]], [null, null, 0, null]] },
   "üç kart kısmen, 1.000": { mayis: 100, adim: AB([borc("05.11", 400, "01.07"), elleKart("06.11", 400, [["01.02", 200]]), tahsilat("10.11", 1000)]), bekle: [0, 0, 600, [600, 500, 100, [0]], [600, 300, 300, [0]], [400, 200, 200, [0]]] },
   "paylar farklı (200 / 450), 800": { mayis: 250, adim: [...ayir([["01.12", 200]], [["01.01", 450]]), tahsilat("10.11", 800)], bekle: [0, 0, 400, [600, 350, 250, [0]], [600, 450, 150, [0]]] },
