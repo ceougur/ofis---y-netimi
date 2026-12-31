@@ -49,6 +49,7 @@ export const APPLY_RULES = Object.freeze({
   free_cells: { arsiv: "aynen", yeniYil: "aynen" }, free_history: { arsiv: "aynen", yeniYil: "aynen" }, plan_groups: { arsiv: "aynen", yeniYil: "aynen" }, accounts: { arsiv: "aynen", yeniYil: "aynen" },
   stock_items: { arsiv: "aynen", yeniYil: "aynen" }, audit_events: { arsiv: "aynen", yeniYil: "aynen" }, error_log: { arsiv: "aynen", yeniYil: "aynen" }, integrity_log: { arsiv: "aynen", yeniYil: "aynen" }, edoc_usage: { arsiv: "aynen", yeniYil: "aynen" },
   edoc_usage_meta: { arsiv: "aynen", yeniYil: "aynen" }, einvoice_inbox: { arsiv: "aynen", yeniYil: "aynen" }, invoice_repeats: { arsiv: "aynen", yeniYil: "aynen" },
+  trade_docs: { arsiv: "aynen", yeniYil: "aynen" }, trade_doc_lines: { arsiv: "aynen", yeniYil: "aynen" }, // 2.5.8 göç 71
   message_sends: { arsiv: "anonim", yeniYil: "aynen" }, wa_batches: { arsiv: "aynen", yeniYil: "aynen" }, wa_jobs: { arsiv: "anonim", yeniYil: "aynen" }, wa_job_pdfs: { arsiv: "anonim", yeniYil: "aynen" },
   maliyet_sekmeler: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_kartlar: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_satirlar: { arsiv: "aynen", yeniYil: "aynen" },
   maliyet_adimlar: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_hucreler: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_basliklar: { arsiv: "aynen", yeniYil: "aynen" },

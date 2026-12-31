@@ -26,7 +26,7 @@ after(async () => {
 describe("2.5.7 K1 — göç 70", () => {
   const goc = MIGRATIONS.find(item => item.version === 70);
   it("eski dosyaya eklenir, hiçbir eski tablo ve satır değişmez; ikinci koşu ve yarım kalmış dosya sorunsuz", () => {
-    assert.equal(LATEST_VERSION, 70);
+    assert.equal(LATEST_VERSION, 71); //2.5.8: BEKLENTİ BİLEREK DEĞİŞTİ (göç 71 — Teklif ve Sipariş)
     const store = createStore(new DatabaseSync(":memory:"));
     runMigrations(store);
     store.exec("DROP TABLE error_log; PRAGMA user_version = 69");
@@ -34,7 +34,7 @@ describe("2.5.7 K1 — göç 70", () => {
     const sema = () => store.all("SELECT type, name, sql FROM sqlite_master WHERE name NOT LIKE '%error_log%' ORDER BY type, name");
     const once = sema();
     runMigrations(store);
-    assert.deepEqual([store.get("PRAGMA user_version").user_version, sema()], [70, once]);
+    assert.deepEqual([store.get("PRAGMA user_version").user_version, sema()], [71, once]); //2.5.8: BEKLENTİ BİLEREK DEĞİŞTİ (göç 71 — Teklif ve Sipariş)
     assert.equal(store.get("SELECT payload_json AS p FROM audit_events WHERE id = 'e1'").p, "{}");
     // Yarım: tablo var, dizin yok.
     store.exec("DROP INDEX idx_error_log_sig");
