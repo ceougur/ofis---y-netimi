@@ -1,6 +1,6 @@
 # 2.5.8 kod ajanları — ortak yönerge
 
-Ana oturum yazdı (31.12.2026). Kullanıcı "başla" dedikten sonra geçerlidir. Bağlamınızdaki CLAUDE.md aynen geçerli; burada yalnız bu sürüme özgü olan yazılı.
+Ana oturum yazdı (31.12.2026). Kullanıcı yanıtları 31.12.2026 07.47'de verdi; ilk dalga başladı. Kararı S-258-6 = B: bütün işler TEK SÜRÜMDE (2.5.8) çıkar. Bağlamınızdaki CLAUDE.md aynen geçerli; burada yalnız bu sürüme özgü olan yazılı.
 Okunacaklar, sırayla: görev metniniz → görevinizde adı geçen plan bölümü (`docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/<ad>/plan.md`, yalnız kendi işinizin başlığı) → `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §5.
 
 ## Çalışma yeri
@@ -15,7 +15,7 @@ Okunacaklar, sırayla: görev metniniz → görevinizde adı geçen plan bölüm
 - Bekleyen soru varsa (görev metninde "BEKLER" yazan parça) o parçaya dokunulmaz.
 - Kapalı konular: 1.4 Gider Ödemesi · S-257-6a / 6b · S-257-9 · çok kişili ofiste hız · davalık müşteri 1.2 / 1.3.
 - DOKUNULMAZ: CLAUDE.md, `docs/devir/*IS-LISTESI*`, `docs/devir/2.5.8-PLAN.md`, kılavuz HTML / PDF, sürüm numarası, CHANGELOG, imza / lisans / güncelleyici, `test/bagimsiz/**` (koşulur; değişmesi gereken beklenti raporda yazılır). `.github/workflows` ve `package.json`'da yalnız yeni testin / ekran senaryosunun satırı.
-- GÖÇ YOK (ET-56): 2.5.8'in ilk ve ikinci dalgasında veri tabanı düzeni DEĞİŞMEZ; yeni tablo / kolon / göç açılmaz. İşiniz göçsüz yapılamıyorsa durun, raporda yazın. (Göç 71 yalnız Adım 2'de, Teklif ve DEĞERSİZ paketlerinde açılır; kuralı o paketlerin görev metnindedir.)
+- GÖÇ YOK: bu dalgada veri tabanı düzeni DEĞİŞMEZ; yeni tablo / kolon / göç açılmaz. İşiniz göçsüz yapılamıyorsa durun, raporda yazın. (Göç yalnız iki pakette açılır, numaraları ayrılmıştır: 71 = Teklif, 72 = DEĞERSİZ; kuralı o paketlerin görev metnindedir.)
 
 ## Yazım ve ekran
 - Ürettiğiniz her ad (düğme, başlık, kolon, seçenek) her sözcüğü büyük harfle; cümleler cümle düzeninde. Hata ve soru cümlesi: ne oldu, neden, ne yapmalı; iç kod ve İngilizce yok.

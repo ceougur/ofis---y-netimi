@@ -1,6 +1,6 @@
 # "Başla" denince — ana oturumun adımları
 
-Kullanıcı (30.12.2026, AYNEN): "Ben başla dediğimde ilk kod dalgası ile başlarız."
+Kullanıcı (30.12.2026, AYNEN): "Ben başla dediğimde ilk kod dalgası ile başlarız." YANIT 31.12.2026 07.47: 45 soru yanıtlandı, S-258-6 = B (tek sürüm), "Teklif ajanlarının ilk dalgasını saat 10 da başlat".
 
 ## 1. Başlamadan (5 dakika)
 - `cd /home/user/ofis---y-netimi`; ağaç temiz, yerel = uzak; ortam denetimi (yük, bellek, disk ≥ 5 GB).

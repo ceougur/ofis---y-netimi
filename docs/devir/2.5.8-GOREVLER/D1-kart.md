@@ -37,7 +37,7 @@ ET-06 bu ajanda DEĞİL: DEVİR'in ikinci parçasında (kök neden kilit + devir
 - S-258-42 = A (öneri) · Notlardan çıkan yedi küçük düzeltme: Yedisi de düzelsin. İZİNLİ: 2-p3.184, 1-k1.92, 6-p5.5, 3-p2.8, 4-p1.7, 4-p1.11, T1-23.
 - S-258-49 = A (öneri) · Aralık'ta kapattığınız taksit kartını Ocak'ta açmak: Kart yeni yılda da Yeniden Aç ile açılsın, kalanı taksite bölünsün. Geçen yılın sayıları değişmez.
 - S-258-12 = A (öneri) · Silinen taksit kartı geri gelmiyor: Kart yine geri gelsin, 200 TL taksitlerden düşsün (kalan 400). Hiç silinmemiş gibi.
-- S-258-37 = A (öneri) · Seyrek altı durum: İlk üçü düzelsin, son üçü böyle kalsın. İZİNLİ: ET-63 (Adım 2), 2-p3:186, borcu silinmiş kart.
+- S-258-37 = A (öneri) · Seyrek altı durum: İlk üçü düzelsin, son üçü böyle kalsın. İZİNLİ: ET-63 (bu ajanda DEĞİL; ayrı ajan, üçüncü dalga), 2-p3:186, borcu silinmiş kart.
 - S-258-8 = A (öneri) · Eski müşteriye yeni taksit: borç hangi güne yazılsın?: Yeni borç bugünün tarihiyle yazılsın; kutunun ve Taksit Kartları raporundaki sütunun adı Borç Tarihi olsun ki o şikâyet geri gelmesin. Var olan borcu taksite bölen kartta müşterinin kayıt tarihi bugünkü gibi kalsın.
 - S-258-7 = A (öneri) · Taksitte pazarlık indirimi: Kartta İndirim düğmesi olsun. Toplam 12.000 kalır, yanında 1.200 indirim ayrı yazar; Kalan ve müşterinin borcu 8.800 olur. İndirimi ister beş taksite bölersiniz, ister son taksitten düşersiniz; tahsilat penceresi de indirimli taksiti (1.760) önerir. Silinince kart eski hâline döner.
 - S-258-30 = A (öneri) · 2.5.6'nın fazla küçülttüğü taksit kartları: Program bakılacak kartları listelesin, taksit gününü siz düzeltin. Hiçbir rakam habersiz değişmez.
