@@ -161,10 +161,11 @@ try {
   });
 
   // Pencerenin iki genişlikteki görüntüsü (ekran yürüyüşü); taşma ölçülür.
-  const gor = async ad => {
+  const gor = async (ad, yer = "") => {
     for (const [width, height] of [[1366, 768], [390, 844]]) {
       await page.setViewportSize({ width, height });
       await page.waitForTimeout(450);
+      if (yer) await page.locator(`${UST} ${yer}`).first().scrollIntoViewIfNeeded();
       const tasan = await page.evaluate(sel => { const node = document.querySelector(sel); return node ? Math.round(node.getBoundingClientRect().right - innerWidth) : 0; }, `${UST} .hof-modal`);
       ok(tasan <= 1, `${ad}: ${width} genişlikte pencere ekrandan taşmıyor (${tasan})`);
       await shot(`${ad}-${width}`);
@@ -232,8 +233,7 @@ try {
     ok(!/KDV mahsubu/.test(await uyari()), "dokunmadan açılan faturada KDV mahsubu yazısı yok");
     await fiyat("1500");
     ok(/Ekim 2026 KDV mahsubu yapılmış\. Kaydederseniz o ayın KDV'si değişir/.test(await uyari()), `tutar değişince: ${await uyari()}`);
-    await page.locator(`${UST} .hof-inv-problems`).scrollIntoViewIfNeeded();
-    await gor("2-kdv-mahsup");
+    await gor("2-kdv-mahsup", ".hof-inv-problems");
     await fiyat("1000");
     ok(!/KDV mahsubu/.test(await uyari()), "eski tutara dönünce yazı kalkar");
     await belge(satis.id);
@@ -249,7 +249,7 @@ try {
     ok(!/Gider Ödemesi yazılmış/.test(await uyari()), "başka tutarda gider yazısı yok");
     await fiyat("1000");
     ok(/Bu cariye 05\.11\.2026 tarihinde ₺?1\.200,00( TL)? Gider Ödemesi yazılmış\. Bu fatura aynı giderinse gider iki kez yazılır/.test(await uyari()), `aynı gider: ${await uyari()}`);
-    await gor("2-gider");
+    await gor("2-gider", ".hof-inv-problems");
   });
 
   await adim("3. Alış Düzenle'de belgenin kendi ciro çeki işaretli gelir", async () => {
@@ -261,14 +261,15 @@ try {
     const durum = async () => [await page.$$eval(`${UST} [data-endorse]`, nodes => nodes.map(node => `${/PRT-\d/.exec(node.parentElement.innerText)[0]} ${node.checked}`)), /Kalan[^0-9]*949,75/.test(await o.metin(`${UST} [data-pay-rest]`))];
     esit(await durum(), [["PRT-1 true"], true], "çek işaretli, kalan 949,75");
     ok(!/· ·/.test(await o.metin(`${UST} .hof-inv-endorse`)), await o.metin(`${UST} .hof-inv-endorse`));
-    await page.locator(`${UST} .hof-inv-endorse`).scrollIntoViewIfNeeded();
-    await gor("3-ciro");
+    await gor("3-ciro", ".hof-inv-endorse");
     await page.click(`${UST} [data-act="pay-endorse"]`);
     await page.waitForTimeout(900);
     esit([await durum(), await page.$$eval(`${UST} [data-act="pay-endorse"]`, nodes => nodes.length)], [[["PRT-1 true", "PRT-2 false"], true], 0], "Portföyden Ciro Et portföyün kalanını ekler");
     await page.click(`${UST} [data-endorse]:not(:checked)`);
     await page.waitForTimeout(900);
     await page.click(`${UST} [data-act="issue"]`);
+    await page.waitForSelector(`${UST} [data-answer="yes"]`);
+    await page.click(`${UST} [data-answer="yes"]`);
     await page.waitForTimeout(2500);
     const yeni = await must("belge", api.get(`${W}/invoices/${f.id}`));
     esit([yeni.payment.endorse.length, yeni.open], [2, 849.75], "PRT-2 de işaretlenip kaydedilince");
@@ -295,7 +296,7 @@ try {
     esit(await yazi(), "", "borç kadar ödemede yazı yok");
     await o.doldur("amount", "100");
     ok(/ kartının borcu ₺?40,00( TL)?\. Ödeme kaydedilirse ₺?60,00( TL)? kartta alacak olarak kalır\. Karttan yapılan harcamalar girilmemiş olabilir\.$/.test(await yazi()), `100 TL: ${await yazi()}`);
-    await gor("4-kart");
+    await gor("4-kart", "[data-card-over]");
     await o.kaydet();
     await o.kapat();
     const kartta = () => api.get(`${W}/bank/accounts/${kart}`).then(({ data }) => data.account?.balanceMinor ?? data.balanceMinor);
@@ -344,8 +345,7 @@ try {
     await page.waitForSelector(`${UST} [name="planId"]`);
     await page.waitForTimeout(500);
     esit([await secenek("planId"), await page.$$eval(`${UST} [name="planId"] option`, nodes => nodes.length)], ["Kapanan Kart · Kapatılmış Kart", 2], "senedin sayıldığı kapatılmış kart seçili; öbür kapalı kart listede yok");
-    await page.locator(`${UST} [name="planId"]`).scrollIntoViewIfNeeded();
-    await gor("5-senet");
+    await gor("5-senet", '[name="planId"]');
 
     await o.kapat();
     await page.evaluate(() => void window.HOF.accounts.open());
@@ -378,7 +378,9 @@ try {
   });
 
   await adim("6. Görüşme Notu", async () => {
-    await yukle("Not Defteri", [tablo("Notlar", ["2026/21", "Ece Koç"], ["2026/22", "Nil Er"])]);
+    await yukle("Not Defteri", [{ name: "Notlar", matrix: [["Dosya No", "Müvekkil", "AÇIKLAMA"], ["2026/21", "Ece Koç", ""], ["2026/22", "Nil Er", ""]] }]);
+    const { sector } = await must("sektör", api.post(`${W}/sectors/custom`, { name: "Takip Masası", record: "dosya", modules: { tahsilat: true, haciz: true } }));
+    await must("sektör uygula", api.post(`${W}/insight/sector`, { sectorId: sector.id, source: "manual" }));
     await yenile();
     const KUTU = ".note-section textarea";
     const not = no => o.store.get("SELECT note FROM case_notes WHERE case_key = ?", no)?.note ?? null;

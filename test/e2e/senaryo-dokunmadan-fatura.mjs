@@ -487,13 +487,14 @@ try {
     ok(now === 80, `kurulum: son alış 80 (06.10); düzenlenen alış 60 (04.10): ${now}`);
     await ikiKez(F.eskiAlis);
   });
-  await step(D, "carinin adresi değişti: kesilmiş belgenin alıcı bilgisi", async () => {
+  await step(D, "carinin adresi değişti: Düzenle ile kaydedilen belge adresi karttan alır", async () => {
     tick();
     await must("cari düzelt", api.put(`${W}/accounts/${C.degisen}`, { name: "Değişen Müşteri", type: "customer", address: "Yeni Adres 99", city: "İzmir" }));
     const eski = JSON.parse(row("SELECT party_json AS p FROM invoices WHERE id = ?", F.degisen).p);
     const yeni = row("SELECT address, city FROM accounts WHERE id = ?", C.degisen);
     ok(eski.address === "Eski Adres 1" && yeni.address === "Yeni Adres 99", `kurulum: belgede '${eski.address}', cari kartında '${yeni.address}'`);
-    await ikiKez(F.degisen);
+    // S-258-48 = A: vergi no'su olmayan müşteride de Düzenle ile kaydedilen belge adı ve adresi karttan alır (2.5.7'de eski adres kalırdı).
+    await ikiKez(F.degisen, { ilk: { neden: "S-258-48 = A: belgenin adı ve adresi cari kartından yenilenir", db: [/^invoices\.party_json: .*"address":"Eski Adres 1","city":"Ankara".* → .*"address":"Yeni Adres 99","city":"İzmir"/] } });
   });
   await step(D, "ürünün alış fiyatı değişti: eski satışın maliyeti", async () => {
     const urunRow = await must("ürün", api.get(`${W}/stock/${kg}`));
