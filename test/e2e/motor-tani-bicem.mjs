@@ -1,7 +1,7 @@
 // DENEME: hof-home.css gecikince betikler onu bekliyor mu? (yeni ana ekranın "biçem geldi mi" denetimi). Her motor aynı ölçümle: giriş ekranı, 12 yenileme.
-import { ayar, bekle, cozumluIstemci, programAc } from "./motor-ortak.mjs";
+import { ayar, bekle, bugunkuIstemci, programAc } from "./motor-ortak.mjs";
 import { motorAdi, tarayiciAc } from "./tarayici.mjs";
-for (const [cesit, ek] of [["bugünkü", {}], ["çözüm adayı", { publicDir: cozumluIstemci() }]]) {
+for (const [cesit, ek] of [["bugünkü", { publicDir: bugunkuIstemci() }], ["çözüm adayı", {}]]) {
   const { app, BASE } = await programAc("127.0.0.1", ek); const browser = await tarayiciAc();
   for (const ms of [0, 50, 500, 1500]) {
     ayar.bicemGecikme = ms; const page = await (await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: "tr-TR" })).newPage(); let eski = 0; const N = 12; let iz = "";

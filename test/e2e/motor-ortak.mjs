@@ -31,10 +31,12 @@ export const cokusRaporu = async () => {
 // hof-home.css yanıtını geciktirir (biçem ↔ betik sırası denemesi).
 const asilSon = http.ServerResponse.prototype.end; ayar.bicemGecikme = 0;
 http.ServerResponse.prototype.end = function end(...a) { if (ayar.bicemGecikme && /hof-home\.css/.test(this.req?.url || "")) { setTimeout(() => asilSon.apply(this, a), ayar.bicemGecikme); return this; } return asilSon.apply(this, a); };
-// ÇÖZÜM ADAYI (yalnız deneme): biçem bağlantılarından sonra "defer" olmayan boş bir betik; ayrıştırıcı biçemler gelene dek orada bekler, defer betikler ondan sonra koşar.
-export const cozumluIstemci = () => {
+// Bu daldaki istemci ÇÖZÜM ADAYIDIR (hof-bekle.js + hof-stock.js'te düğme yazısı yalnız değişince yazılır). bugunkuIstemci() ikisini geri alıp yayındaki hâli kurar.
+export const bugunkuIstemci = () => {
   const hedef = path.join(mkdtempSync(path.join(tmpdir(), "destekofis-ist-")), "client"); cpSync(path.resolve("client"), hedef, { recursive: true });
-  const html = path.join(hedef, "index.html"); const t = readFileSync(html, "utf8"); const im = '    <script defer src="/assets/hof-core.js'; if (t.split(im).length !== 2) throw new Error("index.html beklenen yerde değil");
-  writeFileSync(html, t.replace(im, `    <script src="/assets/hof-bekle.js?v=2.5.7"></script>\n${im}`)); writeFileSync(path.join(hedef, "assets", "hof-bekle.js"), "/* biçemler geldi */\n"); return hedef;
+  const degistir = (dosya, eski, yeni) => { const f = path.join(hedef, dosya); const t = readFileSync(f, "utf8"); if (t.split(eski).length !== 2) throw new Error(`${dosya}: beklenen metin yok`); writeFileSync(f, t.replace(eski, yeni)); };
+  degistir("index.html", '    <script src="/assets/hof-bekle.js?v=2.5.7"></script>\n', "");
+  degistir("assets/hof-stock.js", 'const ad = service ? "Hizmeti Aç" : "Ürünü Aç"; if (submit && submit.textContent !== ad) submit.textContent = ad;', 'if (submit) submit.textContent = service ? "Hizmeti Aç" : "Ürünü Aç";');
+  return hedef;
 };
 export const komut = k => { try { return execSync(k).toString().trim(); } catch (e) { return `(${String(e.message).split("\n")[0]})`; } };

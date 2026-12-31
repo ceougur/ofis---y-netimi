@@ -3,7 +3,7 @@ import { spawn } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { agAdresi, ayar, bekle, cokusRaporu, cozumluIstemci, komut, PASS, programAc } from "./motor-ortak.mjs";
+import { agAdresi, ayar, bekle, cokusRaporu, bugunkuIstemci, komut, PASS, programAc } from "./motor-ortak.mjs";
 
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "artifacts", "safari"); rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT, { recursive: true });
 const W = "http://127.0.0.1:4723"; const modal = ".hof-modal-backdrop.is-visible";
@@ -39,11 +39,11 @@ const kos = async (ad, adres, ek, { gecikmeler, excelDene }) => {
     }
   } finally { await istek("DELETE", S).catch(() => null); await app.close?.(); }
 };
-let cikis = 0; const cozum = cozumluIstemci();
+let cikis = 0; const bugun = { publicDir: bugunkuIstemci() };
 for (const [ad, adres, ek, is] of [
-  ["bugünkü, aynı bilgisayar", "127.0.0.1", {}, { gecikmeler: [[0, 25], [300, 6]], excelDene: true }],
-  ["bugünkü, ofisteki ikinci bilgisayar", agAdresi(), {}, { gecikmeler: [[0, 25]], excelDene: false }],
-  ["ÇÖZÜM ADAYI, aynı bilgisayar", "127.0.0.1", { publicDir: cozum }, { gecikmeler: [[0, 25], [300, 6]], excelDene: true }],
-  ["ÇÖZÜM ADAYI, ofisteki ikinci bilgisayar", agAdresi(), { publicDir: cozum }, { gecikmeler: [[0, 25]], excelDene: false }],
+  ["bugünkü, aynı bilgisayar", "127.0.0.1", bugun, { gecikmeler: [[0, 25], [300, 6]], excelDene: true }],
+  ["bugünkü, ofisteki ikinci bilgisayar", agAdresi(), bugun, { gecikmeler: [[0, 25]], excelDene: false }],
+  ["ÇÖZÜM ADAYI, aynı bilgisayar", "127.0.0.1", {}, { gecikmeler: [[0, 25], [300, 6]], excelDene: true }],
+  ["ÇÖZÜM ADAYI, ofisteki ikinci bilgisayar", agAdresi(), {}, { gecikmeler: [[0, 25]], excelDene: false }],
 ]) try { await kos(ad, adres, ek, is); } catch (e) { cikis = 1; console.log(`HATA ${ad}: ${String(e.message).slice(0, 300)}`); await cokusRaporu(); }
 drv.kill(); console.log("safari bitti"); process.exit(cikis);
