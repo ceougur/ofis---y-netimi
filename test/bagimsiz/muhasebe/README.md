@@ -21,7 +21,7 @@ ve çelişirse O geçer. Bölüm bulma: satır numarası değil kural numarası 
 | Excel kartı (KG-5), günü ve önceden ödeneni | K-D 2 KD2-4 (Kayıt Tarihi) | Bakım 8 W16'nın yerine geçti; bakım 16 İ16-10, İ16-16; bakım 17 İ17-8; bakım 19 İ19-5; bakım 14 İ9 |
 | Karşılıksız evrak | Bakım 2 R20; bakım 3 T1 – T8 | Bakım 4 Y10 – Y12; bakım 5 Z1, Z2 |
 | Carisiz evrak | Bakım 8 W6 – W9 | Bakım 8 Q2 (carisiz alınan evrakın karşılıksızı) |
-| Şüpheli alacak (128), 120 / 128 payı | Model kapsamı "Şüpheli caride alacak satırları"; bakım 2 R14 | Bakım 4 Y1 – Y7; bakım 5 Z5 – Z7; bakım 6 X1 – X6; bakım 12 Ş13 – Ş15; bakım 13 Ü12 – Ü14, Ü20; **bakım 27 İ27-1 – İ27-5** (aynı gün Al'dan ÖNCE yazılmış faturasız nakit / havale / POS o kaydı kapatmaz; "aynı gün: al → … → alacak satırı" sırası öbür alacak satırlarında sürer) |
+| Şüpheli alacak (128), 120 / 128 payı | Model kapsamı "Şüpheli caride alacak satırları"; bakım 2 R14 | Bakım 4 Y1 – Y7; bakım 5 Z5 – Z7; bakım 6 X1 – X6; bakım 12 Ş13 – Ş15; bakım 13 Ü12 – Ü14, Ü20; **bakım 27 İ27-1 – İ27-5** (aynı gün Al'dan ÖNCE yazılmış faturasız nakit / havale / POS o kaydı kapatmaz; "aynı gün: al → … → alacak satırı" sırası öbür alacak satırlarında sürer); **bakım 28 İ28-1 – İ28-3** (faturaya bağlı ödeme ve eski kaydı kısmen kapatmış ödemenin artanı da; İ27-3 ve İ27-4'ün bu iki sözü kalktı), **İ28-6** (yalnız bu sürümden sonra yazılan kayıt), **İ28-7** (tutarı düzeltilip sığmayan ödemede kural kalkar) |
 | **Değersiz Alacak: kısmi yazım, KDV payı** | **Bakım 23 İ23-12** | **Bakım 24 İ24-4** (Mevcut Borç kartının içindeki faturada pay 0) |
 | **Alacak Yaz'ın nedeni (611 / 770.90)** | **Bakım 23 İ23-10** | — |
 | Gider türü ve hesabı | Bakım 2 R17; bakım 13 Ü3 | Bakım 23 İ23-11 (Diğer Giderler → 770; boş tür AÇIK SORU); **bakım 24 İ24-1** (soru kapandı: alan yazılmazsa 770; gerçekten boş tür 770.90, dilde yok) |
@@ -42,7 +42,7 @@ ve çelişirse O geçer. Bölüm bulma: satır numarası değil kural numarası 
 | **Kural Farkı'nın Bilanço / Gelir Tablosu'ndaki yeri** | **Bakım 23 İ23-15** | **Bakım 25 İ25-3** ("Kural Farkı Düzeltildi" bilgi satırı) |
 | **Biten ayın mahsupsuz KDV'si (bilgi satırı)** | Bakım 2 (EK-2 34) | **Bakım 25 İ25-4** (ayın son günü dahil) |
 | Cari türü değişikliği | K-D KD21 | Bakım 16 İ16-17; bakım 17 İ17-5 |
-| Devir: açık kalemler, cari satırı, açılış | Bakım 2 R7, R10 – R12; K-D KD5, KD6, KD11 | K-D 3 KD3-12; bakım 17 İ17-7; bakım 20 İ20-5, İ20-6; bakım 22 İ22-5; **bakım 27 İ27-6, İ27-7** (Borç / Alacak Toplamı: 120 + 128, Al ve Şüpheliden Çıkar sayılmaz) |
+| Devir: açık kalemler, cari satırı, açılış | Bakım 2 R7, R10 – R12; K-D KD5, KD6, KD11 | K-D 3 KD3-12; bakım 17 İ17-7; bakım 20 İ20-5, İ20-6; bakım 22 İ22-5; **bakım 27 İ27-6, İ27-7** (Borç / Alacak Toplamı: 120 + 128, Al ve Şüpheliden Çıkar sayılmaz); **bakım 28 İ28-9** (İ27-7'nin yerine: borcunun tamamı şüphelide olan caride de yazılır; kapanmış kalem yoksa yazılmaz) |
 | Devir: stok, POS, kredi, evrak, 590 / 591 | K-D KD1, KD2, KD12, KD13; K-D 3 KD3-7, KD3-8 | Bakım 16 İ16-5 – İ16-8; bakım 17 İ17-13; **bakım 24 İ24-5** (fiyatı hiç olmayan ürün); **bakım 25 İ25-7** (son bilinen birim fiyat) |
 | **İkinci ve üçüncü yıl devri: geçmiş yılların kârı / zararı** | K-D KD2; EK-1 M4, EK-2 26 (R11) | **Bakım 24 İ24-6** (kural aynı; üçüncü yıl, zarar + kâr, sonucu 0 olan yıl) |
 | Devir neden durdu (redler), ikinci devir | K-D 2 KD2-5, KD2-7 | Bakım 16 İ16-1; bakım 20 İ20-3 |
@@ -3687,3 +3687,36 @@ Satış formundaki peşin de modelde faturaya bağlı ödemedir (bugün de aynı
 **Ekstre 6:** ödeme aynı günün sabahında (İ28-1): 120 = 1.000 − 200 − 800 = 0, 128 = 800 → ekstre 1 ile aynı.
 
 Sıra: bu bölüm → elle beklenenler (model değişmeden commit) → model → öz test → mutant → eski kâhin kırmızısı → fark → dizin.
+
+### Kaynaklar ve bağımsızlık (bakım 28)
+- Okunan: `CLAUDE.md` (oturum bağlamında), görev metni, girdinin tamamı (bölüm 3 ve 4 aynı dosyada göründü, kullanılmadı), önceki bakımın girdisi ve kendi raporu (`kb1m-rapor.md`), bu README'nin dizini ve bakım 27; `model.py`, `senaryolar_elle.py`, `test_model.py`, `mutasyon.py`nin gereken yerleri, `uret_beklenen.py`.
+- Okunmayan: `server/`, `client/`, `bulut/`, `packaging/`, `tools/`, programın testleri, muhasebe sürücüsü, öbür kâhinler, iş listeleri, öbür `docs/devir/**`, `docs/kanit/`. Program koşulmadı.
+
+### Kod sırasında netleşen (bakım 28; tablo değiştirilmedi)
+- Beklenen dosyası değişen var olan senaryo yalnız ikidir: s241 (C2) ve s227 (C1'in devir ekstresi 403.200 / 403.200 kuruş = 2026'da yazılan Değersiz). s232 C3 ile s237 C1 / C3'te kapanmış kalem yok, dosyaları AYNEN.
+- s249'da ikinci devrin satır tarihi elle yazılırken 01.01.2027 kalmıştı; modelin ilk koşusundan SONRA 01.01.2028 yapıldı (tutar değişmedi).
+- İ28-7'nin "sığma" ölçüsü: carinin 120 bakiyesi yazım sırasıyla yürütülür, ödemeden sonra yazılmış aynı günlü her Al'ın ardından eksi olmamalıdır. Al'dan sonra yazılan aynı günlü borç yer açmaz. Tutar yeniden küçültülüp sığarsa kural yine işler (girdide yazmıyor; senaryo yok).
+- Ödemenin gününü Al'ın gününe çekmek de aynı ölçüden geçer (senaryo yok).
+
+### Senaryolar (bakım 28) ve ders 59 — "hangi yanlış kod bu testi geçerdi?" (ayrıntı senaryo yorumlarında)
+| Senaryo | Konu | Yakalanan yanlış kod | Tek başına yakalamadığı |
+|---|---|---|---|
+| s245 | örnek 1, 2, 3 | bağlıyı kapsamayan; artanı eski kurala bırakan; sıraya bakmayan | bağın hangi faturaya gittiği (tek fatura) → s246 |
+| s246 | örnek 4, 5, 6; aynı gün iki kayıt; ertesi ay Değersiz | geri yükleneni yeni yazılmış sayan; bağı düşüren; Değersiz sınırını eski kalandan okuyan | bağlı ödemenin önceki kaydı aşan payı → s247 |
+| s247 | örnek 7; bağlı artan (önceki kayıt başka gün ve aynı gün) | kuralı yalnız o gün uygulayan; "daha eski kayıt varsa kural yok" diyen | artanın hangi faturayı kapattığı → `test_artan_hangi_faturayi_kapatir` |
+| s248 | tutar düzeltme | reddeden; avansa yazan; kuralı bütün ödemelerden kaldıran; eşitliği sığmaz sayan | yeri gün sonunda ölçen → `test_duzeltmede_sonradan_yazilan_borc_yer_acmaz` |
+| s249 | ekstre örnek 1, 2, 3; ikinci devir | 120'ye bakıp cariyi atlayan; Al'ı sayan; Değersiz'i saymayan; boş satır yazan | — |
+| s250 | ekstre örnek 4, 5, 6 (K günü) | kapanmış kalem aramadan yazan; aynı gün kuralını devirde uygulamayan | — |
+
+### SÜRÜCÜ İÇİN (bakım 28)
+- Yeni işlem türü, alan, rapor adı, red kodu YOK. Devir ekstresinde (`acilis.ekstre`, `acilis.ekstre_cariler`) artık 120 bakiyesi 0, açık şüphelisi olan cari de bulunabilir; `acilis.cariler`de yine yoktur. Yeni yıl ekstresindeki Borç = kâhinin ekstre borç satırları + `acilis.supheli` tutarı + yeni yılın borçları (İ27 ile aynı).
+- Aynı günlü işlemler dosyadaki sırayla gönderilmeli: s241, s245 – s248, s250. s246'da `sil` / `geri_yukle` da sıralıdır.
+- `yedekten: true` ödeme bu sürümden önce yazılmış sayılır (İ28-6); senaryolarda aynı gün Al'la birlikte böyle ödeme yok.
+
+### KULLANICIYA SORULMALI / DENENMEYEN / BİLİNEN SINIRLAR (bakım 28)
+- **KULLANICIYA SORULMALI — ödemeye yer kalmayan iki hâl daha (Uç durum).** 500 borç, sabah 100 ödeme, öğleden sonra 400 şüpheliye. (1) Ödeme silinir, boşa çıkan 100 de şüpheliye alınır, sonra ödeme geri yüklenir. (2) 500'lük fatura sonradan 450'ye düzeltilir.
+  (A, öneri) Tutar düzeltmedeki kural geçsin, o ödeme şüpheliden düşsün: (1) şüpheli 400, gecikmiş 0; (2) şüpheli 300, gecikmiş 50. (B) Yazım sırası aynen: (1) şüpheli 500 ve 100 fazla ödeme; (2) şüpheli 400 ve 50 fazla ödeme. (C) Uç durum, böyle kalsın (bilinen sınır).
+  Bakiye her şıkta aynı: (1) 400, (2) 350. Kâhin iki hâlde de SUSAR: defteri B gibi, kuyruğu başka yazar ve `tyk` değişmezi kırmızı olur; senaryo kurulmamalı. İki hâl faturasız ödemede bakım 27'den beri böyledir.
+- **BAŞ MİMAR GÖRSÜN:** satış formundaki peşin faturaya bağlı ödeme sayıldı (İ28-1); girdide adı geçmiyor.
+- **SONRAKİ SÜRÜME (önceden var):** aynı faturada faturasız ödeme, birden çok bağlı ödeme ve şüpheli kayıt birlikteyken kâhin bazı dizilerde sayı vermeyip "kuyruk yakınsamadı" diye durur (400 rastgele dizide eski kâhin 14, yeni 18; yanlış sayı 0).
+- **DENENMEYEN:** tam mutasyon, İstanbul saatinde rastgele ve eski birim testleri, programla karşılaştırma (ana oturum); kural kalktıktan sonra tutarın yeniden küçültülmesi.
