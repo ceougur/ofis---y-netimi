@@ -36,8 +36,17 @@ G45 eski yıl faturalı siparişe yeni yılda fatura|G46 yenilemede teklif / sip
 G51 geriye dönük tahsilat|G51 geriye dönük borç|G51 avans sonraki borca gider|G51 aynı gün borç ve tahsilat|G51 günü gelmemiş taksit kapanır|G51 eşit vade, belge tarihi ayrı
 G52 siparişten taksitli, dokunulmamış (işaretli)|G52 siparişten, işaret kaldırılmış|G52 siparişsiz taksitli, dokunulmamış (işaretsiz)|G52 siparişsiz, işaretlenmiş|G53 işaretsiz, elde avans varken|G54 düşen avans > 0|G54 peşin + düşen avans birlikte
 G55 eski borç kaporanın bir kısmını alır|G55 eski borç kaporanın hepsini alır, düşmez|G55 süren kart kaporayı alır|G55 fatura tarihinden sonra alınmış para var|G55 kapora fatura GÜNÜ alınmış|G55 geriye dönük tarihli taksitli fatura|G55 siparişten ikinci taksitli faturaya da avans düşer
-G56 düşen kısım yeniden açılır|G57 taksitlenecek 0, kart yok|G57 kuruş farkı son taksitte|G57 ilk vade fatura günü|G57 ilk vade fatura gününden önce
-G58 toplam değişir, düşen avans değişir|G58 toplam değişir, düşen avans aynı|G58 peşin değişir|G58 plan değişir|G58 seçim değişir|G58 hiçbiri değişmez, tanım başka sayı verirdi: AYNEN|G58 yalnız fatura tarihi değişir|G58 taksitli taslağın kaydında avans düşer"""
+G56 düşen kısım yeniden açılır|G57 taksitlenecek 0, kart yok|G57 kuruş farkı son taksitte|G57 ilk vade fatura günü
+G58 toplam değişir, düşen avans değişir|G58 toplam değişir, düşen avans aynı|G58 peşin değişir|G58 plan değişir|G58 seçim değişir|G58 hiçbiri değişmez, tanım başka sayı verirdi: AYNEN|G58 yalnız fatura tarihi değişir|G58 taksitli taslağın kaydında avans düşer
+N1 siparişi silinmiş teklif düzenlenir|N1 siparişi silinmiş teklif silinir|N1 siparişi silinmiş teklif reddedilir|N1 siparişi silinmiş teklifte süre sorusu|N2 reddedilmiş teklif silinir|N3 gecerlilik_once red|N3 bugün geçmiş, sipariş tarihi geçmemiş
+N4 tamamlanmış sipariş artırılır|N5 faturalı satırın ürünü / birimi red|N5 geri yüklenen faturada satır bağsız döner|N6 fazla faturalanmış satır dururken düzenleme|N6 azaltma red
+N7 kapalının taslağını düzenleme red|N7 kapalının taslağı silinir|N7 kapalının taslağı geri yüklenir|N7 silinmiş taslakta fazla red|N9 kapanmis_yil: fatura|N9 kapanmis_yil: tahsilat|N9 kapanmis_yil: borç|N9 kesim_oncesi_taslak
+N10 yenilemede fatura silinir|N10 yenilemede fatura geri yüklenir|N10 yenilemede miktar azaltılır|N10 yenilemede siparişsiz fatura|N10 yenilemede tahsilat / borç|N10 yenilemede taslağı kaydetme red
+N11 iptal_edilmis: düzenleme|N11 iptal_edilmis: silme|N11 iptal_edilmis: tekrar|N11 zaten_iptal|N11 taslak_iptal|N11 iade_var|N11 kopya bağsız: siparişi silinmiş|N11 kopya bağsız: carisi değişmiş|N11 kopyada satır bağsız: karşılığı kalmamış
+N12 yeni fatura red|N12 taslağın kaydı red|N12 düzenleme red|N12 geri yükleme red|N12 taslağın tarihi değişip kaydı|N13 fatura red|N13 taslağın kaydı red|N13 borç red|N13 ilk vade önceki taslak yazılır|N13 tarih vadenin ötesine red
+N14 peşinli fatura iptal / silinir|N14 peşinli fatura geri yüklenir|N15 payın kesirli olduğu bölme|N16 29–31 vadesi kısa aya düşer|N17 odeme_sayilmis|N17 sonradan taksitleme, seçim işaretli gelir|N17 sonradan taksitleme, seçim işaretsiz gelir|N17 taksitsize dönüş
+N18 yalnız tarih: tanım başka sayı verirdi|N18 geri yükleme: tanım başka sayı verirdi|N18 carisi değişen taksitli fatura|N19 ilk vade fatura günü, düşen avans > 0|N20 vadesi ve günü eşit iki borç belgesi yarım kapanır
+N21 bekleyen avans aynı gün birden çok belgeye, vade sırası ters|N22 aynı günde kardeşi olan borç / fatura düzenlenir|N22 taslak, yazıldığından sonraki sırada kaydedilir|N22 carisi değişen fatura sona girer|N23 birden çok neden birlikte"""
 KURALLAR = [k for s in KURALLAR.split("\n") for k in s.split("|")]
 
 
@@ -46,6 +55,146 @@ def tanim(m, ad):
     y = copy.deepcopy(m)
     y.karti_kur(ad)
     return y.fat[ad]["dusen"]
+
+
+def n_etiketleri(o, once, son, f0, f1, ol, ad, kab, neden, bagli0, kapali):
+    """Girdinin 8. bölümü (N1–N14, N23): red sınıfları ve kabul edilen hâller."""
+    e, n = set(), set(neden)
+    if len(n) > 1:
+        e.add("N23 birden çok neden birlikte")
+    t = once.teklif.get(o.get("teklif"))
+    if t and not t["silindi"]:
+        yok = t["kabul"] and not once.teklif_siparisi(o["teklif"])
+        ad_ = {"teklif_duzenle": "düzenlenir", "teklif_sil": "silinir", "teklif_reddet": "reddedilir"}.get(ol)
+        if yok and kab and ad_:
+            e.add("N1 siparişi silinmiş teklif " + ad_)
+        if yok and "sure_onayi" in n:
+            e.add("N1 siparişi silinmiş teklifte süre sorusu")
+        if ol == "teklif_sil" and kab and t["ret"]:
+            e.add("N2 reddedilmiş teklif silinir")
+        if "sure_onayi" in n and o["tarih"] <= t["gecerlilik"]:
+            e.add("N3 bugün geçmiş, sipariş tarihi geçmemiş")
+    if "gecerlilik_once" in n:
+        e.add("N3 gecerlilik_once red")
+    if ol == "siparis_duzenle":
+        k = o["siparis"]
+        if kab and once.siparis_durumu(k) == "Tamamlandı" and son.siparis_durumu(k) == "Kısmen Faturalandı":
+            e.add("N4 tamamlanmış sipariş artırılır")
+        if "faturali_satir_urunu" in n:
+            e.add("N5 faturalı satırın ürünü / birimi red")
+        fazla = [q for q, r in once.sip[k]["satirlar"].items() if once.say(k, q, "Fatura") > r["miktar"]]
+        if fazla and kab and any(q in son.sip[k]["satirlar"] and son.sip[k]["satirlar"][q]["miktar"] < once.say(k, q, "Fatura") for q in fazla):
+            e.add("N6 fazla faturalanmış satır dururken düzenleme")
+        if fazla and "faturalananin_altinda" in n:
+            e.add("N6 azaltma red")
+    taslak = bool(f0) and (f0["durum"] == "Taslak" or f0.get("onceki") == "Taslak" and f0["durum"] == "Silindi")
+    if taslak and kapali:
+        if ol == "fatura_duzenle" and "siparis_kapali" in n:
+            e.add("N7 kapalının taslağını düzenleme red")
+        if kab and ol in ("fatura_sil", "fatura_geri_yukle"):
+            e.add("N7 kapalının taslağı " + ("silinir" if ol == "fatura_sil" else "geri yüklenir"))
+    if taslak and ol == "fatura_geri_yukle" and "fazla_onayi" in n:
+        e.add("N7 silinmiş taslakta fazla red")
+    if "kapanmis_yil" in n:
+        e.add("N9 kapanmis_yil: " + ("tahsilat" if ol.startswith("tahsilat") else "borç" if ol.startswith(("borc", "taksit")) else "fatura"))
+    if "kesim_oncesi_taslak" in n:
+        e.add("N9 kesim_oncesi_taslak")
+    if once.yenileme:
+        if kab and ol in ("fatura_sil", "fatura_geri_yukle", "fatura_duzenle"):
+            e.add("N10 yenilemede " + {"fatura_sil": "fatura silinir", "fatura_geri_yukle": "fatura geri yüklenir", "fatura_duzenle": "miktar azaltılır"}[ol])
+        if kab and ol == "fatura_yaz":
+            e.add("N10 yenilemede siparişsiz fatura")
+        if kab and ol.startswith(("tahsilat", "borc")):
+            e.add("N10 yenilemede tahsilat / borç")
+        if ol == "taslagi_kaydet":
+            e.add("N10 yenilemede taslağı kaydetme red")
+    if "iptal_edilmis" in n:
+        e.add("N11 iptal_edilmis: " + {"fatura_duzenle": "düzenleme", "fatura_sil": "silme", "fatura_kopyala": "tekrar"}[ol])
+    if ol == "fatura_iptal" and "zaten_iptal" in n:
+        e.add("N11 zaten_iptal")
+    for q in ("taslak_iptal", "iade_var"):
+        if q in n:
+            e.add("N11 " + q)
+    if kab and bagli0 and ol in ("fatura_kopyala", "fatura_geri_yukle") and f0["durum"] in ("İptal", "Silindi"):
+        s = once.sip[f0["siparis"]]
+        kopuk = sum(1 for r in f0["satirlar"] if r["bag"]) > sum(1 for r in f1["satirlar"] if r["bag"])
+        if ol == "fatura_geri_yukle":
+            if kopuk:
+                e.add("N5 geri yüklenen faturada satır bağsız döner")
+        elif s["silindi"]:
+            e.add("N11 kopya bağsız: siparişi silinmiş")
+        elif s["cari"] != f0["cari"]:
+            e.add("N11 kopya bağsız: carisi değişmiş")
+        elif kopuk:
+            e.add("N11 kopyada satır bağsız: karşılığı kalmamış")
+    if "numara_tarih_sirasi" in n:
+        e.add("N12 " + {"taslagi_kaydet": "taslağın kaydı red", "fatura_duzenle": "düzenleme red", "fatura_geri_yukle": "geri yükleme red"}.get(ol, "yeni fatura red"))
+    if ol == "taslagi_kaydet" and kab and f0.get("tarihi_cekildi"):
+        e.add("N12 taslağın tarihi değişip kaydı")
+    if "vade_once" in n:
+        e.add("N13 " + ("borç red" if ol.startswith("borc") else "taslağın kaydı red" if ol == "taslagi_kaydet" else "tarih vadenin ötesine red" if ol == "fatura_duzenle" and "tarih" in o else "fatura red"))
+    if ol == "fatura_yaz" and kab and o.get("tur") == "taslak" and o.get("taksit") and o["taksit"]["ilkVade"] < o["tarih"]:
+        e.add("N13 ilk vade önceki taslak yazılır")
+    if kab and f0 and f0["pesin"] and ol in ("fatura_iptal", "fatura_sil", "fatura_geri_yukle") and not taslak:
+        e.add("N14 peşinli fatura " + ("geri yüklenir" if ol == "fatura_geri_yukle" else "iptal / silinir"))
+    if "odeme_sayilmis" in n:
+        e.add("N17 odeme_sayilmis")
+    if ol == "fatura_duzenle" and kab and not taslak:
+        if f1["taksit"] and not f0["taksit"] and "onceAvansiDus" not in o:
+            e.add("N17 sonradan taksitleme, seçim " + ("işaretli gelir" if f1["avansDus"] else "işaretsiz gelir"))
+        if f0["taksit"] and not f1["taksit"]:
+            e.add("N17 taksitsize dönüş")
+    return e
+
+
+def n_para(o, once, son, f0, f1, ol, ad):
+    """N15, N16, N18–N22: yalnız kabul edilen olayda."""
+    e = set()
+    if f1 and f1["durum"] == "Fatura" and f1["taksit"]:
+        kalan = f1["toplam"] - f1["pesin"] - f1["dusen"]
+        if 2 * (kalan % int(f1["taksit"]["adet"])) >= int(f1["taksit"]["adet"]):
+            e.add("N15 payın kesirli olduğu bölme")
+        if any(x["vade"][8:] != f1["taksit"]["ilkVade"][8:] for x in f1["taksitler"]):
+            e.add("N16 29–31 vadesi kısa aya düşer")
+        if f1["dusen"] and f1["taksitler"] and f1["taksit"]["ilkVade"] == f1["tarih"]:
+            e.add("N19 ilk vade fatura günü, düşen avans > 0")
+        if ol == "fatura_geri_yukle" and f1["avansDus"] and tanim(son, ad) != f1["dusen"]:
+            e.add("N18 geri yükleme: tanım başka sayı verirdi")
+        if ol == "fatura_duzenle" and f0["durum"] == "Fatura":
+            if f1["cari"] != f0["cari"]:
+                e.add("N18 carisi değişen taksitli fatura")
+            elif f1["tarih"] != f0["tarih"] and f1["avansDus"] and f1["dusen"] == f0["dusen"] and set(o) == {"olay", "bugun", "fatura", "tarih"} and tanim(son, ad) != f1["dusen"]:
+                e.add("N18 yalnız tarih: tanım başka sayı verirdi")
+    if ol == "taslagi_kaydet" and any(x["sira"] and x["cari"] == f1["cari"] and x["tarih"] == f1["tarih"] for k, x in once.fat.items() if k != ad and x["durum"] == "Fatura"):
+        e.add("N22 taslak, yazıldığından sonraki sırada kaydedilir")
+    if ol == "fatura_duzenle" and f0["durum"] == "Fatura" and f1["cari"] != f0["cari"]:
+        e.add("N22 carisi değişen fatura sona girer")
+    duzen = f0 if ol == "fatura_duzenle" else once.borc.get(o.get("borc")) if ol == "borc_degistir" else None
+    if duzen and duzen.get("sira") and any(x["sira"] and x["sira"] > duzen["sira"] and x["cari"] == duzen["cari"] and x["tarih"] == duzen["tarih"] for kutu in (son.fat, son.borc) for x in kutu.values()):
+        e.add("N22 aynı günde kardeşi olan borç / fatura düzenlenir")
+    c = o.get("cari") or (f1 or {}).get("cari")
+    if c in son.cari and ol in ("borc", "tahsilat", "fatura_yaz", "taslagi_kaydet"):
+        parca, kalan = [p for p in son.borc_parcalari(c) if p[4]], son.dagit(c)[0]
+        esit = collections.defaultdict(list)
+        for p in parca:
+            esit[p[:2]].append(p)
+        for g in esit.values():
+            if len({p[2] for p in g}) > 1 and 0 < sum(kalan[p[5]] for p in g) < sum(p[4] for p in g):
+                e.add("N20 vadesi ve günü eşit iki borç belgesi yarım kapanır")
+        if ol != "tahsilat":
+            t = o.get("tarih") or f1["tarih"]
+            gunun = [p for p in parca if p[1] == t]
+            onceki = max([p["tarih"] for p in son.para.values() if p["cari"] == c and not p["silindi"] and p["tarih"] < t], default=None)
+            sirali = [p[0] for p in sorted(gunun, key=lambda p: (p[2], p[3]))]
+            if onceki and len({p[2] for p in gunun}) > 1 and sirali != sorted(sirali):
+                y = copy.deepcopy(son)
+                y.para = {k: p for k, p in y.para.items() if p["tarih"] < t}
+                y.borc = {k: b for k, b in y.borc.items() if b["tarih"] < t}
+                y.fat = {k: x for k, x in y.fat.items() if x["tarih"] < t}
+                y.kart = {k: x for k, x in y.kart.items() if x["tarih"] < t}
+                if 0 < y.dagit(c)[1] < sum(p[4] for p in gunun):
+                    e.add("N21 bekleyen avans aynı gün birden çok belgeye, vade sırası ters")
+    return e
 
 
 def etiketle(o, once, son, sonuc, neden):
@@ -178,7 +327,7 @@ def etiketle(o, once, son, sonuc, neden):
         sp = o["siparis"]
         t = collections.Counter()
         for r in o["satirlar"]:
-            if r.get("satir"):
+            if r.get("satir") and r.get("siparis", sp) == sp:
                 t[r["satir"]] += binde(r["miktar"])
         if any(c > 1 for c in collections.Counter(r["satir"] for r in o["satirlar"] if r.get("satir")).values()):
             e.add("G32 aynı satır bir faturada iki kez")
@@ -188,7 +337,7 @@ def etiketle(o, once, son, sonuc, neden):
         elif red("fazla_onayi"):
             if not taslak:
                 e.add("G28 fatura fazla red")
-            elif max(fat.values()) <= 0:
+            elif max(fat.values(), default=0) <= 0:
                 e.add("G29 taslak fazla red (öbür taslak yüzünden)")
         elif kab and not taslak and not o.get("onay"):
             if 0 in fat.values():
@@ -249,6 +398,7 @@ def etiketle(o, once, son, sonuc, neden):
         e.add("G46 yenilemede siparişten fatura red" if ol == "fatura_yaz" else "G46 yenilemede teklif / sipariş red")
     if once.yenileme and ol == "fatura_iptal" and kab and bagli0:
         e.add("G46 yenilemede iptal yeni yılın kalanını değiştirir")
+    e |= n_etiketleri(o, once, son, f0, f1, ol, ad, kab, neden, bagli0, kapali)
     # para (yenileme sırasında bakılmaz)
     if son.yenileme or not kab:
         return e
@@ -314,8 +464,6 @@ def etiketle(o, once, son, sonuc, neden):
             e.add("G57 kuruş farkı son taksitte")
         if f["taksit"]["ilkVade"] == f["tarih"]:
             e.add("G57 ilk vade fatura günü")
-        if f["taksit"]["ilkVade"] < f["tarih"]:
-            e.add("G57 ilk vade fatura gününden önce")
     if ol == "fatura_duzenle" and kartli and f0["durum"] == "Fatura":
         f = kartli
         if f0["taksit"]:
@@ -332,6 +480,7 @@ def etiketle(o, once, son, sonuc, neden):
                     e.add("G58 yalnız fatura tarihi değişir")
                 elif f["avansDus"] and tanim(son, ad) != f["dusen"]:
                     e.add("G58 hiçbiri değişmez, tanım başka sayı verirdi: AYNEN")
+    e |= n_para(o, once, son, f0, f1, ol, ad)
     for c in son.cari:
         k = son.dagit(c)[0]
         if any(v and q[0] == "F" and q[2] == "dusen" for q, v in k.items()):
@@ -374,6 +523,8 @@ def ana():
                 toplam += 1
                 once = copy.deepcopy(m)
                 sonuc, neden = m.uygula(o)
+                if o["olay"] == "fatura_duzenle" and sonuc == "kabul" and "tarih" in o and m.fat[o["fatura"]]["durum"] == "Taslak":
+                    m.fat[o["fatura"]]["tarihi_cekildi"] = True
                 tur[(o["olay"], sonuc)] += 1
                 e = etiketle(o, once, m, sonuc, neden)
                 olay.update(e)

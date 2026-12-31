@@ -418,6 +418,85 @@ class Uretici:
                 k.update(taksit=self.taksit(t), onceAvansiDus=r.random() < 0.5)
             self.onayla("fatura_kopyala", **k)
 
+    def zincir(self):
+        """Tek tek seçimle seyrek kurulan art arda işler: (a) siparişi silinen teklif, (b) faturası iptal / silinmiş siparişin değişmesi, (c) kapalı siparişin silinmiş taslağı,
+        (d) silinen fatura araya eski borç ya da daha eski tarihli fatura girdikten sonra geri gelir, (e) kapalı siparişin faturasında fazla."""
+        r, m = self.r, self.m
+        ne = r.choice("abbbcdde")
+        if ne == "a":
+            s = self.sec(m.siparisler, lambda a, x: not x["silindi"] and x["teklif"] and not m._bagli_belgeler(a))
+            if not s or self.olay("siparis_sil", siparis=s) != "kabul":
+                return
+            t = self.m.siparisler[s]["teklif"]
+            if r.random() < 0.5:
+                ne = r.choice(["teklif_duzenle", "teklif_duzenle", "teklif_reddet", "teklif_sil"])
+                self.olay(ne, teklif=t, **({"satirlar": self.satirlar()} if ne == "teklif_duzenle" else {}))
+            if self.m.teklifler[t]["cari"] and not self.m.teklifler[t]["silindi"]:
+                self.olay("teklif_kabul", teklif=t, siparis=self.ad("S"), tarih=self.gun.isoformat(), onay=r.random() < 0.7)
+            self.olay("siparis_geri_yukle", siparis=s)
+        elif ne == "b":
+            f = self.sec(m.faturalar, lambda a, x: x["bag"] and not x["silindi"] and x["durum"] == "fatura" and not self.eski(x["tarih"]) and not m._iadeli(a)
+                         and not m.siparisler[x["siparis"]]["kapali"] and len(m._bagli_belgeler(x["siparis"])) == 1)
+            if not f:
+                return
+            iptal, s = r.random() < 0.6, m.faturalar[f]["siparis"]
+            self.olay("fatura_iptal" if iptal else "fatura_sil", fatura=f)
+            sr = self.m.siparisler[s]
+            x = r.random()
+            if x < 0.4:
+                self.olay("siparis_sil", siparis=s)
+            elif x < 0.6 and iptal:                           # silinmiş fatura + değişen cari SORU 1'dir
+                self.olay("siparis_duzenle", siparis=s, cari=r.choice([c for c in ("M1", "M2") if c != sr["cari"]]))
+            else:
+                satirlar = [{"satir": k, "urun": v["urun"], "miktar": M.miktar_yaz(v["miktar"]), "birimFiyat": v["fiyat"], **({"birim": v["birim"]} if v["birim"] != "Adet" else {})}
+                            for k, v in sr["satirlar"].items()]
+                q = r.choice(satirlar)
+                q["urun"] = r.choice([u for u in URUNLER if u != q["urun"]])
+                self.olay("siparis_duzenle", siparis=s, satirlar=satirlar)
+            if iptal:
+                self.onayla("fatura_kopyala", fatura=f, ad=self.ad("F"), tarih=self.gun.isoformat())
+            else:
+                self.onayla("fatura_geri_yukle", fatura=f)
+            if self.m.siparisler[s]["silindi"] and r.random() < 0.7:
+                self.olay("siparis_geri_yukle", siparis=s)
+        elif ne == "d":
+            uygun = lambda x: not x["silindi"] and x["durum"] == "fatura" and x["cari"] != "M3" and not self.eski(x["tarih"])  # noqa: E731
+            f = self.sec(m.faturalar, lambda a, x: uygun(x) and x["dusen"]) or self.sec(m.faturalar, lambda a, x: uygun(x))
+            if not f:
+                return
+            x = m.faturalar[f]
+            self.olay("fatura_sil", fatura=f)
+            if r.random() < 0.6:
+                self.olay("borc", ad=self.ad("B"), cari=x["cari"], tarih=max(date(2026, 10, 1), KESIM + timedelta(days=1) if self.m.kesim else x["tarih"] - timedelta(days=9)).isoformat(),
+                          vade=None, tutar=self.tutar())
+            else:
+                satirlar = [self.bagsiz_satir()]
+                self.olay("fatura_yaz", ad=self.ad("F"), siparis=None, cari=x["cari"], satirlar=satirlar, toplam=self.toplam(satirlar),
+                          tarih=max(self.son_fatura(), x["tarih"] - timedelta(days=2)).isoformat())
+            self.onayla("fatura_geri_yukle", fatura=f)
+        elif ne == "e":
+            f = self.sec(m.faturalar, lambda a, x: x["bag"] and not x["silindi"] and x["durum"] == "fatura" and not self.eski(x["tarih"]) and not m._iadeli(a))
+            if not f:
+                return
+            s = m.faturalar[f]["siparis"]
+            if not m.siparisler[s]["kapali"]:
+                self.olay("kalani_kapat", siparis=s)
+            k = next(iter(m.faturalar[f]["bag"]))
+            sr = m.siparisler[s]["satirlar"][k]
+            satirlar = [{"satir": k, "miktar": M.miktar_yaz(max(m.faturalar[f]["bag"][k], sr["miktar"]) + r.choice([0, 1, 500])), "birimFiyat": sr["fiyat"]}]
+            toplam = self.toplam(satirlar)
+            if M.kurus(toplam) >= m.faturalar[f]["pesin"]:
+                self.onayla("fatura_duzenle", 0.4, fatura=f, satirlar=satirlar, toplam=toplam)
+        else:
+            f = self.sec(m.faturalar, lambda a, x: x["bag"] and not x["silindi"] and x["durum"] == "taslak" and not m.siparisler[x["siparis"]]["silindi"])
+            if not f:
+                return
+            s = m.faturalar[f]["siparis"]
+            if not m.siparisler[s]["kapali"]:
+                self.olay("kalani_kapat", siparis=s)
+            self.olay("fatura_sil", fatura=f)
+            self.onayla("fatura_geri_yukle", fatura=f)
+
     def iade(self):
         r = self.r
         m = self.m
@@ -569,7 +648,7 @@ class Uretici:
         r = self.r
         for c in ("M1", "M2", "M3"):
             self.olay("cari_ac", cari=c)
-        isler = [self.teklif] * 3 + [self.teklif_isi] * 5 + [self.siparis] * 3 + [self.siparis_isi] * 5 + [self.fatura] * 8 + [self.fatura_isi] * 11 + [self.iade] * 2 + [self.para] * 7
+        isler = [self.teklif] * 3 + [self.teklif_isi] * 5 + [self.siparis] * 3 + [self.siparis_isi] * 5 + [self.fatura] * 8 + [self.fatura_isi] * 11 + [self.iade] * 2 + [self.para] * 7 + [self.zincir] * 2
         devir = self.islem * 6 // 10
         for i in range(self.islem):
             if i == devir:
