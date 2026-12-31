@@ -198,6 +198,36 @@ try {
     esit((await kutular()).map(([ad]) => ad), ["Toplam Tutar", "Tahsil Edilen", "Kalan", "Geciken"], "İndirim kutusu yok");
     esit([await kalan(K), await o.bakiye(ayse)], [8240, 8240], "12.000 − 3.760");
   });
+  await adim("10 Taksitli faturada indirim: faturanın açığı da düşer, kalan alınınca Ödendi", async () => {
+    const hasan = await o.cari("Hasan Er", "customer");
+    const f = (await must("fatura", api.post(`${W}/invoices`, { kind: "sale", accountId: hasan, issueDate: BUGUN, lines: [{ name: "Mobilya", qty: 1, unitPrice: 12000, discountRate: 0, vatRate: 0 }], payment: { rest: "installments", installments: { count: 6, firstDue: "2026-12-05", everyMonths: 1 } } }))).id;
+    const F = (await must("fatura", api.get(`${W}/invoices/${f}`))).planId;
+    const al = tutar => must("tahsilat", api.post(`${W}/plans/${F}/entries`, { kind: "in", amount: String(tutar), method: "cash", date: BUGUN }));
+    await al(2000);
+    await must("indirim", api.post(`${W}/plans/${F}/discount`, { amount: "1200", spread: "equal" }));
+    const liste = async () => {
+      await o.kapat();
+      await page.evaluate(id => void window.HOF.invoices.forAccount({ id, name: "Hasan Er" }), hasan);
+      await page.waitForSelector(`${UST} tr[data-inv="${f}"]`);
+      return (await page.locator(`${UST} tr[data-inv="${f}"]`).innerText()).replace(/\s+/g, " ");
+    };
+    const pencere = async () => {
+      await page.click(`${UST} tr[data-inv="${f}"]`);
+      await page.waitForSelector(`${UST} .hof-inv-closers`);
+      return (await o.metin(UST)).replace(/\s+/g, " ");
+    };
+    ok((await liste()).includes(para(8800)), "Faturalar satırında Kalan 8.800");
+    let metin = await pencere();
+    ok(metin.includes(`Kalan ${para(8800)}`) && metin.includes(`ödenen ${para(2000)}`), "pencerede Kalan 8.800, ödenen 2.000");
+    ok(new RegExp(`Alacak Yaz ile Kapanan .*${para(1200).replace(/[.]/g, "\\.")}`, "i").test(metin), "Alacak Yaz ile Kapanan 1.200");
+    await shot("10-fatura-indirimli");
+    await al(8800);
+    const satir = await liste();
+    ok(/Ödendi/.test(satir) && !satir.includes(para(1200)), `Faturalar satırı Ödendi: ${satir}`);
+    metin = await pencere();
+    ok(metin.includes("Ödendi") && !/Vadesi Geçti|Taksitte/.test(metin), "pencerede Ödendi");
+    await shot("10-fatura-odendi");
+  });
 } finally {
   await o.bitir();
 }

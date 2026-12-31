@@ -357,10 +357,13 @@ export function carriedInvoices(store, day, { entryStates, obligationsOf, sideOf
   }
   for (const card of cards) {
     // "back": karttan geri ödenen paranın borcu — faturanın değil, carinin borcudur (lib/obligation-queue.mjs taksit dökümü).
-    const items = [...(obligationsOf(card.accountId)?.installments?.get(card.planId) || [])].filter(([id]) => id !== "back").map(([, row]) => row);
-    const open = items.reduce((sum, row) => sum + cents(row.remaining), 0);
+    const queue = obligationsOf(card.accountId);
+    const items = [...(queue?.installments?.get(card.planId) || [])].filter(([id]) => id !== "back").map(([, row]) => row);
+    const own = queue?.cardOpen?.get(card.planId);
+    const open = own ? cents(own.open) : items.reduce((sum, row) => sum + cents(row.remaining), 0);
     if (!(open > 0)) continue;
-    out.push({ ...card, kind: "sale", line: false, planned: true, open: open / 100, covered: 0, state: items.some(row => cents(row.remaining) > 0 && row.vade < day) ? "overdue" : "installment" });
+    const late = own ? own.late : items.some(row => cents(row.remaining) > 0 && row.vade < day);
+    out.push({ ...card, kind: "sale", line: false, planned: true, open: open / 100, covered: 0, state: late ? "overdue" : "installment" });
   }
   return out;
 }

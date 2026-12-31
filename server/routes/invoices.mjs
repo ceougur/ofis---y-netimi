@@ -991,12 +991,23 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // özeti (openItems), fatura kartı ve Faturalar listesi (shape / leanRow: Kalan, Açık Bakiye, Ödeme Durumu süzgeci, PDF / Excel), Tahsilat Ekle / Mahsup Et'in ÖNERDİĞİ
   // tutar bunu okur. DEĞİŞMEYEN: faturanın kendi açığı (ownOpen) — kapama, Mahsup sınırı (offsetCandidates.open), yazma yolları (coverState, ownTarget) ve birleşik
   // listeler (net: TYK net kalanı; karar (5) netleşmesi ve şüpheli kuyruğu YALNIZ orada). Taksitli fatura (kendi kartı) ve iade belgesi kendi kuralında kalır.
+  // S-258-14 = A: Alacak Yaz (taksit indirimi dahil) kartın Kalan'ından düştüğü gibi kartlı faturanın gösterilen açığından da düşer (noted — lib/obligation-queue.mjs); açık kalmayınca "Ödendi".
+  // Ödenen tutar değişmez, pay fatura penceresinde ayrı satırdır. Kartı olmayan faturada Alacak Yaz ödeme sayılmaz (Mahsup Et).
   function shownState(row, state) {
-    const covered = Number(state?.covered) || 0;
-    if (!state || row.planId || INVOICE_KINDS[row.kind]?.return || !(covered > 0.005)) return state;
+    if (!state || INVOICE_KINDS[row.kind]?.return) return state;
+    const noted = Number(state.noted) || 0;
+    if (row.planId) {
+      if (!(noted > 0.005)) return state;
+      const open = roundMoney(Math.max(0, state.open - noted));
+      const name = open <= 0.005 ? "paid" : state.notedLate ? "overdue" : "installment";
+      return { ...state, open, state: name, label: PAY_STATES[name] };
+    }
+    const covered = Number(state.covered) || 0;
+    if (!(covered > 0.005)) return state;
     const open = roundMoney(Math.max(0, (Number(state.open) || 0) - covered));
-    const name = open <= 0.005 && ["open", "partial", "overdue"].includes(state.state) ? "installment" : state.state;
-    return { ...state, ownOpen: state.open, open, inPlan: roundMoney(covered), state: name, label: PAY_STATES[name] || state.label };
+    const inPlan = roundMoney(Math.max(0, covered - noted));
+    const name = open <= 0.005 && ["open", "partial", "overdue"].includes(state.state) ? (inPlan > 0.005 ? "installment" : "paid") : state.state;
+    return { ...state, ownOpen: state.open, open, inPlan, state: name, label: PAY_STATES[name] || state.label };
   }
   // Ç5-B: YAZMA YOLLARI (taksitli faturanın kendi kartının hedefi — ownTarget; iade → kapsayan kartın küçülmesi — coverState) kart / bağ defterini lib/invoice-settle.mjs
   // ile AYNEN okur: kart tutarı ve kapsam payı TYK'nın bağsız dağılımından etkilenmesin (defter kuralı Ç5-B'de değişmez; karar (4) Ç7b). Görünüm (durum, Kalan, Kapatanlar) TYK.
@@ -1200,6 +1211,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     open: state?.open ?? 0,
     // ownPayState (Ç7b DK + S229 ALTIN, §18.5 — yalnız okuma): faturanın KENDİ kapama durumu (GÖSTERİLEN durumdan önceki ad; ownOpen gibi yalnız inPlan varken). Sınır / kapama / gösterim okumaz.
     ...(state?.inPlan > 0.005 ? { ownOpen: state.ownOpen, ownPayState: rawState?.state || "", inPlan: state.inPlan } : {}),
+    ...(state?.noted > 0.005 ? { noted: state.noted } : {}),
     // v2.0.17: "Bu Faturayı Kapatanlar" — her ödenen kuruşun kaynağı (tarih, tür, tutar, bağlı/otomatik/mahsup).
     closers: (state?.closers || []).map(item => ({ ...item, modeLabel: CLOSER_MODES[item.mode] || item.mode, methodLabel: item.method ? methodLabel(item.method) : "" })),
     // 2.5.1 KİLİT PAKETİ TUR 2 — BM (d) (karar 28 = A "program bunu kayıtta yazar"): bu faturaya bağlı olup fatura kilitli dönemde kapandığı için faturaya YAZILAMAYAN tutarlar (tek borç sırası;
@@ -1517,7 +1529,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // S230 = A: faturayı içine almış Mevcut Borç kartları (kalan payı olanlar) — adı ve kart numarasıyla; tek sorgu (yalnız fatura kartı).
   function inPlansOf(row, state) {
     if (!shownState(row, state)?.inPlan) return [];
-    const shares = Object.entries(state.coveredBy || {}).filter(([, value]) => Number(value) > 0.005);
+    const shares = Object.entries(state.coveredBy || {}).map(([planId, value]) => [planId, roundMoney(Number(value) - (Number(state.notedBy?.[planId]) || 0))]).filter(([, value]) => value > 0.005);
     if (!shares.length) return [];
     const names = new Map(store.all("SELECT id, name, ref_no AS refNo FROM plans WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify(shares.map(([id]) => id))).map(plan => [plan.id, plan]));
     return shares.map(([planId, amount]) => ({ planId, name: names.get(planId)?.name || "Taksit Kartı", refNo: names.get(planId)?.refNo || "", amount: roundMoney(Number(amount)) }));

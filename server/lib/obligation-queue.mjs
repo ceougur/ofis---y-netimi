@@ -2069,6 +2069,44 @@ function assemble(input, side, net) {
   };
   const sideCovered = coveredLeftOf(side);
   const netCovered = coveredLeftOf(net);
+  // S-258-14 = A: Alacak Yaz (taksit indirimi dahil) faturanın ödemesi değildir (side) ama kartın Kalan'ından düşer (net). Taksitli faturanın gösterilen açığı kartıyla aynı olsun diye kapattığı
+  // pay ayrı alandır (noted; routes/invoices.mjs shownState). Ölçü: aynı taksitlerin iki geçişteki kalanının farkı; alışın kapattığı pay girmez (onu Mahsup Et kapatır), toplam Alacak Yaz'ın
+  // borç kapatan tutarını aşmaz. Faturanın kendi açığı, Kapatanlar ve yazma yolları AYNEN.
+  const closedBy = (type, item) => item.closures.reduce((sum, c) => (!c.reverse && closureTypeOf(c.payer) === type ? sum + c.amount : sum), 0);
+  const [sideNotes, netNotes] = [side, net].map(state => state.items.reduce((sum, item) => sum + closedBy("alacak", item), 0));
+  let noteRoom = Math.max(0, netNotes - sideNotes);
+  const takeNote = gap => {
+    const noted = Math.max(0, Math.min(noteRoom, gap));
+    noteRoom -= noted;
+    return noted;
+  };
+  /** Kalemler (kartın taksitleri ya da faturanın peşin kısmı) → Alacak Yaz'ın kapattığı pay, kalan ve kalanda vadesi geçmiş olan var mı (kuruş). */
+  const notedOf = items => {
+    const rows = items.map(item => ({ item, rest: net.itemByKey.has(item.key) ? net.itemByKey.get(item.key).left + closedBy("alis", net.itemByKey.get(item.key)) : item.left }));
+    const left = items.reduce((sum, item) => sum + item.left, 0);
+    const gap = left - rows.reduce((sum, { rest }) => sum + rest, 0);
+    const noted = takeNote(gap);
+    return { noted, open: left - noted, late: rows.some(({ item, rest }) => item.vade < today && (noted < gap ? item.left : Math.min(item.left, rest)) > 0) };
+  };
+  // Kartın fatura açığı: faturası geçen yılda kalan kartta da aynı ölçü okunur (lib/devir/open-items.mjs carriedInvoices).
+  const cardOpen = new Map();
+  const openOf = card => {
+    const share = notedOf(card.installments);
+    cardOpen.set(card.planId, { open: tl(share.open), late: share.late });
+    return share;
+  };
+  // Mevcut Borç kartının bir borçtan aldığı payın net kalanı: `borç|kart` → kuruş.
+  const coverRest = new Map();
+  for (const card of noteRoom > 0 ? net.cards.values() : []) {
+    if (card.kind !== "cover" || !card.consumedFrom) continue;
+    let paid = card.installments.reduce((sum, inst) => sum + inst.amount - inst.left - closedBy("alis", inst), 0) - (card.advance || 0);
+    for (const { target, take } of card.consumedFrom) {
+      const settled = Math.max(0, Math.min(paid, take));
+      paid -= settled;
+      const key = `${target.key}|${card.planId}`;
+      coverRest.set(key, (coverRest.get(key) || 0) + take - settled);
+    }
+  }
   // ---- Fatura durumu (G2) ----
   const out = new Map();
   const notesOf = new Map(side.items.filter(item => item.kind === "note").map(item => [item.line.sourceId, item]));
@@ -2118,6 +2156,13 @@ function assemble(input, side, net) {
       row = { payable: tl(payable), paid: tl(payable - open), open: tl(open), excess: tl(excess), covered: tl(Math.min(open, cov?.left || 0)), coveredBy, closers, vade: doc.vade, overdueLeft: 0 };
       // Taksitli faturanın gecikmişi: vadesi geçmiş açık taksit (bugün vadeli değil) ya da açık peşin kısmı.
       if (card) row.overdueLeft = card.installments.filter(inst => inst.vade < today).reduce((sum, inst) => sum + inst.left, 0) + (doc.vade < today ? docLeft : 0);
+      if (card) {
+        const [plan, cash] = [openOf(card), notedOf([doc])];
+        if (plan.noted + cash.noted > 0) row = { ...row, noted: tl(plan.noted + cash.noted), notedLate: plan.late || cash.late };
+      } else if (noteRoom > 0) {
+        const by = Object.entries(cov?.byCard || {}).map(([planId, value]) => [planId, takeNote(value - (coverRest.get(`${doc.key}|${planId}`) ?? value))]).filter(([, value]) => value > 0);
+        if (by.length) row = { ...row, noted: tl(by.reduce((sum, [, value]) => sum + value, 0)), notedBy: Object.fromEntries(by.map(([planId, value]) => [planId, tl(value)])) };
+      }
     }
     out.set(invoice.id, row);
   }
@@ -2519,6 +2564,8 @@ function assemble(input, side, net) {
     (devirSide ||= new Map()).set(lineId, { side: item.sign > 0 ? "receivable" : "payable", remaining: tl(left + (cov?.left || 0)), covered: tl(cov?.left || 0), ...(advance ? { advance } : {}) });
   }
   if (devirSide) DEVIR_SIDE.set(result, devirSide);
+  for (const card of side.cards.values()) if (card.kind !== "cover" && !cardOpen.has(card.planId)) openOf(card);
+  Object.defineProperty(result, "cardOpen", { value: cardOpen, enumerable: false, configurable: true }); // sayılmaz (heldOf gibi)
   // 2.5.8 S-258-57: açık şüpheli kayıtların bir borçta tuttuğu pay — cari kartındaki devir satırlarının Kalan'ı (devir/doubtful-piece.mjs shareRemaining); sayılmaz.
   Object.defineProperty(result, "heldOf", { value: key => byRecord.get(key) || [], enumerable: false, configurable: true });
   return result;
