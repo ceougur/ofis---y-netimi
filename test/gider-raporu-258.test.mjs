@@ -106,6 +106,7 @@ describe("2.5.8 ET-10 — Gider Raporu faturasız gideri de gösterir", () => {
     assert.equal(toplam(data), beklenen);
     assert.equal(kurus(data.footer[5]), beklenen, "TOPLAM satırı");
     assert.equal(await gelirTablosu(EKIM), beklenen - 300000, "Gelir Tablosu + demirbaş");
+    assert.match(String(data.notes), /^Demirbaş, Gelir Tablosu'nda gider değildir; iptal edilen faturayı/);
     await integrityOk(api, "giderler");
   });
 
@@ -117,6 +118,7 @@ describe("2.5.8 ET-10 — Gider Raporu faturasız gideri de gösterir", () => {
     const gun = { from: "2026-10-05", to: "2026-10-05" };
     assert.deepEqual(satirlar(await rapor(gun)).map(row => [row[1], row[5]]), [["Diğer Gider", 40000], ["Banka Masrafları", 11050]], "5 Ekim: aidat; masraf 10,50 + faturalı 100 (ters kaydedilen 10,50 yok)");
     assert.equal(await gelirTablosu(gun), 51050);
+    assert.equal((await rapor(gun)).notes, undefined, "demirbaş ve iptal yokken not yok");
     assert.equal(toplam(await rapor(EKIM)), 1431075);
     assert.equal(toplam(await rapor({ preset: "all" })), 1431075);
   });

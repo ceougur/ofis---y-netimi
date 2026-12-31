@@ -2632,7 +2632,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       id: "gider-raporu",
       group: "Fatura",
       title: "Gider Raporu (Türüne Göre)",
-      description: "Hizmet ve gider alış faturalarının ve gider ödemelerinin gider türüne (kira, elektrik, internet, danışmanlık, demirbaş…) ve aya göre KDV hariç toplamı; faturasız öbür giderler (Kasa çıkışı, banka masrafı, POS komisyonu, Alacak Yaz…) kendi adıyla. Demirbaş, Gelir Tablosu'nda gider değildir; iptal edilen faturayı Gelir Tablosu iptal gününde ters yazar.",
+      description: "Gider faturalarının, gider ödemelerinin ve faturasız öbür giderlerin (Kasa çıkışı, banka masrafı, Alacak Yaz…) türüne ve aya göre KDV hariç toplamı.",
       params: ["range"],
       preset: "thisYear",
       build(query) {
@@ -2674,12 +2674,15 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         }
         list.sort((a, b) => (a.month === b.month ? b.net - a.net : a.month < b.month ? -1 : 1));
         const total = roundMoney(list.reduce((sum, row) => sum + row.net, 0));
+        // Toplamın Gelir Tablosu'nun giderlerinden ayrılabildiği iki durum: demirbaş satırı, iptal edilmiş gider faturası.
+        const apart = list.some(row => row.code === "asset") || Boolean(store.get("SELECT 1 AS found FROM invoices i JOIN invoice_lines l ON l.invoice_id = i.id AND l.goods = 0 WHERE i.status = 'cancelled' AND i.kind IN ('purchase', 'purchase_return') LIMIT 1"));
         return {
           subtitle: rangeText(range),
           headers: ["Ay", "Gider Türü", "Hesap", "Belge", "Gider Ödemesi", "Tutar (KDV Hariç)", "KDV", "Pay"],
           types: ["", "", "", "number", "number", "money", "money", ""],
           rows: list.map(row => [monthLabel(row.month), labelOf(row), row.account, String(row.count), String(row.payments || 0), money(roundMoney(row.net)), money(roundMoney(row.vat)), percent(row.net, total)]),
           summary: [["Toplam Gider", money(total)]],
+          notes: apart ? ["Demirbaş, Gelir Tablosu'nda gider değildir; iptal edilen faturayı Gelir Tablosu iptal gününde ters yazar."] : [],
         };
       },
     },
