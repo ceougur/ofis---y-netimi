@@ -86,10 +86,13 @@ describe("2.5.8 — geçen yılın netleşmiş belgesi yeni yılda seçilir (dev
         for (let tur = 0; tur < 2; tur += 1) {
           const son = await bitir(side.api, await yenileBaslat(side.api, company));
           assert.equal(son.state, "done", `Devri Yenile ${tur + 1}: ${JSON.stringify(son.nedenler || son).slice(0, 900)}`);
+          assert.match(JSON.stringify(son), /"korunanBag":\[\]/, "Devir Raporu: devrin boşalttığı bağ, belge sonradan seçildi diye \"kullanıcı değiştirdi\" sayılmaz");
           ek.yenile.push(await oku(p, O));
           await p.mutabakat(`Devri Yenile ${tur + 1}`);
         }
         ek.sahipsiz = [["account_entries", "invoice_id"], ["cheque_events", "invoice_id"], ["invoice_offsets", "counter_id"]].flatMap(([tablo, alan]) => sorgu(dosya, `SELECT '${tablo}' AS tablo, ${alan} AS hedef FROM ${tablo} WHERE ${alan} LIKE 'devir-%' AND ${alan} NOT IN (SELECT id FROM account_entries)`));
+        // Devirden önce bağlanmış tahsilatın arşiv başvurusu durur.
+        ek.ilkBag = sorgu(dosya, "SELECT e.invoice_id AS bag, (SELECT COUNT(*) FROM archive_refs r WHERE r.src_table = 'account_entries' AND r.src_id = e.id AND r.field = 'invoice_id') AS basvuru FROM account_entries e WHERE e.account_id = ? AND e.note = 'ilk'", O.ONCEBAG.C);
         // Devri Yenile'den sonra da mahsup edilmiş Alacak Yaz yeniden sunulmaz.
         ek.kalanAday = (await adaylar(p, O.AY3.f[1])).map(row => [row.ad, row.kalan]);
         return ek;
@@ -113,6 +116,7 @@ describe("2.5.8 — geçen yılın netleşmiş belgesi yeni yılda seçilir (dev
     assert.deepEqual(sonuc.devirli.ek.satir.map(row => [row.amount, row.date]), [[0, "2027-01-01"]]);
     assert.deepEqual(sonuc.devirli.ek.sahipsiz, []);
     assert.deepEqual(sonuc.devirli.ek.kalanAday, []);
+    assert.deepEqual(sonuc.devirli.ek.ilkBag, [{ bag: "", basvuru: 1 }]);
   });
   it("Mahsup Et'te geçen yılın faturası devirsizdeki gibi: türü, numarası, belge günü", () => {
     for (const no of ["C", "KALDIR"]) {
