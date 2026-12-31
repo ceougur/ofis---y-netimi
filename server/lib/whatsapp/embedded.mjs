@@ -48,41 +48,6 @@ const fail = (status, message, code) => {
   throw new HttpError(status, message, { code });
 };
 
-const waKey = async () => {
-  const pair = await globalThis.crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, false, ["deriveBits"]);
-  const jwk = await globalThis.crypto.subtle.exportKey("jwk", pair.publicKey);
-  return { gizli: pair.privateKey, acik: { kty: "EC", crv: "P-256", x: jwk.x, y: jwk.y } };
-};
-// Meta'nın süre alanı: sayı değilse yok sayılır (lib/whatsapp/connection.mjs metaExpiryOf geri kalanını denetler).
-const seconds = value => (typeof value === "number" || (typeof value === "string" && /^[0-9]{1,12}$/.test(value)) ? Number(value) : null);
-
-// Yenilemenin ekrandaki kısa nedeni ("kendiliğinden yenilenemedi: …"). Listede olmayan her ret kapıcıya bağlıdır; Meta'nın ham (İngilizce) sözü yalnız günlüğe.
-const RENEW_REASONS = Object.freeze({
-  "kapi-ag": "DestekOfis bağlantı hizmetine ulaşılamadı",
-  "kapi-wa-yenile": "Meta yenilemeyi kabul etmedi",
-  "kapi-wa-meta-ag": "Meta'ya ulaşılamadı",
-  "kapi-lisans": "lisans doğrulanamadı",
-  "kapi-lisans-dogrulanamadi": "lisans doğrulanamadı",
-  "lisans-yok": "lisans doğrulanamadı",
-  "kapi-hiz": "çok sık denendi",
-});
-/**
- * 2.5.8 — eldeki geçerli belirteci kapıcı üzerinden yenisiyle değiştirir (bulut/kapi/wa-bagla.mjs yenile). Dönüş: { ok: true, token, expiresIn } | { ok: false, reason
- * (ekrandaki kısa neden), detail (günlük; belirteç taşımaz) }. Hata FIRLATMAZ. Yenileme ucu olmayan eski kapıcı bilinmeyen yola 200 + HTML döner: başarı değildir.
- */
-export async function exchangeToken(kapi, token) {
-  const failed = (reason, detail = "") => ({ ok: false, reason, detail });
-  try {
-    const pair = await waKey();
-    const result = await kapi.waYenile(pair.acik, token);
-    if (!result?.ok) return failed(RENEW_REASONS[result?.code] || "bağlantı hizmeti şu an yenileyemiyor", [result?.code, result?.metaIleti].filter(Boolean).join(": "));
-    const fresh = await waCoz(pair.gizli, result.data?.sifreli, waBaglam(result.ofis, "yenile"));
-    return { ok: true, token: fresh, expiresIn: seconds(result.data?.expires_in) };
-  } catch (error) {
-    return failed("bağlantı hizmetinin yanıtı okunamadı", String(error?.name || "hata"));
-  }
-}
-
 export function createEmbeddedSignup({ mobileSync = () => null, now = () => Date.now() } = {}) {
   const sessions = new Map(); // oturum → { gizli, companyId, ofis, ms }
   const purge = () => {
@@ -106,16 +71,17 @@ export function createEmbeddedSignup({ mobileSync = () => null, now = () => Date
     if (remote || !isLocalOrigin(origin)) fail(409, EMBEDDED_LOCAL_ONLY, "whatsapp-embedded-local");
     const kapi = sync();
     purge();
-    const pair = await waKey();
+    const pair = await globalThis.crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, false, ["deriveBits"]);
+    const jwk = await globalThis.crypto.subtle.exportKey("jwk", pair.publicKey);
     // Tek kullanımlık sır: 32 rastgele bayt (base64url, 43 karakter). Kapıcıya YALNIZ özeti; kendisi yalnız bu yanıtla ekrana, burada tutulmaz.
     const sir = randomBytes(32).toString("base64url");
     const sirOzeti = createHash("sha256").update(sir, "utf8").digest("hex");
-    const result = await kapi.waOturumAc(pair.acik, { sirOzeti, firma: String(firma || "").slice(0, 120) });
+    const result = await kapi.waOturumAc({ kty: "EC", crv: "P-256", x: jwk.x, y: jwk.y }, { sirOzeti, firma: String(firma || "").slice(0, 120) });
     if (!result.ok) kapiFailure(result);
     const id = String(result.data?.oturum || "");
     const url = String(result.data?.adres || "");
     if (!SESSION.test(id) || !/^https:\/\/[^\s/]+\/wa\/bagla#o=[A-Za-z0-9_-]{43}$/.test(url)) fail(502, "Kapıcının yanıtı okunamadı; yeniden deneyin.", "whatsapp-embedded-kapi");
-    sessions.set(id, { gizli: pair.gizli, companyId, ofis: result.ofis, ms: now() });
+    sessions.set(id, { gizli: pair.privateKey, companyId, ofis: result.ofis, ms: now() });
     return { session: id, url, seconds: Math.round(EMBEDDED_SESSION_MS / 1000), secret: sir };
   }
 
@@ -143,8 +109,9 @@ export function createEmbeddedSignup({ mobileSync = () => null, now = () => Date
       fail(502, "Meta'dan gelen erişim belirteci açılamadı; WhatsApp'ı Bağla'yı yeniden deneyin.", "whatsapp-embedded-token");
     }
     const appId = /^[0-9]{5,30}$/.test(String(data.appId || "")) ? String(data.appId) : "";
-    // 2.5.0 W-1(a): Meta'nın kod değişimi yanıtındaki süre alanları (expires_in sn — 2.5.8'in kapıcısı aktarır; data_access_expires_at Unix sn). Gelmezse bağlantı
-    // bağlanma anı + 60 gün sayılır (lib/whatsapp/connection.mjs saveEmbedded).
+    // 2.5.0 W-1(a): Meta'nın kod değişimi yanıtındaki süre alanları (expires_in sn; data_access_expires_at Unix sn) — kapıcı AYNEN aktarırsa (bugünkü kapıcı aktarmaz;
+    // W-1(b)). Sayı değilse yok sayılır; bağlantı o zaman bağlanma anı + 60 gün sayılır (lib/whatsapp/connection.mjs saveEmbedded).
+    const seconds = value => (typeof value === "number" || (typeof value === "string" && /^[0-9]{1,12}$/.test(value)) ? Number(value) : null);
     return { state: "ready", token, wabaId: String(data.wabaId || ""), phoneNumberId: String(data.phoneNumberId || ""), event: String(data.olay || ""), appId, expiresIn: seconds(data.expires_in), dataAccessExpiresAt: seconds(data.data_access_expires_at) };
   }
 
