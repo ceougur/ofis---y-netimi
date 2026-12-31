@@ -159,7 +159,10 @@ export async function tryOffline(path, body) {
     return NO_OFFLINE;
   }
   if (!veri) return NO_OFFLINE;
+  const { company } = d.state;
   enter(veri);
+  // 2.5.8 (S-258-67, bulgu 23): açık şirket özette yoksa özetteki şirkete geçilir; yarıda kalan istek eski şirketindir, sayfa yeni şirketle baştan açılır.
+  if (d.state.company !== company) d.setPage(d.state.page);
   return data(path);
 }
 // app.js api() yerine: özetten M1 uçlarının yanıtı (liste araması / sayfalama özetin içinde). Yazma ve rapor yok.

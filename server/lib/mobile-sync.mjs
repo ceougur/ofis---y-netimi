@@ -126,7 +126,7 @@ export function createMobileSync({ store, license, mobileRemote, dispatch, clock
     : null;
   let ofis = null;
   let hazir = null;
-  const durum = { son: null, kayit: null, kirliIlk: null, kirliSon: null, veriGun: "", veriSayisi: 0, sonVeri: 0, sonKayitImzasi: "", lisansRet: null, kayitHatasi: null, bekleyenGuvenlik: false, kapsam: 0, kapsamBitis: 0, aski: 0 }; // kapsam: hattın taşıyabildiği ilk KIRPMALAR sırası (kapsamBitis'e dek) · aski: art arda zaman aşımı
+  const durum = { son: null, kayit: null, kirliIlk: null, kirliSon: null, sonraki: null, veriGun: "", veriSayisi: 0, sonVeri: 0, sonKayitImzasi: "", lisansRet: null, kayitHatasi: null, bekleyenGuvenlik: false, kapsam: 0, kapsamBitis: 0, aski: 0 }; // kapsam: hattın taşıyabildiği ilk KIRPMALAR sırası (kapsamBitis'e dek) · aski: art arda zaman aşımı
   let kuyruk = Promise.resolve();
   let tur = null;
   let kapali = false;
@@ -351,6 +351,7 @@ export function createMobileSync({ store, license, mobileRemote, dispatch, clock
       durum.kirliIlk = durum.kirliSon = null;
       return sonucYaz(silindi.ok ? { ok: true, data: { sira, cihaz: 0 } } : silindi);
     }
+    durum.sonraki = null; // buradan sonra girilen kayıt özete girmemiş olabilir
     const kullanicilar = [];
     const gruplar = new Map();
     for (const d of liste) gruplar.set(d.userId, [...(gruplar.get(d.userId) || []), d]);
@@ -372,7 +373,9 @@ export function createMobileSync({ store, license, mobileRemote, dispatch, clock
     );
     const sonuc = await istemci.ozetYukle(ofis, zarf);
     if (sonuc.ok) {
-      durum.kirliIlk = durum.kirliSon = null;
+      // 2.5.8 (S-258-67, bulgu 34): yükleme sürerken girilen kaydın işareti kalır (sonraki turda ya da kapanışta yüklenir); önceden o da siliniyordu.
+      durum.kirliIlk = durum.sonraki;
+      if (durum.sonraki === null) durum.kirliSon = null;
       durum.aski = 0;
       if (!hatKapsami) durum.kapsam = 0;
       return sonucYaz({ ok: true, data: { sira, cihaz: liste.length, kullanici: kullanicilar.length, bayt: zarf.length } });
@@ -429,6 +432,7 @@ export function createMobileSync({ store, license, mobileRemote, dispatch, clock
     }
     const t = clock.ms();
     durum.kirliIlk ??= t;
+    durum.sonraki ??= t;
     durum.kirliSon = t;
   }
   // Veri yüklemesinin zamanı geldi mi (saf; test edilir).

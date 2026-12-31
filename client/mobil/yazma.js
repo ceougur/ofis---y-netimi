@@ -157,27 +157,6 @@ async function openForm(action, target) {
   form.elements.expense?.addEventListener("change", syncNote);
   sheet.querySelectorAll('[data-yz="close"]').forEach(el => el.addEventListener("click", close));
   form.querySelector("input")?.focus();
-  // Hesap / POS seçicileri: masaüstü formlarının seçicisi (tek hesapta sunucu kendisi seçer; seçiciyi göremeyen kullanıcıda da sunucu seçer ya da sorar).
-  if (!stock) {
-    const ch = await choices();
-    const fill = (kind, list) => {
-      const box = form.querySelector(`[data-yz-pick="${kind}"]`);
-      box.dataset.count = String(list.length);
-      box.querySelector("select").innerHTML = list.map(item => `<option value="${safe(item.id)}">${safe(item.label || item.name || item.id)}</option>`).join("");
-    };
-    if (ch) {
-      fill("bank", optionsOf(ch.accounts || [], ch.forms?.bank?.ids));
-      fill("card", optionsOf(ch.accounts || [], ch.forms?.card?.ids));
-      fill("pos", optionsOf(ch.pos || [], ch.forms?.pos?.ids));
-    }
-    const sync = () => {
-      const method = form.elements.method.value;
-      const want = method === "bank" ? "bank" : method === "card" ? (pay ? "card" : "pos") : "";
-      for (const box of form.querySelectorAll("[data-yz-pick]")) box.classList.toggle("hidden", box.dataset.yzPick !== want || Number(box.dataset.count || 0) < 2);
-    };
-    form.elements.method.addEventListener("change", sync);
-    sync();
-  }
   const show = (text, kind = "error") => {
     const box = form.querySelector("[data-yz-message]");
     box.className = `yz-message ${kind}`;
@@ -220,6 +199,28 @@ async function openForm(action, target) {
     event.preventDefault();
     send();
   });
+  // Hesap / POS seçicileri: masaüstü formlarının seçicisi (tek hesapta sunucu kendisi seçer; seçiciyi göremeyen kullanıcıda da sunucu seçer ya da sorar).
+  // 2.5.8 (S-258-67, bulgu 33): Kaydet yukarıda, liste beklenmeden bağlanır. Önceden yavaş internette erken basınca tarayıcı sayfayı yeniliyor, kayıt gitmiyordu.
+  if (!stock) {
+    const ch = await choices();
+    const fill = (kind, list) => {
+      const box = form.querySelector(`[data-yz-pick="${kind}"]`);
+      box.dataset.count = String(list.length);
+      box.querySelector("select").innerHTML = list.map(item => `<option value="${safe(item.id)}">${safe(item.label || item.name || item.id)}</option>`).join("");
+    };
+    if (ch) {
+      fill("bank", optionsOf(ch.accounts || [], ch.forms?.bank?.ids));
+      fill("card", optionsOf(ch.accounts || [], ch.forms?.card?.ids));
+      fill("pos", optionsOf(ch.pos || [], ch.forms?.pos?.ids));
+    }
+    const sync = () => {
+      const method = form.elements.method.value;
+      const want = method === "bank" ? "bank" : method === "card" ? (pay ? "card" : "pos") : "";
+      for (const box of form.querySelectorAll("[data-yz-pick]")) box.classList.toggle("hidden", box.dataset.yzPick !== want || Number(box.dataset.count || 0) < 2);
+    };
+    form.elements.method.addEventListener("change", sync);
+    sync();
+  }
 }
 
 // ---------- Gönderim, sonuç, sorular ----------
