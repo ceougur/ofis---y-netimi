@@ -114,16 +114,18 @@
     const out = [];
     if (HOF.can("invoices.view")) {
       const label = HOF.uiLabel?.("side.invoices", "Fatura") || "Fatura";
-      const t = extra.open?.totals;
+      // Geçen yıldan devreden açık faturanın listede satırı yoktur (belge arşivde); sayısı ve tutarı ayrı gelir.
+      const carried = extra.open?.carried || { count: 0, open: 0, overdue: 0 };
+      const t = extra.open?.totals && { open: extra.open.totals.open + carried.open, overdue: extra.open.totals.overdue + carried.overdue, count: extra.open.total + carried.count };
       out.push(
         t
           ? {
               id: "invoices",
               label,
-              badge: extra.invoices?.total,
+              badge: extra.invoices && extra.invoices.total + (extra.invoices.carried?.count || 0),
               value: moneyHtml(t.open, { compact: true }),
-              sub: `${extra.open.total ? "Açık satış faturası" : "Açık satış faturası yok"}${t.overdue > 0.005 ? `<br>${flag(`${shortMoney(t.overdue)} vadesi geçmiş`, true)}` : ""}`,
-              title: `Ödenmemiş ${count(extra.open.total)} satış faturasının kalanı ${money(t.open)}; vadesi geçmiş ${money(t.overdue)}. ${label} penceresindeki Açık Bakiye ve Vadesi Geçmiş ile aynıdır (taksitli faturalar dahil).`,
+              sub: `${t.count ? "Açık satış faturası" : "Açık satış faturası yok"}${t.overdue > 0.005 ? `<br>${flag(`${shortMoney(t.overdue)} vadesi geçmiş`, true)}` : ""}`,
+              title: `Ödenmemiş ${count(t.count)} satış faturasının kalanı ${money(t.open)}; vadesi geçmiş ${money(t.overdue)}. ${label} penceresindeki Açık Bakiye ve Vadesi Geçmiş ile aynıdır (taksitli${carried.count ? " ve geçen yıldan devreden" : ""} faturalar dahil).`,
             }
           : waiting("invoices", label, extra.open),
       );

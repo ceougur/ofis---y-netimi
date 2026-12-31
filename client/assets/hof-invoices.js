@@ -318,7 +318,8 @@
       if (!load.current()) return load.retry();
       load.applied();
       view.listError = "";
-      view.list = more && view.list ? { ...data, invoices: [...view.list.invoices, ...data.invoices] } : data;
+      // Devreden açık faturaların toplamı yalnız ilk sayfanın yanıtındadır.
+      view.list = more && view.list ? { ...data, carried: view.list.carried, invoices: [...view.list.invoices, ...data.invoices] } : data;
       if (view.mode === "list") renderList({ background: quiet });
     } catch (error) {
       if (quiet) throw error;
@@ -347,12 +348,23 @@
   // 2.4.4 (uzman UX25): "Belge Türü" süzgecinde e-SMM yalnız e-SMM açıkken (sunucu: config.esmmEnabled ve Entegratör Ayarları'nda
   // "e-SMM kullanıcısıyım" → meta.settings.esmm) görünür; kapalı özellik seçenek olarak çıkmaz. Seçili kalmış süzgeç (eski adres) görünür kalır.
   const profileOptions = () => Object.entries(meta.profiles || {}).filter(([id]) => id !== "ESMM" || meta?.settings?.esmm === true || view.profile === "ESMM");
+  /** Geçen yıldan devreden açık belgeler listede satır değildir (arşivdedir): tutarı ve dökümün yeri tek cümleyle. */
+  function carriedNote({ count, open, planned }) {
+    const word = ["sale", "purchase"].includes(view.tab) ? "fatura" : "belge";
+    const own = word === "fatura" ? "faturanındır" : "belgenindir";
+    const link = (act, label, allowed) => (allowed ? `<button type="button" class="hof-link-button" data-act="${act}">${label}</button>` : `<b>${label}</b>`);
+    const report = link("carried-report", "Açık Faturalar", HOF.can("overview.view"));
+    const cards = link("carried-cards", "Taksit Kartları", HOF.can("plans.view"));
+    const where = !planned ? `dökümü ${report} raporundadır` : planned === count ? `dökümü ${cards} penceresindedir` : `dökümü ${report} raporunda, taksitli olanlarınki ${cards} penceresindedir`;
+    return `<p class="hof-rep-note" data-carried>Açık Bakiye'nin <b>${esc(money(open))}</b> tutarı geçen yıldan devreden ${count.toLocaleString("tr-TR")} ${planned === count ? "taksitli " : ""}${own}; bu listede yer almaz, ${where}.</p>`;
+  }
   function renderList({ background = false } = {}) {
     const root = body();
     if (!root) return;
     const data = view.list;
     const t = data?.totals;
     const counts = data?.tabCounts || {};
+    const carried = data?.carried || { count: 0, open: 0, overdue: 0 };
     // e-Belge açıkken: "Gönderilecekler" (kesilmiş, entegratöre sonra gönderilecek) ve gelen kutusu.
     const tabs = edoc() ? [TABS[0], ["pending", "Gönderilecekler"], ...TABS.slice(1), ["inbox", "Gelen e-Faturalar"]] : TABS;
     const rows = (data?.invoices || [])
@@ -389,7 +401,7 @@
         </div></div>
       <div class="hof-inv-tabs" role="tablist" aria-label="Fatura listeleri">${tabs.map(([id, label]) => `<button type="button" role="tab" class="hof-rep-chip ${view.tab === id ? "is-on" : ""}" aria-selected="${view.tab === id}" data-tab="${id}">${label}${id !== "inbox" && counts[id] ? ` <b>${counts[id].toLocaleString("tr-TR")}</b>` : ""}</button>`).join("")}</div>
       ${restoreBanner(data)}
-      ${t ? `<div class="hof-rep-stats">${tile("Toplam (KDV Dahil)", t.payable, "", `${t.issued.toLocaleString("tr-TR")} belge`)}${tile("KDV", t.vat)}${tile("Açık Bakiye", t.open, t.open > 0 ? "is-receivable" : "")}${tile("Vadesi Geçmiş", t.overdue, t.overdue > 0 ? "is-payable" : "")}</div>` : ""}
+      ${t ? `<div class="hof-rep-stats">${tile("Toplam (KDV Dahil)", t.payable, "", `${t.issued.toLocaleString("tr-TR")} belge`)}${tile("KDV", t.vat)}${tile("Açık Bakiye", t.open + carried.open, t.open + carried.open > 0 ? "is-receivable" : "")}${tile("Vadesi Geçmiş", t.overdue + carried.overdue, t.overdue + carried.overdue > 0 ? "is-payable" : "")}</div>${carried.count ? carriedNote(carried) : ""}` : ""}
       <div class="hof-plans-filters hof-chq-filters hof-inv-filters">
         <div class="hof-rep-presets" role="group" aria-label="Tarih">${PRESETS.map(([id, label]) => `<button type="button" class="hof-rep-chip ${view.preset === id && (id || (!view.from && !view.to)) ? "is-on" : ""}" data-preset="${id}">${label}</button>`).join("")}</div>
         <span data-list-dates style="display: contents"><label class="hof-rep-date"><span>Başlangıç</span><input type="date" data-filter="from" value="${esc(view.from)}"></label>
@@ -537,6 +549,11 @@
     if (act === "portal") return openPortal();
     if (act === "restore-notice-dismiss") return dismissRestoreNotice(target);
     if (act === "more") return loadList(true);
+    if (act === "carried-report") return HOF.reportCenter?.open("acik-faturalar", view.account ? { account: view.account } : null);
+    if (act === "carried-cards") {
+      modal?.close();
+      return HOF.plans?.open();
+    }
     if (act === "retryList") {
       view.listError = "";
       renderList();
