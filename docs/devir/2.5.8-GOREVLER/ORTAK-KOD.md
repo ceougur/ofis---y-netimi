@@ -10,6 +10,13 @@ Okunacaklar, sırayla: görev metniniz → görevinizde adı geçen plan bölüm
 - Not, betik ve ara çıktı kendi klasörünüzde: `/tmp/claude-0/s/464153500745/scratchpad/kod258/<ad>/`. Eski sürüm kopyası gerekiyorsa orada `git archive <etiket> client server bulut test tools package.json | tar -x`; iş bitince yalnız kendi tam yolunuzla silinir.
 - Commit yalnız kendi yollarınızla (`git add <yol>`). Commit iletisi Türkçe; sonunda iki satır, aynen: `Co-Authored-By: Claude <noreply@anthropic.com>` ve `Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og`. Model adı koda, commit'e, rapora yazılmaz.
 
+## İkinci dalga (31.12.2026 15.00'ten sonra başlayanlar)
+- Taban ORTAK DENEME AĞACI'dır (`claude/ajan-258-birlesim2`; commit görev iletisinde). İçinde: Teklif ve Sipariş (göç 71), WhatsApp yenilemesi, Devir Sayıları, Taksit Kartı A, Devir (belge ve bağ), Silinenler 1. adım. Plandaki satır numaraları kaydı; yer işlev adıyla aranır. "Eski kod" kırmızısı TABAN commit'in kopyasında görülür; müşterideki sürümle (v2.5.7) karşılaştırma ayrıca yazılır.
+- Hata sandığınız şeyi önce `docs/devir/2.5.8-SORULAR-2.md`'de arayın: oradaysa kullanıcıya sorulacak listededir, yeni bulgu değildir ve düzeltilmez; bir adımınız onun sayısını değiştirirse raporda yazılır.
+- Birleşmiş paketlerin raporları `docs/devir/2.5.8-DEVAM/{devir,devir-sayi,kart,kurtarma,teklif-sunucu,teklif-ekran,whatsapp}/RAPOR.md`: değiştirdiğiniz işlevin orada anlatılan kuralı bozulmaz. Hepsinin yeni testleri (`test/*-258.test.mjs`) komşunuzdur.
+- RASTGELE DİZİNİN KARIŞIMI değişen işlevi çağıran HER işlemi içerir (silme, stoktan iade, faturadan iade, iptal, geri yükleme, karttan ve çekle tahsilat). Taksit Kartı A'da ajanın karışımında bozulan 0'dı; ana oturum stoktan iade + borç silme ekleyince gerileme çıktı.
+- Kâhin bakımı 1 birleşene kadar iki adım zaten kırmızıdır, sizin işiniz değildir: kahin-cari'de d62 A12 / A15 / A16; muhasebe sürücüsünde s27, s50, s52, s204a, s232. Bunların DIŞINDA bir fark görürseniz sizindir.
+
 ## Kapsam
 - Yalnız görevinizdeki iş yazılır. Planın "ÇÖZÜM"ünden ayrılmanız gerekirse en basit yolu seçin, nedenini rapora yazın. Söylenenden geniş iş yok.
 - YENİ BULGU düzeltilmez: örneği (gerçek programda koşulmuş sayıyla), nedeni ve üç şıklı kısa soruyla rapora yazılır; kararı kullanıcı verir. Kendi değişikliğinizin getirdiği gerileme bulgu değildir, düzeltilir.

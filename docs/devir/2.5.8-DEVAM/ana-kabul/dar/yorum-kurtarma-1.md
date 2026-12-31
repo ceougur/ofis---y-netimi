@@ -1,0 +1,6 @@
+- Arama yalnız satırda GÖRÜNEN ada ve ayrıntıya bakar; satırda yazmayan bilgi (silinen faturanın kalemi) aranınca bulunmaz.
+- Kuruş yazılırsa tutar tam tutar ("1.250,50"); yazılmazsa lirası ("1250" → 1.250,00 ve 1.250,50). "300" araması 1.300,00'ü getirmez.
+- "Başlangıç / Bitiş" ve aranan gün, tarayıcının saat dilimindedir (satırda yazan günle aynı). Değişiklik Geçmişi sunucunun gününü kullanır; aynı bilgisayarda ikisi aynıdır.
+- Silinen tahsilatın makbuz numarası satırda yazar ("Makbuz 1") ve numarayla bulunur; yalnız "makbuz 2" yazınca 2 geçen her tarih de eşleşir (çok satır gelebilir).
+- "Kayıt Silme" yetkisi olan bütün silinenleri görür; tür bazında görme yetkisi 2.5.7'de de yoktu, eklenmedi.
+- Listeye bakılırken başkası kayıt siler ya da geri yüklerse sonraki sayfa bir satır kayar (Değişiklik Geçmişi'ndeki gibi). BİLİNEN SINIR.

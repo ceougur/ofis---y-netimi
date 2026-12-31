@@ -1,4 +1,4 @@
-"""Dar kontrol metnini üretir: python3 -I metin.py <paket> <eski ağaç> <yeni ağaç> <taban commit> <uç commit>  → dar/<paket>.md
+"""Dar kontrol metnini üretir: python3 -I metin.py <paket> <eski ağaç> <yeni ağaç> <taban commit> <uç commit> [2.5.7 ağacı] [--fark <taban>..<uç>]…  → dar/<paket>.md
 Kararlar 2.5.8-SORULAR.md'den AYNEN alınır (kullanıcının gördüğü soru, örnek ve seçilen şık); paketin soru numaraları ve bakılacak yerler aşağıdaki tabloda."""
 import re
 import sys
@@ -48,6 +48,10 @@ PAKETLER = {
                     "HATA 11: dolu form açıkken Hızlı Arama'dan başka belgeye geçilince yazılanlar sorulmadan siliniyordu. HATA 12: 1024 genişlikte KDV \"%10\" yerine \"%1\" gibi okunuyordu.",
                     "\"Faturaya Dönüştür\", \"Kaydet ve Hemen Faturala\" ve faturadaki kapora kutusu sonraki pakettedir; eksik olmaları bulgu değildir."],
                    "numara: ülke kodlu ve kodsuz, 7–15 haneli, ayraçlı (boşluk, tire, nokta, eğik çizgi, parantez), bir hücrede iki numara, \"dahili 12\", İtalya'nın sıfırı, İskandinav ve Körfez numaraları; kısa numaranın son öbeği kesilmemeli; üç okuyucu her örnekte aynı sonucu vermeli · numarası düzelen kişide kime kaç kez ilkesi (daha önce giden ileti, işteki sıra) · sayım: 2.5.5, 2.5.6, 2.5.7 ve bu sürümle devredilmiş dosya; belge devirden önce yazılıp sonra silinmiş ya da değişmiş; numarası arşivle ortak satırlar · aday önerisi: aynı numaralı iki cari, sabit hat, yurt dışı, numarası eksik cari, cari yetkisi olmayan kişi, binlerce caride süre · form: insan hızı, Tab, fare, Enter; aynı adlı iki ürün; ürün bağlıyken adını değiştirme; yavaş ve sırası değişen yanıt; Kaydet'e yanıt beklenirken basma · tarih kutusu: yarım yazılan gün, silinen gün, 29 Şubat, Geçerlilik boş (Süresiz) kalabilmeli · her tür kayıt dolu formla açılıp dokunulmadan kaydedilince hiçbir bilgi değişmemeli (cariye bağlı, elle yazılan, carisi silinmiş, siparişi silinmiş, reddedilmiş, dövizli) · başka kişinin bu arada değiştirdiği belge · sunucuya doğrudan boş, null ya da eksik alan gönderilmesi"),
+    "kurtarma-1": ("Silinenler: bütün liste, arama, süzgeç, sayfalama", [], [],
+                   ["15/4 (kullanıcı, 26.12.2026, AYNEN: \"silinenleri yedekten kurtarabilmeliyiz ayrıca. bu sanki mevcut gibi ama kapsamlı olmalı.\"): Yönetim › Silinenler'de liste 1.000 satırda kesilmez; arama (numara, ad, tutar, tarih), Tür, Kişi, iki tarih ve sayfalama vardır. Tür listesinde Cariler, Çek / Senet, Stok, Şüpheli Alacak, Teklif ve Sipariş de bulunur; cari hareketi \"Tahsilat ve Kasa\"da da çıkar.",
+                    "Geri Yükle'nin davranışı DEĞİŞMEDİ: silinen faturanın bütün etkileriyle dönmesi ve öbür adımlar sonraki pakettedir, eksik olmaları bulgu değildir."],
+                   "sorgusuz istek 2.5.7'nin düz dizisini aynen verir mi · toplam = bütün sayfaların satırı, her süzgeçte ve süzgeçler birlikte · 1.000'den çok silinende sıra ve sayfa geçişi · arama: Türkçe harf, kuruşlu ve kuruşsuz tutar, tarih, belge ve makbuz numarası · saat dilimi (gece yarısından sonra silinen) · aynı adlı iki kişi, silinmiş kullanıcı · iki şirket, arşiv yılı · yetkisiz kullanıcı ne öğrenebilir · bozuk ya da eski sürümden kalma satır"),
     "duzeltme-2": ("Bulgu düzeltmeleri 2: kabulde cari önerisi ve seçimi, yurt dışı numaranın boyu", [22, 47, 52], [],
                    ["Aşağıdaki üç hata düzeltildi. Her biri için iki soru: düzeltme gerçekten tam mı, yanında başka bir şeyi bozdu mu?",
                     "HATA 1 (teklifin kabulü): carinin telefonu \"0532/1112233\" ya da \"0532 - 111 22 33\" biçiminde yazılıysa aynı numaralı müşteri önerilmiyor, ikinci cari açılıyordu; yalnız alan kodu ayrı iki numara birbirine öneriliyordu. Beklenen: aynı numara hangi biçimde yazılırsa yazılsın önerilir, başka numara önerilmez.",
@@ -83,12 +87,16 @@ def yanit(no):
 
 
 def main():
+    # --fark <taban>..<uç> (yinelenebilir): paketin kodu ortak ağaca birden çok adımda girdiyse öbür aralıklar.
+    ekler = [sys.argv[i + 1].split("..") for i, s in enumerate(sys.argv) if s == "--fark"]
+    sys.argv = [s for i, s in enumerate(sys.argv) if s != "--fark" and sys.argv[i - 1] != "--fark"]
     paket, eski, yeni, taban, uc = sys.argv[1:6]
     baslik, sorular, isler, ek_isler, bak = PAKETLER[paket]
     metin = SORULAR.read_text(encoding="utf8")
     bolum = [f"# DAR KONTROL — {paket}: {baslik}", "", "Önce `ORTAK.md` (aynı klasör) okunur ve uygulanır.", "",
              f"- YENİ ağaç: `{yeni}` ({uc[:9]})", f"- ESKİ ağaç: `{eski}` ({'düzeltmeden önceki hâl, ' + taban[:9] if paket.startswith('duzeltme') else '2.5.7'})",
              f"- FARK: `git -C {yeni} diff {taban} {uc} -- server client bulut test package.json`",
+             *[f"- FARK (aynı paket, sonraki adım): `git -C {yeni} diff {a} {b} -- server client bulut test package.json`" for a, b in ekler],
              *(["- 2.5.7 ağacı (müşterideki sürüm; \"ikisinde de\" ayrımı için): `" + sys.argv[6] + "`"] if len(sys.argv) > 6 else []),
              "- BAKILACAK YERLER (yön verir, sınırlamaz): " + bak, ""]
     if isler:
