@@ -271,6 +271,11 @@ export function restoreCardPrice(store, itemId, moveId, now) {
 }
 /** Devirden (kesim gününden) sonra karta yazılanlar, sırayla: [{ kind: "document" | "manual", price, trace, late }] (trace: elle ve Excel'de izin kimliği; late: devirle budanan belge). */
 export const newYearPrices = (store, itemId) => timelineOf(store, itemId, contextOf(store)).events;
+/** Yeni yılda karta yazılan hiçbir fiyat durmuyorsa kartın fiyatı, kesim gününün (düzeltilmiş) fiyatı: Map(ürün → fiyat). */
+export function cutBasesOf(store, itemIds) {
+  const context = contextOf(store);
+  return new Map(itemIds.map(id => [id, timelineOf(store, id, context).base]));
+}
 /**
  * late: devrin budayacağı (tarihi K ve öncesi) belgelerden kartı K'den SONRA yazanlar, ürün başına sonuncusu: { ürün: { at, price } } — belge gidince yeni yılın kartı ondan okunamaz (DEVIR_PRICES_KEY).
  * firstAt (yalnız Devri Yenile): devrin ilk yazıldığı an. Kaynağa ondan sonra yazılan, düzeltme oturumlarınındır; yeni yılın sırasına girmez: session { ürün: oturumların son fiyatı }.

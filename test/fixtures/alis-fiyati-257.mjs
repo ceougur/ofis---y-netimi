@@ -87,6 +87,7 @@ function islemler(ortak, adres, tik) {
       await must("geri yükle", api.post(adres("/api/admin/trash/restore"), { id: item.id, force: true }));
     },
     elle: (urun, unitPrice) => yaz("kartı düzelt", "put", `stock/${urun}`, { unitPrice: sayi(unitPrice) }),
+    kartYaz: (urun, body) => yaz("kartı düzelt", "put", `stock/${urun}`, body),
     excel: async satirlar => {
       const matrix = [["Ürün", "Birim", "Birim Fiyat"], ...satirlar.map(([ad, fiyat]) => [ad, "Adet", sayi(fiyat)])];
       const on = await yaz("Excel ön izleme", "post", "stock/import/preview", { matrix });
