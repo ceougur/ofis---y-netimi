@@ -178,7 +178,8 @@ function data(full) {
     const all = (Array.isArray(all0[key]) ? all0[key] : []).filter(o => !q || ["name", "refNo", "code", "category"].some(n => String(o?.[n] ?? "").toLocaleLowerCase("tr-TR").includes(q)));
     const offset = Math.max(0, Number(u.searchParams.get("offset")) || 0);
     const limit = Math.max(1, Number(u.searchParams.get("limit")) || 50);
-    return { ...all0, [key]: all.slice(offset, offset + limit), total: q ? all.length : all0.total ?? all.length };
+    // hasMore özetteki satırlara göre: özetin kendi hasMore'u ofisteki listenin özete girmeyen kalanını söyler.
+    return { ...all0, [key]: all.slice(offset, offset + limit), total: q ? all.length : all0.total ?? all.length, offset, limit, hasMore: offset + limit < all.length };
   }
   if (/^\/(accounts|stock)\/[^/]+$/.test(p)) {
     const x = c[decodeURIComponent(p)];

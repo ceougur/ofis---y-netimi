@@ -109,6 +109,7 @@ jobs:
       - run: npm run test:senaryo-mobil-yazma-247
       - run: npm run test:senaryo-mobil-tunel-247
       - run: npm run test:senaryo-mobil-iphone-248
+      - run: npm run test:senaryo-mobil-liste-258
       - run: npm run test:senaryo-defter-turu-250
       - run: npm run test:senaryo-duzeltme-kilidi-250
       - run: npm run test:senaryo-duzeltme-kilidi-tur3-250
