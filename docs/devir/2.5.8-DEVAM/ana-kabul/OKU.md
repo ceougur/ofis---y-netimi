@@ -17,3 +17,4 @@ Bir paket geldiğinde sırayla (BASLA.md bölüm 4). Veri kopyaları ve çıktı
 ## Dar kontrol metni
 `python3 -I dar/metin.py <paket> <eski ağaç> <yeni ağaç> <taban commit> <uç commit>` → `dar/<paket>.md`. Soruları, örnekleri ve kullanıcının yanıtını 2.5.8-SORULAR.md'den aynen alır; ortak kurallar `dar/ORTAK.md`. Ajan yalnız bu ikisini, prensip belgesinin §3'ünü ve farkı görür.
 Baş mimar yorumu varsa önce `dar/yorum-<paket>.md` yazılır. Paketler: whatsapp, devir, devir-sayi, kart-a, kart-b, kart-c, teklif (sunucu + ekran); öbürleri sırası gelince tabloya eklenir.
+- `kart/` (31.12.2026): kısmen bölünmüş kartın rastgele ikiz denemesi. `fuzz-ikiz.mjs <ağaç> <tohum> <adet> [işlemler]` (K: kısmen bölünmüş, T: tamamı bölünmüş ikizi; beklenen: açık kartların Kalan toplamı = bakiye, Gecikmiş ikizinkiyle aynı) · `iz.mjs <ağaç> <K|T> "<dizi>"` tek müşteriyi adım adım yazar · `b1.mjs`, `b1-iade.mjs` bulgu 15'in sekiz düzeni.

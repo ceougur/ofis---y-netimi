@@ -3,6 +3,8 @@
 - 1-İ: stoktan iade bir kartı küçültünce açık taksit kalmadıysa artan, kartın taksitsiz kısmından düşer (karar (4): ödenmiş kısma dokunulmaz).
 - Bazı müşterilerde Gecikmiş Borç ARTAR; önceden eksik gösteriliyordu. Ölçü: aynı dizi, kartın tamamı taksitli olsaydı çıkacak sayı.
 - Tek borcu iki karta kısmen bölen müşteride hangi kartın önce düşeceğine kural yoktur (toplam doğru): BİLİNEN SINIR.
-- Kart açılmadan ÖNCE alınan para + kısmen bölünmüş kart + eski borcun silinmesi: Gecikmiş 300 yerine 100 olmalıydı, 2.5.7'de de böyle. SORULACAK, bulgu değildir.
+- Kısmen bölünmüş kartı olan müşteride, kartla ilgisi olmayan eski bir borcun silinmesi ya da malının iadesi kartı da küçültüyor (taksit 300 → 100; Gecikmiş 300 yerine 100 olmalıydı; bazen kartın Kalan'ı borçtan farklı). 2.5.7'de de böyle. SORULACAK, bulgu değildir.
+- Borç silinince o borcun kartı, önce açılmış başka kartın taksitsiz kısmına ayrılmış borcu kendine saymaz: yerine geçecek kendi borcu yoksa kapanır, öbür kartların taksitlerine dokunulmaz.
+- Borcu silindiği için kapanmış kart, o borcun stoktan iadesi sonradan silinince bir miktarla geri büyüyor (kapalı kartta 200 görünür, Gecikmiş erken artar): sonraki pakette (S-258-37, "borcu silinmiş kart"); bulgu değildir.
 - İş 10'da davranış değişmez; onay penceresine bir cümle eklendi. Cümlede "vade, tutar ve açıklamalar" yazar: yalnız tutarı elle değiştirilmiş taksit de yeniden bölünür. Yalnız tutar, peşin ya da not değişince kart durur, cümle çıkmaz.
 - Silinen kartın geri gelmesi (S-258-12), pazarlık indirimi (S-258-7), Mahsup Et (S-258-9) sonraki pakettedir; eksik olmaları bulgu değildir.

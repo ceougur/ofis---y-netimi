@@ -1,0 +1,10 @@
+- 31.12'de karşı belgeyle netleşmiş ama açık duran eski fatura Kapatılacak Fatura, çek / senet ve Mahsup Et listesinde çıkar. Kullanıcı seçince cari hareketlerinde o belge için 0,00 TL'lik bir satır oluşur (tamamı şüpheliye alınmış faturanın satırı gibi, S-MSUX-1 = A); bakiye, defter ve KDV değişmez. Bağ sonra silinse de satır kalır: BİLİNEN SINIR. Dönem kilitliyse satırın günü kilidin ertesi günüdür.
+- Geçen yılın TAKSİTLİ faturası bu listelerde çıkmaz, seçilirse reddedilir: kendi taksit kartından kapanır (devredilmemiş dosyadaki gibi).
+- Mahsup Et'te geçen yılın Alacak Yaz / Borç Yaz'ı, eski mahsupları düşülmüş TAM tutarıyla aday olur; 31 Aralık'ta başka belgeye netleşmiş kısmı da serbesttir, yeni mahsup o netleşmeyi çözer. İki eski belgenin birbirine kapatılması yapılmadı (kapsam dışı).
+- Devri Yenile oturumunda, yeni yılda mahsuba girmiş eski Alacak / Borç Yaz silinir ya da küçülürse Bitir nedenini yazarak durur (S-YEN-1 = A). Mahsup edilmiş eski FATURA iptal edilirse durmaz: mahsup düşer, yeni fatura yeniden açık görünür (devredilmemiş dosyadaki sayılar). BİLİNEN SINIR.
+- İptal edilmiş faturaya iade her yerde "İptal edilmiş ya da taslak faturanın iadesi olmaz." diye reddedilir; değişmedi.
+- "Sadece Bakiyeyi Aktar" ile devredilmiş dosyada eski belge listelerde yoktur (geçmişi taşınmaz); bugünkü gibi.
+- Mahsup Et'in kilitli döneme sığmayan kısmı (S-KS35-6 = A, S96 = A, S-258-14) artık Vade Takip, Bildirimler, Takvim, Alacak Yaşlandırma ve Nakit Akışı'nda da vardır; adı müşteride "Tahsil Edilecek Borç", satıcıda "Ödenecek Borç", günü mahsup günüdür.
+- Yeni yılda iadesi olan bütün cariler artık geçmişiyle okunur (sayı doğru, ilk okuma biraz daha uzun).
+- SORULACAK, bulgu değildir: açık duran alıştan iade, yalnız devredilmiş dosyada Mahsup Et listesinde "Borç Yaz · 200" diye çıkıyor · mahsuptan sonra fatura kartındaki "Bu Faturayı Kapatanlar" satırında belgenin adı eski ("Alacak Yaz 01.01.2027 (Devir: …)").
+- Ana Sayfa'daki Fatura kutusu, şüphelili ekstre, Tahsil Edilen / Değersiz, iade iptalinden sonra kart, kilitli ayın iadesi, "Sadece Bakiyeyi Aktar"da çek (S-258-13'ün öbür satırları) başka paketlerdedir.

@@ -18,8 +18,11 @@ Planlar: `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/kart-sayi/plan.md` (1 v
 
 ## PARÇA B'YE BAŞLARKEN (ana oturum, 31.12.2026; Parça A bitti)
 - Taban artık 2.5.7 değil: Teklif ve Sipariş (göç 71), WhatsApp, Devir Sayıları ve Parça A içindedir. Plandaki satır numaraları kaydı; yer işlev adıyla aranır. "Eski kod" kırmızısı taban commit'te görülür; 2.5.7 ile karşılaştırma ayrıca `v2.5.7`.
-- Parça A'nın raporu `docs/devir/2.5.8-DEVAM/kart/RAPOR.md` (§3 değişen kurallar, §6, §7) okunur. Dört yeni testi (`kart-fatura-fazla-258`, `kart-iki-kismen-258`, `kart-ayni-gun-indirim-258`, `plan-degisince-uyari-258`) her adımın komşusudur; rastgele dizi betikleri `…/kod258/kart/b/` (`fuzz-ikiz.mjs`, `fuzz-gun.mjs`) yeniden kullanılır.
-- SORULACAK bulgu (kart açılmadan önce alınmış para + kısmen bölünmüş kart + eski borcun silinmesi) düzeltilmez; bir adımınız onun sayısını değiştirirse raporda yazılır.
+- Parça A'nın raporu `docs/devir/2.5.8-DEVAM/kart/RAPOR.md` (§3 değişen kurallar, §6, §7) okunur. Dört yeni testi (`kart-fatura-fazla-258`, `kart-iki-kismen-258`, `kart-ayni-gun-indirim-258`, `plan-degisince-uyari-258`) her adımın komşusudur.
+- RASTGELE İKİZ (ders 64) her para adımından sonra koşulur: `docs/devir/2.5.8-DEVAM/ana-kabul/kart/fuzz-ikiz.mjs <ağaç> <tohum> <adet> [işlemler]` (taban ve yeni kod; düzelen / BOZULAN). Ana oturum Parça A'da ajanın denemediği karışımda bir gerileme buldu → karışımlara `in,stokiade,stokiade,stokiade,iade,iade,stoksil,alis,borcsil`
+  (tohum 504, 511–513), `in,in,alis,alacak,borcsil,borcsil,stokiade,iade` (514, 515) ve sizin adımınızın işlemi (geri yükleme, indirim) mutlaka girer. Tek müşteriyi adım adım görmek için aynı klasördeki `iz.mjs`. Düzeltme d3ca17f29: `coverage.borrowed` (önce açılmış kartın bölünmemiş kısmına ayrılmış pay) `taken` ölçüsünden düşülür.
+- 6. adıma ek (U6c): borcu silindiği için KAPANMIŞ kart, stoktan iade silinince 200 ile geri büyüyor; kart kapalı olsa da taksitleri öbür kartların borcunu erken vadeli gösteriyor (Gecikmiş 250, tam bölünmüş ikizinde 50). Örnek: `iz.mjs <ağaç> K "2:fatura:560:84;3:kart:58=50,80=60;4:fatura:280:131;5:kart:27=50,79=60;6:borc:600:115;7:kart:17=300,39=300;23:stokiade:200;29:borcsil:3;34:stoksil:1"`.
+- SORULACAK bulgu (kısmen bölünmüş kartı olan müşteride ilgisiz eski borcun silinmesi ya da malının iadesi kartı küçültüyor; S-258-62) yanıtı "YANITLAR"da yazılı değilse düzeltilmez; bir adımınız onun sayısını değiştirirse raporda yazılır.
 - 8b (ET-59) DEVİR ve STOK-BANKA tabanda yoksa YAPILMAZ, "bekliyor" diye yazılır; 9. adım (21) onsuz da yazılabiliyorsa sürer, faturalı kartın fatura tarafı ona bırakılır.
 
 ## PARÇA B (A birleştikten sonra, yeni ajan) — sıra SABİT; hepsi soru, yanıtı "YANITLAR"da yazılı olan yapılır
