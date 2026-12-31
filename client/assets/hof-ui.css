@@ -11722,6 +11722,19 @@ input[type="search"]::-webkit-search-cancel-button {
 .hof-bank-preview-line:empty {
   display: none;
 }
+/* 2.5.8 ET-K4: kart borcundan fazla ödeme yazısı; önizleme satırıyla aynı kutu, uyarı renginde. */
+.hof-bank-card-over {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--do-radius-small);
+  background: var(--do-warn-soft);
+  color: var(--do-warn);
+  font: 700 13px var(--do-font);
+}
+.hof-bank-card-over[hidden] {
+  display: none;
+}
 /* Mobil (§8.12): 720 px'te tablolar karta döner; yatay kaydırma yok. */
 @media (max-width: 720px) {
   .hof-bank-table thead {
