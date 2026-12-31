@@ -67,7 +67,7 @@ describe("2.5.8 — silinip geri yüklenen borç ve silinen iade, kartta hiç ol
     });
     if (!ikizsiz) for (const gun of [ARALIK, OCAK, MAYIS]) assert.deepEqual(sayi(r[devirli][gun][ad]), sayi(r[devirli][gun][`${ad} — ikiz`]), `ikizi, ${gun}`);
   });
-  for (const [tohum, kapsam] of [[4, "borc"], [5, "borc"]]) it(`rastgele ikizler (tohum ${tohum}, ${kapsam}): Gecikmiş, bakiye ve her taksit aynı`, async t => {
+  for (const [tohum, kapsam] of [[4, "borc"], [9, "borc"]]) it(`rastgele ikizler (tohum ${tohum}, ${kapsam}): Gecikmiş, bakiye ve her taksit aynı`, async t => {
     const { olculen, atlanan, farklar } = await geriAlmaIkizi({ tohum, adet: 25, kapsam });
     t.diagnostic(`${olculen} ikiz ölçüldü, ${atlanan} dizi kurulamadı`);
     assert.ok(olculen >= 20, `ölçülen ${olculen}`);

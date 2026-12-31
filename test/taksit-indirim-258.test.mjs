@@ -148,6 +148,18 @@ describe("2.5.8 — indirimin sınırları ve tahsilat formu", { timeout: 300_00
     assert.equal((await rol("Bankasiz", ["plans.view", "plans.manage", "accounts.view", "accounts.manage"])).status, 200);
     assert.equal((await oku()).totals.remaining, 8790);
   });
+  it("indirimden önceki güne yazılan tahsilat indirimli taksitleri kapatınca indirim kalan taksitten düşer: kart biter, öbür kart aynı", async () => {
+    const c = await p.cari("Geriye Tarihli");
+    const obur = await p.kart(c, "2026-11-05", 1500, 3, "2026-12-01");
+    const k = await p.kart(c, "2026-11-05", 12000, 6, "2026-12-05");
+    await p.karttan(c, 2000, "2026-12-05", k);
+    await p.ok("indirim", p.api.post(p.w(`plans/${k}/discount`), { amount: "1200", spread: "equal" }));
+    await p.karttan(c, 8800, "2026-12-08", k);
+    const { totals, items } = await p.ok("kart", p.api.get(p.w(`plans/${k}`)));
+    assert.deepEqual([totals.remaining, totals.paid, totals.discount, ...items.map(x => x.remaining)], [0, 10800, 1200, 0, 0, 0, 0, 0, 0]);
+    assert.deepEqual([(await p.ok("öbür kart", p.api.get(p.w(`plans/${obur}`)))).totals.remaining, (await p.ok("cari", p.api.get(p.w(`accounts/${c}`)))).totals.balance], [1500, 1500], "indirim öbür karta geçmez");
+    await p.mutabakat("geriye tarihli tahsilat");
+  });
   it("kapalı kart: ne yapılacağını söyleyen ret", async () => {
     await p.ok("kapat", p.api.put(p.w(`plans/${K}`), { status: "closed" }));
     const kapali = await yaz({ amount: "100" });
