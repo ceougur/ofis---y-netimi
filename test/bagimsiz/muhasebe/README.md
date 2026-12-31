@@ -3653,3 +3653,37 @@ Sıra: bu bölüm → elle beklenenler (model değişmeden commit) → model →
 - **KULLANICIYA SORULMALI — güncellemeden önce kilitlenmiş ay.** Haziran'da aynı gün 100 ödeme + 400 şüpheli yazıldı, Haziran kilitlendi, sonra program güncellendi. (A, öneri) yeni kural o aya da işler: şüpheli 300 → 400, normal 100 → 0; toplam borç, KDV, kâr aynı. (B) kilitli ay eski hâliyle kalır: 300 / 100, sonraki aylar da oradan sürer. (C) uç durum, böyle kalsın (bilinen sınır). Kâhin bugün A gibi hesaplar.
 - **SONRAKİ SÜRÜME (önceden var, kural değişmedi):** (1) borç ile Al aynı gün yazılıp Al'dan önce ödeme YOKSA kâhinin kuyruğu şüpheliyi 0 sayar, `tyk` değişmezi kırmızı olur (defter doğru); senaryoda borç Al'dan önceki güne yazılmalı. (2) aynı gün Al → ödeme → TUTARSIZ Değersiz: kâhin ödemeyi saymadan kaydın tamamını yazar (600, 520 değil); senaryoda tutar verilmeli.
 - **DENENMEYEN:** tam mutasyon (568 mutant), İstanbul saatinde rastgele ve eski birim testleri, donmuş 2.4.9 döneminde aynı gün ödeme + Al, aynı gün taksit kartı açılışı + ödeme + Al, programla karşılaştırma (ana oturum).
+
+## Kâhin bakımı 28 / K-D 16 (2.5.8)
+31.12.2026; kodu görmeyen ajan; iki konu: faturaya bağlı aynı gün ödemesi ve eski şüpheli kaydı kısmen kapatmış ödemenin artanı (S-258-59 = A), borcunun tamamı şüphelide olan carinin devir ekstresi (S-258-60 = A). Girdi: `docs/devir/2.5.8-GOREVLER/T3-kahin-bakim-2-girdi.md` bölüm 1 ve 2.
+
+### Kural başına yorum (İ28-1 … İ28-9; önce yorum, sonra kod — ders 40; bu bölüm KODDAN ÖNCE commit'lendi)
+Al = Şüpheli Alacağa Al, Ö = carinin kartından nakit / havale / POS (fatura seçilmiş ya da seçilmemiş), bağlı Ö = Kapatılacak Fatura seçilmiş.
+
+| # | Girdi (kararın sözü) | Modelde bugün | Kâhin yorumu (ne değişir) | Etkilenen | Okuma |
+|---|---|---|---|---|---|
+| İ28-1 | §1 "Aynı kurala uysun: Şüpheli 400, Gecikmiş 0" | Bağlı Ö, Al'dan önce yazılsa da Al'dan sonra ölçülür (İ27-4; 300 / 100) | Al'dan ÖNCE yazılmış aynı günlü bağlı Ö o kaydı kapatmaz: faturanın 120'deki kısmını kapatır (bağ sürer), Al kalandan alır. İ27-3 ve İ27-4'ün bağlı ödeme sözü ve SK-55 = C'nin payı kalkar | s241 C2; `test_kapsam_disi_eski_kural`ın havale satırı; yeni s245, s246 | tek |
+| İ28-2 | §1 "Sabahki ödemenin bir kısmı daha eski bir şüpheli kaydı kapattıysa artan kısmında da aynısı" | Artan, aynı gün sonra yazılan Al'ı kapatır (İ27-3) | Eski kaydı kapatan pay AYNEN; artanı sonra yazılan Al'ı kapatmaz, normal borcu kapatır | `test_eski_kaydi_kismen_kapatan_odemenin_artani`; yeni s245 | tek |
+| İ28-3 | §1 yorum: aynı gün iki kayıt | Ö1, A1, Ö2, A2'de Ö2'nin A1'i aşan kısmı A2'ye gider; bağlı Ö ikisinden | Kendinden önceki kayıt eski kuralla (bağlı ödemede faturanın şüpheli kısmı önce, S14 / S25), sonraki kayıt hiç | yeni s246 (örnek 5) | tek |
+| İ28-4 | §1 "Kayıttan SONRA yazılan bağlı ödemede … AYNEN"; taksit kartı, çek / senet, iade, Alacak Yaz eski kural | S14 / S25, K3 | Zaten böyle, DEĞİŞMEZ. Kredi Kartına İade de eski kuralda (girdide sayılmıyor; İ27-3) | yeni s245 C2, s246 | tek |
+| İ28-5 | §1 "o gün de, sonraki günlerde de kapatmaz … üst sınırı açık şüphelinin tamamıdır" | Türetme her gün baştan, yazım sırasıyla | Ertesi gün / ay okunuşu ve Değersiz sınırı İ28-1'den kendiliğinden | yeni s246, s247 | tek |
+| İ28-6 | §1 "Kural yalnız bu sürümden sonra yazılan kayıtlarda" (S-258-63 = A) | İ27-1 her kayda işler; yalnız donmuş 2.4.9 türetmesi dışında | Önceki sürümde yazılmış ödeme (`yedekten: true` ya da göçten önce yazılmış) eski kuralda: hem bağlı hem bağsız Ö. Bakım 27'nin "güncellemeden önce kilitlenmiş ay" sorusu KAPANDI (eskiler olduğu gibi) | senaryoda böyle hücre yok; birim testi | tek |
+| İ28-7 | §1 "Ödemenin tutarı sonradan düzeltilirse …" | Düzeltmede sınır yok; büyüyen Ö bütünüyle 120'ye yazılır | Düzeltmeden sonra Ö, kendinden sonra yazılmış aynı günlü her Al'ın ardından normal borcu eksiye düşürmüyorsa kural sürer (eşitlik dahil); düşürüyorsa düzeltme kabul, yalnız O ödemede kural kalkar (İ27 / İ28 öncesi yol: bağsız K3, bağlı S14) | yeni s248 | tek (kalkan kuralın tutar yeniden küçülünce dönüp dönmediği yazılmıyor: senaryo yok) |
+| İ28-8 | §1 İKİZ | Silinen kayıt türetmeye girmez; geri yüklenen kendi yazım sırasıyla | Zaten böyle | yeni s246 | tek |
+| İ28-9 | §2 "Tamamı alınınca da 1.000 / 200 ile başlasın" | 120 bakiyesi 0 ve açık kalemi yoksa ekstrede cari yok (İ27-7) | İ27-7 kalkar: açık şüpheli tutarı olan caride iki toplam satırı İ27-6'nın ölçüsüyle yazılır. İkisi de 0 ise (kapanmış kalem yok) cari ekstreye girmez. 120 ve 128'i birlikte 0 olan cari AYNEN yok. Devir Raporu'nun `cariler` listesi, defter ve `sadece_bakiye` seçeneği DEĞİŞMEZ | s227 C1; s232 C3, s237 C1 / C3 (kapanmış kalem yok: AYNEN boş); `test_borcunun_tamami_suphelide_satir_yok`; yeni s249 | tek |
+
+Satış formundaki peşin de modelde faturaya bağlı ödemedir (bugün de aynı yoldan); aynı gün sonra yazılan Al'a karşı İ28-1'e uyar.
+ÇELİŞKİ DENETİMİ: bakılan kararlar SK-55 = C, S-M2-1 = B, S14, S25, S39, S155, S181, S192, S85 (Normal Cari düzeltme sınırı). SK-55 ile S-M2-1'in bu hâle ait sonucu girdiyle kalkıyor; öbürleriyle çelişki yok (Normal Cari Hesaba İşle seçili ödemede S85 reddi AYNEN).
+
+**Örnek 1:** 500 − 100 (o fatura) = 400 → Al 400: şüpheli 400, gecikmiş 0, bakiye 400. **Örnek 2:** Al 400 → normal 100; 100 bağlı ödeme önce faturanın şüpheli kısmından (S14 / S25) → 300 / 100, bakiye 400.
+**Örnek 3:** eski şüpheli 300; 400'ün 300'ü onu kapatır, artan 100 normal borçtan: 500 − 100 = 400 → Al 400: 400 / 0, bakiye 400.
+**Örnek 4:** F2 500 − 100 = 400; kalan 300 + 400 = 700 → Al 700; 80 şüpheliden → 620 / 0. Ertesi ay Değersiz en çok 620.
+**Örnek 5:** Al 200 → normal 800; bağlı 100 kendinden önceki kayıttan → şüpheli 100, normal 800; kalanın tamamı 800 → 900 / 0, bakiye 900.
+**Örnek 6:** örnek 1'de ödeme silinir 400 / 100; Al silinir 0 / 400; ikisi silinir 0 / 500; her geri yükleme sırası 400 / 0'a döner. Örnek 4'te ödeme silinir 620 / 100 (bakiye 720); Al silinir 0 / 620; ikisi silinir 0 / 720; geri yüklenince 620 / 0.
+**Örnek 7:** ertesi gün ve ertesi ay 400 / 0; sonra bağlı 50 → faturanın şüpheli kısmından: 350 / 0.
+**Ekstre 1:** 120 = 1.000 − 200 − 800 = 0; 128 = 800. Alacak Toplamı 200; Borç Toplamı = 1.000 − açık şüpheli 800 = 200. Ekstre: Borç 200 + 800 = 1.000, Alacak 200, bakiye 800. **Ekstre 2:** açık 100, şüpheli 700: Borç 200 + 100 + 700 = 1.000, Alacak 200.
+**Ekstre 3:** 1.500 borç, 300 ödeme, Al 1.200 (iki günde), Değersiz 400 → 128 = 800. Alacak Toplamı 300 + 400 = 700, Borç Toplamı 1.500 − 800 = 700. Ekstre 1.500 / 700, bakiye 800; Ocak 250 → 1.500 / 950, bakiye 550.
+**Ekstre 4:** kapanmış kalem yok → iki satır yok, yalnız açık şüpheli 1.000. **Ekstre 5:** ikizde açık kalem 800, toplamlar 200 / 200 → 1.000 / 200 / 800: iki ekstrenin toplamları ve bakiyesi AYNI; tek fark kalan 800'ün normal ya da şüpheli durması.
+**Ekstre 6:** ödeme aynı günün sabahında (İ28-1): 120 = 1.000 − 200 − 800 = 0, 128 = 800 → ekstre 1 ile aynı.
+
+Sıra: bu bölüm → elle beklenenler (model değişmeden commit) → model → öz test → mutant → eski kâhin kırmızısı → fark → dizin.
