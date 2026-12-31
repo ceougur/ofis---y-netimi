@@ -12,7 +12,7 @@
 import { createObligationInput } from "./obligation-input.mjs";
 import { buildObligations, devirSideOf } from "./obligation-queue.mjs";
 import { MOVEMENT_DAY_GLOB, doubtfulPieceOf, isItemPiece } from "./devir/doubtful-piece.mjs";
-import { historyAccounts, historyMovements, sourceOf } from "./devir/history.mjs";
+import { historyAccounts, historyMovements, readHistory, sourceOf } from "./devir/history.mjs";
 
 const cents = value => Math.round((Number(value) || 0) * 100);
 const columnOf = (store, table, column) => store.all(`PRAGMA table_info(${table})`).some(row => row.name === column);
@@ -59,12 +59,13 @@ function openPurchaseReturns(store, accounts, day) {
 
 /**
  * 2.5.8 ET-57 (S-258-14 = A): Mahsup Et'in kilitli döneme sığmayan AÇIK kısmı mahsup gününün faturasız hareketidir (kaynak: tek borç sırası, origin 'offset'; cari satırı yoktur). Yalnız mahsubu ve
- * faturasız kalanı olan caride okunur. skip: kalanı çağıranda kendi kalemi olan kesimler.
+ * faturasız kalanı olan caride okunur; yıl devrinden sonra mahsup kaydı devrin geçmişindedir. skip: kalanı çağıranda kendi kalemi olan kesimler.
  */
-function offsetCutsOf(store, queueOf, skip) {
+function offsetCutsOf(store, queueOf, withHistory, skip) {
   if (!store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'invoice_offsets'")) return () => [];
   const owners = new Set(store.all("SELECT DISTINCT account_id AS id FROM invoice_offsets").map(row => row.id));
-  return accountId => (owners.has(accountId) ? queueOf(accountId).items : [])
+  const hasOffset = accountId => owners.has(accountId) || (withHistory.has(accountId) && readHistory(store, accountId, { tolerant: true })?.offsets.length > 0);
+  return accountId => (hasOffset(accountId) ? queueOf(accountId).items : [])
     .filter(item => item.origin === "offset" && item.side === "receivable" && item.remaining > 0.005 && !skip?.has(item.lineId))
     .map(item => ({ id: item.lineId, accountId, date: item.date, amount: item.remaining }));
 }
@@ -98,7 +99,7 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
   // Carinin tek borç sırası: yalnız mahsubu ya da geçmişinde alıştan iadesi olan ve faturasız kalanı bulunan caride kurulur.
   let input = null;
   const queueOf = accountId => buildObligations((input ||= createObligationInput({ store })).accountInput(accountId, day));
-  const cutsOf = offsetCutsOf(store, queueOf, skip);
+  const cutsOf = offsetCutsOf(store, queueOf, withHistory, skip);
   const returnsOf = accountId => new Map([...(devirSideOf(queueOf(accountId)) || [])].filter(([, state]) => state.side === "receivable").map(([id, state]) => [sourceOf(id), state.remaining]));
   const movesOf = accountId => {
     const own = [...(moves.get(accountId) || [])];

@@ -2695,22 +2695,28 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     const owners = new Map();
     for (const [accountId, result] of all) for (const item of result.items) if (dueItemOf(item)) {
       wanted.push(item);
-      if (item.lineId.startsWith("devir-")) owners.set(item.lineId, accountId);
+      if (item.origin === "offset" || item.lineId.startsWith("devir-")) owners.set(item.lineId, accountId);
     }
     if (!wanted.length) return [];
     const rowsById = new Map(store.all(`SELECT e.id, e.account_id AS accountId, e.kind, e.amount, e.date, e.note, e.source, e.due_date AS dueDate, e.expected_date AS expectedDate, a.name, a.phone, a.ref_no AS refNo, a.type
       FROM json_each(?) j JOIN account_entries e ON e.id = j.value JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL`, JSON.stringify(wanted.map(item => item.lineId))).map(row => [row.id, row]));
     // 31.12'de kapalıyken yeni yılda yeniden açılan kalemin satırı veri tabanında yoktur: devrin geçmişinden (yalnız gösterim).
-    const reopened = [...owners].filter(([id]) => !rowsById.has(id)).map(([id, accountId]) => ({ id, accountId }));
+    const reopened = [...owners].filter(([id]) => id.startsWith("devir-") && !rowsById.has(id)).map(([id, accountId]) => ({ id, accountId }));
     if (reopened.length) for (const [id, row] of historyRows(store, reopened)) {
       const owner = store.get("SELECT name, phone, ref_no AS refNo, type FROM accounts WHERE id = ? AND deleted_at IS NULL", row.accountId);
       if (owner) rowsById.set(id, { ...row, ...owner, source: "" });
     }
-    // Mahsubun kesilen kısmının cari satırı yoktur: gün ve açıklama mahsup kaydından, tutar kalemden.
-    const cuts = new Map(wanted.filter(item => item.origin === "offset").map(item => [item.lineId, item]));
-    if (cuts.size) for (const row of store.all(`SELECT 'offset-cut:' || o.id AS id, o.account_id AS accountId, o.date, o.note, a.name, a.phone, a.ref_no AS refNo, a.type
-      FROM json_each(?) j JOIN invoice_offsets o ON o.id = substr(j.value, 12) JOIN accounts a ON a.id = o.account_id AND a.deleted_at IS NULL`, JSON.stringify([...cuts.keys()])))
-      rowsById.set(row.id, { ...row, amount: cuts.get(row.id).amount, note: row.note || "Mahsup Et", source: "", dueDate: "", expectedDate: "" });
+    // Mahsubun kesilen kısmının cari satırı yoktur, yıl devrinden sonra mahsup kaydı da yalnız geçmiştedir: gün ve tutar kalemden, açıklama varsa mahsup kaydından.
+    const cuts = wanted.filter(item => item.origin === "offset");
+    if (cuts.length) {
+      const list = values => JSON.stringify([...new Set(values)]);
+      const notes = new Map(store.all("SELECT id, note FROM invoice_offsets WHERE id IN (SELECT substr(value, 12) FROM json_each(?))", list(cuts.map(item => item.lineId))).map(row => [`offset-cut:${row.id}`, row.note]));
+      const people = new Map(store.all("SELECT id AS accountId, name, phone, ref_no AS refNo, type FROM accounts WHERE deleted_at IS NULL AND id IN (SELECT value FROM json_each(?))", list(cuts.map(item => owners.get(item.lineId)))).map(row => [row.accountId, row]));
+      for (const item of cuts) {
+        const owner = people.get(owners.get(item.lineId));
+        if (owner) rowsById.set(item.lineId, { ...owner, id: item.lineId, date: item.date, amount: item.amount, note: notes.get(item.lineId) || "Mahsup Et", source: "", dueDate: "", expectedDate: "" });
+      }
+    }
     // 2.5.5 (S-PG-6; go-sozlesme.md §7): Tedarikçi / Diğer carisine verilen, karşılığı girilmemiş ödeme kendi adıyla (avans: true) — tutar, gün, durum, yön, kimlik AYNEN. POS İadesi değil.
     const posRefunds = expenses.posRefundIds(wanted.filter(item => item.origin === "account" && isAdvanceItem(item, { type: rowsById.get(item.lineId)?.type })).map(item => item.lineId));
     const out = [];

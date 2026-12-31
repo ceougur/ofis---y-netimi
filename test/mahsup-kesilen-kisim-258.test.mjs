@@ -1,6 +1,6 @@
 // 2.5.8 ET-57 (S-258-14 = A; S-KS35-6 = A, S-K4B2-1 = A, S96 = A) — ay ya da yıl kilitliyken Mahsup Et'in kilitli döneme sığmayan kısmı bütün ekranlarda aynı borçtur.
 //   Vade Takip = Zil = Alacak Yaşlandırma = cari kartı = Cari Listesi; Nakit Akışı'nda bir kez. Kesilen kısım mahsup günüyle, kilitsiz dosyada aynı tutar faturanın kalanında görünür. İki yön: alıcı ve satıcı.
-// "Nasıl bozulur?": yıl / ay kilidi · devirden önce ya da sonra mahsup · kısmî mahsup · kesilen kısma tahsilat · mahsup kaldırılır · Tedarikçi carisi ("Verilen Avans" sayılmaz) · Zil önbelleği · iki kez sayılma.
+// "Nasıl bozulur?": yıl / ay kilidi · devirden önce ya da sonra mahsup · arkasından bir ve iki yıl devri · kısmî mahsup · kesilen kısma tahsilat · mahsup kaldırılır · Tedarikçi carisi ("Verilen Avans" sayılmaz) · Zil önbelleği · iki kez sayılma.
 // ESKİ KODDA KIRMIZI: Vade Takip ve Zil'de satır yok; Alacak Yaşlandırma kesilen kısmı yeni faturanın vadesine yazar.
 // DERS 59 — hangi yanlış kod bu testi geçerdi? Yalnız kökeni ekleyen → satır yok; yalnız alacak yönünü ekleyen → SATICI; tutarı mahsubun tamamı yazan → SATICI (12.000 ↔ 1.200) ve KISMI;
 //   Yaşlandırma'yı düzeltmeyen → gecikmiş 0; skip'e bakmayan → Nakit Akışı'nda iki kez.
@@ -31,10 +31,14 @@ const DOSYALAR = {
   "mahsuptan sonra devir": { ay: YIL, devir: "12" },
   "ay, kilitsiz": { ay: AY },
   "ay kilitli": { ay: AY, kilit: "2026-06-30" },
+  // Bağımsız inceleme (31.12.2026): yıl devrinden sonra mahsup kaydı arşivdedir — kalan borç Vade Takip, Zil ve Nakit Akışı'ndan düşüyor, Yaşlandırma "Vadesi Gelmemiş" diyordu.
+  "ay kilitli, sonra yıl devri": { ay: ["2026-06", "2026-07", "2028-04"], kilit: "2026-06-30", sonra: [["2027-01-12", "2026-12-31"]], oku: "2027-01-25", dilim: "90+ Gün" },
+  "ay kilitli, sonra iki yıl devri": { ay: ["2026-06", "2026-07", "2028-04"], kilit: "2026-06-30", sonra: [["2027-01-12", "2026-12-31"], ["2028-01-12", "2027-12-31"]], oku: "2028-01-25", dilim: "90+ Gün" },
+  "devirden sonra mahsup, sonra ikinci devir": { ay: ["2026-12", "2027-01", "2028-04"], devir: "05", sonra: [["2028-01-12", "2027-12-31"]], oku: "2028-01-25", dilim: "90+ Gün" },
 };
 const topla = list => list.reduce((sum, value) => sum + value, 0);
 
-async function yurut({ ay: [E, Y, S], kilit = "", devir = "" }) {
+async function yurut({ ay: [E, Y, S], kilit = "", devir = "", sonra = [], oku = `${Y}-25`, dilim = "1–30 Gün" }) {
   const s = saat(`${E}-05`);
   const side = await boot({ now: s.now });
   try {
@@ -67,7 +71,8 @@ async function yurut({ ay: [E, Y, S], kilit = "", devir = "" }) {
       if (h.tahsilat) await p.kayit(o.C, "in", h.tahsilat, `${Y}-15`);
       if (h.kaldir && !o.hata) await p.ok("kaldır", p.api.del(p.w(`invoices/${o.yeni.id}/offsets/${(await p.ok("mahsuplar", p.api.get(p.w(`invoices/${o.yeni.id}/offsets`)))).offsets[0].id}`)));
     });
-    s.gun(`${Y}-25`);
+    for (const [gun, yilSonu] of sonra) { s.gun(gun); await devret(side.api, company, yilSonu); }
+    s.gun(oku);
     const vade = (await p.ok("Vade Takip", p.api.get(p.w("overview/vade-takip?from=2025-01-01&to=2028-12-31")))).rows;
     const zilSatir = await zil();
     const nakit = await p.ok("Nakit Akışı", p.api.get(p.w("overview/nakit-akisi?from=2025-01-01&to=2028-12-31")));
@@ -85,12 +90,12 @@ async function yurut({ ay: [E, Y, S], kilit = "", devir = "" }) {
         hata: o.hata || "",
         bakiye: totals.balance, gecikmis: totals.overdueDebt, liste: liste.find(row => row.id === o.C).overdue,
         vade: benim(vade).map(sade).sort(), etiket: benim(vade).filter(row => row.date === `${Y}-10`).map(row => [row.label, Boolean(row.avans)]),
-        zil: benim(zilSatir).map(sade).sort(), nakit: benim([...nakit.overdue, ...nakit.rows]).map(sade).sort(),
-        yas: { gecikmis: hucre("Toplam Gecikmiş"), gelmemis: hucre("Vadesi Gelmemiş"), otuz: hucre("1–30 Gün"), toplam: hucre("Toplam") },
+        zil: benim(zilSatir).map(sade).sort(), aciklama: benim(zilSatir).filter(row => row.dueDate === `${Y}-10`).map(row => row.note), nakit: benim([...nakit.overdue, ...nakit.rows]).map(sade).sort(),
+        yas: { gecikmis: hucre("Toplam Gecikmiş"), gelmemis: hucre("Vadesi Gelmemiş"), dilim: hucre(dilim), toplam: hucre("Toplam") },
       };
     });
     await p.mutabakat("son");
-    return { sonuc, bugun: `${Y}-25`, Y, S };
+    return { sonuc, bugun: oku, Y, S };
   } finally {
     await side.server.close();
   }
@@ -115,8 +120,8 @@ describe("2.5.8 — Mahsup Et'in kilide sığmayan kısmı her ekranda aynı", (
         if (kilitli && h.kesim) assert.deepEqual(rows.filter(row => row[0] < bugun), [[`${Y}-10`, yon, borc]], `${ekran}: mahsup günüyle, bir kez`);
       }
       assert.equal(gecmis(r.zil, yon), borc, "Zil");
-      assert.deepEqual(r.yas, { gecikmis: h.gecikmis, gelmemis: yon === "in" ? h.kalan : 0, otuz: kilitli ? h.gecikmis : r.yas.otuz, toplam: Math.max(0, h.bakiye) }, "Alacak Yaşlandırma");
-      if (kilitli && h.kesim) assert.deepEqual(r.etiket, [[yon === "in" ? "Tahsil Edilecek Borç" : "Ödenecek Borç", false]], "adı");
+      assert.deepEqual(r.yas, { gecikmis: h.gecikmis, gelmemis: yon === "in" ? h.kalan : 0, dilim: kilitli ? h.gecikmis : r.yas.dilim, toplam: Math.max(0, h.bakiye) }, "Alacak Yaşlandırma");
+      if (kilitli && h.kesim) assert.deepEqual([r.etiket, r.aciklama], [[[yon === "in" ? "Tahsil Edilecek Borç" : "Ödenecek Borç", false]], ["Mahsup Et"]], "adı ve açıklaması");
     });
   }
 });
