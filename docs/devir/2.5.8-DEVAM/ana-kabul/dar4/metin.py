@@ -36,7 +36,7 @@ PAKETLER = {
         fark=["4ed5b6f5c", "e095d72c6", "1019896683", "9cf1306bf", "48d42f514"],
         sorular=[25, 26, 59, 67, 14], isler="67'nin 6. satırı (devreden KDV) · 14'ün ET-59 satırı",
         yorum=[
-            "\"En son alış\" belgenin gününden okunur. Fiyatlar farklıysa her alış üstüne yazar (2.5.6'dan beri). Kartı düzeltme yetkisi olmayan geri yüklemede fiyat kendiliğinden değişmez, öneri yazılır.",
+            "\"En son alış\" belgenin gününden okunur. Fiyatlar farklıysa her alış üstüne yazar (2.5.6'dan beri). Geri yüklemede fiyatı kim geri yüklerse yüklesin döner (S-258-26 = A).",
             "Eskiyen KDV mahsubunun farkını sonraki bir ayın mahsubu kısmen ya da tamamen kullandıysa yeni yıla yanlış sayı geçmez; geçecekse devir durur ve nedenini yazar.",
             "S-258-59: kısmen tutulan ödemede aşan yalnız 50 iken 250'nin tamamı şüpheliden düşer (Şüpheli 250, Gecikmiş 200); \"Normal Cari Hesaba İşle\" kutusu kullanıcınındır.",
             "Faturanın vadesi, kalanı alacakla kapanmışsa \"Vadesi Geçmiş\" yazmaz (S-258-14 = A).",
