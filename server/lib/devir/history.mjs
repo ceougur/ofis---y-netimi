@@ -747,7 +747,8 @@ export function writeHistory(store, { input, queue }, { K, runId, at, collected 
       if (piece) own.body.a.push([piece.id, line.id]);
     }
     // Şüpheli kaydı olan caride geçmiş zaten okunur; öbürlerinde K+1 günü iki yol aynı açık kalemleri vermeli.
-    const documents = new Set(base.lines.filter(line => line.id.includes("-kalem-inv:") || RETURN_ROW.test(line.note || "")).map(line => line.id));
+    // 2.5.8 (S8): 31.12'de satırı yazılmamış ama açık duran eski belge de karşılaştırılır; yoksa geçmiş okunmaz, belge ikinci devirden sonra Açık Faturalar'dan düşer.
+    const documents = new Set([...documentRowIds(history), ...base.lines.filter(line => line.id.includes("-kalem-inv:") || RETURN_ROW.test(line.note || "")).map(line => line.id)]);
     const picture = given => openPicture(queue.buildObligations(given), queue.devirSideOf, documents);
     const reason = own.always ? "tutulan-kapsam" : doubtful.has(id) ? "" : pictureGap(picture({ ...base, devirClosures: closures }), openPicture(merged, queue.devirSideOf, documents));
     const needed = Boolean(reason);
