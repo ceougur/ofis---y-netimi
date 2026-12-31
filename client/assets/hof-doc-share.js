@@ -64,6 +64,17 @@
   // Düğmenin yazısı ve kutuya yazdığı. "+53 50011122": 5 ile başlayan on haneli yabancı numarada ülke kodu ayrı yazılır; bitişik yazılsa kutu onu 90'ı
   // unutulmuş Türk cebi diye okurdu (yukarıdaki kural) ve başkasının sohbeti açılırdı.
   const numaraYazisi = no => (/^905\d{9}$/.test(no) ? `0${no.slice(2, 5)} ${no.slice(5, 8)} ${no.slice(8, 10)} ${no.slice(10)}` : /^5\d{9}$/.test(no) ? `+${no.slice(0, 2)} ${no.slice(2)}` : `+${no}`);
+  // Bitmiş yurt dışı numaranın sonundaki "(2)", "-12" ya da " - 12" numaraya girmez (2.5.8; sunucudaki dropTail ile aynı kural).
+  const EK = /(?:(\(\s*\d{1,3}\s*\))|[-–—]\s*\d{1,3})\D*$/;
+  const tamBoy = hane => (/^(?:3[26]|4[57]|65|354)/.test(hane) ? 10 : /^(?:4[39]|5[45]|62|86|225|234|880|964|977)/.test(hane) ? 12 : 11);
+  function eksiz(metin) {
+    for (let ek = EK.exec(metin); ek; ek = EK.exec(metin)) {
+      const hane = metin.slice(0, ek.index).replace(/\D/g, "").replace(/^00/, "");
+      if (hane.length < (ek[1] ? 10 : tamBoy(hane))) break;
+      metin = metin.slice(0, ek.index);
+    }
+    return metin;
+  }
   // "Kime?" kutusuna yazılan: { no } ya da { hata }.
   function numaraOku(yazi) {
     // "+49 (0) 1512…": ülke kodundan hemen sonraki "(0)" numaraya girmez (2.5.5; sunucudaki TRUNK_ZERO ile aynı kural); İtalya'da (39) girer.
@@ -71,9 +82,7 @@
     const eksik = { hata: "Numara eksik ya da fazla haneli." };
     if (!metin) return { hata: "Kime? kutusuna cep telefonu yazın." };
     const ulke = /^(?:\+|00)[\s(]*([1-9]\d*)/.exec(metin);
-    // Bitmiş numaranın sonundaki "(2)" ya da "-12" numaraya girmez (sunucudaki TAIL_NOTE ile aynı kural).
-    const ek = /^([^\d+]*(?:\+|00)(?:(?:\D*\d){10,}(?=\s*\(\d{1,3}\)\s*$)|(?:\D*\d){12,}(?=-\d{1,2}\s*$))).*$/;
-    const hane = (ulke && !ulke[1].startsWith("90") ? metin.replace(ek, "$1") : metin).replace(/^00/, "").replace(/\D/g, "");
+    const hane = (ulke && !ulke[1].startsWith("90") ? eksiz(metin) : metin).replace(/^00/, "").replace(/\D/g, "");
     if (ulke && !hane.startsWith("90")) {
       if (hane.length === 10 && hane[0] === "5" && ulke[1].length !== 2) return { no: `90${hane}` };
       return hane.length >= 8 && hane.length <= 15 ? { no: hane } : eksik;
