@@ -81,7 +81,7 @@ async function yurut({ ay: [E, Y, S], kilit = "", devir = "" }) {
       const satir = yas.rows.find(row => row[0] === o.ad);
       const hucre = ad => (satir ? hucreKurus(satir[sutun(ad)]) / 100 : 0);
       sonuc[no] = {
-        bakiye: totals.balance, gecikmis: totals.overdueDebt, liste: liste.find(row => row.id === o.C).overdueDebt,
+        bakiye: totals.balance, gecikmis: totals.overdueDebt, liste: liste.find(row => row.id === o.C).overdue,
         vade: benim(vade).map(sade).sort(), etiket: benim(vade).filter(row => row.date === `${Y}-10`).map(row => [row.label, Boolean(row.avans)]),
         zil: benim(zilSatir).map(sade).sort(), nakit: benim([...nakit.overdue, ...nakit.rows]).map(sade).sort(),
         yas: { gecikmis: hucre("Toplam Gecikmiş"), gelmemis: hucre("Vadesi Gelmemiş"), otuz: hucre("1–30 Gün"), toplam: hucre("Toplam") },

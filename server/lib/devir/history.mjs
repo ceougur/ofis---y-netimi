@@ -545,12 +545,20 @@ export function historyCardEntries(store, accountId, planId) {
 }
 /** Geçmişi olan cariler. */
 export const historyAccounts = store => new Set(hasHistory(store) ? store.all("SELECT DISTINCT account_id AS id FROM devir_history").map(row => row.id) : []);
-/** Carinin faturasız borç hareketleri (Alacak Yaşlandırma'nın gün dayanağı), yeniden eskiye: [{ id, date, amount }]. Geçmişi olmayan caride null. */
-export function historyMovements(store, accountId) {
+/**
+ * Carinin faturasız borç hareketleri (Alacak Yaşlandırma'nın gün dayanağı), yeniden eskiye: [{ id, date, amount }]. Geçmişi olmayan caride null. Alıştan iade belgesi, devredilmemiş dosyadaki gibi, bugün AÇIK
+ * tutarıyla harekettir (2.5.8 4-p1.11): openReturns() → Map(asıl satır kimliği → açık TL), yalnız iadesi olan caride çağrılır.
+ */
+export function historyMovements(store, accountId, openReturns = () => new Map()) {
   const history = readHistory(store, accountId, { tolerant: true });
   if (!history) return null;
+  const returns = new Set(history.invoices.filter(row => row.kind === "purchase_return").map(row => row.id));
+  const isReturn = line => line.origin === "invoice" && returns.has(line.sourceId);
+  const open = returns.size ? openReturns() : null;
   return history.lines
-    .filter(line => line.origin !== "plan" && line.origin !== "invoice" && (line.kind === "debt" || line.kind === "out") && line.debit > 0)
+    .filter(line => line.origin !== "plan" && (line.origin !== "invoice" || isReturn(line)) && (line.kind === "debt" || line.kind === "out") && line.debit > 0)
+    .map(line => (isReturn(line) ? { ...line, debit: open.get(line.id) || 0 } : line))
+    .filter(line => line.debit > 0)
     .map((line, index) => ({ line, index }))
     .sort((a, b) => (a.line.date !== b.line.date ? (a.line.date < b.line.date ? 1 : -1) : a.line.at !== b.line.at ? (a.line.at < b.line.at ? 1 : -1) : b.index - a.index))
     .map(({ line }) => ({ id: line.id, date: line.date, amount: line.debit }));
