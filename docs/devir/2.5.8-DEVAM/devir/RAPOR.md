@@ -1,6 +1,6 @@
 # 2.5.8 / devir — rapor (taslak)
 
-Taban: 5e0fc9d3e · dal ajan-258-devir · yedek claude/ajan-258-devir. SÜREN KOŞU: yok.
+Taban: 5e0fc9d3e · dal ajan-258-devir · yedek claude/ajan-258-devir. SÜREN KOŞU: ikinci komşu listesi (124 dosya).
 
 ## 1. SONUÇ
 (yazılıyor) Biten adım: 0 (ET-58), 0b (ET-27), 1 (S8), 2 (4-p1.7), 3 (A24), 4 (ET-47 a, b), 5 (ET-57), 6 (4-p1.11; ilk denemede tuttu).
@@ -32,3 +32,25 @@ Taban: 5e0fc9d3e · dal ajan-258-devir · yedek claude/ajan-258-devir. SÜREN KO
 | 4-p1.11 | alış 360, tahsilat 100, ödeme 410; iade 140 (08.01.2027), ödeme 540; ikinci devir; 14.01.2028 borç 450: Vade Gecikme | 407 | 381 | 381 |
 
 (*) Görev metni 409 yazıyor; program iptal edilmiş faturaya iadeyi her yerde 400 ile reddeder ("İptal edilmiş ya da taslak faturanın iadesi olmaz."). İlk satırdaki davranışla aynı kaldı, kod değiştirilmedi.
+
+## 3. Değişen dosyalar
+- `server/routes/invoices.mjs`: oturumda açık yılın faturası arşivden ikinci kez sunulmaz (ET-58); Kapatılacak Fatura ve Mahsup Et'te satırı yazılmamış açık eski belgeler (A24); mahsup adaylarının adı, günü ve tam tutarı (ET-47).
+- `server/lib/devir/open-items.mjs`: `reopenedOf`, `openReopened` (0,00 TL kalem, seçimin kendi işleminde; ay kilitliyse gün = kilit + 1), `pastManualEntries`.
+- `server/routes/accounts.mjs`, `cheques.mjs`: bağ satırı yazılmamış belgeye de kurulur; geri yüklemede kalem yeniden yazılır; taksitli fatura 409. Vade Takip ve Zil'e kesilen mahsup (ET-57).
+- `server/lib/receivable-aging.mjs`: kesilen mahsup mahsup gününün hareketi (ET-57); geçmişteki alıştan iade açık tutarıyla (4-p1.11).
+- `server/lib/devir/history.mjs`: ikinci devirde belge satırı geçmişe yazılır (S8); yeni yılda iadesi olan cari geçmişiyle okunur (4-p1.7).
+- `server/lib/devir/renew.mjs`: 0,00 TL kalem devrin yazdığı sayılmaz; mahsuba giren Alacak / Borç Yaz silinir ya da küçülürse çakışma (S-YEN-1 = A). `server/routes/devir.mjs`: silinmiş iade oturumda aranmaz (ET-27).
+- `server/lib/integrity.mjs`: hiç devir satırı olmayan devirli dosya da tanınır (bütün carileri netleşmiş şirket).
+- Göç, yeni tablo, yeni paket yok. `obligation-queue.mjs` ve devir-sayi'nin dosyalarına dokunulmadı.
+
+## 4. Beklentisi değişen testler
+| Test | Eski | Yeni | Karar |
+|---|---|---|---|
+| devir-gecmis-255 P23 | satırı olmayan kalem seçilemez, liste [] | seçilir, [300,00] | S-KD3-3 = a, D1 adım 3 |
+| devir-kta-is9-mahsup A | "Borç Yaz" | "Satış Faturası FIS2026…" | S-258-13 = A |
+| devir-kta-is9-mahsup D | "Alacak Yaz" | "Alış Faturası …" | S-258-13 = A |
+
+## 5. Dişler
+- Eski kodda kırmızı (hepsi beklenen nedenle): iade-oturum-tek-satir 5 / 7 · devir-ikinci-yil-257 yeni hücre · devir-yeni-yil-iadesi 5 / 6 · devir-netlesmis-belge ilk 21 sınamanın 21'i (listede yok, aday yok, 200,00'ü aşamaz) · mahsup-kesilen-kisim 29 / 48 (kalan 19: kilitsiz ikiz ve kaldırılmış mahsup) · yaslandirma-ikinci-devir 2 / 6 (407 ≠ 381).
+- Mutasyon: 14 elle; 13'ü yakalandı (12, 13 ve 14 ilk koşuda yaşadı, eksik hücreler eklendi). Yaşayan 1: Yaşlandırma'da kesilen kısmın `skip` denetimi (Vade Takip kalemi bakiyeden zaten düşülüyor; koruma).
+- Rastgele ikiz (devirli ↔ 31.12 kilitli, iki yıl, her adım ve her sayı): tohum 21–32, 40'ar cari, 480 cari; 255 bağlı kayıt, 275 mahsup; ayrılan 0. Kalıcı testte tohum 21 ve 22, 30'ar cari: eski kodda 21 ve 20 cari ayrı, yenide 0 (BOZULAN 0).
