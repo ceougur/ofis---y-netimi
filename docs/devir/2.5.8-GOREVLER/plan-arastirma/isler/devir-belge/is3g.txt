@@ -1,0 +1,10 @@
+devirsiz sil 200 geri yükle 200  bakiye -400 gecikmiş 0/0 açık Borç (Alış) 400,00 TL
+devirsiz aynı anda iki 200,200 bakiye -400 gecikmiş 0/0 açık Borç (Alış) 400,00 TL satır -
+devirsiz mahsup: bakiye 1000 gecikmiş 0/0 açık Alacak (Satış) 400,00 TL | Alacak (Satış) 600,00 TL · kaldır 200  bakiye 1000 gecikmiş 0/0 açık Alacak (Satış) 1.000,00 TL | Alacak (Satış) 400,00 TL | Borç (Alış) 400,00 TL
+devirsiz reddedilen istek 400 409 devir satırı -
+devirsiz Mutabakat yeşil
+devirli  sil 200 geri yükle 200  bakiye -400 gecikmiş 0/0 açık Borç (Alış) 400,00 TL
+devirli  aynı anda iki 200,200 bakiye -400 gecikmiş 0/0 açık Borç (Alış) 400,00 TL satır 1
+devirli  mahsup: bakiye 1000 gecikmiş 0/0 açık Alacak (Satış) 400,00 TL | Alacak (Satış) 600,00 TL · kaldır 200  bakiye 1000 gecikmiş 0/0 açık Alacak (Satış) 1.000,00 TL | Alacak (Satış) 400,00 TL | Borç (Alış) 400,00 TL
+devirli  reddedilen istek 400 409 devir satırı 1
+devirli  Mutabakat yeşil

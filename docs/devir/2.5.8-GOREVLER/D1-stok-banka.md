@@ -1,0 +1,18 @@
+# 2.5.8 / STOK VE BANKA — arşivin stok değeri, Devri Yenile'de fiyat, planlı banka tahmini, 200'den çok belge (7, 13/3-p2.8, 13/6-p5.5, 13/1-k1.92)
+
+Ad: `stok-banka` · Dal: `ajan-258-stok-banka` · Taban: ana oturumun verdiği commit (ürün kodu v2.5.7). Önce `docs/devir/2.5.8-GOREVLER/ORTAK-KOD.md` okunur. GÖÇ YOK.
+Planlar: 7 → `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/devir-belge/plan.md`; öbürleri → `…/isler/sinirlar/plan.md`. `deneme*.patch`'ler örnektir.
+
+## Sıra (her iş ayrı commit; birbirini beklemez)
+1. **7**: devredilen arşivin stok değeri açılışla aynı olsun (`server/lib/devir/apply.mjs` prepareArchive: kilidi geri çekmeden önce donmuş kartların fiyatı okunur). Koşulmamış hücreler de yazılır: kilit 31.12'den sonraki günde, silinmiş ürün, hizmet kartı, ikinci devir.
+2. **13/3-p2.8**: Devri Yenile'den sonra kart, iptal edilmiş alışın fiyatına dönmesin (`server/lib/devir/renew.mjs` renewedCardPrice).
+3. **13/6-p5.5**: planlı banka işleminin tahmini bankadan çıkacak tutar olsun: masraf + BSMV 105, faiz − stopaj 850, transfer ücreti 5,25 ayrı kalem (`server/lib/bank/vouchers.mjs`). Her hücre Gerçekleştir'in çektiğiyle eşit.
+4. **13/1-k1.92 (= ET-49)**: 200'den çok belge seçilince hepsi işlensin (istemci 200'lük parçalar, sıra korunur; sunucu fazlasını 400 ile söyler). Ekranda 205 taslakla denenir: numaralar tarih sırasında, kalan 0, tek sonuç cümlesi.
+5. **BEKLER**: 13/3-p2.6 (aynı fiyatlı iki alışın eskisi düzeltilince kart fiyatı) ve 13/3-p2.10. Yanıt "YANITLAR" bölümüne yazılınca, 2'den sonra.
+
+## YANITLAR (ana oturum doldurur)
+_(kullanıcı yanıtı bekleniyor)_
+
+## Bitti ölçüsü
+Her iş için plandaki yeni test ya da hücreler + komşular; `test/alis-fiyati-257.test.mjs`'nin etiket isteyen üç hücresi etiketli ağaçta koşulur. Devir arşivi: 2.5.7 ile yapılmış yanlış arşivin Devri Yenile ile düzeldiği, kendiliğinden düzelmediği raporda BİLİNEN SINIR olarak yazılır.
+Ekran görüntüsü: Vade Takip'te planlı masraf satırı ("(BSMV 5,00 TL Dahil)"), toplu işlem sonucu.

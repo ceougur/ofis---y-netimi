@@ -1,0 +1,37 @@
+
+1) Kasım atlandı, Aralık yapıldı (dosya devredilmemiş, kilit yok) — 10.01.2027
+  Aralık: YAPILDI (ödenecek 400)
+  sonra Kasım: 409 vat-offset-blocked: Sonraki ay(lar) mahsup edilmiş (Aralık 2026); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.
+   391 -200 · 360 -400
+  yol: Aralık geri 200 → Kasım YAPILDI (ödenecek 200) → Aralık YAPILDI (ödenecek 400) → 391 0 · 360 -600
+
+2) Aralık atlandı, Ocak yapıldı — 10.02.2027; 31.12 kilitsiz, sonra kilitli
+  Ocak: YAPILDI (ödenecek 100)
+  Aralık: 409 vat-offset-blocked: Sonraki ay(lar) mahsup edilmiş (Ocak 2027); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.
+  Sırayla Mahsup Et: "Aralık 2026 ayında durdu: Sonraki ay(lar) mahsup edilmiş (Ocak 2027); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın."
+  devir ön izlemesi: done ["id","company","cutoff","option","state","asama","startedAt","finishedAt","stale","result"]
+    ön denetim: Aralık 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 400,00 TL, İndirilecek KDV 0,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacaklar: (1) Sonraki ayın mahsubu yapılmış (Ocak 2027); önce bu mahsubu geri alın. (2) Devirden önce Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur ile Aralık 2026'yı mahsup edin, sonra devri yeniden başlatın. (3) Ya da Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur penceresindeki Sırayla Mahsup Et düğmesiyle 2026 yılının mahsubu yapılmamış aylarını ilk aydan başlayarak tek sefe
+  kilitli iken Aralık: 409 vat-offset-blocked: Sonraki ay(lar) mahsup edilmiş (Ocak 2027); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın. // Aralık 2026 kapanmış dönemde (31.12.2026 ve öncesi); mahsup fişi yazılamaz.
+  yol: Ocak geri 200 → Aralık (kilitli) 409 vat-offset-blocked: Aralık 2026 kapanmış dönemde (31.12.2026 ve öncesi); mahsup fişi yazılamaz.
+  kilit kalkınca Aralık YAPILDI (ödenecek 400) → Ocak YAPILDI (ödenecek 100) → 391 0 · 360 -500
+
+3) 2025 Aralık atlandı; 2026'nın ayları yapıldı, 2026 devredildi — 10.01.2027
+  Kasım: YAPILDI (ödenecek 200) Aralık: YAPILDI (ödenecek 400)
+  devirden önce 2025 Aralık: 409 vat-offset-blocked: Sonraki ay(lar) mahsup edilmiş (Kasım 2026, Aralık 2026); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.
+   391 -600 · 360 -600
+  devirden sonra 2025 Aralık: 409 vat-offset-blocked: Aralık 2025 devredilmiş yılda (2026 yılı 31.12.2026 kesim günüyle devredildi; o yılın hareketleri arşivde); mahsup fişi bu dosyada yazılamaz. Geçen yılın mahsubunu düzeltmek için Yönetim › Yıl Sonu Devri'nde Devri Yenile'yi kullanın. // Aralık 2025 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.
+  devirden sonra 2026 Kasım: 409 vat-offset-blocked: Kasım 2026 devredilmiş yılda (2026 yılı 31.12.2026 kesim günüyle devredildi; o yılın hareketleri arşivde); mahsup fişi bu dosyada yazılamaz. Geçen yılın mahsubunu düzeltmek için Yönetim › Yıl Sonu Devri'nde Devri Yenile'yi kullanın. // Kasım 2026 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.
+   391 -600 · 360 -600
+  Devri Yenile oturumunda 2025 Aralık: 409 vat-offset-blocked: Sonraki ay(lar) mahsup edilmiş (Kasım 2026, Aralık 2026); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.
+   oturumda geri al 2026-12 200
+   oturumda geri al 2026-11 200
+   2025 Aralık: YAPILDI (ödenecek 600)
+   Kasım: YAPILDI (ödenecek 200)
+   Aralık: YAPILDI (ödenecek 400)
+   Bitir: done 
+   391 0 · 360 -1200
+
+4) 2026 devredildi; Ocak 2027 atlandı, Şubat yapıldı — 10.03.2027
+  Şubat: YAPILDI (ödenecek 160)
+  Ocak: 409 vat-offset-blocked: Sonraki ay(lar) mahsup edilmiş (Şubat 2027); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.
+  yol: Şubat geri 200 → Ocak YAPILDI (ödenecek 140) → Şubat YAPILDI (ödenecek 160) → 391 0 · 360 -700

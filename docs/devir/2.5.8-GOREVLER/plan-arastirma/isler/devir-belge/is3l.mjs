@@ -1,0 +1,8 @@
+// Vade Takip ↔ cari kartı: devredilmemiş, 31.12 kilitli dosya; eski satış 400 + eski alış 400, Ocak'ta yeni satış 1.000 eski alışla mahsup. node is3l.mjs <ağaç>
+const [agac] = process.argv.slice(2);
+const { islemler, saat } = await import(`${agac}/test/fixtures/para-254-ortak.mjs`); const { boot } = await import(`${agac}/test/banka-210-ortak.mjs`); const { createLogger } = await import(`${agac}/server/lib/logger.mjs`);
+for (const kilitli of [false, true]) { const s = saat("2026-12-05"); const side = await boot({ log: createLogger("silent"), now: s.now }); const company = (await side.api.post("/api/companies", { name: "Deneme" })).data.company.id; const p = islemler(side.api, company);
+  const C = await p.cari("Bir"); await p.fatura(C, "2026-12-05", 1, { rest: "open" }, { fiyat: 400, vade: "2026-12-20" }); s.gun("2026-12-10"); const a = await p.fatura(C, "2026-12-10", 1, { rest: "open" }, { kind: "purchase", fiyat: 400, vade: "2026-12-20" }); s.gun("2027-01-05"); if (kilitli) await p.kilit("2026-12-31"); s.gun("2027-01-10"); const f = await p.fatura(C, "2027-01-10", 1, { rest: "open" }, { fiyat: 1000, vade: "2027-02-20" }); await p.mahsup(f.id, "invoice", a.id, 400, "2027-01-10");
+  for (const g of ["2027-01-10", "2027-01-12", "2027-01-25"]) { s.gun(g); const w = await p.api.get(p.w("overview/vade-takip?from=2026-01-01&to=2028-12-31")); const x = await p.rapor("alacak-yaslandirma", `account=${C}`); console.log(kilitli ? "kilitli " : "kilitsiz", g, "kart gecikmiş", (await p.oku(C)).gecikmis, "· Vade Takip", (w.data.rows || []).map(q => `${q.direction} ${q.dueDate || q.date} ${q.amount} ${q.state}`).join(" | ") || "yok", "· Yaşlandırma", JSON.stringify(x.rows).slice(0, 200)); }
+  await side.server.close(); }
+process.exit(0);

@@ -1,0 +1,4 @@
+162313591065	Mutabakat (tek sıralı uzun koşu, 10.000 işlem, 5001-7000)
+162313591108	Mutabakat (tek sıralı uzun koşu, 10.000 işlem, 7001-8600)
+162313591163	Mutabakat (tek sıralı uzun koşu, 10.000 işlem, 1-5000)
+162313591246	Mutabakat (tek sıralı uzun koşu, 10.000 işlem, 8601-10000)

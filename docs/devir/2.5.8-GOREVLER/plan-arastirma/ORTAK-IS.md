@@ -6,7 +6,7 @@ bir plan bölümü. Karar kullanıcınındır; siz yalnız öneri ve soru yazars
 ## Sınırlar
 - Ürün koduna, depoya ve dallara DOKUNULMAZ: `/home/user/ofis---y-netimi` içinde dosya oluşturma / değiştirme, commit, push, `git checkout`, `git worktree`, `git stash` yok. Orası yalnız okunur (ürün kodu = yayındaki v2.5.7).
 - Yazdığınız her şey yalnız kendi klasörünüze: `/tmp/claude-0/s/464153500745/scratchpad/plan258/isler/<ad>/` (ad görev metninizde). Betikler, çıktılar, varsa deneme kopyası da orada.
-- Çözümü denemek isterseniz kendi klasörünüzde kopya açın: `mkdir kopya && git -C /home/user/ofis---y-netimi archive HEAD | tar -x -C kopya && ln -s /home/user/ofis---y-netimi/node_modules kopya/node_modules` (kopyada `npm ci` / `npm install` YOK).
+- Çözümü denemek isterseniz kendi klasörünüzde kopya açın: `mkdir kopya && git -C /home/user/ofis---y-netimi archive HEAD client server test tools package.json | tar -x -C kopya && ln -s /home/user/ofis---y-netimi/node_modules kopya/node_modules` (kopyada `npm ci` / `npm install` YOK; yalnız bu beş ad alınır, bütün depo 1,4 GB'tır ve makineyi kilitler).
   Eski sürümle karşılaştırma gerekiyorsa aynı yolla `git archive v2.5.6`. Kopya iş bitince silinir (yalnız kendi tam yolunuz); denediğiniz fark `deneme.patch` olarak kalır.
 - Müşteri verisi yok, dış siteye istek yok, gizli anahtar okunmaz. Betiklerde `HUKUK_LICENSE_URL=http://127.0.0.1:9` verilir, `TMPDIR` kendi klasörünüzdedir. Uydurma ad ve numara kullanılır (telefon 0500 111 22 33).
 - YÜK: makine 4 çekirdek ve başka ajanlar da çalışıyor. Aynı anda TEK node süreci; tam `npm test`, e2e yığını, mutasyon ve 100 binlik ölçüm koşulmaz; tek tek test dosyası serbest. Bir komut en çok ~5 dakika. `pkill` / `killall` ve joker silme yok.

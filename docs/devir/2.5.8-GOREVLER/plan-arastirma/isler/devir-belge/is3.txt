@@ -1,0 +1,74 @@
+
+A) satış 400 + alış 400; Ocak'ta satışa bağlı 400 tahsilat
+  devirsiz bakiye -400 gecikmiş 0
+    liste: satış [FIS2026000000001 400] alış [A9DAC71D235DE-2026-12-10 400]
+    Açık Faturalar: A9DAC71D235DE-2026-12-10 Borç (Alış) 400,00 TL · FIS2026000000001 Alacak (Satış) 400,00 TL
+    in 400 bağlı: 200 
+    sonra: satış [] alış [A9DAC71D235DE-2026-12-10 400]
+    Açık Faturalar: A9DAC71D235DE-2026-12-10 Borç (Alış) 400,00 TL
+  devirli  bakiye -400 gecikmiş 0
+    liste: satış [] alış []
+    Açık Faturalar: FIS2026000000001 Alacak (Satış) 400,00 TL · AF9A79A232AFE-2026-12-10 Borç (Alış) 400,00 TL
+    in 400: sale listede YOK → bağlanamadı, bağsız yazıldı
+    sonra: satış [] alış []
+    Açık Faturalar: AF9A79A232AFE-2026-12-10 Borç (Alış) 400,00 TL
+
+B) satış 400 + alış 400; Ocak'ta alışa bağlı 400 ödeme
+  devirsiz bakiye 400 gecikmiş 400
+    liste: satış [FIS2026000000002 400] alış [AA6BF00BAEF14-2026-12-10 400]
+    out 400 bağlı: 200 
+    sonra: satış [FIS2026000000002 400] alış []
+    Açık Faturalar: FIS2026000000002 Alacak (Satış) 400,00 TL
+  devirli  bakiye 400 gecikmiş 400
+    liste: satış [] alış []
+    out 400: purchase listede YOK → bağlanamadı, bağsız yazıldı
+    sonra: satış [] alış []
+    Açık Faturalar: FIS2026000000002 Alacak (Satış) 400,00 TL
+
+C) satış 4.000 + alış 1.500; Ocak'ta yeni satış 2.000, alışla Mahsup Et 1.500
+  devirsiz bakiye 4500 gecikmiş 4000
+    liste: satış [FIS2027000000001 2000,FIS2026000000003 4000] alış [A5DCF6A34956B-2026-12-10 1500]
+    Mahsup Et 1500: 200 
+    sonra: satış [FIS2027000000001 500,FIS2026000000003 4000] alış []
+    Açık Faturalar: FIS2026000000003 Alacak (Satış) 4.000,00 TL · FIS2027000000001 Alacak (Satış) 500,00 TL
+  devirli  bakiye 4500 gecikmiş 2500
+    liste: satış [FIS2027000000001 2000,FIS2026000000003 4000] alış []
+    Mahsup Et 1500: karşı belge listede YOK
+    sonra: satış [FIS2027000000001 2000,FIS2026000000003 4000] alış []
+    Açık Faturalar: FIS2026000000003 Alacak (Satış) 4.000,00 TL · FIS2027000000001 Alacak (Satış) 2.000,00 TL · AD8B714B9E0EE-2026-12-10 Borç (Alış) 1.500,00 TL
+
+D) satış 400 + Alacak Yaz 600
+  devirsiz bakiye -600 gecikmiş 0
+    liste: satış [FIS2026000000004 400] alış []
+    Açık Faturalar: FIS2026000000004 Alacak (Satış) 400,00 TL
+    in 400 bağlı: 200 
+    Açık Faturalar: boş
+  devirli  bakiye -600 gecikmiş 0
+    liste: satış [] alış []
+    Açık Faturalar: FIS2026000000004 Alacak (Satış) 400,00 TL
+    in 400: sale listede YOK → bağlanamadı, bağsız yazıldı
+    Açık Faturalar: boş
+
+E) satış 4.000 + alış 1.500; Ocak'ta 4.000 bağsız tahsilat, sonra alışa 1.500 ödeme bağlı
+  devirsiz bakiye 0 gecikmiş 0
+    liste: satış [] alış [A5164D1F63C20-2026-12-10 1500]
+    out 1500 bağlı: 200 
+    sonra: satış [] alış []
+    Açık Faturalar: boş
+  devirli  bakiye 0 gecikmiş 0
+    liste: satış [] alış []
+    out 1500: purchase listede YOK → bağlanamadı, bağsız yazıldı
+    sonra: satış [] alış []
+    Açık Faturalar: boş
+
+F) iki satış 400 + 600, alış 1.000; Ocak'ta İKİNCİ satışa bağlı 600
+  devirsiz bakiye -600 gecikmiş 0
+    liste: satış [FIS2026000000007 600,FIS2026000000006 400] alış [A52F5B4350479-2026-12-10 1000]
+    in 600 bağlı: 200 
+    sonra: satış [FIS2026000000006 400] alış [A52F5B4350479-2026-12-10 1000]
+    Açık Faturalar: FIS2026000000006 Alacak (Satış) 400,00 TL · A52F5B4350479-2026-12-10 Borç (Alış) 1.000,00 TL
+  devirli  bakiye -600 gecikmiş 0
+    liste: satış [] alış []
+    in 600: sale listede YOK → bağlanamadı, bağsız yazıldı
+    sonra: satış [] alış []
+    Açık Faturalar: FIS2026000000007 Alacak (Satış) 400,00 TL · A28013BFF3133-2026-12-10 Borç (Alış) 1.000,00 TL

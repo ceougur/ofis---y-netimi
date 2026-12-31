@@ -1,0 +1,4 @@
+bağlı ödeme devirsiz iptal 200  · bakiye 800 gecikmiş 80000/0 · açık Alacak (Satış) 400,00 TL · Mutabakat yeşil
+bağlı ödeme devirli  iptal 200  · Bitir done  · bakiye 800 gecikmiş 80000/0 · açık Alacak (Satış) 400,00 TL · Mutabakat yeşil
+Mahsup Et devirsiz iptal 200  · bakiye 1400 gecikmiş 40000/0 · açık Alacak (Satış) 1.000,00 TL | Alacak (Satış) 400,00 TL · Mutabakat yeşil
+Mahsup Et devirli  iptal 200  · Bitir done  · bakiye 1400 gecikmiş 40000/0 · açık Alacak (Satış) 1.000,00 TL | Alacak (Satış) 400,00 TL · Mutabakat yeşil

@@ -1,0 +1,22 @@
+
+AY) satış 400 + Alacak Yaz 600; Ocak'ta satış 900 ve onun Mahsup Et'i
+  devirsiz bakiye 700
+    11.01 2. belgenin Mahsup Et adayları: 200 Alacak Yaz (credit 600) 600
+  devirli  bakiye 700
+    11.01 2. belgenin Mahsup Et adayları: 200 Alacak Yaz (Devir: Alacak Yaz (10.12.2026)) 200
+
+AY2) satış 600 + Alacak Yaz 600; Ocak'ta satış 900 ve onun Mahsup Et'i
+  devirsiz bakiye 900
+    11.01 2. belgenin Mahsup Et adayları: 200 Alacak Yaz (credit 600) 600
+  devirli  bakiye 900
+    11.01 2. belgenin Mahsup Et adayları: 200 yok
+
+ESKI) satış 400 + alış 400, ikisi de 2026; Ocak'ta birbirine Mahsup Et
+  devirsiz bakiye 0
+    11.01 1. belgenin Mahsup Et adayları: 200 AD59A7A31FAAD-2026-12-10 400
+    Mahsup Et: 200 
+    Açık Faturalar satırı: 0
+  devirli  bakiye 0
+    11.01 1. belgenin Mahsup Et adayları: 404 Fatura bulunamadı.
+    Mahsup Et: 404 Fatura bulunamadı.
+    Açık Faturalar satırı: 2

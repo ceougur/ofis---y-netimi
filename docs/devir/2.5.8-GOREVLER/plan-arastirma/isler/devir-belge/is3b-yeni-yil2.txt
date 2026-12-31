@@ -1,0 +1,17 @@
+ilk yılda Devri Yenile: done ""
+sahipsiz bağ []
+ikinci yılda Devri Yenile: done 
+  yil2: bakiye -400, açık Borç (Alış) 400,00 TL
+
+yil2) 2028 Ocak'ta ilk kez seçilir (ikinci devirden sonra)
+  2027-01-20 devirsiz: bakiye 0 gecikmiş 0/0 · açık: 05.12.2026 Alacak (Satış) 400,00 TL | 10.12.2026 Borç (Alış) 400,00 TL
+  2027-01-20 devirli : bakiye 0 gecikmiş 0/0 · açık: 05.12.2026 Alacak (Satış) 400,00 TL | 10.12.2026 Borç (Alış) 400,00 TL
+  2027-01-28 devirsiz: bakiye 0 gecikmiş 0/0 · açık: 05.12.2026 Alacak (Satış) 400,00 TL | 10.12.2026 Borç (Alış) 400,00 TL
+  2027-01-28 devirli : bakiye 0 gecikmiş 0/0 · açık: 05.12.2026 Alacak (Satış) 400,00 TL | 10.12.2026 Borç (Alış) 400,00 TL
+  2028-01-10 devirsiz: bakiye 0 gecikmiş 0/0 · açık: 05.12.2026 Alacak (Satış) 400,00 TL | 10.12.2026 Borç (Alış) 400,00 TL
+  2028-01-10 devirli : bakiye 0 gecikmiş 0/0 · açık: 05.12.2026 Alacak (Satış) 400,00 TL | 10.12.2026 Borç (Alış) 400,00 TL
+  2028-01-20 devirsiz: bakiye -400 gecikmiş 0/0 · açık: 10.12.2026 Borç (Alış) 400,00 TL
+  2028-01-20 devirli : bakiye -400 gecikmiş 0/0 · açık: 10.12.2026 Borç (Alış) 400,00 TL
+    devirsiz: 2028-01-11 in 400: 200
+    devirli: Devri Yenile: done 
+    devirli: 2028-01-11 in 400: 200

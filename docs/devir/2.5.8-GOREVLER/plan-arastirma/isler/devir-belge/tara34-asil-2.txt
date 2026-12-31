@@ -1,0 +1,50 @@
+bağlı işlem {"yapilan":55,"atlanan":77,"ret":0} geçmiş [{"i":"+","s":20},{"i":"-","s":60}]
+cari 0 2027-01-10 liste farkı (adımlar aynı)
+  2026-10-04 belge purchase 250 ok · 2026-10-12 belge sale 550 ok · 2026-10-13 kayit in 600 ok · 2026-10-13 kayit debt 200 ok · 2026-11-19 belge sale 250 ok · 2026-12-25 kayit debt 300 ok · 2027-06-08 kayit in 250 ok · 2028-01-06 kart 350 ok
+  devirsiz satış [FIS2026000000013 150,FIS2026000000053 250] alış [A-2026-10-04 250]
+  devirli  satış [FIS2026000000053 250] alış []
+cari 0 2028-01-05x liste farkı (adımlar aynı)
+  2026-10-04 belge purchase 250 ok · 2026-10-12 belge sale 550 ok · 2026-10-13 kayit in 600 ok · 2026-10-13 kayit debt 200 ok · 2026-11-19 belge sale 250 ok · 2026-12-25 kayit debt 300 ok · 2027-06-08 kayit in 250 ok · 2028-01-06 kart 350 ok
+  devirsiz satış [FIS2026000000053 150] alış [A-2026-10-04 250]
+  devirli  satış [] alış []
+cari 0 2028-01-31 liste farkı (adımlar aynı)
+  2026-10-04 belge purchase 250 ok · 2026-10-12 belge sale 550 ok · 2026-10-13 kayit in 600 ok · 2026-10-13 kayit debt 200 ok · 2026-11-19 belge sale 250 ok · 2026-12-25 kayit debt 300 ok · 2027-06-08 kayit in 250 ok · 2028-01-06 kart 350 ok
+  devirsiz satış [FIS2026000000053 150] alış [A-2026-10-04 250]
+  devirli  satış [] alış []
+cari 6 2027-01-10 liste farkı (adımlar aynı)
+  2026-10-09 belge purchase 500 ok · 2026-10-15 belge sale 50 ok · 2026-10-15 belge purchase 350 ok · 2026-10-15 belge sale 350 ok · 2026-11-26 belge purchase 600 ok · 2026-12-18 iade 300 (4.) ok · 2027-07-06 kayit in 150 ok · 2028-01-19 kart 300 ok
+  devirsiz satış [FIS2026000000018 50,FIS2026000000019 50] alış [A-2026-10-09 500,A-2026-10-15 350,A-2026-11-26 600]
+  devirli  satış [] alış [A-2026-10-09 500,A-2026-10-15 350,A-2026-11-26 600]
+cari 17 2027-01-10 liste farkı (adımlar aynı)
+  2026-10-10 kayit credit 600 ok · 2026-10-24 belge purchase 150 ok · 2026-12-20 belge sale 600 ok · 2027-03-27 bagli out A-2026-10-24 150 ← 225: 200 · 2027-10-17 bagli out liste boş · 2028-01-07 belge purchase 500 ok · 2028-01-10 iade 150 (1.) ok
+  devirsiz satış [FIS2026000000086 600] alış [A-2026-10-24 150]
+  devirli  satış [] alış [A-2026-10-24 150]
+cari 20 2027-01-10 liste farkı (adımlar aynı)
+  2026-10-14 belge purchase 50 ok · 2026-10-23 belge sale 200 ok · 2026-11-02 belge sale 400 ok · 2026-12-04 belge sale 150 ok · 2027-05-25 bagli in FIS2026000000029 200 ← 200: 200 · 2027-07-26 bagli in FIS2026000000070 150 ← 75: 200 · 2027-09-01 bagli in FIS2026000000070 75 ← 75: 200 · 2027-09-26 kayit out 50 ok · 2028-01-12 bagli in FIS2026000000040 400 ← 600: 200 · 2028-01-26 belge sale 300 ok
+  devirsiz satış [FIS2026000000029 200,FIS2026000000040 400,FIS2026000000070 150] alış [A-2026-10-14 50]
+  devirli  satış [FIS2026000000029 200,FIS2026000000040 400,FIS2026000000070 150] alış []
+cari 25 2027-01-10 liste farkı (adımlar aynı)
+  2026-10-15 kayit in 100 ok · 2026-10-20 kayit out 50 ok · 2026-10-28 belge sale 150 ok · 2026-11-26 belge purchase 600 ok · 2027-03-14 belge sale 200 ok · 2027-04-20 kart 100 ok · 2027-06-09 iade 600 (2.) ok · 2027-12-01 iade 50 (3.) ok · 2028-01-26 belge purchase 250 ok
+  devirsiz satış [FIS2026000000036 100] alış [A-2026-11-26 600]
+  devirli  satış [] alış [A-2026-11-26 600]
+cari 29 2028-01-31 liste farkı (adımlar aynı)
+  2026-10-07 belge purchase 500 ok · 2026-10-10 iade 250 (1.) ok · 2026-10-26 iade 200 (1.) ok · 2026-11-04 kayit out 100 ok · 2026-11-22 kayit in 350 ok · 2027-06-08 belge purchase 400 ok · 2027-09-09 bagli out A-2026-10-07 300 ← 300: 200 · 2027-10-07 belge purchase 300 ok · 2028-01-06 kayit in 50 ok · 2028-01-16 belge purchase 150 ok
+  devirsiz satış [] alış [A-2026-10-07 50,A-2027-06-08 400,A-2027-10-07 300,A-2028-01-16 150]
+  devirli  satış [] alış [A-2027-06-08 400,A-2027-10-07 300,A-2028-01-16 150]
+cari 34 2027-01-10 liste farkı (adımlar aynı)
+  2026-10-01 belge sale 500 ok · 2026-10-14 kayit credit 450 ok · 2026-10-19 belge purchase 500 ok · 2026-10-21 kayit debt 450 ok · 2026-11-22 iade 450 (2.) ok · 2026-12-11 kayit out 50 ok · 2027-04-26 belge sale 100 ok · 2027-08-08 kayit in 350 ok · 2028-01-06 bagli in FIS2027000000009 100 ← 100: 200
+  devirsiz satış [FIS2026000000001 500] alış [A-2026-10-19 50]
+  devirli  satış [FIS2026000000001 500] alış []
+cari 34 2028-01-05x liste farkı (adımlar aynı)
+  2026-10-01 belge sale 500 ok · 2026-10-14 kayit credit 450 ok · 2026-10-19 belge purchase 500 ok · 2026-10-21 kayit debt 450 ok · 2026-11-22 iade 450 (2.) ok · 2026-12-11 kayit out 50 ok · 2027-04-26 belge sale 100 ok · 2027-08-08 kayit in 350 ok · 2028-01-06 bagli in FIS2027000000009 100 ← 100: 200
+  devirsiz satış [FIS2026000000001 500,FIS2027000000009 100] alış [A-2026-10-19 50]
+  devirli  satış [FIS2026000000001 500,FIS2027000000009 100] alış []
+cari 34 2028-01-31 liste farkı (adımlar aynı)
+  2026-10-01 belge sale 500 ok · 2026-10-14 kayit credit 450 ok · 2026-10-19 belge purchase 500 ok · 2026-10-21 kayit debt 450 ok · 2026-11-22 iade 450 (2.) ok · 2026-12-11 kayit out 50 ok · 2027-04-26 belge sale 100 ok · 2027-08-08 kayit in 350 ok · 2028-01-06 bagli in FIS2027000000009 100 ← 100: 200
+  devirsiz satış [FIS2026000000001 500] alış [A-2026-10-19 50]
+  devirli  satış [FIS2026000000001 500] alış []
+cari 35 2027-01-10 liste farkı (adımlar aynı)
+  2026-10-11 belge purchase 200 ok · 2026-10-13 kayit out 250 ok · 2026-10-15 iade 200 (1.) ok · 2026-11-12 belge sale 400 ok · 2026-12-09 kayit in 200 ok · 2026-12-11 iade 400 (2.) ok · 2027-02-24 kayit credit 300 ok · 2028-01-14 belge purchase 550 ok
+  devirsiz satış [FIS2026000000048 250] alış [A-2026-10-11 200]
+  devirli  satış [FIS2026000000048 250] alış []
+tohum 2, 80 cari: {"sayı farkı":{"2028-01-31":17,"2028-01-05x":12},"liste farkı":{"2027-01-10":28,"2028-01-05x":26,"2028-01-31":21},"adım farkı":18} adımları aynıyken ayrılan 17

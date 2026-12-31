@@ -1,0 +1,18 @@
+
+5) Kasım (alış, 200 devreden) atlandı; Aralık yapıldı ve VERGİSİ ÖDENDİ — 30.01.2027
+  Aralık: YAPILDI (ödenecek 400)
+  vergi ödemesi 400: 200 
+   391 0 · 360 0 · 191 200 · 190 0
+  Kasım: 409 vat-offset-blocked: Sonraki ay(lar) mahsup edilmiş (Aralık 2026); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın.
+  yol: Aralık geri 200 → Kasım YAPILDI (ödenecek 0) → Aralık YAPILDI (ödenecek 200) → 391 0 · 360 200 · 191 0 · 190 0
+  Mutabakat Testi yeşil
+
+6) 2025 Aralık (alış, 200 devreden) atlandı; 2026 devredildi, Ocak 2027 mahsup edildi; sonra Devri Yenile ile 2025 Aralık — 10.02.2027
+  Aralık 2026: YAPILDI (ödenecek 400)
+  Ocak 2027: YAPILDI (ödenecek 140)
+   391 0 · 360 -540 · 191 200
+   oturumda 2026 Aralık geri 200
+   2025 Aralık: YAPILDI (ödenecek 0) · 2026 Aralık: YAPILDI (ödenecek 200)
+   Bitir: done 
+   391 0 · 360 -340 · 191 0 · 190 0
+  Mutabakat Testi yeşil

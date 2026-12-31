@@ -1,0 +1,13 @@
+174	success	Uçtan uca (Chromium)
+126	success	Test (windows-latest, Node 24, 1/2)
+126	success	Test (windows-latest, Node 22, 1/2)
+114	success	Test (windows-latest, Node 22, 2/2)
+103	success	Muhasebe Kâhini Mutasyon
+102	success	Test (windows-latest, Node 24, 2/2)
+68	success	Test (ubuntu-latest, Node 24, 1/2)
+51	success	Test (ubuntu-latest, Node 24, 2/2)
+51	success	Test (ubuntu-latest, Node 22, 2/2)
+48	success	Test (ubuntu-latest, Node 22, 1/2)
+34	success	Bağımsız Kâhinler
+1	success	Dağıtım paketi
+0	success	Doğrulama Kapısı

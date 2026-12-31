@@ -1,0 +1,16 @@
+k: yanlış 1.000 → elle 100 → kilit (doğrusu 2.000) · düzeltmesiz
+  devirden sonra: açılış ["Halı 2000"] · arşiv Stok Değeri 2000
+  Yenile done 
+  yenilemeden sonra: açılış ["Halı 2000"] · arşiv Stok Değeri 2000
+k: yanlış 1.000 → elle 100 → kilit (doğrusu 2.000) · oturumda Aralık girişi
+  devirden sonra: açılış ["Halı 2000"] · arşiv Stok Değeri 2000
+  Yenile done 
+  yenilemeden sonra: açılış ["Halı 2000","Kilim 100"] · arşiv Stok Değeri 2100
+m: Ocak'ta elle 130 → kilit (2.600) · düzeltmesiz
+  devirden sonra: açılış ["Halı 2600"] · arşiv Stok Değeri 2600
+  Yenile done 
+  yenilemeden sonra: açılış ["Halı 2600"] · arşiv Stok Değeri 2600
+m: Ocak'ta elle 130 → kilit (2.600) · oturumda Aralık girişi
+  devirden sonra: açılış ["Halı 2600"] · arşiv Stok Değeri 2600
+  Yenile done 
+  yenilemeden sonra: açılış ["Halı 2600","Kilim 100"] · arşiv Stok Değeri 2700

@@ -1,0 +1,4 @@
+v2.5.7 ile devredildi; satış listesi 0
+yeni kodla açıldı; satış listesi [ 400 ]
+bağlı 400 tahsilat; bakiye -400 satış listesi 0 alış [ 400 ]
+Mutabakat yeşil

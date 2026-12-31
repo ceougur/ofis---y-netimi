@@ -1,0 +1,142 @@
+diff -ru server-asil/lib/devir/apply.mjs kopya/server/lib/devir/apply.mjs
+--- server-asil/lib/devir/apply.mjs	2026-12-31 02:24:11.342802250 +0000
++++ kopya/server/lib/devir/apply.mjs	2026-12-31 02:40:44.585717556 +0000
+@@ -7,6 +7,7 @@
+ import path from "node:path";
+ import { randomUUID } from "node:crypto";
+ import { DEVIR_HISTORY_DAY, DEVIR_TABLE_CLASSES, PLAN_IMPORT_DAY, excelLateSql } from "./plan-reader.mjs";
++import { frozenValuationCards } from "../ledger-snapshots.mjs";
+ import { correctedPricesAt, cutPricesOf, latePricesOf, writeDevirPrices } from "../stock-price.mjs";
+ import { kalemKunyesi } from "./open-items.mjs";
+ import { ARCHIVE_MARK_KEY, DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
+@@ -304,6 +305,8 @@
+   const { period, ledger } = services;
+   const out = {};
+   const before = period.lockedUntil() || "";
++  // 2.5.8: kilitli yılın saklanan kart fiyatı (S236; planın değerlemesi onu okur) — kilit aşağıda geri çekilip yeniden konunca kaybolurdu.
++  const kept = frozenValuationCards(store).runs.find(run => run.from < K && K <= run.through)?.cards || new Map();
+   if (before && before >= K) {
+     // C2 §11 (D4): kilit önceden K'de (ya da sonrasında) ise kapanış fişi yazılamaz — kopyada önce kilit K'den önceki güne çekilir (yalnız (K−1, K] yeniden donar).
+     const back = dayBeforeOf(K);
+@@ -317,6 +320,7 @@
+   // 2.5.2 D4a TUR 6 (S-D4B1-1 = A): arşivin ürün kartları K günü sonundaki fiyatı taşır (planın değerlemesi — plan-reader cardPricesAtCut — ile aynı); kapanışla dondurulan kartlar da
+   // K günününkü olur, arşivin raporları kapanış fişleriyle aynı değeri okur. updated_at değişmez → fiyat geçmişine (göç 61 tetikleyicisi) yazılmaz. Yalnız ARŞİV kopyası.
+   const cutPrices = cutPricesOf(store, K);
++  for (const [id, card] of kept) if (card.kind !== "service") cutPrices.set(id, card.unitPrice);
+   // Arşivin kartları bu fiyatlarla donar (stock-price.mjs lockPricesOf devrin kestiği günde bunları okur; yeni yılda elle yazılan fiyat arşive girmez).
+   store.tx(() => store.raw("devir.apply.arsiv", () => writeDevirPrices(store, K, cutPrices, at)));
+   if (cutPrices.size) {
+diff -ru server-asil/lib/devir/history.mjs kopya/server/lib/devir/history.mjs
+--- server-asil/lib/devir/history.mjs	2026-12-31 02:24:11.342914896 +0000
++++ kopya/server/lib/devir/history.mjs	2026-12-31 02:24:11.372301807 +0000
+@@ -747,7 +747,8 @@
+       if (piece) own.body.a.push([piece.id, line.id]);
+     }
+     // Şüpheli kaydı olan caride geçmiş zaten okunur; öbürlerinde K+1 günü iki yol aynı açık kalemleri vermeli.
+-    const documents = new Set(base.lines.filter(line => line.id.includes("-kalem-inv:") || RETURN_ROW.test(line.note || "")).map(line => line.id));
++    // 2.5.8 (S8): 31.12'de satırı yazılmamış ama fatura durumunda açık duran eski belge de karşılaştırılır; yoksa geçmiş okunmaz, belge ikinci devirden sonra Açık Faturalar'dan düşer.
++    const documents = new Set([...documentRowIds(history), ...base.lines.filter(line => line.id.includes("-kalem-inv:") || RETURN_ROW.test(line.note || "")).map(line => line.id)]);
+     const picture = given => openPicture(queue.buildObligations(given), queue.devirSideOf, documents);
+     const reason = own.always ? "tutulan-kapsam" : doubtful.has(id) ? "" : pictureGap(picture({ ...base, devirClosures: closures }), openPicture(merged, queue.devirSideOf, documents));
+     const needed = Boolean(reason);
+diff -ru server-asil/lib/devir/open-items.mjs kopya/server/lib/devir/open-items.mjs
+--- server-asil/lib/devir/open-items.mjs	2026-12-31 02:24:11.343016124 +0000
++++ kopya/server/lib/devir/open-items.mjs	2026-12-31 02:32:21.325290357 +0000
+@@ -107,6 +107,25 @@
+   const people = new Map(store.all("SELECT id, name, phone FROM accounts WHERE deleted_at IS NULL AND id IN (SELECT value FROM json_each(?))", JSON.stringify(found.map(row => row.accountId))).map(row => [row.id, row]));
+   return found.filter(row => !written.has(row.id) && people.has(row.accountId)).map(row => ({ ...row, accountName: people.get(row.accountId).name, phone: people.get(row.accountId).phone }));
+ }
++/** 2.5.8 (A24): carinin satırı yazılmamış ama fatura durumunda açık eski belgeleri (Kapatılacak Fatura ve Mahsup Et adayı); states: devirSideOf sonucu. */
++export function reopenedOf(store, accountId, states) {
++  const history = states && hasHistory(store) ? readHistories(store, [accountId]).get(accountId) : null;
++  if (!history) return [];
++  const open = documentRowIds(history).filter(id => id.includes("-kalem-inv:") && cents(states.get(id)?.remaining) > cents(states.get(id)?.covered)).map(id => ({ id, accountId }));
++  return open.length ? [...historyRows(store, open).values()].filter(row => !store.get("SELECT 1 AS found FROM account_entries WHERE id = ?", row.id)) : [];
++}
++/** Seçilen belgenin devir kalemi: devrin tamamı şüpheliye alınmış fatura kalemi gibi 0,00 TL (bakiye, defter değişmez). İşlem içinde çağrılır. Dönüş: satır ({ id, kind, accountId }) ya da null. */
++export function openReopened(store, accountId, id, userId, at) {
++  const row = historyRows(store, [{ id, accountId }]).get(id);
++  if (!row) return null;
++  const known = store.get("SELECT id, kind, account_id AS accountId FROM account_entries WHERE id = ?", id);
++  if (known) return known;
++  const { run } = store.get("SELECT run_id AS run FROM devir_history WHERE account_id = ? ORDER BY year DESC LIMIT 1", accountId);
++  const day = `${Number(id.slice(6, 10)) + 1}-01-01`;
++  store.run(`INSERT INTO account_entries (id, account_id, kind, amount, date, note, source, source_id, due_date, expected_date, is_opening, created_by, created_at, devir_run, devir_role)
++    VALUES (?, ?, ?, 0, ?, ?, '', '', ?, ?, 0, ?, ?, ?, '')`, id, accountId, row.kind, day, row.note, row.dueDate, row.expectedDate, userId, `${day}T00:00:00.000Z`, run);
++  return { id, kind: row.kind, accountId };
++}
+ /**
+  * Devir fatura kalemleri, invoices().openItems satır biçiminde ({ id, number, kind, side, accountId, accountName, phone, dueDate, issueDate, payable, open, state, days, devirKalemi }).
+  * entryStates: () => Map(satır kimliği → { side, remaining, covered }) — yalnız kalem varsa çağrılır (tek borç sırası bir kez kurulur).
+diff -ru server-asil/routes/accounts.mjs kopya/server/routes/accounts.mjs
+--- server-asil/routes/accounts.mjs	2026-12-31 02:24:11.346364405 +0000
++++ kopya/server/routes/accounts.mjs	2026-12-31 02:32:21.343027305 +0000
+@@ -8,7 +8,7 @@
+ import { DEVIR_TARGETS, devirIletisi } from "../lib/devir/iletiler.mjs";
+ import { archiveYearsOf, withArchiveDb } from "../lib/devir/archive-invoices.mjs";
+ import { hasHistory, historyRows } from "../lib/devir/history.mjs";
+-import { devirBondReason, withOriginalPayables } from "../lib/devir/open-items.mjs";
++import { devirBondReason, openReopened, withOriginalPayables } from "../lib/devir/open-items.mjs";
+ import { createHash, randomUUID } from "node:crypto";
+ import { methodInput } from "../lib/pay-method.mjs";
+ import { doubtfulKeepOf, doubtfulSkipOf } from "../lib/doubtful-gl.mjs";
+@@ -1377,7 +1377,7 @@
+     // lib/obligation-queue.mjs onu faturanın kalemi gibi okur). Düzeltmede bu bağ GEÇERLİDİR (önceden fatura tablosunda bulunamadığından sessizce '' oluyordu — KAYIT BAĞI B1: bağ sessizce
+     // kopmaz); yeni kayıtta da aynı caride ve yönde seçilebilir (Kapatılacak Fatura seçicisi kalemi listeler — routes/invoices.mjs). Devirsiz dosyada kalem yok → yol AYNEN.
+     if (!invoice && /^devir-\d{4}-kalem-inv:/.test(invoiceId)) {
+-      const item = store.get("SELECT id, kind, account_id AS accountId FROM account_entries WHERE id = ? AND devir_run <> ''", invoiceId);
++      const item = store.get("SELECT id, kind, account_id AS accountId FROM account_entries WHERE id = ? AND devir_run <> ''", invoiceId) || (hasHistory(store) ? openReopened(store, accountId, invoiceId, "system", new Date().toISOString()) : null);
+       if (keep && invoiceId === keep && item && item.accountId === accountId) return item.id;
+       if (!item || item.accountId !== accountId) throw new HttpError(404, "Kapatılacak fatura bu caride bulunamadı.", extra);
+       const itemSide = item.kind === "debt" ? "in" : item.kind === "credit" ? "out" : "";
+diff -ru server-asil/routes/invoices.mjs kopya/server/routes/invoices.mjs
+--- server-asil/routes/invoices.mjs	2026-12-31 02:24:11.354901179 +0000
++++ kopya/server/routes/invoices.mjs	2026-12-31 02:32:21.373356849 +0000
+@@ -33,7 +33,7 @@
+ import { PAY_STATES, settleInvoices } from "../lib/invoice-settle.mjs";
+ import { CLOSER_MODES, bondLockOf, buildObligations, devirSideOf, doubtfulHoldings, lockChainOf } from "../lib/obligation-queue.mjs";
+ import { cardShareKey, invoiceItemKey, invoiceShareKey } from "../lib/devir/doubtful-piece.mjs";
+-import { isSummaryRow } from "../lib/devir/history.mjs";
++import { hasHistory, isSummaryRow } from "../lib/devir/history.mjs";
+ import { planInLabel, planItemNumbers } from "../lib/plan-item-no.mjs";
+ import { createObligationInput, lockPrintOf } from "../lib/obligation-input.mjs";
+ import { editCutsOf } from "../lib/cover-scope.mjs";
+@@ -56,7 +56,7 @@
+ import { keptOf, mergeFloor } from "../lib/number-floor.mjs";
+ import { systemClock } from "../lib/clock.mjs";
+ import { RESTORE_NOTICE_KEY } from "../lib/company-backups.mjs";
+-import { attachDevirSide } from "../lib/devir/open-items.mjs";
++import { attachDevirSide, openReopened, reopenedOf } from "../lib/devir/open-items.mjs";
+ import { archiveInvoiceToken, archiveReturnCandidates, archiveYearsOf, closedArchives, parseArchiveInvoiceId, parseKalemInvoiceId, readArchiveInvoice, writeReturnArchiveRef } from "../lib/devir/archive-invoices.mjs";
+ import { samePrice } from "../lib/stock-price.mjs";
+ 
+@@ -4422,7 +4422,9 @@
+        FROM account_entries e WHERE e.account_id = ? AND e.kind = ? AND e.devir_run <> '' AND e.id LIKE 'devir-____-kalem-inv:%' ORDER BY e.due_date, e.id`,
+       accountId, kind,
+     );
+-    const kuyruk = rows.length ? devirStatesOf(accountId) : null;
++    const past = hasHistory(store);
++    const kuyruk = rows.length || past ? devirStatesOf(accountId) : null;
++    if (past) rows.push(...reopenedOf(store, accountId, kuyruk).filter(row => row.kind === kind).map(row => ({ ...row, openingDate: `${Number(row.id.slice(6, 10)) + 1}-01-01`, paid: 0 })));
+     const kurus = value => Math.round((Number(value) || 0) * 100);
+     const out = [];
+     for (const row of rows) {
+@@ -5352,7 +5354,9 @@
+     const rowsOfKind = store
+       .all("SELECT id, kind, amount, date, note FROM account_entries WHERE account_id = ? AND source = '' AND kind = ? ORDER BY date, created_at", row.accountId, entryKind)
+       .filter(entry => !invoiceShareKey(entry.id) && !cardShareKey(entry.id) && !isSummaryRow(entry.id));
+-    const devirStates = rowsOfKind.some(entry => invoiceItemKey(entry.id)) ? devirStatesOf(row.accountId) : null;
++    const past = hasHistory(store);
++    const devirStates = past || rowsOfKind.some(entry => invoiceItemKey(entry.id)) ? devirStatesOf(row.accountId) : null;
++    if (past) rowsOfKind.push(...reopenedOf(store, row.accountId, devirStates).filter(item => item.kind === entryKind).map(item => ({ id: item.id, kind: item.kind, amount: item.amount, date: `${Number(item.id.slice(6, 10)) + 1}-01-01`, note: item.note })));
+     const leftOf = entry => (devirStates && invoiceItemKey(entry.id) ? devirStates.get(entry.id)?.remaining || 0 : roundMoney(Number(entry.amount) - (used.get(entry.id) || 0)));
+     const entries = rowsOfKind.map(entry => ({ ...entry, label: entry.kind === "credit" ? "Alacak Yaz" : "Borç Yaz", left: leftOf(entry) })).filter(entry => entry.left > 0.004);
+     const offsets = store.all(`${OFFSET_SQL} WHERE invoice_id = ? OR (counter_type = 'invoice' AND counter_id = ?) ORDER BY date, created_at`, row.id, row.id).map(offset => ({ ...offset, label: offsetLabel(offset.invoiceId === row.id ? offset : { ...offset, counterType: "invoice", counterId: offset.invoiceId }) }));
+@@ -5379,6 +5383,7 @@
+     if (date < row.issueDate || (counterType === "invoice" && date < counter.issueDate) || (counterType === "entry" && date < counter.date)) throw new HttpError(409, "Mahsup tarihi iki belgenin tarihinden önce olamaz.", { code: "offset-date-before" });
+     const id = newId("offset");
+     store.tx(() => {
++      if (counterType === "entry" && invoiceItemKey(counterId)) openReopened(store, row.accountId, counterId, user.id, now());
+       store.run("INSERT INTO invoice_offsets (id, account_id, invoice_id, counter_type, counter_id, amount, date, note, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", id, row.accountId, row.id, counterType, counterId, amount, date, note, user.id, now());
+       audit(user, "invoice.offset", row.id, { number: row.number, counterType, counterId, amount, date, note });
+     });

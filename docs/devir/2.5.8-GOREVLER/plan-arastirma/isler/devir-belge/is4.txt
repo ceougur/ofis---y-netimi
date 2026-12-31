@@ -1,0 +1,42 @@
+
+T6) Borç Yaz 300, alış 300, satış 50, alıştan 50 iade; 2027'de tahsilat 250, ödeme 250
+  2027-05-10 devirsiz: bakiye 100 gecikmiş 10000/0 · açık: 25.11.2026 Alacak (Satış) 50,00 TL
+  2027-05-10 devirli : bakiye 100 gecikmiş 10000/0 · açık: 25.11.2026 Alacak (Satış) 50,00 TL
+  2028-01-10 devirsiz: bakiye 100 gecikmiş 10000/0 · açık: 25.11.2026 Alacak (Satış) 50,00 TL
+  2028-01-10 devirli : bakiye 100 gecikmiş 10000/0 · açık: yok   <<< FARK
+
+T6b) aynı, iadesi satıştan önce
+  2027-05-10 devirsiz: bakiye 100 gecikmiş 10000/0 · açık: 25.11.2026 Alacak (Satış) 50,00 TL
+  2027-05-10 devirli : bakiye 100 gecikmiş 10000/0 · açık: 25.11.2026 Alacak (Satış) 50,00 TL
+  2028-01-10 devirsiz: bakiye 100 gecikmiş 10000/0 · açık: 25.11.2026 Alacak (Satış) 50,00 TL
+  2028-01-10 devirli : bakiye 100 gecikmiş 10000/0 · açık: yok   <<< FARK
+
+T104) Borç Yaz 150, alış 150, ödeme 600, 100 iade; 11.01.2027'de 50 iade, sonra 2 × 100 kart
+  2027-05-10 devirsiz: bakiye 950 gecikmiş 95000/0 · açık: 11.01.2027 Alacak (Alıştan İade) 50,00 TL
+  2027-05-10 devirli : bakiye 950 gecikmiş 95000/0 · açık: 11.01.2027 Alacak (Alıştan İade) 50,00 TL
+  2028-01-10 devirsiz: bakiye 950 gecikmiş 95000/0 · açık: 11.01.2027 Alacak (Alıştan İade) 50,00 TL
+  2028-01-10 devirli : bakiye 950 gecikmiş 95000/0 · açık: 11.01.2027 Alacak (Alıştan İade) 50,00 TL
+
+G1) günlük: satış 400 + alış 400, 2027'de hareket yok
+  2027-05-10 devirsiz: bakiye 0 gecikmiş 0/0 · açık: 10.11.2026 Alacak (Satış) 400,00 TL | 12.11.2026 Borç (Alış) 400,00 TL
+  2027-05-10 devirli : bakiye 0 gecikmiş 0/0 · açık: 10.11.2026 Alacak (Satış) 400,00 TL | 12.11.2026 Borç (Alış) 400,00 TL
+  2028-01-10 devirsiz: bakiye 0 gecikmiş 0/0 · açık: 10.11.2026 Alacak (Satış) 400,00 TL | 12.11.2026 Borç (Alış) 400,00 TL
+  2028-01-10 devirli : bakiye 0 gecikmiş 0/0 · açık: 10.11.2026 Alacak (Satış) 400,00 TL | 12.11.2026 Borç (Alış) 400,00 TL
+
+G2) günlük: satış 400 + alış 400; 2027'de satış 1.000, tahsilat 1.000
+  2027-05-10 devirsiz: bakiye 0 gecikmiş 0/0 · açık: 10.03.2027 Alacak (Satış) 400,00 TL | 12.11.2026 Borç (Alış) 400,00 TL
+  2027-05-10 devirli : bakiye 0 gecikmiş 0/0 · açık: 10.03.2027 Alacak (Satış) 400,00 TL | 12.11.2026 Borç (Alış) 400,00 TL
+  2028-01-10 devirsiz: bakiye 0 gecikmiş 0/0 · açık: 10.03.2027 Alacak (Satış) 400,00 TL | 12.11.2026 Borç (Alış) 400,00 TL
+  2028-01-10 devirli : bakiye 0 gecikmiş 0/0 · açık: 10.03.2027 Alacak (Satış) 400,00 TL | 12.11.2026 Borç (Alış) 400,00 TL
+
+G3) günlük: 2027'de satış 400 + alış 400
+  2027-05-10 devirsiz: bakiye 0 gecikmiş 0/0 · açık: yok
+  2027-05-10 devirli : bakiye 0 gecikmiş 0/0 · açık: yok
+  2028-01-10 devirsiz: bakiye 0 gecikmiş 0/0 · açık: 10.11.2027 Alacak (Satış) 400,00 TL | 12.11.2027 Borç (Alış) 400,00 TL
+  2028-01-10 devirli : bakiye 0 gecikmiş 0/0 · açık: 10.11.2027 Alacak (Satış) 400,00 TL | 12.11.2027 Borç (Alış) 400,00 TL
+
+G4) tedarikçi: alış 1.000, 200 iade, satış 200; 2027'de ödeme 800
+  2027-05-10 devirsiz: bakiye 200 gecikmiş 20000/0 · açık: 20.11.2026 Alacak (Satış) 200,00 TL
+  2027-05-10 devirli : bakiye 200 gecikmiş 20000/0 · açık: 20.11.2026 Alacak (Satış) 200,00 TL
+  2028-01-10 devirsiz: bakiye 200 gecikmiş 20000/0 · açık: 20.11.2026 Alacak (Satış) 200,00 TL
+  2028-01-10 devirli : bakiye 200 gecikmiş 20000/0 · açık: 20.11.2026 Alacak (Satış) 200,00 TL

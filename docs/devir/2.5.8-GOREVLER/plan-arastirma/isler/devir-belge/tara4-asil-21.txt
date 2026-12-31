@@ -1,0 +1,20 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: fatura 2026-11-26: 409 {"ok":false,"error":"A7E878ED723BA-2026-11-26 numaralı alış faturası bu caride 26.11.2026 tarihiyle zaten kayıtlı.","code":"invoice-duplicate","field":"number"}
+    at ok (file:///home/user/ofis---y-netimi/test/fixtures/para-254-ortak.mjs:24:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Object.fatura (file:///home/user/ofis---y-netimi/test/fixtures/para-254-ortak.mjs:37:17)
+    at async file:///tmp/claude-0/s/464153500745/scratchpad/plan258/isler/devir-belge/is4-tara.mjs:12:297
+    at async ikiYil (file:///tmp/claude-0/s/464153500745/scratchpad/plan258/isler/devir-belge/ortak4.mjs:18:99)
+    at async file:///tmp/claude-0/s/464153500745/scratchpad/plan258/isler/devir-belge/is4-tara.mjs:20:11 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

@@ -1,0 +1,17 @@
+ilk yılda Devri Yenile: done ""
+sahipsiz bağ []
+ikinci yılda Devri Yenile: done 
+  cek: bakiye -400, açık Borç (Alış) 400,00 TL
+
+cek) alınan çek 400 satışa bağlı
+  2027-01-20 devirsiz: bakiye -400 gecikmiş 0/0 · açık: 10.12.2026 Borç (Alış) 400,00 TL
+  2027-01-20 devirli : bakiye -400 gecikmiş 0/0 · açık: 10.12.2026 Borç (Alış) 400,00 TL
+  2027-01-28 devirsiz: bakiye -400 gecikmiş 0/0 · açık: 10.12.2026 Borç (Alış) 400,00 TL
+  2027-01-28 devirli : bakiye -400 gecikmiş 0/0 · açık: 10.12.2026 Borç (Alış) 400,00 TL
+  2028-01-10 devirsiz: bakiye -400 gecikmiş 0/0 · açık: 10.12.2026 Borç (Alış) 400,00 TL
+  2028-01-10 devirli : bakiye -400 gecikmiş 0/0 · açık: 10.12.2026 Borç (Alış) 400,00 TL
+  2028-01-20 devirsiz: bakiye -400 gecikmiş 0/0 · açık: 10.12.2026 Borç (Alış) 400,00 TL
+  2028-01-20 devirli : bakiye -400 gecikmiş 0/0 · açık: 10.12.2026 Borç (Alış) 400,00 TL
+    devirsiz: 2027-01-11 çek 400: 200
+    devirli: 2027-01-11 çek 400: 200
+    devirli: Devri Yenile: done 

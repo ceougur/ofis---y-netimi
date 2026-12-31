@@ -1,0 +1,6 @@
+kilitsiz 2027-01-10 kart gecikmiş 40000/0 · Vade Takip in 2026-12-20 400 overdue | in 2027-02-20 600 upcoming · Yaşlandırma [["Bir","21","600,00 TL","400,00 TL","0,00 TL","0,00 TL","0,00 TL","","","400,00 TL","1.000,00 TL"]]
+kilitsiz 2027-01-12 kart gecikmiş 40000/0 · Vade Takip in 2026-12-20 400 overdue | in 2027-02-20 600 upcoming · Yaşlandırma [["Bir","23","600,00 TL","400,00 TL","0,00 TL","0,00 TL","0,00 TL","","","400,00 TL","1.000,00 TL"]]
+kilitsiz 2027-01-25 kart gecikmiş 40000/0 · Vade Takip in 2026-12-20 400 overdue | in 2027-02-20 600 upcoming · Yaşlandırma [["Bir","36","600,00 TL","0,00 TL","400,00 TL","0,00 TL","0,00 TL","","","400,00 TL","1.000,00 TL"]]
+kilitli  2027-01-10 kart gecikmiş 0/0 · Vade Takip in 2027-02-20 600 upcoming · Yaşlandırma [["Bir","","1.000,00 TL","0,00 TL","0,00 TL","0,00 TL","0,00 TL","400,00 TL","","0,00 TL","1.000,00 TL"]]
+kilitli  2027-01-12 kart gecikmiş 40000/0 · Vade Takip in 2027-02-20 600 upcoming · Yaşlandırma [["Bir","","1.000,00 TL","0,00 TL","0,00 TL","0,00 TL","0,00 TL","400,00 TL","","0,00 TL","1.000,00 TL"]]
+kilitli  2027-01-25 kart gecikmiş 40000/0 · Vade Takip in 2027-02-20 600 upcoming · Yaşlandırma [["Bir","","1.000,00 TL","0,00 TL","0,00 TL","0,00 TL","0,00 TL","400,00 TL","","0,00 TL","1.000,00 TL"]]

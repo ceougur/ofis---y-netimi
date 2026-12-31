@@ -1,0 +1,24 @@
+satış 400 + alış 600, mahsup bugün tarihli · kilitsiz önce 0/0 · mahsuptan sonra kart 40000/0 liste 400 Vade Takip 400 bakiye 5800 · 05.12.2026 Alacak (Satış) 400,00 TL | 11.01.2027 Alacak (Satış) 5.400,00 TL
+    ertesi gün 40000/0
+satış 400 + alış 600, mahsup bugün tarihli · kilitli önce 0/0 · mahsuptan sonra kart 0/0 liste 0 Vade Takip 0 bakiye 5800 · 05.12.2026 Alacak (Satış) 400,00 TL | 11.01.2027 Alacak (Satış) 5.400,00 TL
+    ertesi gün 40000/0
+satış 400 + alış 600, mahsup bugün tarihli · devirli önce 0/0 · mahsuptan sonra kart 0/0 liste 0 Vade Takip 0 bakiye 5800 · 05.12.2026 Alacak (Satış) 400,00 TL | 11.01.2027 Alacak (Satış) 5.400,00 TL
+    ertesi gün 40000/0
+aynı, mahsup dün tarihli · kilitsiz önce 0/0 · mahsuptan sonra kart 40000/0 liste 400 Vade Takip 400 bakiye 5800 · 05.12.2026 Alacak (Satış) 400,00 TL | 10.01.2027 Alacak (Satış) 5.400,00 TL
+    ertesi gün 40000/0
+aynı, mahsup dün tarihli · kilitli önce 0/0 · mahsuptan sonra kart 40000/0 liste 400 Vade Takip 0 bakiye 5800 · 05.12.2026 Alacak (Satış) 400,00 TL | 10.01.2027 Alacak (Satış) 5.400,00 TL
+    ertesi gün 40000/0
+aynı, mahsup dün tarihli · devirli önce 0/0 · mahsuptan sonra kart 40000/0 liste 400 Vade Takip 0 bakiye 5800 · 05.12.2026 Alacak (Satış) 400,00 TL | 10.01.2027 Alacak (Satış) 5.400,00 TL
+    ertesi gün 40000/0
+aynı, mahsup bugün, sonra başka cariye kayıt · kilitsiz önce 0/0 · mahsuptan sonra kart 40000/0 liste 400 Vade Takip 400 bakiye 5800 · 05.12.2026 Alacak (Satış) 400,00 TL | 11.01.2027 Alacak (Satış) 5.400,00 TL
+    ertesi gün 40000/0
+aynı, mahsup bugün, sonra başka cariye kayıt · kilitli önce 0/0 · mahsuptan sonra kart 0/0 liste 0 Vade Takip 0 bakiye 5800 · 05.12.2026 Alacak (Satış) 400,00 TL | 11.01.2027 Alacak (Satış) 5.400,00 TL
+    ertesi gün 40000/0
+aynı, mahsup bugün, sonra başka cariye kayıt · devirli önce 0/0 · mahsuptan sonra kart 0/0 liste 0 Vade Takip 0 bakiye 5800 · 05.12.2026 Alacak (Satış) 400,00 TL | 11.01.2027 Alacak (Satış) 5.400,00 TL
+    ertesi gün 40000/0
+satış 4.000 + alış 1.500'e yakın: satış 4.000 + alış 5.000, mahsup 3.000 · kilitsiz önce 0/0 · mahsuptan sonra kart 200000/0 liste 2000 Vade Takip 2000 bakiye 5000 · 10.12.2026 Borç (Alış) 2.000,00 TL | 05.12.2026 Alacak (Satış) 4.000,00 TL | 11.01.2027 Alacak (Satış) 3.000,00 TL
+    ertesi gün 200000/0
+satış 4.000 + alış 1.500'e yakın: satış 4.000 + alış 5.000, mahsup 3.000 · kilitli önce 0/0 · mahsuptan sonra kart 0/0 liste 0 Vade Takip 0 bakiye 5000 · 10.12.2026 Borç (Alış) 2.000,00 TL | 05.12.2026 Alacak (Satış) 4.000,00 TL | 11.01.2027 Alacak (Satış) 3.000,00 TL
+    ertesi gün 200000/0
+satış 4.000 + alış 1.500'e yakın: satış 4.000 + alış 5.000, mahsup 3.000 · devirli önce 0/0 · mahsuptan sonra kart 0/0 liste 0 Vade Takip 0 bakiye 5000 · 10.12.2026 Borç (Alış) 2.000,00 TL | 05.12.2026 Alacak (Satış) 4.000,00 TL | 11.01.2027 Alacak (Satış) 3.000,00 TL
+    ertesi gün 200000/0

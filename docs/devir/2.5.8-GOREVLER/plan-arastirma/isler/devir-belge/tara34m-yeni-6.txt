@@ -1,0 +1,3 @@
+bağlı işlem {"yapilan":29,"atlanan":9,"ret":0,"mahsup":46} geçmiş [{"i":"+","s":46},{"i":"-","s":14}]
+
+tohum 6, 60 cari: {"sayı farkı":{},"liste farkı":{},"adım farkı":0} adımları aynıyken ayrılan 0

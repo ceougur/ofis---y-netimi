@@ -1,0 +1,45 @@
+k) ARALIK'ta karta yanlış 1.000, Ocak'ta elle 100, sonra 31.12 kilidi
+   devirden önce 31.12 stok değeri 2000 · yeni yıl açılışı 2000 · ARŞİV stok değeri (31.12) 20000 · arşiv kartı 1000 donmuş 1000 · arşiv mizan 153: 2000 · yeni yıl mizan 153: 2000
+   arşiv bilanço: "ad":"Stoklar","hesaplar":[ | "ad":"Ticari Mallar (Stok Alımları)","tutarMinor":200000,"altlar":[] | "ad":"Ticari Mallar (Stok Alımları)","defterMinor":200000,"bilancoMinor":200000,"dagilim":[
+   arşiv gelir tablosu: Satılan Ticari Mallar Maliyeti -2000 · Satılan Ticari Mallar Maliyeti -2000
+   arşiv Stok sayfası: {"count":1,"low":0,"out":0,"negative":0,"value":20000,"services":0}
+   arşiv Stok Durumu raporu: [["Kalem","1"],["Kritik","0"],["Tükenen","0"],["Eksi Stok","0"],["Stok Değeri","20.000,00 TL"]]
+   düzeltmesiz Devri Yenile: done  · açılış 2000 · arşiv stok değeri 20000 · arşiv mizan 153 2000 · kart 100
+   yeni yılda yanlış 777 alış iptal edilince kart: 100
+   arşivde Mutabakat: true 
+m) Ocak'ta zam elle 130, sonra 31.12 kilidi
+   devirden önce 31.12 stok değeri 2600 · yeni yıl açılışı 2600 · ARŞİV stok değeri (31.12) 2000 · arşiv kartı 100 donmuş 100 · arşiv mizan 153: 2600 · yeni yıl mizan 153: 2600
+   arşiv bilanço: "ad":"Stoklar","hesaplar":[ | "ad":"Ticari Mallar (Stok Alımları)","tutarMinor":260000,"altlar":[] | "ad":"Ticari Mallar (Stok Alımları)","defterMinor":260000,"bilancoMinor":260000,"dagilim":[
+   arşiv gelir tablosu: Satılan Ticari Mallar Maliyeti -2600 · Satılan Ticari Mallar Maliyeti -2600
+   arşiv Stok sayfası: {"count":1,"low":0,"out":0,"negative":0,"value":2000,"services":0}
+   arşiv Stok Durumu raporu: [["Kalem","1"],["Kritik","0"],["Tükenen","0"],["Eksi Stok","0"],["Stok Değeri","2.000,00 TL"]]
+   düzeltmesiz Devri Yenile: done  · açılış 2600 · arşiv stok değeri 2000 · arşiv mizan 153 2600 · kart 130
+   yeni yılda yanlış 777 alış iptal edilince kart: 130
+   arşivde Mutabakat: true 
+p) önce 31.12 kilidi (2 Ocak), sonra Ocak'ta elle 130
+   devirden önce 31.12 stok değeri 2000 · yeni yıl açılışı 2000 · ARŞİV stok değeri (31.12) 2000 · arşiv kartı 100 donmuş 100 · arşiv mizan 153: 2000 · yeni yıl mizan 153: 2000
+   arşiv bilanço: "ad":"Stoklar","hesaplar":[ | "ad":"Ticari Mallar (Stok Alımları)","tutarMinor":200000,"altlar":[] | "ad":"Ticari Mallar (Stok Alımları)","defterMinor":200000,"bilancoMinor":200000,"dagilim":[
+   arşiv gelir tablosu: Satılan Ticari Mallar Maliyeti -2000 · Satılan Ticari Mallar Maliyeti -2000
+   arşiv Stok sayfası: {"count":1,"low":0,"out":0,"negative":0,"value":2000,"services":0}
+   arşiv Stok Durumu raporu: [["Kalem","1"],["Kritik","0"],["Tükenen","0"],["Eksi Stok","0"],["Stok Değeri","2.000,00 TL"]]
+   düzeltmesiz Devri Yenile: done  · açılış 2000 · arşiv stok değeri 2000 · arşiv mizan 153 2000 · kart 130
+   yeni yılda yanlış 777 alış iptal edilince kart: 130
+   arşivde Mutabakat: true 
+x) Ocak'ta Excel ile 130, sonra 31.12 kilidi
+   devirden önce 31.12 stok değeri 2600 · yeni yıl açılışı 2600 · ARŞİV stok değeri (31.12) 2000 · arşiv kartı 100 donmuş 100 · arşiv mizan 153: 2600 · yeni yıl mizan 153: 2600
+   arşiv bilanço: "ad":"Stoklar","hesaplar":[ | "ad":"Ticari Mallar (Stok Alımları)","tutarMinor":260000,"altlar":[] | "ad":"Ticari Mallar (Stok Alımları)","defterMinor":260000,"bilancoMinor":260000,"dagilim":[
+   arşiv gelir tablosu: Satılan Ticari Mallar Maliyeti -2600 · Satılan Ticari Mallar Maliyeti -2600
+   arşiv Stok sayfası: {"count":1,"low":0,"out":0,"negative":0,"value":2000,"services":0}
+   arşiv Stok Durumu raporu: [["Kalem","1"],["Kritik","0"],["Tükenen","0"],["Eksi Stok","0"],["Stok Değeri","2.000,00 TL"]]
+   düzeltmesiz Devri Yenile: done  · açılış 2600 · arşiv stok değeri 2000 · arşiv mizan 153 2600 · kart 130
+   yeni yılda yanlış 777 alış iptal edilince kart: 130
+   arşivde Mutabakat: true 
+n) ARALIK yanlış 1.000, Ocak'ta elle 100, KİLİT YOK
+   devirden önce 31.12 stok değeri 2000 · yeni yıl açılışı 20000 · ARŞİV stok değeri (31.12) 20000 · arşiv kartı 1000 donmuş 1000 · arşiv mizan 153: 20000 · yeni yıl mizan 153: 20000
+   arşiv bilanço: "ad":"Stoklar","hesaplar":[ | "ad":"Ticari Mallar (Stok Alımları)","tutarMinor":2000000,"altlar":[] | "ad":"Ticari Mallar (Stok Alımları)","defterMinor":2000000,"bilancoMinor":2000000,"dagilim":[
+   arşiv gelir tablosu: Satılan Ticari Mallar Maliyeti -20000 · Satılan Ticari Mallar Maliyeti -20000
+   arşiv Stok sayfası: {"count":1,"low":0,"out":0,"negative":0,"value":20000,"services":0}
+   arşiv Stok Durumu raporu: [["Kalem","1"],["Kritik","0"],["Tükenen","0"],["Eksi Stok","0"],["Stok Değeri","20.000,00 TL"]]
+   düzeltmesiz Devri Yenile: done  · açılış 20000 · arşiv stok değeri 20000 · arşiv mizan 153 20000 · kart 100
+   yeni yılda yanlış 777 alış iptal edilince kart: 100
+   arşivde Mutabakat: true 
