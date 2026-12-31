@@ -1454,7 +1454,11 @@
     // 2.4.3 (H8): stok kartında KDV oranı tanımlıysa kalemin KDV'si ondan gelir (kullanıcı değiştirebilir); tanımsızsa formun varsayılanı kalır.
     if (item.vatRate !== null && item.vatRate !== undefined && item.vatRate !== "") line.vatRate = String(item.vatRate);
     const price = form.side === "sale" ? item.salePrice : item.unitPrice;
-    if (price > 0 && !line.unitPrice) line.unitPrice = priceText(form.pricesIncludeVat ? Math.round(price * (1 + Number(line.vatRate || 0) / 100) * 100) / 100 : price);
+    // 2.5.8 (S-258-67): aynı satırda ürün değişince önceki ürünün kendiliğinden gelen fiyatı kalmaz (stok kartında fiyat yoksa kutu boşalır); elle yazılan ve kayıttan gelen fiyata dokunulmaz.
+    if (!line.unitPrice || line.unitPrice === line.autoPrice) {
+      line.autoPrice = price > 0 ? priceText(form.pricesIncludeVat ? Math.round(price * (1 + Number(line.vatRate || 0) / 100) * 100) / 100 : price) : "";
+      line.unitPrice = line.autoPrice;
+    }
     if (list) list.hidden = true;
     renderLines();
     loadPrices(index);
@@ -2532,6 +2536,7 @@
       const line = form.lines[Number(target.dataset.applyPrice)];
       if (line) {
         line.unitPrice = priceText(Math.round(Number(target.dataset.price) * 10000) / 10000);
+        line.autoPrice = line.unitPrice; // seçili ürünün fiyatıdır: ürün değişirse yeni ürününki gelir
         renderLines();
         scheduleCalc(0);
       }
@@ -2550,6 +2555,8 @@
       const removed = Number(target.dataset.l);
       form.lines.splice(removed, 1);
       if (!form.lines.length) form.lines.push(blankLine());
+      // 2.5.8 (S-258-67): kutular formun durumundan çizilir. HOF.swap yazılanı korur: silinen kaleme yazılmış sayı, sırası kayan kalemin kutusunda görünür, kayıtta olmazdı.
+      body()?.querySelector("[data-lines]")?.replaceChildren();
       renderLines();
       // Dar kontrol 2.4.3 (D1, GG4 komşusu): silinen kalemin × düğmesinden sonra odak BAŞKA kalemin ×'ine geçmez (ilk/orta kalemde aynı data-l'li
       // düğme bir sonraki kalemindir; ikinci Enter onu da siliyordu). Güvenli hedef: aynı konumdaki (yoksa son) kalemin ilk yazılabilir alanı,
@@ -2738,6 +2745,9 @@
     if (isReturn(form.kind) && !form.original) return fail("İade edilecek faturayı üstteki arama kutusundan seçin.", () => focusNode(body()?.querySelector("[data-return-q]")));
     if (mode !== "draft" && returnRefBlock(form)) return fail(returnRefBlock(form), () => focusNode(body()?.querySelector("[data-return-ref-input]")));
     if (!form.account) return fail(`${form.side === "purchase" ? "Tedarikçiyi" : "Müşteriyi"} (cariyi) seçin.`, focusAccount);
+    // 2.5.8 (S-258-67): kodu ya da fiyatı yazılmış, adı boş kalem sessizce atılmaz (teklif formundaki gibi); taslakta da.
+    const nameless = form.lines.findIndex(line => !line.itemId && !line.originLineId && !line.name.trim() && (line.code.trim() || line.unitPrice || line.description.trim()));
+    if (nameless >= 0) return fail(`${nameless + 1}. kalemin adı boş; ürün ya da hizmet adını yazın veya satırı silin.`, () => focusNode(lineInput(nameless, "name")));
     if (!usedLines(form).length) return fail(isReturn(form.kind) ? "İade edilecek en az bir kalemin miktarını yazın. İade etmeyeceğiniz kalemi × ile çıkarın ya da miktarını 0 yapın." : "En az bir kalem yazın.", firstLineFocus);
     // v2.0.23 (Bulgu 1): tutarı yazılmamış ya da geçersiz ödeme satırı sessizce atılmaz (önceden evrak kayıtta düşüyordu,
     // fatura "Açık" kaydediliyordu). Peşin satırında boş tutar olabilir (satır yok sayılır); evrak satırında tutar zorunlu.

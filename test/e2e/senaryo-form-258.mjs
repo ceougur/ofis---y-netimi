@@ -5,8 +5,9 @@
 //   4. Takvimde olmayan gün (31.11.2026): faturanın dört tarihi. 5. Öbür formlar: + Borç, + Tahsilat, çek, taksit, banka hesabı, POS oranı, dönem kilidi.
 //   6. Dolu faturadan Hızlı Arama ile geçişte soru; Forma Dön yazılanı korur.
 //   7. Çok belgede Seçilenleri PDF / Excel / ZIP: 500 belge açılır; 501'de neden yazar.
+//   8. Kalemler (S-258-67), faturada ve teklifte: silinen kaleme yazılan sayı alttaki kalemin kutusunda görünmez; aynı satırda ürün değişince yeni ürünün fiyatı gelir, elle yazılan kalır; adı boş kalem atılmaz.
 // DERS 59 (beklenen ↔ yanlış kod): 1 Kıskaç 60,00 ↔ eski listenin ilk ürünü Kısa Dolap 10.800,00 · 2 miktar 12345 ↔ odağı geri alıp son rakamları yazan 45 / 345 · 4 kayıt yok ↔ vadesiz ya da bugünün
-//   tarihiyle yazan · 7 500 sayfa ↔ ilk 445'ten sonra açılmayan.
+//   tarihiyle yazan · 7 500 sayfa ↔ ilk 445'ten sonra açılmayan · 8 miktar 1 ↔ 5 · fiyat 9.000,00 ↔ önceki ürünün 50,00'si · 75 ↔ elle yazılanı ezen · iki kalem ↔ 1.000'lik adsız kalemi atan.
 // Çalıştırma: npm run test:senaryo-form-258
 import { MODAL, UST, W, ortam } from "./gider-255-ortak.mjs";
 
@@ -323,6 +324,92 @@ try {
     esit([cikti.durum, cikti.tur], [200, "application/pdf"], `500 belgenin PDF'i açılır (adres ${cikti.boy} harf)`);
     esit((cikti.govde.toString("latin1").match(/\/Type\s*\/Page\b/g) || []).length, 500, "PDF'te 500 sayfa");
     await o.kapat();
+  });
+
+  const doldur = async (govde, index, alan, metin) => {
+    await page.click(`${govde} ${satir(index, alan)}`);
+    await page.keyboard.press("Control+A");
+    await page.keyboard.press("Backspace");
+    await o.yaz(metin);
+    await page.keyboard.press("Tab");
+  };
+  const kod = async (govde, index, metin, ad) => {
+    await doldur(govde, index, "code", metin);
+    await page.waitForFunction(([sel, beklenen]) => document.querySelector(sel)?.value === beklenen, [`${govde} ${satir(index, "name")}`, ad], { timeout: 5000 }).catch(() => null);
+  };
+  /** Ortak kalem denemeleri; govde: form penceresi, hata: iletinin seçicisi, kaydet: düğme, kayit: () => son belgenin "ad/miktar/fiyat" satırları, sayac: belge adedi. */
+  const kalemler = async ({ govde, hata, kaydet, kayit, sayac }) => {
+    const oku = (index, alan) => page.inputValue(`${govde} ${satir(index, alan)}`);
+    const ekle = async () => {
+      await page.click(`${govde} [data-act="add-line"]`);
+      await page.waitForTimeout(150);
+    };
+    await doldur(govde, 0, "name", "Nakliye");
+    await doldur(govde, 0, "unitPrice", "200");
+    await ekle();
+    await doldur(govde, 1, "name", "Montaj");
+    await doldur(govde, 1, "unitPrice", "300");
+    await ekle(); // kalemler yeniden çizildi: iki miktar kutusunun kayıtlı değeri de 1
+    await page.click(`${govde} ${satir(0, "qty")}`);
+    await page.keyboard.press("Control+A");
+    await o.yaz("5"); // kutudan çıkmadan ×
+    await page.click(`${govde} [data-act="line-remove"][data-l="0"]`);
+    await page.waitForTimeout(700);
+    esit([await oku(0, "name"), await oku(0, "qty")], ["Montaj", "1"], "silinen kaleme yazılan 5, Montaj'ın kutusunda görünmez");
+    ok(/360,00/.test(await o.metin(`${govde} .hof-inv-totals .is-total`)), `Genel Toplam ${await o.metin(`${govde} .hof-inv-totals .is-total`)}`);
+
+    await kod(govde, 1, "KSK", "Kıskaç");
+    const ilk = await oku(1, "unitPrice");
+    await kod(govde, 1, "8690077", "Kısa Dolap");
+    esit([ilk, await oku(1, "unitPrice")], ["50,00", "9.000,00"], "aynı satırda ürün değişince yeni ürünün fiyatı gelir");
+    await doldur(govde, 1, "unitPrice", "75");
+    await kod(govde, 1, "KSK", "Kıskaç");
+    esit([await oku(1, "name"), await oku(1, "unitPrice")], ["Kıskaç", "75"], "elle yazılan fiyat ürün değişince kalır");
+
+    await ekle();
+    await doldur(govde, 2, "qty", "2");
+    await doldur(govde, 2, "unitPrice", "500");
+    const once = sayac();
+    await page.click(`${govde} [data-act="${kaydet}"]`);
+    await page.waitForFunction(sel => document.querySelector(sel)?.textContent.trim(), hata, { timeout: 5000 }).catch(() => null);
+    esit(await o.metin(hata), "3. kalemin adı boş; ürün ya da hizmet adını yazın veya satırı silin.", "adı boş 2 × 500 kalem");
+    esit([sayac() - once, await page.evaluate(() => [document.activeElement?.dataset.l, document.activeElement?.dataset.f].join("/"))], [0, "2/name"], "kaydedilmez, imleç adı boş kalemde");
+    await o.yaz("Kurulum");
+    await page.keyboard.press("Tab");
+    await ekle(); // boş bırakılan son satır sayılmaz
+    await page.click(`${govde} [data-act="${kaydet}"]`);
+    for (let i = 0; i < 40 && sayac() === once; i += 1) await page.waitForTimeout(150);
+    esit([sayac() - once, kayit()], [1, "Montaj/1/300 · Kıskaç/1/75 · Kurulum/2/500"], "kaydedilen kalemler");
+  };
+  await adim("8. Kalem silme, ürün değişimi, adı boş kalem", async () => {
+    await yeniFatura();
+    // Fiyat ipucundan yazılan fiyat da ürünündür; KDV Dahil belgede yeni ürününki KDV'li gelir.
+    await kod(F, 0, "KSK", "Kıskaç");
+    await page.click(`${F} [data-hint="0"] [data-apply-price]`).catch(() => null);
+    await kod(F, 0, "8690077", "Kısa Dolap");
+    esit(await deger(0, "unitPrice"), "9.000,00", "ipucundan yazılan fiyat sonraki üründe kalmaz");
+    await yeniFatura();
+    await page.check(`${F} [data-f="pricesIncludeVat"]`);
+    await kod(F, 0, "KSK", "Kıskaç");
+    const dahil = await deger(0, "unitPrice");
+    await kod(F, 0, "8690077", "Kısa Dolap");
+    esit([dahil, await deger(0, "unitPrice")], ["60,00", "10.800,00"], "KDV Dahil belgede");
+
+    const satirlari = (tablo, belge) => store.all(`SELECT name, qty, unit_price AS fiyat FROM ${tablo} WHERE ${belge} = (SELECT id FROM ${tablo === "invoice_lines" ? "invoices" : "trade_docs"} ORDER BY rowid DESC LIMIT 1) ORDER BY seq`).map(row => `${row.name}/${row.qty}/${row.fiyat}`).join(" · ");
+    await yeniFatura();
+    await kalemler({ govde: F, hata: `${F} [data-form-error]`, kaydet: "save-draft", sayac: () => sayi("invoices"), kayit: () => satirlari("invoice_lines", "invoice_id") });
+    await shot("8-fatura");
+
+    await o.kapat();
+    await page.evaluate(() => void window.HOF.invoices.open());
+    await page.click(`${F} [data-offer-tab="offer"]`);
+    await page.waitForSelector(`${MODAL} .hof-offer-table`);
+    await page.click(`${MODAL} [data-act="new"]`);
+    await page.waitForSelector(`${MODAL} [data-lines]`);
+    await page.click(`${MODAL} [data-act="party-by"][data-by="0"]`).catch(() => null);
+    await page.fill(`${MODAL} [data-p="name"]`, "Örnek Müşteri");
+    await kalemler({ govde: MODAL, hata: `${MODAL} [data-form-error]`, kaydet: "save", sayac: () => sayi("trade_docs"), kayit: () => satirlari("trade_doc_lines", "doc_id") });
+    await shot("8-teklif");
   });
 
   await o.kapat();

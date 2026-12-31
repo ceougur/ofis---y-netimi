@@ -825,6 +825,7 @@
       const at = Number(target.dataset.l);
       form.lines.splice(at, 1);
       if (!form.lines.length) form.lines.push(blankLine(form.allVat || undefined));
+      body()?.querySelector("[data-lines]")?.replaceChildren(); // kutular formun durumundan çizilir: silinen kaleme yazılan, sırası kayan kalemin kutusunda görünmez
       renderLines();
       lineInput(Math.min(at, form.lines.length - 1), "code")?.focus({ preventScroll: true });
       return scheduleCalc(0);
