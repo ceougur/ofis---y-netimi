@@ -19,7 +19,8 @@ import { entryOffsets, kalemKunyesi, pastManualEntries, writtenByDevir } from ".
 import { doubtfulState } from "../bank/doubtful.mjs";
 import { createObligationInput } from "../obligation-input.mjs";
 import { buildObligations, devirSideOf } from "../obligation-queue.mjs";
-import { DEVIR_PRICES_KEY, devirPricesOf, lastTraceAt, newYearPrices, refreshCardPrices, writeDevirPrices } from "../stock-price.mjs";
+import { withArchiveDb } from "./archive-invoices.mjs";
+import { DEVIR_PRICES_KEY, correctedPricesAt, cutBasesOf, devirPricesOf, fallenOf, lastTraceAt, newYearPrices, refreshCardPrices, samePrice, writeDevirPrices } from "../stock-price.mjs";
 
 export const RENEW_JOURNAL = "devri-yenile.json";
 export const DEVIR_SOURCE_FILE = "devir-kaynagi.sqlite";
@@ -400,23 +401,35 @@ function renewedCardPrice(store, id, cols) {
   if (prices.some(row => row.trace && !store.get("SELECT 1 AS found FROM b.audit_events WHERE id = ?", row.trace))) return null;
   const last = prices.at(-1);
   if (last?.kind === "document") return last.price;
-  return sameRow(store, "stock_items", id, cols) ? null : priceIn(store, "s", id);
+  if (sameRow(store, "stock_items", id, cols)) return null;
+  // Oturumun KARTI okunmaz: kaynak devir öncesidir, düzeltilen Aralık belgesinden sonra yeni yılda iptal edilmiş Ocak alışının fiyatını taşıyabilir. Oturumda fiyat yazılmadıysa yeni yılın kartı
+  // doğrudur (carrySessionPrices onu düşen Aralık belgesinden arındırmıştır).
+  return newDevirPrices(store).session?.[id] ?? priceIn(store, "main", id);
 }
+const newDevirPrices = store => JSON.parse(store.get("SELECT value FROM n.settings WHERE key = ?", DEVIR_PRICES_KEY)?.value || "{}");
 const priceIn = (store, schema, id) => Number(store.get(`SELECT unit_price AS price FROM ${schema}.stock_items WHERE id = ?`, id)?.price) || 0;
 // Yeni yılın yanlış alışı sonradan iptal edilirse kart kesim gününün DÜZELTİLMİŞ fiyatına döner (stock-price.mjs). O fiyat oturumun KARTINDAN okunmaz: kaynak devir öncesidir, kart Ocak alışını da
 // taşır; oturumda yazılanlardan okunur (latePricesOf session). Ocak'ta girilmiş Aralık belgesi (late) devirden ÖNCE yazıldıysa yeni yılın sırasındadır; oturumda eklenen Aralık belgesi ise kesim gününün
 // fiyatıdır (yeni yılda duran alış ondan sonra gelir). late, üstüne yazdığı alış yeni yılda duruyorsa kalır; öyle bir alış yoksa oturumun fiyatı geçer. Kaynak bütün oturumları taşır: önceki Yenile'nin
 // yazdığı kayıt okunmaz (o düzeltme geri alınmış olabilir).
 function carrySessionPrices(store, K, at) {
-  const { prices = {}, late = {}, session = {} } = JSON.parse(store.get("SELECT value FROM n.settings WHERE key = ?", DEVIR_PRICES_KEY)?.value || "{}");
+  const { prices = {}, late = {}, session = {} } = newDevirPrices(store);
   for (const [id, price] of Object.entries(session)) {
     prices[id] = price;
     if (late[id] && !newYearPrices(store, id).some(row => row.kind === "document" && !row.late && row.at < late[id].at)) delete late[id];
   }
   const before = devirPricesOf(store);
+  const ids = [...new Set([...Object.keys(before.prices), ...Object.keys(prices)])].filter(id => store.get("SELECT 1 AS found FROM stock_items WHERE id = ?", id));
+  const old = cutBasesOf(store, ids);
   writeDevirPrices(store, K, prices, at, { late });
-  // Oturumda düşen ya da düzeltilen geç belgenin fiyatını taşıyan kart: oturumun kartı değişmediyse aşağıdaki aktarım ürüne uğramaz.
+  // Oturumda düşen ya da düzeltilen Aralık belgesinin (geç belge dahil) fiyatını taşıyan kart: oturumun kartı değişmediyse aşağıdaki aktarım ürüne uğramaz.
   const fallen = Object.entries(before.K === K ? before.late : {}).filter(([id, row]) => late[id]?.price !== row.price).map(([itemId, row]) => ({ itemId, id: "", at: row.at, price: row.price }));
+  // 2.5.7'den önceki devirden beri düşmüş bir belgenin fiyatını taşıyan karta dokunulmaz: fiyatı oturumdan ÖNCE de düzelmişti, yöneticiye sorulur (stock-price.mjs staleCardPrices).
+  const source = store.all("PRAGMA database_list").find(row => row.name === "b").file;
+  const earlier = (ids.length && withArchiveDb(source, db => ({ prices: correctedPricesAt(db, K), fallen: fallenOf(db) }))) || { prices: new Map(), fallen: new Map() };
+  const asked = id => session[id] === undefined && !(before.K === K && id in before.prices) && earlier.prices.has(id) && samePrice(earlier.prices.get(id), prices[id])
+    && (earlier.fallen.get(id) || []).some(row => samePrice(row.price, old.get(id)));
+  for (const [itemId, price] of cutBasesOf(store, ids)) if (!samePrice(price, old.get(itemId)) && !asked(itemId)) fallen.push({ itemId, id: "", at: "", price: old.get(itemId) });
   if (fallen.length) refreshCardPrices(store, fallen, lastTraceAt(store) || at);
 }
 

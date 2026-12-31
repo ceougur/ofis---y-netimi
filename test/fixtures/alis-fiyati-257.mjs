@@ -32,7 +32,11 @@ export async function ofis({ gun = "2026-12-05", sirket = false, surum = "", onc
     kok, co, api, srv, ortak,
     gun: iso => (t = Date.parse(`${iso}T09:00:00+03:00`)),
     depocu: async () => {
-      const istemci = apiOf(await createUser(srv, api.client, { username: "depocu", role: "personel" }));
+      const eski = async () => {
+        await must("depocu", api.post("/api/admin/users", { username: "depocu", name: "depocu", role: "personel", password: "Personel-2026!", mustChangePassword: false }));
+        return srv.login("depocu", "Personel-2026!");
+      };
+      const istemci = surum ? await eski() : apiOf(await createUser(srv, api.client, { username: "depocu", role: "personel" }));
       const kim = (await must("kullanıcılar", api.get("/api/admin/users"))).find(row => row.username === "depocu");
       if (co) await must("şirket erişimi", api.put(`/api/companies/access/${kim.id}`, { companies: [co] }));
       return istemci;
@@ -87,6 +91,7 @@ function islemler(ortak, adres, tik) {
       await must("geri yükle", api.post(adres("/api/admin/trash/restore"), { id: item.id, force: true }));
     },
     elle: (urun, unitPrice) => yaz("kartı düzelt", "put", `stock/${urun}`, { unitPrice: sayi(unitPrice) }),
+    kartYaz: (urun, body) => yaz("kartı düzelt", "put", `stock/${urun}`, body),
     excel: async satirlar => {
       const matrix = [["Ürün", "Birim", "Birim Fiyat"], ...satirlar.map(([ad, fiyat]) => [ad, "Adet", sayi(fiyat)])];
       const on = await yaz("Excel ön izleme", "post", "stock/import/preview", { matrix });

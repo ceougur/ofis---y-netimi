@@ -9,6 +9,7 @@ import { devirBaseOf } from "./devir/kurallar.mjs";
 import { withArchiveDb } from "./devir/archive-invoices.mjs";
 import { DEVIR_YEARS_KEY, devirYearsOfSetting } from "./devir/archives.mjs";
 import { leanRows } from "./lean-rows.mjs";
+import { createAccess } from "./access.mjs";
 
 /**
  * Devirle budanan belgelerden artık okunamayan fiyatlar; devir ve Devri Yenile yazar: { K, prices, late }.
@@ -114,6 +115,8 @@ function writtenEdits(events, base) {
   return out;
 }
 
+const canWriteCard = (store, userId) => createAccess({ store }).can(store.get("SELECT * FROM users WHERE id = ?", userId), "stock.manage");
+
 /** Ürünün fiyat olayları (sırayla) ve tabanı. older: fiyat geçmişi tutulmadan önce yazılıp üstüne yazılmış belgeler (yalnız devredilmemiş dosyada). */
 function timelineOf(store, itemId, context) {
   const { cut } = context;
@@ -142,7 +145,7 @@ function timelineOf(store, itemId, context) {
   }
   // Faturasız girişler: karta yazmayan giriş (fiyatsız, ya da kartı düzeltme yetkisi olmayanın girişi) olay değildir. 2.5.7'den önce iz bunu söylemez: giriş anındaki kart fiyatına bakılır.
   for (const move of all(store, `SELECT id, unit_price AS price, created_at AS at, date AS day FROM stock_moves WHERE item_id = ? AND kind = 'in' AND reason = '' AND invoice_id = '' AND unit_price > 0${context.devirRun} ORDER BY rowid`, itemId)) {
-    const traces = store.all("SELECT type, created_at AS at, payload_json AS payload FROM audit_events WHERE entity_id = ? AND type IN ('stock.in', 'stock.return', 'stock.move.updated') ORDER BY rowid", move.id).map(row => ({ ...row, payload: parse(row.payload) }));
+    const traces = store.all("SELECT type, actor_id AS actor, created_at AS at, payload_json AS payload FROM audit_events WHERE entity_id = ? AND type IN ('stock.in', 'stock.return', 'stock.move.updated') ORDER BY rowid", move.id).map(row => ({ ...row, payload: parse(row.payload) }));
     const written = traces.find(row => row.type === "stock.in");
     const marks = traces.map(row => row.payload.cardPrice);
     const event = { kind: "document", id: move.id, at: written?.at || move.at, price: price4(move.price), day: move.day, sure: marks.includes(true), edited: traces.some(row => row.type === "stock.move.updated"),
@@ -152,7 +155,9 @@ function timelineOf(store, itemId, context) {
       const entered = Number(written.payload.unitPrice) || 0;
       if (marks.includes(false) || !(entered > 0)) continue;
       event.sure = samePrice(priceAt(written.at), entered);
-      if (!event.sure && !(written.at < (history[0]?.at || context.start))) continue;
+      // Fiyatı kartta durmayan girişin üstüne, fiyat geçmişi başlamadan (2.5.2'den önce) yazılmıştır; kartı düzeltme yetkisi olmayanın girişi ise karta hiç geçmemiştir.
+      const start = history[0]?.at || context.start;
+      if (!event.sure && ((start && written.at >= start) || !canWriteCard(store, written.actor))) continue;
       event.overwritten = !event.sure;
     }
     events.push(event);
@@ -162,8 +167,9 @@ function timelineOf(store, itemId, context) {
     if (price > 0) events.push({ kind: "manual", id: "", trace: row.id, at: row.at, price });
   }
   for (const row of store.all("SELECT id, created_at AS at, payload_json AS payload FROM audit_events WHERE entity_id = ? AND type = 'stock.item.updated' ORDER BY rowid", itemId)) {
-    const { unitPrice, previous = {} } = parse(row.payload);
-    if (!samePrice(unitPrice, previous.unitPrice)) events.push({ kind: "manual", id: "", trace: row.id, at: row.at, price: price4(unitPrice) });
+    const { unitPrice, previous = {}, priceReview } = parse(row.payload);
+    // Yanlış Alış Fiyatı penceresinde onaylanan fiyat (priceReview) elle yazılmış değildir: duran belgelerin fiyatıdır, sırada onlar durur.
+    if (!priceReview && !samePrice(unitPrice, previous.unitPrice)) events.push({ kind: "manual", id: "", trace: row.id, at: row.at, price: price4(unitPrice) });
   }
   const late = cut.late[itemId];
   if (late) events.push({ kind: "document", id: "", at: late.at, price: price4(late.price), late: true });
@@ -220,7 +226,7 @@ function fallenOfItem(store, itemId) {
   return out;
 }
 /** Duran belgesi kalmamış fiyatlar: iptal edilen ve silinen alışlar, silinen ya da düzeltilen girişler, Düzenle ile değişen kalemler. Dönüş: Map(ürün → [{ id, at, price }]). */
-function fallenOf(store) {
+export function fallenOf(store) {
   const out = new Map();
   const add = ({ id = "", itemId, at, price }) => {
     if (!itemId || !(price > 0)) return;
@@ -271,6 +277,11 @@ export function restoreCardPrice(store, itemId, moveId, now) {
 }
 /** Devirden (kesim gününden) sonra karta yazılanlar, sırayla: [{ kind: "document" | "manual", price, trace, late }] (trace: elle ve Excel'de izin kimliği; late: devirle budanan belge). */
 export const newYearPrices = (store, itemId) => timelineOf(store, itemId, contextOf(store)).events;
+/** Yeni yılda karta yazılan hiçbir fiyat durmuyorsa kartın fiyatı, kesim gününün (düzeltilmiş) fiyatı: Map(ürün → fiyat). */
+export function cutBasesOf(store, itemIds) {
+  const context = contextOf(store);
+  return new Map(itemIds.map(id => [id, timelineOf(store, id, context).base]));
+}
 /**
  * late: devrin budayacağı (tarihi K ve öncesi) belgelerden kartı K'den SONRA yazanlar, ürün başına sonuncusu: { ürün: { at, price } } — belge gidince yeni yılın kartı ondan okunamaz (DEVIR_PRICES_KEY).
  * firstAt (yalnız Devri Yenile): devrin ilk yazıldığı an. Kaynağa ondan sonra yazılan, düzeltme oturumlarınındır; yeni yılın sırasına girmez: session { ürün: oturumların son fiyatı }.
@@ -312,6 +323,42 @@ export function recoverDevirPrices(store, archives, at) {
   if (!found) return false;
   writeDevirPrices(store, K, found.session, at, { late: found.late });
   return true;
+}
+
+const lastImportAt = store => store.get("SELECT MAX(created_at) AS at FROM audit_events WHERE entity_id = 'import' AND type = 'stock.imported' AND json_extract(payload_json, '$.updated') > 0")?.at || "";
+/**
+ * 2.5.8 (S-258-14 = A, ET-64): 2.5.7'den önce iptal edilen / silinen / düzeltilen yanlış alışın fiyatını hâlâ taşıyan kartlar. Yalnız okur; fiyatı yönetici onaylar (routes/stock.mjs price-review).
+ * Devredilmiş dosyada belge son arşivdedir; arşiv okunamazsa doğru fiyat bilinmez, liste boştur. Yanlış alıştan SONRA Excel yüklendiyse ürün atlanır: karttakiyle aynı gelen fiyat izde yazmaz, kartı
+ * Excel de onaylamış olabilir. kept: "olduğu gibi kalsın" denen kartlar { ürün: fiyat }. Dönüş: [{ id, name, card, price, opening }] (opening: yeni yılın açılışı da yanlış fiyatla yazılmış).
+ */
+export function staleCardPrices(store, archives = [], kept = {}) {
+  const context = contextOf(store);
+  const { K } = context.cut;
+  const fallen = fallenOf(store);
+  let imported = lastImportAt(store);
+  let archive = null;
+  if (K) {
+    const file = archives.find(entry => entry.cutoff === K)?.file;
+    archive = file ? withArchiveDb(file, db => {
+      const known = devirPricesOf(db).K === K; // 2.5.7 ve sonrasının devri doğru fiyatı yeni yıla da yazmıştır
+      return { fallen: fallenOf(db), imported: lastImportAt(db), prices: known ? null : Object.fromEntries(correctedPricesAt(db, K)) };
+    }) : null;
+    if (!archive) return [];
+    for (const [itemId, rows] of archive.fallen) fallen.set(itemId, [...(fallen.get(itemId) || []), ...rows]);
+    if (archive.imported > imported) imported = archive.imported;
+    if (archive.prices) context.cut = { ...context.cut, prices: { ...archive.prices, ...context.cut.prices } };
+  }
+  const out = [];
+  for (const [id, rows] of fallen) {
+    const item = store.get("SELECT name, unit_price AS card FROM stock_items WHERE id = ? AND deleted_at IS NULL", id);
+    const same = item && !(id in kept && samePrice(kept[id], item.card)) ? rows.filter(row => samePrice(row.price, item.card)) : [];
+    if (!same.length || same.some(row => row.at < imported)) continue;
+    const written = writtenPrice(store, id, context, { fallen: rows });
+    if (!written || samePrice(written.price, item.card)) continue;
+    const opening = Boolean(archive?.prices) && Boolean(store.get("SELECT 1 AS found FROM stock_moves WHERE item_id = ? AND devir_run <> '' AND ABS(unit_price - ?) < 0.00005", id, item.card));
+    out.push({ id, name: item.name, card: price4(item.card), price: written.price, opening });
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name, "tr"));
 }
 
 // K gününden sonraki ilk an (yerel gece yarısı), izlerin saat biçiminde.
@@ -380,11 +427,15 @@ export function lockPricesOf(store, K) {
   const out = cutPricesOf(store, K);
   if (!has(store, "audit_events") || !has(store, "settings")) return out;
   const context = contextOf(store);
-  if (context.cut.K === K) return out;
+  if (context.cut.K === K) {
+    // Devrin yazdığı 0 da fiyattır: fiyatı silinip kilitlenmiş kart arşivde eski girişinin fiyatını almaz (açılışı 0'dır).
+    for (const [itemId, price] of Object.entries(context.cut.prices)) out.set(itemId, price);
+    return out;
+  }
   const since = dayAfterOf(K);
   const manual = all(store, "SELECT entity_id AS itemId, created_at AS at, payload_json AS payload FROM audit_events WHERE created_at >= ? AND type = 'stock.item.updated' ORDER BY rowid", since)
     .map(row => ({ itemId: row.itemId, at: row.at, ...parse(row.payload) }))
-    .filter(row => !samePrice(row.unitPrice, row.previous?.unitPrice))
+    .filter(row => !row.priceReview && !samePrice(row.unitPrice, row.previous?.unitPrice))
     .map(row => ({ itemId: row.itemId, at: row.at, price: price4(row.unitPrice) }));
   const imports = context.history ? context.imports.filter(item => item.at >= since) : [];
   // Yüklemelerin yazdığı fiyat ürün başına yalnız SONUNCUSU: geçmiş sondan geriye, ilk yükleme satırına kadar okunur (süre yükleme sayısıyla büyümez).

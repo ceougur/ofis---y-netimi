@@ -641,7 +641,8 @@ function buildApp(overrides, opening) {
   // Şüpheli Ticari Alacaklar (2.3.0 İz 1; plan §3.11b): cari kartının 128/129 işlemleri; cari servisine (bakiye, Değersiz Alacak satırı) istek anında ulaşır.
   context.doubtful = registerDoubtfulRoutes(router, { ...context, accounts: () => context.accounts, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module });
   context.openingReview = registerOpeningReviewRoutes(router, context); // 2.5.0 Ç5-A: KG-16 "Açılış Olabilir" uçları (routes/opening-review.mjs)
-  context.stock = registerStockRoutes(router, { ...context, offers: () => context.offers, accounts: () => context.accounts, plans: () => context.plans, bankModule: () => context.bankAccounts?.module });
+  context.stock = registerStockRoutes(router, { ...context, offers: () => context.offers, accounts: () => context.accounts, plans: () => context.plans, bankModule: () => context.bankAccounts?.module,
+    archives: () => archiveYearsOf(companies, companyId), canAsk: () => !quietGate && !inMaintenance() });
   // Çek / Senet (v2.0.7): cari ve taksit defterine bağlı; Kasa tahsil/ödeme olaylarını okur.
   context.cheques = registerChequeRoutes(router, { ...context, accounts: () => context.accounts, plans: () => context.plans, bankModule: () => context.bankAccounts?.module });
   // Fatura (v2.0.15): belge birincil kayıt; stok, cari, Kasa (peşin), çek/senet ve taksit (vadeli) aynı işlemde yazılır.
