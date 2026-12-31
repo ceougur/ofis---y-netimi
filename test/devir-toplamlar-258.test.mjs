@@ -105,9 +105,9 @@ const SUPHELI_HUCRELER = {
   TAMAM: { adim: [borcYaz("01.11", 1000), supheli("05.11", 1000), degersiz("10.11", 400), degersiz("15.01", 600)], supheli: ["1000: 0 / 1000 / 0 / 0 Değersiz Yazıldı"] },
   // 2.500 + 500 KDV; 3.000'in 1.000'i geçen yıl silindi: 600'ün payı 100.
   KDV: { adim: [kdvli("01.11", 2500, 20), supheli("05.11", 3000), degersiz("10.11", 1000), kdvMahsup], supheli: ["3000: 0 / 1000 / 0 / 2000 Şüpheli Alacakta"], pay: { 600: 100, 2000: 333.33 } },
-  // 1.000 + 200 KDV'li ve 1.000 KDV'siz fatura; 300 tahsil (KDV'liden), 500 Değersiz (KDV'liden 500, kalan 400) → 600'ün 400'ü KDV'liden (66,67), 200'ü KDV'sizden.
   // 1.200 KDV'li (200) ve 1.000 KDV'siz fatura, 700'ü şüpheliye: Değersiz 200'den sonra kalan 500; pay hesabı 200'ü bir kez ekler.
   KDV3: { adim: [kdvli("01.11", 1000, 0), kdvli("02.11", 1000, 20), supheli("05.11", 1500), degersiz("10.11", 200)], supheli: ["1500: 0 / 200 / 0 / 1300 Şüpheli Alacakta"], pay: {} },
+  // 1.000 + 200 KDV'li ve 1.000 KDV'siz fatura; 300 tahsil (KDV'liden), 500 Değersiz (KDV'liden 500, kalan 400) → 600'ün 400'ü KDV'liden (66,67), 200'ü KDV'sizden.
   KDV2: { adim: [kdvli("01.11", 1000, 20), kdvli("02.11", 1000, 0), supheli("05.11", 2200), tahsilat("06.11", 300), degersiz("10.11", 500)], supheli: ["2200: 300 / 500 / 0 / 1400 Şüpheli Alacakta"], pay: { 600: 66.67, 100: 16.67 } },
 };
 const supheliOku = async (p, C) => {
