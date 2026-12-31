@@ -153,7 +153,7 @@ async function taraf({ now, company = "" }) {
   const satis = (o, x, gun, ek = {}) => ok(x.a, api.post(w(`stock/${T.item}/moves`), { kind: "out", qty: String(x.t / 1000), unitPrice: "10", pay: "account", accountId: o.C, date: gun(x.k), force: true, ...ek }));
   const bos = { cash: [], cheques: [], endorse: [], rest: "open" };
   const belge = async (o, x, gun, { payment = {}, ...ek }) => {
-    const f = await ok(x.a, api.post(w("invoices"), { accountId: o.C, issueDate: gun(x.k), lines: [{ ...(x.s === undefined ? {} : { orderLineId: o.siparis[x.s].line }), itemId: T.item, name: "", qty: x.t / 1000, unitPrice: 10, discountRate: 0, vatRate: 0, withholdingCode: "" }], payment: { ...bos, ...payment }, force: true, cashForce: true, ...ek }));
+    const f = await ok(x.a, api.post(w("invoices"), { accountId: o.C, issueDate: gun(x.k), lines: [{ ...(SIPARISTEN.includes(x.a) ? { orderLineId: o.siparis[x.s].line } : {}), itemId: T.item, name: "", qty: x.t / 1000, unitPrice: 10, discountRate: 0, vatRate: 0, withholdingCode: "" }], payment: { ...bos, ...payment }, force: true, cashForce: true, ...ek }));
     o.belge.push({ a: x.a, id: f.id, line: f.lines[0].id, kart: f.plan?.id || "" });
     return f.id;
   };
@@ -184,7 +184,7 @@ async function taraf({ now, company = "" }) {
       o.siparis.push({ id: d.id, line: d.lines[0].id });
     },
     "siparis-fatura": (o, x, gun) => belge(o, x, gun, { kind: "sale", orderForce: true, payment: x.n ? { rest: "installments", deductAdvance: x.avans, installments: { count: x.n, firstDue: gun(x.ilk), everyMonths: 1 } } : {} }),
-    "siparis-taslak": (o, x, gun) => belge(o, x, gun, { kind: "sale", status: "draft" }),
+    "siparis-taslak": (o, x, gun) => belge(o, x, gun, { kind: "sale", status: "draft", orderForce: true }),
     "siparis-iade": (o, x, gun) => iade(o, x, gun, "sale_return"),
     alis: (o, x, gun) => belge(o, x, gun, { kind: "purchase", number: `A${o.C.slice(-10)}-${o.belge.length}` }),
     iade: (o, x, gun) => iade(o, x, gun, "sale_return"),
@@ -220,7 +220,7 @@ async function taraf({ now, company = "" }) {
     "taksit-sil": ({ plan, id }) => ok("taksit sil", api.del(w(`plans/${plan}/entries/${id}?cashForce=1`))),
     "cek-sil": id => ok("çek sil", api.del(w(`cheques/${id}?cashForce=1`))),
     "cek-geri": id => ok("çek geri al", api.post(w(`cheques/${id}/undo`), { cashForce: true, negativeOk: true })),
-    "geri-yukle": id => ok("geri yükle", api.post(adres("/api/admin/trash/restore"), { id, cashForce: true })),
+    "geri-yukle": id => ok("geri yükle", api.post(adres("/api/admin/trash/restore"), { id, cashForce: true, orderForce: true })),
   };
   T.yap = (o, x, gun) => adimlar[x.a](o, x, gun);
   T.geriAl = (ad, id, o) => geriler[ad](id, o);
