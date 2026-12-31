@@ -1,7 +1,7 @@
 # 2.5.8 / TEKLİF — ekran: teklif ve sipariş pencereleri
 
 Ad: `teklif-ekran` · Dal: `ajan-258-teklif-ekran` · Taban: teklif-sunucu ajanının SÖZLEŞME commit'i (uzakta olduğu görülür). Önce `ORTAK-KOD.md`, `docs/devir/2.5.8-TEKLIF-PLANI.md` (tamamı), `plan-arastirma/teklif/harita-ekran.md`, sonra `docs/devir/2.5.8-DEVAM/teklif-sunucu/SOZLESME.md`.
-Adım 2'de yayımlanır; çalışma dalına ilk dalgayla girmez. `hof-invoices.js`'te aynı anda KART A ve STOK-BANKA çalışıyor: orada yalnız `TABS` çevresi ve "+ Yeni" kaydı değişir.
+2.5.8'in içindedir (S-258-6 = B, tek sürüm); çalışma dalına ana oturum alır. `hof-invoices.js`'te aynı anda KART A ve STOK-BANKA çalışıyor: orada yalnız `TABS` çevresi ve "+ Yeni" kaydı değişir.
 
 ## Yapılacak
 1. **Yer** (S-258-47'nin yanıtına göre; öneri A): Fatura penceresinin üstünde Faturalar · Teklifler · Siparişler; "+ Yeni" menüsünde ve Hızlı Arama'da "Yeni Teklif". Sol menüye kalem EKLENMEZ (menü sırası ve sığması testlerle kilitli).

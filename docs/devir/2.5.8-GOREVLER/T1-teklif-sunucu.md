@@ -1,7 +1,7 @@
 # 2.5.8 / TEKLİF — sunucu: tablolar, uçlar, kabul, çıktı
 
 Ad: `teklif-sunucu` · Dal: `ajan-258-teklif-sunucu` · Taban: ana oturumun verdiği commit (ürün kodu v2.5.7). Önce `ORTAK-KOD.md`, sonra `docs/devir/2.5.8-TEKLIF-PLANI.md` (tamamı), sonra `plan-arastirma/teklif/harita-sunucu.md` ve `harita-baglar.md`.
-Bu paket Adım 2'de yayımlanır, kendi dalında bekler; çalışma dalına ilk dalgayla birlikte GİRMEZ. ORTAK-KOD'un "GÖÇ YOK" maddesinin istisnasıdır: göç 71 burada açılır. DEĞERSİZ paketinin göçü de aynı numaraya eklenecek; göç kaydı buna uygun, yalnız ekleyici ve yinelenebilir yazılır.
+Bu paket 2.5.8'in içindedir (S-258-6 = B, tek sürüm); çalışma dalına kabul edilince ana oturum alır. ORTAK-KOD'un "GÖÇ YOK" maddesinin istisnasıdır: göç 71 burada açılır (72, DEĞERSİZ paketine ayrılmıştır); yalnız ekleyici ve yinelenebilir yazılır.
 
 ## Yapılacak (sıra SABİT, her adım ayrı commit)
 1. **UÇ SÖZLEŞMESİ** (ilk commit, kod değil): `docs/devir/2.5.8-DEVAM/teklif-sunucu/SOZLESME.md` — her ucun adresi, gövdesi, yanıtı, hata kodu ve iletisi; belge nesnesinin alanları. Ekran ajanı bununla başlar; sonradan değişen alan aynı gün buraya yazılır.

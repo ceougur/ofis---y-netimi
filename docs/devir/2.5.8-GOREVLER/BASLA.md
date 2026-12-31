@@ -1,6 +1,6 @@
 # "Başla" denince — ana oturumun adımları
 
-Kullanıcı (30.12.2026, AYNEN): "Ben başla dediğimde ilk kod dalgası ile başlarız." YANIT 31.12.2026 07.47: 45 soru yanıtlandı, S-258-6 = B (tek sürüm), "Teklif ajanlarının ilk dalgasını saat 10 da başlat".
+Kullanıcı (30.12.2026, AYNEN): "Ben başla dediğimde ilk kod dalgası ile başlarız." YANIT 31.12.2026 07.47: 45 soru yanıtlandı, S-258-6 = B (tek sürüm), "Teklif ajanlarının ilk dalgasını saat 10 da başlat" · "Şuan başlatma ajanları 10 da başlat" → bölüm 2 ve 2b birlikte, 31.12.2026 10.00 TSİ.
 
 ## 1. Başlamadan (5 dakika)
 - `cd /home/user/ofis---y-netimi`; ağaç temiz, yerel = uzak; ortam denetimi (yük, bellek, disk ≥ 5 GB).
@@ -25,15 +25,15 @@ Ajanın metni (aynen; `<…>` doldurulur):
 
 Başlattıktan sonra ajanların kaydından model ve efor bir kez okunur.
 
-## 2b. Teklif ajanları (Adım 2; kendi dallarında, ilk dalgayla aynı gün)
+## 2b. Teklif ajanları (aynı anda, 10.00)
 | Ad | Görev metni | Şart |
 |---|---|---|
-| teklif-sunucu | T1-teklif-sunucu.md | S-258-6 yanıtlı ve "Geri kalanını böyle yapacağım" tablosuna itiraz yok ya da işlendi |
+| teklif-sunucu | T1-teklif-sunucu.md | yok (yanıtlandı; "Geri kalanını böyle yapacağım" tablosuna itiraz gelmedi) |
 | teklif-ekran | T1-teklif-ekran.md | sunucunun SÖZLEŞME commit'i uzakta; S-258-47 yanıtlı |
 
-Teklif planını bağımsız göz daha okumadı: teklif-sunucu'dan ÖNCE, ilk dalgayla aynı anda yeni bir `destek-ajan` (efor `high`, yalnız okur) TEKLIF-PLANI ile iki T1 metnini çürütmeye çalışır: hangi günlük işte yanlış sayı çıkar; hangi mevcut yol (fatura düzenleme ve silme, Mahsup Et, stok, e-Belge, yıl sonu devri, yedek, yetki, telefon) plana girmemiş? Koddan gösterdiği eksik plana işlenir, kural isteyen kullanıcıya sorulur; teklif-sunucu ondan sonra başlar.
+Teklif planını bağımsız göz daha okumadı: aynı anda yeni bir `destek-ajan` (efor `high`, yalnız okur) TEKLIF-PLANI ile iki T1 metnini çürütmeye çalışır: hangi günlük işte yanlış sayı çıkar; hangi mevcut yol (fatura düzenleme ve silme, Mahsup Et, stok, e-Belge, yıl sonu devri, yedek, yetki, telefon) plana girmemiş? Koddan gösterdiği eksik plana işlenir; çalışan teklif-sunucu'ya ek kapsam gönderilmez (ders 46), eklenen iş sonraki teklif ajanınındır; kural isteyen kullanıcıya sorulur.
 
-Makine 4 çekirdek: ilk dalganın altı ajanı çalışırken yük 6'yı aşarsa teklif-sunucu ilk paket bitince başlatılır. Fatura bağı, devir ve kâhin ajanlarının görev metni sunucu paketi birleşince yazılır (2.5.8-TEKLIF-PLANI.md bölüm 6).
+Makine 4 çekirdek: saat kullanıcının kararıdır, hepsi 10.00'da başlar; yük ORTAK-KOD'daki "YÜK" kuralıyla ajanlarda, ağır koşularda ana oturumda tutulur. Fatura bağı, devir ve kâhin ajanlarının görev metni sunucu paketi birleşince yazılır (2.5.8-TEKLIF-PLANI.md bölüm 6).
 
 ## 3. Aynı anda ana oturum
 D0-test-duzeni.md (TD-1, Z-3 düzeltmesi, ardından GitHub eylem sürümleri): commit → CI okunur.
