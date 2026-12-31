@@ -1022,7 +1022,8 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         }
         trash.markRestored(entry.id, user);
         audit(user, "stock.move.restored", entry.ref, { itemId: item.id, kind: move.kind, qty: move.qty });
-        if (move.kind === "in" && !move.reason && move.unitPrice > 0 && canUser(user, "stock.manage")) restoreCardPrice(store, item.id, entry.ref, lastTraceAt(store));
+        // Hiç silinmemiş gibi (S-258-26 = A): kimin geri yüklediği fark etmez; giriş karta yazmışsa fiyatı döner (yetkisiz kullanıcının girişi karta zaten yazmamıştır).
+        if (move.kind === "in" && !move.reason && move.unitPrice > 0) restoreCardPrice(store, item.id, entry.ref, lastTraceAt(store));
       },
     });
     k7.prime(result);

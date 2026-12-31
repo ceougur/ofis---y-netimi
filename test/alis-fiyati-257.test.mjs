@@ -378,6 +378,28 @@ describe("Aralık'ta silinip Ocak'ta Silinenler'den geri yüklenen giriş hiç s
     });
   }
 
+  it("Stok Yönetimi yetkisi olmayan kullanıcı geri yükleyince de kart 150, açılış 3.150; onun karta yazmamış girişi geri gelince kart 100 kalır", async () => {
+    const o = await ac({ sirket: true });
+    const kim = await o.yetkisiz();
+    const hali = halilar(o);
+    o.gun(ARALIK);
+    const { u, g } = await kur(o, hali);
+    const kendi = (await hali()).u;
+    const giris = await o.giris(kendi, 150, ARALIK, { kim });
+    assert.equal(await o.kart(kendi), 100, "yetkisiz kullanıcının girişi karta yazmaz");
+    await o.girisSil(kendi, giris);
+    o.gun("2027-01-04");
+    await o.geriYukle(g, kim);
+    await o.geriYukle(giris);
+    assert.deepEqual([await o.kart(u), await o.kart(kendi)], [150, 100]);
+    o.gun("2027-01-08");
+    await o.devret();
+    const tutar = acilis(o);
+    assert.deepEqual([tutar.get(u), tutar.get(kendi)], [3150, 2100]);
+    assert.deepEqual([await arsivDegeri(o, u), await arsivDegeri(o, kendi)], [3150, 2100], "arşiv");
+    await o.kapat();
+  });
+
   it("kilitli yıl değişmez: kilitten sonra geri yüklenemez, saklanan fiyat aynı kalır; kilit açılıp yeniden konunca 150", async () => {
     const o = await ac({ sirket: true });
     const hali = halilar(o);

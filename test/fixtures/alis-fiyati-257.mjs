@@ -31,6 +31,14 @@ export async function ofis({ gun = "2026-12-05", sirket = false, surum = "", onc
   return Object.assign(o, {
     kok, co, api, srv, ortak,
     gun: iso => (t = Date.parse(`${iso}T09:00:00+03:00`)),
+    /** Kayıt silip geri yükleyebilen ama Stok Yönetimi yetkisi olmayan kullanıcı. */
+    yetkisiz: async () => {
+      const istemci = apiOf(await createUser(srv, api.client, { username: "yetkisiz", role: "avukat" }));
+      const { id } = (await must("kullanıcılar", api.get("/api/admin/users"))).find(row => row.username === "yetkisiz");
+      if (co) await must("şirket erişimi", api.put(`/api/companies/access/${id}`, { companies: [co] }));
+      assert.equal((await api.client.patch(`/api/admin/users/${id}`, { grants: { add: [], remove: ["stock.manage"] } })).status, 200);
+      return istemci;
+    },
     depocu: async () => {
       const eski = async () => {
         await must("depocu", api.post("/api/admin/users", { username: "depocu", name: "depocu", role: "personel", password: "Personel-2026!", mustChangePassword: false }));
@@ -85,11 +93,11 @@ function islemler(ortak, adres, tik) {
       tik();
       await must("girişi sil", api.del(w(`stock/${urun}/moves/${id}?force=1&cashForce=1`)));
     },
-    /** id: hareketin kimliği (yoksa en son silinen). */
-    geriYukle: async (id = "") => {
+    /** id: hareketin kimliği (yoksa en son silinen); kim: geri yükleyen. */
+    geriYukle: async (id = "", kim = api) => {
       tik();
       const [item] = (await must("Silinenler", api.get(adres("/api/admin/trash")))).filter(row => row.kind === "stock-move" && (!id || row.ref === id));
-      await must("geri yükle", api.post(adres("/api/admin/trash/restore"), { id: item.id, force: true }));
+      await must("geri yükle", kim.post(adres("/api/admin/trash/restore"), { id: item.id, force: true }));
     },
     elle: (urun, unitPrice) => yaz("kartı düzelt", "put", `stock/${urun}`, { unitPrice: sayi(unitPrice) }),
     kartYaz: (urun, body) => yaz("kartı düzelt", "put", `stock/${urun}`, body),
