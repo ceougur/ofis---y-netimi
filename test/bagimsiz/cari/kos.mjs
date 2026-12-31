@@ -611,7 +611,22 @@ async function kos(senaryo) {
           // tedarikçiye de olsa yükümlülük) kind "out", reason yok. Mal kartı ilk kullanımda açılır.
           if (!ids.mal) ids.mal = (await api("POST", "/api/workspace/stock", { kind: "goods", code: `KAHIN-MAL${ids.malSilinen ? `-${ids.malSilinen + 1}` : ""}`, name: "Kâhin Malı", unit: "Adet", openingQty: "100000", salePrice: "100" })).data?.id;
           const neden = { stok_iade: { kind: "in", reason: "return" }, alis_iade: { kind: "out", reason: "preturn" }, stok_satis_hesap: { kind: "out" } }[a.islem];
-          durum(a, await api("POST", `/api/workspace/stock/${ids.mal}/moves`, { ...neden, qty: "1", unitPrice: tlMetin(kurusOf(a.tutar)), pay: "account", accountId: ids.cari[a.cari], date: t }));
+          const r = await api("POST", `/api/workspace/stock/${ids.mal}/moves`, { ...neden, qty: "1", unitPrice: tlMetin(kurusOf(a.tutar)), pay: "account", accountId: ids.cari[a.cari], date: t });
+          durum(a, r);
+          (ids.stokHareketi ||= {})[a.id] = r.data?.moveId;
+          break;
+        }
+        case "stok_iade_sil": {
+          // 2.5.8 bakım 55 eşlemesi (§67): faturasız iadenin satırı ürünün hareketlerinden silinir — DELETE /api/workspace/stock/:id/moves/:moveId
+          const moveId = ids.stokHareketi?.[a.iade];
+          if (!moveId) hatalar.push(`${a.id}: ${a.iade} adımının stok hareketi bilinmiyor`);
+          durum(a, await api("DELETE", `/api/workspace/stock/${ids.mal}/moves/${moveId}?cashForce=1&force=1`));
+          break;
+        }
+        case "stok_iade_geri_yukle": {
+          const moveId = ids.stokHareketi?.[a.iade];
+          const kalem = await copBul("stock-move", moveId);
+          durum(a, await api("POST", "/api/admin/trash/restore", { id: kalem?.id || `stock-move:${moveId}`, cashForce: true, force: true }));
           break;
         }
         case "stok_satis_taksit": {
@@ -778,8 +793,10 @@ async function kos(senaryo) {
           // coversBalance: true} (test çağrı satırları); kart kimliği yanıttan
           const ad = senaryo.adimlar.find(x => x.islem === "cari_ac" && x.ad === a.cari)?.isim;
           // 2.4.9 (C1.5 S2 A): tutarı sıfır kart — "Taksit kurulmadı" (gövde yalnız toplam; taksit bölümü yok — yoklama 2)
+          // 2.5.8 bakım 55 eşlemesi (§67 'SÜRÜCÜ İÇİN'): `taksitler` — kart `tutar` kadar açılır, taksitler vadesi ve tutarıyla tek tek eklenir ("+ Taksit"); toplamları azsa kalan bölünmemiştir.
           // 2.5.8 bakım 54 eşlemesi (KARARLAR.md §66 'SÜRÜCÜ İÇİN'): `taksitli` — kart `tutar` kadar açılır, yalnız bu kadarı taksitlere bölünür ("0" = hiç). Taksit Planı'nda "Elle" + kartta "+ Taksit".
-          const bolunen = "taksitli" in a ? kurusOf(a.taksitli) : null;
+          const elle = a.taksitler || null;
+          const bolunen = elle ? elle.reduce((q, [, tutar]) => q + kurusOf(tutar), 0) : "taksitli" in a ? kurusOf(a.taksitli) : null;
           const r = bolunen !== null
             ? await api("POST", "/api/workspace/plans", { name: ad, registeredOn: t, total: tlMetin(kurusOf(a.tutar)), accountId: ids.cari[a.cari], mode: "manual", coversBalance: a.mevcut !== false })
             : kurusOf(a.tutar) === 0
@@ -788,7 +805,12 @@ async function kos(senaryo) {
               accountId: ids.cari[a.cari], mode: "auto", count: String(a.taksit || 1), firstDue: a.ilkVade, coversBalance: a.mevcut !== false });
           durum(a, r);
           ids.kart[a.ad] = { id: r.data?.id ?? r.data?.plan?.id, cari: a.cari };
-          if (bolunen && r.status === 200) {
+          if (elle && r.status === 200) {
+            for (const [vade, tutar] of elle) {
+              const tr = await api("POST", `/api/workspace/plans/${ids.kart[a.ad].id}/items`, { dueDate: vade, amount: tlMetin(kurusOf(tutar)) });
+              if (tr.status !== 200) hatalar.push(`${a.id}: ${vade} taksiti eklenemedi (${tr.status} ${tr.data?.error || ""})`);
+            }
+          } else if (bolunen && r.status === 200) {
             const adet = a.taksit || 1;
             if (bolunen % adet) hatalar.push(`${a.id}: ${a.taksitli} ${adet} taksite eşit bölünmüyor`);
             for (let i = 0; i < adet; i++) {
