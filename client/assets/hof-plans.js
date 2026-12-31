@@ -1502,7 +1502,7 @@
       if (!plan?.caseKey) return;
       if (foreignCase(plan)) return HOF.toast("Bu kart başka bir sayfadaki kayda bağlı; o sayfaya geçince açılır.", { type: "info" });
       modal.close();
-      return HOF.revealRecord?.(plan.caseKey);
+      return HOF.revealRecord?.(plan.caseKey, { title: plan.caseTitle || "" });
     }
     if (act === "account") {
       event.preventDefault();

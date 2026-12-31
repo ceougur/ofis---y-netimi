@@ -849,7 +849,7 @@
       { name: "district", label: "İlçe", maxlength: 80, value: a.district || "" },
       { name: "city", label: "İl", maxlength: 80, value: a.city || "" },
       { name: "postalCode", label: "Posta Kodu", maxlength: 10, value: a.postalCode || "" },
-      { name: "country", label: "Ülke", maxlength: 80, value: a.country || "Türkiye" },
+      { name: "country", label: "Ülke", maxlength: 80, value: a.id ? a.country || "" : a.country || "Türkiye" },
       { name: "mersisNo", label: "MERSİS No", maxlength: 16, inputmode: "numeric", value: a.mersisNo || "" },
       { name: "tradeRegistry", label: "Ticaret Sicil No", maxlength: 40, value: a.tradeRegistry || "" },
       { name: "website", label: "Web Sitesi", maxlength: 200, value: a.website || "" },
@@ -2450,7 +2450,7 @@
     if (act === "reveal") {
       event.preventDefault();
       modal.close();
-      return HOF.revealRecord?.(account.caseKey);
+      return HOF.revealRecord?.(account.caseKey, { title: account.caseTitle || "" });
     }
     if (act === "edit") return editAccount(account);
     if (act === "doubtfulTake" || button.dataset.dbtAct || button.dataset.dbtProvDel || button.dataset.dbtWoDel) return onDoubtfulClick(button, account);

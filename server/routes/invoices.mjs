@@ -2042,7 +2042,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (override && typeof override === "object" && (!account.taxNo || account.taxNo === ANONYMOUS_TCKN)) {
       for (const key of ["name", "taxNo", "address", "district", "city", "phone", "email"]) {
         const value = limited(override[key], key === "address" ? 500 : 200, "Alıcı");
-        if (value) party[key] = key === "taxNo" ? value.replace(/\s+/g, "") : value;
+        if (value) (party.own ||= {})[key] = party[key] = key === "taxNo" ? value.replace(/\s+/g, "") : value;
       }
       if (party.taxNo) {
         const id = classifyTaxId(party.taxNo, { allowAnonymous: true });
@@ -2137,7 +2137,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     };
     const vatPeriod = vatPeriodOf(kind, date, body.vatPeriod ?? existing?.vatPeriod);
     // 2.5.4: belgedeki alıcı bilgisi yalnız AYNI caride korunur. Carisi değiştirilen belgede eskisi öbür carinin adını ve kimliğini taşıyordu (yeni carinin vergi no'su yoksa).
-    const party = partySnapshot(account, body.buyer || (existing && existing.accountId === account?.id ? parseJson(existing.partyJson, null) : null));
+    // Belgeye ayrıca yazılmış alıcı (own) korunur, iadeye de geçer; öbür bilgiler cari kartının bugünkü hâlidir.
+    const ownBuyer = row => (row && row.accountId === account?.id ? parseJson(row.partyJson, null)?.own : null);
+    const party = partySnapshot(account, body.buyer || ownBuyer(existing) || ownBuyer(original));
     const number = !meta.own ? limited(body.number ?? existing?.number ?? "", 40, "Fatura No").toLocaleUpperCase("tr-TR") : "";
     return {
       kind,
