@@ -22,7 +22,7 @@ try {
 }
 const bekleyenler = createBekleyenler(storage);
 
-/** app.js bağlar: { state, path, safe, money, toast, detail, refreshRow, loggedOut, serverState }. */
+/** app.js bağlar: { state, path, safe, money, toast, detail, refreshRows, loggedOut, serverState }. */
 export function initYazma(context) {
   ctx = context;
   renderPending();
@@ -223,9 +223,12 @@ async function openForm(action, target) {
 }
 
 // ---------- Gönderim, sonuç, sorular ----------
+// 2.5.8 iş 18/3: listedeki satırın bakiyesi / miktarı eskidi (gönderirken de: yanıt hiç gelmeyebilir). Kartı yeniden okununca app.js işareti kaldırır.
+const touch = record => ctx.state.touched?.set(record.accountId, {});
 /** İsteği gönderir. Dönüş: { kind: ok | question | error | uncertain | session, … }. Belirsiz istek gönderimden ÖNCE bekleyenlere yazılır. */
 async function transmit(record) {
   bekleyenler.add(record);
+  touch(record);
   let res;
   try {
     res = await fetch(`${API}${record.url}${record.url.includes("?") ? "&" : "?"}company=${encodeURIComponent(record.company)}`, {
@@ -266,14 +269,15 @@ async function transmit(record) {
 }
 function handle(result, record, ui) {
   const { safe, toast } = ctx;
-  // 2.5.8 iş 18/3: listeye dönünce satırın bakiyesi / miktarı yeniden okunur (kart bu kayıttan sonra okunursa app.js siler).
-  if (result.kind === "ok" || result.kind === "uncertain") ctx.state.touched = record.accountId;
+  if (result.kind === "ok" || result.kind === "uncertain") {
+    touch(record);
+    ctx.refreshRows?.();
+  }
   if (result.kind === "ok") {
     const d = result.data || {};
     ui.close?.();
     toast(d.replayed ? "Bu işlem zaten kaydedilmişti; yeni kayıt açılmadı." : `${record.noun || "Kayıt"} kaydedildi${d.receiptNo ? ` (Makbuz No ${d.receiptNo})` : ""}.`);
     if (ctx.state.selected?.id === record.accountId) ctx.detail(record.kind, record.accountId);
-    else ctx.refreshRow?.(record.accountId);
     return;
   }
   if (result.kind === "session") {
