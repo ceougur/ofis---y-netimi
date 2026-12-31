@@ -1,0 +1,5 @@
+- Yurt dışı numarada tire hem ek ("- 12") hem numaranın kendi ayracı ("+7 912 345-67-89") olabilir. Tireden önceki rakamlar ülkesinin olağan numara boyundaysa sonrası ektir, kısaysa numaranın son parçasıdır.
+- Kabulde miktar boşsa kaydedilmez; kalem siparişe girmeyecekse kullanıcı 0 yazar.
+- Enter, önceki harflerin listesinden ürün seçmez: yazılan adla bire bir tutan tek ürün varsa o gelir, yoksa yeni liste açılır.
+- Carisi silinmiş teklifte yalnız Yetkili değişirse cari bağı durur; alıcının başka bir bilgisi elle değişirse bağ kalkar. Adres, ilçe ya da il değişirse formda görünmeyen posta kodu ve ülke silinir.
+- Bekleyen teklifi ya da açık siparişi olan cari silinmez; süresi dolmuş ve reddedilmiş teklif engel değildir.

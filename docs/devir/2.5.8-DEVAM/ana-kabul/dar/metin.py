@@ -37,6 +37,17 @@ PAKETLER = {
     "teklif-sunucu": ("Teklif ve sipariş, sunucu", [44, 45, 46, 47, 52], [],
                       ["Teklif ve sipariş hiçbir para, stok, defter, KDV kaydı YAZMAZ (kullanıcının ilkesi: cariye borç yazmaz, para kaydı oluşturmaz).", "S-258-3 (AYNEN): \"teklif kabul edilirse cari oluşturulsun. cari de olan kişiye zaten teklif verilebilsin\" · \"teklifte tabela adı da olsun\" · \"Kendi tabelamız\"."],
                       "kayıttan önce ve sonra bütün dosyayı karşılaştırın · iki kişi aynı anda kabul · istek yinelenmesi · numara sırası ve yıl · silme ve geri yükleme · Şirket Verisini Sıfırla · yedek, eski yedek, yıl sonu devri, Devri Yenile · yetki ve lisansı bitmiş ofis · fatura, fiş ve makbuz çıktısı bayt bayt aynı mı · başka caride kayıtlı bilgiyi yetkisiz kişiye gösterme"),
+    "duzeltme-1": ("Bulgu düzeltmeleri 1: yurt dışı numaranın eki, Devri Geri Al sayımı, kabulde cari önerisi, teklif ekranı", [22, 47, 52], [],
+                   ["Aşağıdaki hatalar düzeltildi. Her biri için iki soru: düzeltme gerçekten tam mı, yanında başka bir şeyi bozdu mu?",
+                    "HATA 1 (WhatsApp, üç okuyucu: sunucu, Belge Paylaş kutusu, cari kartı): yurt dışı numaranın sonundaki ek \" - 12\", \"( 2 )\", üç haneli ek ve \"+(47) …\" yazımında numaraya katılıyordu. Beklenen: S-258-22 = A; Türk numaralarının okunuşu hiç değişmez.",
+                    "HATA 2 (Devri Geri Al): 2.5.7 ile yapılmış devirden sonra yazılan teklif ve siparişler, geri almadan önce gösterilen \"devirden sonra girilen kayıt\" sayısında yoktu; kullanıcı \"kayıt yok\" görüp belgelerini kaybederdi. Beklenen: eklenen, değişen ve silinen kayıtlar bugünkü kurallarla, teklif ve sipariş dahil sayılır; hiçbir kayıt iki kez sayılmaz.",
+                    "HATA 3 (teklifin kabulü): \"Bu Müşteri Kayıtlı Olabilir\" önerisi, telefonu cari kartında başka biçimde yazılmış müşteriyi bulmuyordu. Beklenen: aynı numara hangi biçimde yazılırsa yazılsın önerilir; başka numara önerilmez.",
+                    "HATA 4 (teklif ve sipariş formu): ürün adı hızlı yazılıp Enter'a basılınca önceki harflerin listesindeki ilk ürün satıra geliyordu. HATA 5: Stok Kodu / barkod + Enter'ın yanıtı beklenirken yazılan miktarın rakamları karışıyordu. Beklenen: satırdaki ürün, fiyat ve miktar kullanıcının yazdığıdır.",
+                    "HATA 6 (form ve kabul penceresi, sunucu): 31.11.2026 gibi olmayan gün sessizce bugüne, Süresiz'e ya da boşa dönüyordu. HATA 7 (kabul): listeden seçilmemiş cari adı sessizce yeni cari açıyordu. HATA 8 (kabul): miktarı boş kalan kalem siparişten sessizce düşüyordu. Beklenen: hepsinde kaydetmez, ne yapılacağını söyler.",
+                    "HATA 9: carisi silinmiş teklif dokunulmadan kaydedilince posta kodu, ülke ve cari bağı siliniyordu. Beklenen: dokunulmadan kaydet hiçbir bilgiyi değiştirmez. HATA 10: süresi dolmuş teklif cari silmeyi engelliyordu; engel yalnız bekleyen teklif ve açık siparişte olmalı.",
+                    "HATA 11: dolu form açıkken Hızlı Arama'dan başka belgeye geçilince yazılanlar sorulmadan siliniyordu. HATA 12: 1024 genişlikte KDV \"%10\" yerine \"%1\" gibi okunuyordu.",
+                    "\"Faturaya Dönüştür\", \"Kaydet ve Hemen Faturala\" ve faturadaki kapora kutusu sonraki pakettedir; eksik olmaları bulgu değildir."],
+                   "numara: ülke kodlu ve kodsuz, 7–15 haneli, ayraçlı (boşluk, tire, nokta, eğik çizgi, parantez), bir hücrede iki numara, \"dahili 12\", İtalya'nın sıfırı, İskandinav ve Körfez numaraları; kısa numaranın son öbeği kesilmemeli; üç okuyucu her örnekte aynı sonucu vermeli · numarası düzelen kişide kime kaç kez ilkesi (daha önce giden ileti, işteki sıra) · sayım: 2.5.5, 2.5.6, 2.5.7 ve bu sürümle devredilmiş dosya; belge devirden önce yazılıp sonra silinmiş ya da değişmiş; numarası arşivle ortak satırlar · aday önerisi: aynı numaralı iki cari, sabit hat, yurt dışı, numarası eksik cari, cari yetkisi olmayan kişi, binlerce caride süre · form: insan hızı, Tab, fare, Enter; aynı adlı iki ürün; ürün bağlıyken adını değiştirme; yavaş ve sırası değişen yanıt; Kaydet'e yanıt beklenirken basma · tarih kutusu: yarım yazılan gün, silinen gün, 29 Şubat, Geçerlilik boş (Süresiz) kalabilmeli · her tür kayıt dolu formla açılıp dokunulmadan kaydedilince hiçbir bilgi değişmemeli (cariye bağlı, elle yazılan, carisi silinmiş, siparişi silinmiş, reddedilmiş, dövizli) · başka kişinin bu arada değiştirdiği belge · sunucuya doğrudan boş, null ya da eksik alan gönderilmesi"),
 }
 
 
@@ -70,8 +81,9 @@ def main():
     baslik, sorular, isler, ek_isler, bak = PAKETLER[paket]
     metin = SORULAR.read_text(encoding="utf8")
     bolum = [f"# DAR KONTROL — {paket}: {baslik}", "", "Önce `ORTAK.md` (aynı klasör) okunur ve uygulanır.", "",
-             f"- YENİ ağaç: `{yeni}` ({uc[:9]})", f"- ESKİ ağaç: `{eski}` (2.5.7)",
+             f"- YENİ ağaç: `{yeni}` ({uc[:9]})", f"- ESKİ ağaç: `{eski}` ({'düzeltmeden önceki hâl, ' + taban[:9] if paket.startswith('duzeltme') else '2.5.7'})",
              f"- FARK: `git -C {yeni} diff {taban} {uc} -- server client bulut test package.json`",
+             *(["- 2.5.7 ağacı (müşterideki sürüm; \"ikisinde de\" ayrımı için): `" + sys.argv[6] + "`"] if len(sys.argv) > 6 else []),
              "- BAKILACAK YERLER (yön verir, sınırlamaz): " + bak, ""]
     if isler:
         bolum += ["Tablolarda köşeli ayraçtaki iş numarasını ana oturum ekledi. \"başka pakette\" yazan satırın yapılmamış olması bulgu değildir.", ""]
