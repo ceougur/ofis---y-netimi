@@ -408,8 +408,7 @@ try {
     await admin.fill(`${top} input[name="name"]`, "Çay");
     await admin.selectOption(`${top} select[name="unit"]`, "Kg");
     await admin.fill(`${top} input[name="unitPrice"]`, "100");
-    // Düğme insan gibi kısa süre basılı tutulur (ders 12): Safari'de 0 ms'lik basışta kutudan çıkış düğmenin yazısını yeniler ve basış boşa gider; 10 ms ve üstünde gitmez (gerçek Safari 27.2, 31.12.2026).
-    await admin.click(`${top} button[type="submit"]`, { delay: 30 });
+    await admin.click(`${top} button[type="submit"]`);
     await admin.waitForTimeout(1000);
     const items = (await call(admin, "/api/workspace/stock")).data.items;
     ok(items.find(item => item.name === "Çay")?.unit === "Kg" && items.find(item => item.name === "Motor Yağı")?.unit === "Lt", "m5: ürünler Kg ve Lt olarak kaydedildi");
