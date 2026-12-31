@@ -1,0 +1,12 @@
+{"ad": "e06-parca-fatura",
+ "aciklama": "Parça fatura; binde birlik kalan siparişi Tamamlandı yapmaz; sınır miktarı",
+ "kural": ["K3.1", "K4.1", "K3.9"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S1", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}]},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "60"}], "toplam": "7200.00", "bekle": {"siparis": {"S1": {"durum": "Kısmen Faturalandı", "1": ["100", "60", "0", "40"]}}, "sipariste": {"A": "40"}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-03", "ad": "F2", "siparis": "S1", "tarih": "2026-10-03", "satirlar": [{"satir": "1", "miktar": "39.999"}], "toplam": "4799.88", "bekle": {"siparis": {"S1": {"durum": "Kısmen Faturalandı", "1": ["100", "99.999", "0", "0.001"]}}, "sipariste": {"A": "0.001"}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-04", "ad": "F3", "siparis": "S1", "tarih": "2026-10-04", "satirlar": [{"satir": "1", "miktar": "0.002"}], "toplam": "0.24", "bekle": {"sonuc": "red", "neden": "fazla_onayi", "siparis": {"S1": {"1": ["100", "99.999", "0", "0.001"]}}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-04", "ad": "F3", "siparis": "S1", "tarih": "2026-10-04", "satirlar": [{"satir": "1", "miktar": "0.001"}], "toplam": "0.12", "bekle": {"siparis": {"S1": {"durum": "Tamamlandı", "1": ["100", "100", "0", "0"]}}, "sipariste": {"A": "0"}, "cari": {"M1": "12000"}}},
+  {"olay": "kalani_kapat", "bugun": "2026-10-05", "siparis": "S1", "bekle": {"sonuc": "red", "neden": "durum_uygun_degil", "siparis": {"S1": {"durum": "Tamamlandı"}}}}
+ ]}
