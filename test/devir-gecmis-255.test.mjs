@@ -354,7 +354,7 @@ describe(`2.5.5 para-1 — ${ESKI} ile devredilmiş dosya`, { skip: tagsAvailabl
     }
     return sonuc;
   }
-  it("(P27, P28) listeler o sürümdekiyle aynı, yalnız P48 ve P49 düzelir; 120, 128 ve Mutabakat aynı, uyarı yok; Devri Yenile'den sonra hepsi ikizi gibi", { timeout: 600_000 }, async () => {
+  it("(P27, P28) listeler o sürümdekiyle aynı, yalnız P48, P49 ve P16'nın kart sınırı düzelir; 120, 128 ve Mutabakat aynı, uyarı yok; Devri Yenile'den sonra hepsi ikizi gibi", { timeout: 600_000 }, async () => {
     const r = await eskiDosya(ESKI_DOSYA, { sonra: async ({ side, company, oku, O }) => {
       const once = iadeKaydi(liveOf(side, company), O.P16.C);
       const son = await bitir(side.api, await yenileBaslat(side.api, company));
@@ -365,8 +365,14 @@ describe(`2.5.5 para-1 — ${ESKI} ile devredilmiş dosya`, { skip: tagsAvailabl
     const gecikmis = (kaynak, no) => kaynak.gorunum[no].gecikmis / 100;
     assert.deepEqual([gecikmis(r.once, "P48"), gecikmis(r.once, "P49"), ozet(r.once.gorunum.P01)], [50, 0, "0 · 0,300,300"], "ön koşul: eski sürümde yanlış");
     for (const no of Object.keys(ESKI_DOSYA)) {
+      const once = structuredClone(kapanissizGorunum(r.once.gorunum[no]));
+      if (no === "P16") {
+        // 2.5.8 ET-06 (S-258-13 = A): Ocak'ta alınan 300'lük iade, Ocak kilitlenince de kartın tahsilat sınırından düşer; eski sürüm unutuyordu (100 borçlu müşteriden 400 alınırdı).
+        assert.deepEqual(once.kartlar.map(kart => kart.kendi), [[10000, 30000]], "ön koşul: eski sürümde sınır 400");
+        once.kartlar[0].kendi = [0, 10000];
+      }
       if (["P48", "P49"].includes(no)) assert.equal(gecikmis(r.simdi, no), 150, `${no} düzelir`);
-      else assert.deepEqual(kapanissizGorunum(r.simdi.gorunum[no]), kapanissizGorunum(r.once.gorunum[no]), `${no}: ${ESKI}'teki gibi`);
+      else assert.deepEqual(kapanissizGorunum(r.simdi.gorunum[no]), once, `${no}: ${ESKI}'teki gibi`);
       for (const row of r.simdi.gorunum[no]["taksit-kartlari"]) assert.equal(...kartSatiriTutar(row), `${no}: Toplam = Ödenen + kapanışlar + Kalan`);
       assert.equal(r.simdi.gorunum[no].bakiye, r.once.gorunum[no].bakiye, `${no}: bakiye`);
     }
