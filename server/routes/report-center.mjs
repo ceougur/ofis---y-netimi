@@ -2331,10 +2331,11 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
               return { positions, startMinor, payableMinor, carryOutMinor, pending, mismatches, staleBefore, deferred, chain: view.mode === "chain" };
             })()
           : null;
+        // 2.5.8 a4 (S-258-16 = A): iptal satırının belge sayısı eksi — iptal edilen fatura TOPLAM'da belge sayılmaz (tutarları zaten eksi).
         const docRows = list.map(row =>
           row.kind === "bad-debt"
             ? [monthLabel(row.month), KIND[row.kind], "", String(row.count), "", money(roundMoney(row.minor / 100)), ""]
-            : [monthLabel(row.month), KIND[row.kind] || row.kind, `%${row.rate}`, String(row.count), money(roundMoney(row.net)), money(roundMoney(row.vat)), money(roundMoney(row.withheld))],
+            : [monthLabel(row.month), KIND[row.kind] || row.kind, `%${row.rate}`, String(row.kind.startsWith("x-") ? -row.count : row.count), money(roundMoney(row.net)), money(roundMoney(row.vat)), money(roundMoney(row.withheld))],
         );
         const lira = minor => money(roundMoney(minor / 100));
         const vatLine = (month, label, minor) => [month, label, "", "", "", lira(minor), ""];

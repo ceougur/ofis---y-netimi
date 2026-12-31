@@ -256,7 +256,7 @@ export function registerCompanyRoutes(router, { store, auth, audit, companies, a
     const sum = key => (rows.some(row => row[key] !== null) ? roundMoney(rows.reduce((total, row) => total + (Number(row[key]) || 0), 0)) : null);
     // POS sütunları yalnız seçilen şirketlerden birinde POS tanımlıysa (ANLIK DURUM'daki POS kutusu gibi) ve banka sütunlarını gören kullanıcıya.
     const posShown = showBank && rows.some(row => row.posDefined);
-    const headers = ["Şirket", "Nakit Kasa", K10_LABELS.realBank, ...(posShown ? [K10_LABELS.posPending, K10_LABELS.posBlocked] : []), K10_LABELS.debt, K10_LABELS.unassigned, "Cari Alacak", "Cari Borç", "Gecikmiş Borç", "Stok Değeri", "Açık Satış Faturası", "Açık Alış Faturası", "Bu Ay Satış", "Bu Ay Alış"];
+    const headers = ["Şirket", "Nakit Kasa", K10_LABELS.realBank, ...(posShown ? [K10_LABELS.posPending, K10_LABELS.posBlocked] : []), K10_LABELS.debt, K10_LABELS.unassigned, "Toplam Alacak (Çek / Senet Dahil)", "Toplam Borç (Çek / Senet Dahil)", "Gecikmiş Borç", "Stok Değeri", "Açık Satış Faturası", "Açık Alış Faturası", "Bu Ay Satış", "Bu Ay Alış"];
     const keys = ["cash", "realBank", ...(posShown ? ["posNet", "posBlocked"] : []), "bankDebt", "bankUnassigned", "receivable", "payable", "overdue", "stock", "invoiceOpenSale", "invoiceOpenPurchase", "monthSale", "monthPurchase"];
     const table = rows.map(row => [`${row.code} · ${row.name}`, ...keys.map(key => row[key])]);
     const totals = ["TOPLAM", ...keys.map(sum)];
@@ -279,7 +279,7 @@ export function registerCompanyRoutes(router, { store, auth, audit, companies, a
       headers: report.headers,
       types: ["text", ...report.keys.map(() => "money")],
       rows: [...report.table.map(row => row.map((cell, index) => (index ? moneyCell(cell) : cell))), report.totals.map((cell, index) => (index ? moneyCell(cell) : cell))],
-      summary: [["Şirket", String(report.rows.length)], ["Toplam Nakit Kasa", tl(report.totals[1])], ...(report.bankVisible ? [[`Toplam ${K10_LABELS.realBank}`, tl(report.totals[2])]] : []), ["Toplam Cari Alacak", tl(report.totals[report.keys.indexOf("receivable") + 1])], ["Toplam Cari Borç", tl(report.totals[report.keys.indexOf("payable") + 1])]],
+      summary: [["Şirket", String(report.rows.length)], ["Toplam Nakit Kasa", tl(report.totals[1])], ...(report.bankVisible ? [[`Toplam ${K10_LABELS.realBank}`, tl(report.totals[2])]] : []), ["Toplam Alacak (Çek / Senet Dahil)", tl(report.totals[report.keys.indexOf("receivable") + 1])], ["Toplam Borç (Çek / Senet Dahil)", tl(report.totals[report.keys.indexOf("payable") + 1])]],
       officeName: store.setting("office.name", ""),
       userName: user.display_name || user.username || "",
       brand: config.productName,
