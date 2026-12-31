@@ -679,8 +679,18 @@
   };
   const newKey = () => Math.random().toString(36).slice(2, 10);
   const blankLine = (vat = meta?.settings?.defaults?.vatRate ?? 20) => ({ key: newKey(), itemId: "", name: "", code: "", description: "", serialNo: "", lotNo: "", unit: "Adet", qty: "1", unitPrice: "", discountRate: "", vatRate: String(vat), withholdingCode: "", exemptionCode: "", expenseCode: "", originLineId: "", orderLineId: "", left: null, available: null, itemKind: "", prices: null, more: false, net: null, newItem: false, newSalePrice: "" });
-  const lineFrom = (line, { keepOrigin = false, keepOrder = false } = {}) => ({
+  /** Stok kartının fiyatı, formun fiyat kutusuna yazılacağı biçimde (Fiyatlar KDV Dahil ise KDV'siyle); kartta fiyat yoksa "". */
+  const cardPriceText = (price, vatRate, included) => (price > 0 ? priceText(included ? Math.round(price * (1 + Number(vatRate || 0) / 100) * 100) / 100 : price) : "");
+  // Kayıttan gelen stoklu satır, formda yeni seçilmiş ürünün satırı gibidir: adı ya da kodu değiştirilince yeni ürün bağlanır. Fiyatı bugün de stok kartının fiyatıysa kendiliğinden gelmiş
+  // sayılır, ürün değişince yeni ürününki gelir; değilse elle yazılmıştır, kalır (S-258-67 = A).
+  const pickedFrom = (line, included) => {
+    if (!line.itemId) return {};
+    const price = cardPriceText(line.cardPrice, line.vatRate, included);
+    return { pickedName: line.name || "", pickedCode: line.code || "", autoPrice: price === priceText(line.unitPrice ?? "") ? price : "" };
+  };
+  const lineFrom = (line, { keepOrigin = false, keepOrder = false, included = false } = {}) => ({
     ...blankLine(line.vatRate),
+    ...pickedFrom(line, included),
     itemId: line.itemId || "",
     name: line.name || "",
     code: line.code || "",
@@ -800,7 +810,7 @@
       pricesIncludeVat: source ? Boolean(source.pricesIncludeVat) : d.pricesIncludeVat === true,
       discountRate: source?.discountRate ? amountText(source.discountRate) : "",
       stoppageRate: source && ["smm", "purchase"].includes(kind) ? amountText(source.stoppageRate) : "",
-      lines: source?.lines?.length ? source.lines.map(line => lineFrom(line, { keepOrigin: Boolean(draft), keepOrder })) : [blankLine(d.vatRate)],
+      lines: source?.lines?.length ? source.lines.map(line => lineFrom(line, { keepOrigin: Boolean(draft), keepOrder, included: Boolean(source.pricesIncludeVat) })) : [blankLine(d.vatRate)],
       note: source?.note || "",
       // { id, number, rate? }: satırlardan en az biri siparişe bağlıysa.
       order: keepOrder && source?.order && source.lines.some(line => line.orderLineId) ? source.order : null,
@@ -1527,11 +1537,17 @@
     const price = form.side === "sale" ? item.salePrice : item.unitPrice;
     // 2.5.8 (S-258-67): aynı satırda ürün değişince önceki ürünün kendiliğinden gelen fiyatı kalmaz (stok kartında fiyat yoksa kutu boşalır); elle yazılan ve kayıttan gelen fiyata dokunulmaz.
     if (!line.unitPrice || line.unitPrice === line.autoPrice) {
-      line.autoPrice = price > 0 ? priceText(form.pricesIncludeVat ? Math.round(price * (1 + Number(line.vatRate || 0) / 100) * 100) / 100 : price) : "";
+      line.autoPrice = cardPriceText(price, line.vatRate, form.pricesIncludeVat);
       line.unitPrice = line.autoPrice;
     }
     if (list) list.hidden = true;
     renderLines();
+    // Yanıt beklenirken Birim Fiyat'a geçilmişse odak korunurken kutunun boş metni de korunur; satırın fiyatı kutuda görünsün.
+    const priceBox = lineInput(index, "unitPrice");
+    if (priceBox && priceBox === document.activeElement && priceBox.value !== line.unitPrice) {
+      priceBox.value = line.unitPrice;
+      priceBox.select();
+    }
     loadPrices(index);
     scheduleCalc();
     if (focus) focusQty(index);

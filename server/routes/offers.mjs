@@ -111,8 +111,9 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
     const manage = canUser(user, "offers.manage");
     const party = parseJson(row.partyJson, {});
     const accountAlive = !row.accountId || accounts().exists(row.accountId);
-    const deadItems = new Set(store.all("SELECT s.id FROM stock_items s WHERE s.deleted_at IS NOT NULL AND s.id IN (SELECT item_id FROM trade_doc_lines WHERE doc_id = ?)", row.id).map(item => item.id));
-    let lines = linesOf(row.id).map(({ docId, ...line }) => ({ ...line, itemDeleted: deadItems.has(line.itemId) }));
+    const items = new Map(store.all("SELECT id, sale_price AS price, deleted_at AS deletedAt FROM stock_items WHERE id IN (SELECT item_id FROM trade_doc_lines WHERE doc_id = ?)", row.id).map(item => [item.id, item]));
+    // cardPrice: ürünün bugünkü satış fiyatı — formda ürün değişince kendiliğinden gelmiş fiyat yeni ürününkiyle değişir, elle yazılan kalır (S-258-67).
+    let lines = linesOf(row.id).map(({ docId, ...line }) => ({ ...line, itemDeleted: Boolean(items.get(line.itemId)?.deletedAt), ...(items.has(line.itemId) ? { cardPrice: Number(items.get(line.itemId).price) || 0 } : {}) }));
     const totals = totalsOf(lines, Boolean(row.vatIncluded));
     const isOrder = row.kind === "order";
     const blocks = { edit: "", delete: "", accept: "", invoice: "" };

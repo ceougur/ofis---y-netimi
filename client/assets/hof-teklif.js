@@ -290,11 +290,16 @@
   }
   const newKey = () => Math.random().toString(36).slice(2, 10);
   const blankLine = vat => ({ key: newKey(), id: "", itemId: "", itemName: "", code: "", name: "", description: "", unit: "Adet", qty: "1", unitPrice: "", discountRate: "", vatRate: String(vat ?? meta?.defaults?.vatRate ?? 20), more: false, net: null, stock: null, autoPrice: "", codeMiss: false });
-  const lineFrom = line => ({
+  /** Stok kartının satış fiyatı, formun fiyat kutusuna yazılacağı biçimde; dövizli belgede ve kartta fiyat yoksa "". */
+  const cardPriceText = (price, vatRate, { currency, included }) => (currency === "TRY" && price > 0 ? priceInput(included ? Math.round(price * (100 + Number(vatRate || 0))) / 100 : price) : "");
+  /** included: belgenin fiyatları KDV dahil mi. autoPrice: fiyat bugün de stok kartının fiyatıysa kendiliğinden gelmiş sayılır, ürün değişince yeni ürününki gelir; elle yazılmışsa kalır (S-258-67 = A). */
+  const lineFrom = (line, { currency = "TRY", included = false } = {}) => ({
     ...blankLine(line.vatRate),
     id: line.id || "",
     itemId: line.itemId || "",
     itemName: line.itemId ? line.name : "",
+    itemCode: line.itemId ? line.code || "" : "",
+    autoPrice: line.itemId && cardPriceText(line.cardPrice, line.vatRate, { currency, included }) === priceInput(line.unitPrice) ? priceInput(line.unitPrice) : "",
     code: line.code || "",
     name: line.name || "",
     description: line.description || "",
@@ -336,7 +341,7 @@
       rate: base.currency && base.currency !== "TRY" && Number(base.rate) > 0 ? inputNum(base.rate) : "",
       pricesIncludeVat: source ? Boolean(base.pricesIncludeVat) : Boolean(meta.defaults.pricesIncludeVat),
       discountRate: Number(base.discountRate) ? inputNum(base.discountRate) : "",
-      lines: source?.lines?.length ? source.lines.map(lineFrom) : [blankLine()],
+      lines: source?.lines?.length ? source.lines.map(line => lineFrom(line, { currency: source.currency || "TRY", included: Boolean(source.pricesIncludeVat) })) : [blankLine()],
       allVat: "",
       calc: null,
       calcError: "",
@@ -553,11 +558,7 @@
     }, 180);
   }
   // Stok fiyatı TL ve KDV hariçtir: yalnız TL belgede kendiliğinden yazılır (dövizde TL tutar döviz sanılmasın).
-  const stockPrice = (form, line) => {
-    const price = Number(line.stock?.salePrice) || 0;
-    if (form.currency !== "TRY" || !(price > 0)) return "";
-    return priceInput(form.pricesIncludeVat ? Math.round(price * (100 + Number(line.vatRate || 0))) / 100 : price);
-  };
+  const stockPrice = (form, line) => cardPriceText(Number(line.stock?.salePrice) || 0, line.vatRate, { currency: form.currency, included: form.pricesIncludeVat });
   // Programın yazdığı ve kullanıcının değiştirmediği fiyat, para birimi / KDV Dahil / KDV oranı değişince yeniden yazılır; elle yazılana dokunulmaz.
   function syncAutoPrice(form, line) {
     if (!line.stock || line.unitPrice !== line.autoPrice) return;

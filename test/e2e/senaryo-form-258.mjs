@@ -5,9 +5,11 @@
 //   4. Takvimde olmayan gün (31.11.2026): faturanın dört tarihi. 5. Öbür formlar: + Borç, + Tahsilat, çek, taksit, banka hesabı, POS oranı, dönem kilidi.
 //   6. Dolu faturadan Hızlı Arama ile geçişte soru; Forma Dön yazılanı korur.
 //   7. Çok belgede Seçilenleri PDF / Excel / ZIP: 500 belge açılır; 501'de neden yazar.
+//   10. Kayıttan açılan belge (taslak, Düzenle, teklif): ürünün adı ya da kodu değiştirilip Tab'a basılınca yeni ürün bağlanır, fiyatı gelir; elle yazılmış fiyat kalır.
 //   8. Kalemler (S-258-67), faturada ve teklifte: silinen kaleme yazılan sayı alttaki kalemin kutusunda görünmez; aynı satırda ürün değişince yeni ürünün fiyatı gelir, elle yazılan kalır; adı boş kalem atılmaz.
 // DERS 59 (beklenen ↔ yanlış kod): 1 Kıskaç 60,00 ↔ eski listenin ilk ürünü Kısa Dolap 10.800,00 · 2 miktar 12345 ↔ odağı geri alıp son rakamları yazan 45 / 345 · 4 kayıt yok ↔ vadesiz ya da bugünün
-//   tarihiyle yazan · 7 500 sayfa ↔ ilk 445'ten sonra açılmayan · 8 miktar 1 ↔ 5 · fiyat 9.000,00 ↔ önceki ürünün 50,00'si · 75 ↔ elle yazılanı ezen · iki kalem ↔ 1.000'lik adsız kalemi atan.
+//   tarihiyle yazan · 7 500 sayfa ↔ ilk 445'ten sonra açılmayan · 8 miktar 1 ↔ 5 · fiyat 9.000,00 ↔ önceki ürünün 50,00'si · 75 ↔ elle yazılanı ezen · iki kalem ↔ 1.000'lik adsız kalemi atan ·
+//   10 stok 19999 ↔ ürünü bağlamayıp satırı stoksuz kaydeden (20000) · 9.000,00 ↔ kayıttaki 50,00'yi bırakan · 75,00 ↔ kayıttan gelen her fiyatı değiştiren.
 // Çalıştırma: npm run test:senaryo-form-258
 import { MODAL, UST, W, ortam } from "./gider-255-ortak.mjs";
 
@@ -128,6 +130,16 @@ try {
       await page.waitForFunction(([sel, ad]) => document.querySelector(sel)?.value === ad, [`${F} ${satir(0, "name")}`, "Kısa Dolap"], { timeout: 5000 }).catch(() => null);
     });
     esit([await deger(0, "name"), await deger(0, "qty"), await odak()], ["Kısa Dolap", "12345", "qty"], "barkodun yanıtı miktar yazılırken gelir: rakamlar yerinde");
+    // Yanıt gelmeden Birim Fiyat'a geçildi: gelen fiyat o kutuda da görünür.
+    await yeniFatura();
+    await yavas(URUNLER, async () => {
+      await page.click(`${F} ${satir(0, "code")}`);
+      await page.keyboard.type("8690077");
+      await page.keyboard.press("Enter");
+      await page.click(`${F} ${satir(0, "unitPrice")}`);
+      await page.waitForFunction(([sel, ad]) => document.querySelector(sel)?.value === ad, [`${F} ${satir(0, "name")}`, "Kısa Dolap"], { timeout: 5000 }).catch(() => null);
+    });
+    esit([await deger(0, "unitPrice"), await odak()], ["9.000,00", "unitPrice"], "beklenen fiyat, içinde durulan kutuda görünür");
     // Okuyucu hızı: barkod + Enter, hemen Kaydet. Süren arama beklenir; adsız satır düşmez.
     await yeniFatura();
     await yavas(URUNLER, async () => {
@@ -492,6 +504,58 @@ try {
     await page.fill(`${MODAL} [data-p="name"]`, "Örnek Müşteri");
     await kalemler({ govde: MODAL, hata: `${MODAL} [data-form-error]`, kaydet: "save", sayac: () => sayi("trade_docs"), kayit: () => satirlari("trade_doc_lines", "doc_id") });
     await shot("8-teklif");
+  });
+
+  await adim("10. Kayıttan açılan belgede ürün değişimi", async () => {
+    const urunler = Object.fromEntries(store.all("SELECT code, id FROM stock_items").map(row => [row.code, row.id]));
+    const stok = kod => store.get("SELECT COALESCE(SUM(CASE kind WHEN 'in' THEN qty ELSE -qty END), 0) AS n FROM stock_moves WHERE item_id = ?", urunler[kod]).n;
+    const kiskac = unitPrice => ({ itemId: urunler.KSK, code: "KSK", name: "Kıskaç", unit: "Adet", qty: 1, unitPrice, vatRate: 20 });
+    const fatura = (status, unitPrice) => must("fatura", api.post(`${W}/invoices`, { kind: "sale", scenario: "goods_sale", accountId: ayse, issueDate: "2026-11-05", status, lines: [kiskac(unitPrice)], payment: { cash: [], cheques: [], endorse: [], rest: "open" } }));
+    const satirlari = (tablo, belge, id) => store.all(`SELECT code, name, unit_price AS fiyat, item_id AS urun FROM ${tablo} WHERE ${belge} = ?`, id).map(row => `${row.code}/${row.name}/${row.fiyat}/${Object.keys(urunler).find(kod => urunler[kod] === row.urun) || "bağsız"}`);
+    const degistir = async (govde, alan, metin) => {
+      await page.click(`${govde} ${satir(0, alan)}`);
+      await page.keyboard.press("Control+A");
+      await o.yaz(metin);
+      await page.keyboard.press("Tab");
+      await page.waitForTimeout(900);
+    };
+    const ac = async (id, act) => {
+      await o.kapat();
+      await page.evaluate(belge => void window.HOF.invoices.openDoc(belge), id);
+      await page.click(`${UST} [data-act="${act}"]`);
+      await page.waitForSelector(`${F} ${satir(0, "name")}`);
+    };
+    const taslak = await fatura("draft", 50);
+    await ac(taslak.id, "edit");
+    await degistir(F, "name", "Kısa Dolap");
+    await page.click(`${F} [data-act="save-draft"]`);
+    await page.waitForTimeout(1200);
+    esit(satirlari("invoice_lines", "invoice_id", taslak.id), ["8690077/Kısa Dolap/9000/8690077"], "taslak: ad + Tab");
+
+    const once = [stok("KSK"), stok("8690077")];
+    const kesik = await fatura("issued", 50);
+    esit([stok("KSK"), stok("8690077")], [once[0] - 1, once[1]], "fatura kaydedilince");
+    await ac(kesik.id, "modify");
+    await degistir(F, "code", "8690077");
+    esit(await deger(0, "unitPrice"), "9.000,00", "Düzenle: kod + Tab, yeni ürünün fiyatı");
+    await page.click(`${F} [data-act="issue"]`);
+    await page.click(`${UST} [data-answer="yes"]`);
+    await page.waitForTimeout(1500);
+    esit([satirlari("invoice_lines", "invoice_id", kesik.id), stok("KSK"), stok("8690077")], [["8690077/Kısa Dolap/9000/8690077"], once[0], once[1] - 1], "Düzenle: stok yeni üründen düşer, eskisine döner");
+
+    const elle = await fatura("draft", 75);
+    await ac(elle.id, "edit");
+    await degistir(F, "name", "Kısa Dolap");
+    esit([await deger(0, "code"), await deger(0, "unitPrice")], ["8690077", "75,00"], "elle yazılmış fiyat kalır");
+
+    const teklif = await must("teklif", api.post(`${W}/offers`, { kind: "offer", accountId: ayse, lines: [kiskac(50)] }));
+    await o.kapat();
+    await page.evaluate(id => void window.HOF.offers.open({ id }), teklif.id);
+    await page.click(`${MODAL} [data-act="edit"]`);
+    await degistir(MODAL, "name", "Kısa Dolap");
+    await page.click(`${MODAL} [data-act="save"]`);
+    await page.waitForTimeout(1500);
+    esit(satirlari("trade_doc_lines", "doc_id", teklif.id), ["8690077/Kısa Dolap/9000/8690077"], "teklif: ad + Tab");
   });
 
   await o.kapat();
