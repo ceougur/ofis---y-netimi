@@ -233,7 +233,7 @@ try {
     await page.click(`${UST} [data-sel-all]`);
     await page.click(`${UST} [data-act="bulk-cancel"]`);
     await page.waitForSelector(`${UST} [name="reason"]`);
-    ok(/Ana Defter'de belgelerin kaydı kalır, iptal günüyle ters kayıt yazılır/.test(await o.metin(UST)), "Toplu İptal ters kaydı söyler");
+    ok(/Ana Defter'de belgelerin kaydı kalır, iptal günüyle \(geçen yılın faturasında o yılın 31 Aralık'ıyla\) ters kayıt yazılır/.test(await o.metin(UST)), "Toplu İptal ters kaydı söyler");
     await gor("2-toplu-iptal");
 
     // KDV mahsubu yapılmış ay: form açılınca yazı yok, tutar değişince var, eski tutara dönünce yok; kayıt durmaz.
