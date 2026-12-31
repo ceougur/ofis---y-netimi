@@ -539,8 +539,8 @@ export const sourceOf = value => {
   return id;
 };
 /** Kartın eski yıldaki tahsilat ve iadeleri, taksitleriyle: [{ id, itemId, kind, amount, date }]; carinin geçmişi yoksa null. */
-export function historyCardEntries(store, accountId, planId) {
-  const history = accountId ? readHistory(store, accountId) : null;
+export function historyCardEntries(store, accountId, planId, { tolerant = false } = {}) {
+  const history = accountId ? readHistory(store, accountId, { tolerant }) : null;
   return history && history.lines.filter(line => line.planId === planId && (line.kind === "plan-in" || line.kind === "plan-out")).map(line => ({ id: line.id, itemId: line.itemId || "", kind: line.kind === "plan-in" ? "in" : "out", amount: line.credit || line.debit, date: line.date }));
 }
 /** Geçmişi olan cariler. */
@@ -686,7 +686,41 @@ function heldReturn(history, id, planId) {
 /** Aynı iadelerden arşive ayrılmış olanlar (ids: iade kimlikleri): [{ id, number, date }]. */
 export function pastHeldReturns(store, accountId, planId, ids) {
   const history = accountId && hasHistory(store) ? readHistory(store, accountId, { tolerant: true }) : null;
-  return history ? ids.filter(id => heldReturn(history, id, planId)).map(id => ({ id, number: history.numbers.get(id) || "", date: history.lines.find(line => line.origin === "invoice" && line.sourceId === id)?.date || "" })) : [];
+  return history ? ids.filter(id => heldReturn(history, id, planId)).map(id => ({ id, number: history.numbers.get(id) || "", date: dayOfDocument(history, id) })) : [];
+}
+const objectOf = value => (typeof value === "string" ? JSON.parse(value) : value);
+const dayOfDocument = (history, id) => history.lines.find(line => line.origin === "invoice" && line.sourceId === id)?.date || "";
+/** Kapanmış yılda, dönem kilitliyken yazılmış ve arşive ayrılmış satıştan iadeler. */
+const lockedReturns = history => (history?.invoices || []).filter(row => row.kind === "sale_return" && row.status === "issued" && Number(row.lockMark) === 1);
+/** O iadelerden kartın faturasına yazılmış olanların kartta tutulan payı (parası geri verilen kısım düşülür), yazım sırasıyla: [{ id, originalId, date, amount, items }]. */
+export function pastCardHeld(store, accountId, planId) {
+  const history = accountId && hasHistory(store) ? readHistory(store, accountId, { tolerant: true }) : null;
+  return lockedReturns(history).filter(row => heldReturn(history, row.id, planId)).map(row => {
+    const lines = history.lines.filter(line => line.origin === "invoice" && line.sourceId === row.id);
+    const items = objectOf(row.heldCuts)?.[planId];
+    return { id: row.id, originalId: row.originalId, date: lines[0]?.date || "", amount: roundMoney(lines.reduce((sum, line) => sum + line.credit - line.debit, 0)), ...(Array.isArray(items) ? { items } : {}) };
+  });
+}
+/** O iadelerden faturasını bu Mevcut Borç kartı içine almış olanlar (keptCovers): [{ id, date, originDay }]. */
+export function pastCoverKept(store, accountId, planId) {
+  const history = accountId && hasHistory(store) ? readHistory(store, accountId, { tolerant: true }) : null;
+  const covers = row => {
+    const value = objectOf(row.keptCovers);
+    return Boolean(value) && (Array.isArray(value) ? value.includes(planId) : planId in value);
+  };
+  return lockedReturns(history).filter(covers).map(row => ({ id: row.id, date: dayOfDocument(history, row.id), originDay: dayOfDocument(history, row.originalId) }));
+}
+/** pastCardHeld'i boş olmayabilecek kartlar (Cari Listesi). accountsJson: yalnız bu cariler. Geçmiş yalnız iadesi olan, faturası arşivde kartı olan caride açılır. */
+export function pastHeldPlans(store, accountsJson = null) {
+  if (!hasHistory(store)) return [];
+  const cards = store.all(`SELECT p.id, p.account_id AS accountId, substr(h.data, 1, instr(h.data, '|') - 1) AS head FROM archive_refs r JOIN plans p ON p.id = r.src_id AND p.deleted_at IS NULL
+      JOIN devir_history h ON h.account_id = p.account_id WHERE r.src_table = 'plans' AND r.field = 'invoice_id' AND r.archive_id <> ''${accountsJson ? " AND p.account_id IN (SELECT value FROM json_each(?))" : ""}`, ...(accountsJson ? [accountsJson] : []))
+    .filter(card => (decodeHead(String(card.head || ""))?.summary.r ?? 1) & 1);
+  const histories = readHistories(store, cards.map(card => card.accountId));
+  return cards.filter(card => {
+    const history = histories.get(card.accountId);
+    return lockedReturns(history).some(row => heldReturn(history, row.id, card.id));
+  }).map(card => card.id);
 }
 /**
  * Devrin yeni yıl işleminde, açılışlar yazıldıktan SONRA (collected: collectHistory'nin budamadan önce topladığı). Cari başına TEK satır; önceki devrin satırı budamada silinmiştir.
