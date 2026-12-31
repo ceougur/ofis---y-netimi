@@ -914,7 +914,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // order "tail" (2.5.0 Ç7b tur 3 devam 3 — S218 = B; tasarım §16.9): YALNIZ açılış onarımı (2.1.0; 2.0.24–2.0.26'da yanlış büyümüş kartı küçülten) ve onun kilit aynası — ESKİ YÖN:
   // son taksitten geriye, taksit tutarından (onarım eski bir hatayı geri alır; 2.1.0'dan beri her kurulum bu kartları bu yönle onardı). Karar (4) yalnız YENİ küçülmeler içindir
   // (iade, iptal / silme, trimCovers). Ziyaret edilen her taksit (kesilen 0 olsa da) döner — eski cutPlan / ayna döngüsüyle birebir.
-  function cutTargets(planId, cut, open = null, { order = "due" } = {}) {
+  const unplannedOf = (planId, items) => roundMoney((Number(store.get("SELECT total FROM plans WHERE id = ?", planId)?.total) || 0) - items.reduce((sum, item) => sum + (Number(item.amount) || 0), 0));
+  function cutTargets(planId, cut, open = null, { order = "due", unsplit = false } = {}) {
     const items = itemsOf(planId);
     if (order === "tail") {
       const tail = [];
@@ -941,6 +942,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       left.set(item.id, roundMoney(left.get(item.id) - take));
       rest = roundMoney(rest - take);
     }
+    // unsplit (2.5.8; stoktan iade — karar (4) "ödenmiş kısma dokunulmaz"): açık taksit kalmadıysa artan, kartın taksitlere bölünmemiş kısmından düşer.
+    if (unsplit && rest > 0.005) rest = roundMoney(Math.max(0, rest - Math.max(0, unplannedOf(planId, items))));
     for (const item of [...items].reverse()) {
       if (!(rest > 0.005)) break;
       const take = roundMoney(Math.min(rest, left.get(item.id)));
@@ -957,9 +960,9 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // log (2.5.0 İzleyen küçük tur — S238 = A; tasarım §19.3): verilirse kesilen her taksit (kimlik, sıra, vade, not, kesilen) eklenir — iade belgesine yazılır, iade iptali aynı taksitlere geri yazar.
   // share (2.5.7): azalan borcun karttaki payı (shareOf) — taksitler o borcun taksitlerdeki payı kadar küçülür, artanı onun taksitlere bölünmemiş kısmından düşer; yoksa öbür borcun taksitleri kesilir ve o
   // borç vadesiz kalıp gecikmiş görünürdü.
-  function cutPlan(plan, cut, user, { accountId = "", reason = "", open = null, order = "due", log = null, share = null } = {}) {
+  function cutPlan(plan, cut, user, { accountId = "", reason = "", open = null, order = "due", log = null, share = null, unsplit = false } = {}) {
     const loose = share?.loose > 0.005 ? Math.max(0, Math.min(share.loose, cut - share.planned, plan.total - itemsOf(plan.id).reduce((sum, item) => sum + (Number(item.amount) || 0), 0))) : 0;
-    for (const { item, take } of cutTargets(plan.id, roundMoney(cut - loose), open, { order })) {
+    for (const { item, take } of cutTargets(plan.id, roundMoney(cut - loose), open, { order, unsplit })) {
       if (log && take > 0.005) log.push({ id: item.id, seq: item.seq, dueDate: item.dueDate, note: item.note || "", take: roundMoney(take) });
       const amount = roundMoney((Number(item.amount) || 0) - take);
       const linked = store.get("SELECT 1 AS found FROM plan_entries WHERE item_id = ?", item.id);
@@ -1198,7 +1201,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       // Kesilecek taksitler: kuyruktaki açık kısımdan; asıl faturayı taşıyan kartta kartın kendi hesabından (shrinkPlan ile aynı taksitler — bağlı ve bağsız ödenmiş fatura aynı sonucu verir).
       if (queue === undefined) queue = openByQueue(accountId, account.ledger);
       const items = [];
-      const total = cutPlan(plan, cut, user, { accountId, reason: note || "İade / alacak", open: plan.own && !plan.mixed ? null : queue?.get(plan.id) || null, log: items, share: shares?.get(plan.id) || plan.share || null });
+      const total = cutPlan(plan, cut, user, { accountId, reason: note || "İade / alacak", open: plan.own && !plan.mixed ? null : queue?.get(plan.id) || null, log: items, share: shares?.get(plan.id) || plan.share || null, unsplit: Boolean(returnId) && !originalId });
       changedPlans.push({ id: plan.id, name: plan.name, from: plan.total, to: total, cut, items });
       excess = roundMoney(excess - over);
       room = roundMoney(room - cut);
