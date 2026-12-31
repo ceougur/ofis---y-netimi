@@ -8911,3 +8911,67 @@ faturasız stok iadesinde eski iki karar sürer → yalnız bakiye ve kartların
 
 **Dil ekleri (bu bakım):** `kart_ac {…, taksitli: "300"}` ("0" = hiç bölünmemiş; eşit taksitler bu tutarın), `taksit_azalt {id, fatura, taksitli}`, `supheli_geri_yukle {id, supheli}`; anahtarlar `<k>:cari:<ad>:kartKalanToplam`, `<k>:kart:<no>:bolunmemis:odenen` (P'nin tahsil edilen kısmı).
 P'li kartın içine aldığı borcun takvim / Vade Takip / projeksiyon satırı ve faturanın Gösterilen / Taksitte kutuları yazılmaz (P'nin hangi satırda göründüğü girdide yok).
+
+### Elle sayılar (KODDAN ÖNCE; model koşulmadan)
+P1 / P2 / P3 = kartların bölünmemiş kısmı (vadeleri borcun günü: 10.11 / 11.11 / 12.11.2026). Kart 600 = P 300 + 3 × 100; K1 taksitleri 01.02 / 01.03 / 01.04, K2 10.02 / 10.03 / 10.04, K3 15.02 / 15.03 / 15.04 (EB'de K2 10.04 / 10.05 / 10.06). Sıra: P1, P2, 01.02, 10.02, 01.03, 10.03, 01.04, 10.04.
+Gecikmiş dört ayrı günde (vade < bugün) — k54-01 (20.01), k54-02 (20.02), k54-03 (20.03), k54-04 (20.05.2027).
+
+| Cari | Kurgu (girdideki yeri) | Kart Kalan'ları | Taksitlerin kalanı | Bakiye | 20.01 / 20.02 / 20.03 / 20.05 |
+|---|---|---|---|---|---|
+| A | 3a: ikinci karttan 500 | 600 / 100 | K1 dokunulmaz; K2 P 0, 0 / 0 / 100 | 700 | **300** / 400 / 500 / 700 |
+| EA | 3e: cariden 1.200 | 0 / 0 | hepsi 0 | 0 | 0 / 0 / 0 / 0 |
+| EB | 3e: cariden 1.000 (K1'in taksitleri K2'ninkilerden önce) | 0 / 200 | K2: 0 / 100 / 100 | 200 | 0 / 0 / 0 / 100 |
+| F | (1): cariden 700 | 200 / 300 | 0 / 100 / 100 · 100 / 100 / 100 | 500 | 0 / 100 / 300 / 500 |
+| GA | (2), Mevcut Borç kartları: ikinci karttan 250, cariden 300, stok iadesi 200 | toplam 450 (kart kart SUS, S254 = C) | SUS | 450 | SUS |
+| GB | (2), "yeni borç" kartları + kart dışında 100 borç (vade 30.06) | 200 / 250 | 0 / 100 / 100 · 50 / 100 / 100 | 550 | 0 / 50 / 250 / 450 |
+| HA | 3b: iki fatura iadesi (600 + 200 = 800) | 400 / 0 | P1 100, 100 / 100 / 100 | 400 | 100 / 200 / **300** / 400 |
+| HB | 3b: faturasız stok iadesi 800, bütün borç kartlarda | toplam **400** | SUS (S162 = B) | 400 | SUS |
+| HC | HB + kart dışında 100 borç (vade 30.06) | 200 / 200 | 0 / 100 / 100 · 0 / 100 / 100 | 500 | 0 / 0 / 200 / 400 |
+| I | (3): üçüncü kart hiç bölünmemiş; ondan karttan 100, cariden 900 | 300 / 300 / 200 | üç taksit de açık · açık · P3 200 | 800 | 200 / 400 / 600 / 800 |
+| J k1, k3 | (3b): üç iş; geri yüklenince | 600 / 600 / 600 | hepsi açık | 1.800 | 900 / 1.200 / 1.500 / 1.800 |
+| J k2 | ortadaki işin borcu silinmiş | 600 / **0** / 600 | — | 1.200 | 600 / 800 / 1.000 / 1.200 |
+| L | (4): önceden 400 avans, iki "yeni borç" kartı | 200 / 600 | 0 / 100 / 100 · hepsi açık | 800 | 300 / 400 / 600 / 800 |
+| LM | (4): avans 400, borçlar 600 + 600; K1 = kalan 200 (100'ü taksitli), K2 600; cariden 150 | 100 / 550 | 100 · P2 250, hepsi açık | 650 | 250 / 450 / 550 / 650 |
+| MA, MB | 3c: 12.000 / 12 taksit; son taksit silinir / 400'e iner; 7.000 alınır | **5.000** | 05.06 … açık | 5.000 | 0 / 0 / 0 / 0 |
+| MC | 3c'nin eşi: son taksit silinir, cariden 3.500 | 8.500 | 05.02 yarısı 500, sonrası açık | 8.500 | 0 / 500 / 1.500 / 3.500 |
+| NA, NB | 3d: kart 1.000 = 4 × 250; indirim 200 karttan sonra / önce, aynı gün; 200'lük borç silinir | **800** | 50 / 250 / 250 / 250 | 800 | 0 / 50 / 300 / 800 |
+| NP | 3d, kartın 500'ü bölünmüş | 800 | P 300, 250 / 250 | 800 | 300 / 550 / 800 / 800 |
+| Q | ikinci işin (fatura) iadesi 200 | 600 / 400 | K1 dokunulmaz; P2 100 | 1.000 | 400 / 600 / 800 / 1.000 |
+| R | bölünmemiş kısım dururken yeni kart 300 | yeni kart ALINMAZ (sınır 600 − 600 = 0); 600 | — | 600 | 300 / 400 / 500 / 600 |
+| S | cariden 700 alınır, tahsilat silinir | 600 / 600 | hepsi açık | 1.200 | 600 / 800 / 1.000 / 1.200 |
+
+**k54-05 (20.01.2027; borç 500, 01.12'den) — şüpheli / normal / gecikmiş / bakiye.** Şüpheli tutar Değersiz sınırıyla okunur (bir kuruş fazlası ret).
+| Cari | Kurgu | Şüpheli | Gecikmiş | Bakiye |
+|---|---|---|---|---|
+| SA, SP, SV | aynı gün önce 100 (nakit / POS / havale), sonra şüpheli 400 | 400 | 0 | 400 |
+| SB | önce şüpheli 400, sonra 100 | 300 | 100 | 400 |
+| SD | önceki gün 100, o gün 100, kalanı (300) şüpheli | 300 | 0 | 300 |
+| SE | taksit kartından 100, sonra şüpheli 400 (eski kural) | 300 | SUS (S156 = C) | 400 |
+| SF | çekle 100, sonra şüpheli 400 (eski kural) | 300 | 100 | 400 |
+| ST | fatura 500 + borç 500; faturaya bağlı 100, bağsız 100, şüpheli 800 | Değersiz sınırı 800 (eskiden 700); Değersiz 750 kabul | SUS (S138 = C) | 800, sonra 50 |
+| SG | SA; şüpheli silinir; geri yüklenir | 400 · 0 · 400 | 0 · 400 · 0 | 400 |
+| SJ | SB; şüpheli silinir; geri yüklenir | 300 · 0 · 300 | 100 · 400 · 100 | 400 |
+| SI | SA; ödeme silinir; geri yüklenir | 400 · 400 · 400 | 0 · 100 · 0 | 400 · 500 · 400 |
+
+SC, adım adım (borç 1.000): 150 nakit → 0 / 850 / 850 / 850 · 250 havale → 0 / 600 / 600 / 600 · şüpheli 600 → 600 / 0 / 0 / 600 · 80 nakit → 520 / 0 / 0 / 520 · Değersiz 520 → 0 / 0 / 0 / 0. **Hiçbiri reddedilmez**; Değersiz 520,01 ret.
+
+devir eşi: 31.12.2026, şu adımdan sonra — k54-01 … k54-04: k-L3; k-LM5; f-MA1; f-MB1; f-MC1; k-A4; k-EA4; k-EB4; k-F4; k-GA4; b-GB3; k-HA4; k-HB2; b-HC3; k-I6; k-J6; al-NA4; k-NB4; al-NP4; k-Q4; k-R3; k-S4. Devredilmiş ikizde her sayı yukarıdakiyle aynıdır; J'nin silme / geri yükleme adımları devirden önce yapılmışsa. k54-05'in tamamı devirden sonradır (borçlar devirden önce).
+
+### Mutantlar (KODDAN ÖNCE planlandı)
+- **540** (Y54-1 tersi): aynı gün önce yazılmış ödeme de şüpheliden düşer → SA gecikmiş 100 (beklenen 0). · **541** (Y54-1 taşar): aynı gün SONRA yazılan ödeme de düşmez → SB gecikmiş 0 (beklenen 100).
+- **542** (Y54-2 tersi): taksit kartından ve çekle alınan da düşmez → SF gecikmiş 0 (beklenen 100). · **543** (Y54-6): bölünmemiş kısım en son vadeliymiş gibi → A gecikmiş 20.01'de 0 (beklenen 300).
+- **544** (Y54-6, Y54-7): bölünmemiş kısım kartın Kalan'ına girmez → A 300 / 100, MA 4.000 (beklenen 5.000). · **545** (Y54-10 tersi): silinen işin kartı kapanmaz → J k2 ortadaki kart 600 (beklenen 0).
+- **546** (Y54-8 tersi): karttan önce yazılmış aynı gün indirimde Kalan yazılmaz → NB (beklenen 800). · **547** (Y54-5): geri yüklenen şüpheli kayıt en sona yazılmış sayılır → SJ gecikmiş 0 (beklenen 100).
+
+### Ders 59 — hangi yanlış kod bu testi geçerdi?
+| Kurgu | Yanlış yol ve verdiği sayı |
+|---|---|
+| A | parayı birinci kartın P'sine de dağıtan yol 300 / 400 ya da 350 / 350 verir (bakiye 700 AYIRT ETMEZ) |
+| EA | iki kart da kapanır: dağıtım sırası AYIRT ETMEZ → EB ve F eklendi. EB'de P'yi sona atan 300 / 400'den başlar |
+| HB, GA | toplam Kalan yalnız "kartlarda borçtan fazla ya da az görünüyor" hatasını tutar; hangi kart olduğunu HC, GB tutar |
+| HA | iadeyi en eski borca veren yol da K1'i küçültür: 0 / 400 (Kalan toplamı aynı, kartlar yer değiştirir) |
+| MA | P'yi saymayan 4.000; P'yi son taksit sayan 5.000 ama gecikmiş 1.000 (MC'de 1.500 / 2.500 …) |
+| NA | indirimi silinen borçta bırakan 1.000; NB aynı sayıyı ters yazım sırasından ister |
+| J | K3'ün silinen borcun yerine kayması 600 / 600 / 0 verir; toplamı 1.200 aynı, yalnız kart kart Kalan ayırır |
+| SA | 300 / 100: gecikmiş ve Değersiz sınırı ayrı ayrı tutar; bakiye 400 AYIRT ETMEZ |
+| SC | eski sıra Değersiz 520'yi reddeder |
