@@ -10,7 +10,7 @@ import { CURRENCIES, VAT_RATES, amountInWords } from "../lib/invoice-math.mjs";
 import { foldPersonName } from "../lib/names.mjs";
 import { ACCOUNT_TYPES } from "../lib/accounts.mjs";
 import { KIND_LABEL, PREFIX, addDays, computeLines, dayText, headInput, invalid, linesInput, onDay, partyFromAccount, partyInput, qtyInput, totalsOf } from "../lib/offer-input.mjs";
-import { offerListPdf, offerListXlsx, offerPdf, offerXlsx } from "../lib/offer-output.mjs";
+import { offerListPdf, offerListXlsx, offerPdf, offerXlsx, sellerHead } from "../lib/offer-output.mjs";
 import { createOrderRemaining } from "../lib/order-remaining.mjs";
 import { closedArchives } from "../lib/devir/archive-invoices.mjs";
 import { isIsoDate } from "../lib/period.mjs";
@@ -497,6 +497,8 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
       canManage: canUser(user, "offers.manage"),
       canCreateAccount: canUser(user, "accounts.manage"),
       canViewInvoices: canUser(user, "invoices.view"),
+      // WhatsApp ve e-posta metnindeki ad: belgenin başlığındakiyle aynı.
+      sellerName: sellerHead({ seller: invoices()?.settings?.()?.seller || {}, signLines: reportHeader.signLines(), officeName: store.setting("office.name", "") || "" }).name || "",
     });
   });
   router.get(`${BASE}/items`, async ({ req, res, url }) => {

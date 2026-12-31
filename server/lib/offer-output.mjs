@@ -15,7 +15,7 @@ const plain = value => numberFormat.format(Number(value) || 0);
 const TITLES = Object.freeze({ offer: "FİYAT TEKLİFİ", order: "SİPARİŞ FORMU" });
 
 /** Başlıktaki ad ve altındaki unvan. signLines: rapor başlığı ayarı (lib/report-header.mjs); null = Tabela Adı boş. */
-function sellerHead({ seller, signLines, officeName }) {
+export function sellerHead({ seller, signLines, officeName }) {
   const firm = seller.name || [seller.firstName, seller.familyName].filter(Boolean).join(" ") || officeName;
   if (!signLines) return { name: firm, sub: "" };
   return { name: signLines[0], sub: signLines.length > 1 && firm !== signLines[0] ? firm : "" };

@@ -109,7 +109,9 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     });
     const level = stockLevel(item, moves);
     const sums = moves.reduce((acc, move) => ({ inAmount: acc.inAmount + (move.kind === "in" ? move.amount : 0), outAmount: acc.outAmount + (move.kind === "out" ? move.amount : 0) }), { inAmount: 0, outAmount: 0 });
-    return { ...item, ...level, moves, inAmount: roundMoney(sums.inAmount), outAmount: roundMoney(sums.outAmount), canManage: manage, canMove: canUser(user, "stock.move") };
+    // 2.5.8 (S-258-46): kartta da yalnız açık siparişi olan üründe "Siparişte" (listeyle aynı alan).
+    const ordered = offers()?.orderedQty([item.id]).items;
+    return { ...item, ...level, moves, inAmount: roundMoney(sums.inAmount), outAmount: roundMoney(sums.outAmount), ...(ordered?.has(item.id) ? { ordered: ordered.get(item.id) } : {}), canManage: manage, canMove: canUser(user, "stock.move") };
   }
   const listQuery = params => ({
     q: text(params.get("q")).slice(0, 120),

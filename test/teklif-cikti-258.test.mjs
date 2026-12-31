@@ -44,6 +44,8 @@ describe("belge", () => {
       const { text, buffer } = await pdf(`/${t.id}/belge.pdf`);
       for (const beklenen of ["0216 111 22 33", "bilgi@ornek.example", "Bağdat Cad. 1", "1234567890"]) assert.ok(text.includes(beklenen), `${JSON.stringify(reportHeader)}: ${beklenen}`);
       assert.ok(buffer.includes("/Subtype /Image"), "logo");
+      // WhatsApp ve e-posta metninin imzası belgenin başlığındaki addır.
+      assert.equal(bekle(await k.admin.get(`${T}/meta`)).sellerName, reportHeader.signName || "Örnek Mobilya San. Tic. Ltd. Şti.");
       return [text.includes("Ceviz Atölye"), text.includes("Örnek Mobilya San. Tic. Ltd. Şti.")];
     };
     assert.deepEqual(await ayar({ signName: "", mode: "sign" }), [false, true]);

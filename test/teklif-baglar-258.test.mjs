@@ -204,6 +204,8 @@ describe("Siparişte (S-258-46)", () => {
       const siparisle = await ham();
       const bak = async () => {
         const stok = bekle(await own.admin.get(`${W}/stock`)).items.map(item => [item.name, item.ordered]);
+        // Ürün kartı listeyle aynı alanı taşır (kartta da "Siparişte" yazar).
+        for (const item of bekle(await own.admin.get(`${W}/stock`)).items) assert.equal(bekle(await own.admin.get(`${W}/stock/${item.id}`)).ordered, item.ordered, item.name);
         const onerilen = bekle(await own.admin.get(`${T}/items?q=vida`)).items.map(item => [item.name, item.ordered]);
         return [Object.fromEntries(stok), Object.fromEntries(onerilen)];
       };
