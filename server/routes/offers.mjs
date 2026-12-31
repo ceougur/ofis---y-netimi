@@ -9,7 +9,7 @@ import { bodyHash, createIdempotency } from "../lib/idempotency.mjs";
 import { CURRENCIES, VAT_RATES, amountInWords } from "../lib/invoice-math.mjs";
 import { foldPersonName } from "../lib/names.mjs";
 import { ACCOUNT_TYPES } from "../lib/accounts.mjs";
-import { KIND_LABEL, PREFIX, addDays, computeLines, dayText, headInput, invalid, linesInput, onDay, partyFromAccount, partyInput, qtyInput, totalsOf } from "../lib/offer-input.mjs";
+import { KIND_LABEL, PREFIX, addDays, computeLines, dayText, headInput, invalid, linesInput, onDay, partyFromAccount, partyInput, phoneKeys, qtyInput, totalsOf } from "../lib/offer-input.mjs";
 import { offerListPdf, offerListXlsx, offerPdf, offerXlsx, sellerHead } from "../lib/offer-output.mjs";
 import { createOrderRemaining } from "../lib/order-remaining.mjs";
 import { closedArchives } from "../lib/devir/archive-invoices.mjs";
@@ -19,7 +19,6 @@ import { createReportHeader } from "../lib/report-header.mjs";
 import { assertRowVersion } from "../lib/row-version.mjs";
 import { ANONYMOUS_TCKN } from "../lib/tax-id.mjs";
 import { UNITS } from "../lib/units.mjs";
-import { waNumber } from "../lib/whatsapp/alici.mjs";
 import { systemClock } from "../lib/clock.mjs";
 
 const BASE = "/api/workspace/offers";
@@ -319,20 +318,14 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
   }
 
   // ---------- Kabul Et ----------
-  /** Telefon kutusundaki numaralar, birden çok olabilir ("0532 … / 0216 …"); sonundaki ek girmez. Yedi haneden kısası eşleşmeye katılmaz. */
-  const phonesOf = value =>
-    String(value || "")
-      .split(/[,;/|\r\n]|\s[-–—]\s/)
-      .map(part => (waNumber(part).wa || part.replace(/\D/g, "")).replace(/^(?:90(?=\d{10}$)|0)/, ""))
-      .filter(number => number.length >= 7);
   /** Alıcıyla aynı olabilecek cariler: vergi no → telefon → ad (kural: önce var olan önerilir). 11111111111 kimlik sayılmaz. */
   function candidatesOf(party) {
     const taxNo = party.taxNo && party.taxNo !== ANONYMOUS_TCKN ? party.taxNo : "";
-    const phones = new Set(phonesOf(party.phone));
+    const phones = phoneKeys(party.phone);
     const name = foldPersonName(party.name);
     const found = [];
     for (const row of store.all("SELECT id, name, ref_no AS refNo, phone, tax_no AS taxNo, type, status FROM accounts WHERE deleted_at IS NULL ORDER BY rowid")) {
-      const reasons = [taxNo && String(row.taxNo || "").replace(/\s+/g, "") === taxNo ? "taxNo" : "", phones.size && phonesOf(row.phone).some(number => phones.has(number)) ? "phone" : "", name && foldPersonName(row.name) === name ? "name" : ""].filter(Boolean);
+      const reasons = [taxNo && String(row.taxNo || "").replace(/\s+/g, "") === taxNo ? "taxNo" : "", phones.size && [...phoneKeys(row.phone)].some(key => phones.has(key)) ? "phone" : "", name && foldPersonName(row.name) === name ? "name" : ""].filter(Boolean);
       if (reasons.length) found.push({ ...row, typeLabel: ACCOUNT_TYPES[row.type] || "", reasons });
     }
     const rank = { taxNo: 0, phone: 1, name: 2 };
