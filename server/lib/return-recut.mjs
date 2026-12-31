@@ -2,7 +2,7 @@
 // kartı yazım sırasıyla ve kendi yazıldığı andaki deftere göre (as-of.mjs) yeniden keser. Aradan çıkan iade hiç yazılmamış gibi olur (ikiz ilkesi — prensip §2 2c). Silinmişken üzerine iade
 // yazılmış kart geri yüklenince de aynı yol. Sonuç değişmiyorsa hiçbir şey yazılmaz.
 // OLDUĞU GİBİ kalanlar: kilitli dönemin faturasına yazılmış iade (kaydı değişmez; S-FARK251-1 = B — listede yoktur) · artık olmayan ya da kalanı düşülmüş kartı kesmiş iade · taksitleri sonradan
-// elle değiştirilmiş kart.
+// elle değiştirilmiş kart · karttan alınmış paranın sığmadığı kart.
 import { waivesRemaining } from "./accounts.mjs";
 import { roundMoney } from "./money.mjs";
 
@@ -49,7 +49,9 @@ export function createReturnRecut({ store, plans, sources }) {
         for (const { source, ...row } of rows) source.cut(user, row, note);
         const after = cardsOf(accountId);
         const cards = [...after.keys()].filter(id => after.get(id).items !== before.get(id).items || Math.abs(after.get(id).total - before.get(id).total) > 0.005);
-        if (!cards.length || changedByHand(cards, since)) throw keep;
+        // Karttan alınmış para kartın yeni tutarına sığmıyorsa (sonradan büyütülen iade) paylaştırma bugünkü gibi kalır: kart, alınanın altına inmez.
+        const overpaid = id => after.get(id).total < before.get(id).total - 0.005 && plans()?.signedLeftOf(id) < -0.005;
+        if (!cards.length || cards.some(overpaid) || changedByHand(cards, since)) throw keep;
         for (const id of cards) plans()?.respreadLater?.(user, id, since);
         const net = new Map(grown.map(plan => [plan.id, plan.grow]));
         for (const id of cards) net.set(id, roundMoney((net.get(id) || 0) + after.get(id).total - before.get(id).total));

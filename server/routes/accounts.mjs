@@ -2972,8 +2972,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         }
         if (payload.kind === "credit") plans()?.respreadDiscount?.(user, account.id, item.ref);
         // 2.5.7 (A28): silmenin küçülttüğü kart borçla birlikte döner.
-        if (payload.kind === "debt" && payload.cards && plans()?.regrowForDebt) {
-          // S-258-14 = A (ET-14): silme ile geri yükleme arasında yazılmış iadeler kartı, borç hiç silinmemiş gibi yeniden keser.
+        if (payload.kind === "debt" && plans()?.regrowForDebt) {
+          // S-258-14 = A (ET-14): silme ile geri yükleme arasında yazılmış iadeler kartı, borç hiç silinmemiş gibi yeniden keser (borcun kendi kartı olmasa da: iade o borçtan da düşebilirdi).
           const note = "Borç Yaz geri yüklendi";
           cards = plans().regrowForDebt(user, account.id, payload.cards, note, { exceptId: item.id, recut: () => returnRecut()?.recutLater(user, { accountId: account.id, since: item.deleted_at || "", note }).cards });
         }

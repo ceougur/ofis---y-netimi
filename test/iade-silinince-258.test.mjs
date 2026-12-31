@@ -4,11 +4,11 @@
 // alınan paradan önceki deftere göre kesen kod "arada 60 alınır" hücresinde 120 / 100, indirimi yerinde bırakan kod "arada indirim" hücresinde 85 / 80 yazar.
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
-import { DEVIR_GUNU, MAYIS, OCAK, dagit, elle, g, iade, kos, parcaliFatura, tahsilat, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
+import { DEVIR_GUNU, MAYIS, OCAK, dagit, elle, g, iade, karttan, kos, parcaliFatura, tahsilat, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
 
 const [KASIM, ARALIK] = ["2026-11-10", "2026-12-10"];
 const geriAlinan = adim => Object.assign(adim, { cift: true });
-const borc = (gun, tutar) => elle(gun, async (p, o) => { (o.b ||= []).push((await p.kayit(o.C, "debt", tutar, g(gun))).entryId); });
+const borc = (gun, tutar, vade = "") => elle(gun, async (p, o) => { (o.b ||= []).push((await p.kayit(o.C, "debt", tutar, g(gun), vade ? { dueDate: g(vade) } : {})).entryId); });
 const kart = (gun, toplam, taksitler) => elle(gun, async (p, o) => {
   const id = (await p.ok("kart", p.api.post(p.w("plans"), { name: "Elle", registeredOn: g(gun), total: String(toplam), accountId: o.C, mode: "manual", coversBalance: true }))).id;
   o.k.push(id);
@@ -55,6 +55,10 @@ const H = {
   // Düzeltilen iade baştan doğru yazılmış gibidir.
   "stoktan iade 160 → 40": { adim: [...IS, stoktan("09.09", 160), stoktan("11.09", 180), stokDuzelt("12.09", 0, "09.09", 40), altmis], ikiz: [...IS, stoktan("09.09", 40), stoktan("11.09", 180), altmis], bekle: [[120, 180, 430], 430, [490, 430, [120, 60, 250]]] },
   "iade faturası 160 → 40": { adim: [...ISF, iade("09.09", 0, 160), iade("11.09", 0, 180), iadeDuzelt("12.09", 0, "09.09", 40), altmis], ikiz: [...ISF, iade("09.09", 0, 40), iade("11.09", 0, 180), altmis], bekle: [[0, 180, 430], 430, [490, 430, [0, 180, 250]]] },
+  // Karttan alınmış 400, iade büyütülünce kartın yeni tutarına (370) sığmaz: kart alınanın altına inmez, fazlası (30) müşterinin avansıdır.
+  "karttan 400 alındıktan sonra stoktan iade 40 → 160": { adim: [...IS, stoktan("09.09", 40), stoktan("11.09", 180), karttan("15.09", 0, 400), stokDuzelt("16.09", 0, "09.09", 160)], ikizsiz: true, bekle: [[0, 0, 0], -30, [400, 0, [0, 0, 0]]] },
+  "karttan 400 alındıktan sonra iade faturası 40 → 160": { adim: [...ISF, iade("09.09", 0, 40), iade("11.09", 0, 180), karttan("15.09", 0, 400), iadeDuzelt("16.09", 0, "09.09", 160)], ikizsiz: true, bekle: [[0, 0, 0], -30, [400, 0, [0, 0, 0]]] },
+  "400 alındıktan sonra stoktan iade 40 → 160": { adim: [...IS, stoktan("09.09", 40), stoktan("11.09", 180), tahsilat("15.09", 400), stokDuzelt("16.09", 0, "09.09", 160)], ikiz: [...IS, stoktan("09.09", 160), stoktan("11.09", 180), tahsilat("15.09", 400)], bekle: [[0, 0, 0], -30, [370, 0, [0, 0, 0]]] },
   "stoktan iade silinir, geri yüklenir": { adim: [...IS, stoktan("09.09", 160), stoktan("11.09", 180), stokSil("12.09", 0), geriYukle("13.09", o => o.m[0]), altmis], bekle: [[100, 120, 310], 310, [370, 310, [100, 20, 190]]] },
   // Faturanın KENDİ taksit kartı.
   "taksitli fatura, iade faturası iptal edilir": { adim: [taksitliFatura("01.09", 690, 3, "03.11"), geriAlinan(iade("09.09", 0, 160)), iade("11.09", 0, 180), iptal("12.09", 0), altmis], bekle: [[0, 220, 450], 450, [510, 450, [0, 220, 230]]] },
@@ -67,6 +71,8 @@ const H = {
   "silinen kart, arada stoktan iade": { adim: [...KART, kartSil("12.09", 0), stoktan("15.09", 200), geriYukle("20.09", o => o.k[0])], bekle: [[0, 200, 200], 400, [700, 400, [0, 200, 200]]] },
   // Karttaki iki borç da silinince kart kapanır; önce hangisi dönerse dönsün açılır (kapalı kalan kartın bütün kalanı kapandığı günün ertesinde gecikmiş görünürdü).
   "iki borç silinir, önce ilki döner": { adim: [...IKI, borcSil("08.09", 0), borcSil("09.09", 1), geriYukle("11.09", o => o.b[0])], ikizsiz: true, bekle: [[0, 280, 510], 510, [510, 510, [280, 230]]] },
+  // Borcun kendi kartı yokken de: 590 yerindeyken iade kartı küçültmez, vadesi önce gelen taksitten sayılır (Tutar 540, Kalan 480).
+  "kartsız borç silinir, arada stoktan iade, borç döner": { adim: [borc("04.09", 590, "26.02"), borc("06.09", 540), kart("06.09", 540, [["21.11", 540]]), borcSil("07.09", 0), stoktan("08.09", 60), geriYukle("09.09", o => o.b[0])], bekle: [[0, 480, 480], 1070, [540, 480, [480]]] },
   "iki borç silinir, arada iade ve para, ikisi de döner": { adim: [...IKI, parcaliFatura("05.09", 310), kart("07.09", 310, [["04.10", 150], ["02.11", 160]]), borcSil("08.09", 0), borcSil("09.09", 1), stoktan("11.09", 130), geriYukle("12.09", o => o.b[1]), borcSil("13.09", 1), tahsilat("15.09", 160), geriYukle("17.09", o => o.b[0]), geriYukle("18.09", o => o.b[1]), stoktan("19.09", 110)], bekle: [[0, 190, 760], 760, [760, 760, [190, 280, 290]], [160, 0, [0, 0]]] },
 };
 const OKUMALAR = [KASIM, ARALIK, OCAK, MAYIS];
