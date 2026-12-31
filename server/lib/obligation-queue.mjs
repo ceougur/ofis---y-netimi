@@ -1718,9 +1718,11 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     if (cutBack > 0) card.spare = (card.openedOver || chosen).reduce((sum, target) => sum + Math.max(0, target.left - (target.wholeHeld || 0)), 0);
     // 2.5.7 (A28): taksitlere bölünmemiş kısmın durduğu borçlar — taksitlerin tükettiğinden artan, önceki kartların bölünmemiş kısmına ayrılmamış açık. Yalnız ölçü (routes/plans.mjs taken): kuyruk değişmez.
     let whole = Math.max(0, (card.coverGross || 0) - (card.coverTotal || 0));
+    // Ön geçişin ölçtüğü paylar yalnız birden çok borçta ayırır; tek borçta kart açılmadan önce alınmış para o ölçüyü de küçültmüştür, bölünmemiş kısmın bütünü aranır.
     const wholeAt = !card.guess && forcedCard?.whole ? forcedCard.whole : null;
+    const wholeShare = key => (wholeAt?.size > 1 ? wholeAt.get(key) ?? Infinity : Infinity);
     for (const target of whole > 0 ? (wholeAt ? candidates.filter(debt => wholeAt.has(debt.key)) : new Set([...chosen, ...candidates])) : []) {
-      const take = Math.min(whole, wholeAt?.get(target.key) ?? Infinity, Math.max(0, target.left - (target.wholeMark || 0)));
+      const take = Math.min(whole, wholeShare(target.key), Math.max(0, target.left - (target.wholeMark || 0)));
       if (!(take > 0)) continue;
       target.wholeMark = (target.wholeMark || 0) + take;
       if (!card.guess) target.wholeHeld = (target.wholeHeld || 0) + take;

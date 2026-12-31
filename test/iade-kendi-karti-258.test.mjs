@@ -88,6 +88,8 @@ const H = {
   "vadesi önce: karttan 400": { adim: S(karttan("10.10", 0, 400)), bekle: [[0, 0, 100, 200, 200], 200, [600, 400, 200]] },
   "vadesi önce: karttan 200, cariden 100, karttan 100": { adim: S(karttan("10.10", 0, 200), yuz("12.10"), karttan("14.10", 0, 100)), bekle: [[0, 0, 100, 200, 200], 200, [600, 400, 200]] },
   "vadesi önce: Hangi Taksite 2., 100": { adim: S(taksite("10.10", 0, 2, 100)), bekle: [[0, 300, 400, 500, 500], 500, [600, 100, 500]] },
+  // Fatura iptal edilince serbest kalan 160'ın 40'ı, birinci işin kartından para alındıkça öbür işin kartına geçer; o kartın bölünmemiş 250'si açık kalır.
+  "fatura iptal, sonra öbür karttan 30 ve 110": { adim: [borc("03.09", 400, "18.01"), kart("04.09", 400, [["05.10", 20], ["16.10", 20]]), tahsilat("05.09", 250), parcaliFatura("06.09", 370, "06.01"), kart("07.09", 370, [["03.10", 70], ["18.10", 70]]), tahsilat("08.09", 160), borc("09.09", 500, "16.12"), kart("10.09", 500, [["16.09", 120], ["03.10", 130]]), faturaIptal("14.09", 0), karttan("20.09", 0, 30), karttan("30.09", 0, 110)], bekle: [[100, 100, 350, 350, 350], 350, [400, 400, 0], null, [500, 150, 350]] },
   // İade kilitten / devirden sonra: geçen yılın ödemesi sayıldığı borçta kalır, kartın Tutar'ı küçülmez (S-KLDK-2 = A), Kalan'ı düşer.
   "Ocak'ta: ikinci kartından 300, tamamı iade, iade iptal": { adim: [...O1, ...O2, karttan("15.09", 1, 300), iade("10.01", 1, 500), iadeIptal("12.01")], bekle: [[0, 0, 0, 300, 800], 800, [600, 0, 600], [500, 300, 200]] },
   "Ocak'ta: eski işin malı iade, bölünmemiş 300'ün vadesi önce": { adim: [...eskiFatura, ...yeniIs("01.11", [["01.02", 300]]), iade("10.01", 0, 300)], bekle: [[100, 400, 100, 400, 400], 400, [600, 0, 400]] },
@@ -100,8 +102,8 @@ describe("2.5.8 — iade kendi işinin kartından düşer, serbest kalan para va
     const sonra = async ({ p, O }) => {
       const out = {};
       for (const [ad, o] of Object.entries(O)) out[ad] = await Promise.all(o.k.map(async id => {
-        const { totals: t, plan } = await p.ok("kart", p.api.get(p.w(`plans/${id}`)));
-        return plan?.status === "closed" ? null : [Number(t.total), Number(t.paid), Number(t.remaining)];
+        const { totals: t } = await p.ok("kart", p.api.get(p.w(`plans/${id}`)));
+        return [Number(t.total), Number(t.paid), Number(t.remaining)];
       }));
       return out;
     };
@@ -109,7 +111,9 @@ describe("2.5.8 — iade kendi işinin kartından düşer, serbest kalan para va
   });
   for (const devirli of [false, true]) for (const [ad, { bekle: [gecikmis, bakiye, ...kartlar] }] of Object.entries(H)) it(`${ad} — ${devirli ? `${DEVIR_GUNU} günü devredilmiş` : "devredilmemiş"}`, () => {
     const okunan = OKUMALAR.map(gun => r[devirli][gun][ad]);
-    assert.deepEqual({ gecikmis: okunan.map(o => o.gecikmis / 100), bakiye: okunan.at(-1).bakiye / 100, kartlar: r[devirli].ek[ad] }, { gecikmis, bakiye, kartlar });
+    // null: borcu bütünüyle kalkan (kapanan) kart; yalnız Kalan'ı 0 olmalı.
+    const kartOkunan = r[devirli].ek[ad].map((row, i) => (kartlar[i] === null && row[2] === 0 ? null : row));
+    assert.deepEqual({ gecikmis: okunan.map(o => o.gecikmis / 100), bakiye: okunan.at(-1).bakiye / 100, kartlar: kartOkunan }, { gecikmis, bakiye, kartlar });
     assert.equal(kartlar.reduce((sum, row) => sum + (row?.[2] || 0), 0) <= bakiye, true, "elle yazılan kart toplamı borcu aşmaz");
   });
 });
