@@ -1278,8 +1278,8 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
     (ctx.marked ||= new Set()).add(entryId);
     store.run("UPDATE account_entries SET doubtful_skip = ?, updated_by = ?, updated_at = ? WHERE id = ?", SKIP_LATER, byId(user), stamp(), entryId);
   }
-  /** O gün, tahsilat yazıldıktan SONRA alınmış (silinmemiş) ilk kaydın alınış anı ('' = yok). */
-  const takenAfter = (accountId, date, at) => String(store.get("SELECT MIN(created_at) AS at FROM doubtful_receivables WHERE account_id = ? AND date = ? AND status <> 'cancelled' AND created_at >= ?", accountId, date, at)?.at || "");
+  /** O gün, tahsilat yazıldıktan SONRA alınmış ilk kaydın alınış anı ('' = yok); silinmiş kayıt da sayılır, geri yüklenince sıra aynıdır. */
+  const takenAfter = (accountId, date, at) => String(store.get("SELECT MIN(created_at) AS at FROM doubtful_receivables WHERE account_id = ? AND date = ? AND created_at >= ?", accountId, date, at)?.at || "");
   /** Aynı gün kuralının tuttuğu tahsilatın normal caride kalan kuruşu (kural bir şey tutmuyorsa 0). */
   const keptMinor = (accountId, entryId) => doubtfulState(store, { parties: [accountId] }).kept.get(`account:${entryId}`) || 0;
   /**

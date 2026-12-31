@@ -93,7 +93,9 @@ function plain(value, seen = new WeakSet()) {
     // 2.5.3 P1 — BEKLENTİ BİLEREK DEĞİŞTİ: heldCuts sütunu (iadenin kestiği taksit kaydı) da aynı kuralla (kaydı olmayan belgede null — atlanır; dolu kayıt dökümde kalır).
     // 2.5.3 P1c — BEKLENTİ BİLEREK DEĞİŞTİ: keptCovers / keptSplits sütunları da aynı kuralla (kaydı olmayan belgede null — atlanır; dolu kayıt dökümde kalır).
     // 2.5.7 P3 — BEKLENTİ BİLEREK DEĞİŞTİ: ownCuts sütunu da aynı kuralla (kaydı olmayan belgede null — atlanır; dolu kayıt dökümde kalır).
-    for (const k of Object.keys(value)) if (!((k === "coverCuts" || k === "editCuts" || k === "lockMark" || k === "heldCuts" || k === "keptCovers" || k === "keptSplits" || k === "ownCuts") && value[k] === null)) result[k] = plain(value[k], seen);
+    // 2.5.8 S-258-59 = A — BEKLENTİ BİLEREK DEĞİŞTİ: ayırıcının kept haritası (aynı gün kuralının normal caride tuttuğu ödemeler) boşsa atlanır; dolu harita dökümde kalır.
+    const absent = k => (["coverCuts", "editCuts", "lockMark", "heldCuts", "keptCovers", "keptSplits", "ownCuts"].includes(k) && value[k] === null) || (k === "kept" && value[k] instanceof Map && !value[k].size);
+    for (const k of Object.keys(value)) if (!absent(k)) result[k] = plain(value[k], seen);
   }
   seen.delete(value);
   return result;

@@ -39,10 +39,10 @@ describe("Aynı gün önce ödeme, sonra şüpheli: faturaya bağlı ödeme ve e
   };
   const sil = (C, tutar) => odeme(C, tutar).then(row => p.ok("ödeme silinir", p.api.del(p.w(`accounts/${C}/entries/${row.id}?cashForce=1`))));
   const kayitSil = (C, id) => p.ok("kayıt silinir", p.api.del(p.w(`accounts/${C}/doubtful/${id}`)));
-  /** Silinenler'deki en son satırı geri yükler. */
-  const geriYukle = async ad => {
+  /** Silinenler'deki en son satırı (tur verilirse o türün en son satırını) geri yükler. */
+  const geriYukle = async (ad, tur) => {
     const { rows } = await p.ok("Silinenler", p.api.get(`/api/admin/trash?q=${encodeURIComponent(ad)}`));
-    await p.ok("geri yükle", p.api.post("/api/admin/trash/restore", { id: rows[0].id, force: true }));
+    await p.ok("geri yükle", p.api.post("/api/admin/trash/restore", { id: rows.find(row => !tur || row.kind === tur).id, force: true }));
   };
   const faturali = async (ad, tutar) => {
     const C = await p.cari(ad);
@@ -179,6 +179,36 @@ describe("Aynı gün önce ödeme, sonra şüpheli: faturaya bağlı ödeme ve e
     assert.deepEqual(await hal(C), [350, 300, [0, 50], [0]]);
   });
 
+  it("kaydın tamamı Değersiz yazıldıysa sabah ödemesinin tutarı artırılır, silinip geri yüklenir: fazlası avanstır (ret yok)", async () => {
+    for (const bagli of [true, false]) {
+      const ad = `Değersizden Sonra ${bagli ? "Bağlı" : "Bağsız"}`;
+      const [C, f] = await faturali(ad, 500);
+      const tutar = async () => (await hal(C)).slice(0, 3);
+      await p.kayit(C, "in", 100, GUN, bagli ? { invoiceId: f.id } : {});
+      const id = await supheli(C, 400, GUN);
+      await p.ok("değersiz", p.api.post(p.w(`accounts/${C}/doubtful/${id}/write-off`), { amount: "400", date: GUN }));
+      assert.deepEqual(await tutar(), [0, 0, [0]]);
+      await p.ok("düzelt", duzelt(C, 100, { amount: "130" }));
+      assert.deepEqual(await tutar(), [-30, 0, [0]]);
+      await sil(C, 130);
+      await p.kayit(C, "in", 90, GUN);
+      assert.deepEqual(await tutar(), [10, 10, [0]]);
+      await geriYukle(ad, "account-entry");
+      assert.deepEqual(await tutar(), [-120, 0, [0]]);
+    }
+  });
+
+  it("ödeme de ardından alınan kayıt da silinip geri yüklenince hiç silinmemiş gibi", async () => {
+    const [C, f] = await faturali("İkisi Silinen", 500);
+    await p.kayit(C, "in", 100, GUN, { invoiceId: f.id });
+    await sil(C, 100);
+    await kayitSil(C, await supheli(C, 400, GUN));
+    await geriYukle("İkisi Silinen", "account-entry");
+    assert.deepEqual(await hal(C), [400, 400, [], [0]]);
+    await geriYukle("İkisi Silinen", "doubtful");
+    assert.deepEqual(await hal(C), [400, 0, [400], [100]]);
+  });
+
   it("bağlı ödemenin günü düzeltilince baştan o günde yazılmış gibi", async () => {
     const [C, f] = await faturali("Gün", 500);
     await p.kayit(C, "in", 100, DUN, { invoiceId: f.id });
@@ -209,6 +239,16 @@ describe("Aynı gün önce ödeme, sonra şüpheli: faturaya bağlı ödeme ve e
     assert.deepEqual(await hal(C), [500, 300, [0, 200], [0]]);
     await p.ok("kutu işaretlenir", duzelt(C, 300, { doubtfulSkip: true }));
     assert.deepEqual(await hal(C), [500, 0, [100, 400], [300]]);
+  });
+
+  it("kutusu kaldırılan ilk ödeme kaydı kapatırsa ikinci ödemenin kutusu da işaretsiz görünür", async () => {
+    const C = await borclu("İki Sabah Ödemesi", 900);
+    await p.kayit(C, "in", 400, GUN);
+    await p.kayit(C, "in", 100, GUN);
+    await p.supheli(C, 400, GUN);
+    assert.deepEqual(await hal(C), [400, 0, [400], [400, 100]]);
+    await p.ok("düzelt", duzelt(C, 400, { doubtfulSkip: false }));
+    assert.deepEqual(await hal(C), [400, 400, [0], [0, 0]]);
   });
 
   it("fatura iptal edilmeden önceki bildirim: önceki ödeme bağı kalkınca da şüpheliden düşmez, yanlış söylenmez", async () => {

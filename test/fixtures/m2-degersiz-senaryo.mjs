@@ -87,6 +87,27 @@ export function m2Classes() {
   return out;
 }
 
+/**
+ * 2.5.8 S-258-59 = A (kullanıcı): şüpheliye almadan ÖNCE yazılmış aynı günkü bağlı tahsilat şüpheliden düşmez (A sınıfları). S-M2-1 = B'nin "önceki günlerin bağlı payı düşülmüş kalan" kuralı kayıttan
+ * SONRA yazılan tahsilatta sürer: aynı sınıflar, Şüpheliye Al tahsilattan önce (B6 = A6 …).
+ */
+export function m2ClassesAfter() {
+  const once = { sira: "once" };
+  const two = [
+    { op: "cari", ad: "B21" }, { op: "fatura", cari: "B21", ad: "B21-F", tutar: 2900, tarih: "2026-09-10" }, { op: "borc", cari: "B21", tutar: 3400, tarih: "2026-09-12" },
+    { op: "al", cari: "B21", ad: "B21-S", tutar: 1500, tarih: "2026-09-17" }, { op: "al", cari: "B21", ad: "B21-S2", tutar: 1500, tarih: "2026-09-17" },
+    { op: "tahsilat", cari: "B21", ad: "B21-T", tutar: "2876,45", tarih: "2026-09-17", fatura: "B21-F" },
+  ];
+  return [
+    { ad: "B6", adimlar: [...m2Base("B6", once), m2Deg("b6d1", "B6-S", "123,56", "2026-09-18"), m2Deg("b6d2", "B6-S", "123,55", "2026-09-18"), m2Deg("b6d3", "B6-S", "0,01", "2026-09-17")] },
+    { ad: "B7", adimlar: [...m2Base("B7", once), m2Deg("b7d1", "B7-S", "100", "2026-09-25"), m2Deg("b7d2", "B7-S", "23,56", "2026-09-17"), m2Deg("b7d3", "B7-S", "23,55", "2026-09-17"), m2Deg("b7d4", "B7-S", "0,01", "2026-09-25")] },
+    { ad: "B10", adimlar: [...m2Base("B10", once), { op: "tahsilat", cari: "B10", ad: "B10-N", tutar: "1000", tarih: "2026-10-01" }, m2Deg("b10d1", "B10-S", "0,01", "2026-10-01"), m2Deg("b10d2", "B10-S", "0,01", "2026-09-18")] },
+    { ad: "B21", adimlar: [...two, m2Deg("b21d1", "B21-S2", "123,56", M2_TODAY), m2Deg("b21d2", "B21-S2", "123,55", M2_TODAY), m2Deg("b21d3", "B21-S", "0,01", "2026-09-17")] },
+    { ad: "B26", adimlar: [...m2Base("B26", once), { op: "al", cari: "B26", ad: "B26-S2", tutar: 500, tarih: "2026-09-25" }, m2Deg("b26d1", "B26-S", "3000", "2026-09-17"), m2Deg("b26d2", "B26-S", "2923,56", "2026-09-17"), m2Deg("b26d3", "B26-S", "2923,55", "2026-09-17")] },
+    { ad: "B25", adimlar: [...m2Base("B25", once), { op: "kilit", id: "kilit", tarih: "2026-09-17" }, m2Deg("b25d0", "B25-S", "1", "2026-09-17"), m2Deg("b25d1", "B25-S", "123,56", "2026-09-18"), m2Deg("b25d2", "B25-S", "123,55", "2026-09-18")] },
+  ];
+}
+
 const unwrapOf = r => ({ status: r.status, data: r.data && typeof r.data === "object" && "ok" in r.data ? (r.data.ok ? r.data.data : r.data) : r.data, code: r.data?.code ?? r.data?.data?.code, error: r.data?.error });
 
 /**

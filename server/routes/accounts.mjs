@@ -1361,7 +1361,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       return null;
     }
     // S-255-33 = A: kabulün ölçüsü 2.5.4'ünkü — Dönem Kilidi'nin faturaya yazdırmadığı kısım şüpheliden düşmüş sayılmaz (düzeltmede iki hâl de öyle ölçülür: eskiden yazılmış tutar korunur, artışı reddedilir).
-    return entryId => {
+    // 2.5.8: aynı gün kuralının tuttuğu tahsilatta ölçü yazımdan sonraki hâldir — kayıt kapanmışsa (ör. tamamı Değersiz) sınır yoktur, borcu aşan kısım avanstır.
+    return (entryId, kept = later) => {
+      if (!((kept ? doubtful().headroom(account.id) : room).openMinor > 0)) return;
       const shareMinor = Math.min(amountMinor, doubtful().allocatedMinor?.(account.id, entryId, { uncut: true }) ?? 0);
       dayCheck(amountMinor - shareMinor, shareMinor);
       amountCheck(amountMinor - shareMinor, shareMinor);
@@ -1793,7 +1795,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
           if (input.doubtfulSkip !== SKIP_LATER || error?.extra?.code !== "doubtful-normal-exceeds") throw error;
           input.doubtfulSkip = false;
           store.run("UPDATE account_entries SET doubtful_skip = 0 WHERE id = ?", previous.id);
-          if (input.invoiceId) normalAfter(previous.id);
+          if (input.invoiceId) normalAfter(previous.id, false);
         }
         writeOffGuard?.check();
         // Başka cariye taşınan ya da Alacak'a çevrilen borç bu caride kalmaz: silinmiş gibi, borcu biten kart kapanır.
@@ -2959,7 +2961,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
             glReason, expenseOpenMinor,
           );
           // 2.5.8: tahsilat silinmişken alınan kayıtla birlikte normal borca sığmıyorsa aynı gün kuralı bu tahsilattan kalkar (şüpheliden düşer; geri yükleme reddedilmez).
-          if (doubtfulSkip === SKIP_LATER && doubtful().headroom(account.id).roomMinor < 0) store.run("UPDATE account_entries SET doubtful_skip = 0 WHERE id = ?", item.ref);
+          const room = doubtfulSkip === SKIP_LATER ? doubtful().headroom(account.id) : null;
+          if (room?.openMinor > 0 && room.roomMinor < 0) store.run("UPDATE account_entries SET doubtful_skip = 0 WHERE id = ?", item.ref);
           // 2.5.0 Ç5-A tur 1e (S51 = A; B8): KG-16 durumu ve kapının kopyası aynı işlemde (para alanı değil; tutar / yön / tarih yukarıda).
           const review = restoredOpeningReview(payload, isOpening);
           const columns = hasReviewColumns();
