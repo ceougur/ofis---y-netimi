@@ -6,6 +6,7 @@
 //   6. Dolu faturadan Hızlı Arama ile geçişte soru; Forma Dön yazılanı korur.
 //   7. Çok belgede Seçilenleri PDF / Excel / ZIP: 500 belge açılır; 501'de neden yazar.
 //   10. Kayıttan açılan belge (taslak, Düzenle, teklif): ürünün adı ya da kodu değiştirilip Tab'a basılınca yeni ürün bağlanır, fiyatı gelir; elle yazılmış fiyat kalır.
+//   11. Taksit Sayısı, İlk Vade ve Aralık insan hızında (450 ms) yazılırken dönen hesap odağı ve rakamları yutmaz; avansı olan müşteride de.
 //   8. Kalemler (S-258-67), faturada ve teklifte: silinen kaleme yazılan sayı alttaki kalemin kutusunda görünmez; aynı satırda ürün değişince yeni ürünün fiyatı gelir, elle yazılan kalır; adı boş kalem atılmaz.
 // DERS 59 (beklenen ↔ yanlış kod): 1 Kıskaç 60,00 ↔ eski listenin ilk ürünü Kısa Dolap 10.800,00 · 2 miktar 12345 ↔ odağı geri alıp son rakamları yazan 45 / 345 · 4 kayıt yok ↔ vadesiz ya da bugünün
 //   tarihiyle yazan · 7 500 sayfa ↔ ilk 445'ten sonra açılmayan · 8 miktar 1 ↔ 5 · fiyat 9.000,00 ↔ önceki ürünün 50,00'si · 75 ↔ elle yazılanı ezen · iki kalem ↔ 1.000'lik adsız kalemi atan ·
@@ -30,14 +31,14 @@ const ayse = await o.cari("Ayşe Demir", "customer", { phone: "0500 111 22 33" }
 let page;
 const odak = () => page.evaluate(() => document.activeElement?.dataset?.f || document.activeElement?.name || "");
 const formHatasi = () => o.metin(`${F} [data-form-error]`);
-const yeniFatura = async () => {
+const yeniFatura = async (ad = "Ayşe") => {
   await o.kapat();
   await page.evaluate(() => void window.HOF.invoices.open({ account: {} }));
   await page.click(`${F} [data-act="new"]`);
   await page.click(`${F} [data-scenario="goods_sale"]`);
   await page.waitForSelector(`${F} [data-lines]`);
   await page.click(`${F} [data-acc-query]`);
-  await o.yaz("Ayşe");
+  await o.yaz(ad);
   await page.waitForSelector(`${F} .hof-acc-picker li[data-id]`);
   await page.dispatchEvent(`${F} .hof-acc-picker li[data-id]`, "mousedown");
   await page.waitForTimeout(300);
@@ -342,7 +343,7 @@ try {
     await o.kapat();
     await page.evaluate(id => void window.HOF.plans.openNew({ accountId: id, accountName: "Ayşe Demir" }), ayse);
     await page.waitForSelector(`${UST} [name="registeredOn"]`);
-    await dene("Taksit Kartı Kayıt Tarihi", "Kayıt Tarihi", '[name="registeredOn"]');
+    await dene("Taksit Kartı Borç Tarihi", "Borç Tarihi", '[name="registeredOn"]');
     await o.kapat();
     await page.evaluate(() => void window.HOF.bank.openWizard());
     await page.waitForSelector(`${UST} [data-wiz-form]`);
@@ -556,6 +557,45 @@ try {
     await page.click(`${MODAL} [data-act="save"]`);
     await page.waitForTimeout(1500);
     esit(satirlari("trade_doc_lines", "doc_id", teklif.id), ["8690077/Kısa Dolap/9000/8690077"], "teklif: ad + Tab");
+  });
+
+  await adim("11. Taksit alanları insan hızında yazılır", async () => {
+    const avansli = await o.cari("Zeynep Avanslı", "customer");
+    await o.hareket(avansli, { kind: "in", amount: 20, date: "2026-11-03", method: "cash" });
+    const alan = ad => `${F} [data-payf="${ad}"]`;
+    // Her rakamdan sonra program taksitleri yeniden hesaplar; yanıt kullanıcı yazarken döner.
+    const yavasYaz = async (ad, tuslar) => {
+      await page.click(alan(ad));
+      for (const tus of tuslar) {
+        await page.keyboard.press(tus);
+        await page.waitForTimeout(450);
+      }
+      return page.evaluate(sel => { const node = document.querySelector(sel); return [node?.value, node === document.activeElement]; }, alan(ad));
+    };
+    for (const [kim, avans] of [["Ayşe", false], ["Zeynep", true]]) {
+      await yeniFatura(kim);
+      await page.click(`${F} ${satir(0, "name")}`);
+      await o.yaz("Kıskaç");
+      await page.keyboard.press("Tab");
+      await page.click(`${F} [data-rest="installments"]`);
+      esit(await yavasYaz("installments.count", ["Control+A", ..."12"]), ["12", true], `${kim}: Taksit Sayısı 12`);
+      esit(await yavasYaz("installments.count", ["Control+A", "Delete", ..."10"]), ["10", true], `${kim}: silip yeniden, Taksit Sayısı 10`);
+      esit(await yavasYaz("installments.firstDue", [..."12252026"]), ["2026-12-25", true], `${kim}: İlk Vade 25.12.2026`);
+      esit(await yavasYaz("installments.everyMonths", ["Control+A", "Delete", "2"]), ["2", true], `${kim}: Aralık 2 ay`);
+      if (avans) {
+        await page.click(`${F} [data-deduct]`);
+        await page.waitForTimeout(700);
+        esit(await page.evaluate(sel => { const node = document.querySelector(sel); return [node?.checked, node === document.activeElement, document.querySelector(`${sel.split(" [data-deduct]")[0]} [data-advance-result]`)?.textContent]; }, `${F} [data-deduct]`), [true, true, "Önce 20,00 TL düşer, 40,00 TL taksitlere bölünür."], "Önce Avansı Düş işaretlenince imleç kutuda");
+      }
+      const once = store.get("SELECT COALESCE(MAX(rowid), 0) AS n FROM plans").n;
+      await page.click(`${F} [data-act="issue"]`);
+      await page.click(`${UST} [data-answer="yes"]`);
+      await page.waitForTimeout(1500);
+      const kart = store.get("SELECT id, total FROM plans WHERE rowid > ?", once);
+      const taksitler = store.all("SELECT due_date AS gun, amount AS tutar FROM plan_items WHERE plan_id = ? ORDER BY due_date", kart?.id || "");
+      // Kart faturanın tamamıdır (60); işaretliyken düşen 20 taksitlere girmez.
+      esit([kart?.total, taksitler.length, taksitler[0]?.gun, taksitler[1]?.gun, taksitler[0]?.tutar], [60, 10, "2026-12-25", "2027-02-25", avans ? 4 : 6], `${kim}: kaydedilen kart ve taksitler`);
+    }
   });
 
   await o.kapat();

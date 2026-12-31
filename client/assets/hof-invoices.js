@@ -1969,14 +1969,14 @@
         ? `<p class="hof-inv-rest">Kalan <b>${esc(money(rest))}</b> carinin bakiyesinden düşülür (mahsup).</p>`
         : ""
       : rest > 0.004
-        ? `<div class="hof-inv-rest"><p>Kalan <b>${esc(money(rest))}</b>:</p>
+        ? `<div class="hof-inv-rest"><p>Kalan <b data-rest-amount>${esc(money(rest))}</b>:</p>
             <label class="hof-rep-check"><input type="radio" name="hof-inv-rest" data-rest="open" ${form.pay.rest !== "installments" ? "checked" : ""}> Açık Hesap (Vadeli)</label>
             ${planOk ? `<label class="hof-rep-check"><input type="radio" name="hof-inv-rest" data-rest="installments" ${form.pay.rest === "installments" ? "checked" : ""}> Taksitlendir</label>` : ""}
             ${
               form.pay.rest === "installments" && planOk
                 ? `<div class="hof-inv-pay-row"><label><span>Taksit Sayısı</span><input data-payf="installments.count" inputmode="numeric" value="${esc(form.pay.installments.count)}"></label><label><span>İlk Vade</span><input type="date" data-payf="installments.firstDue" value="${esc(firstDueOf(form))}" min="${esc(form.issueDate)}"></label><label><span>Aralık (Ay)</span><input data-payf="installments.everyMonths" inputmode="numeric" value="${esc(form.pay.installments.everyMonths)}"></label></div><small>Taksit kartı açılır; tahsilatlar taksitten düşer.</small>`
                 : `<div class="hof-inv-pay-row"><label><span>Vade Tarihi</span><input type="date" data-payf="dueDate" value="${esc(dueOf(form))}" min="${esc(form.issueDate)}"></label></div><small>${sale ? "Carinin borcu olarak kalır; Vade Takip'te görünür." : "Tedarikçiye borç olarak kalır; Vade Takip'te görünür."}</small>`
-            }${advanceHtml(form)}
+            }<div data-advance-slot>${advanceHtml(form)}</div>
           </div>`
         : form.calc
           ? `<p class="hof-inv-rest is-done">${sale ? "Tamamı tahsil edildi." : "Tamamı ödendi."}</p>`
@@ -2020,9 +2020,32 @@
     }
     const html = restHtml(form);
     if (box.hofHtml === html) return;
-    keepLostDate(form, box);
+    const old = box.hofHtml;
     box.hofHtml = html;
+    if (old && patchRest(box, html)) return;
+    keepLostDate(form, box);
     box.innerHTML = html;
+  }
+  // Alanlar aynıysa yerinde kalır, yalnız yazılar yenilenir: taksit sayısı ya da vade yazılırken dönen hesap odağı ve rakamları yutmaz.
+  function patchRest(box, html) {
+    const next = document.createElement("div");
+    next.innerHTML = html;
+    const inputs = root => [...root.querySelectorAll("[data-rest], [data-payf]")];
+    const [now, fresh] = [inputs(box), inputs(next)];
+    const key = node => node.dataset.rest || node.dataset.payf;
+    if (!now.length || now.map(key).join() !== fresh.map(key).join()) return false;
+    now.forEach((node, index) => {
+      if (node.dataset.payf && node !== document.activeElement && !node.validity.badInput && node.value !== fresh[index].value) node.value = fresh[index].value;
+    });
+    box.querySelector("[data-rest-amount]").textContent = next.querySelector("[data-rest-amount]").textContent;
+    const [slot, advance] = [box, next].map(root => root.querySelector("[data-advance-slot]"));
+    const [deduct, checked] = [slot, advance].map(root => root.querySelector("[data-deduct]"));
+    if (deduct && checked && slot.querySelectorAll("p").length === advance.querySelectorAll("p").length) {
+      deduct.checked = checked.checked;
+      const texts = advance.querySelectorAll("p, small");
+      slot.querySelectorAll("p, small").forEach((node, index) => (node.textContent = texts[index].textContent));
+    } else if (slot.innerHTML !== advance.innerHTML) slot.innerHTML = advance.innerHTML;
+    return true;
   }
   // Ödeme bölümü yeniden çizilince geçersiz tarih yazılmış kutu boşalır; Kaydet bunu bir kez söyler, vade sessizce düşmez.
   function keepLostDate(form, slot) {
