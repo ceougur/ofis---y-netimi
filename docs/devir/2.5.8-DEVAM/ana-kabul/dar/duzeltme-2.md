@@ -2,7 +2,7 @@
 
 Önce `ORTAK.md` (aynı klasör) okunur ve uygulanır.
 
-- YENİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar2/yeni` (7a4e86bd3; ortak deneme ağacı: içinde sürümün başka paketleri de var, onlar bu incelemenin konusu değildir. Bir hata yalnız öbür paketle birlikteyken çıkıyorsa yine bulgudur, öyle yazın)
+- YENİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar2/yeni` (379088ebc; ortak deneme ağacı: içinde sürümün başka paketleri de var, onlar bu incelemenin konusu değildir. Bir hata yalnız öbür paketle birlikteyken çıkıyorsa yine bulgudur, öyle yazın)
 - ESKİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/duzeltme1/yeni` (düzeltmeden önceki hâl, 1af48b506)
 - FARK: `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar2/yeni diff 1af48b506 b051b4481 -- server client bulut test package.json`
 - 2.5.7 ağacı (müşterideki sürüm; "ikisinde de" ayrımı için): `/tmp/claude-0/s/464153500745/scratchpad/kabul258/teklif-sunucu/eski`

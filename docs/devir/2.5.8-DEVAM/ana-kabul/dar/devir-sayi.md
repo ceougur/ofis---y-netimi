@@ -2,9 +2,10 @@
 
 Önce `ORTAK.md` (aynı klasör) okunur ve uygulanır.
 
-- YENİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar2/yeni` (7a4e86bd3; ortak deneme ağacı: içinde sürümün başka paketleri de var, onlar bu incelemenin konusu değildir. Bir hata yalnız öbür paketle birlikteyken çıkıyorsa yine bulgudur, öyle yazın)
+- YENİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar2/yeni` (379088ebc; ortak deneme ağacı: içinde sürümün başka paketleri de var, onlar bu incelemenin konusu değildir. Bir hata yalnız öbür paketle birlikteyken çıkıyorsa yine bulgudur, öyle yazın)
 - ESKİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/teklif-sunucu/eski` (2.5.7)
 - FARK: `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar2/yeni diff 3f173344c 32850fc79 -- server client bulut test package.json`
+- FARK (aynı paket, sonraki adım): `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar2/yeni diff 7a4e86bd3 379088ebc -- server client bulut test package.json`
 - BAKILACAK YERLER (yön verir, sınırlamaz): aynı sayı bütün ekranlarda aynı mı (cari kartı, liste, ekstre, rapor, PDF, Excel, mobil) · şüpheli alacakta aynı gün ve ertesi gün tahsilat, karttan ve çekle · devir ile güncellemenin aynı açılışa gelmesi, yarıda kesilme · devri durduran nedenin cümlesi: ne oldu, neden duruyor, ne yapmalı, nereye gidilecek
 
 Tablolarda köşeli ayraçtaki iş numarasını ana oturum ekledi. "başka pakette" yazan satırın yapılmamış olması bulgu değildir.
@@ -56,6 +57,7 @@ Davalık müşterinin faturasına bağlı bir çeki var; çekin tutarını Ocak'
 - S-258-11 = A yalnız FATURASIZ girilen sabah ödemesini kapsar. Sabahki ödeme bir faturaya bağlandıysa ya da bir kısmı daha eski bir şüpheli kaydı kapattıysa bugünkü sonuç sürüyor; bu iki hâl kullanıcıya ayrıca SORULACAK, bulgu değildir. (27.11.2026'da SK-55 = C aynı günün faturaya bağlı ödemesini bilerek olduğu gibi bırakmıştı.)
 - Kaynağı S-258-11 olan sayı değişikliği: aynı gün önce ödeyip sonra borcun tamamı ya da büyük kısmı şüpheliye alınan müşteride Değersiz Alacak Yaz'ın sınırı yükselir (şüpheli daha büyük kaldığı için).
 - Program, şüpheliye almadan önceki aynı günün tahsilatını "Normal Cari Hesaba İşlendi" diye işaretler ve Değişiklik Geçmişi'ne yazar. O şüpheli kaydı silinince işaret kalkar (hiç şüpheliye alınmamış gibi), Silinenler'den geri yüklenince yeniden konur. Kullanıcının kendi koyduğu işarete dokunulmaz; aynı gün başka bir şüpheli kaydı da varsa işaret durur.
+- Programın koyduğu bu işaret banka yetkisi istemez (tahsilat hesaba bağlı havale olsa da tutarı, günü, yolu ve hesabı değişmez); işareti cari kartından ELLE değiştirmek eskisi gibi banka yetkisi ister.
 - Bilerek bırakılan uçlar: tahsilat silinmişken şüpheliye alıp sonra tahsilatı geri yüklemek; önce tahsilatı sonra şüpheli kaydını silip yalnız tahsilatı geri yüklemek; kullanıcının elle kaldırdığı işaretin sil + geri yükle ile geri gelmesi.
 - Borcunun TAMAMI şüphelide olan carinin devirden sonraki ekstresi 800 / 0 ile başlar (2.5.7'de de böyle): SORULACAK, bulgu değildir.
 - Devirden gelen satırların altındaki "Kalan" yazısı (550'nin altında 2.850) 2.5.7'de de yanlış: SORULACAK, bulgu değildir.

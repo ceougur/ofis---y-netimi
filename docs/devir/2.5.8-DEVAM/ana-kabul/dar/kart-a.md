@@ -2,7 +2,7 @@
 
 Önce `ORTAK.md` (aynı klasör) okunur ve uygulanır.
 
-- YENİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar2/yeni` (7a4e86bd3; ortak deneme ağacı: içinde sürümün başka paketleri de var, onlar bu incelemenin konusu değildir. Bir hata yalnız öbür paketle birlikteyken çıkıyorsa yine bulgudur, öyle yazın)
+- YENİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar2/yeni` (379088ebc; ortak deneme ağacı: içinde sürümün başka paketleri de var, onlar bu incelemenin konusu değildir. Bir hata yalnız öbür paketle birlikteyken çıkıyorsa yine bulgudur, öyle yazın)
 - ESKİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/teklif-sunucu/eski` (2.5.7)
 - FARK: `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar2/yeni diff cfee1ac7f 7d16fe330 -- server client bulut test package.json`
 - FARK (aynı paket, sonraki adım): `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar2/yeni diff cfb5ad0f0 d3ca17f29 -- server client bulut test package.json`
@@ -74,6 +74,7 @@ Bunları önceki sürümün notlarından listeye almıştım; başlamadan görü
 - Bazı müşterilerde Gecikmiş Borç ARTAR; önceden eksik gösteriliyordu. Ölçü: aynı dizi, kartın tamamı taksitli olsaydı çıkacak sayı.
 - Tek borcu iki karta kısmen bölen müşteride hangi kartın önce düşeceğine kural yoktur (toplam doğru): BİLİNEN SINIR.
 - Kısmen bölünmüş kartı olan müşteride, kartla ilgisi olmayan eski bir borcun silinmesi ya da malının iadesi kartı da küçültüyor (taksit 300 → 100; Gecikmiş 300 yerine 100 olmalıydı; bazen kartın Kalan'ı borçtan farklı). 2.5.7'de de böyle. SORULACAK, bulgu değildir.
+- Aynı sorunun öbür iki yüzü, 2.5.7'de de böyle, SORULACAK, bulgu değildir: (a) iki işin kartı da TAMAMEN taksitli; müşteri ikinci işten ÖNCE 100 ödedi, sonra ikinci işin malının bir kısmı geri geldi → borç doğru, eski kartın Kalan'ı eksik, yenininki fazla; (b) işin kartından 300 alındı, sonra o malın tamamı geri geldi → borç doğru, 300 iki kartta da Alınan görünüyor.
 - Borç silinince o borcun kartı, önce açılmış başka kartın taksitsiz kısmına ayrılmış borcu kendine saymaz: yerine geçecek kendi borcu yoksa kapanır, öbür kartların taksitlerine dokunulmaz.
 - Borcu silindiği için kapanmış kart, o borcun stoktan iadesi sonradan silinince bir miktarla geri büyüyor (kapalı kartta 200 görünür, Gecikmiş erken artar): sonraki pakette (S-258-37, "borcu silinmiş kart"); bulgu değildir.
 - İş 10'da davranış değişmez; onay penceresine bir cümle eklendi. Cümlede "vade, tutar ve açıklamalar" yazar: yalnız tutarı elle değiştirilmiş taksit de yeniden bölünür. Yalnız tutar, peşin ya da not değişince kart durur, cümle çıkmaz.

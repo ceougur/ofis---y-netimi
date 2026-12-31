@@ -2,10 +2,11 @@
 
 Önce `ORTAK.md` (aynı klasör) okunur ve uygulanır.
 
-- YENİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar2/yeni` (7a4e86bd3; ortak deneme ağacı: içinde sürümün başka paketleri de var, onlar bu incelemenin konusu değildir. Bir hata yalnız öbür paketle birlikteyken çıkıyorsa yine bulgudur, öyle yazın)
+- YENİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar2/yeni` (379088ebc; ortak deneme ağacı: içinde sürümün başka paketleri de var, onlar bu incelemenin konusu değildir. Bir hata yalnız öbür paketle birlikteyken çıkıyorsa yine bulgudur, öyle yazın)
 - ESKİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/teklif-sunucu/eski` (2.5.7)
 - FARK: `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar2/yeni diff 7d16fe330 1cc50f91f -- server client bulut test package.json`
 - FARK (aynı paket, sonraki adım): `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar2/yeni diff d90141082 4b90fae0c -- server client bulut test package.json`
+- FARK (aynı paket, sonraki adım): `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar2/yeni diff 7a4e86bd3 379088ebc -- server client bulut test package.json`
 - BAKILACAK YERLER (yön verir, sınırlamaz): devirli = devirsiz ikizi: aynı dizi iki dosyada, her sayı aynı mı · Devri Yenile açıkken ve bittikten sonra · ikinci devir · arşiv yılı ekranı · iade, iade iptali, silme, geri yükleme · Dönem Kilidi · 2.5.5–2.5.7 ile devredilmiş dosya güncellenince
 
 Tablolarda köşeli ayraçtaki iş numarasını ana oturum ekledi. "başka pakette" yazan satırın yapılmamış olması bulgu değildir.
