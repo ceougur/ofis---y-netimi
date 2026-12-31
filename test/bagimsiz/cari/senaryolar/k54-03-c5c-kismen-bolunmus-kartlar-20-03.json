@@ -2,7 +2,7 @@
  "dil": "destekofis-cari/3",
  "ad": "k54-03-c5c-kismen-bolunmus-kartlar-20-03",
  "bugun": "2027-03-20",
- "aciklama": "2.5.8 bakım 54 (KARARLAR §66): kısmen bölünmüş taksit kartları (P = taksitlere bölünmemiş kısım, vadesi borcun kendi günü). Kart 600 = P 300 + 3 × 100; K1 taksitleri 01.02 / 01.03 / 01.04, K2 10.02 / 10.03 / 10.04 (EB'de 10.04 / 10.05 / 10.06). Elle: A karttan 500 → P2 300, iki taksit 200. EB 1.000 = P1 + P2 + K1'in üç taksiti + 10.04'ün 100'ü. F 700 = P1 + P2 + 01.02. GB karttan 250 (P2 50 kalır), cariden 300 (P1), iade 200 = P2 50 + 01.02 100 + 10.02'nin 50'si. HA F2'nin iadesi K2'yi 0'a, F1'in 200'ü P1'i 100'e indirir. HC iade 800 = P1 + P2 + 01.02 + 10.02. I 900 = P1 + P2 + P3'ün 300'ü (karttan 100 alınmıştı). J ortadaki iş silinir, geri yüklenir. L avans 400 = P1 300 + 01.02. MA / MB 12.000'lik faturanın son taksiti silinir / 400'e iner, 7.000 alınır. NA / NB / NP kartın günü 200 indirim (karttan sonra / önce), 200'lük borç silinir. Devir eşi (31.12.2026 sonu; J'de borç devirden önce silinip yüklenirse): her sayı aynı; GA / HB'de bakiye ve toplam.",
+ "aciklama": "2.5.8 bakım 54 (KARARLAR §66): kısmen bölünmüş taksit kartları (P = taksitlere bölünmemiş kısım, vadesi borcun kendi günü). Kart 600 = P 300 + 3 × 100; K1 taksitleri 01.02 / 01.03 / 01.04, K2 10.02 / 10.03 / 10.04 (EB'de 10.04 / 10.05 / 10.06). Elle: A karttan 500 → P2 300, iki taksit 200. EB 1.000 = P1 + P2 + K1'in üç taksiti + 10.04'ün 100'ü. F 700 = P1 + P2 + 01.02. GB karttan 250 (P2 50 kalır), cariden 300 (P1), iade 200 = P2 50 + 01.02 100 + 10.02'nin 50'si. HA F2'nin iadesi K2'yi 0'a, F1'in 200'ü P1'i 100'e indirir. HC iade 800 = P1 + P2 + 01.02 + 10.02. I 900 = P1 + P2 + P3'ün 300'ü (karttan 100 alınmıştı). J ortadaki iş silinir, geri yüklenir. L avans 400 = P1 300 + 01.02. MA / MB 12.000'lik faturanın son taksiti silinir / 400'e iner, 7.000 alınır. NA / NB / NP kartın günü 200 indirim (karttan sonra / önce), 200'lük borç silinir. Devir eşi (31.12.2026 sonu; J'de borç devirden önce silinip yüklenirse): her sayı aynı; GA / HB'de bakiye ve toplam. BAKIM 55 (§67 Y55-12): NB / NP'de Tutar artık yazılmaz (eski beklenti 1.000; indirim karttan önce yazılmışken borç silindi — kararda yalnız Kalan 800 var).",
  "dayanak": "KARARLAR §66 Y54-6 … Y54-10; S-258-10 = A, S-258-14 = A, S-258-42 = A; §61 Y49-1, §40 S254 = C, §28 S162 = B",
  "adimlar": [
   {
@@ -1268,12 +1268,10 @@
   "k1:cari:NB:bakiye": 80000,
   "k1:cari:NB:gecikmis": 30000,
   "k1:kart:K1NB:kalan": 80000,
-  "k1:kart:K1NB:toplam": 100000,
   "k1:cari:NP:bakiye": 80000,
   "k1:cari:NP:gecikmis": 80000,
   "k1:kart:K1NP:kalan": 80000,
   "k1:cari:NP:kartKalanToplam": 80000,
-  "k1:kart:K1NP:toplam": 100000,
   "k1:cari:Q:bakiye": 100000,
   "k1:cari:Q:gecikmis": 80000,
   "k1:kart:K1Q:kalan": 60000,
@@ -1295,7 +1293,9 @@
   "k1:cari:GA:gecikmis",
   "k1:kart:K1GA:kalan",
   "k1:kart:K2GA:kalan",
-  "k1:cari:HB:gecikmis"
+  "k1:cari:HB:gecikmis",
+  "k1:kart:K1NB:toplam",
+  "k1:kart:K1NP:toplam"
  ],
  "elleBelirsiz": [
   [
