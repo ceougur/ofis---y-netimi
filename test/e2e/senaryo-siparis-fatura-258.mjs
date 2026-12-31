@@ -373,7 +373,7 @@ try {
     await context.close();
     const satisci = o.server.client();
     await must("giriş", satisci.login("bankasiz", "Personel-2026!"));
-    const f = await must("bankasız fatura", satisci.post(`${W}/invoices`, { kind: "sale", scenario: "goods_sale", profile: "KAGIT", accountId: cari, issueDate: "2026-11-05", status: "issued", lines: satirlar({ orderLineId: s.lines[0].id }), payment: { cash: [], cheques: [], endorse: [], rest: "installments", installments: { count: 5, firstDue: "2026-12-05", everyMonths: 1 } } }));
+    const { data: f } = await must("bankasız fatura", satisci.post(`${W}/invoices`, { kind: "sale", scenario: "goods_sale", profile: "KAGIT", accountId: cari, issueDate: "2026-11-05", status: "issued", lines: satirlar({ orderLineId: s.lines[0].id }), payment: { cash: [], cheques: [], endorse: [], rest: "installments", installments: { count: 5, firstDue: "2026-12-05", everyMonths: 1 } } }));
     esit([await taksitler(f), await kalan(s.id)], [[5000, 5000, 5000, 5000, 5000], [0]], "banka yetkisi olmayan satışçının faturası: 5 × 5.000");
   });
 
