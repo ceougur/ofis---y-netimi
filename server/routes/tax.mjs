@@ -325,6 +325,10 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
     const prev = previousMonth(month);
     const prevFigures = table.of(prev);
     if ((prevFigures.out || prevFigures.input) && !active.some(item => item.month === prev)) warnings.push(`${monthLabel(prev)} mahsup edilmedi; devreden KDV o ayın mahsubundan gelir. Önce ${monthLabel(prev)} ayını mahsup etmeniz önerilir.`);
+    // 2.5.8 ET-26 (S-258-15 = A): önceki ayların mahsubu güncel değilse (fiş listesinin 'Mahsuptan Sonra Değişti'si ya da Devri Yenile'nin değiştirdiği devreden) uyarır, durdurmaz;
+    // hesap değişmez. Cümle KDV Özeti'nin notuyla aynı (S-M1-3 = C).
+    const stale = listOf(table, active).filter(item => item.month < month && (item.stale || Number(item.carryInMinor) !== table.of(item.month).carry));
+    if (stale.length) warnings.push(`${stale.map(item => item.label).join(", ")} (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin).`);
     return {
       ...row,
       carriedInMinor: carried,

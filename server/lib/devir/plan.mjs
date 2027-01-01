@@ -362,9 +362,9 @@ function itemText(item, cls, docs, { party = "", returns = null, kept = "" } = {
 
 /**
  * Bir carinin devir satırları (tasarım §3.5): açık kalemler (TYK'nın K'deki kalemleri, şüpheli pay düşülmüş — M13), Borç Toplamı / Alacak Toplamı ya da Devir Bakiyesi.
- * items: buildObligations(...).items (TL; program biçimi). debit / credit: CH'nin ≤K borç / alacak toplamı (kuruş). Dönüş: satırlar + özet.
+ * items: buildObligations(...).items (TL; program biçimi). debit / credit: CH'nin ≤K borç / alacak toplamı (kuruş). doubtfulMinor: carinin K'de şüphelide kalan tutarı (kuruş). Dönüş: satırlar + özet.
  */
-export function accountRows({ party, account, debit, credit, items, option, year, nextDay, cardById, docs, returns = null, itemNotes = new Map() }) {
+export function accountRows({ party, account, debit, credit, items, option, year, nextDay, cardById, docs, returns = null, itemNotes = new Map(), doubtfulMinor = 0 }) {
   const balance = debit - credit;
   const open = [];
   for (const item of items) {
@@ -394,8 +394,9 @@ export function accountRows({ party, account, debit, credit, items, option, year
   const rows = [];
   const base = (tur, yon, tutarMinor, aciklama, extra = {}) => ({ kimlik: `devir-${year}-cari-${party}-${tur}`, tur, tarih: nextDay, yon, tutarMinor, aciklama, kaynak: "devir", acilis: true, vade: "", ...extra });
   // M12 (EK-1, AYNEN): "Bakiyesi 0 ve açık kalemi olmayan cariye HİÇ satır yazılmaz — iki seçenekte de." (D3 tur 2: hareketli ama K'de bakiyesi 0 olan caride iki eşit toplam satırı yazılıyordu.)
-  // 0,00 TL'lik kalem (yukarıda allDoubtful) açık kalem sayılmaz: toplam satırı gerektirmez, yalnız kendisi yazılır.
-  const carries = balance !== 0 || open.some(row => row.amount > 0);
+  // 0,00 TL'lik kalem (yukarıda allDoubtful) açık kalem sayılmaz: toplam satırı gerektirmez, yalnız kendisi yazılır. 2.5.8 (S-258-60 = A): kalan borcunun TAMAMI şüphelide olan (doubtfulMinor) carinin
+  // bakiyesi 0 değildir; iki toplam satırı (net 0) ona da yazılır.
+  const carries = balance !== 0 || doubtfulMinor > 0 || open.some(row => row.amount > 0);
   if (carries && option === "sadece-bakiye") {
     if (net) rows.push(base("devir-bakiyesi", net > 0 ? "debt" : "credit", Math.abs(net), "Devir Bakiyesi", { kuyrugaGirenMinor: net }));
   } else if (carries) {
@@ -586,6 +587,21 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
       row.credit -= minor;
     }
   }
+  // 2.5.8 ET-03 (S-258-13 = A): cari ekstresinde şüpheliye alma / çıkarma satırı da yoktur → özet satırlar onu saymaz; şüpheli hesaba (128) yazılmış tahsilat ve Değersiz ise ekstrede
+  // vardır, sayılır. İki yana aynı tutar eklenip çıkarılır: K bakiyesi ve net değişmez (kalan şüpheli tutar kendi satırındadır — lib/devir/apply.mjs adım 7).
+  for (const entry of entries) {
+    const id = String(entry.id);
+    if (id.startsWith("doubtful-release:")) continue;
+    const take = id.startsWith("doubtful-take:");
+    for (const line of entry.lines || []) {
+      if (!line.party || (take ? !CH_ACCOUNTS.has(line.account) : line.account !== "128")) continue;
+      const row = chByParty.get(line.party)?.get(CH_OF_TYPE[parties.get(line.party)?.type] || "120");
+      if (!row) continue;
+      const minor = (take ? -1 : 1) * (Number(line.credit) || 0);
+      row.debit += minor;
+      row.credit += minor;
+    }
+  }
   const accounts = [];
   const netByParty = new Map();
   const allParties = [...new Set([...parties.keys(), ...chByParty.keys(), ...(facts.obligations ? facts.obligations.keys() : [])])].sort(cmp);
@@ -606,7 +622,7 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
     for (const account of kinds) {
       const cell = list.get(account) || { debit: 0, credit: 0 };
       const mine = account === own;
-      const out = accountRows({ party: account === own ? id : `${id}-${account}`, account, debit: cell.debit, credit: cell.credit, items: mine ? items : [], option, year, nextDay, cardById, docs, returns, itemNotes: facts.itemNotes });
+      const out = accountRows({ party: account === own ? id : `${id}-${account}`, account, debit: cell.debit, credit: cell.credit, items: mine ? items : [], option, year, nextDay, cardById, docs, returns, itemNotes: facts.itemNotes, doubtfulMinor: mine ? doubtfulByParty.get(id)?.remainingMinor || 0 : 0 });
       // Kartlı / şüpheli olmayan … : CH hücresi (K kapanışı) = satırların toplamı (yön işaretli) — değişmez (M13: CH açılışı + Σ CH açık kalemleri = CH bakiyesi, 128 hariç).
       const rowsMinor = out.rows.reduce((sum, row) => sum + (row.yon === "debt" ? row.tutarMinor : -row.tutarMinor), 0);
       netByParty.set(id, (netByParty.get(id) || 0) + out.net);
@@ -894,7 +910,7 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
       oncekiYillar: closing.priorResults,
       ...(closing.aktarimlar.length ? { aktarimlar: closing.aktarimlar } : {}),
     },
-    newYear: { kasa: cash, banka: bank, cariler: accounts, digerAltDefter: other, kartlar: cards, evraklar: cheques, stok: stock, supheli: doubtful, vergi: vat, acilisFisi: openingVoucher, baglar: links, mahsupAyirmalari: offsetPlan, sablonlar: repeats, budama: prune, pos: posCarry },
+    newYear: { kasa: cash, banka: bank, cariler: accounts, digerAltDefter: other, kartlar: cards, evraklar: cheques, stok: stock, supheli: doubtful, vergi: vat, acilisFisi: openingVoucher, baglar: links, mahsupAyirmalari: offsetPlan, sablonlar: repeats, teklifSiparis: { teklif: facts.tradeDocs?.offer || 0, siparis: facts.tradeDocs?.order || 0 }, budama: prune, pos: posCarry },
     degismezler: invariants,
     sorunlar: problems,
     sayilar: counts,

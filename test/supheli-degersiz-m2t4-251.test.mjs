@@ -19,6 +19,8 @@
 //   @17.09: S264 → o günün bağlı payı Değersiz'den SONRA sayılır → kalan 3.000; bakiye sınırı 1.023,55 → sınır 1.023,55; S155: yazımdan sonra borç 0, kaydın kalanına (1.976,45) aynı günün bağlı
 //   tahsilatı düşer → açık şüpheli 0 → öneri 1.023,55, yazımdan sonra bakiye 0. (M8 mutantı aynı günün kesitini önceki günden okur → öneri 23,55.)
 //   İkinci vaka: bağlı 1.000 (aynı gün, kayıttan sonra) + 20.09 bağlı 200 → bakiye 2.700 → sınır ve öneri 2.700, sonra bakiye 0 (M8: öneri 1.900).
+// 2.5.8 S-258-59 = A (kullanıcı): şüpheliye almadan ÖNCE yazılmış aynı günkü bağlı tahsilat artık şüpheliden düşmez → T'nin tahsilatı aynı gün Şüpheliye Al'dan SONRA yazılır; elle sayılar aynı. Önce yazılan hâl
+//   ayrıca sınanır (`paidFirst`): kaydın kalanı 3.000'dir, bu yüzden borcu azaltan her düzeltmede şüpheli kaydın da düzeltilmesi istenir.
 // Sahte saat 15.10.2026 (ders 13), akan saat; iki saat diliminde koşulur.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
@@ -47,8 +49,8 @@ const balanceOf = async (api, party) => (await must("kart", api.get(`${ACC}/${pa
 const tlText = minor => (minor / 100).toFixed(2).replace(".", ",");
 const writeOffsOf = async (api, party, did) => (await must("liste", api.get(`${ACC}/${party}/doubtful`))).records.find(item => item.id === did)?.writeOffs || [];
 
-// Taban T; debtCard: Borç Yaz yerine 3.400'lük taksit kartı.
-async function base(api, name, { debtCard = false, writeOff = true } = {}) {
+// Taban T; debtCard: Borç Yaz yerine 3.400'lük taksit kartı; paidFirst: bağlı tahsilat Şüpheliye Al'dan önce.
+async function base(api, name, { debtCard = false, writeOff = true, paidFirst = false } = {}) {
   const a = await must("cari", api.post(ACC, { name, type: "customer", registeredOn: "2026-09-01", phone: nextPhone("461") }));
   const inv = await must("fatura", api.post(INV, saleBody(a.id, 2900)));
   let debt = null;
@@ -56,8 +58,10 @@ async function base(api, name, { debtCard = false, writeOff = true } = {}) {
   else {
     await must("borç", api.post(`${ACC}/${a.id}/entries`, { kind: "debt", amount: "3400", date: "2026-09-12", note: "Borç" }));
   }
-  await must("bağlı", api.post(`${ACC}/${a.id}/entries`, pay("2876,45", "2026-09-17", inv.id)));
+  const paid = () => must("bağlı", api.post(`${ACC}/${a.id}/entries`, pay("2876,45", "2026-09-17", inv.id)));
+  if (paidFirst) await paid();
   const s = (await must("şüpheli", api.post(`${ACC}/${a.id}/doubtful`, { amount: "3000", date: "2026-09-17", reason: "lawsuit" }))).record.id;
+  if (!paidFirst) await paid();
   if (writeOff) await must("Değersiz", api.post(`${ACC}/${a.id}/doubtful/${s}/write-off`, { amount: "3000", date: "2026-09-17" }));
   return { a, inv, s, debt };
 }
@@ -205,6 +209,31 @@ describe("2.5.1 M2 tur 4 — S-DKM2T3-1 = A: Değersiz satırı olan caride Bor�
       const q = await must("form", api.get(`${ACC}/${b.a.id}/doubtful/${b.s}/write-off?date=2026-09-17`));
       assert.equal(q.offerMinor, 12355);
       await must("Değersiz 123,55", api.post(`${ACC}/${b.a.id}/doubtful/${b.s}/write-off`, { amount: "123,55", date: "2026-09-17" }));
+      assert.equal(await balanceOf(api, b.a.id), 0);
+      assert.equal((await integrityOf(api)).ok, true);
+    } finally {
+      server.close();
+    }
+  });
+  it("tahsilat aynı gün önce yazılmışsa (S-258-59) kaydın kalanı 3.000: 3.400 → 100 düzeltmesinin iletisi şüpheli kaydın da düzeltilmesini söyler, izlenen yol kabul ettirir (123,55)", async () => {
+    const { server, api, store } = await boot();
+    try {
+      const b = await base(api, "M2T4 Önce Ödeme", { paidFirst: true });
+      const debt = debtIdOf(store, b.a.id);
+      const body = { kind: "debt", amount: "100", date: "2026-09-12", note: "Borç" };
+      assert.equal(await balanceOf(api, b.a.id), 423.55);
+      const r = await api.put(`${ACC}/${b.a.id}/entries/${debt}`, body);
+      assert.equal(r.status, 409, JSON.stringify(r.data).slice(0, 400));
+      assert.equal(r.code, "doubtful-writeoff-balance", r.error);
+      assert.ok(r.error.includes("düzeltmeden sonra carinin borcu (123,55 TL) şüpheli kaydın kalanını (3.000,00 TL) karşılamaz."), r.error);
+      heldTail(r.error, "borç hareketini düzeltin");
+      await deleteWriteOffs(api, b.a.id, b.s);
+      assert.equal((await api.put(`${ACC}/${b.a.id}/entries/${debt}`, body)).code, "ledger-integrity", "yalnız Değersiz silinince yine ret");
+      await must("şüpheli kaydı sil", api.del(`${ACC}/${b.a.id}/doubtful/${b.s}`));
+      await must("borç 100", api.put(`${ACC}/${b.a.id}/entries/${debt}`, body));
+      assert.equal(await balanceOf(api, b.a.id), 123.55);
+      const s = (await must("yeniden şüpheliye", api.post(`${ACC}/${b.a.id}/doubtful`, { amount: "123,55", date: "2026-09-17", reason: "lawsuit" }))).record.id;
+      await must("Değersiz 123,55", api.post(`${ACC}/${b.a.id}/doubtful/${s}/write-off`, { amount: "123,55", date: TODAY }));
       assert.equal(await balanceOf(api, b.a.id), 0);
       assert.equal((await integrityOf(api)).ok, true);
     } finally {
@@ -418,8 +447,8 @@ describe("2.5.1 M2 tur 4 — ORTA-1: değişmez (i)'nin Silinenler taraması diz
       const a = await must("cari", api.post(ACC, { name: "M2T4 Ara Silme", type: "customer", registeredOn: "2026-09-01", phone: nextPhone("466") }));
       const inv = await must("fatura", api.post(INV, saleBody(a.id, 2900)));
       await must("borç", api.post(`${ACC}/${a.id}/entries`, { kind: "debt", amount: "6400", date: "2026-09-12", note: "Borç" }));
-      await must("bağlı", api.post(`${ACC}/${a.id}/entries`, pay("2876,45", "2026-09-17", inv.id)));
       const s = (await must("şüpheli", api.post(`${ACC}/${a.id}/doubtful`, { amount: "3000", date: "2026-09-17", reason: "lawsuit" }))).record.id;
+      await must("bağlı", api.post(`${ACC}/${a.id}/entries`, pay("2876,45", "2026-09-17", inv.id)));
       await must("Değersiz 1.000", api.post(`${ACC}/${a.id}/doubtful/${s}/write-off`, { amount: "1000", date: "2026-09-17" }));
       assert.equal(await balanceOf(api, a.id), 5423.55);
       const s2 = (await must("S2", api.post(`${ACC}/${a.id}/doubtful`, { amount: "1000", date: "2026-10-01", reason: "lawsuit" }))).record.id;

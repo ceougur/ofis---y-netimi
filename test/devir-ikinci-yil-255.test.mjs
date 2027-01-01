@@ -18,7 +18,7 @@ import { bitir, read, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
 import { at, waitJob } from "./fixtures/devir-d4b2-ortak.mjs";
 import { geriAl, tablesOf } from "./fixtures/devir-d4c1-ortak.mjs";
-import { hucreKurus, islemler, kurus, saat, taksit } from "./fixtures/para-254-ortak.mjs";
+import { hucreKurus, islemler, kurus, raporSatirlari, saat, taksit } from "./fixtures/para-254-ortak.mjs";
 import { bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
 import { removeTestDir } from "./helpers.mjs";
 
@@ -121,8 +121,9 @@ async function gorunum(p, hucreler) {
   const adlar = Object.values(hucreler).map(o => o.ad);
   const raporlar = {};
   for (const [id, sorgu] of [["acik-faturalar", ""], ["alacak-yaslandirma", ""], ["taksit-kartlari", "planStatus=all"], ["taksit-vadeleri", "from=2026-01-01&to=2030-12-31"], ["geciken-taksitler", ""]]) {
-    const { rows, total } = await p.rapor(id, sorgu);
-    assert.equal(rows.length, total, `${id}: rapor kesilmemiş`);
+    const rapor = await p.rapor(id, sorgu);
+    assert.equal(rapor.rows.length, rapor.total, `${id}: rapor kesilmemiş`);
+    const rows = raporSatirlari(id, rapor);
     raporlar[id] = Object.fromEntries(adlar.map(ad => [ad, rows.filter(row => row.includes(ad)).map(satirMetni)]));
   }
   const liste = (await p.ok("Cari Listesi", p.api.get(p.w("accounts?limit=500")))).accounts;

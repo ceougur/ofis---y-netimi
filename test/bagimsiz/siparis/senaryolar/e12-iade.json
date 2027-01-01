@@ -1,0 +1,10 @@
+{"ad": "e12-iade",
+ "aciklama": "İade ve iadenin iptali kalanı değiştirmez",
+ "kural": ["K3.6"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S1", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}]},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "100"}], "toplam": "12000.00"},
+  {"olay": "iade", "bugun": "2026-10-03", "ad": "I1", "fatura": "F1", "tarih": "2026-10-03", "satirlar": [{"satir": "1", "miktar": "30"}], "bekle": {"siparis": {"S1": {"durum": "Tamamlandı", "1": ["100", "100", "0", "0"]}}, "sipariste": {"A": "0"}, "cari": {"M1": null}}},
+  {"olay": "iade_iptal", "bugun": "2026-10-04", "iade": "I1", "bekle": {"siparis": {"S1": {"durum": "Tamamlandı", "1": ["100", "100", "0", "0"]}}}}
+ ]}

@@ -744,30 +744,54 @@
   });
 
   // ---------- Silinenler (v2.0.2) ----------
-  // 2.3.0 İz 5.6: işlem geçmişinden silinen not / telefon / haciz ayrı süzgeçte.
-  const TRASH_GROUPS = { row: ["row", "tab", "column"], document: ["document"], free: ["free-sheet", "free-row", "free-column"], money: ["payment", "cash", "plan", "plan-entry"], invoice: ["invoice"], history: ["note", "phone", "lien"] };
-  let trashItems = [];
-  function renderTrash() {
-    const body = $("#adm-trash");
-    const group = TRASH_GROUPS[$("#adm-trash-kind").value];
-    const items = group ? trashItems.filter(item => group.includes(item.kind)) : trashItems;
-    body.innerHTML = items.length
-      ? items
-          .map(
-            item => `<tr data-id="${esc(item.id)}"><td>${esc(HOF.formatDateTime(item.deletedAt))}</td><td>${esc(item.actorName || "—")}</td><td><span class="adm-kind">${esc(item.kindLabel)}</span></td><td class="adm-detail"><b>${esc(item.title || "—")}</b>${item.detail ? `<small>${esc(item.detail)}</small>` : ""}<small class="adm-trash-note${item.restorable ? "" : " is-blocked"}">${esc(item.note || "")}</small></td><td class="adm-right">${item.restorable ? '<button type="button" class="hof-button hof-button-small" data-restore>Geri Yükle</button>' : ""}</td></tr>`,
-          )
-          .join("")
-      : `<tr><td colspan="5">${trashItems.length ? "Bu türde silinen yok." : "Silinen bir şey yok."}</td></tr>`;
+  // 2.5.8 (15/4): arama, süzgeç ve sayfalama sunucudadır (server/lib/trash-list.mjs); adres ve sayfa düğmeleri Değişiklik Geçmişi'ninkidir (hof-gecmis.js).
+  let trashPage = 1;
+  let trashTurn = 0; // geç gelen eski yanıt yeni süzgecin üstüne yazılmaz
+  const trashFilter = () => ({ q: $("#adm-trash-q").value.trim(), type: $("#adm-trash-kind").value, user: $("#adm-trash-user").value, from: $("#adm-trash-from").value, to: $("#adm-trash-to").value });
+  const trashRow = item =>
+    `<tr data-id="${esc(item.id)}"><td>${esc(HOF.formatDateTime(item.deletedAt))}</td><td>${esc(item.actorName || "—")}</td><td><span class="adm-kind">${esc(item.kindLabel)}</span></td><td class="adm-detail"><b>${esc(item.title || "—")}</b>${item.detail ? `<small>${esc(item.detail)}</small>` : ""}<small class="adm-trash-note${item.restorable ? "" : " is-blocked"}">${esc(item.note || "")}</small></td><td class="adm-right">${item.restorable ? '<button type="button" class="hof-button hof-button-small" data-restore>Geri Yükle</button>' : ""}</td></tr>`;
+  function renderTrash(data, filter) {
+    const filtered = Object.values(filter).some(Boolean);
+    $("#adm-trash").innerHTML = data.rows.length ? data.rows.map(trashRow).join("") : `<tr><td colspan="5">${filtered ? "Bu süzgece uyan silinen yok." : "Silinen bir şey yok."}</td></tr>`;
+    $("#adm-trash-pager").innerHTML = HOF.gecmis.pagerHtml(data);
+    // Seçili kişinin son silineni geri yüklendiyse kişi listeden düşer: süzgeç sessizce "Herkes"e dönmesin, seçim ekranda kalsın.
+    const select = $("#adm-trash-user");
+    const chosen = select.selectedOptions[0];
+    const people = chosen?.value && !data.people.some(item => item.id === chosen.value) ? [...data.people, { id: chosen.value, name: chosen.textContent }] : data.people;
+    select.innerHTML = `<option value="">Herkes</option>${people.map(item => `<option value="${esc(item.id)}">${esc(item.name)}</option>`).join("")}`;
+    select.value = filter.user;
   }
   async function loadTrash() {
+    const mine = (trashTurn += 1);
+    const filter = trashFilter();
     try {
-      trashItems = await HOF.api("/api/admin/trash");
-      renderTrash();
+      // tz: "Başlangıç / Bitiş" ve aranan gün, satırda yazan silinme günüyle aynı saat diliminde.
+      const data = await HOF.api(`/api/admin/trash?${HOF.gecmis.queryOf(filter, { page: trashPage, tz: Intl.DateTimeFormat().resolvedOptions().timeZone })}`);
+      if (mine !== trashTurn) return;
+      trashPage = data.page;
+      renderTrash(data, filter);
     } catch (error) {
+      if (mine !== trashTurn) return;
       $("#adm-trash").innerHTML = `<tr><td colspan="5">${esc(error.message)}</td></tr>`;
+      $("#adm-trash-pager").innerHTML = "";
     }
   }
-  $("#adm-trash-kind").addEventListener("change", renderTrash);
+  const searchTrash = () => {
+    trashPage = 1;
+    loadTrash();
+  };
+  for (const id of ["kind", "user", "from", "to"]) $(`#adm-trash-${id}`).addEventListener("change", searchTrash);
+  let trashTyping = null;
+  $("#adm-trash-q").addEventListener("input", () => {
+    clearTimeout(trashTyping);
+    trashTyping = setTimeout(searchTrash, 350);
+  });
+  $("#adm-trash-pager").addEventListener("click", event => {
+    const button = event.target.closest("[data-page]");
+    if (!button) return;
+    trashPage = Number(button.dataset.page);
+    loadTrash();
+  });
   $("#adm-trash").addEventListener("click", async event => {
     const button = event.target.closest("[data-restore]");
     if (!button) return;
@@ -782,6 +806,14 @@
         // Yargıç K2 (plan §3.8, §3.9 K7): banka hesabını eksiye düşüren geri yükleme Uyar'daki hesapta sorulur ("Yine de Geri Yükle" →
         // negativeOk). Engelle (cash-blocked), pasif hesap ve yetki engeli sorulmaz; nedeni bildirilir. Hakem K5: banka hesabının reddi
         // cash-negative + accountId (plan §7).
+        // 2.5.8: siparişte kalandan fazlasını yazan fatura / taslak geri yüklenirken de sorulur.
+        if (error?.data?.code === "order-exceeds") {
+          const more = await HOF.confirm({ title: "Siparişten Fazla", message: `${error.message} Yine de geri yüklensin mi?`, confirmLabel: "Yine de Geri Yükle", cancelLabel: "Vazgeç", danger: true });
+          if (!more) throw new HOF.ApiError("Geri yüklenmedi: siparişte kalandan fazlasını yazıyor.", 409, { code: "bank-negative-cancelled" });
+          result = await send({ orderForce: true });
+          HOF.toast(result.message || "Geri yüklendi.", { type: "success" });
+          return loadTrash();
+        }
         if (error?.data?.code !== "cash-negative" || !error.data.accountId) throw error;
         const go = await HOF.confirm({ title: "Eksi Bakiye", message: String(error.message || "").replace(/Yine de kaydedilsin mi\?\s*$/, "Yine de geri yüklensin mi?"), confirmLabel: "Yine de Geri Yükle", cancelLabel: "Vazgeç", danger: true });
         if (!go) throw new HOF.ApiError("Geri yüklenmedi: işlem banka hesabının bakiyesini eksiye düşürüyor.", 409, { code: "bank-negative-cancelled" });
@@ -1067,6 +1099,9 @@
           : `Mutabakat: ${failures.length} denetimde sapma var (${failures.map(item => (legacyOnly(item) ? `${item.name} — eski sürümden kalan ${item.legacy} satır; yeni işlemler engellenmez` : item.name)).join(", ")}). ${failures.filter(item => !legacyOnly(item)).map(item => item.hint || "").filter(Boolean).join(" ")} Raporlar › Defter Mutabakatı'nda ayrıntıyı görün.`.replace(/\s+/g, " ")) + ruleDiffText.replace(/\s+/g, " ").trimEnd() + noticeText;
       health.classList.toggle("adm-error-text", !clean && !onlyLegacy);
       health.classList.toggle("adm-warn-text", clean ? notices.length + ruleDiffs.length > 0 : onlyLegacy);
+      // S-258-30 = A: eski sürümün küçülttüğü, günü geçmiş kartlar yalnız söylenir; sayı değişmez. Okunamazsa cümle yazılmaz (rapor kendi nedenini söyler).
+      const cards = await HOF.api("/api/workspace/report-center/kontrol-edilecek-taksit-kartlari").catch(() => null);
+      if (cards?.rows?.length) health.textContent += ` Kontrol edilecek ${cards.total ?? cards.rows.length} taksit kartı var: Raporlar › Tüm Raporlar › Kontrol Edilecek Taksit Kartları.`;
     } catch (error) {
       // Ç3 tur 3 (Ç3 küçük işler (c)): Mutabakat Testi çalışamazsa satır sessizce boşalmaz — neden görünür (ders 4: okunamayan boş değildir).
       health.textContent = `Mutabakat Testi çalıştırılamadı: ${error?.message || String(error)}`;
@@ -1143,6 +1178,8 @@
   $("#adm-period").addEventListener("submit", event => {
     event.preventDefault();
     if (lockBusy) return HOF.toast(lockBusy, { type: "error" });
+    const wrongDate = HOF.dateProblem($("#adm-period"));
+    if (wrongDate) return HOF.toast(wrongDate.message, { type: "error" });
     const value = $("#adm-period-date").value;
     if (!value) return HOF.toast("Kilitlenecek son günü seçin.", { type: "error" });
     savePeriod(value);
