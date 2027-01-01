@@ -1,0 +1,661 @@
+{
+ "degersiz": {
+  "bulgular": [
+   {
+    "baslik": "Geçmiş tarihle girilen şüpheli kayıtta, kaydın gününden SONRA kesilmiş eşit tutarlı fatura kaydın sayılıyor: değersiz tutar ve KDV payı yanlış faturadan",
+    "sinif": "ORTA",
+    "ornek": "Mehmet Bey'in Kasım'da iki faturası var: 720 (KDV 120, vade 15.11.2026) ve 600 (KDV 100, vade 16.11.2026). 20 Kasım'da 1.320'nin tamamı icraya verildi ama programa girilmedi. 10 Aralık'ta 1.320'lik yeni fatura kesildi (KDV 120, vade 15.02.2027). 15 Aralık'ta kayıt 20.11 tarihiyle girildi (1.320), 20 Aralık'ta değersiz yazıldı.",
+    "eski": "KDV payı 220; Gecikmiş 0; kalanlar 0 / 0 / 1.320; 191 = 220 (doğru)",
+    "onceki": "KDV payı 220; Gecikmiş 0; kalanlar 0 / 0 / 1.320; 191 = 220 (doğru)",
+    "yeni": "KDV payı 120; Gecikmiş 1.320; kalanlar 720 / 600 / 0; 191 = 120. Değersiz de geçmiş tarihle (25.11) yazılırsa borç yine eski iki faturadan düşüyor ama KDV payı yeni faturadan geliyor: kalanlar 0 / 0 / 1.320, Kasım sonu 191 = 120; pencere ile borç birbirini tutmuyor.",
+    "dogru": "Gecikmiş 0, KDV payı 120 + 100 = 220: 20 Kasım'da yalnız 720 + 600 vardı. Dayanak: 120'nin yorumu (\"kayıttan SONRA kesilen eşit tutarlı fatura kaydın sayılmaz\") ve S-254-IKI-SUPHELI = A (kayıt, kendisinden sonra kesilen faturayı tutmaz; borcun belge günü okunur). Aynı iş gününde girilirse yeni ağaç da 220 ve 0 veriyor (ikiz hücre).",
+    "nerede": "yalnız yenide",
+    "yer": "server/lib/bank/doubtful-vat.mjs:104-106 (ownDebts) ve ownDebtsOf içindeki bornAt / pieces",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh degersiz /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/degersiz/t6.mjs <yeni|onceki|eski> \"Aralıkta Yaz\" \"Kasımda Yaz\" \"Gününde Girilen (ikiz)\" ; ikinci örnek: aynı klasörde t4.mjs \"Geri Tarihli Kayıt\"",
+    "cikti": "t6-yeni.txt: ## Aralıkta Yaz: [{st:200,oneri:120},{borc:1320,gecikmis:1320},[720,600,0],120] | t6-onceki.txt ve t6-eski.txt: [{st:200,oneri:220},{borc:1320,gecikmis:0},[0,0,1320],220] | t6-yeni.txt ikiz: [{oneri:220},{borc:1320,gecikmis:0},[0,0,1320],220] | t4-yeni.txt Geri Tarihli Kayıt: oneri 100, kalan [100,1100]; t4-onceki.txt: oneri 183.33, kalan [100,1100]",
+    "kok": "ownDebts borcun kaydın sayılıp sayılmayacağına yalnız yazım anıyla (piece.at > record.at) bakıyor; kaydın GÜNÜ ile borcun belge günü karşılaştırılmıyor. Kayıt sonradan girilince arada kesilen fatura \"kayıttan önce\" sayılıyor, eşit tutarlı tek fatura da en eski borçların toplamının önüne geçiyor.",
+    "duzeltme": "pieces'e borcun belge günü (holdings kaleminin doğduğu gün), records'a kaydın günü eklenir; ownDebts'te açık borç süzgecine \"borcun günü kaydın gününden sonraysa aranmaz\" koşulu girer. Saklı held_debts bu hesaptan geldiği için ayrıca iş gerekmez. Devir satırında asıl belge günü okunmalı (holdDay). Yeni hücre: geç girilen kayıt = gününde girilen kayıt.",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": false,
+    "celiski": "S-258-120 = A, S-258-112 = A, S-258-50 = A ve S-254-IKI-SUPHELI = A (2.5.4 iş listesi, BM-254-IKI-SUPHELI-ONAY, satır 625) bakıldı. Düzeltme hepsiyle uyumlu; bugünkü davranış S-254-IKI-SUPHELI ile çelişiyor."
+   },
+   {
+    "baslik": "Kısmen değersiz yazılıp şüpheliden çıkarılan faturanın kalanı yeniden şüpheliye alınıp değersiz yazılınca tutar öbür faturadan düşüyor",
+    "sinif": "ORTA",
+    "ornek": "Mehmet Bey: 1.200 (vade 15.11.2026, KDV 200) ve 1.100 (vade 15.02.2027, KDV 100). 1 Aralık 1.100 şüpheliye; 5 Aralık 600'ü değersiz; 10 Aralık kalan 500 için anlaşıldı, şüpheliden çıkarıldı; anlaşma bozuldu, 15 Aralık 500 yeniden şüpheliye (1.100'lüğün açığı tam 500); 20 Aralık 500 değersiz.",
+    "eski": "Gecikmiş 100; kalanlar 100 / 1.100; KDV payı 100 + 83,33",
+    "onceki": "Gecikmiş 100; kalanlar 100 / 1.100; KDV payı 100 + 83,33",
+    "yeni": "Gecikmiş 700; kalanlar 700 / 500; KDV payı 54,55 + 83,33 = 137,88. Yıl içinde çıkarılıp Ocak'ta yeniden alınınca da aynı (devirsiz dosyada Gecikmiş 600); aynı iş devredilmiş dosyada doğru çıkıyor (1.200).",
+    "dogru": "Gecikmiş 1.200; kalanlar 1.200 / 0; KDV payı 54,55 + 45,45 = 100. S-258-120 = A: şüpheliye alınan tutar (500) 1.100'lük faturanın açığına (1.100 − 600 = 500) kuruşu kuruşuna eşit.",
+    "nerede": "yenide düzeldi ama eksik",
+    "yer": "server/lib/bank/doubtful-vat.mjs:357-360 (ownDebtsOf → viewOf; pieces holdingsOf(EVERY_DEBT)'ten)",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh degersiz /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/degersiz/t1.mjs <yeni|onceki|eski> \"Al-Yarım-Çıkar-Al-Yaz\" \"Al-Al-Yarım-Çıkar-Al-Yaz\" ; yıl geçişi: aynı klasörde t5.mjs yeni yeni devirsiz | yeni yeni devirli (\"Yarım Çıkar\")",
+    "cikti": "t1-yeni.txt: w1 oneri 54.55; ara {borc:1700,gecikmis:1200},[1200,500]; w2 oneri 83.33; {borc:1200,gecikmis:700},[700,500] | t1-onceki.txt ve t1-eski.txt: {borc:1200,gecikmis:100},[100,1100] | t5-yeni-yeni-devirsiz.txt Yarım Çıkar: gecikmis 600, pay 100; t5-yeni-yeni-devirli.txt: gecikmis 1200, pay 54.55",
+    "kok": "Açık borçlar Değersiz satırları yazılmamış sayılarak okunuyor (1.100'lük fatura yine 1.100 görünüyor). Yeni kayda bakılırken önceden çıkarılmış kayıt görünümden BÜTÜNÜYLE düşüyor; onunla birlikte değersiz yazılmış 600 de unutuluyor. Açık 500 yerine 1.100 sanılınca eşitlik bulunmuyor, tutar sıradaki en eski borca gidiyor.",
+    "duzeltme": "Görünümden çıkarılan kaydın yalnız çıkarılan kısmı (closedMinor) düşülür; değersiz yazılmış kısmı, satırlarının saklı dökümüyle (debts) yerinde kalır. Yani viewOf'ta gone kayıt silinmez, tutarı ve borçları satırlarınınkiyle değiştirilir.",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": false,
+    "celiski": "S-258-120 = A, S-258-112 = A, S-258-50 = A bakıldı; \"çıkarılmış kayıt borcunu sonra alınan kayda karşı tutmaz\" yorumu çıkarılan kısım içindir, değersiz yazılmış kısım için değil. Çelişki yok. Bilinen sınırlar listesindeki hiçbir maddeye girmiyor."
+   },
+   {
+    "baslik": "Yarısı ödenmiş, yarısı değersiz yazılmış satışın malı stoktan dönünce, müşterinin vadesi daha önce gelen başka borcu varsa program durmuyor",
+    "sinif": "ORTA",
+    "ornek": "Ayşe Hanım'ın 5.000 borcu var (vade 13.11.2026). 12 Kasım'da stoktan 12 adet × 100 = 1.200'lük satış iki taksite bölündü. 25 Kasım'da 1. taksit (600) karttan ödendi. 1 Aralık'ta kalan 600 şüpheliye alınıp değersiz yazıldı. 10 Aralık'ta malın yarısı (6 adet, 600) geldi, stok kartından Müşteri İadesi girildi.",
+    "eski": "İade giriyor, borç 5.000 → 4.400",
+    "onceki": "İade giriyor, borç 5.000 → 4.400",
+    "yeni": "İade giriyor (200), borç 5.000 → 4.400. Öbür borcun vadesi 01.12.2027 olsa program duruyor (409 doubtful-writeoff-invoice), borç 5.000 kalıyor. Faturalı satış (1.200, 600'ü faturaya bağlı ödenmiş) + stoktan iadede de aynı; aynı iade iade faturasıyla girilirse program duruyor.",
+    "dogru": "Durmalı, borç 5.000: satış 1.200 − iade 600 − ödenen 600 = 0; 600 değersizin altına inecek kalan yok. S-258-116 = A (\"Stokta da dursun ve aynı yolu yazsın\"). Paketin kendi sınaması da aynı hâli (\"Ödenmiş\") ret sayıyor; yalnız öbür borcun vadesi orada sonradır.",
+    "nerede": "yenide düzeldi ama eksik",
+    "yer": "server/lib/bank/doubtful.mjs:1065 (writeOffDebtGuard, room) ve server/lib/bank/doubtful-vat.mjs:530 (returnedOn, left)",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh degersiz /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/degersiz/t3.mjs <yeni|onceki|eski>",
+    "cikti": "t3-yeni.txt: Taksitli Yarı Ödenmiş, Eski Borç Önce: {borc:5000},[200],{borc:4400,gecikmis:4400} | Öbür Borç Sonra: [409,doubtful-writeoff-invoice],{borc:5000} | Faturalı, Stok, Eski Borç Önce: [200],{borc:4400} | Faturalı, Fatura, Eski Borç Önce: [409,doubtful-writeoff-invoice],{borc:5000} | t3-onceki.txt, t3-eski.txt ve t3-eski-taksitli.txt: [200],{borc:4400}",
+    "kok": "Koruma, tahsilatı ancak işlem satışın açık kalanını (left) düşürdüyse hesaba katıyor. Stok iadesi satışa bağlı değildir, alacağı vadesi en önce gelen borcu kapatır; o borç başka bir borçsa satışın açığı düşmez ve yalnız toplam tutara (1.200 − 600 = 600) bakılır, ödenmiş 600 unutulur.",
+    "duzeltme": "Stok iadesinde ölçü, iadenin satıştan düşürdüğü tutarla kurulur: kalan = en küçük(total, before.left − (before.total − total)). Fatura, Borç Yaz ve kart yolları değişmez. Sınamanın \"Ödenmiş\" hücresine, 5.000'in vadesi önce gelen ikizi eklenir.",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": false,
+    "celiski": "S-258-116 = A ve S-258-27 = A bakıldı; çelişki yok. \"Peşin satılmış malın açık hesaba iadesi\" bilinen sınırı bu değildir (satış açık hesap, taksitli ya da faturalı)."
+   }
+  ],
+  "okunan": "Ortak görev metni, paket metni ve prensip belgesi §3. Yedi commit'in farkı: doubtful-vat.mjs'in son hâli baştan sona; doubtful.mjs'te writeOffDebtGuard, take, release, writeOffQuote, keepOwnDebts, contextOf, writeOff, remove, removeWriteOff, restore; obligation-queue.mjs (closeWriteOff, DEBT_HOMES, holdDoubtful, doubtfulHoldings), obligation-input.mjs, receivable-aging.mjs, devir/history.mjs, devir/renew.mjs, göç 72, routes/accounts, invoices, stock farkları. Çağıranlar: writeOffGuardOf (fatura iade / düzenle / iptal / iade geri yükleme, kart sil / düzenle / dağıt, cari hareketi, stok), stockReturnGuardOf (stok ekle / düzelt / geri yükle), goneDebt, shareStillFree, ownDebtsToKeep. Testlerden degersiz-stok-iade-258, degersiz-kendi-faturasi-258 ve goc72-258'in baş bölümleri (kurulum ve hücreler). Eski karar: 2.5.4 iş listesi satır 625. Ekran (client) bu farkta değişmemiş, ayrıca okunmadı.",
+  "denenen": [
+   "t1 (üç ağaç): tek kayıt, iki eşit fatura + bir başka, faturaya bağlı kısmî tahsilat önce / sonra, hepsi al - kısmî yaz - çıkar - yeni fatura - al, iki Borç Yaz: yenide doğru (Gecikmiş 1.200, pay kendi faturasının). Kısmî yaz - çıkar - al - yaz: YANLIŞ (bulgu).",
+   "t1 \"Öbürüne Bağlı Tahsilat\": kayıttan sonra öbür faturaya bağlanan 1.200 kaydı kapatıyor, o günkü tarihle değersiz yazılamıyor; üç ağaçta da aynı, bu farkın konusu değil.",
+   "t2 (üç ağaç): 116 örneği, 1 / 6 / 12 adet iade, üç adım (borç 5.000), üç adımdan sonra 1 adet daha (durur), önceki satış bütünüyle iade edilmişken değersiz satışın iadesi (durur), değersiz satışı olan ürünün silinmesi (borç değişmez): yenide doğru.",
+   "t3: yarı ödenmiş + yarı değersiz satış, öbür borç önce / sonra, stoktan / iade faturasıyla (üç ağaç): vadesi önce gelen borçta YANLIŞ (bulgu).",
+   "t4 (yeni ve önceki): avanslı, taksitli fatura kısmî + kısmî, sil - geri yükle - sil - yeniden yaz (191 = 100), fatura tutarı kayıttan sonra büyür, kayıttan sonra taksitlendirilen fatura, karşılıksız çekten kayıt, tutarı belirsiz kayıt + belli kayıt: yenide doğru. Geri tarihli kayıt: YANLIŞ (bulgu). Faturası iptal edilip yeniden kesilen kayıt bugünkü gibi sıradan düşüyor (yorumdaki \"sonra kesilen sayılmaz\").",
+   "t5: 2.5.7'nin gerçek koduyla yazılmış dosya yenide açıldı, devredilmemiş ve 2.5.7 ile devredilmiş; sekiz müşteride göçten sonra borç ve Gecikmiş oynamadı, sonra yazılan değersiz kendi faturasından düştü, Yaşlandırma ile Gecikmiş aynı borcu gösterdi, mutabakat iyi. Aynısı yeni ağaçla yazılıp devredilmiş dosyada da.",
+   "t6 (üç ağaç): geç girilen kayıt ve gününde girilen ikizi; üç faturadan ikisinin toplamı.",
+   "Paketin rastgele dizi testi iki yeni tohumla (977, 3131): 2 test, 2 geçti, 0 kaldı, 0 atlandı (rastgele.txt)."
+  ],
+  "dogrulanmadi": [
+   "Kayıttan sonra taksitlendirilen (Mevcut Borç kartı) 1.100'lük fatura değersiz yazılınca tutar doğru borçtan düşüyor (Gecikmiş 1.200) ama KDV payı 0 ve nedeni \"sonradan taksitlendirildi\" (t4-yeni.txt \"Sonradan Taksit\"; önceki ağaçta yanlış faturadan 183,33). Yazılı neden bu paketten önce de vardı; kaydın borcu saklı olduğu hâlde 120'nin \"KDV de onun KDV'si olsun\" sözüne girer mi belli değil, bulgu saymadım.",
+   "Çek tutarı başka bir açık faturaya da eşitken karşılıksız çekten alınan kaydın her zaman çekin borcunda kaldığı: denenen örnekte doğruydu; çekin faturasının vadesi öbür eşit faturadan sonra olduğu hâl koşulmadı."
+  ],
+  "denenmeyen": [
+   "Devri Yenile, yedekten geri yükleme, iki şirket, iki kişi aynı anda, yetkisiz kullanıcı, kilitli dönem: bu incelemede ayrıca koşulmadı.",
+   "2.5.5 ve 2.5.6 ile devredilmiş dosya (yalnız 2.5.7 ile denendi); ikinci devir.",
+   "Ekran ve mobil görünüm; Değersiz penceresinin KDV notunun ekranda okunuşu.",
+   "Serbest meslek defteri, tevkifatlı fatura, arşivi okunamayan dosya.",
+   "Alış da yapılan (iki yönlü) cari.",
+   "Stok iadesinin düzeltme ve geri yükleme yolunda ikinci stok bulgusunun hâli (aynı koruma işlevi; yalnız yeni iade koşuldu).",
+   "TZ=Europe/Istanbul ile koşu."
+  ],
+  "testDisi": [
+   "degersiz-stok-iade-258: bütün hücrelerde öbür borcun (5.000) vadesi SONRA geliyor (01.12.2027; dosya başında da böyle yazılı). \"Ödenmiş\" hücresi bu kolay veriyle geçiyor; vadesi önce gelen borçla aynı hâl kabul ediliyor (stok bulgusu).",
+   "degersiz-kendi-faturasi-258: okunan hücrelerde kısmî değersiz + çıkar + kalanı yeniden al dizisi yok (\"Yeniden Alınan\" ve \"Yine Kendi Faturası\"nda çıkarılan kayıtta değersiz satır yok).",
+   "Aynı dosyanın okunan hücrelerinde şüpheli kayıtlar hep kendi gününde giriliyor; geç girilen (geçmiş tarihli) kayıt yok. \"Sonradan Eşit Fatura\" yalnız yazım sırasını sınıyor, belge gününü değil.",
+   "Rastgele dizi testi iki ek tohumda yeşil: kısmî yaz - çıkar - eşit tutarla yeniden al dizisini bu iki tohumda yakalamadı."
+  ],
+  "yorumDegerlendirmesi": [
+   "120 yorumu \"birkaç faturanın toplamına eşitse de belli sayılır\" diyor; program yalnız EN ESKİ borçların toplamına bakıyor. 1.200 + 1.100 + 900 varken 2.000 (1.100 + 900) şüpheliye alınıp yazılınca 1.200 ile 1.100'ün 800'ünden düşüyor (t6 \"B+C Toplamı\": kalan 0 / 300 / 900, üç ağaçta aynı). Karar metni yalnız TEK faturadan söz ettiği için bulgu değil; yorumun sözü \"en eski birkaç borcun toplamı\" diye düzeltilmeli.",
+   "120 yorumu \"kayıttan SONRA kesilen eşit tutarlı fatura kaydın sayılmaz\": program bunu yalnız yazım sırasıyla uyguluyor, kaydın günüyle değil (geç girilen kayıt bulgusu).",
+   "116 yorumu \"iade önce değersiz yazılmamış satıştan sayılır\": kod buna uyuyor. Sonucu: aynı üründen çoktan ödenmiş eski bir satışı olan müşteride değersiz satışın malı dönünce program o eski satışın tutarı kadar durmaz. Kullanıcıya gösterilen soruda bu hâl yazmıyor; baş mimarın bilgisine.",
+   "112 ve 28'in değişen örneklerinin yorumu karar metnine uyuyor."
+  ],
+  "sonrakiSurume": []
+ },
+ "alacak-indirim": {
+  "bulgular": [
+   {
+    "baslik": "Borcunu aynı gün cari kartından ödeyen müşteriye peşin satışta düğme 0 yazıyor: \"carinin avansı karşılıyor\"",
+    "sinif": "YÜKSEK",
+    "ornek": "Ayşe Hanım'ın 01.11 tarihli, 25.11 vadeli 3.000 TL faturası var. 20.11'de gelip 3.000'i ödedi (cari kartından + Tahsilat), borcu 0 oldu. Aynı gün 1.000 TL'lik mal aldı, peşin ödüyor: Kalanın Tamamını Tahsil Et › Nakit. Aynısı 6 x 2.000 taksitli müşteride de olur: 25.11 vadeli taksidini 20.11'de ödeyip 1.000'lik mal alınca.",
+    "eski": "Düğme 1.000. Kaydedince yeni fatura Ödendi, bakiye 0 (taksitli müşteride 6.000, kart kalanı 6.000). Doğru.",
+    "onceki": "Düğme 0 (avans 3.000; taksitli müşteride 2.000). Yeni ile aynı.",
+    "yeni": "Düğme 0 (avans 3.000; taksitli müşteride 2.000). Ekran kodu bu durumda \"Kalan tutar yok; carinin avansı karşılıyor\" der ve ödeme satırı açmaz. Böyle kaydedilirse alınan 1.000 Kasa'ya girmez; müşteri 1.000 borçlu kalır (taksitli müşteride 7.000, 25.11 taksidi yeniden 1.000 açılır).",
+    "dogru": "1.000. Satıştan önce bakiye 0 (taksitlide 6.000 borç); müşterinin borcunu aşan parası yok, yani avansı yok (S-258-92 = A: \"düşecek avansı çıkarıp\"). Ödeme bir gün önce ya da karttan yazılırsa program da 1.000 diyor. S-258-111'in kendi testinde aynı gün yazılan Alacak süren karta sayılmışsa düğme tam tutarı yazıyor; aynı gün alınan parada tersi yapılıyor.",
+    "nerede": "yalnız yenide",
+    "yer": "server/lib/invoice-advance.mjs creditFor (credit = invoices.get(PROBE).paid)",
+    "betik": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/alacak-indirim/b7-aynigun.mjs — bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh alacak-indirim <betik> yeni|onceki|eski",
+    "cikti": "yeni | vadeli faturasını bugün ödedi | satıştan önce {\"bakiye\":0} | düğme 0 {\"avans\":3000,\"alacak\":0,\"mahsup\":0} doğrusu 1000 | düğmenin dediğiyle kaydedilince {\"odenen\":1000,\"kalan\":0,\"durum\":\"Ödendi\"} {\"bakiye\":1000}\nyeni | ayın taksiti 5 gün erken, cari kartından | düğme 0 {\"avans\":2000} doğrusu 1000 ... {\"bakiye\":7000} taksitler 11-25:1000\neski | vadeli faturasını bugün ödedi | düğme 1000 ... {\"bakiye\":0}\n(tam çıktı: aynı klasörde b7-yeni.txt, b7-onceki.txt, b7-eski.txt)",
+    "kok": "Ölçüm, yeni belgeyi bugüne sınırsız borç olarak koyuyor. Aynı gün borç paradan önce sayıldığı için bugün alınan bağsız para, vadesi sonra olan eski borç yerine önce yeni belgeye gidiyor. O para eski borcu kapatmışken avans sanılıyor.",
+    "duzeltme": "Avans, belgesiz sırada hiçbir borca sayılmamış parayla sınırlansın (S-258-111'de alacak için kurulan davranış). Ama test/kalan-avans-258.test.mjs'nin son hücresi (süren kartı varken \"kaporayı fatura günü verdi\", 5.000 düşülür) veride bundan ayırt edilemez; biri seçilmeli. Ara yol: bu durumda düğme tutarı düşmeden yazsın, yanında \"bugün alınan X TL bu satışın kaporasıysa düşün\" desin.",
+    "ucDurum": false,
+    "kullaniciyaSorulmali": true,
+    "celiski": "S-258-92 = A ve 111 = A okundu. Davranış 92 ile geldi, bu farkla değişmedi; creditFor bu farkta yeniden yazıldı. 2.5.7'de doğru olanın bozulmasıdır. Bilinen sınır 115 (aynı gün iki taksitli satış, iki kapora) bu durum değildir. GECMIS-KARARLAR'da bu konuda karar bulamadım (dar arama). Kaporanın fatura günü verilmesi testi yukarıda."
+   },
+   {
+    "baslik": "İndirimli taksitli satıştan bir kısım mal iade edilince sonraki fatura yine \"200 açık\" kalıyor, düğme 200 fazla yazıyor, kapatma yolu yok",
+    "sinif": "ORTA",
+    "ornek": "Ayşe Hanım'a 1.200 TL'lik 4 taksitli satış. 200 TL indirim yapıldı, kalan 1.000'i ödedi; borcu 0. 01.12'de 300 TL'lik malı geri getirdi: 300 alacağı var. 20.12'de 5.000 TL'lik mal aldı, 4.700 ödedi. Üç yolda yanlış: (a) indirim önce, 1.000 karttan alınmış; (b) 1.000 cari kartından alınmış, sonra kalan 200 indirilmiş; (c) 1.000 karttan alınmış, sonra 200 indirilmiş. Yalnız \"indirim önce, para cari kartından\" yolu doğru.",
+    "eski": "İndirim düğmesi yok; yerine Alacak Yaz 200: yeni fatura 200 açık, ama Mahsup Et listesinde \"Alacak Yaz 200\" var ve kapatır. Düğme 5.000.",
+    "onceki": "Dört yolun dördünde de düğme 4.900, yeni fatura 200 açık, Mahsup Et listesi boş.",
+    "yeni": "(a), (b), (c)'de düğme 4.900; 4.700 alınınca yeni fatura \"Kısmen Ödendi\", Kalan 200, bakiye 0, Mahsup Et listesi boş. Düğmenin dediği 4.900 alınırsa müşteri 200 alacaklı kalır. Dördüncü yol düzeldi (4.700, Ödendi).",
+    "dogru": "Düğme 4.700, yeni fatura Ödendi, bakiye 0. Hesap: 1.200 − 200 − 1.000 − 300 = −300; 5.000 − 300 = 4.700. İkizi (baştan 1.000'lik satış, 1.000 ödeme, 300 iade) üç ağaçta da yeni faturayı Ödendi gösteriyor. Dayanak S-258-118 = A (\"yeni fatura Ödendi görünsün\") ve 111 = A.",
+    "nerede": "yenide düzeldi ama eksik",
+    "yer": "server/lib/obligation-queue.mjs:2008 (arrive, fatura durumunda closeDiscount) ve :2059; server/lib/invoice-advance.mjs:45 (taksit indirimi alacaktan bütünüyle çıkarılıyor)",
+    "betik": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/alacak-indirim/b2-indirim-iade.mjs — bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh alacak-indirim <betik> yeni|onceki|eski. İadesiz örnekler: aynı klasörde r1-rastgele.mjs yeni 9 120 kilit kartlar (#55) ve yeni 8 120 devir kartlar (#29, #106)",
+    "cikti": "yeni | indirim önce, KARTTAN 4×250 | önceki bakiye -300 | düğme 4900 {\"avans\":100,\"alacak\":0} doğrusu 4700 | 4700 alındı → yeni fatura {\"odenen\":4800,\"kalan\":200,\"durum\":\"Kısmen Ödendi\"} {\"bakiye\":0} | Mahsup Et listesi []\nyeni | İKİZ 1.000'lik satış, indirim yok | düğme 4700 | {\"odenen\":5000,\"kalan\":0,\"durum\":\"Ödendi\"} {\"bakiye\":0}\n(tam çıktı: aynı klasörde b2-yeni.txt, b2-onceki.txt, b2-eski.txt)",
+    "kok": "Fatura durumunda karttan alınan para ve indirimden önce alınan para kartı indirimden önce dolduruyor. İade kartı 900'e indirince indirime kendi taksitinde yer kalmıyor. Fatura durumunda Alacak satırı başka faturayı kapatamadığı için 200 boşta kalıyor; oysa boşta kalması gereken müşterinin parasıydı. Düğme de taksit indirimini alacak saymadığı için bu 200'ü görmüyor. Aynı kök, kartın kalanından fazlası karttan alındığında iadesiz de çıkıyor.",
+    "duzeltme": "Fatura durumunda indirim kendi kartında yer bulamazsa, o kartın taksitlerini kapatan paradan indirimin artanı kadarı serbest bırakılsın ve sıradaki borca gitsin; indirim taksitte kalsın. Bu yapılınca düğme kendiliğinden 4.700 olur.",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": true,
+    "celiski": "S-258-118, 111, 14, 91 ve 101 okundu. Bilinen sınır \"indirimli satışın tam iadesi: müşteri indirim kadar alacaklı kalır\" bu değildir: iade kısmi, bakiye doğru (0), yanlış olan faturanın durumu ve düğmenin tutarı. Aile \"son bir tur\" ile kapandığı için uç durum yazdım: adımların her biri olağan, bir araya gelmesi seyrek. 2.5.7'de Mahsup Et ile kapanıyordu, şimdi kapanmıyor."
+   },
+   {
+    "baslik": "Alışla Mahsup Et yapılmış fatura Düzenle'de açılınca \"Kalanın Tamamını\" mahsup edilen tutarı yeniden istiyor",
+    "sinif": "ORTA",
+    "ornek": "Yıldız Ltd'ye 30.000 TL satış, aynı firmadan 4.000 TL alış; Mahsup Et ile 4.000 kapatıldı, faturada Kalan 26.000. Ertesi gün para geldi; fatura Düzenle ile açıldı, Kalanın Tamamını Tahsil Et › Nakit denip kaydedildi.",
+    "eski": "Düğme 30.000; kayıttan sonra firma 4.000 alacaklı.",
+    "onceki": "Aynı: 30.000, −4.000.",
+    "yeni": "Aynı: düğme 30.000, avans 0, alacak 0; kayıttan sonra bakiye −4.000, Kasa 4.000 fazla.",
+    "dogru": "26.000: 30.000 − 4.000 (bu faturaya mahsup edilmiş alış). Faturanın kendi ekranı da Kalan 26.000 diyor. Aynı faturaya Alacak Yaz mahsup edilmişse program düşüyor (5.000 alacağın 2.000'i mahsup: düşülen 5.000, doğru); alış mahsubu unutulmuş.",
+    "nerede": "ikisinde de",
+    "yer": "server/lib/invoice-advance.mjs creditFor (yalnız counterType \"entry\" mahsupları sayılıyor; alış kapanışı :51'de eleniyor)",
+    "betik": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/alacak-indirim/b4-duzenle-mahsup.mjs — bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh alacak-indirim <betik> yeni|onceki|eski",
+    "cikti": "yeni mahsuptan sonra {\"bakiye\":26000} {\"odenen\":4000,\"kalan\":26000,\"durum\":\"Kısmen Ödendi\"}\nyeni düğme 30000 {\"avans\":0,\"alacak\":0,\"mahsup\":0} doğrusu 26000\nyeni Düzenle kaydı 200\nyeni sonra {\"bakiye\":-4000} {\"odenen\":30000,\"kalan\":0,\"durum\":\"Ödendi\"}\n(önceki ve eski aynı: b4-onceki.txt, b4-eski.txt)",
+    "kok": "Ölçüm düzenlenen faturanın kendi satırlarını çıkarıp yerine deneme belgesi koyuyor; faturanın alışla yapılmış mahsubu bu belgeye taşınmıyor ve alış kapanışı karşı yön diye sayılmıyor.",
+    "duzeltme": "Düzenlenen faturanın kendi üstündeki alış / satış mahsuplarının toplamı da düşülsün (toOffset'e katılmadan; cümle \"4.000,00 TL mahsup düşüldü\").",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": false,
+    "celiski": "S-258-92 ve 111 ile çelişmez. \"Hem alıp hem satan caride karşı yönün borcu düşülmez, yalnız Mahsup Et ile kapanır\" kuralı burada zaten yerine gelmiş: Mahsup Et yapılmış. 2.5.7'den beri var; sayı kuralı gereği yazıldı."
+   }
+  ],
+  "okunan": "ORTAK.md, paket metni, prensip belgesinin §3 başlığı (arama yalnız birkaç satır döndürdü, bölümün tamamı okunmadı). Dört farkın (3560605fe, 04c112e1e, bcfc700cc, 26a5707d9) server ve client kodunun tamamı; bulut'ta değişiklik yok. Yeni testlerin tamamı: kalan-alacak-258, indirim-fatura-258, kapora-devir ve taksit-indirim'e eklenen hücreler, e2e 16. adım; ayrıca kalan-avans-258'in görünen bölümü. Çağıranlar: obligation-queue.mjs (arrive, closeDiscount, meet, liftDiscounts, assemble / notedOf, taksit payları), obligation-input.mjs withDiscounts, invoice-advance.mjs, invoices.mjs (creditView, calc, shownState), plans.mjs indirim bölümü, devir/plan.mjs itemText ve accountRows, devir/history.mjs closuresOf (yalnız fark), hof-invoices.js ödeme bölümü ve askCredit akışı. closuresOf'un plan-reader ve receivable-aging'deki çağrıları yalnız arama satırında görüldü; yeni ikinci parametre verilmeyince davranış aynı.",
+  "denenen": [
+   "Alacak düğmesi devirden sonra (b1): açılış alacağı, Alacak Yaz, kapora, ikisi birden, tedarikçide açılış borcu; devirsiz, devirli ve \"sadece bakiye\" seçeneğiyle — yenide hepsi doğru, öncekinde alacak 0",
+   "Rastgele müşteri dizileri, yeni ağaç (r1; 10 koşu, 1.020 müşteri; tohum 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12'den): satış, taksit, indirim, silme, karttan / cari kartından tahsilat, kısmi iade, Mevcut Borç ve Yeni Borç kartı, çek, para iadesi, Alacak Yaz; açık, kilitli ve devredilmiş yıl. Ölçü: açık faturalar + kart kalanları = borç; düğmenin düştüğü = müşterinin alacağı; taksitli faturanın kalanı = kartın kalanı",
+   "Bu koşularda sapan 15 dolayında müşterinin dökümünü okudum: hepsinde indirim ve onu yerinden eden iade ya da kartın kalanını aşan karttan tahsilat var (2. bulgu). Taksitli fatura ile kart hiç ayrılmadı",
+   "Aynı diziler öncekinde (tohum 1, 3, 4, 8, 9): sapan sayısı 5, 12, 10, 18 kişi, 15; yenide 1, 4, 3, 2, 1. Tohum 3, 4, 8 ve 9'da yenide sapanların hepsi öncekinde de sapıyordu: bu dizilerde bozulan yok",
+   "Tedarikçi aynası rastgele (r2): 240 tedarikçi, açık ve devredilmiş yıl, alış, taksitli alış, verilen avans, Borç Yaz, alıştan iade, geri alınan para — 0 sapma",
+   "Düğme, tek tek durumlar (b3): Düzenle'de sonradan ya da faturaya bağlı alınmış para, kısmen mahsup edilmiş alacak, tutarı inen fatura, taksitli belge, ileri vadeli alacak, geçmiş tarihli belge, geri verilen alacak, aynı cariden peşin alış — doğru; alış mahsubu yanlış (3. bulgu)",
+   "Kaporası önce düşülmüş taksitli fatura + indirim yıl içinde ve yeni yılda, kalanı ödenip yeni satış (b5), devirli ve devirsiz — yeni fatura Ödendi, bakiye 0",
+   "Silinenler'den indirim geri yükleme, müşterinin 5.000 öbür borcu varken (b6): kart duruyor / silinmiş; borç silinmiş, fatura silinmiş ya da iptal — yenide beşi de duruyor, bakiye 5.000; öncekinde kart silinmişken indirim dönüyor, bakiye 3.800",
+   "Aynı gün ödeme ve satış (b7), kısmi iadeli indirim (b2), Düzenle + mahsup (b4): üç ağaçta (bulgular)"
+  ],
+  "dogrulanmadi": [
+   "b5'te 08.01 / 09.01'de taksitlerini cari kartından bitiren müşteride de düğme 24.000 avans gösterdi; 1. bulgunun aynı kökü sayıldı, ayrıca incelenmedi",
+   "b5'te kaporayı düşme kutusunun alan adını testtekinden farklı yazdım (advance; testte deductAdvance). Kart kutusuz yoldan açılmış olabilir: devreden kaporalı karta indirim (3560605fe) kendi betiğimle sınanmış sayılmaz, yalnız kodu ve testi okundu"
+  ],
+  "denenmeyen": [
+   "Ekran tarayıcıda açılmadı; düğme, cümle ve kutu yalnız koddan okundu, tutarlar ekranın kullandığı ön hesap isteğinden ve kayıttan alındı",
+   "Serbest meslek makbuzu, taslak, Kopyala ve siparişten açılan fatura betikle denenmedi",
+   "Devri Yenile, yedekten geri yükleme, iki şirket, yetkisiz kullanıcı, aynı anda iki kişi, yarıda kesilme",
+   "2.5.5–2.5.7'nin gerçek koduyla devredilmiş dosya; devir yalnız yeni ve önceki ağacın kendi koduyla yapıldı",
+   "Kartı Kapat, Değersiz, taksitli faturayı Açık yapıp yeniden taksitlendirme ve indirim satırını düzeltme sonrasında sonraki faturanın durumu",
+   "Vade Takip, zil, takvim ve raporlar ayrı ayrı okunmadı; Açık Faturalar, kart kalanı, fatura kalanı ve bakiye karşılaştırıldı",
+   "TZ=Europe/Istanbul ile koşu; paketin kendi test dosyaları bu turda koşulmadı; 2.5.7'de rastgele dizi koşulmadı"
+  ],
+  "testDisi": [
+   "test/kalan-avans-258.test.mjs \"erken ödenen taksit avans değildir\": ödeme 3 Kasım, fatura 5 Kasım. Ödeme fatura günü olunca sonuç tersine dönüyor (1. bulgu); kolay veri. Dosyanın son hücresi aynı gün için ters davranışı bekliyor",
+   "test/indirim-fatura-258.test.mjs: karttan ödemeli tek hücre var; iadeli, kartın kalanını aşan karttan tahsilatlı ve devirden sonra yapılmış indirimli hücre yok. 2. bulgu bu yüzden görünmüyor",
+   "test/kalan-alacak-258.test.mjs: Düzenle hücresi yalnız Alacak Yaz mahsubunu deniyor, alışla mahsubu denemiyor (3. bulgu). \"Taksit indirimi alacak değildir\" hücresinde indirim taksitte duruyor; yerinden çıkmış indirim denenmiyor"
+  ],
+  "yorumDegerlendirmesi": [
+   "111 yorumu, \"belgeye gerçekten ulaşan para\": aynı gün alınan parada ulaşan para avans değil, eski borcun ödemesi olabiliyor; karar metnindeki \"düşecek avans\" ile uyuşmuyor (1. bulgu)",
+   "111, türü \"Diğer\" olan cari: 5.000 alacağı varken 30.000'lik satışta düğme 30.000 yazıyor, çünkü alacak yalnız türü Müşteri (alışta Tedarikçi) olan caride düşülüyor. Kullanıcıya sorulan metin müşteri ve tedarikçiyi anlatıyor, \"Diğer\"i anmıyor; yorumda da bu istisna yazılı değil. Bulgu saymadım, kullanıcıya bir cümleyle söylenmeli",
+   "111, hem alıp hem satan caride karşı yönün düşülmemesi, taksitli belgede kısa cümle ve geri verilen paranın avans sayılmaması: karar metnine uyuyor, sayılar doğru çıktı",
+   "118, indirim faturada Ödenen sayılmaz ve ayrı yazar: S-258-14 = A ile uyumlu. \"Kendi taksitlerinden düşer\" sözü iade ve kartı aşan tahsilatta tutmuyor (2. bulgu)"
+  ],
+  "sonrakiSurume": []
+ },
+ "duzeltmeler": {
+  "bulgular": [
+   {
+    "baslik": "İki ayrı tekrar (Kira ve Aidat) yeni yılda tek faturada birleştirilmişse eskileri durmuyor: her ay aynı kalem iki kez taslak geliyor",
+    "sinif": "ORTA",
+    "ornek": "Kiracıya 10 Aralık'ta iki ayrı fatura kesilip ikisine de Tekrarla denmiş: Kira 5.000 ve Aidat 500. 5 Ocak'ta yıl 2.5.7 ile devredilmiş. 10 Ocak'ta tek fatura kesilmiş (Kira 6.000 + Aidat 600 = 6.600) ve Tekrarla denmiş. Şubat'ta 2.5.8'e geçilmiş.",
+    "eski": "10 Şubat: 6.600 · 10 Mart: 6.600 (tek taslak)",
+    "onceki": "10 Ocak: 500 ve 5.000 · 10 Şubat: 500, 5.000 ve 6.600 · 10 Mart: 500, 5.000 ve 6.600; uyarı yok",
+    "yeni": "Önceki ağaçla aynı: 10 Ocak 500 + 5.000 · 10 Şubat 500 + 5.000 + 6.600 · 10 Mart 500 + 5.000 + 6.600; uyarı da yok. Ofis taslakları keserse müşteriye her ay 5.500 TL fazla borç yazılır.",
+    "dogru": "10 Şubat: 6.600 · 10 Mart: 6.600; iki eski tekrar durur ve bir kez söylenir. S-258-98 = A: \"Aynı müşteride aynı kalem için devirden sonra kurulmuş bir tekrar varsa eskisi çalışmasın\". İki eskinin kalemleri farklı ve ikisi de yeni faturada yazılı olduğu için belirsizlik yok.",
+    "nerede": "ikisinde de",
+    "yer": "server/lib/invoice-repeat.mjs, renewedRepeats içindeki [exact, covers] döngüsü (sure koşulu ve taken)",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh duzeltmeler /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/duzeltmeler/tekrar.mjs <ağaç>   (ESKİ davranış: aynı betik, yeni ağaç yolu + ikinci argüman v2.5.7)",
+    "cikti": "YENİ ve ÖNCEKİ: \"Birleşik 01-10 500 | 01-10 5000 | 02-10 500 | 02-10 5000 | 02-10 6600 | 03-10 500 | 03-10 5000 | 03-10 6600\"; \"Birleşik Üç … 02-10 300 | 02-10 500 | 02-10 5000 | 02-10 7000 …\". ESKİ: \"Birleşik 02-10 6600 | 03-10 6600\"",
+    "kok": "Bir yeni tekrar yalnız BİR eski işle eşleşebiliyor (taken). Birleşik fatura iki eskiyi de kapsayınca \"rakip sayısı yeniden çok\" denip hiçbiri durdurulmuyor. Oysa iki eski aynı kalem için yarışmıyor, yeni faturanın ayrı satırlarına denk geliyor.",
+    "duzeltme": "covers aşamasında yeni tekrarın satırları tüketilerek eşleştirilsin: eskinin kalemleri yeninin henüz kullanılmamış satırlarında varsa o eski de eşleşir; item ancak satırı kalmayınca kapanır. Aynı ada iki eskinin düştüğü belirsizlik (\"Aynı Ad Biri\") satır düzeyinde korunur.",
+    "ucDurum": false,
+    "kullaniciyaSorulmali": false,
+    "celiski": "Bakılan: S-258-98 = A, S-258-94 = A ve paketin BİLİNEN SINIR listesi. Listede yalnız tersi var (\"iki faturaya bölünmüş tekrarın eskisi durmaz\"), birleştirilmiş olan yok. GECMIS-KARARLAR ve 2.5.0–2.5.7 iş listelerinde \"tekrarlayan fatura\" araması sonuç vermedi; çelişki yok."
+   },
+   {
+    "baslik": "Aynı adlı iki işten biri açıklamasızsa, açıklaması bire bir aynı olan yenilenmiş iş bile durmuyor",
+    "sinif": "ORTA",
+    "ornek": "Aynı müşteride 10 Aralık'ta iki tekrar: \"Araç Kirası\" 5.000 (açıklaması yazılmamış) ve \"Araç Kirası\", açıklaması \"Plaka 2\", 5.500. 5 Ocak'ta 2.5.7 ile devir. 10 Ocak'ta \"Araç Kirası / Plaka 2\" 6.000 olarak yeniden kesilip Tekrarla denmiş.",
+    "eski": "10 Şubat: 6.000 · 10 Mart: 6.000",
+    "onceki": "10 Ocak 5.000 + 5.500 · 10 Şubat 5.000 + 5.500 + 6.000 · 10 Mart 5.000 + 5.500 + 6.000",
+    "yeni": "Önceki ağaçla aynı: Plaka 2 için her ay iki taslak (5.500 ve 6.000), Ocak için de fazladan 5.500",
+    "dogru": "10 Ocak 5.000 · 10 Şubat 5.000 + 6.000 · 10 Mart 5.000 + 6.000. Plaka 2'nin eskisi durur (S-258-98 = A), açıklamasız araç sürer (S-258-94 = A). Hangi işin yenilendiği açıklamadan bellidir.",
+    "nerede": "ikisinde de",
+    "yer": "server/lib/invoice-repeat.mjs, sameLine / differs ve exact",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh duzeltmeler /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/duzeltmeler/tekrar.mjs <ağaç>   (ESKİ: ikinci argüman v2.5.7)",
+    "cikti": "YENİ ve ÖNCEKİ: \"Plaka Belli 01-10 5000 | 01-10 5500 | 02-10 5000 | 02-10 5500 | 02-10 6000 | 03-10 5000 | 03-10 5500 | 03-10 6000\". ESKİ: \"Plaka Belli 02-10 6000 | 03-10 6000\"",
+    "kok": "Boş açıklama (ve boş ürün) her şeye uyan joker sayılıyor; exact yalnız kalem sayısına bakıyor. Adı, açıklaması ve ürünü bire bir aynı olan eşe öncelik veren aşama yok, açıklamasız iş rakip sayılıp belirsizlik doğuruyor.",
+    "duzeltme": "exact'tan önce bir aşama eklenir: ad, açıklama ve ürün boşluklar dahil aynı olan eşleşme (joker yok). Aynı sayma kuralı bu aşamada da geçerli kalır.",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": false,
+    "celiski": "Bakılan: S-258-98 = A ve baş mimar yorumu (\"hangisi olduğu belli değilse hiçbiri durmaz\"); burada belli. Mevcut sınamalar iki eskinin de açıklamalı olduğu (\"İki Araç\") ya da yeninin açıklamasız olduğu (\"Araç Açıklamasız\") hâle bakıyor. Çelişki yok."
+   },
+   {
+    "baslik": "Aynı adlı iki daireden yalnız biri yenilenmiş, onun sonraki taslağına da Tekrarla denmişse öbür dairenin kirası sessizce duruyor",
+    "sinif": "ORTA",
+    "ornek": "Aynı müşteride iki daire, ikisinin de kalemi \"Kira\": 5.000 ve 7.000; 10 Aralık'ta ikisine de Tekrarla. 5 Ocak'ta 2.5.7 ile devir. 10 Ocak'ta yalnız birinci daire 6.000 kesilip Tekrarla denmiş. 10 Şubat'ta programın hazırladığı taslak 6.500'e çevrilip kesilmiş ve bir kez daha Tekrarla denmiş. Sonra 2.5.8'e geçilmiş.",
+    "eski": "10 Mart: 6.000 + 6.500. 7.000'lik daire devirle zaten durmuş (S-258-94).",
+    "onceki": "10 Mart: 6.000 + 6.500; 7.000 hiç gelmiyor, uyarıda \"Kira\" iki kez \"yenisi sürüyor\"",
+    "yeni": "Önceki ağaçla aynı: 7.000'lik daire için Ocak, Şubat ve Mart taslağı gelmiyor; uyarı iki eski tekrarın da yenisinin sürdüğünü söylüyor",
+    "dogru": "7.000'lik dairenin 10 Ocak, 10 Şubat ve 10 Mart taslakları gelmeli. Yenilenen iş TEK iştir (ikinci Tekrarla birincinin kendi taslağından kurulmuş) ve hangi daire olduğu belli değildir; kurala göre hiçbiri durmaz (\"Aynı Ad Biri\" ve \"İki Daire Zincir\" sınamalarının beklentisiyle aynı).",
+    "nerede": "ikisinde de",
+    "yer": "server/lib/invoice-repeat.mjs, jobsOf içindeki findLast koşulu",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh duzeltmeler /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/duzeltmeler/tekrar.mjs <ağaç>   (ESKİ: ikinci argüman v2.5.7)",
+    "cikti": "YENİ ve ÖNCEKİ: \"Zincir Açık 03-10 6000 | 03-10 6500\" · \"SÖYLENEN Zincir Açık: Kira sürüyor=true ; Zincir Açık: Kira sürüyor=true\"",
+    "kok": "jobsOf, öncekisi hâlâ açık olan kaydı ancak faturası iptal edilmişse aynı işe katıyor. Önceki tekrarın kendi hazırladığı belgeden kurulan ikinci tekrar (direct) ayrı iş sayılıyor; iki yeni = iki eski görünüp ikisi de durduruluyor.",
+    "duzeltme": "jobsOf koşuluna: direct(row, last(job)) ise last açık ve iptalsiz de olsa aynı iş sayılır.",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": false,
+    "celiski": "Bakılan: S-258-98 = A, S-258-94 = A, baş mimar yorumu 98 (\"yeniden kurulan aynı iş tek iştir\"; \"belli değilse hiçbiri durmaz\"). Davranış ikisine de aykırı; eski kararla çelişki yok."
+   },
+   {
+    "baslik": "Eski tekrarın Ocak taslağı başka müşteriye çevrilip kesilmişse yanlış müşterinin kirası duruyor, uyarıda da yanlış ad yazıyor",
+    "sinif": "ORTA",
+    "ornek": "Ahmet'e 10 Aralık'ta 5.000 TL kira kesilip Tekrarla denmiş. 15 Ocak'ta programın hazırladığı Ocak taslağı dururken yıl 2.5.7 ile devredilmiş. Ofis o taslağı Mehmet'in 9.000 TL'lik Danışmanlık faturasına çevirip kesmiş ve Tekrarla demiş. 10 Mart'ta 2.5.8 açılmış.",
+    "eski": "Ahmet: taslak yok (devir tekrarı durdurmuş, S-258-94) · Mehmet: 10 Şubat ve 10 Mart 9.000",
+    "onceki": "Ahmet: taslak yok · Mehmet: 10 Şubat ve 10 Mart 9.000 · uyarı \"Mehmet (Kira)\"",
+    "yeni": "Önceki ağaçla aynı: Ahmet'in Şubat ve Mart kira taslağı gelmiyor; uyarı Ahmet'i hiç anmıyor, \"Mehmet (Kira)\" diyor. Mehmet'in Kira diye bir işi yok.",
+    "dogru": "Ahmet: 10 Şubat 5.000 ve 10 Mart 5.000 · Mehmet: 10 Şubat ve 10 Mart 9.000 · uyarı yok. S-258-98 = A yalnız \"aynı müşteride\" der; Ahmet'in tekrarı S-258-94 = A gereği sürer.",
+    "nerede": "ikisinde de",
+    "yer": "server/lib/invoice-repeat.mjs, direct() ve renewedRepeats'in ilk eşleştirme döngüsü; uyarıdaki ad server/routes/invoices.mjs retireRenewed (name: by.doc.accountName)",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh duzeltmeler /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/duzeltmeler/tekrar2.mjs <ağaç>   (ESKİ: ikinci argüman v2.5.7)",
+    "cikti": "YENİ ve ÖNCEKİ: \"Ahmet \" (boş) · \"Mehmet 02-10 9000 | 03-10 9000\" · SÖYLENEN [{\"name\":\"Mehmet\",\"lines\":[\"Kira\"],\"running\":true}]",
+    "kok": "\"Eskinin son belgesinden kurulmuş\" ölçütü belgenin hâlâ aynı cariye ve aynı türe ait olduğunu denetlemiyor.",
+    "duzeltme": "direct() koşuluna old.doc.accountId === later.doc.accountId (ve kind) eklenir.",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": false,
+    "celiski": "Bakılan: S-258-98 = A (\"aynı müşteride\"), S-258-94 = A, baş mimar yorumu 98 (\"önce eskinin son belgesinden kurulan\"; müşteri değişmesi anılmıyor). Çelişki yok."
+   },
+   {
+    "baslik": "Önünde 5 ile başlayan sıra no duran Türk cebi yurt dışı numara sanılıyor: cari WhatsApp'ta yanlış numara geçerli görünüyor",
+    "sinif": "ORTA",
+    "ornek": "Cari kartında telefon \"5- 0532 123 45 67\" (listeden sıra numarasıyla yapıştırılmış). WhatsApp gönderim listesinde kişi 505321234567 numarasıyla geçerli görünüyor; ileti ve ekstre o numaraya gider.",
+    "eski": "505321234567, geçerli",
+    "onceki": "505321234567, geçerli",
+    "yeni": "505321234567, geçerli. \"5) …\", \"5. …\" ve \"No 5 …\" de aynı; \"52. 0532 123 45 67\" → 5205321234567, geçerli. \"1-\", \"4-\" ve \"6-\" ise artık geçersiz (düzelmiş).",
+    "dogru": "905321234567, ya da \"1-\" ile başlayan gibi geçersiz. Yanlış numara geçerli olmamalı (S-258-103 = A ve yorumu: \"Türk cep numarası her yazımda tanınır (önünde sabit hat, T.C. no ya da sıra no olsa da)\"; \"yalnız YANLIŞ kişiye giden düğme … bulgudur\").",
+    "nerede": "yenide düzeldi ama eksik",
+    "yer": "server/lib/whatsapp/alici.mjs, waNumber: TURKISH_AFTER denetimi yalnız `foreign && (coded || !/^\\D*5/.test(first))` dalının içinde",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh duzeltmeler /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/duzeltmeler/wa.mjs <ağaç>",
+    "cikti": "YENİ: \"1- 0532 123 45 67\" … wa=105321234567 valid=false · \"5- 0532 123 45 67\" … wa=505321234567 valid=true · \"52. 0532 123 45 67\" … wa=5205321234567 valid=true",
+    "kok": "5 ile başlayan \"+\"sız yazı \"0'sız Türk cebi olabilir\" diye ayrı dala gidiyor. O dalda öndeki sıra no denetlenmiyor, 12–13 hane olduğu için geçerli sayılıyor.",
+    "duzeltme": "İkinci dalda da, yazı TURKISH_GROUPS'a uymuyor ve TURKISH_AFTER'a uyuyorsa geçersiz döndürülsün. \"532 123 45 67 / …\" gibi 0'sız cep aynen kalır.",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": false,
+    "celiski": "Bakılan: S-258-103 = A ve yorumu, 2.5.3'ten gelen \"5 ile başlayan yurt içidir\" kuralı (kod açıklaması); düzeltme onu değiştirmez. BİLİNEN SINIR'daki \"+\"sız yurt dışı numara konusu değil, yazılan numara Türk cebidir."
+   },
+   {
+    "baslik": "Kayıt Notları ve Görevler raporunda kişi, ikinci sütunu banka olan ya da Adı / Soyadı ayrı tutulan tabloda hâlâ eksik",
+    "sinif": "DÜŞÜK",
+    "ornek": "(1) Banka dosyaları tablosu: Dosya No · Alacaklı · Borçlu. Her satırda alacaklı Ziraat Bankası. Borçlu \"Ayşe Yılmz\" programda \"Ayşe Yılmaz\" diye düzeltilmiş, kayda not yazılmış. (2) Dosya No · Adı · Soyadı · Durum tablosunda soyadı \"Yılmz\" → \"Yılmaz\" düzeltilmiş.",
+    "eski": "(1) \"D/1 · Ziraat Bankası A.Ş.\" (2) \"E/1 · Ayşe\"",
+    "onceki": "(1) \"D/1 · Ziraat Bankası A.Ş.\" (2) \"E/1 · Ayşe\"",
+    "yeni": "Aynı. Bütün banka dosyaları raporda aynı adla çıkıyor, borçlu hiç yazmıyor; soyadı ve düzeltmesi görünmüyor. İcra Dairesi, Mahkeme, Avukat ve Durum sütunlu tablolar ise düzelmiş.",
+    "dogru": "(1) \"D/1 · Ayşe Yılmaz\" (2) \"E/1 · Ayşe Yılmaz\". S-258-106 = A: \"raporda ekranda görünen ad yazsın\". Ekran etiketi (client/assets/hof-plans.js personOf / labelParts) kimlik + kişi sütunudur, Adı + Soyadı ayrıysa ikisi birleşir. Programın kendi sütun tanıması da (1)'de kişiyi \"Borçlu\", (2)'de \"Adı\" + \"Soyadı\" buluyor (kisi.mjs).",
+    "nerede": "yenide düzeldi ama eksik",
+    "yer": "server/lib/case-page.mjs, peopleOf().nameBeyond (layout.people koşulu); server/lib/dataset-bonds.mjs layoutOf people",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh duzeltmeler /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/duzeltmeler/rapor.mjs <ağaç>   (sütun tanıma: aynı klasörde kisi.mjs)",
+    "cikti": "YENİ: \"Banka#1 | D/1 · Ziraat Bankası A.Ş.\" · \"Banka#2 | D/2 · Ziraat Bankası A.Ş.\" · \"AdSoyad#1 | E/1 · Ayşe\" · karşılaştırma: \"İcra#1 | B/1 · Ayşe Yılmaz\" · kisi.mjs: Banka person: 'Borçlu'; AdSoyad parts: ['Adı','Soyadı']",
+    "kok": "nameBeyond, ilk iki hücreden herhangi biri \"kişi ya da kurum\" sütunuysa adı zaten yazılmış sayıyor. Alacaklı (kurum) ve yalnız \"Adı\" parçası da bu kümede.",
+    "duzeltme": "Koşul, kişi sütununun KENDİSİNE bakmalı: layout.parts varsa iki parça da, yoksa layout.person gösterilen hücrelerdeyse \"\"; değilse kişi yazılır. \"Dava\" sınaması (Müvekkil · Karşı Taraf) bozulmaz: kişi sütunu orada Müvekkil bulunuyor.",
+    "ucDurum": false,
+    "kullaniciyaSorulmali": false,
+    "celiski": "Bakılan: S-258-106 = A, S-258-88 = A (kod açıklaması), baş mimar yorumu 106. BİLİNEN SINIR yalnız Belgeler ve Kayıt Tahsilatları'nın SAKLANMIŞ adını kapsıyor. Çelişki yok."
+   }
+  ],
+  "okunan": "ORTAK.md, duzeltmeler.md, BAGIMSIZ-DOGRULAMA-PRENSIBI §3. Yedi commit'in farkı (server, client ve test) tamamen okundu. Yeni ağaçta: lib/invoice-repeat.mjs, routes/invoices.mjs'nin tekrar bölümü (4880–5060), lib/case-page.mjs (farktan), lib/dataset-bonds.mjs baş bölümü, lib/dataset.mjs shownValues / recordNames / patchedValues, lib/insight/columns.mjs rol seçimi, routes/report-center.mjs caseTitles ve dört çağıranı ile Mizan bağlantısı, lib/whatsapp/alici.mjs, hof-workspace.js okuyucusu, lib/offer-input.mjs phoneKeys, lib/plan-item-no.mjs ve shownLines'ın üç çağıranı, withReopened, hof-report-center.js dönem işlevleri, hof-ui.css geçişli zeminler, hof-invoices.js uyarı metni, hof-plans.js kayıt etiketi, test/tekrar-eski-devir-258. waNumber / e164Of / phoneKeys çağıranları yalnız arama ile görüldü; routes/whatsapp.mjs alıcı listesi okundu. Yapanın raporu ve 2.5.8 iş listesi okunmadı; commit 98–110 içinde yalnız bb7d5bcf4'ün ileti gövdesi fark çıktısıyla birlikte göründü.",
+  "denenen": [
+   "Tekrar, gerçek 2.5.7 devri + 2.5.8 açılışı, 8 cari, üç davranış (tekrar.mjs): birleşik, üçlü birleşik, plaka belli ve zincir açık hatalı; tarih aralıklı ad (01.12.2026-31.12.2026) ve kontrol carisi doğru; \"Ara. / Oca.\" kısaltması durmuyor (bilinen sınır: ad değişmiş)",
+   "Eskinin taslağı başka cariye çevrilmiş (tekrar2.mjs), üç davranış: hatalı",
+   "Eşleştirme işlevi tek başına 14 hücre (eslesme.mjs, yalnız yeni ağaç): üç eski/üç yeni, üç eski/iki yeni, iki açıklamalıdan biri, \"10 Aralık - 10 Ocak\" aralığı, ay adı iş adı olan kalemler beklenen gibi",
+   "Telefon (numara.mjs), üç ağaç: 208 Türk cebi yazımı, 832 iki numaralı hücre, önek × sonek karışımları; kart okuyucusu ve teklif anahtarı Türk numarası kaybetmedi (yalnız \"0532/123…\" kartta okunmuyor, 2.5.7'de de öyle); önceki ağaca göre yeni kayıp yok",
+   "Cari telefonunda sıra no, gerçek WhatsApp alıcı listesi (wa.mjs), üç ağaç: 1, 4 ve 6 düzeldi; 5 ve 52 yanlış numara",
+   "Kayıt Notları raporu 9 tablo düzeni (rapor.mjs), üç ağaç: 7'si doğru (İcra Dairesi, Mahkeme, Avukat, Durum, gizli sütun dahil), Banka ve Adı/Soyadı eksik",
+   "2.000 notlu, iki sayfada 2.100'er kayıtlı dosyada rapor süresi (suz.mjs): yeni 0,15–0,21 sn, önceki 6,8 sn, 2.5.7 0,09–0,11 sn",
+   "Paketin test/gorunum-rapor-258.test.mjs dosyası yeni ağaçta: 21 / 21 geçti (Mizan düğmesi ve S-258-109 dahil)"
+  ],
+  "dogrulanmadi": [
+   "\"3. Dönem … / 4. Dönem …\" gibi dönem sözcüğü işin adı olan iki kalemde yeni ad temizliği ikisini aynı sayıyor ve hiçbiri durmuyor; yalnız eşleştirme işlevinde görüldü (eslesme.mjs), gerçek dosyada koşulmadı, önceki ağaçta karşılaştırılmadı",
+   "Yüksek Karşıtlık: sağ alttaki karşılama kutusu (.hof-intro, hof-ui.css 2807) da yalnız geçişli zeminle yazılmış, aynı nedenle saydam kalabilir; tarayıcıda ölçülmedi"
+  ],
+  "denenmeyen": [
+   "Kayıt silme: betikteki silme isteği 404 döndü, silinmiş satırlı rapor sınanmadı",
+   "Adı değişen sütun ve yinelenen Dosya No'nun rapordaki adı ayrıca koşulmadı (kod okundu)",
+   "Devri Yenile, iki şirket ve yedekten dönüşle tekrar ayrıca koşulmadı; paketin kendi sınaması var, o dosya da burada koşulmadı",
+   "S-258-109 kendi betiğimle ve eski ağaçta denenmedi; yalnız paketin sınaması ve kod okuması. 31.12'de kapalıyken yeniden açılan kalem satırının yeri ve mobil ekran denenmedi",
+   "Kart satır numarası: silinen, eklenen ve devreden taksitle ayrıca denenmedi",
+   "S-258-110 ve Mizan düğmesi tarayıcıda açılmadı (ekran yığını bu görevde koşulmuyor)",
+   "İstanbul saatiyle koşu yapılmadı (bütün koşular UTC)",
+   "Yetkisiz kullanıcı ve iki kişinin aynı anda çalışması denenmedi"
+  ],
+  "testDisi": [
+   "tekrar-eski-devir-258: iki eskinin tek faturada birleştiği, iki aynı adlı işten yalnız birinin açıklamalı olduğu, yeni tekrarın kendi taslağından ikinci kez kurulduğu (durdurmadan) ve taslağın başka cariye çevrildiği hücreler yok; dört hata bu yüzden yeşil geçiyor",
+   "tekrar-eski-devir-258 \"İki Daire Zincir\" yalnız durdurup yeniden kuran sırayı (TD, T) deniyor; durdurmadan ikinci Tekrarla denenmiyor",
+   "numara-kurali-254 yeni satırlarında sıra no hep 1 ya da 2; 5 ve 50'li sıra no başka koddan geçtiği hâlde yok",
+   "not-sayfasi-258 yeni sınaması kişi sütunu ilk iki hücredeyken (Dava) ve hiç değilken (Durum) bakıyor; ikinci sütunu kurum olup borçlusu üçüncüde olan ve Adı/Soyadı ayrı olan tablo yok"
+  ],
+  "yorumDegerlendirmesi": [
+   "98: \"durdurulup ya da iptal edilip yeniden kurulan aynı iş tek iştir\" yorumu karara uygun, ama durdurulmadan kendi taslağından yeniden kurulanı kapsamıyor (üçüncü bulgu)",
+   "98: \"önce eskinin son belgesinden kurulan\" ölçütü kararın \"aynı müşteride\" şartını taşımıyor (dördüncü bulgu)",
+   "98: bire bir eşleştirme, kararın \"aynı kalem için\" sözünden dar: birleşik faturada aynı kalem iki kez sürüyor (birinci bulgu)",
+   "103: \"Türk cep numarası her yazımda tanınır\" cari telefonunda tam doğru değil: \"1- 0532 …\" ya da \"T.C. no 0532 …\" yazılınca sunucu numarayı tanımıyor, yalnız yanlış numaraya gitmesini önlüyor (kişi \"Numara biçimi tanınmadı\" diye elenir). Kart okuyucusu tanıyor. 2.5.7'ye göre kayıp değil",
+   "106: \"kişi ilk iki hücrede değilse kimlik · kişi\" yorumu karara uygun; kod \"kişi\" yerine \"kişi ya da kurum\" aradığı için banka dosyalarında uygulanmıyor",
+   "109 ve 110 yorumları karar metnine uygun"
+  ],
+  "sonrakiSurume": [
+   "Ay adının kısaltması (\"Kira Ara. 2026\" / \"Kira Oca. 2027\") dönem sayılmıyor, eski tekrar durmuyor; \"kalemin adı değişmiş\" bilinen sınırının içinde, listeye örnek olarak yazılabilir"
+  ]
+ },
+ "kurtarma": {
+  "bulgular": [
+   {
+    "baslik": "B1 · Silinen fatura, taksitlendirildiği Mevcut Borç kartı eski tutarına sığmıyorsa hiç dönmüyor; ileti faturayı değil kartı anlatıp yanlış yol söylüyor, \"Hepsini Geri Yükle\"de kendi engeli olmayan belge de kalıyor",
+    "sinif": "ORTA",
+    "ornek": "Ali'ye 1 Ekim'de 900 TL, 2 Ekim'de 600 TL satış; 3 Ekim'de 1.500 TL borç 3 taksite bölündü. 900'lük yanlışlıkla silindi, sonra 600'lük de (bilerek) silindi. 900'lük geri yüklenmek istendi. Toplu hâli: ikisi birlikte silindi, 900'lükteki Masa ürünü de silinmiş; Hepsini Geri Yükle'de 600'lük de dönmüyor. Öbür hâli: 900'lük silinince kart kapandı, kalan 600 borca yeni kart açıldı; 900'lük artık dönmüyor.",
+    "eski": "Fatura \"İptal Edildi\" döner, bakiye 0; toplu geri yükleme yok.",
+    "onceki": "Eskiyle aynı: \"geri geldi (iptal edilmiş, etkisiz)\", bakiye 0; toplu uç 404.",
+    "yeni": "409 cover-exceeds, \"Bu kart geri yüklenemez … yeni kart açın\"; bakiye 0. Topluda iki belge de dönmez, bakiye 0. Kapanan boş kart silinmişse 409 invoice-restore-changed: \"taksit kartı değişti\", ne yapılacağı yazmıyor.",
+    "dogru": "900'lük hiç silinmemiş ikizde 600 silinince bakiye 900, fatura açık 900, kart kapalı. Topluda 600'lük dönmeli: bakiye 600 (S-258-31 = A, S-258-32 = A \"Dönebilenler dönsün\"). En azından ileti faturayı ve gerçek çareyi söylemeli (önce öbür faturayı ya da kartı geri yükleyin; ya da yeni açılan kartı silin).",
+    "nerede": "yalnız yenide",
+    "yer": "server/routes/invoices.mjs:5711; server/lib/invoice-restore.mjs:96 ve 140; ileti server/routes/plans.mjs:1563",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh kurtarma /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/kurtarma/ikiz.mjs <ağaç> \"TOPLU1|TOPLU2|F karttadır|AÇIKKART|kart içindeki iki|KARTÇÖP|YENİKART\"",
+    "cikti": "\"RET 409 cover-exceeds Bu kart geri yüklenemez: taksitlendirdiği borç bu arada silinmiş, azaltılmış ya da başka bir taksit kartına alınmış (kartların kalanı 1.500,00 TL, carinin borcu 900,00 TL olurdu)…\" · dönen bakiye 0, ikiz bakiye 900 · TOPLU1: dönen 0, ikiz 600 · TOPLU2: dönen 1100, ikiz 1500. Dosyalar: /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/kurtarma/tmp/ikiz-yeni.txt, ikiz-yeni2.txt, ikiz-yeni3.txt, ikiz-yeni4.txt, ikiz-u76.txt, ikiz-eski.txt",
+    "kok": "applyCards kartı silmeden önceki tutarına geri kurar, sonra kart geri yüklemesi için yazılmış assertRestoredFits aynen çağrılır. Kartın taksitlendirdiği borcun bir kısmı artık yoksa kartın reddi bütün faturayı geri çevirir; ileti kart için yazılmıştır.",
+    "duzeltme": "En küçük: fatura geri yüklemede bu reddi yakalayıp faturanın adıyla ve doğru çareyle yazmak (öbür silinen faturayı, silinen kartı önce geri yükleyin; yeni açılan kartı silin); wasChanged iletisine de çare eklemek. İkinci seçenek: kart sığmıyorsa fatura kartı olduğu gibi bırakarak dönsün ve bu söylensin. Bu bir kart kuralıdır, kullanıcıya sorulur.",
+    "ucDurum": false,
+    "kullaniciyaSorulmali": true,
+    "celiski": "S-258-31 = A engel varsa nedenin yazılmasını ister (ret tek başına aykırı değil; neden ve çare yanlış). S-258-32 = A dönebilenin dönmesini ister. S-258-12 = A'daki kart reddi kartın kendi geri yüklemesi içindir. Koddaki S206 / S210 / S211 = A (içindeki fatura gidince kart kapanır) ikizdeki 900 açık sonucunu verir. Bilinen sınır listesindeki \"kart yeniden kurulduysa taksit dönmez\" faturanın hiç dönmemesini kapsamıyor."
+   },
+   {
+    "baslik": "B3 · Devredilmiş dosyada geçen yılın kapanmış belgesiyle mahsuplu yeni yıl faturası silinip hemen geri yüklenince mahsup kayboluyor",
+    "sinif": "ORTA",
+    "ornek": "2026'da aynı cariye 1 Aralık'ta 300 TL satış, 10 Aralık'ta 300 TL alış (31.12'de birbirini kapatmış). Devirden sonra 12 Ocak 2027'de 400 TL satış, 13 Ocak'ta o alışla 300 TL mahsup. Satış yanlışlıkla silinip hemen geri yüklendi; arada hiçbir iş yapılmadı.",
+    "eski": "Kapanmış geçen yıl belgesi mahsup adayı değil. Kısmen açık belgede: fatura \"İptal Edildi\" döner, mahsup gelmez.",
+    "onceki": "Fatura \"İptal Edildi\" döner: bakiye 1.100 yerine 700, mahsup gelmez.",
+    "yeni": "Fatura döner (bakiye 1.100) ama ödenen 0, açık 400; ileti \"Bu faturaya bağlı 1 mahsup bu arada değiştiği için bağı kurulmadı\" der.",
+    "dogru": "Ödenen 300, açık 100: 400 − 300 mahsup; hiç silinmemiş ikizde ve devredilmemiş dosyada da böyle (S-258-31 = A \"bütün etkileriyle\").",
+    "nerede": "yalnız yenide",
+    "yer": "server/routes/invoices.mjs:5603 (offsetRoom, type === \"entry\")",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh kurtarma /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/kurtarma/devir.mjs <ağaç>",
+    "cikti": "\"DEVİRLİ ALIS-KAPALI: FARK … önce sale 400: ödenen 300, açık 100 · dönen sale 400: ödenen 0, açık 400 · ikiz ödenen 300, açık 100\". ALIS-KISMEN, ALACAKYAZ-KAPALI ve TERS-BORCYAZ-KAPALI aynı farkı verir; \"devirsiz\" yedi durumun hepsi \"aynı\". Dosyalar: /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/kurtarma/tmp/devir-yeni.txt, devir-u76.txt, devir-eski.txt",
+    "kok": "offsetRoom karşı satırın yerini account_entries.amount'tan okur. Devir kaleminde bu sütun belgenin tam tutarı değil, 31.12'de kalan artıktır; kapanmış belgede openReopened 0,00 yazar. Mahsup \"sığmıyor\" sayılıp atılır.",
+    "duzeltme": "offsetRoom(\"entry\") devir kaleminde Mahsup Et'in okuduğu tam tutarı (offsetCandidates / pastManualEntries) kullansın ya da mahsup assertOffset ile denetlensin. Kaldırılan mahsubun kendi geri yüklemesi (restoreOffset) bu yolla aynı durumda doğru çalışıyor.",
+    "ucDurum": false,
+    "kullaniciyaSorulmali": false,
+    "celiski": "S-258-13 = A ve S-258-57 = A (kod notlarında): geçen yılın belgesi tam tutarıyla mahsup edilir, devirli = devirsiz. Yeni davranış bu kararlara aykırı. Bilinen sınır \"arada mahsubun yerini başka tahsilat aldıysa\" burada geçerli değil, arada iş yok."
+   },
+   {
+    "baslik": "B2 · Mahsuplu iki fatura tek tek silinip silme sırasıyla geri yüklenince mahsup kayboluyor; ileti \"bu arada değişti\" diyor, karşı faturanın silinmiş olduğunu söylemiyor",
+    "sinif": "ORTA",
+    "ornek": "Hem mal alıp hem satılan Yıldız'a 2 Ekim'de 500 TL satış, 3 Ekim'de ondan 300 TL alış, 5 Ekim'de 300 TL mahsup. Önce satış, sonra alış silindi; önce satış, sonra alış geri yüklendi.",
+    "eski": "İki belge de \"İptal Edildi\" döner.",
+    "onceki": "İki belge de \"İptal Edildi\" döner.",
+    "yeni": "İki belge döner, mahsup yok: satış ödenen 0 / açık 500, alış ödenen 0 / açık 300 (bakiye doğru, 1.100).",
+    "dogru": "Satış ödenen 300 / açık 200, alış ödenen 300 / açık 0. Ya mahsup ikinci belge dönünce kurulmalı ya da ilk geri yükleme \"mahsubun karşı faturası da silinmiş, önce onu geri yükleyin\" demeli.",
+    "nerede": "yalnız yenide",
+    "yer": "server/lib/invoice-restore.mjs:114; ileti server/routes/invoices.mjs restoreDeleted (lost.offsets)",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh kurtarma /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/kurtarma/ikiz.mjs <ağaç> \"iki mahsuplu belge\"",
+    "cikti": "\"silinip dönen: 2026-10-02/sale/500/0/500/overdue, 2026-10-03/purchase/300/0/300/overdue · ikiz: sale/500/300/200, purchase/300/300/0/paid\". Birlikte silinip toplu dönen iki belge \"aynı\". Dosya: /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/kurtarma/tmp/ikiz-yeni.txt",
+    "kok": "Mahsup yalnız ilk silinen belgenin yükündedir. O belge dönerken karşı belge Silinenler'de olduğundan offsetFits 0 yer bulur, mahsup atılır ve karşı belge dönünce yeniden denenmez. İleti bu durumu \"değişti\"den ayırmaz.",
+    "duzeltme": "Karşı belge Silinenler'deyse iadenin aslında ve mahsup geri yüklemesinde olduğu gibi \"Önce … faturasını geri yükleyin\" denmesi (kullanıcı yine de mahsupsuz isterse onayla); ya da atılan mahsubun karşı belgenin yüküne eklenmesi.",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": true,
+    "celiski": "S-258-31 = A bütün etkileriyle dönmeyi ister. Bilinen sınır yalnız \"arada mahsubun yerini başka tahsilat aldıysa\" durumunu kapsar; burada yerini alan yok. Baş mimar yorumu \"yapılamayan parça adıyla yazılır\": parça yazılıyor, nedeni yanlış."
+   },
+   {
+    "baslik": "B6 · Mahsuplu satış silinmişken karşı alış bağlı çek / senetle ödenmişse satış dönünce mahsup da kuruluyor, kullanıcının bağladığı senet sessizce o faturayı kapatmaz oluyor",
+    "sinif": "ORTA",
+    "ornek": "1 Ekim 900 TL satış, 2 Ekim 300 TL alış (A2), 5 Ekim 300 TL mahsup. Satış silindi; 10 Ekim'de A2 için Kapatılacak Fatura seçilerek 300 TL senet verildi; satış geri yüklendi.",
+    "eski": "Satış \"İptal Edildi\" döner; A2'yi senet kapatır.",
+    "onceki": "Satış \"İptal Edildi\" döner; A2'yi senet kapatır.",
+    "yeni": "Mahsup yeniden kurulur: satış ödenen 300 / açık 600; A2'yi kapatanlarda yalnız Mahsup görünür, senet kartında bağ durur ama kapatmaz. İleti \"hiç silinmemiş gibi\".",
+    "dogru": "Satış ödenen 0 / açık 900 ve mahsubun kurulmadığı söylenir: A2'nin 300'ü bağlı ödemeyle dolu, mahsuba yer 300 − 300 = 0. Aynı iş nakitle yapılınca program böyle yapıyor; Mahsup Et ve kaldırılan mahsubun geri yüklenmesi de senetli durumda reddediyor.",
+    "nerede": "yalnız yenide",
+    "yer": "server/routes/invoices.mjs:5603 (offsetRoom içindeki paid)",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh kurtarma /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/kurtarma/tek.mjs <ağaç> \"ÇEK\"",
+    "cikti": "ÇEK1 (senet): \"sale 900 ödenen 300 açık 600\", bağlar [{\"amount\":300}] [{\"kind\":\"issue\",\"amount\":300,\"bagli\":1}] · ÇEK2 (nakit): \"1 mahsup bu arada değiştiği için bağı kurulmadı … sale 900 ödenen 0 açık 900\" · ÇEK3: \"409 offset-counter-not-open\". Dosyalar: /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/kurtarma/tmp/tek-cek-dar7-agac.txt, tek-cek-u76.txt, tek-cek-eski.txt",
+    "kok": "offsetRoom belgeye bağlı parayı yalnız account_entries.invoice_id'den toplar; bağlı evrakın bağı cheque_events.invoice_id'dedir, sayılmaz.",
+    "duzeltme": "paid toplamına silinmemiş ve karşılıksız olmayan evrakın receive / issue olaylarındaki bağlı tutarı eklemek ya da mahsubu assertOffset ile denetlemek (B3 ile aynı düzeltme ikisini de kapatabilir).",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": false,
+    "celiski": "Baş mimarın bilinen sınırı \"arada mahsubun yerini başka tahsilat aldıysa mahsup dönmez\" çek / senette uygulanmıyor; aykırı başka karar bulunmadı."
+   },
+   {
+    "baslik": "B4 · Devirden önce kaldırılan mahsup yeni yılda geri yüklenmek istenince neden yanlış yazılıyor",
+    "sinif": "DÜŞÜK",
+    "ornek": "5 Aralık 2026'da 900 TL satış ile 300 TL alışın 300 TL mahsubu kaldırıldı, 5 Ocak 2027'de devir yapıldı. 20 Ocak'ta Silinenler'den mahsup geri yüklenmek istendi.",
+    "eski": "Kaldırılan mahsup Silinenler'de durmaz.",
+    "onceki": "Kaldırılan mahsup Silinenler'de durmaz.",
+    "yeni": "409 offset-restore: \"Mahsup geri yüklenmedi: mahsubun faturası artık yok.\" Devir ve yapılacak iş yazmıyor.",
+    "dogru": "Ret doğru, neden devredilmiş yıl olmalı; aynı gün silinmiş fatura \"2026 yılı yıl sonu devriyle arşive ayrıldı … Devri Yenile\" diyor (devredilmiş yıla dönüş durur ve nedeni Türkçe yazılır).",
+    "nerede": "yalnız yenide",
+    "yer": "server/routes/invoices.mjs:6159-6164 (restoreOffset)",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh kurtarma /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/kurtarma/devir2.mjs <ağaç>",
+    "cikti": "\"mahsup: 409 offset-restore Mahsup geri yüklenmedi: mahsubun faturası artık yok.\" · \"fatura: 409 devir-closed Bu satış faturası 06.12.2026 tarihli; bu şirketin 2026 yılı … arşive ayrıldı\". Dosya: /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/kurtarma/tmp/devir2-yeni.txt",
+    "kok": "Faturanın varlığı period.restoreDate'ten önce denetleniyor; devirde budanan fatura \"yok\" sayılıyor.",
+    "duzeltme": "period?.restoreDate(offset.date, \"Bu mahsup\") satırını fatura denetiminin önüne almak.",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": false,
+    "celiski": "DEVİR NEDEN DURDU kuralı (kullanıcı 27.11.2026) ve baş mimar yorumu aynı yönde; aykırı karar yok."
+   },
+   {
+    "baslik": "B5 · Çok belgeli \"Hepsini Geri Yükle\" tek istekle gidiyor; 30 saniyeyi aşınca ekran hata veriyor, hangi belgenin dönemediği gösterilmiyor",
+    "sinif": "DÜŞÜK",
+    "ornek": "Yanlış yıla girilmiş 1.000 satış faturası \"tümünü seç, Sil\" ile silindi, sonra Hepsini Geri Yükle'ye basıldı.",
+    "eski": "Toplu geri yükleme yok.",
+    "onceki": "Toplu geri yükleme yok.",
+    "yeni": "Sunucu 1.000 belgeyi 44,1 sn'de, 600 belgeyi 20,0 sn'de döndürdü (yük 5–6, düşük öncelik). Ekranın istek sınırı 30 sn olduğundan kullanıcı \"Sunucu zamanında yanıt vermedi.\" görür; belgeler arkada dönmeyi sürdürür. Ekran davranışı koddan okundu, tarayıcıda denenmedi.",
+    "dogru": "Dönenler ve dönemeyenler nedeniyle listelenmeli (S-258-32 = A). Silme aynı nedenle 200'lük parçalarla gönderiliyor.",
+    "nerede": "yalnız yenide",
+    "yer": "client/assets/admin.js:824; server/routes/trash.mjs:289",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh kurtarma /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/kurtarma/hiz.mjs <ağaç> 1000",
+    "cikti": "\"satır 1 1000 belge birlikte silindi üye 1000 · DÖNÜŞ 1000 belge 0 kalan 44.1 sn\". Dosya: /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/kurtarma/tmp/hiz-yeni.txt; client/assets/hof-core.js:602 timeoutMs = 30000",
+    "kok": "restoreBatch timeoutMs vermiyor ve grubu parçalamıyor; sunucu bütün grubu tek yanıtta işliyor.",
+    "duzeltme": "Uç istek başına en çok 200 belge işleyip kalan sayısını döndürsün, ekran kalan bitene kadar sürdürsün; en azından admin.js'teki isteğe uzun timeoutMs vermek.",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": false,
+    "celiski": "HIZ kuralı: saniye düzeyinde yavaşlama bulgudur. Aykırı karar yok."
+   }
+  ],
+  "okunan": "ORTAK.md, kurtarma.md, kos.sh, BAGIMSIZ-DOGRULAMA-PRENSIBI.md §3. 5a85ac082^1..5a85ac082 farkının server ve client bölümü (bulut'ta değişiklik yok); admin.html ve admin.css satırları okunmadı. Yeni ağaçta çağıranlar ve komşular: routes/invoices.mjs (cancel, reverseEffects, deleteBlock, deleteInvoice, restoreDeleted, restoreEffects, offsetRoom, offsetCandidates, restoreOffset, toplu silme, editInvoice'ın başı), lib/invoice-restore.mjs, lib/return-recut.mjs (fark), lib/db.mjs touchedRows, routes/trash.mjs, lib/trash.mjs, lib/trash-list.mjs, routes/plans.mjs (assertRestorable, assertRestoredFits, removeForInvoice, restoreItem, restoreGroup), routes/cheques.mjs voidFor ve restoreBlock, lib/bank/accounts.mjs ve pos.mjs (silme, geri yükleme), lib/bank/doubtful.mjs (Silinenler okumaları), lib/stock-price.mjs, lib/stock-valuation.mjs, lib/devir/open-items.mjs (openReopened, pastManualEntries), routes/accounts.mjs (silme, geri yükleme), lib/expense-payment.mjs'nin başı, lib/audit.mjs. Testler: fatura-geri-yukle-258, fatura-geri-yukle-devir-258, birlikte-geri-yukle-258, silinenler-yeni-turler-258 (bir bölümü), kurtarma-258-ortak ve ikiz-257 farkı. GECMIS-KARARLAR ve 2.5.0–2.5.7 iş listelerinde birkaç karar numarası arandı. Commit iletilerinin gövdesi, IS-LISTESI, SORULAR ve düzeltenin raporu okunmadı (fark istatistiğinde RAPOR-2.md'nin yalnız adı göründü; git log'da üç commit'in başlık satırı görüldü).",
+  "denenen": [
+   "Paketin rastgele ikiz aracı, araya iş girerek (arada 1, karisik 0,3; tohum 101 ve 102, 240 dizi, 7 yol): 203 aynı, 0 farklı, 37 dizi reddedilen adım yüzünden karşılaştırılmadı (asıl faturası silinmişken iade, olmayan kayda işlem gibi)",
+   "Kendi ikizim ikiz.mjs: aynı gün yeni fatura, arada kart açma, tahsilat, Alacak Yaz, alış, çek, indirim, iade + asıl toplu, kaporalı taksitli, avans, alış fiyatı, kart ve fatura silme sırası: aynı; farklı çıkanlar B1 ve B2",
+   "Şüpheli ve Değersiz arada: iki şüpheli ve bir Değersiz durumu aynı. Eski fatura silinmişken şüpheliye alınan + değersiz yazılan dizide fatura başına ödenen dağılımı ikizden farklı (bakiye ve Gecikmiş aynı): şüpheli kayıt o gün duran borca bağlandığı için, bulgu sayılmadı",
+   "Gün değişimiyle para yolları ikiz2.mjs: POS tek çekim ve taksitli, Kayıt Hatası, POS'la iade, havale, kendi çekimizle alış, alınan senetler, dövizli, KDV dönemi sonraki ay + stopaj + arada kilit, tekrarlayan şablon, ciro edilen çek, SMM: hepsi aynı (POS'ta valör işi iki tarafta da çalıştırıldıktan sonra)",
+   "Devredilmiş ve devredilmemiş dosya devir.mjs: 7 mahsup türü, üç ağaçta; B3. Kaldırılan mahsubun Silinenler'den dönüşü 7 türde de doğru",
+   "devir2.mjs: yeni yılda arşivdeki faturaya iade, kartlı, arada tahsilat ve Alacak Yaz, devirden gelen kartın taksiti: aynı. Devirden önce silinen taksit, hesap ve grup döndü; fatura devir nedeniyle reddedildi; mahsup B4; personel kartı 45 gün geçtiği için listede yok",
+   "İadesi silinmişken asıl fatura düzenlendi (fiyat, not, KDV, cari): iade nedeniyle ve çaresiyle reddedildi, sayı bozulmadı",
+   "Aynı öğeyi iki kişi aynı anda geri yükledi: 200 ve 404; POS Kullan kapatılmış hesapta POS geri yükleme ve POS'la tahsilat çalıştı; mahsubun yerini bağlı nakit aldıysa kurulmadı ve söylendi",
+   "600 ve 1.000 belgelik toplu silme ve geri yükleme: bütün belgeler döndü, süre B5",
+   "Her koşuda Mutabakat Testi okundu: geri yükleme sonrası kırmızı görülmedi"
+  ],
+  "dogrulanmadi": [
+   "Ekim faturası silinmişken yalnız Kasım'ın KDV mahsubu yapılırsa, fatura dönünce Ekim KDV'si mahsup edilemez durumda kalabilir ve program bunu söylemez (restoreBlock yalnız faturanın kendi ayına bakar); üretilmedi",
+   "Bağlı tahsilat faturadan önce silinip faturadan önce geri yüklenirse bağ kurulmuyor; tahsilatın geri yükleme iletisi bunu söylediği için bulgu yazılmadı (ikiz.mjs \"bağlı tahsilat silinir, fatura silinir\": ikizde faturaya 300 ödenmiş, dönende 0)",
+   "POS Kullan işareti kapatıldıktan sonra dönen POS hesap kartında görünmeyebilir (client/assets/hof-bank.js:584); ekranda denenmedi"
+  ],
+  "denenmeyen": [
+   "Tarayıcıda Silinenler ekranı (toplu satır, sorular, sonuç penceresi, B5'in zaman aşımı görüntüsü)",
+   "İki şirket arasında geri yükleme ve yedekten dönüşten sonra geri yükleme",
+   "Gelen e-Fatura kutusundan alınmış belge ve e-Belge serisinde sayacın geri geldiği belge",
+   "Yetkisiz kullanıcı ve personel kartı denemeleri (paketin testleri okundu, ayrıca koşulmadı)",
+   "2.5.5–2.5.7'nin gerçek koduyla devredilmiş dosya; Devri Yenile ile birlikte mahsuplu fatura",
+   "TZ=Europe/Istanbul ile koşu; paketin kendi test dosyaları ayrıca koşulmadı",
+   "B5 ve B4 eski ve önceki ağaçta yalnız ucun ya da satırın bulunmadığı görülerek değerlendirildi; hiz.mjs o ağaçlarda koşulmadı"
+  ],
+  "testDisi": [
+   "fatura-geri-yukle-devir-258: yeni yılın faturasında mahsup yok; B3'teki hatalı kod bu testi geçiyor",
+   "birlikte-geri-yukle-258 \"biri dönemez\": belgeler taksit kartında değil; B1'in toplu hâli görünmüyor (kolay veri)",
+   "fatura-geri-yukle-258 \"kart arada düzenlenmiş\": kart değişikliği doğrudan veri tabanına yazılarak kuruluyor; gerçek işle (boş kartı silmek, öbür faturayı silmek) kurulmuyor ve çaresiz ileti beklenen metin olarak yazılmış",
+   "fatura-geri-yukle-258 mahsup denemesinde karşı belge Silinenler'de kalıyor, sonra geri yüklenmiyor; B2 görünmüyor. Mahsubun yerini alan ödeme yalnız tahsilatla sınanıyor, çek / senet yok (B6)",
+   "ikiz-257'de araya giren işlerde mahsup, bağlı ödeme ve Silinenler'deki ikinci belgenin geri yüklenmesi yok; fatura yollarında ödenme durumu (ayrinti) karşılaştırılmıyor, yalnız bakiye, Gecikmiş ve kart"
+  ],
+  "yorumDegerlendirmesi": [
+   "\"Silinen fatura bütün etkileriyle döner\" kararla uyumlu; B3 (devirli mahsup) ve B2'de sağlanmıyor",
+   "\"Dönüşte yapılamayan parça kullanıcıya adıyla yazılır\": mahsup için yalnız adet yazılıyor (\"1 mahsup\"), karşı belgenin adı yok; neden de B2 ve B3'te yanlış",
+   "\"Arada mahsubun yerini başka tahsilat aldıysa mahsup dönmez\": nakit ve havalede doğru, bağlı çek / senette uygulanmıyor (B6)",
+   "\"Kilitli döneme ya da devredilmiş yıla dönüş durur ve nedeni Türkçe yazılır\": faturada doğru, mahsupta devir nedeni yazmıyor (B4)",
+   "\"Kart yeniden kurulduysa taksit dönmez\" cümlesi faturanın da hiç dönmediğini söylemiyor (B1, YENİKART); kullanıcıya böyle anlatıldıysa eksik"
+  ],
+  "sonrakiSurume": [
+   "İade silinmişken asıl faturanın yalnız notu düzeltilse de \"kalemi bu arada değişti\" denip iade reddediliyor (düzenleme kalem kimliklerini yeniliyor); çare yazdığı için sayı riski yok",
+   "Numara ve tarih sırası reddi (invoice-restore-chronology) ne yapılacağını söylemiyor; metin önceki sürümlerden",
+   "Devirden önce silinmiş, açılışı olan banka hesabı yeni yılda dönünce \"Açılış bakiyesi yoktu\" deniyor; hesabın açılışı vardı, devirle arşive ayrıldı (bilinen sınırın sözü düzeltilebilir)"
+  ]
+ },
+ "kart-iade": {
+  "bulgular": [
+   {
+    "baslik": "Yıl kapandıktan sonra, İKİ faturası bir taksit kartında olan müşteriden gelen mal iadesi kendi kartından değil, başka işin taksidinden düşüyor",
+    "sinif": "YÜKSEK",
+    "ornek": "Müşterinin 250'lik ve 350'lik iki faturası tek kartta: 25 Ocak 600. Ayrı bir işi daha var: 600, kartı 15 Aralık 300 ve 6 Şubat 300. Yıl kilitli ya da devredilmiş. 9 Ocak'ta 350'lik faturadan 200'lük mal geri geliyor. Hiç ödeme yok, sonradan büyüyen borç yok.",
+    "eski": "Kilitli ve devredilmiş: 20 Ocak Gecikmiş 100; birinci kartın Kalan'ı 600, öbür işin kartında 'Ödenen 200'. Yıl açıkken 300. Kart tek faturadan olduğunda da 100.",
+    "onceki": "Kilitli ve devredilmiş: 20 Ocak 100; birinci kart Kalan 600, öbür kart Ödenen 200 / Kalan 400. Yıl açıkken 300.",
+    "yeni": "Kilitli ve devredilmiş: 20 Ocak 100; birinci kart Kalan 600, öbür kart Ödenen 200 / Kalan 400. Yıl açıkken 300. Aynı iş kart tek faturadan açılınca kilitliyken de 300 (doğru).",
+    "dogru": "20 Ocak 300; birinci kart Kalan 400, öbür kart Kalan 600. Hesap: iade birinci işin malıdır, 600 - 200 = 400 (vadesi 25 Ocak). 15 Aralık'ın 300'ü hiç ödenmedi, 20 Ocak'ta tamamı gecikmiştir. Karar S-258-76 = A (kod ve testlerdeki metni: 'Yeni yılda da kendi işinin kartından düşsün'); paket metni de 'Kilit dururken yalnız Kalan'ı kendi işinden düşer' diyor.",
+    "nerede": "ikisinde de",
+    "yer": "server/lib/obligation-queue.mjs:1378-1382 (ownCoversOf)",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh kart-iade /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/kart-iade/b10.mjs yeni|onceki|eski (hücre '1' ve tek faturalı karşılaştırması '1t'). Ödeme, stoktan iade ve üç borçlu kart çeşitleri: aynı klasörde b9.mjs (J1, J3-J12).",
+    "cikti": "[yeni acik] 1: 20.01=300 | 400/öd0/kal400 ; 600/öd0/kal600 -- [yeni kilitli] 1: 20.01=100 | 600/öd0/kal600[25.01:600→600] ; 600/öd200/kal400[15.12:300→100 06.02:300→300] -- [yeni devirli] 1: 20.01=100 (aynı kartlar) -- [yeni kilitli] 1t: 20.01=300 | 600/öd0/kal400 ; 600/öd0/kal600",
+    "kok": "ownCoversOf, kart iadenin faturasından başka bir borç da taşıyorsa (keys.size > 1) boş liste döndürüyor; iadenin payı 'bağsız' sayılıp carinin vadesi önce gelen borcuna gidiyor. Kod bunu bilerek yapıyor ('Kartlardan biri başka borç da taşıyorsa boş'), ama yanında karar numarası yok. Yıl açıkken aynı iade kartı kesiyor; bu yüzden iki yol ayrılıyor.",
+    "duzeltme": "Kartın borçları kesin biliniyorsa (guess değilse) çok borçlu kartı da listeye almak. İadenin karttan düşeceği pay, kartın o faturadan aldığı payla (plan.entries içindeki take) sınırlanır; artanı bugünkü gibi bağsız dağılır.",
+    "ucDurum": false,
+    "kullaniciyaSorulmali": true,
+    "celiski": "S-258-76 = A'ya aykırı. S-KLDK-2 = A yalnız kartın Tutar'ının kilitliyken küçülmemesi için anılıyor, çelişmiyor. S-258-113'te kullanıcı 'iki faturası bir taksit kartında olan müşteri'yi uç durum saymadı. Bilinen sınır listesindeki 78, 79, 86, 90, 104, 105'in metinlerini okumam yasak olan belgelerde olduğu için göremedim: bu sınır onlardan birinde kullanıcıya sorulduysa bulgu düşer; ana oturum baksın."
+   },
+   {
+    "baslik": "Mal iadesinden sonra büyütülen fatura bir kez daha düzeltilince (ya da iadeden önceki yanlış ödeme silinince) iade yeni baştan artan kısma yazılıyor; gecikmiş borç eksik çıkıyor (2.5.7'de doğruydu)",
+    "sinif": "ORTA",
+    "ornek": "500'lük fatura (vadesi 20 Ekim), tek kart: 5 Kasım 250, 5 Ocak 250. 8 Eylül'de stoktan 150'lik iade. 10 Eylül'de fatura yanlışlıkla 750 yapılıyor, 12 Eylül'de 600'e düzeltiliyor. İkinci yol: yanlış girilen 100'lük ödeme, sonra 150 iade, fatura 750 yapılıyor, yanlış ödeme siliniyor.",
+    "eski": "Örnek: 26 Ekim 100, 10 Kasım 250; kart 350 (150 / 200) — doğru. İkinci yol: 26 Ekim 250, 10 Kasım 500.",
+    "onceki": "Örnek: 26 Ekim 0, 10 Kasım 200; kart 450. Fatura doğrudan 600 yapılınca da aynı (0 / 200). İkinci yol: 26 Ekim 100, 10 Kasım 350; ödeme hiç girilmemiş ikizinde de 100 / 350. İki yol bu ağaçta birbirinden ayrılmıyordu.",
+    "yeni": "Örnek: 26 Ekim 0, 10 Kasım 200; kart 450 (200 / 250). Fatura doğrudan 600 yapılınca 100 / 250, kart 350. İkinci yol: 26 Ekim 100, 10 Kasım 350, kart 500; ödeme hiç girilmemiş olsaydı 250 / 400, kart 350.",
+    "dogru": "Örnek: 26 Ekim 100, 10 Kasım 250; kart 350. İade yazıldığında artış yoktu, 150 ilk taksitten düştü (250 - 150 = 100; programın kendi dağılımında 150 / 200, toplam 350). Artan 100 karta girmez, 20 Ekim'de dolar (S-258-113 = A; S242 = A: 'iadenin taksitten düştüğü pay yerinde kalır'). İkinci yol: 250 / 400 (S-258-77 = A: silinen ödeme hiç yazılmamış gibidir).",
+    "nerede": "yalnız yenide",
+    "yer": "server/routes/invoices.mjs:1531-1532, server/routes/accounts.mjs (b7ebe93da'daki elsewhere / change satırı), server/routes/stock.mjs:711-714; yeniden paylaştırma server/lib/return-recut.mjs recutLater",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh kart-iade /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/kart-iade/b10.mjs yeni|onceki|eski (hücre '2', '2 ikiz', '2b', '2b ikiz'). Çeşitler: b6.mjs (Borç Yaz, iki faturalı kart, iadenin düzeltilmesi, iki iadeden birinin silinmesi, kart ödemesinin silinmesi), b5.mjs (Q1-Q3), b7.mjs (G5: stok satışı).",
+    "cikti": "[yeni acik] 2: 26.10=0 10.11=200 | 450/öd0/kal450[05.11:200 05.01:250] -- [yeni acik] 2 ikiz: 26.10=100 10.11=250 | 350/öd0/kal350[05.11:150 05.01:200] -- [eski acik] 2: 26.10=100 10.11=250 -- [onceki acik] 2: 26.10=0 10.11=200 -- [yeni acik] 2b: 26.10=100 10.11=350 ; 2b ikiz: 26.10=250 10.11=400 -- [onceki acik] 2b ve 2b ikiz: 26.10=100 10.11=350",
+    "kok": "b7ebe93da yalnız büyüyen değişiklikte yeniden paylaştırmayı kapattı. Aynı borç sonra azaltılınca ya da iadeden önceki başka bir kayıt silinip düzeltilince settleAfter yine çalışıyor ve iadeyi, artış iade yazılırken varmış gibi kesiyor: iade önce artan kısmı (20 Ekim) kapatıyor, kart geri büyüyor. Örnekteki 0 önceki ağaçta da vardı (2.5.7'ye göre gerileme 2.5.8 içinde). Bu dalgada yeni olan, aynı müşteri için iki farklı sonuç çıkması.",
+    "duzeltme": "Yeniden paylaştırmada, iadeden SONRA yazılmış artışı kenarda tutmak (grownPart ile). Artışın anı bugün saklanmıyor; değişiklik geçmişindeki düzenleme kaydından okunabilir ya da saklanmalı. Yalnız 'azalışın tamamı artışın içindeyse yeniden paylaştırma' demek yetmez: artıştan SONRA yazılmış iadede (b7.mjs G1, G2) bugünkü paylaştırma doğru ve kalmalı.",
+    "ucDurum": false,
+    "kullaniciyaSorulmali": true,
+    "celiski": "S-258-77 = A, S-258-113 = A ve S242 = A birlikte okundu; üçü de ikizin sayısını veriyor. Bilinen sınırlardaki 'iade + iki ayrı borcun büyümesi + birinin geri alınması' bu değil: burada tek borç ve tek kart var. Ana örneği 2.5.7'de doğru olanın bozulması olduğu için uç durum yazmadım; ikinci yol (yanlış ödeme, iade, artış, silme) tek başına uç durumdur."
+   },
+   {
+    "baslik": "İki faturalı kart açıldıktan sonra müşteriye GELEN eski tarihli borç (başka müşteriden düzeltilen stok satışı, Silinenler'den dönen borç) kartın içine giriyor, kendi vadesinde gecikmiş görünmüyor",
+    "sinif": "ORTA",
+    "ornek": "500 (20 Ekim) ve 600 (15 Aralık) iki fatura bir kartta: 5 Kasım 550, 5 Ocak 550. 1 Eylül'de yazılmış 300'lük borç (vadesi 20 Ekim) karttan önce yanlışlıkla silinmişti, 10 Eylül'de Silinenler'den geri yükleniyor. Öbür yol: 3 Eylül'de yanlış müşteriye yazılan 300'lük stok satışı 10 Eylül'de Müşteri Carisi değiştirilerek bu müşteriye alınıyor.",
+    "eski": "26 Ekim 0, 10 Kasım 550, 20 Aralık 850",
+    "onceki": "26 Ekim 0, 10 Kasım 550, 20 Aralık 850",
+    "yeni": "26 Ekim 0, 10 Kasım 550, 20 Aralık 850 (bakiye 1.400, doğru)",
+    "dogru": "26 Ekim 300, 10 Kasım 850, 20 Aralık 850. Kart açılırken bu 300 müşteride yoktu, kart 500 + 600'ün kartıdır; 300 kendi vadesiyle durur (S-258-113 = A'nın ilkesi). Stok satışında vade satış günü olduğu için 15 Ekim'de de 300 olmalı.",
+    "nerede": "ikisinde de",
+    "yer": "server/lib/cover-scope.mjs:31-34 (grownPart: was yoksa 0)",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh kart-iade /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/kart-iade/b10.mjs yeni|onceki|eski (hücre '3', '3 ikiz', '3b'); stok satışı yolu b3.mjs hücre E1c.",
+    "cikti": "[yeni acik] 3b: 26.10=0 10.11=550 20.12=850 | 1100/öd0/kal1100 -- [yeni acik] 3 ikiz (aynı 300 karttan sonra yazılır): 26.10=300 10.11=850 20.12=850 -- [yeni acik] E1c (stok satışı): 15.10=0 26.10=0 10.11=550 20.12=850",
+    "kok": "Borcun kayıt anı karttan eski olduğu için kartın aday borçlarına giriyor. Kartla birlikte saklanan borç listesinde (coverBase) adı olmadığı hâlde grownPart bunu 'büyümemiş' (0) sayıyor.",
+    "duzeltme": "Kartın borç listesi varsa ve borç o listede yoksa tamamını artan kısım saymak: const was = base ? base[id] || [0, 0] : null. Tek borçlu kartta (b3.mjs E1b) yeni ağaç zaten doğru.",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": true,
+    "celiski": "S-258-113 = A'nın metni yalnız tutarı değişen faturayı anlatıyor, müşteriye sonradan gelen borcu anlatmıyor; aykırı eski karar bulmadım. Borç Yaz'da müşteri değişikliği yalnız programın isteğiyle denendi, ekranda o alanı görmedim; stok hareketi düzeltmede Müşteri Carisi alanı ekranda var (client/assets/hof-stock.js:407)."
+   }
+  ],
+  "okunan": "ORTAK.md, kart-iade.md, prensip belgesi §3. Sekiz commit'in server / client / bulut farkı (client ve bulut değişmemiş); uzun satırların sonu kesilerek okundu. Dosyalar: cover-scope.mjs, return-recut.mjs (büyük kısmı), obligation-queue.mjs'in farkı ve iade bağı bölümü (1340-1382), invoices.mjs Düzenle yolu (1340-1535), account-lines / accounts / plans / stock / trash / app farkları. Çağıranlardan settleAfter, recutLater, beyondGrowth, coverTraces, nameCoverDebts arandı; hepsinin gövdesi tek tek okunmadı. Testler: kart-borcu-artis-258 ve iki-kart-tek-kart-258 (büyük kısmı), borc-geri-ikiz-258 ve ikiz-255-ortak yardımcıları, iade-kilitten-sonra-258'in başı.",
+  "denenen": [
+   "Ölçü 3 (tek kart, kilitsiz): 90 rastgele dizide yeni = önceki, 0 fark (r1.mjs, tohum 21). Elle bir istisna: stoktan iadeden sonra büyüyen tek faturalı kart önceki 100 / 350, yeni 250 / 400; bu paketin kendi testinin de beklediği ve 2.5.7'nin verdiği sayı, bulgu değil",
+   "Büyütme olmayan rastgele diziler: tohum 11 (60 dizi, açık + kilitli) 0 fark; tohum 41 (70 dizi, açık + kilitli + devirli) 1 fark, o da 2.5.7 ve elle ikizle aynı (b8.mjs)",
+   "Ölçü 2, büyütme ikizi (r2.mjs): tohum 1'de 60 dizide fark yeni ağaçta 4, önceki ağaçta 27. Tohum 2, 3, 4'te 90'ar dizide fark 3, 1, 3. İncelenenlerin bir bölümü bulgu 2'nin ailesi, bir bölümü bilinen sınır (kartla aynı gün Alacak Yaz) ya da ikizin aynı vadeli sıra farkı",
+   "Açık yıl = kilitli yıl: tohum 31'de 0/70; tohum 51'de 5/90 (önceki ağaçta 4). Bulgu 1 bu farklardan çıktı",
+   "S-258-114'ün birinci örneği 19 çeşitle (fatura formundan taksit, çek, iki ödeme, aynı gün, karttan ödeme, kartsız ikinci fatura) açık / kilitli / devirli / kilit kalkar: biri dışında dört hâl aynı. Ayrılan: iadeden önce müşteriye 50 geri ödeme yapılan örnek, yeni ağaçta açık yıl 50, kilitli 0 (20 Ocak); önceki ağaçta da ayrılıyordu, uç durum",
+   "Büyütme + bağlı tahsilat, Mahsup Et, aynı Düzenle'de peşin, indirim, karşılıksız çek, kart silme ve geri yükleme, borç silme ve geri yükleme, ikinci kart, iade iptali, öbür faturaya iade: ikizi kurulanlar ikiziyle aynı",
+   "Stok satışının büyüyüp geri alınması: doğru",
+   "Büyüyen faturanın kartını büyütme denemesi: program reddediyor ve yeni kart açmayı söylüyor; yeni kartla sayılar doğru",
+   "Kısmen taksitli kart + büyütme + ödeme + stoktan iade (b4.mjs): Gecikmiş ve taksitler ikiziyle aynı",
+   "Son kanıt betiği (b10.mjs) yeni ağaçta İstanbul saatiyle de koşuldu: çıktı birebir aynı"
+  ],
+  "dogrulanmadi": [
+   "Kilitli yılda, kısmen taksitli karttaki faturadan ikinci iade (r1 tohum 51 #49): açık yıl 150, kilitli 100; iki ağaçta da. S-258-114'ün ikinci örneğine (uç durum, böyle kalır) benziyor, ayrıca küçültülmedi",
+   "İki faturası büyümüş kartta, büyüyen faturaya kilitli yılda iade (r1 tohum 51 #76): açık yıl 900, kilitli 850; elle 950 bekliyorum. S245 = C (artırılmış faturaya iade) kapsamında saydım, küçültülmedi",
+   "Silinen kart tahsilatının geri yüklenmesinde paidSince: iadeden sonra karttan küçük bir para alınmışsa da bugünkü karta bakılıyor; yanlış sonuç üretmeyi denemedim"
+  ],
+  "denenmeyen": [
+   "Devri Yenile oturumunda büyütme ve kart borcunun orada yazılması (a67e00f84'ün app.mjs yolu)",
+   "2.5.5 - 2.5.7 ile gerçekten devredilmiş dosya ve eski sürüm dosyasının ilk açılışı",
+   "Yedekten geri yükleme, iki şirket, yetkisiz kullanıcı, iki kişi aynı anda, yarıda kesilme",
+   "Ekran ve mobil görünüm; yalnız programın isteği ve yanıtı okundu",
+   "Toplu Taksit, Excel'den yükleme ve stoktan taksitli satışla açılan kart",
+   "Değersiz / şüpheli alacak ile büyütme birlikte (c1da172b1'in holdDoubtful bölümü yalnız okundu)",
+   "Paketin kendi test dosyaları ayrıca koşulmadı; 'eski kodda kırmızı' kanıtına bakılmadı"
+  ],
+  "testDisi": [
+   "test/kart-borcu-artis-258: iadeden sonra büyüyen borç yalnız tam geri alınarak (500 → 750 → 500) sınanıyor; kısmi düzeltme (750 → 600) iadesiz hücrede var, iadeyle birlikte yok. Bulgu 2 bu yüzden yeşil geçiyor",
+   "Aynı dosyada artıştan sonra iadeden önceki bir kaydın silinmesi ya da düzeltilmesi yok",
+   "test/fixtures/borc-geri-ikiz-258 'artis' kapsamı bütün iade faturalarını diziden atıyor; büyümeyen öbür faturaya iade rastgele sınanmıyor (elle denedim, doğru)",
+   "test/iki-kart-tek-kart-258'in okuduğum örneklerinde her kart tek faturadan; kilitli yılda iki faturalı kart yok. Bulgu 1 bu yüzden görünmüyor"
+  ],
+  "yorumDegerlendirmesi": [
+   "'Kilit dururken kartın yalnız Kalan'ı kendi işinden düşer' yorumu iki faturalı kartta doğru değil: Kalan hiç düşmüyor, pay öbür işe gidiyor (bulgu 1)",
+   "'Yalnız büyüyen borçta sonraki iadeler yeniden paylaştırılmaz' yorumu S242 = A ile uyumlu, ama yarım kalıyor: sonraki herhangi bir düzeltme iadeyi artan kısmı görerek yeniden paylaştırıyor (bulgu 2)",
+   "114 yorumu (ölçü kayıt anıdır; para, Alacak Yaz, stoktan iade ve başka iadenin artanı aynı sayılır) karar metnine uyuyor; denediğim çeşitlerde geri ödemeli uç örnek dışında tuttu"
+  ],
+  "sonrakiSurume": [
+   "Kart ekranında Toplam gösterimi: iki kartlı, kısmen taksitli bir örnekte (b8.mjs H0) taksit 250 → 200 görünüyor, kart Toplam'ı 550 kalıyor; 2.5.7'de 500 ve 200 görünüyordu. Kalan ve Gecikmiş aynı"
+  ]
+ },
+ "ekran": {
+  "bulgular": [
+   {
+    "baslik": "Faturaya bağlı tahsilat silinip devirden sonra geri yüklenince öbür faturaya düşüyor; Gecikmiş Borç 500 yerine 100 görünüyor ve yeni söz nedeni yanlış anlatıyor",
+    "sinif": "ORTA",
+    "ornek": "Ayşe Demir'in iki açık faturası var: 10.11.2026 günlü 500 TL (vade 10.12.2026) ve 10.12.2026 günlü 1.000 TL (vade 10.03.2027). 04.01.2027'de 400 TL nakit alınır, Kapatılacak Fatura olarak ikinci (1.000'lik) fatura seçilir. Kayıt aynı gün yanlışlıkla silinir. 06.01.2027'de yıl devredilir, sonra tahsilat Silinenler'den geri yüklenir. 12.01.2027'de cari kartına bakılır.",
+    "eski": "Gecikmiş Borç 100; söz: 'Bağlı olduğu fatura silindiği için faturaya bağlanmadı; otomatik kapamaya girer.' Aynı işlem çekle yapılınca Gecikmiş 500.",
+    "onceki": "Gecikmiş Borç 100; devreden açık fatura özetinde vadesi geçmiş 100; söz 2.5.7'dekiyle aynı ('silindiği için').",
+    "yeni": "Gecikmiş Borç 100; devreden açık fatura özetinde vadesi geçmiş 100; söz: 'Bağlı olduğu FIS2026000000002 faturası 2026 yılının dosyasında kaldığı için faturaya bağlanmadı; otomatik kapamaya girer.' Yalnız söz değişti, sayı aynı kaldı.",
+    "dogru": "Gecikmiş Borç 500. 400 TL vadesi gelmemiş 1.000'lik faturaya bağlıdır, 500'lük gecikmiş faturadan bir kuruş düşmez (bakiye 500 + 1.000 − 400 = 1.100; gecikmiş 500). Dayanak: ikiz ilkesi, yani geri alınan işlem hiç yapılmamış gibi olur (prensip §2 2c). Üç karşılaştırma da 500 veriyor: kayıt hiç silinmeyip devredilince, devirsiz dosyada silinip geri yüklenince, aynı 400 çekle alınıp silinip devirden sonra geri yüklenince.",
+    "nerede": "ikisinde de",
+    "yer": "server/routes/accounts.mjs:2992-2999 (restoreEntry, invoiceLink(payload.invoiceId)) ve 3082-3088 (söz); server/lib/devir/open-items.mjs:38 (archivedInvoiceOf); server/lib/devir/apply.mjs:69 (trash yeni yıla 'aynen' taşınıyor)",
+    "betik": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/ekran/g-geri-yuklenen-tahsilat-bagi.mjs — koşu: bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar7/kos.sh ekran /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/ekran/g-geri-yuklenen-tahsilat-bagi.mjs <ağaç> (üç ağaçta UTC, yeni ağaçta ayrıca TZ=Europe/Istanbul; sonuç aynı). Çekin bağını gösteren ek betik: /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/ekran/a2-cek-bagi.mjs",
+    "cikti": "YENİ:\ntahsilat hiç silinmedi, devir    | bakiye 1100 | gecikmiş 500 | {\"count\":2,\"open\":1100,\"overdue\":500}\ntahsilat silindi+devir+geri yük. | bakiye 1100 | gecikmiş 100 | {\"count\":2,\"open\":1100,\"overdue\":100} | Cari hareketi geri eklendi. Bağlı olduğu FIS2026000000002 faturası 2026 yılının dosyasında kaldığı için faturaya bağlanmadı; otomatik kapamaya girer.\ntahsilat silindi+geri, devirsiz  | bakiye 1100 | gecikmiş 500\nçek silindi+devir+geri yük.      | bakiye 1100 | gecikmiş 500 | Çek No C-1 geri geldi.\nÖNCEKİ ve ESKİ: tahsilat silindi+devir+geri yük. | bakiye 1100 | gecikmiş 100 | ... fatura silindiği için faturaya bağlanmadı\nÇekin devirden sonraki bağı: [\"receive\",\"devir-2026-kalem-inv:invoice-…\"]",
+    "kok": "Devir, geçen yılın açık faturasını yeni dosyaya 'devir-2026-kalem-inv:<fatura>' satırı olarak yazıyor ve duran kayıtların (çek olayları dahil) bağını bu satıra çeviriyor. Silinenler'deki tahsilatın yükü ise olduğu gibi taşınıyor, içinde eski fatura kimliği kalıyor. Geri yüklemede invoiceLink eski kimliği fatura tablosunda bulamıyor, bağ boşalıyor ve 400 TL en eski vadeye gidiyor. Fatura bu dosyada devreden kalem olarak açık olduğundan yeni söz ('geçen yılın dosyasında kaldığı için') gerçek nedeni söylemiyor.",
+    "duzeltme": "restoreEntry'de payload.invoiceId bu yılın faturalarında yoksa, aynı carinin o faturadan gelen devir kalemi (kimliği '…-kalem-inv:<fatura>' ile biten, devir_run dolu satır; ardışık devirde en yenisi) aranır ve invoiceLink'e o kimlik verilir. Kalem varsa bağ korunur, söz çıkmaz; kalem yoksa bugünkü yeni söz kalır. Test: T1-63 senaryosuna vadesi daha erken ikinci bir açık fatura ve Gecikmiş Borç denetimi eklenir.",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": true,
+    "celiski": "GECMIS-KARARLAR ile 2.5.0–2.5.7 iş listeleri arandı. 2.5.4 S-254-D2-FREN yalnız cümleyi düzeltti (geçen yıl faturası artık açık değilse söylenen neden); açık duran kaleme bağın kopması için bir karar bulunmadı. routes/accounts.mjs:1423-1425'teki 'kayıt bağı sessizce kopmaz, bağ devir kalemine yönelir' kuralı ve ikiz ilkesi düzeltme yönünü destekliyor. Çelişki yok."
+   }
+  ],
+  "okunan": "Yedi farkın tamamı (server, client; bulut'ta değişiklik yok) satır satır okundu. Testlerden gorunum-ekran-258'in sunucu bölümü ve gorunum-kalan-258 okundu; yerlesim-258'in yalnız başı, 48f40f42b ve 03809d453'ün e2e değişiklikleri görüldü.\nOkunan çağıranlar:\n- Sunucu: invoices.mjs (Düzenle, writeIssued, son durum stok denetimi, liste ve devreden arama), stock.mjs assertAvailable, accounts.mjs restoreEntry ve cari arama ucu, cheques.mjs geri yükleme, plans.mjs withPast / withHeld / withRoom, devir/history.mjs pastBounces, devir/open-items.mjs, devir/archive-invoices.mjs, audit-log.mjs whereIs, case-page.mjs, dataset.mjs (yerleşim ve sayım), whatsapp/alici.mjs ve queue.mjs'te eleme nedeninin kullanıldığı satırlar.\n- İstemci: hof-palette, hof-table, hof-doc-share, hof-choices, hof-chips, hof-sessions, hof-core (bildirim, pencere, satır izleme), hof-insight revealRecord, hof-invoices (form açılışı, iade bağlama, form işareti, ödeme gövdesi, POS hücresi, Vazgeç), hof-plans (kart ve tahsilat formu), hof-teklif'in kalem tablosu (ortak CSS sınıfı).\n- Mobil: app.js ve yazma.js.\nPrensip belgesi §3 ve iki görev metni okundu. Yasaklı belgeler okunmadı.",
+  "denenen": [
+   "Silinen bağlı tahsilat ve çek, devirden sonra geri yükleme (a, a2, g betikleri): tahsilatta bulgu 1; çekte bağ devir kalemine çevrilmiş geliyor, sayı doğru.",
+   "Devirden sonra gerçekten silinen ya da iptal edilen 2027 faturasına bağlı tahsilatın geri yüklenmesi (c betiği, üç ağaç): sözler doğru ('silindiği için' / 'iptal edildiği için'), bakiye 450 elle hesapla aynı.",
+   "Sayfa düğmesindeki sayı ↔ tabloda gelen satır, rastgele dizi (b betiği: kayıt ekle / sil, sekme gizle / göster, hücre düzelt, sekmesiz satır, yeniden yükle): yeni ağaçta 3 tohum, 205 adım, fark 0; önceki ağaçta tohum 1'de 68 adımın 39'unda fark vardı.",
+   "Dönen çekli devirli kart ↔ devirsiz ikizi (d betiği, üç ağaç): iki çek, mal iadesi, karttan geri ödeme, fazla tahsilat. Yeni ağaçta iade 300/300/400/500/500 ve fazla 30 elle hesapla aynı; önceki ağaçta fazla 430 idi.",
+   "Çeksiz fazla tahsilat ikizi (e betiği, yeni ve eski ağaç): kalan ve fazla doğru; Tahsil Edilen için 'sonrakiSurume' satırına bakın.",
+   "Düzenle'de stok (f betiği, üç ağaç): cari ile ürün birlikte değişip ikinci kez düzenlenince satırlar yerinde (10,4,7 ve 11,3,8; öncekinde sona kayıyordu). Alış azaltılınca, aynı ürün iki kalemde artınca ve çıkarılan eksi ürün geri eklenince soru geliyor; değişmeyen eksi üründe gelmiyor.",
+   "Betiksiz, yalnız kod okumasıyla bakılıp hata görülmeyenler: kişi aramasında yetki, HTML kaçışı ve eski yanıtın yeninin üstüne yazması; grup / alt grup seçimi; kart tutarının ham değeri; görev bildirimi; POS taksitinin geri gelmesi; mobilde ikinci sekme ve açık form; 760 piksel kurallarının Teklif tablosuyla çakışması."
+  ],
+  "dogrulanmadi": [
+   "Dokunulmamış Düzenle'den Vazgeç: POS'u hiç yazılmamış çok eski kart satırı olan faturada, birden çok POS tanımlıysa program varsayılan POS'u satıra kendisi yazıyor (client/assets/hof-invoices.js:1738). Bu durumda değişiklik yokken soru çıkabilir; üretilmedi.",
+   "Mobil Tahsilat, tamamı Alacak Yaz ile kapanan kartı hâlâ listelemiyor (client/mobil/yazma.js:86 gösterilen kalana bakıyor; masaüstü hof-accounts.js:2080 tahsilat sınırına ya da kartın kendi kalanına). T2-80'in ikinci yarısı bu farklarda yok; bilerek bırakılıp bırakılmadığı okunması yasak listede olduğundan bilinmiyor. Betikle üretilmedi."
+  ],
+  "denenmeyen": [
+   "Tarayıcıyla görünüm (görev metni gereği): 760 / 640 piksel yerleşimi, bildirim konumları, Mesajlar açıkken taşma, KDV Mahsup boşlukları, alt satırdaki toplam.",
+   "10.000 satırlı tabloda kişi araması ve Kaydım Nerede'nin süresi (büyük veri koşusu ana oturumda).",
+   "Telefonda iki gerçek sekme ve iki kullanıcının aynı anda çalışması; yalnız kod okundu.",
+   "Paketin kendi test dosyaları yeniden koşulmadı, yalnız okundu.",
+   "Devri Yenile sonrası ve ardışık iki devirde bulgu 1'in davranışı; yedekten geri yükleme ile birlikte hâli.",
+   "Silinmiş taksit tahsilatının ve iade geri ödemesi bağının devirden sonra geri yüklenmesi.",
+   "Pasif POS, e-Belge düğmesi ve Görev Ata kutusu için ayrı betik yazılmadı."
+  ],
+  "testDisi": [
+   "test/gorunum-kalan-258.test.mjs T1-63: caride vadesi farklı ikinci bir açık fatura yok ve yalnız bakiye ile söz denetleniyor; bağın kopup paranın başka faturaya gittiği (bulgu 1) bu veriyle görülemez. Test ayrıca 'bağlanmadı' sözünü beklenen sonuç olarak sabitliyor.",
+   "test/gorunum-ekran-258.test.mjs T2-56 sunucu bölümü kaynak metninde kalıp arıyor; canlı olayın gerçekten görev kimliğiyle gittiği ölçülmüyor.",
+   "test/gorunum-ekran-258.test.mjs T4-35: devreden belgenin araması gerçek devir yerine açık dosya arşiv gibi verilerek sınanıyor; liste ucundan devirli dosyayla denenmiyor."
+  ],
+  "yorumDegerlendirmesi": [
+   "Baş mimar yorumlarında S-258-121, 117 ve 38'in karar metinlerine aykırılık görülmedi.",
+   "'Olağan genişlikte hiçbir ekranın görünümü değişmez' yorumu koddan kısmen doğrulandı: fatura formu ve kartının kuralları 760 piksel ve altında. Genişliğe bağlı olmayan değişiklikler de var (üst satırdaki 'canlı' yazısının kalkması, kart tutarının binlik ayraçlı yazılması, KDV Mahsup boşlukları, Ofis Adı Kaydet'in hizası); bunlar listedeki satırların istediği değişikliklerdir."
+  ],
+  "sonrakiSurume": [
+   "Bu farklardan bağımsız, 2.5.7'de de aynı sayı gözlemi (ana oturum değerlendirsin): devirli kartta 300 TL mal iadesinden sonra kalan aşılırsa 'Tahsil Edilen 600 · fazla 30' yazıyor, alınan para 630. Devirsiz ikizde ve iadesiz devirli kartta Tahsil Edilen fazlayı içeriyor (630 ve 930). Kalan 0 ve fazla 30 doğru. Betik: /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar7/ekran/e-fazla-tahsilat-ikiz.mjs. Kapsam dışı olduğu ve 'Tahsil Edilen'in anlamına bağlı göründüğü için bulgu yazılmadı.",
+   "Devirli kartta dönen çek ve mal iadesi birlikteyken yanıttaki kartın kendi kalanı 0 geliyor, doğrusu 300. Form sınırı ayrı alandan (300) okunduğundan tahsilat formunun önerdiği tutarı ve sınırı etkilemiyor (d betiği; üç ağaçta da aynı)."
+  ]
+ }
+}
