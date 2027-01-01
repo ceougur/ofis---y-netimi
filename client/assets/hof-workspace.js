@@ -26,60 +26,96 @@
   // numara kartta tanınmaz (kullanıcı 22.12.2026). `strict`: bitişiğinde başka rakam olan yazı ("0500 111 22 333") numara sayılmaz (seçilen resimler penceresi).
   // Tek numaralık alanların kuralı sunucuda: lib/whatsapp/alici.mjs; ikisini test/numara-kurali-254.test.mjs tutar.
   const turkishPhone = sign => String.raw`(?:${sign}90[\s().-]*)?0?(5\d{2})[\s().-]*(\d{3})[\s().-]*(\d{2})[\s().-]*(\d{2})`;
-  const PHONE_GAP = String.raw`(?:[^\S\r\n]|[().-])*`;
+  // Yurt dışı numaranın okuyucusu: BASLA … BITIS arası sunucudakiyle (lib/whatsapp/alici.mjs) AYNI metindir, kutu (hof-doc-share.js numaraOku) da bunu çağırır (test/numara-kurali-254).
+  /* YURTDISI-BASLA */
+  const PHONE_GAP = String.raw`(?:[^\S\r\n]|[().\-\u00AD\u200B-\u200F\u202A-\u202E\u2060\uFEFF])*`;
   const FULL_PHONE = String.raw`(?:90${PHONE_GAP})?(?:0${PHONE_GAP})?[2-5]\d{2}${PHONE_GAP}\d{3}${PHONE_GAP}\d{2}${PHONE_GAP}\d{2}`;
-  // Sekiz haneden sonra gelirse yurt dışı numara bitmiştir: tam bir numaranın başlangıcı (00'lı ya da yurt içi), saat (10:00), tarih (28.09.2026)
-  // ya da tutar (6.987,00).
   const NEXT_THING = new RegExp(String.raw`^(?:00[1-9](?:${PHONE_GAP}\d){7}|(?:${FULL_PHONE}|\d{1,2}:\d{2}|\d{1,2}\.\d{1,2}\.\d{4}|\d{1,3}(?:\.\d{3})*,\d{2})(?!\d))`);
-  // 90'ı unutulmuş Türk cebi ("+500 111 22 33"), alışılmış öbekleriyle.
   const FORGOTTEN_90 = new RegExp(String.raw`[^\S\r\n(]{0,2}\(?(5\d{2})${PHONE_GAP}(\d{3})${PHONE_GAP}(\d{2})${PHONE_GAP}(\d{2})(?!\d)`, "y");
-  // Rakama bitişik "+" ülke kodu değildir ("3+1"). Boşlukla ayrılmış "+": oda sayısı ("3 + 1", "3 +1") ve enerji sınıfı ("A+ 500 …") da sayılmaz.
-  const notCountryCode = (before, after) => {
-    const spaced = /^[^\S\r\n]/.test(after);
-    return /\d[^\S\r\n]+$/.test(before) ? spaced || /^\d(?!\d)/.test(after) : spaced && /\p{L}$/u.test(before);
-  };
-  // Metindeki "+" işaretinden sonraki numara: { end, number } ya da null.
-  const phoneAfterPlus = (source, start) => {
-    // "+49 (0) 1512…": ülke kodundan hemen sonraki "(0)" numaraya girmez (2.5.5; sunucudaki TRUNK_ZERO ile aynı kural); İtalya'da (39) girer. Aynı uzunlukta boşluk olur: `end` yazıdaki yeri gösterir.
+  const plainDashes = value => String(value ?? "").replace(/[\u2010-\u2015\u2212\uFE63\uFF0D]/g, "-");
+  const wholeLength = digits => (/^(?:3[26]|4[57]|53|65|354|372|96[01])/.test(digits) ? 10 : /^(?:4[39]|5[245]|62|86|22[59]|234|358|856|880|964|977)/.test(digits) ? 12 : 11);
+  // Boyu hiç değişmeyen ülkeler (ABD / Kanada, Rusya, Hollanda, Fransa, İspanya, Polonya; Danimarka, Norveç): numara o hanede biter.
+  const FIXED_LENGTH = /^(?:[17]\d{10}|(?:3[134]|48)\d{9}|4[57]\d{8})$/;
+  // "+" işaretinden sonraki numara: { end, number }; number "" = nerede bittiği belli değil (WhatsApp açılmaz); null = numara değil.
+  function phoneAfterPlus(source, start) {
     const trunkZero = /([^\S\r\n(]{0,2}\(?(?!39(?!\d))[1-9]\d{0,2}[^\S\r\n]*\)?[^\S\r\n]*)\(0\)/y;
     trunkZero.lastIndex = start;
     const zero = trunkZero.exec(source);
     const text = zero ? `${source.slice(0, start)}${zero[1]}   ${source.slice(trunkZero.lastIndex)}` : source;
-    // Numaradan sonra gelen oda sayısı ("… 33 2+1") numaraya katılmaz.
-    const group = new RegExp(String.raw`(${PHONE_GAP})(\d{3,}|\d{1,2}(?!\d|\+\d(?!\d)|[^\S\r\n]\+[^\S\r\n]\d(?!\d)))`, "y");
-    // "+49 1512 3456789 - 0500 …": boşluklu tire ya da başka bir yazının başlaması, tamamlanmış numaradan sonra yeni yazıdır.
-    const over = part => /[^\S\r\n]-[^\S\r\n]/.test(part[1]) || NEXT_THING.test(text.slice(group.lastIndex - part[2].length));
-    // 51–58 ile başlayan üç haneli ülke kodu yoktur: 90'ı unutulmuş cep on hanede biter. 50x ve 59x ülke kodu da olabilir ("+593 987 65 43 21"): rakamlar
-    // sürerse yurt dışıdır.
+    // Öbek: [1] ayraç, [2] tanınmayan işaret ("·", "'", "/", ","; harf, "+", "#" ve köşeli ayraç numarayı bitirir), [3] rakamlar.
+    const group = new RegExp(String.raw`(${PHONE_GAP})([^\d\s\p{L}[\]{}#+:*]${PHONE_GAP})?(\d+)`, "uy");
+    const after = () => text.slice(group.lastIndex);
+    const room = () => /^(?:\+|[^\S\r\n]\+[^\S\r\n])\d(?!\d)/.exec(after());
+    const next = part => NEXT_THING.test(text.slice(group.lastIndex - part[3].length));
+    const spacedDash = part => /[^\S\r\n]-[^\S\r\n]/.test(part[1]);
     FORGOTTEN_90.lastIndex = start;
     const mobile = FORGOTTEN_90.exec(text);
     if (mobile) {
       group.lastIndex = FORGOTTEN_90.lastIndex;
       const more = group.exec(text);
-      if (/^5[1-8]/.test(mobile[1]) || !more || over(more)) return { end: FORGOTTEN_90.lastIndex, number: `90${mobile.slice(1).join("")}` };
+      const other = mobile[1][1] === "9";   // 59x gerçek ülke kodudur (593, 595): iki haneli öbek numaranın devamıdır
+      if (/^5[1-8]/.test(mobile[1]) || !more || next(more) || (other ? more[3].length === 1 && room() : more[2] || spacedDash(more) || more[3].length <= 2))
+        return { end: FORGOTTEN_90.lastIndex, number: `90${mobile.slice(1).join("")}` };
     }
+    let digits = "", first = "", last = "", end = start, dashed = false;
+    // true: numara bitti; false: öbek numaranın; null: belli değil.
+    const over = part => {
+      const [, gap, sign, block] = part, n = digits.length, short = block.length;
+      if (short === 1 && !sign && room()) return true;
+      if (sign && (next(part) || /^[,;|]/.test(sign)) && n < 8) return true;
+      if (n < 8) return false;
+      const size = wholeLength(digits), whole = n >= size, block6 = n >= 11 && last.length >= 6;   // block6: abone no'su tek parça yazılmış ("+43 664 123456")
+      if (FIXED_LENGTH.test(digits) || next(part)) return true;
+      if (n + short > 15) return whole && (sign || /[-(]/.test(gap) || short <= 2) ? true : null;   // fazla haneli
+      if (sign) {
+        // Arkada yedi ya da daha çok rakam varsa ayrı numaradır; boşluklu işaret ancak bitmiş görünen numaradan sonra nottur.
+        const many = after().match(new RegExp(String.raw`^(?:${PHONE_GAP}\d)*`))[0].replace(/\D/g, "").length + short >= 7;
+        if (whole) return true;
+        if (/\s/.test(gap + sign)) return many || block6 || /^[,;|]/.test(sign) ? true : null;
+        return n < 10 ? (many ? null : false) : many ? true : null;
+      }
+      if (/\([^\S\r\n]*$/.test(gap) && (n >= 10 || (short === 1 && /^[^\S\r\n]*\)/.test(after())))) return true;
+      if (short <= 2 && n > size) return true;   // ülkesinin boyunu aşmış numaranın arkasındaki bir iki hane
+      if (short <= 2 && room()) {
+        if (block > 20) return whole ? null : false;   // oda sayısı olamaz ("67+2 kişi"): numaranın son öbeğidir
+        const tight = after()[0] === "+";   // "10+2"
+        return whole || (block6 && tight && !gap.includes("-")) ? true : block6 || (n >= 10 && tight) ? null : false;
+      }
+      if (short <= 2 && spacedDash(part) && !dashed && n >= 10) return whole ? true : null;   // tek boşluklu tire: not ("- 2. hat") ya da son öbek
+      if (gap.includes("-") && (short <= 5 || spacedDash(part))) return whole ? true : block6 && short <= 5 ? null : false;
+      return (short === 1 || (whole && short === 2)) && /^[^\S\r\n]*\p{L}/u.test(after()) ? null : false;   // "2 kişi"
+    };
     group.lastIndex = start;
-    let digits = "";
-    let first = "";
-    let end = start;
-    for (let part = group.exec(text); part && !(digits.length >= 8 && over(part)) && digits.length + part[2].length <= 15; part = group.exec(text)) {
-      first ||= part[2];
-      digits += part[2];
+    for (let part = group.exec(text); part; part = group.exec(text)) {
+      const done = over(part);
+      if (done) break;
+      if (done === null || digits.length + part[3].length > 15) return digits.startsWith("90") ? null : { end: group.lastIndex, number: "" };
+      first ||= part[3];
+      last = part[3];
+      digits += last;
+      dashed ||= spacedDash(part);
       end = group.lastIndex;
     }
     if (digits.length < 8 || digits.startsWith("90")) return null;
-    // Tam on hane, 5 ile başlıyor, ilk öbek iki hane değil: 90'ı unutulmuş cebin başka yazılışı (sunucudaki kuralla aynı).
+    if (/^5[1-8]\d$/.test(first) && digits.length !== 10) return { end, number: "" };   // böyle ülke kodu yok: 90'ı unutulmuş cep, hanesi tutmuyor
     return { end, number: digits.length === 10 && digits[0] === "5" && first.length !== 2 ? `90${digits}` : digits };
+  }
+  /* YURTDISI-BITIS */
+  // Rakama bitişik "+" ülke kodu değildir ("3+1"). Boşlukla ayrılmış "+": oda sayısı ("3 + 1", "3 +1") ve enerji sınıfı ("A+ 500 …") da sayılmaz.
+  const notCountryCode = (before, after) => {
+    const spaced = /^[^\S\r\n]/.test(after);
+    return /\d[^\S\r\n]+$/.test(before) ? spaced || /^\d(?!\d)/.test(after) : spaced && /\p{L}$/u.test(before);
   };
   const extractPhones = (value, { strict = false } = {}) => {
     const found = [];
-    let text = String(value ?? "");
+    // Web sayfalarının özel tireleri olağan tiredir (S-258-84).
+    let text = plainDashes(value);
     const plus = /(?<!\d)\+(?=[^\S\r\n(]{0,2}\(?[1-9])/g;
     let from = 0;
     for (let match = plus.exec(text); match; match = plus.exec(text)) {
       const phone = notCountryCode(text.slice(from, match.index), text.slice(plus.lastIndex)) ? null : phoneAfterPlus(text, plus.lastIndex);
       if (!phone) continue;
-      found.push({ at: match.index, number: phone.number });
+      if (phone.number) found.push({ at: match.index, number: phone.number });
       from = plus.lastIndex = phone.end;
       // Okunan numara yazıdan çıkar (aynı uzunlukta), içinden ayrıca Türk numarası aranmaz.
       text = `${text.slice(0, match.index)}${"x".repeat(phone.end - match.index)}${text.slice(phone.end)}`;
@@ -139,7 +175,7 @@
       const rows = plan.items
         .map(item => `<tr class="is-${esc(item.state)}${item.remaining > 0.005 ? "" : " is-paid"}"><td>${item.no}.</td><td>${esc(HOF.formatDate(item.dueDate))}<small>${esc(itemState(item))}</small></td><td class="num">${esc(money(item.amount))}</td><td class="num">${esc(money(item.paid))}</td><td class="num${item.remaining > 0.005 ? " hof-cash-out" : ""}">${esc(money(item.remaining))}</td><td class="hof-right">${canCollect && ownLeft(item) > 0.005 ? `<button type="button" class="hof-button hof-button-small" data-collect="${esc(item.id)}" data-plan="${esc(plan.id)}">Tahsil Et</button>` : ""}</td></tr>`)
         .join("");
-      return `<section class="hof-plan-collect" data-plan-block="${esc(plan.id)}"><header><div><b>${esc(plan.name)}</b><small>${esc([plan.groupName, plan.subgroupName].filter(Boolean).join(" › ") || "Taksit kartı")}${plan.refNo ? ` · No ${esc(plan.refNo)}` : ""}</small></div><div class="hof-plan-collect-sums"><span>Toplam<b>${esc(money(plan.totals.total))}</b></span><span>Ödenen<b class="hof-cash-in">${esc(money(plan.totals.paid))}</b></span>${plan.totals.returned > 0.005 ? `<span>İade / Değersiz<b>${esc(money(plan.totals.returned))}</b></span>` : ""}${plan.totals.nettedNote > 0.005 ? `<span>Alacak Yaz<b>${esc(money(plan.totals.nettedNote))}</b></span>` : ""}${plan.totals.nettedBuy > 0.005 ? `<span>Alış<b>${esc(money(plan.totals.nettedBuy))}</b></span>` : ""}<span>Kalan<b class="hof-cash-out">${esc(money(plan.totals.remaining))}</b></span>${plan.next ? `<span>Sıradaki<b>${plan.next.no}. taksit · ${esc(HOF.formatDate(plan.next.dueDate))}</b></span>` : ""}</div></header>
+      return `<section class="hof-plan-collect" data-plan-block="${esc(plan.id)}"><header><div><b>${esc(plan.name)}</b><small>${esc([plan.groupName, plan.subgroupName].filter(Boolean).join(" › ") || "Taksit kartı")}${plan.refNo ? ` · No ${esc(plan.refNo)}` : ""}</small></div><div class="hof-plan-collect-sums"><span>Toplam<b>${esc(money(plan.totals.total))}</b></span><span>Ödenen<b class="hof-cash-in">${esc(money(plan.totals.paid))}</b></span>${plan.totals.returned > 0.005 ? `<span>İade / Değersiz<b>${esc(money(plan.totals.returned))}</b></span>` : ""}${plan.totals.discount > 0.005 ? `<span>İndirim<b>${esc(money(plan.totals.discount))}</b></span>` : ""}${plan.totals.nettedNote - (plan.totals.discount || 0) > 0.005 ? `<span>Alacak Yaz<b>${esc(money(plan.totals.nettedNote - (plan.totals.discount || 0)))}</b></span>` : ""}${plan.totals.nettedBuy > 0.005 ? `<span>Alış<b>${esc(money(plan.totals.nettedBuy))}</b></span>` : ""}<span>Kalan<b class="hof-cash-out">${esc(money(plan.totals.remaining))}</b></span>${plan.next ? `<span>Sıradaki<b>${plan.next.no}. taksit · ${esc(HOF.formatDate(plan.next.dueDate))}</b></span>` : ""}</div></header>
         ${plan.items.length ? `<div class="hof-cash-list"><table class="hof-table hof-cash-table hof-plan-items"><thead><tr><th>No</th><th>Vade</th><th class="num">Tutar</th><th class="num">Ödenen</th><th class="num">Kalan</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="hof-empty">Bu kartta taksit kurulmamış; tahsilat kalan tutardan düşer.</p>'}
         <div class="hof-plan-collect-tools">${canCollect ? `<button type="button" class="hof-button hof-button-small hof-button-ghost" data-collect="" data-plan="${esc(plan.id)}">${openItems.length ? "Serbest Tutar (en eski açık taksite)" : "Tahsilat Gir"}</button>` : ""}<button type="button" class="hof-button hof-button-small hof-button-ghost" data-open-plan="${esc(plan.id)}">Taksit Kartını Aç</button></div></section>`;
     };
@@ -180,7 +216,7 @@
       .map(item => `<tr class="is-${esc(item.state)}${item.remaining > 0.005 ? "" : " is-paid"}"><td>${item.no}.</td><td>${esc(HOF.formatDate(item.dueDate))}</td><td class="num">${esc(money(item.amount))}</td><td class="num${item.remaining > 0.005 ? " hof-cash-out" : ""}">${esc(money(item.remaining))}</td><td><span class="hof-chip hof-chip-${esc(item.state)}">${esc(itemState(item))}</span></td><td class="hof-right">${canCollect && ownLeft(item) > 0.005 ? `<button type="button" class="hof-mini" data-case-collect="${esc(item.id)}" data-plan="${esc(plan.id)}" title="Bu taksite tahsilat gir" aria-label="Bu taksite tahsilat gir">₺</button>` : ""}</td></tr>`)
       .join("");
     return `<div class="hof-case-plan-head"><h3>Taksit Planı</h3><span>${esc(plan.name)}${plan.refNo ? ` · No ${esc(plan.refNo)}` : ""}${t.overdueCount ? ` · <b class="is-late">${t.overdueCount} taksit gecikti</b>` : ""}</span></div>
-      <div class="hof-case-plan-kpis"><div><b>${esc(money(t.total))}</b><span>Taksitlendirilen Tutar</span></div><div><b class="hof-cash-in">${esc(money(t.paid))}</b><span>Ödenen · %${share}${t.returned > 0.005 ? ` · iade / değersiz ile kapanan ${esc(money(t.returned))}` : ""}${t.nettedNote > 0.005 ? ` · Alacak Yaz ${esc(money(t.nettedNote))}` : ""}${t.nettedBuy > 0.005 ? ` · Alış ${esc(money(t.nettedBuy))}` : ""}</span></div><div><b class="hof-cash-out">${esc(money(t.remaining))}</b><span>Güncel Bakiye</span></div><div><b>${plan.next ? `${plan.next.no}. taksit` : "—"}</b><span>${plan.next ? `${esc(HOF.formatDate(plan.next.dueDate))} · ${esc(money(plan.next.remaining))}` : "Sıradaki taksit yok"}</span></div></div>
+      <div class="hof-case-plan-kpis"><div><b>${esc(money(t.total))}</b><span>Taksitlendirilen Tutar</span></div><div><b class="hof-cash-in">${esc(money(t.paid))}</b><span>Ödenen · %${share}${t.returned > 0.005 ? ` · iade / değersiz ile kapanan ${esc(money(t.returned))}` : ""}${t.discount > 0.005 ? ` · indirim ${esc(money(t.discount))}` : ""}${t.nettedNote - (t.discount || 0) > 0.005 ? ` · Alacak Yaz ${esc(money(t.nettedNote - (t.discount || 0)))}` : ""}${t.nettedBuy > 0.005 ? ` · Alış ${esc(money(t.nettedBuy))}` : ""}</span></div><div><b class="hof-cash-out">${esc(money(t.remaining))}</b><span>Güncel Bakiye</span></div><div><b>${plan.next ? `${plan.next.no}. taksit` : "—"}</b><span>${plan.next ? `${esc(HOF.formatDate(plan.next.dueDate))} · ${esc(money(plan.next.remaining))}` : "Sıradaki taksit yok"}</span></div></div>
       <span class="hof-plan-progress" aria-hidden="true"><i style="width:${share}%"></i></span>
       ${plan.items.length ? `<div class="hof-case-plan-list"><table class="hof-table hof-cash-table"><thead><tr><th>No</th><th>Vade</th><th class="num">Tutar</th><th class="num">Kalan</th><th>Durum</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="hof-empty">Taksit kurulmamış; tahsilat kalan tutardan düşer.</p>'}
       <div class="hof-case-plan-tools">${canCollect ? `<button type="button" class="hof-button hof-button-small" data-case-collect="" data-plan="${esc(plan.id)}">+ Tahsilat</button>` : ""}<button type="button" class="hof-button hof-button-small hof-button-ghost" data-open-plan="${esc(plan.id)}">Taksit Kartını Aç</button></div>`;
@@ -361,7 +397,8 @@
       });
     },
     // onSaved(id): yalnız Görevler penceresi verir (liste yeni görevle yenilenir); kayıt kartı ve Hızlı Arama vermez.
-    async task({ onSaved } = {}) {
+    // fromCard: kaydın kendi kartından; yalnız orada kayda bağlama kutusu işaretli gelir. Görevler penceresi ve Hızlı Arama'da seçili kayıt görevle ilgisiz olabilir.
+    async task({ onSaved, fromCard = false } = {}) {
       if (!HOF.can("tasks.create")) {
         HOF.toast(`Görev atama yalnızca yönetici ve ${HOF.roleLabels.avukat.toLocaleLowerCase("tr-TR")} hesaplarında kullanılabilir.`, { type: "error" });
         return;
@@ -379,7 +416,7 @@
           { name: "assigneeId", label: "Atanacak Kişi", type: "select", options: assigneeOptions(), value: HOF.user.id },
           { name: "dueDate", label: "Son Tarih", type: "date" },
           { name: "priority", label: "Öncelik", type: "select", value: "normal", options: [{ value: "normal", label: "Normal" }, { value: "high", label: "Yüksek" }, { value: "urgent", label: "Acil" }] },
-          ...(selected ? [{ name: "linkCase", label: `Görevi "${selected.title}" kaydına bağla`, type: "checkbox", value: true }] : []),
+          ...(selected ? [{ name: "linkCase", label: `Görevi "${selected.title}" kaydına bağla`, type: "checkbox", value: fromCard }] : []),
         ],
         submitLabel: "Görevi Ata",
         onSubmit: async data => {
@@ -757,12 +794,12 @@
         return `<tr data-kind="${esc(entry.kind)}"><td>${esc(HOF.formatDate(entry.date))}</td><td><b>${esc(label)}</b><small>${account ? "Cari kartından" : "Stok hareketinden"} · ${esc(entry.actorName || "—")}${methodTag(entry)}</small></td><td class="num hof-cash-in">${entry.kind === "in" ? esc(HOF.formatMoney(entry.amount)) : ""}</td><td class="num hof-cash-out">${entry.kind === "out" ? esc(HOF.formatMoney(entry.amount)) : ""}</td><td class="num"><b>${esc(HOF.formatMoney(entry.balance))}</b></td><td class="hof-cash-actions">${open}</td></tr>`;
       }
       const title = payment ? entry.caseTitle || (String(entry.caseKey).startsWith("satir:") ? "" : entry.caseKey) : "";
-      const text = payment ? `Tahsilat${title ? ` · ${title}` : ""}${entry.description ? ` · ${entry.description}` : ""}` : plan ? `${entry.kind === "in" ? "Taksit Tahsilatı" : "Taksit Ödemesi / İadesi"} · ${entry.planName}${entry.description ? ` · ${entry.description}` : ""}` : entry.description;
+      const text = payment ? `Tahsilat${title ? ` · ${title}` : ""}${entry.description ? ` · ${entry.description}` : ""}` : plan ? `${entry.kind === "in" ? "Taksit Tahsilatı" : "Taksit Ödemesi / İadesi"}${entry.planName ? ` · ${entry.planName}` : ""}${entry.description ? ` · ${entry.description}` : ""}` : entry.description;
       const origin = payment ? "Detay kartından" : plan ? "Taksit kartından" : entry.transferId ? (entry.kind === "in" ? "Bankadan kasaya aktarım" : "Kasadan bankaya yatırma") : entry.opening ? "Kasa açılışı (devreden nakit)" : entry.kind === "in" ? "Kasaya elle" : "Ödeme";
       // Taksit kartı hareketleri (v2.0.4) kartın kendisinden düzeltilir; buradan kart açılır.
       // 2.4.5 madde 1: eski kayıt tahsilatı (payment) Kasa'dan da düzeltilmez (sunucu 410), yalnız silinir. Vergi Ödemesi de (sunucu 409).
       const actions = plan
-        ? `<button type="button" class="hof-mini" data-plan="${esc(entry.planId)}" title="Taksit kartını aç" aria-label="Taksit kartını aç">↗</button>`
+        ? !HOF.can("plans.view") ? "" : `<button type="button" class="hof-mini" data-plan="${esc(entry.planId)}" title="Taksit kartını aç" aria-label="Taksit kartını aç">↗</button>`
         : entry.editable ? `${entry.tax ? "" : `${payment ? "" : `<button type="button" class="hof-mini" data-edit="${esc(entry.id)}" title="Düzelt" aria-label="Düzelt">✎</button>`}`}<button type="button" class="hof-mini hof-mini-danger" data-delete="${esc(entry.id)}" title="${entry.tax ? "Sil (Vergi Ödemesi düzeltilmez; silip doğru tutarla yeniden girin)" : "Sil"}" aria-label="Sil">×</button>` : "";
       return `<tr data-kind="${esc(entry.kind)}"><td>${esc(HOF.formatDate(entry.date))}</td><td><b>${esc(text)}</b><small>${esc(origin)} · ${esc(entry.actorName || "—")}${methodTag(entry)}</small></td><td class="num hof-cash-in">${entry.kind === "in" ? esc(HOF.formatMoney(entry.amount)) : ""}</td><td class="num hof-cash-out">${entry.kind === "out" ? esc(HOF.formatMoney(entry.amount)) : ""}</td><td class="num"><b>${esc(HOF.formatMoney(entry.balance))}</b></td><td class="hof-cash-actions">${actions}</td></tr>`;
     };
@@ -863,9 +900,11 @@
     const place = task.place;
     const foreign = Boolean(place) && place.session !== HOF.datasetKey;
     const row = foreign ? null : place?.tab ? (HOF.data?.rows || []).find(item => item.__hofKey === task.caseKey && String(item.__sheet || "") === place.tab) : records.get(task.caseKey);
-    const name = own ? (row && HOF.plans?.recordLabel?.(row)) || "" : task.caseKey;
     const opens = place ? !place.deleted && !place.missing && (foreign ? HOF.sessions.pages().some(page => page.key === place.session) : Boolean(row)) : Boolean(row) && (own || singlePage);
-    const go = opens ? ` <button type="button" class="hof-link-button" data-go="${esc(task.caseKey)}"${place ? ` data-go-page="${esc(place.session)}" data-go-tab="${esc(place.tab || "")}"` : ""}>Kayda Git</button>` : "";
+    // Kişinin adı yalnız görevin kaydı kesinse; yoksa Dosya No: sayfası yazılmamış ya da başka sekmeye geçmiş (place.from; Kayda Git de sorar) numara bugün başka kişinin olabilir.
+    const sure = own || (opens && place && !place.from);
+    const name = (row && sure && HOF.plans?.recordLabel?.(row)) || (own ? "" : task.caseKey);
+    const go = opens ? ` <button type="button" class="hof-link-button" data-go="${esc(task.caseKey)}"${place ? ` data-go-page="${esc(place.session)}" data-go-tab="${esc(place.tab || "")}" data-go-from="${esc(place.from || "")}"` : ""}>Kayda Git</button>` : "";
     return ` · ${esc(HOF.vocab.record)}${name ? ` ${esc(name)}` : ""}${place?.deleted ? " · sayfası silinmiş" : go}`;
   };
   /** Anahtar → açık tablodaki satırı; anahtar birden çok satırdaysa (çok sekmeli Excel) null. */
@@ -918,15 +957,16 @@
         render();
       } else if (target.dataset.go) {
         modal.close();
-        const { go, goPage, goTab } = target.dataset;
-        if (goPage && goPage !== HOF.datasetKey) HOF.sessions?.select?.(goPage, { reveal: { caseKey: go, tab: goTab, gone: "Görevin sayfası silinmiş." } });
-        else HOF.revealRecord?.(go, { tab: goTab || "" });
+        const { go, goPage, goTab, goFrom } = target.dataset;
+        if (goPage && goPage !== HOF.datasetKey) HOF.sessions?.select?.(goPage, { reveal: { caseKey: go, tab: goTab, from: goFrom, gone: "Görevin sayfası silinmiş." } });
+        else HOF.revealRecord?.(go, { tab: goTab || "", from: goFrom || "" });
       } else if (target.dataset.complete) {
         target.disabled = true;
         try {
           await HOF.api(`/api/workspace/tasks/${encodeURIComponent(target.dataset.complete)}/complete`, { method: "POST" });
           HOF.toast("Görev tamamlandı.", { type: "success" });
           refreshBadges();
+          HOF.emit("task-completed", target.dataset.complete);
           render();
         } catch (error) {
           HOF.toastError(error);
@@ -1013,6 +1053,7 @@
     cheques: '<rect x="3" y="6.5" width="18" height="11.5" rx="2"/><path d="M6.2 10.3h6.6M6.2 14.3h3.6"/><path d="m13 14.9 1.5-2.5 1.5 1.7 1.9-1.9"/>',
     plans: '<rect x="3.8" y="5.2" width="16.4" height="15" rx="2.4"/><path d="M3.8 10h16.4M8.2 3.4v3.4M15.8 3.4v3.4"/><path d="M8 13.7h.01M12 13.7h.01M16 13.7h.01M8 16.9h.01M12 16.9h.01"/>',
     bank: '<path d="M4 9.3 12 4.5l8 4.8v1.3H4Z"/><path d="M6.3 10.6V17M10.1 10.6V17M13.9 10.6V17M17.7 10.6V17M4 19.6h16"/>',
+    offers: '<path d="M12.4 3.8h7.8v7.8l-8.6 8.6-7.8-7.8Z"/><path d="M16 8h.01"/>',
     liens: '<path d="M12 4.3 21 19.5H3Z"/><path d="M12 10v4.3M12 16.9v.01"/>',
     analytics: '<path d="M4 4.5v15h16"/><path d="M8.4 16v-4.5M12.4 16V8M16.4 16V9.7"/>',
     reports: '<rect x="3.2" y="5.5" width="17.6" height="13.5" rx="2.3"/><circle cx="8.8" cy="10.8" r="1.9"/><path d="M5.9 15.7c.4-1.6 1.5-2.3 2.9-2.3s2.5.7 2.9 2.3M14.4 10h3.5M14.4 13.6h3.5"/>',
@@ -1041,6 +1082,8 @@
     // Banka (v2.1.0, kullanıcı kararı: Taksitler'in hemen altında): hesaplar, açılış, Kurulum Sihirbazı, Ayarlar (hof-bank.js); rozet =
     // Hesabı Belirsiz Yeni Hareketler (eski sürümün yazdığı, hesabı belli olmayan banka hareketi).
     { action: "bank", icon: "▣", key: "side.bank", label: () => "Banka", requires: "bank.view", badge: "warn" },
+    // Teklif (2.5.8, kullanıcı kararı: Banka'nın hemen altında): teklif ve siparişler (hof-teklif.js); Fatura penceresinin üstünden de açılır.
+    { action: "offers", icon: "▥", key: "side.offers", label: () => "Teklif", requires: "offers.view", keywords: ["Teklifler", "Fiyat Teklifi", "Proforma"] },
     { action: "liens", icon: "!", key: "side.liens", label: () => "Haciz Uyarıları", badge: "warn", module: "haciz" },
     // Raporlar (v2.0.9): ANLIK DURUM'daki "Rapor Al" ile aynı pencere (Cari ekstre, Vade takip, Nakit akış, Çek/Senet,
     // modül raporları, Tablo raporları). Rapor yetkisi ya da kişiye verilen ANLIK DURUM yetkisiyle görünür.
@@ -1069,7 +1112,7 @@
       group: "Sayfa",
       label: sideLabel(item),
       path: item.action === "guide" ? "PDF" : "",
-      keywords: [item.label(), item.action === "analytics" ? "Rapor Merkezi" : "", item.action === "liens" ? "Haciz Düşümü" : ""],
+      keywords: [item.label(), ...(item.keywords || []), item.action === "analytics" ? "Rapor Merkezi" : "", item.action === "liens" ? "Haciz Düşümü" : ""],
       run: () => document.querySelector(`#hof-sidecard [data-action="${item.action}"]`)?.click(),
     })),
     ...(HOF.can("tasks.create") ? [{ group: "İşlem", create: { order: 100, icon: "tasks" }, label: "Görev Ata", path: "Görevler", keywords: ["Yeni Görev"], run: () => actions.task() }] : []),
@@ -1241,6 +1284,7 @@
       else if (action === "stock") HOF.stock?.open();
       else if (action === "cheques") HOF.cheques?.open();
       else if (action === "bank") HOF.bank?.open();
+      else if (action === "offers") HOF.offers?.open({ kind: "offer" });
       else if (action === "invoices") HOF.invoices?.open({ account: {} });
       else if (action === "editSide") openSideEditor();
       else if (action === "guide") window.open("/kilavuz/DestekOfis-Kullanim-Kilavuzu.pdf", "_blank", "noopener");
@@ -1274,8 +1318,8 @@
       ]);
       // Banka rozeti (v2.1.0): Hesabı Belirsiz Yeni Hareketler ve vadesi gelen Planlı İşlemler sayısı.
       if (bank) setBadge("bank", bank.count);
-      // Fatura rozeti (v2.0.15): vadesi geçmiş, tahsil edilmemiş satış faturası sayısı.
-      if (invoices) setBadge("invoices", invoices.total);
+      // Fatura rozeti (v2.0.15): vadesi geçmiş, tahsil edilmemiş satış faturası sayısı (geçen yıldan devredenler dahil).
+      if (invoices) setBadge("invoices", invoices.total + (invoices.carried?.count || 0));
       // Çek / Senet rozeti: vadesi geçmiş ya da bugün vadesi gelen açık evrak sayısı (v2.0.7).
       if (cheques) setBadge("cheques", cheques.summary.in.overdue.count + cheques.summary.in.today.count + cheques.summary.out.overdue.count + cheques.summary.out.today.count);
       setBadge("tasks", tasks.length);
@@ -1454,7 +1498,8 @@
     if (!box) {
       box = HOF.el("section", { id: "hof-activity", class: "hof-activity", "aria-live": "polite" });
       panel.appendChild(box);
-    } else if (box.parentNode !== panel) panel.appendChild(box);
+      // 2.5.8 (T3-50): kayıt seçili değilken React kartın alanlarını kaldırır, kayıt seçilince panelin SONUNA ekler (başlık yerinde kalır). Geçmiş yine onların altına iner; Belgeler onu izler (hof-documents.js section).
+    } else if (box.parentNode !== panel || box.compareDocumentPosition(panel.querySelector(".dynamic-detail-grid") || box) & Node.DOCUMENT_POSITION_FOLLOWING) panel.appendChild(box);
     box.hidden = false;
     if (activityKey === selected.key) return;
     activityKey = selected.key;
@@ -1492,8 +1537,10 @@
         return "";
       };
       const edited = item => (item.updatedAt ? ` · düzeltildi${item.updatedByName ? ` (${esc(item.updatedByName)})` : ""}` : "");
+      // Aynı Dosya No başka sayfada başka birinin: eski satırın kime yazıldığı bilinmiyor (S-258-21).
+      const unsure = item => (item.unsure ? ` · <span title="Bu Dosya No birden çok sayfada kullanılmış; satırın hangi kişiye yazıldığı bilinmiyor">kime ait olduğu belli değil</span>` : "");
       const more = hidden ? `<p class="hof-activity-more"><button type="button" class="hof-link-button" data-more>Daha Fazla Göster (${hidden})</button></p>` : "";
-      box.innerHTML = `<div class="hof-activity-head"><h3>İşlem Geçmişi</h3>${result.paidTotal ? `<span>Toplam Tahsilat ${esc(HOF.formatMoney(result.paidTotal))}</span>` : ""}</div>${result.items.length ? `${more}<ol>${shown.map(item => `<li data-type="${esc(item.type)}" data-id="${esc(item.id)}"${item.type === "task" && item.priority === "urgent" && item.status !== "completed" ? ' data-urgent=""' : ""}><span class="hof-activity-icon" aria-hidden="true">${ACTIVITY_ICONS[item.type] || "•"}</span><span class="hof-activity-main"><b>${describe(item)}</b><small>${esc(item.actorName || "—")} · ${esc(HOF.formatDateTime(item.createdAt))}${edited(item)}</small></span>${itemActions(item)}</li>`).join("")}</ol>` : `<p class="hof-empty">Bu kayıtta henüz işlem yok. Yukarıdaki düğmelerle ${toolsText} ekleyebilirsiniz.</p>`}`;
+      box.innerHTML = `<div class="hof-activity-head"><h3>İşlem Geçmişi</h3>${result.paidTotal ? `<span>Toplam Tahsilat ${esc(HOF.formatMoney(result.paidTotal))}</span>` : ""}</div>${result.items.length ? `${more}<ol>${shown.map(item => `<li data-type="${esc(item.type)}" data-id="${esc(item.id)}"${item.type === "task" && item.priority === "urgent" && item.status !== "completed" ? ' data-urgent=""' : ""}><span class="hof-activity-icon" aria-hidden="true">${ACTIVITY_ICONS[item.type] || "•"}</span><span class="hof-activity-main"><b>${describe(item)}</b><small>${esc(item.actorName || "—")} · ${esc(HOF.formatDateTime(item.createdAt))}${edited(item)}${unsure(item)}</small></span>${itemActions(item)}</li>`).join("")}</ol>` : `<p class="hof-empty">Bu kayıtta henüz işlem yok. Yukarıdaki düğmelerle ${toolsText} ekleyebilirsiniz.</p>`}`;
     } catch (error) {
       if (request === activityRequest) box.innerHTML = `<p class="hof-empty">${esc(error.message)}</p>`;
     }
@@ -1519,7 +1566,7 @@
       row = HOF.el("div", { class: "hof-case-actions", role: "toolbar", "aria-label": "Kayıt işlemleri" }, `<button type="button" class="hof-whatsapp" data-case-action="whatsapp">WhatsApp</button><button type="button" data-case-action="note" data-requires="notes.write">Not</button><button type="button" data-case-action="phone" data-requires="phones.create">Telefon</button><button type="button" data-case-action="task" data-requires="tasks.create">Görev</button><button type="button" data-case-action="lien" data-requires="liens.create">Haciz</button>`);
       row.addEventListener("click", event => {
         const action = event.target.closest("[data-case-action]")?.dataset.caseAction;
-        if (action && actions[action]) actions[action]();
+        if (action && actions[action]) actions[action](action === "task" ? { fromCard: true } : undefined);
       });
     }
     if (header.nextSibling !== row) header.after(row);
@@ -1562,6 +1609,7 @@
     const header = panel?.querySelector(".detail-header");
     const grid = panel?.querySelector(".dynamic-detail-grid");
     if (!header || !grid) return;
+    HOF.table?.paintMoney?.(); // şeridin puntosu görünen yazının boyuna göre
     const insight = HOF.insight?.();
     const roles = new Map((insight?.columns || []).map(item => [item.column, item.role]));
     const cells = [...grid.children].map(node => ({ node, column: HOF.columnOf(node.querySelector(".detail-label")), text: node.querySelector(".detail-value")?.textContent.trim() || "" }));
@@ -1576,7 +1624,7 @@
       mark(node, "homeRole", roles.get(column) || "text");
       mark(node, "homeMoney", money ? Object.keys(money).find(part => money[part] === column) || "" : "");
     }
-    const widest = money ? Math.max(...cells.filter(cell => Object.values(money).includes(cell.column)).map(cell => cell.text.length)) : 0;
+    const widest = money ? Math.max(...cells.filter(cell => Object.values(money).includes(cell.column)).map(cell => (cell.node.querySelector(".hof-money-text")?.textContent || cell.text).length)) : 0;
     mark(grid, "homeMoneySize", widest > 10 ? "long" : widest > 8 ? "mid" : "");
     const amount = part => (money ? amountIn(cells.find(cell => cell.column === money[part])?.text) : NaN);
     const [total, paid] = [amount("total"), amount("paid")];
@@ -1604,7 +1652,7 @@
     const header = cell ? HOF.tableHeaders(cell.closest("table"))[cell.cellIndex] || "" : "";
     const label = HOF.columnOf(target.querySelector?.(".detail-label"));
     if (!/(telefon|tel\b|gsm|cep)/i.test(`${header} ${label}`)) return;
-    const number = extractPhones(target.textContent)[0];
+    const number = extractPhones((target.querySelector?.(".detail-value") || target).textContent)[0]; // kartta ham değer: tutarın görünen yazısıyla birleşince numaraya benzer
     if (!number) return;
     event.preventDefault();
     openWhatsApp(number);
@@ -1619,6 +1667,12 @@
   }
 
   // ---------- Canlı değişiklikler (hof-live.js) ----------
+  // Acil görevin kırmızı bildirimi görev tamamlanınca kalkar (uzunu kendiliğinden kapanmaz, tamamlanan görevi acil göstermeyi sürdürüyordu).
+  const taskToasts = new Map();
+  HOF.on("task-completed", id => {
+    taskToasts.get(id)?.remove();
+    taskToasts.delete(id);
+  });
   HOF.on("live:workspace.changed", change => {
     if (!change) return;
     if (change.kind === "task") {
@@ -1627,7 +1681,7 @@
       const mine = change.assigneeId ? change.assigneeId === HOF.user?.id : Boolean(change.assignee) && HOF.normalize(change.assignee) === HOF.normalize(HOF.user?.name || "");
       if (mine && change.priority === "urgent") {
         // Acil görev: kırmızı ve uzun süre görünen bildirim (sağ alttaki kırmızı "ACİL GÖREV" uyarısı da gelir).
-        HOF.toast(`ACİL GÖREV · ${change.actorName || "Bir kullanıcı"} size acil görev atadı: ${change.title || ""}`, { type: "error", action: { label: "Görevler", onClick: () => openTasks("mine") }, timeout: 15000 });
+        taskToasts.set(change.taskId, HOF.toast(`ACİL GÖREV · ${change.actorName || "Bir kullanıcı"} size acil görev atadı: ${change.title || ""}`, { type: "error", action: { label: "Görevler", onClick: () => openTasks("mine") }, timeout: 15000 }));
       } else if (mine) {
         HOF.toast(`${change.actorName || "Bir kullanıcı"} size görev atadı: ${change.title || ""}`, { action: { label: "Görevler", onClick: () => openTasks("mine") }, timeout: 8000 });
       }
@@ -1744,5 +1798,5 @@
     });
     setInterval(() => badges(), 120_000);
   });
-  HOF.workspace = { openTasks, openMessages, openReports, performanceHtml, openLiens, openCash, refreshBadges, badgesSoon: () => badges(), refreshActivity, extractPhones, payment: target => actions.payment(target) };
+  HOF.workspace = { openTasks, openMessages, openReports, performanceHtml, openLiens, openCash, refreshBadges, badgesSoon: () => badges(), refreshActivity, extractPhones, phoneAfterPlus, plainDashes, payment: target => actions.payment(target) };
 })();

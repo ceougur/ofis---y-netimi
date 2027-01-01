@@ -73,6 +73,10 @@ export const PERMISSIONS = Object.freeze({
   "invoices.view": ["admin", "avukat", "muhasebe"],
   "invoices.manage": ["admin", "avukat", "muhasebe"],
   "invoices.settings": ["admin", "muhasebe"],
+  // Teklif ve Sipariş (2.5.8; docs/devir/2.5.8-TEKLIF-PLANI.md kural 19): faturayla aynı hesaplar; özel role göç 71 fatura yetkisine bakarak verir (lib/offer-grants.mjs). Düzenleme
+  // görüntülemeyle BİRLİKTE istenir (routes/offers.mjs). Kabulde yeni cari açmak ayrıca accounts.manage ister.
+  "offers.view": ["admin", "avukat", "muhasebe"],
+  "offers.manage": ["admin", "avukat", "muhasebe"],
   // 2.4.3 MM3 (uzman mali müşavir; kullanıcı kararı 18.10.2026 "muhasebe + yönetici, personel değil"): Vergi Ödemesi (360'ı kapatan ödeme; bankadan ya
   // da Kasa'dan) ve ay sonu KDV Mahsup Fişi. Bankadan ödemede ayrıca bank.move, Kasa'dan ödemede cash.manage istenir (routes/tax.mjs).
   "tax.manage": ["admin", "muhasebe"],
@@ -217,6 +221,8 @@ export const PERMISSION_GROUPS = Object.freeze([
     items: [
       ["invoices.view", "Faturaları Görme", "Satış, alış ve iade faturaları; PDF ve e-Belge (UBL-TR XML)."],
       ["invoices.manage", "Fatura Kesme ve İptal", "Fatura keser, iade alır/verir, iptal eder; stok, cari, Kasa, taksit ve çek/senede yazar."],
+      ["offers.view", "Teklifleri Görme", "Teklifler ve siparişler; PDF ve Excel."],
+      ["offers.manage", "Teklif Yönetimi", "Teklif ve sipariş yazar, düzeltir, siler; teklifi kabul eder ya da reddeder (Teklifleri Görme ile birlikte). Kabulde yeni cari açmak için Cari Yönetimi de gerekir."],
       ["invoices.settings", "Fatura Ayarları", "Firma bilgisi, seri ve numaralar, e-Fatura / e-Arşiv, entegratör ve varsayılanlar."],
       ["tax.manage", "Vergi Ödemesi ve KDV Mahsubu", "Ödenecek vergiyi (KDV, muhtasar, diğer) bankadan ya da Kasa'dan öder; ay sonu KDV mahsup fişini oluşturur ve geri alır."],
     ],
@@ -330,4 +336,6 @@ export const canUser = (user, permission) => {
   if (user.perms instanceof Set) return user.perms.has(permission);
   return resolvePermissions(user).includes(permission);
 };
+// 2.5.8 (S-258-19 = A): Taksit Kartlarını Görme yetkisi olmayana kartın adı, tutarı ve sıradaki taksidi hiçbir yanıtta gitmez (dışarı giden yanıttan çıkarılır; iç hesap aynen).
+export const seesPlans = user => canUser(user, "plans.view");
 export const permissionsForUser = user => (user?.perms instanceof Set ? ordered([...user.perms]) : resolvePermissions(user));

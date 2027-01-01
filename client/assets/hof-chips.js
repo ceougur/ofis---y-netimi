@@ -14,6 +14,8 @@
   const WARN = /\b(bekliyor|beklemede|bekleyen|devam\w*|kismen|kismi|eksik|inceleme\w*|askida|ertelendi|acik|planlandi|yeni|surecte|islemde|taslak|onay bekliyor|hazirlaniyor|yolda|kargoda)\b/;
   const COLORED_ROLES = new Set(["status", "category"]);
   const HUES = 8;
+  // Sekiz renk metinden seçilir; aynı iş listesinde yan yana duran iki durum aynı renge düşüyordu ("Montajda" ile "Ölçü Alındı").
+  const OWN_HUE = { "olcu alindi": "h3" };
   const fold = value => HOF.fold ? HOF.fold(value) : String(value || "").toLocaleLowerCase("tr-TR").replace(/ı/g, "i").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ç/g, "c").replace(/ö/g, "o").replace(/ü/g, "u").replace(/[^a-z0-9]+/g, " ").trim();
   // person: kişi adı durum değildir ("Red Kit", "Ayşe Açık"); yalnız kendi sabit rengini alır.
   const toneOf = (value, person = false) => {
@@ -22,6 +24,7 @@
     if (!person && GOOD.test(text)) return "good";
     if (!person && BAD.test(text)) return "bad";
     if (!person && WARN.test(text)) return "warn";
+    if (Object.hasOwn(OWN_HUE, text)) return OWN_HUE[text];
     let hash = 0;
     for (let index = 0; index < text.length; index += 1) hash = (hash * 31 + text.charCodeAt(index)) >>> 0;
     return `h${hash % HUES}`;

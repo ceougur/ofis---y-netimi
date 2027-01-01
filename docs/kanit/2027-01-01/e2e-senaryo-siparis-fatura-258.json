@@ -1,0 +1,32 @@
+{
+  "ad": "e2e-senaryo-siparis-fatura-258",
+  "komut": "npm run test:senaryo-siparis-fatura-258",
+  "commit": "bac389b7ea1f1fa30a2886dbcff83e7967a938ab",
+  "dal": "ajan-258-teklif-devir",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v5796 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2027-01-01T02:58:36.689Z",
+  "sure_sn": 48.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 57,
+    "gecen": 57,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2027-01-01/e2e-senaryo-siparis-fatura-258.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-adbba05348ab1f0bb",
+  "ham_cikti_sha256": "1293dd6eeb0ad7ef57e4e32fc1555ac2c90498b4447e2620d42f30f1f2f0d730",
+  "ham_cikti_bayt": 5824
+}

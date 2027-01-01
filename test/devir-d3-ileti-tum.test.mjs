@@ -81,7 +81,7 @@ const PLAN = { meta: { K }, sorunlar: PROBLEMS, degismezler: INVARIANTS, newYear
 
 function allMessages() {
   const names = new Map([["c1", "Kural Müşterisi"]]);
-  const run = facts => preflightModule.devirPreflight(facts, PLAN, { isRoot: true, today: "2027-01-10", names });
+  const run = facts => preflightModule.devirPreflight(facts, PLAN, { isRoot: true, today: "2027-01-10", names, repeats: { stopped: 2, unread: "2025" } });
   const a = run(FACTS);
   const b = run({ ...FACTS, kuralFarki: { ...FACTS.kuralFarki, fisTarihi: K, kOncesiFark: false, yeniYilFisleri: [] } });
   const extra = [

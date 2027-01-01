@@ -217,7 +217,7 @@ describe("Takvim kalemi kaynağı — ortak yardımcının düğmeleri (pil kart
     for (const field of ["amount", "debt", "debtColumn"]) assert.ok(!Object.hasOwn(target, field), `tablo kaleminden "${field}" forma gitmemeli (madde 3)`);
     assert.equal(acts.settle, true);
     assert.equal(acts.cancel, true, "ödeme sözünde Söz İptal");
-    assert.deepEqual(run(h, acts.go), [["revealRecord", "k1", { tab: "Sayfa1" }]]);
+    assert.deepEqual(run(h, acts.go), [["revealRecord", "k1", { tab: "Sayfa1", names: ["Ali Veli"] }]]); // names: numara iki kişideyse satırın kişisi açılır (S-258-88 = A)
     assert.equal(helper(ALL.filter(p => p !== "records.edit")).actions(SAMPLES.table).settle, false, "Kayıt Düzenleme yetkisi yoksa Ödendi Say yok");
   });
 
@@ -233,7 +233,7 @@ describe("Takvim kalemi kaynağı — ortak yardımcının düğmeleri (pil kart
     assert.equal(acts.pay, null);
     assert.equal(acts.settle, true);
     assert.equal(acts.go?.label, "Kayda Git (“Müşteriler Yeni”)");
-    assert.deepEqual(run(h, acts.go), [["sessions.select", "s2", { reveal: { caseKey: "k1", tab: "Sayfa1" } }]]);
+    assert.deepEqual(run(h, acts.go), [["sessions.select", "s2", { reveal: { caseKey: "k1", tab: "Sayfa1", names: ["Ali Veli"] } }]]);
   });
 
   it("taksit ve çek / senet bugünkü yollarında", () => {

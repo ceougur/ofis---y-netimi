@@ -1,0 +1,12 @@
+{"ad": "e36-kapali-siparis-silinip-gelir",
+ "aciklama": "Kapalı sipariş silinip geri gelince kapalı kalır",
+ "kural": ["K4.6", "Y4"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S1", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}]},
+  {"olay": "kalani_kapat", "bugun": "2026-10-02", "siparis": "S1", "bekle": {"siparis": {"S1": {"durum": "İptal Edildi"}}, "sipariste": {"A": "0"}}},
+  {"olay": "siparis_sil", "bugun": "2026-10-03", "siparis": "S1", "bekle": {"siparis": {"S1": {"durum": "Silindi"}}}},
+  {"olay": "siparis_geri_yukle", "bugun": "2026-10-04", "siparis": "S1", "bekle": {"siparis": {"S1": {"durum": "İptal Edildi", "1": ["100", "0", "0", "100"]}}, "sipariste": {"A": "0"}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-04", "ad": "F1", "siparis": "S1", "tarih": "2026-10-04", "satirlar": [{"satir": "1", "miktar": "10"}], "toplam": "1200.00", "bekle": {"sonuc": "red", "neden": "siparis_kapali"}},
+  {"olay": "yeniden_ac", "bugun": "2026-10-05", "siparis": "S1", "bekle": {"siparis": {"S1": {"durum": "Açık"}}, "sipariste": {"A": "100"}}}
+ ]}

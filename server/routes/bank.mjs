@@ -31,7 +31,7 @@ import { HttpError, ok, readJson, sendBuffer, text } from "../lib/http.mjs";
 import { createReportHeader } from "../lib/report-header.mjs";
 import { reportFileBase, reportPdf, reportXlsx } from "../lib/report-files.mjs";
 import { footerRow } from "./report-center.mjs";
-import { canUser } from "../lib/permissions.mjs";
+import { canUser, seesPlans } from "../lib/permissions.mjs";
 import { createBankAccounts } from "../lib/bank/accounts.mjs";
 import { createBankMovements } from "../lib/bank/movements.mjs";
 import { TRANSFER_TYPES, createBankVouchers } from "../lib/bank/vouchers.mjs";
@@ -141,8 +141,8 @@ export function registerBankRoutes(router, context) {
 
   // ---------- Hesabı Atanmamış Eski Hareketler, Kurulum Sihirbazı (özel yollar :id'den önce) ----------
   router.get(`${BASE}/legacy`, async ({ req, res, url }) => {
-    auth.requirePermission(req, "bank.view");
-    ok(res, service.legacy({ way: text(url.searchParams.get("way")), limit: Number(url.searchParams.get("limit")) || 1000 }));
+    const user = auth.requirePermission(req, "bank.view");
+    ok(res, service.legacy({ way: text(url.searchParams.get("way")), limit: Number(url.searchParams.get("limit")) || 1000, cards: seesPlans(user) }));
   });
   router.post(`${BASE}/legacy/assign`, async ({ req, res }) => {
     const user = auth.requirePermission(req, "bank.accounts");
@@ -202,9 +202,9 @@ export function registerBankRoutes(router, context) {
     ok(res, result);
   });
   router.get(`${BASE}/accounts/:id`, async ({ req, res, params }) => {
-    auth.requirePermission(req, "bank.view");
+    const user = auth.requirePermission(req, "bank.view");
     const row = mustAccount(params.id);
-    const recent = service.recent(row);
+    const recent = service.recent(row, { cards: seesPlans(user) });
     ok(res, { ...service.view(row), recent: recent.items, recentTotal: recent.total });
   });
   router.put(`${BASE}/accounts/:id`, async ({ req, res, params }) => {
@@ -356,8 +356,10 @@ export function registerBankRoutes(router, context) {
     sendBuffer(res, reportXlsx(data, fileCtx(user)), { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", name: `${reportFileBase(data.title, period.today())}.xlsx` });
   });
   router.get(`${BASE}/events/:ref`, async ({ req, res, params }) => {
-    auth.requirePermission(req, "bank.view");
-    ok(res, movements.card(params.ref));
+    const user = auth.requirePermission(req, "bank.view");
+    const card = movements.card(params.ref);
+    // Taksit kartından gelen hareketin geçmişi kartın adını ve notunu taşır.
+    ok(res, seesPlans(user) ? card : { ...card, history: card.history.map(row => (row.type.startsWith("plan.") ? { ...row, payload: {} } : row)) });
   });
   router.post(`${BASE}/events/:ref/reverse`, async ({ req, res, params }) => {
     const user = eventPermissions(req, params.ref, { cancel: true });

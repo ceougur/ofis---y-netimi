@@ -205,6 +205,33 @@
     }
   }
 
+  // Kartta tutar tablodaki yazısıyla durur (2500000 → 2.500.000,00). React'in değer düğümü gizli kalır: düzeltme penceresi, WhatsApp görseli ve Ödenen çubuğu ham değeri ondan okur.
+  function paintMoney() {
+    const selected = HOF.selectedCase();
+    const shownText = !HOF.free?.isActive?.() && HOF.docShare?.tabloYazisi;
+    let row;
+    for (const cell of selected?.panel.querySelectorAll(".dynamic-detail-grid > div") || []) {
+      const value = cell.querySelector(".detail-value");
+      const raw = value?.textContent.trim() || "";
+      let text = raw;
+      if (shownText && /\d/.test(raw)) {
+        if (row === undefined) row = rowFor(selected.key);
+        text = shownText(HOF.columnOf(cell.querySelector(".detail-label")), raw, row);
+      }
+      let shown = cell.querySelector(":scope > .hof-money-text");
+      cell.classList.toggle("hof-has-money", text !== raw);
+      if (text === raw) {
+        shown?.remove();
+        continue;
+      }
+      if (!shown) {
+        shown = HOF.el("p", { class: "detail-value hof-money-text", "data-hof-ui": "" });
+        value.after(shown);
+      }
+      if (shown.textContent !== text) shown.textContent = text;
+    }
+  }
+
   async function editCell(cell) {
     const info = describeCell(cell);
     if (!info.key) return HOF.toast("Bu satırın kimliği bulunamadı.", { type: "error" });
@@ -232,7 +259,7 @@
       onSubmit: async (data, modal, opened) => {
         // Değişmeyen değer düzeltme sayılmaz: yazılsaydı Excel / Sheets'ten sonra gelen yeni değer bu kayıtta görünmezdi.
         if (data.value === opened.value) return;
-        const body = { sourceName: HOF.sourceName(), caseKey: info.key, field: info.field, value: data.value, expectedVersion: current ? current.version : 0, previous: current ? current.value : info.value };
+        const body = { sourceName: HOF.sourceName(), caseKey: info.key, field: info.field, value: data.value, expectedVersion: current ? current.version : 0, ...(computed(formula) && !current ? {} : { previous: current ? current.value : info.value }) };
         try {
           await HOF.api("/api/workspace/overrides", { method: "POST", body });
         } catch (error) {
@@ -561,6 +588,7 @@
       paginate();
       installCaseEdit();
       decorateFormulas();
+      paintMoney();
     });
     HOF.on("table-window", () => paginate());
     HOF.on("rows", () => decorateFormulas());
@@ -573,5 +601,5 @@
     if (cell) editCell(cell);
   }
 
-  HOF.table = { revealRow, newRecord, editCase, editField, paginate };
+  HOF.table = { revealRow, newRecord, editCase, editField, paginate, paintMoney };
 })();

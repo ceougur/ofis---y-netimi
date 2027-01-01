@@ -1,0 +1,15 @@
+{"ad": "e47-ilk-taksit-fatura-gunu",
+ "aciklama": "İlk taksit fatura gününde: düşen kısım önce kapanır, ilk taksitin tamamı açık kalır; taslaktan ve doğrudan aynı sonuç (ikinci gözün B1 ve B3a bulguları)",
+ "kural": ["N19", "K7.6"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M2"},
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M3"},
+  {"olay": "tahsilat", "bugun": "2026-10-01", "ad": "P1", "cari": "M1", "tarih": "2026-10-01", "tutar": "5000.00"},
+  {"olay": "tahsilat", "bugun": "2026-10-01", "ad": "P2", "cari": "M2", "tarih": "2026-10-01", "tutar": "5000.00"},
+  {"olay": "fatura_yaz", "bugun": "2026-10-05", "ad": "D1", "siparis": null, "cari": "M1", "tarih": "2026-10-05", "satirlar": [{"satir": null, "urun": "Z", "miktar": "250", "birimFiyat": "120"}], "toplam": "30000.00", "tur": "taslak", "taksit": {"adet": 5, "ilkVade": "2026-10-05", "aralik": 1}, "onceAvansiDus": true, "bekle": {"avans": {"M1": "5000"}}},
+  {"olay": "taslagi_kaydet", "bugun": "2026-10-05", "fatura": "D1", "bekle": {"fatura": {"D1": {"dusenAvans": "5000", "taksitlenecek": "25000", "dusenKisimKalan": "0", "tutarlar": ["5000", "5000", "5000", "5000", "5000"], "kalanlar": ["5000", "5000", "5000", "5000", "5000"], "vadeler": ["2026-10-05", "2026-11-05", "2026-12-05", "2027-01-05", "2027-02-05"]}}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-05", "ad": "F2", "siparis": null, "cari": "M2", "tarih": "2026-10-05", "satirlar": [{"satir": null, "urun": "Z", "miktar": "250", "birimFiyat": "120"}], "toplam": "30000.00", "taksit": {"adet": 5, "ilkVade": "2026-10-05", "aralik": 1}, "onceAvansiDus": true, "bekle": {"fatura": {"F2": {"dusenAvans": "5000", "taksitlenecek": "25000", "dusenKisimKalan": "0", "tutarlar": ["5000", "5000", "5000", "5000", "5000"], "kalanlar": ["5000", "5000", "5000", "5000", "5000"], "vadeler": ["2026-10-05", "2026-11-05", "2026-12-05", "2027-01-05", "2027-02-05"]}}}},
+  {"olay": "tahsilat", "bugun": "2026-10-05", "ad": "P3", "cari": "M3", "tarih": "2026-10-05", "tutar": "5000.00"},
+  {"olay": "fatura_yaz", "bugun": "2026-10-05", "ad": "F3", "siparis": null, "cari": "M3", "tarih": "2026-10-05", "satirlar": [{"satir": null, "urun": "Z", "miktar": "250", "birimFiyat": "120"}], "toplam": "30000.00", "taksit": {"adet": 5, "ilkVade": "2026-10-05", "aralik": 1}, "onceAvansiDus": true, "bekle": {"fatura": {"F3": {"dusenAvans": "5000", "taksitlenecek": "25000", "dusenKisimKalan": "0", "tutarlar": ["5000", "5000", "5000", "5000", "5000"], "kalanlar": ["5000", "5000", "5000", "5000", "5000"], "vadeler": ["2026-10-05", "2026-11-05", "2026-12-05", "2027-01-05", "2027-02-05"]}}}}
+ ]}

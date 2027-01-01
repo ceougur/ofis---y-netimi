@@ -588,7 +588,8 @@ describe("2.0.23 gözden geçirme: kapamanın kalan yolları", () => {
     const dues = await must("takvim", api.get("/api/workspace/dues"));
     assert.equal(dues.items.filter(i => i.id === `invoice|${y.id}`).reduce((sum, i) => sum + i.amount, 0), 800, "Y takvimde 800 (kartın içinde sayılmaz)");
   });
-  test("2. tur #4: silinen Mevcut Borç kartı, taksitlendirdiği borç bu arada ödenmişse geri yüklenmez (ödenmiş fatura açılmaz)", async () => {
+  // 2.5.8 S-258-12 = A: arada alınan para karta sayılır, kart döner; ödenmiş fatura yine açılmaz (önceden kart geri gelmiyordu).
+  test("2. tur #4: silinen Mevcut Borç kartı, taksitlendirdiği borç bu arada ödenmişse ödenmiş olarak döner (ödenmiş fatura açılmaz)", async () => {
     const acc = await customer("GeriYükle");
     const a = await sale(acc, "2025-07-30", 2000);
     const k = await coverPlan(acc, "2025-07-31", 2000);
@@ -599,11 +600,12 @@ describe("2.0.23 gözden geçirme: kapamanın kalan yolları", () => {
     const item = (Array.isArray(trash) ? trash : trash?.items || []).find(row => row.kind === "plan" && row.id === `plan:${k.id}`);
     assert.ok(item, "kart Silinenler'de");
     const restore = await api.post("/api/admin/trash/restore", { id: item.id });
-    assert.equal(restore.status, 409, `geri yükleme reddedilmeli (${restore.status})`);
-    assert.match(String(restore.data?.error || ""), /taksitlendir/i);
+    assert.equal(restore.status, 200, JSON.stringify(restore.data));
+    const { totals } = await must("kart", api.get(`/api/workspace/plans/${k.id}`));
+    assert.deepEqual([totals.total, totals.paid, totals.remaining], [2000, 2000, 0]);
     assert.deepEqual([(await inv(a.id)).paid, (await inv(a.id)).open], [2000, 0], "fatura ödenmiş kalır");
   });
-  test("3. tur: kartın kendi tahsilatı olan silinmiş kart, borç bu arada azaldıysa geri yüklenmez; borç varsa geri yüklenir", async () => {
+  test("3. tur: kartın kendi tahsilatı olan silinmiş kart, arada para alınmışsa da döner; ikisi de karttan düşer", async () => {
     const acc = await customer("GeriYükle2");
     const x = await sale(acc, "2025-08-05", 1000);
     const k = await coverPlan(acc, "2025-08-06", 1000);
@@ -613,8 +615,9 @@ describe("2.0.23 gözden geçirme: kapamanın kalan yolları", () => {
     const list = await must("silinenler", api.get("/api/admin/trash"));
     const item = (Array.isArray(list) ? list : list?.items || []).find(row => row.id === `plan:${k.id}`);
     const restore = await api.post("/api/admin/trash/restore", { id: item.id });
-    assert.equal(restore.status, 409, `kalan 600 > taksitlendirilebilir borç 300 (${restore.status})`);
-    assert.equal((await inv(x.id)).open, 700);
+    assert.equal(restore.status, 200, JSON.stringify(restore.data));
+    const { totals } = await must("kart", api.get(`/api/workspace/plans/${k.id}`));
+    assert.deepEqual([totals.total, totals.paid, totals.remaining, (await inv(x.id)).open], [1000, 700, 300, 0], "borcun kalan 300'ü kartta; faturanın kart dışı açığı yok");
     // Meşru geri yükleme: sil → hemen geri yükle.
     const acc2 = await customer("GeriYükle3");
     await sale(acc2, "2025-08-09", 1000);

@@ -22,8 +22,12 @@ const messageRow = row => ({
   senderName: row.sender_name || "",
   body: row.body,
   caseKey: row.case_key || null,
+  ...(row.case_key && row.case_source ? { caseSource: row.case_source } : {}),
   createdAt: row.created_at,
 });
+
+// S-258-85: iletideki kaydın sayfası (gönderenin açık sayfası, numara oradaysa) iletinin denetim kaydındadır; 2.5.8'den önceki iletide yoktur.
+const CASE_SOURCE = "CASE WHEN m.case_key <> '' THEN (SELECT json_extract(a.payload_json, '$.caseSource') FROM audit_events a WHERE a.entity_id = m.id AND a.type = 'message.created' LIMIT 1) END AS case_source";
 
 export function createChat({ store, events = null, audit = () => {}, roles = null, now = () => new Date().toISOString(), canWrite = () => true }) {
   const sent = new Map();
@@ -107,7 +111,7 @@ export function createChat({ store, events = null, audit = () => {}, roles = nul
       from = new Date(Date.parse(anchor.created_at) - DAY_MS).toISOString();
     }
     let rows = store.all(
-      `SELECT m.*, u.display_name AS sender_name FROM chat_messages m LEFT JOIN users u ON u.id = m.sender_id
+      `SELECT m.*, u.display_name AS sender_name, ${CASE_SOURCE} FROM chat_messages m LEFT JOIN users u ON u.id = m.sender_id
        WHERE m.conversation_id = ? AND m.created_at >= ? AND (? IS NULL OR m.created_at < ?) ORDER BY m.created_at DESC, m.id DESC LIMIT ?`,
       conv.id, from, until, until, DAY_MAX + 1,
     );
@@ -127,7 +131,7 @@ export function createChat({ store, events = null, audit = () => {}, roles = nul
     const size = Math.max(1, Math.min(200, Number(limit) || 50));
     const cursor = before ? String(before) : null;
     const rows = store.all(
-      `SELECT m.*, u.display_name AS sender_name FROM chat_messages m LEFT JOIN users u ON u.id = m.sender_id
+      `SELECT m.*, u.display_name AS sender_name, ${CASE_SOURCE} FROM chat_messages m LEFT JOIN users u ON u.id = m.sender_id
        WHERE m.conversation_id = ? AND (? IS NULL OR m.created_at < ?) ORDER BY m.created_at DESC, m.id DESC LIMIT ?`,
       conv.id, cursor, cursor, size + 1,
     );
@@ -163,7 +167,7 @@ export function createChat({ store, events = null, audit = () => {}, roles = nul
     if (sent.size > 1000) sent.clear();
   }
 
-  function send(user, conversationId, { body, caseKey } = {}) {
+  function send(user, conversationId, { body, caseKey, pageOf = () => "" } = {}) {
     const conv = conversation(conversationId);
     assertAccess(user, conv);
     const text = String(body ?? "").replace(/\r\n?/g, "\n").trim();
@@ -175,6 +179,7 @@ export function createChat({ store, events = null, audit = () => {}, roles = nul
     }
     throttle(user.id);
     const key = String(caseKey ?? "").trim().slice(0, 300) || text.match(CASE_KEY)?.[0] || null;
+    const caseSource = key ? pageOf(key) : "";
     const id = `chat-${randomUUID()}`;
     const timestamp = now();
     store.tx(() => {
@@ -184,8 +189,8 @@ export function createChat({ store, events = null, audit = () => {}, roles = nul
       store.run("UPDATE chat_members SET last_read_at = ? WHERE conversation_id = ? AND user_id = ?", timestamp, conv.id, user.id);
     });
     // Denetim kaydına mesaj içeriği yazılmaz (özel yazışma).
-    audit(user, "message.created", id, { conversation: conv.kind });
-    const message = messageRow({ id, conversation_id: conv.id, sender_id: user.id, sender_name: user.display_name, body: text, case_key: key, created_at: timestamp });
+    audit(user, "message.created", id, { conversation: conv.kind, ...(caseSource ? { caseSource } : {}) });
+    const message = messageRow({ id, conversation_id: conv.id, sender_id: user.id, sender_name: user.display_name, body: text, case_key: key, case_source: caseSource, created_at: timestamp });
     events?.publish("chat.message", { conversationId: conv.id, kind: conv.kind, message }, { users: memberIds(conv) });
     return message;
   }

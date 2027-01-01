@@ -33,7 +33,7 @@ import { bitir, read, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
 import { waitJob } from "./fixtures/devir-d4b2-ortak.mjs";
 import { liveOf } from "./fixtures/devir-d4c1-ortak.mjs";
-import { islemler, kurus, saat } from "./fixtures/para-254-ortak.mjs";
+import { islemler, kurus, raporSatirlari, saat } from "./fixtures/para-254-ortak.mjs";
 import { bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
 import { removeTestDir } from "./helpers.mjs";
 
@@ -628,9 +628,9 @@ async function gorunum(p, O) {
   for (const [id, sorgular] of [["alacak-yaslandirma", [""]], ["taksit-kartlari", ["planStatus=all"]], ["taksit-vadeleri", vadeler], ["geciken-taksitler", [""]]]) {
     const satirlar = [];
     for (const sorgu of sorgular) {
-      const { rows, total } = await p.rapor(id, sorgu);
-      assert.equal(rows.length, total, `${id}: rapor kesilmemiş`);
-      satirlar.push(...rows);
+      const rapor = await p.rapor(id, sorgu);
+      assert.equal(rapor.rows.length, rapor.total, `${id}: rapor kesilmemiş`);
+      satirlar.push(...raporSatirlari(id, rapor));
     }
     raporlar[id] = Object.fromEntries(adlar.map(ad => [ad, satirlar.filter(row => row.includes(ad)).map(row => row.map(String))]));
   }
