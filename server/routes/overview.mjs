@@ -607,8 +607,8 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
       return [];
     }
   }
-  // Tablodaki kayda git: kayıt kullanıcının açık veri oturumundaysa tabloda seçilir; değilse hangi oturumda olduğu söylenir.
-  const recordRef = item => ({ type: "record", key: item.caseKey, session: item.session || "", sessionName: item.sessionName || "", current: !dataset?.currentKey || !item.session || item.session === dataset.currentKey() });
+  // Tablodaki kayda git: kayıt kullanıcının açık veri oturumundaysa tabloda seçilir; değilse hangi oturumda olduğu söylenir. Aynı numara birden çok sekmede / kişide olabilir: sekme ve kişi de gider.
+  const recordRef = item => ({ type: "record", key: item.caseKey, tab: item.tab || "", person: item.person || "", session: item.session || "", sessionName: item.sessionName || "", current: !dataset?.currentKey || !item.session || item.session === dataset.currentKey() });
   const tableDetail = item => [item.sessionName, item.tab].filter(Boolean).join(" · ");
   // Tablodaki ay kalemi içinde bulunulan ayda "bu ay" beklenir (takvimle aynı): nakit tahmininde bugüne yazılır, vade
   // takipte ayın ilk günüyle "bu ay" olarak görünür.

@@ -164,14 +164,16 @@ try {
     await acar("adı düzeltilen Sena Er: zil", () => zilden("Daire 5"), "2026/45 Sena Er Açık");
 
     // S-258-85/4 = A: bağın kişisi yazılmamışsa (sohbet, 2.5.6 ve öncesinin görevi) ve numara iki kişideyse sorulur; aynı sekmedeki iki kişiden bağın kişisi açılır.
-    await yukle("Dosyalar", [tablo("Bizim İşler", ["2026/12", "Nil Er"], ["2026/40", "Lale Uz"], ["2026/50", "Ali Kaya"], ["2026/50", "Veli Tok"]), tablo("Karşı Taraf", ["2026/40", "Can Ak"], ["2026/41", "Ece Koç"])]);
-    const veli = await bagli("Veli Tok", "2026/50");
+    await yukle("Dosyalar", [tablo("Bizim İşler", ["2026/12", "Nil Er"], ["2026/40", "Lale Uz"], ["2026/50", "Ali Kaya"], ["2026/50", "Veli Tok"], ["2026/51", "Eda Su"], ["2026/51", "Eda Su"], ["2026/52", "Su Bal"], ["2026/52", "Ege Can"], ["2026/52", "Ege Can", "Kapalı"]), tablo("Karşı Taraf", ["2026/40", "Can Ak"], ["2026/41", "Ece Koç"])]);
+    const [veli, eda, ege] = [await bagli("Veli Tok", "2026/50"), await bagli("Eda Su", "2026/51"), await bagli("Ege Can", "2026/52")];
     await gorev("Eskiden verilen", "2026/40", "Karşı Taraf", { priority: "urgent" });
     await gorev("Eskiden tek kişi", "2026/41", "Karşı Taraf", { priority: "urgent" });
     o.store.run("UPDATE tasks SET case_source = '', case_tab = '' WHERE title LIKE 'Eskiden%'");
     for (const caseKey of ["2026/40", "2026/41"]) await must("ileti", api.post("/api/chat/conversations/conversation-office/messages", { body: "Bunu arar mısın", caseKey }));
     await yenile();
     await acar("aynı sekmede aynı numara: Veli Tok'un cari kartından", () => cariden(veli), "2026/50 Veli Tok Açık");
+    await acar("aynı işin birbirinin aynı iki satırı (Eda Su)", () => cariden(eda), "2026/51 Eda Su Açık");
+    await acar("aynı işin iki satırı ve aynı numarada başka kişi (Ege Can)", () => cariden(ege), "2026/52 Ege Can Açık");
     for (const [ad, basis] of [["eski görev, zil", () => zilden("Eskiden verilen")], ["sohbet", () => sohbetten("2026/40")]]) {
       await nilSec();
       const soru = await basis();
@@ -183,16 +185,49 @@ try {
     await shot("1-iki-kisi");
     await acar("numarası tek kişide olan eski görev, zil", () => zilden("Eskiden tek kişi"), "2026/41 Ece Koç Açık");
     await acar("numarası tek kişide olan sohbet iletisi", () => sohbetten("2026/41"), "2026/41 Ece Koç Açık");
+    // Vade Takip ve zil satırında sekme ve kişi yazılıdır: sorulmaz, satırın kişisi açılır (aynı sekmede aynı numara da).
+    const bitis = gun => `${String(gun).padStart(2, "0")}.${BUGUN.slice(5, 7)}.${BUGUN.slice(0, 4)}`;
+    const [yakin, uzak] = [Number(BUGUN.slice(8)) + 3, "20.06.2027"];
+    const vadeli = (name, ...rows) => ({ name, matrix: [["Dosya No", "Müvekkil", "Kasko Bitiş"], ...rows] });
+    await yukle("Dosyalar", [vadeli("Bizim İşler", ["2026/12", "Nil Er", uzak], ["2026/40", "Lale Uz", uzak], ["2026/42", "Oya Tan", uzak]), vadeli("Karşı Taraf", ["2026/40", "Can Ak", bitis(yakin)], ["2026/41", "Ece Koç", uzak], ["2026/41", "Cem Ay", bitis(yakin + 1)])]);
+    await yenile();
+    const vadeden = async kisi => {
+      await o.kapat();
+      await page.evaluate(() => void window.HOF.overview.openReports("vade"));
+      const satir = `${UST} [data-due-row]:has-text("${kisi}"):has-text("Kasko Bitiş")`; // aynı kişinin geciken taksiti de listede
+      await page.waitForSelector(satir);
+      return git(satir);
+    };
+    for (const [yer, basis] of [["Vade Takip", vadeden], ["zil", zilden]]) {
+      await acar(`${yer}: Can Ak (numara öbür sekmede Lale Uz'da)`, () => basis("Can Ak"), `2026/40 Can Ak ${bitis(yakin)}`);
+      await acar(`${yer}: Cem Ay (aynı sekmede Ece Koç'la aynı numara)`, () => basis("Cem Ay"), `2026/41 Cem Ay ${bitis(yakin + 1)}`);
+    }
     await yukle("Dosyalar", [tablo("Bizim İşler", ["2026/12", "Nil Er"], ["2026/40", "Can Ak"], ["2026/45", "Sena Er"]), tablo("Karşı Taraf", ["2026/41", "Ece Koç"], ["2026/45", "Lale Uz"])]);
 
     // İkinci sayfada aynı numara başka kişide: kart kendi sayfasını bilir, açık sayfadaki yabancıyı açmaz.
-    await yukle("Rehber", [tablo("Rehber", ["2026/40", "Mehmet Başka"], ["2026/77", "Ali Can"])], "session");
+    await yukle("Rehber", [tablo("Rehber", ["2026/40", "Mehmet Başka"], ["2026/41", "Zeki Uz"], ["2026/77", "Ali Can"])], "session");
     await must("Rehber sayfası", api.post(`${W}/sessions/select`, { key: await sayfa("Rehber") }));
     await yenile();
     await o.kapat();
     const eski = await zilden("Eskiden verilen");
     ok(eski.includes("Bu görevin hangi sayfadaki kayda verildiği yazılmamış. Bu numara şimdi “Rehber” sekmesinde “2026/40 · Mehmet Başka” olarak duruyor. Açılsın mı?"), `iki sayfa varken eski görev: ${eski}`);
     await yanit("no");
+    // Sohbette: ileti gönderenin sayfasını bilir, o sayfa açılır; 2.5.8'den önceki iletide sayfa yazılı değildir, sorulur.
+    o.store.run("UPDATE audit_events SET payload_json = json_remove(payload_json, '$.caseSource') WHERE type = 'message.created' AND entity_id = (SELECT id FROM chat_messages WHERE case_key = '2026/41')");
+    await yenile();
+    const ileti = await sohbetten("2026/41");
+    ok(ileti.includes("Bu iletideki numaranın hangi sayfadaki kayda ait olduğu yazılmamış. Bu numara şimdi “Rehber” sekmesinde “2026/41 · Zeki Uz” olarak duruyor. Açılsın mı?"), `iki sayfa varken eski ileti: ${ileti}`);
+    await shot("1-eski-ileti");
+    await yanit("no");
+    await o.kapat();
+    await page.evaluate(() => window.HOF.chat.open("conversation-office"));
+    await page.waitForSelector('#hof-chat [data-case="2026/40"]');
+    await page.click('#hof-chat [data-case="2026/40"]');
+    await page.waitForFunction(() => window.HOF?.data?.rows?.some(row => Object.values(row).includes("Nil Er")), null, { timeout: 20000 }).catch(() => null);
+    await page.waitForTimeout(1500);
+    esit(await secili(), "2026/40 Can Ak Açık", "sayfası bilinen ileti: gönderenin sayfası açılır, Mehmet Başka değil");
+    await must("Rehber sayfası", api.post(`${W}/sessions/select`, { key: await sayfa("Rehber") }));
+    await yenile();
     await o.kart(can);
     esit(await page.$$eval(`${UST} [data-act="reveal"]`, nodes => nodes.length), 0, "başka sayfadayken cari kartında Kayda Git yok");
     for (const [ad, basis] of [["zildeki taksit", () => zilden("Can Ak")], ["görev", () => gorevden("Can'ı ara")]]) {

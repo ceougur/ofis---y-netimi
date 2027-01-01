@@ -35,6 +35,7 @@ import { incomeLineOf } from "../lib/financial-statements.mjs";
 import { EXPENSES, INVOICE_KINDS } from "../lib/invoice-math.mjs";
 import { DETAIL_HEADERS, detailedStatement, projectColumns } from "../lib/statement-detail.mjs";
 import { reconcileReceivables } from "../lib/receivable-aging.mjs";
+import { onePerson } from "../lib/case-page.mjs";
 import { trimmedCards } from "../lib/trimmed-cards.mjs";
 import { archiveYearsOf } from "../lib/devir/archive-invoices.mjs";
 import { devirOpenInvoiceItems, unlistedDoubtful, withOriginalPayables } from "../lib/devir/open-items.mjs";
@@ -311,9 +312,11 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     }
   };
   // Kayıt anahtarı ve yazıldığı sayfa → okunur ad (tablodaki satırın ilk iki anlamlı değeri; tahsilat/taksit kaydındaki ad önce). Aynı Dosya No iki sayfada iki ayrı kişinin olabilir
-  // (S-258-88 = A; karttaki kural lib/case-page.mjs): ad, yazıldığı sayfadaki kişininkidir; sayfası bilinmeyen satırda adlar ayrıysa numara ve "kime ait olduğu belli değil".
+  // (S-258-88 = A; karttaki kural lib/case-page.mjs): ad, yazıldığı sayfadaki kişininkidir; sayfası bilinmeyen satırda kişiler ayrıysa numara ve "kime ait olduğu belli değil"
+  // (silinmiş kaydın sayfası sayılmaz).
   function caseTitles(keys) {
     const pages = new Map();
+    const gone = new Set();
     const put = (row, name) => {
       if (!pages.has(row.key)) pages.set(row.key, new Map());
       if (!pages.get(row.key).has(row.datasetKey)) pages.get(row.key).set(row.datasetKey, name);
@@ -322,6 +325,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     for (let index = 0; index < wanted.length; index += 400) {
       const chunk = wanted.slice(index, index + 400);
       const marks = chunk.map(() => "?").join(", ");
+      for (const row of store.all(`SELECT source_name AS page, case_key AS key FROM deleted_records WHERE case_key IN (${marks})`, ...chunk)) gone.add(`${row.page}\n${row.key}`);
       const rows = [...store.all(`SELECT dataset_key AS datasetKey, tab, case_key AS key, values_json AS json FROM dataset_rows WHERE case_key IN (${marks})`, ...chunk), ...store.all(`SELECT source_name AS datasetKey, '' AS tab, case_key AS key, values_json AS json FROM records WHERE case_key IN (${marks})`, ...chunk)].map(row => ({ ...row, values: parseValues(row.json) }));
       // Kullanıcının yazdığı Kayıt Adı (2.5.4) önce gelir.
       const names = dataset?.recordNames ? dataset.recordNames(rows) : [];
@@ -342,13 +346,21 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         if (parts.length) put(row, parts.join(" · "));
       }
     }
+    const shared = new Map();
+    const sharedName = (key, own) => {
+      if (!shared.has(key)) {
+        const live = [...own].filter(([page]) => !gone.has(`${page}\n${key}`));
+        const list = live.length ? live : [...own];
+        shared.set(key, new Set(list.map(([, name]) => name)).size === 1 || onePerson(store, key, list.map(([page]) => page)) ? list[0][1] : "");
+      }
+      return shared.get(key);
+    };
     return (key, page = "") => {
       const number = String(key || "").startsWith("satir:") ? "" : String(key || "");
       const own = pages.get(key);
       if (!own) return number;
       if (own.has(page)) return own.get(page);
-      const names = new Set(own.values());
-      return names.size === 1 && !page ? [...names][0] : [number, "kime ait olduğu belli değil"].filter(Boolean).join(" · ");
+      return (!page && sharedName(key, own)) || [number, "kime ait olduğu belli değil"].filter(Boolean).join(" · ");
     };
   }
   // Finans Raporları kart adını taşır; yalnız Banka Raporları yetkisi olan kişi Taksit Kartlarını Görme yetkisi yoksa adı görmez.

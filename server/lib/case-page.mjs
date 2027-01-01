@@ -33,6 +33,12 @@ function relation(a, b) {
   return Math.max(0, ...list.map(([p, q]) => (samePerson(p, q) ? 2 : (p.name && p.name === q.name) || (p.tax && p.tax === q.tax) ? 1 : 0)));
 }
 
+/** Numaranın bu sayfalardaki kaydı hep aynı kişinin mi (satırın yazıldığı sayfa bilinmiyorsa; Kayıt Notları ve Görevler raporu, S-258-88). */
+export function onePerson(store, key, pages) {
+  const [first, ...rest] = pages.map(page => recordAt(store, page, key));
+  return rest.every(item => relation(first, item) === 2);
+}
+
 /**
  * Kayıt geçmişinin satırlarını açık sayfanın (page) kişisine göre süzen işlev: başka sayfadaki kişinin satırı çıkar. Kime ait olduğu bilinmeyen satır kalır, "unsure" ile: sayfası
  * yazılmamış ve numara başkasının da olduğu bir sayfada, ya da yazıldığı sayfa (veya o sayfadaki numara) bugün yok ya da oradaki kayıt silinmiş, ya da oradaki kişinin aynı kişi olduğu belli değil.

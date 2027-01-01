@@ -106,9 +106,20 @@ describe("ET-30: aynı Dosya No iki sayfada", { concurrency: false }, () => {
       const BELLI_DEGIL = `${NO} · kime ait olduğu belli değil`;
       assert.deepEqual(await notlar(), { "Eski notu": BELLI_DEGIL, "Nil notu": `${NO} · Nil Er`, "Mehmet notu": `${NO} · Mehmet Başka`, "Lale notu": "2026/40 · Lale Uz" });
       assert.deepEqual(await gorevler(), { "Nil görevi": `${NO} · Nil Er`, "Mehmet görevi": `${NO} · Mehmet Başka`, "Eski görev": BELLI_DEGIL, "Lale görevi": "2026/40 · Lale Uz" });
+      // Karttaki kural: aynı adlı kişi öbür sayfada da varsa (adı büyük harfle, durumu başka) aynı kişidir; silinmiş kaydın sayfası sayılmaz, o kayda yazılmış not kişisini korur.
+      await tabloYukle(api, "Yeni Liste", [["2026/40", "LALE UZ"], ["2026/50", "Ece Koç"]], "session");
+      const liste = await d.sayfa("Yeni Liste");
+      await gorev(liste, "Ece görevi", "2026/50");
+      eskit(side.db, { note: (await d.yaz(liste, "Ece", "05321112234", { no: "2026/50" })).note });
+      await must("aynı numara Rehber'de başka kişi", api.post(ek(`${W}/records`, `hofPage=${encodeURIComponent(rehber)}`), { sourceName: "Rehber", values: { "Dosya No": "2026/50", "Müvekkil": "Can Ak" } }));
+      assert.deepEqual([(await notlar())["Lale notu"], (await notlar())["Ece notu"]], ["2026/40 · Lale Uz", "2026/50 · kime ait olduğu belli değil"]);
+      await must("Can Ak'ın notu", api.post(ek(`${W}/cases/${encodeURIComponent("2026/50")}/notes`, `hofPage=${encodeURIComponent(rehber)}`), { note: "Can notu" }));
+      await must("Can Ak'ın kaydı silinir", api.post(ek(`${W}/deleted`, `hofPage=${encodeURIComponent(rehber)}`), { caseKey: "2026/50" }));
+      assert.deepEqual([(await notlar())["Ece notu"], (await notlar())["Can notu"], (await gorevler())["Ece görevi"]], ["2026/50 · Ece Koç", "2026/50 · Can Ak", "2026/50 · Ece Koç"]);
+      await must("Yeni Liste silinir", api.post(`${W}/sessions/delete`, { key: liste, confirm: true }));
       // Mehmet'in sayfası silinince notu Nil'in adını almaz; eski not tek kişiye kalır.
       await must("Rehber silinir", api.post(`${W}/sessions/delete`, { key: rehber, confirm: true }));
-      assert.deepEqual(await notlar(), { "Eski notu": `${NO} · Nil Er`, "Nil notu": `${NO} · Nil Er`, "Mehmet notu": BELLI_DEGIL, "Lale notu": "2026/40 · Lale Uz" });
+      assert.deepEqual(await notlar(), { "Eski notu": `${NO} · Nil Er`, "Nil notu": `${NO} · Nil Er`, "Mehmet notu": BELLI_DEGIL, "Lale notu": "2026/40 · Lale Uz", "Ece notu": "2026/50", "Can notu": "2026/50" });
     } finally {
       await kapat();
     }
