@@ -49,6 +49,7 @@ describe("2.5.8 — şüpheli kaydın kendi borcu (S-258-112 = A)", () => {
     assert.deepEqual(bul(uc, ["1", 1200], ["2", 2100]), { 1: ["inv:a 1200"], 2: ["inv:b 1100", "inv:c 1000"] }, "öbür kayıttan kalanların toplamı");
     assert.deepEqual(bul(uc, ["1", 500]), {}, "belli değil");
     assert.deepEqual(bul(uc, ["1", 500], ["2", 1100]), { 2: ["inv:b 1100"] }, "belli olmayan öbürünü engellemez");
+    assert.deepEqual(bul([borc("a", 600), borc("b", 500), borc("c", 1100)], ["1", 1100]), { 1: ["inv:c 1100"] }, "hem en eski ikisinin toplamı hem tek fatura: fatura (S-258-120 = A)");
     assert.deepEqual(bul([borc("a", 1200), borc("b", 1100)], ["1", 1200], ["2", 400]), { 1: ["inv:a 1200"], 2: ["inv:b 400"] }, "geriye tek borç kaldıysa kısmî tutar da belli");
     assert.deepEqual(bul([borc("a", 900), borc("b", 900), borc("c", 900)], ["1", 900], ["2", 900]), { 1: ["inv:a 900"], 2: ["inv:b 900"] }, "aynı tutarlı aylık faturalar sırayla");
     assert.deepEqual(bul([borc("b", 1100), taksit(1, 400), taksit(2, 400), taksit(3, 400)], ["1", 1200]), { 1: ["t1 400", "t2 400", "t3 400"] }, "kartın taksitleri tek borçtur");
@@ -63,11 +64,11 @@ describe("2.5.8 — şüpheli kaydın kendi borcu (S-258-112 = A)", () => {
 describe("2.5.8 — Değersiz satırı düştüğü borcu saklar", { concurrency: false }, () => {
   it("öbür kayıt değersiz yazılmışken çıkarma, silme, geriye tarihli kayıt payı susturmaz; kutusuz satırın borcu bilinir", { timeout: 180_000 }, async () => {
     const D = await ac("2026-11-10");
-    const x = await kur(D, { Çıkarılan: [6000, 5500], Silinen: [6000, 5500], "Geriye Kayıt": [6000], "Geriye Borç": [11500], Kısmî: [6000, 5500], Bekçi: [6000, 5500], Kutusuz: [11500], Kutulu: [11500], "Geri Yüklenen": [11500], "Yalnız Kutusuz": [11500] });
+    const x = await kur(D, { Çıkarılan: [6000, 5500], Silinen: [6000, 5500], "Geriye Kayıt": [6000], "Geriye Borç": [11500], "Geriye Borç, Uymayan": [10000], Kısmî: [6000, 5500], Bekçi: [6000, 5500], Kutusuz: [11500], Kutulu: [11500], "Geri Yüklenen": [11500], "Yalnız Kutusuz": [11500] });
     await yaz(D, x["Çıkarılan"], 1, 5500);
     await yaz(D, x.Silinen, 1, 5500);
     await yaz(D, x["Geriye Kayıt"], 0, 6000);
-    await yaz(D, x["Geriye Borç"], 0, 6000);
+    for (const kim of ["Geriye Borç", "Geriye Borç, Uymayan"]) await yaz(D, x[kim], 0, 6000);
     await yaz(D, x["Kısmî"], 1, 2000);
     await yaz(D, x["Bekçi"], 0, 6000);
     const ilk = {};
@@ -83,7 +84,7 @@ describe("2.5.8 — Değersiz satırı düştüğü borcu saklar", { concurrency
     await D.yaz("kaydı sil", `accounts/${x.Silinen.C}/doubtful/${x.Silinen.d[0]}`, undefined, "del");
     for (const k of [x["Çıkarılan"], x.Silinen]) k.d[0] = await D.supheliAl(k.C, 6000, "2026-12-12");
     x["Geriye Kayıt"].d.push(await D.supheliAl(x["Geriye Kayıt"].C, 5500, "2026-11-25"));
-    await D.kayit(x["Geriye Borç"].C, "debt", 5000, "2026-11-10", { dueDate: "2026-11-11" });
+    for (const kim of ["Geriye Borç", "Geriye Borç, Uymayan"]) await D.kayit(x[kim].C, "debt", 5000, "2026-11-10", { dueDate: "2026-11-11" });
     await cikar(x["Kısmî"]);
     for (const kim of Object.keys(ilk)) await D.sil2(x[kim].C, x[kim].d[0], ilk[kim]);
     // Geri Yüklenen: kutusuz ikinci satır silinip geri gelir, dökümü aynıdır.
@@ -92,14 +93,14 @@ describe("2.5.8 — Değersiz satırı düştüğü borcu saklar", { concurrency
     await D.geriYukle();
     assert.deepEqual(dokum(D, g.d[0]), [[{ ...a(g.b), minor: 300000 }]]);
     D.gun("2026-12-20");
-    for (const [kim, i, tutar, beklenen] of [["Çıkarılan", 0, 6000, 100000], ["Silinen", 0, 6000, 100000], ["Geriye Kayıt", 1, 5500, 50000], ["Bekçi", 1, 5500, 50000],
+    for (const [kim, i, tutar, beklenen] of [["Çıkarılan", 0, 6000, 100000], ["Silinen", 0, 6000, 100000], ["Geriye Kayıt", 1, 5500, 50000], ["Geriye Borç", 0, 5500, 50000], ["Bekçi", 1, 5500, 50000],
       ["Kutusuz", 0, 8500, 122727], ["Kutulu", 0, 8500, 122727], ["Geri Yüklenen", 0, 8500, 122727], ["Yalnız Kutusuz", 0, 4500, 40909]]) assert.deepEqual(await pay(D, x[kim], i, tutar), [beklenen, ""], kim); // 6.000'in 1.000'i + 2.500 × 500 ÷ 5.500
     // S-258-112 = A: öbür kayıt çıkarılınca kalan da kaydın kendi faturasındandır — Kısmî: 3.500 × 500 ÷ 5.500 = 318,18 (ilk 2.000 kutusuz yazılmıştı, onun payı yok).
     assert.deepEqual(await pay(D, x["Kısmî"], 1, 3500), [31818, ""], "Kısmî");
     await D.degersiz(x["Kısmî"].C, x["Kısmî"].d[1], 3500, "2026-12-20", kutu);
     assert.deepEqual(await D.acik(x["Kısmî"].a, x["Kısmî"].b), [6000, 0], "Kısmî");
-    // Kaydın kendi borçlarının arasına borç girdiyse susma kuralı durur.
-    for (const [kim, i, tutar, neden] of [["Geriye Borç", 0, 5500, EKLENEN]]) {
+    // Tutarı hiçbir faturaya uymayan kaydın borçlarının arasına borç girdiyse susma kuralı durur (11.500 iki faturanın toplamıdır: S-258-120 = A, susmaz).
+    for (const [kim, i, tutar, neden] of [["Geriye Borç, Uymayan", 0, 4000, EKLENEN]]) {
       const [minor, why] = await pay(D, x[kim], i, tutar);
       assert.equal(minor, 0, kim);
       assert.match(why, neden, kim);

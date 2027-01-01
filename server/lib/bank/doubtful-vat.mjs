@@ -74,9 +74,9 @@ export function writeOffPieces({ pieces = [], written = [], minor }) {
 }
 
 /**
- * Şüpheli kayıtların kendi borçları (saf; S-258-112 = A). pieces: carinin bütün açık borçları, sırayla [{ key, invoice, plan, minor }]; records: kayıtlar, sırayla [{ id, minor, debts: bilinen borçları }].
- * Borcu bilinmeyen kayıtta borç ancak tutar onu belli ediyorsa bulunur: öbür kayıtların tutmadığı en eski borçların toplamı ya da tek faturanın (kartın) açığı kuruşu kuruşuna o tutarsa, ya da açık tek borç
- * varsa. Dönüş: Map(kayıt → [{ key, invoice, plan, minor }]); belli olmayan kayıt haritada yoktur.
+ * Şüpheli kayıtların kendi borçları (saf; S-258-112, S-258-120 = A). pieces: carinin bütün açık borçları, sırayla [{ key, invoice, plan, minor }]; records: kayıtlar, sırayla [{ id, minor, debts: bilinen
+ * borçları }]. Borcu bilinmeyen kayıtta borç ancak tutar onu belli ediyorsa bulunur: öbür kayıtların tutmadığı borçlarda tek faturanın (kartın) açığı ya da en eski borçların toplamı kuruşu kuruşuna o
+ * tutarsa (ikisi de tutuyorsa fatura), ya da açık tek borç varsa. Dönüş: Map(kayıt → [{ key, invoice, plan, minor }]); belli olmayan kayıt haritada yoktur.
  */
 export function ownDebts({ pieces = [], records = [] }) {
   const left = pieces.map(piece => piece.minor);
@@ -109,7 +109,8 @@ export function ownDebts({ pieces = [], records = [] }) {
       homes.set(home, [...(homes.get(home) || []), index]);
     }
     const eldest = open.filter((_, place) => sum(open.slice(0, place + 1)) <= minor);
-    const list = eldest.length && sum(eldest) === minor ? eldest : [...homes.values()].find(home => sum(home) === minor) || (homes.size === 1 ? open : null);
+    const single = homes.size === 1 ? open : [...homes.values()].find(home => sum(home) === minor);
+    const list = single || (eldest.length && sum(eldest) === minor ? eldest : null);
     if (list) out.set(id, take(list, minor).debts);
   }
   return out;
@@ -282,7 +283,7 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
     const order = new Map([...past.records, ...records].map(row => [row.id, row]));
     const held = new Map(records.map(row => [row.id, row.remainingMinor]));
     for (const row of past.rows) held.set(row.recordId, (held.get(row.recordId) || 0) + row.minor);
-    return [...order.values()].filter(row => held.has(row.id)).map(row => ({ id: row.id, date: row.date, remainingMinor: held.get(row.id) })).sort((a, b) => (a.date === b.date ? 0 : a.date < b.date ? -1 : 1));
+    return [...order.values()].filter(row => held.has(row.id)).map(row => ({ id: row.id, date: row.date, at: row.at, remainingMinor: held.get(row.id) })).sort((a, b) => (a.date === b.date ? 0 : a.date < b.date ? -1 : 1));
   }
 
   /**
@@ -337,29 +338,37 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
 
   /** Carinin kayıtlarının kendi borçları: saklı olanlar, yoksa bütünü dökümlü Değersiz satırlarınınki, yoksa bugünkü açık borçlardan belli olanlar. records: writeOffVatShare'in kayıtları; Map(kayıt → borçlar). */
   function ownDebtsOf(party, records, rows = rowsOf(party), released = releasedIn(party)) {
-    const stored = new Map([...released, ...recordsIn(party)].map(record => [record.id, record.debts]));
+    const known = new Map([...records, ...released, ...recordsIn(party)].map(record => [record.id, record]));
     const held = new Map(records.map(record => [record.id, record.remainingMinor]));
     for (const { id, closedMinor } of released) held.set(id, (held.get(id) || 0) + closedMinor);
     const all = [...new Map([...records, ...released].map(({ id, date }) => [id, date]))].sort((a, b) => (a[1] === b[1] ? 0 : a[1] < b[1] ? -1 : 1)).map(([id]) => {
-      const record = { id, minor: held.get(id), debts: stored.get(id) || [] };
+      const record = { id, minor: held.get(id), debts: known.get(id).debts || [] };
       const own = rows.filter(row => row.recordId === id);
       return record.debts.length || !own.length || !own.every(row => row.debts.length) || own.reduce((sum, row) => sum + row.minor, 0) < record.minor ? record : { ...record, debts: own.flatMap(row => row.debts) };
     });
     const open = [...holdingsOf(party, EVERY_DEBT).values()].flat();
     const { refs } = sourcesOf(party, open);
-    return ownDebts({ pieces: open.map((debt, index) => ({ key: debt.key, invoice: refs[index].invoice || "", plan: debt.planId, minor: debt.minor })), records: all });
+    const pieces = open.map((debt, index) => ({ key: debt.key, invoice: refs[index].invoice || "", plan: debt.planId, minor: debt.minor }));
+    // Çıkarılmış kayıt borcunu yalnız kendisi listedeyken alınmış kayıtlara karşı tutar; sonra alınan kayıt o borcu alabilir.
+    const views = new Map();
+    const viewOf = id => {
+      const gone = new Set(released.filter(record => record.left <= (known.get(id).at ?? "\uffff")).map(record => record.id));
+      if (!views.has(gone.size)) views.set(gone.size, ownDebts({ pieces, records: all.filter(record => !gone.has(record.id)) }));
+      return views.get(gone.size);
+    };
+    return new Map(all.flatMap(({ id }) => (viewOf(id).has(id) ? [[id, viewOf(id).get(id)]] : [])));
   }
   /**
-   * S-258-112 = A — kayıt alındıktan SONRA carinin başka bir kaydı şüpheliden çıkarıldıysa: of(kayıt) kaydın kendi borçları (önce onları tutar; öyle bir çıkarma yoksa ya da borcu belli değilse boş),
-   * freedAfter(kayıt) o çıkarılanların borçları (tutulamaz), freed borcu belli çıkarılmış kayıtlar. Çıkarılmış kaydı olmayan caride borç sırası hiç kurulmaz.
+   * Kayıtların kendi borçları: of(kayıt) değersiz yazılan tutarın önce düştüğü borçlar (S-258-120 = A; borcu belli değilse boş: sıradaki borçlar). S-258-112 = A: freedAfter(kayıt) kayıt alındıktan SONRA
+   * şüpheliden çıkarılmış öbür kayıtların borçları (tutulamaz), freed borcu belli çıkarılmış kayıtlar.
    */
-  function afterRelease(party, records, rows) {
+  function ownedBy(party, records, rows) {
     const released = releasedIn(party);
     const takenAt = new Map(recordsIn(party).map(record => [record.id, record.at]));
     const later = recordId => released.filter(record => record.left > (takenAt.get(recordId) ?? "\uffff"));
-    const own = records.some(record => later(record.id).length) ? ownDebtsOf(party, records, rows, released) : new Map();
+    const own = ownDebtsOf(party, records, rows, released);
     return {
-      of: recordId => (later(recordId).length && own.get(recordId)) || [],
+      of: recordId => own.get(recordId) || [],
       freedAfter: recordId => later(recordId).flatMap(record => own.get(record.id) || []),
       freed: new Set(released.map(record => record.id).filter(id => own.has(id))),
     };
@@ -414,7 +423,7 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
     const rows = [...past.rows, ...rowsOf(party)];
     const ledger = withPast(records, past);
     const fixed = fixedRecords(ledger, rows, recordId);
-    const own = afterRelease(party, ledger, rows);
+    const own = ownedBy(party, ledger, rows);
     const all = ledger.map(row => (fixed.has(row.id) ? { ...row, remainingMinor: 0 } : { ...row, debts: own.of(row.id) }));
     const holdings = holdingsOf(party, all, [...rows.filter(row => fixed.has(row.recordId)).flatMap(row => row.debts), ...own.freedAfter(recordId)]);
     const debts = holdings.get(recordId) || [];
