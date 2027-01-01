@@ -1,6 +1,7 @@
 // 2.5.1 M2 tur 2 — Değersiz Alacak'tan sonra fatura iptali reddi ve öbür şüpheli kaydın silinmesi reddi EKRANDAN (S-DKM2-2 = A, S-DKM2-3 = C; sunucu kuralı
 // test/supheli-degersiz-iptal-iade-m2t2-251.test.mjs). Sahte saat 15.10.2026 (ders 13); gerçek tıklama + klavye (ders 12); sayılar VERİ TABANINDAN (ders 3).
-//   1 Taban T (Fatura 2.900 · Borç 3.400 · 17.09 bağlı tahsilat 2.876,45 · 17.09 Şüpheliye Al 3.000) + Değersiz 3.000 @17.09 → fatura kartında İptal Et → iptal nedeni (klavye) → İptal Et:
+//   2.5.8 S-258-59 = A (kullanıcı): şüpheliye almadan ÖNCE yazılmış aynı günkü bağlı tahsilat artık şüpheliden düşmez → tahsilat aynı gün Şüpheliye Al'dan SONRA yazılır; elle sayılar aynı.
+//   1 Taban T (Fatura 2.900 · Borç 3.400 · 17.09 Şüpheliye Al 3.000 · 17.09 bağlı tahsilat 2.876,45) + Değersiz 3.000 @17.09 → fatura kartında İptal Et → iptal nedeni (klavye) → İptal Et:
 //     pencere AÇIK kalır, ileti "Fatura iptal edilemez: … 2.476,45 TL alacaklı … en çok 123,55 TL … Ne yapmalı: önce Değersiz Alacak satırını silin (cari kartı → Şüpheli Alacaklar →
 //     Değersiz Alacaklar → Sil)"; fatura "issued", bakiye 423,55 (veri tabanı).
 //   2 S2 1.000 (13.09) + S1 3.000 (15.09) + 01.10 bağsız 1.000 + Değersiz S1 3.000 @20.09 → cari kartında S2'nin × düğmesi → Evet: bildirim "Şüpheli alacak kaydı silinemez: bu kayıt silinirse
@@ -43,8 +44,8 @@ const WHERE = "cari kartı → Şüpheli Alacak → kaydın Değersiz satırınd
 const T = await must("cari T", admin.post(ACC, { name: "M2T2 Ekran İptal Müşterisi", type: "customer", registeredOn: "2026-09-01" }));
 const invT = await must("fatura", admin.post(INV, { scenario: "service_sale", accountId: T.id, issueDate: "2026-09-10", lines: [{ name: "Hizmet", qty: 1, unitPrice: "2900", vatRate: 0 }], payment: { rest: "open" } }));
 await must("borç", admin.post(`${ACC}/${T.id}/entries`, { kind: "debt", amount: "3400", date: "2026-09-12", note: "Borç" }));
-await must("bağlı tahsilat", admin.post(`${ACC}/${T.id}/entries`, { kind: "in", amount: "2876,45", date: "2026-09-17", method: "cash", cashForce: true, similarOk: true, note: "Bağlı", invoiceId: invT.id }));
 const sT = (await must("şüpheliye al", admin.post(`${ACC}/${T.id}/doubtful`, { amount: "3000", date: "2026-09-17", reason: "lawsuit" }))).record.id;
+await must("bağlı tahsilat", admin.post(`${ACC}/${T.id}/entries`, { kind: "in", amount: "2876,45", date: "2026-09-17", method: "cash", cashForce: true, similarOk: true, note: "Bağlı", invoiceId: invT.id }));
 await must("Değersiz 3.000", admin.post(`${ACC}/${T.id}/doubtful/${sT}/write-off`, { amount: "3000", date: "2026-09-17" }));
 
 const F = await must("cari F", admin.post(ACC, { name: "M2T2 Ekran Silme Müşterisi", type: "customer", registeredOn: "2026-09-01" }));
@@ -59,8 +60,8 @@ const baseT = async name => {
   const c = await must(`cari ${name}`, admin.post(ACC, { name, type: "customer", registeredOn: "2026-09-01" }));
   const invoice = await must(`fatura ${name}`, admin.post(INV, { scenario: "service_sale", accountId: c.id, issueDate: "2026-09-10", lines: [{ name: "Hizmet", qty: 1, unitPrice: "2900", vatRate: 0 }], payment: { rest: "open" } }));
   await must(`borç ${name}`, admin.post(`${ACC}/${c.id}/entries`, { kind: "debt", amount: "3400", date: "2026-09-12", note: "Borç" }));
-  await must(`bağlı ${name}`, admin.post(`${ACC}/${c.id}/entries`, { kind: "in", amount: "2876,45", date: "2026-09-17", method: "cash", cashForce: true, similarOk: true, note: "Bağlı", invoiceId: invoice.id }));
   const record = (await must(`şüpheli ${name}`, admin.post(`${ACC}/${c.id}/doubtful`, { amount: "3000", date: "2026-09-17", reason: "lawsuit" }))).record.id;
+  await must(`bağlı ${name}`, admin.post(`${ACC}/${c.id}/entries`, { kind: "in", amount: "2876,45", date: "2026-09-17", method: "cash", cashForce: true, similarOk: true, note: "Bağlı", invoiceId: invoice.id }));
   await must(`Değersiz ${name}`, admin.post(`${ACC}/${c.id}/doubtful/${record}/write-off`, { amount: "3000", date: "2026-09-17" }));
   return { c, invoice };
 };

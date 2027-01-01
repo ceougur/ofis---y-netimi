@@ -1,6 +1,7 @@
 // 2.5.1 M2 — Değersiz Alacak sınırı EKRANDAN (S264 / S269 / S268 / S270 / S-M2-1 = B; karar girdisi docs/devir/2.5.1-DEVAM/m2-kararlar.md; sunucu kuralı
 // test/supheli-degersiz-siniri-m2-251.test.mjs). Sahte saat 15.10.2026 (ders 13); gerçek tıklama + Tab + insan hızında yazım (ders 12); sayılar kayıttan sonra VERİ TABANINDAN.
-//   Taban T: Fatura 2.900 (10.09) + Borç 3.400 (12.09) · 17.09 faturaya bağlı tahsilat 2.876,45 · 17.09 Şüpheliye Al 3.000.
+//   Taban T: Fatura 2.900 (10.09) + Borç 3.400 (12.09) · 17.09 Şüpheliye Al 3.000 · 17.09 faturaya bağlı tahsilat 2.876,45.
+//   2.5.8 S-258-59 = A (kullanıcı): şüpheliye almadan ÖNCE yazılmış aynı günkü bağlı tahsilat artık şüpheliden düşmez → tahsilat aynı gün Şüpheliye Al'dan SONRA yazılır; elle sayılar aynı.
 //   1 Form tarihi BUGÜN gelir (kendiliğinden geriye kurulmaz); ipucu "15.10.2026 tarihiyle en çok ₺123,55 … 17.09.2026 tarihiyle en çok ₺3.000,00"; önerilen 123,55.
 //   2 Tarih klavyeyle 17.09.2026 + Tab → ipucu ve önerilen tutar sunucudan yenilenir (3.000,00).
 //   3 1.000 yazılır (insan hızı) → bildirim "₺1.000,00 · şüphelide kalan ₺0,00 · 17.09.2026 tarihiyle en çok ₺2.000,00 daha"; kayıt "Değersiz Yazıldı" ama düğme DURUR (S269).
@@ -34,8 +35,8 @@ const setup = async (name, { later = false } = {}) => {
   const acc = await must(name, admin.post(ACC, { name, type: "customer", registeredOn: "2026-09-01" }));
   const inv = await must("fatura", admin.post("/api/workspace/invoices", { scenario: "service_sale", accountId: acc.id, issueDate: "2026-09-10", lines: [{ name: "Hizmet", qty: 1, unitPrice: "2900", vatRate: 0 }], payment: { rest: "open" } }));
   await must("borç", admin.post(`${ACC}/${acc.id}/entries`, { kind: "debt", amount: "3400", date: "2026-09-12", note: "Borç" }));
-  await must("bağlı tahsilat", admin.post(`${ACC}/${acc.id}/entries`, { kind: "in", amount: "2876,45", date: "2026-09-17", method: "cash", cashForce: true, similarOk: true, note: "Bağlı", invoiceId: inv.id }));
   await must("şüpheliye al", admin.post(`${ACC}/${acc.id}/doubtful`, { amount: "3000", date: "2026-09-17", reason: "lawsuit" }));
+  await must("bağlı tahsilat", admin.post(`${ACC}/${acc.id}/entries`, { kind: "in", amount: "2876,45", date: "2026-09-17", method: "cash", cashForce: true, similarOk: true, note: "Bağlı", invoiceId: inv.id }));
   if (later) await must("bağsız 1.000", admin.post(`${ACC}/${acc.id}/entries`, { kind: "in", amount: "1000", date: "2026-10-01", method: "cash", cashForce: true, similarOk: true, note: "Bağsız" }));
   return acc;
 };
