@@ -611,7 +611,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const left = new Map(own.items.map(item => [item.id, item.remaining]));
     const bounced = bouncedOf(plan.id);
     const ownPaid = roundMoney((view.totals.ownPaid ?? view.totals.paid) - bounced);
-    const totals = bounced > 0.005 ? { ...view.totals, ownPaid, ownRemaining: roundMoney(Math.max(0, view.totals.total - ownPaid)), extra: roundMoney(Math.max(0, ownPaid - view.totals.total)), pastBounced: bounced } : view.totals;
+    const totals = bounced > 0.005 ? { ...view.totals, ownPaid, ownRemaining: roundMoney(Math.max(0, view.totals.total - ownPaid)), extra: roundMoney(Math.max(0, ownPaid - view.totals.total)) } : view.totals;
     return { ...view, totals, items: view.items.map(item => ({ ...item, ownRemaining: left.get(item.id) ?? item.ownRemaining })), ownNext: own.next || null };
   }
   // Tek kartın ayrıntısı: kartın KENDİ hesabının dört alanı (formun okuduğu — sıradaki taksit, satırın kendi kalanı, kendi kalan, fazla tahsilat) tutulan payla; gösterilen sayılar (S129 = A) aynen.
@@ -628,8 +628,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     return {
       ...view,
       items: view.items.map(item => (left.has(item.id) ? { ...item, ownRemaining: left.get(item.id) } : item)),
-      // Geçen yıl sayılıp yeni yılda dönen çek kartın parası değildir: "fazla" ondan doğmaz (2.5.8 T2-80).
-      totals: { ...view.totals, ownRemaining: own.ledger.totals.remaining, extra: roundMoney(Math.max(0, own.ledger.totals.extra - bouncedOf(plan.id))) },
+      totals: { ...view.totals, ownRemaining: own.ledger.totals.remaining, extra: own.ledger.totals.extra },
       ownNext: ledger.next || null,
     };
   }

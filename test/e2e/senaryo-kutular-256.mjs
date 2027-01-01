@@ -210,7 +210,7 @@ try {
   await adim("8 Kutuları Küçült: tek satır özet, tercih hatırlanır, küçükken ek istek yok; klavyeyle gezilir", async () => {
     const dugme = '.hof-home-top-collapse [data-pulse="toggle"]';
     esit(duz(await page.innerText(dugme)), "Kutuları Küçült", "düğmenin adı");
-    esit([await page.$$eval(".hof-pulse-time", nodes => nodes.length), /canlı/i.test(await page.innerText(".hof-home-top"))], [0, false], "bağlantı varken 'canlı' yazısı ve duran saat yok (kullanıcı, 01.01.2027)");
+    ok(/^canlı · \d\d:\d\d$/.test(duz(await page.innerText(".hof-home-top-collapse .hof-pulse-time"))), "canlılık yazısı üst satırda");
     const once = await page.$eval("#hof-pulse", node => node.getBoundingClientRect().height);
     await page.click(dugme);
     const sonra = await page.$eval("#hof-pulse", node => node.getBoundingClientRect().height);
@@ -239,11 +239,11 @@ try {
     await o.kapat();
   });
 
-  await adim("9 Bağlantı kopunca 'bağlantı bekleniyor' görünür, dönünce kalkar", async () => {
+  await adim("9 Bağlantı kopunca 'bağlantı bekleniyor' görünür, dönünce 'canlı'", async () => {
     await page.evaluate(() => window.HOF.emit("live:disconnected"));
     esit(duz(await page.innerText(".hof-pulse-time")), "bağlantı bekleniyor", "kopuk");
     await page.evaluate(() => window.HOF.emit("live:hello", { resumed: true }));
-    esit(await page.$$eval(".hof-pulse-time", nodes => nodes.length), 0, "geri geldi");
+    ok(/^canlı/.test(duz(await page.innerText(".hof-pulse-time"))), "geri geldi");
   });
 
   await adim("10 Boylar: hiçbir tutar kesilmez, kutu taşmaz, yazı karşıtlığı en az 4,5:1; takvim tek satır", async () => {

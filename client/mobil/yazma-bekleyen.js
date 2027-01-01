@@ -5,7 +5,6 @@
 // kaydı açmaz, ilk sonucu döndürür). Formun açılışından 24 saat geçtiyse telefon YENİDEN GÖNDERMEZ (S7; yaygın ödeme API'lerinde istek kimliği 24 saat):
 // kullanıcıya "Cari hareketlerinden denetleyin" der; gerekiyorsa kayıt yeni formla girilir. Sunucu kapalıyken istek kuyruğa alınmaz, kendiliğinden gönderilmez.
 export const RESEND_HOURS = 24;
-export const BEKLEYEN_ANAHTARI = "destekofis-mobil-bekleyen";
 const HOUR = 3_600_000;
 
 /** Sonucu belirsiz kayıt yeniden gönderilebilir mi? kayit.formAt: formun açıldığı an (ms); simdi: şimdiki an (ms). */
@@ -16,7 +15,7 @@ export function yenidenGonderilebilir(kayit, simdi) {
 }
 
 /** Bekleyen kayıtlar (telefonun yerel deposu; yalnız sonucu belirsiz istekler). Depo verilmezse bellekte tutulur. */
-export function createBekleyenler(storage = null, key = BEKLEYEN_ANAHTARI) {
+export function createBekleyenler(storage = null, key = "destekofis-mobil-bekleyen") {
   let memory = [];
   const read = () => {
     if (!storage) return memory;
