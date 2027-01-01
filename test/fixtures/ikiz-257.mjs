@@ -52,6 +52,9 @@ export const YOLLAR = {
   "iade-sil-geri": { hazir: "iade", hedef: "iade-siler", geri: "geri-yukle" },
   "nakit-iade-sil-geri": { hazir: "nakit-iade", hedef: "nakit-iade-siler", geri: "geri-yukle" },
   "siparis-fatura-sil-geri": { hazir: "siparis-fatura", hedef: "siparis-fatura-siler", geri: "geri-yukle" },
+  // 2.5.8 (S-258-34 = A): silinen tek taksit ve kaldırılan mahsup.
+  "tek-taksit-sil-geri": { hazir: "kart", hedef: "tek-taksit-siler", geri: "geri-yukle" },
+  "mahsup-kaldir-geri": { hazir: "mahsup", hedef: "mahsup-kaldir", geri: "geri-yukle" },
   // 2.5.8 Siparişten fatura: açık hesap ya da "Önce Avansı Düş" ile taksitli; geri alınınca siparişin kalanı da ikiziyle aynıdır (iade kalanı hiç değiştirmez).
   "siparis-fatura-iptal": { hazir: "siparis", hedef: "siparis-fatura", geri: "fatura-iptal" },
   "siparis-fatura-sil": { hazir: "siparis", hedef: "siparis-fatura", geri: "fatura-sil" },
@@ -79,6 +82,7 @@ export function diziUret(R, yol, { iadeli = 0, karisik = 0, arada = 0 } = {}) {
   let hedefVar = false;
   const ekle = a => {
     if (SIPARISTEN.includes(a) && !say("siparis")) ekle("siparis");
+    if (a === "mahsup") for (const b of ["fatura", "alis"]) if (!say(b)) ekle(b);
     k = Math.max(1, k - R.int(0, 6));
     // Belge günü sabit: numara ve tarih sırası bütün dosyada uyuşmalıdır (satış, alış ve satışla aynı seriden numara alan alıştan iade 20, satıştan
     // iade 10 gün önce).
@@ -102,7 +106,10 @@ export function diziUret(R, yol, { iadeli = 0, karisik = 0, arada = 0 } = {}) {
       x.t = Math.max(10, Math.floor((asil.t * R.int(1, 10)) / 100) * 10);
       if (a === "nakit-iade") x.nakit = R.chance(0.6) ? x.t : Math.max(1, Math.floor((x.t * R.int(2, 8)) / 10));
     }
-    if (a.endsWith("-siler")) x.f = R.int(0, say(a.slice(0, -6)) - 1);
+    if (a === "tek-taksit-siler") Object.assign(x, { p: R.int(0, say("kart") - 1), i: R.int(0, 5) });
+    else if (a.endsWith("-siler")) x.f = R.int(0, say(a.slice(0, -6)) - 1);
+    if (a === "mahsup") Object.assign(x, { f: R.int(0, say("fatura") - 1), g: R.int(0, say("alis") - 1) });
+    if (a === "mahsup-kaldir") x.f = R.int(0, say("mahsup") - 1);
     if (a === "iade-iptal-et") x.f = R.int(0, say("iade") - 1);
     if (a === "stok-iade-siler") x.f = R.int(0, say("stok-iade") - 1);
     if (a.startsWith("cek-")) x.c = R.int(0, say("cek") - 1);
@@ -226,6 +233,27 @@ async function taraf({ now, company = "" }) {
     "siparis-taslak-sil": async (o, x) => {
       const { id } = o.belge.filter(b => b.a === "siparis-taslak")[x.f];
       await ok("taslak sil", api.del(w(`invoices/${id}`)));
+      return silinen(id);
+    },
+    // Mahsup: satış ile alış; tutar iki belgenin o anki açığını aşmaz.
+    mahsup: async (o, x, gun) => {
+      const g = o.belge.filter(b => b.a === "alis")[x.g].id;
+      let f = o.belge.filter(b => b.a === "fatura")[x.f].id;
+      let tutar = 0;
+      // Fatura elle kaydedilmiş tahsilatlarla kapanmışsa açığı kalana kadar yeni fatura yazılır.
+      for (let i = 0; i < 8 && !tutar; i += 1) {
+        if (i) f = await belge(o, { ...x, a: "fatura", k: Number(x.k) ? 20 : x.k, t: 150000 }, gun, { kind: "sale" });
+        const { open, invoices } = await ok("mahsup oku", api.get(w(`invoices/${f}/offsets`)));
+        tutar = Math.min(x.t, kurus(open), kurus(invoices.find(item => item.id === g)?.open || 0));
+      }
+      const { offsetId } = await ok("mahsup", api.post(w(`invoices/${f}/offsets`), { counterType: "invoice", counterId: g, amount: tl(tutar), date: gun(Number(x.k) ? Math.min(x.k, 15) : x.k) }));
+      (o.mahsup ||= []).push({ id: offsetId, f });
+    },
+    "mahsup-kaldir": async (o, x) => (await ok("mahsup kaldır", api.del(w(`invoices/${o.mahsup[x.f].f}/offsets/${o.mahsup[x.f].id}`))), silinen(o.mahsup[x.f].id)),
+    "tek-taksit-siler": async (o, x) => {
+      const { items } = await ok("kart oku", api.get(w(`plans/${o.kart[x.p]}`)));
+      const { id } = items[x.i % items.length];
+      await ok("taksit sil", api.del(w(`plans/${o.kart[x.p]}/items/${id}`)));
       return silinen(id);
     },
     "kart-sil": async (o, x) => (await ok("kart sil", api.del(w(`plans/${o.kart[x.p]}?cashForce=1`))), silinen(o.kart[x.p])),
@@ -429,10 +457,12 @@ export async function ikizDevir({ yollar }) {
       const { hazir, hedef, geri } = YOLLAR[yol];
       // Devirden gelen kart ve çek silinmez (devir açılış satırı, 409 devir-row): silinip geri yüklenen kayıt yeni yılda açılır; taksit tahsilatı ve çekin işlemleri devirden gelenle sınanır.
       if (yol.startsWith("siparis") && hazir !== "siparis") await herkes(T => T.yap(T.O[yol], { a: "siparis", t: 30000, k: "2027-01-12" }, gun));
+      // Yeni yılda silinip geri yüklenen iadenin aslı, mahsubun iki faturası.
+      if (geri === "geri-yukle") for (const a of hazir === "mahsup" ? ["fatura", "alis"] : ASIL[hazir] ? [ASIL[hazir]] : []) await herkes(T => T.yap(T.O[yol], { a, t: 40000, k: "2027-01-11", n: 2, ilk: "2027-01-15", pesin: 5000 }, gun));
       const yeni = geri === "geri-yukle" || hazir === "siparis" || Object.values(ASIL).includes(hazir) ? hazir : "";
-      if (yeni) await herkes(T => T.yap(T.O[yol], { a: yeni, t: 20000, k: "2027-01-12", s: 0, avans: true, n: 2, ilk: "2027-01-15", pesin: 5000, vade: "2027-02-15" }, gun));
+      if (yeni) await herkes(T => T.yap(T.O[yol], { a: yeni, t: 20000, k: "2027-01-12", f: 0, g: 0, nakit: 9000, s: 0, avans: true, n: 2, ilk: "2027-01-15", pesin: 5000, vade: "2027-02-15" }, gun));
       const son = liste => A.O[yol][liste].length - 1;
-      const x = { a: hedef, t: 7350, k: "2027-01-12", p: hedef === "kart-sil" ? son("kart") : 0, c: hedef === "cek-sil" ? son("cek") : 0, f: 0, s: 0, avans: true, h: son("tahsilat"), n: 2, ilk: "2027-01-15", pesin: 2000, nakit: 7350, vade: "2027-02-15" };
+      const x = { a: hedef, t: 7350, k: "2027-01-12", p: ["kart-sil", "tek-taksit-siler"].includes(hedef) ? son("kart") : 0, i: 1, c: hedef === "cek-sil" ? son("cek") : 0, f: 0, s: 0, avans: true, h: son("tahsilat"), n: 2, ilk: "2027-01-15", pesin: 2000, nakit: 7350, vade: "2027-02-15" };
       const id = await A.yap(A.O[yol], x, gun);
       await A.geriAl(geri, id, A.O[yol]);
       sonuc.push({ yol, a: await A.oku(A.O[yol], id), b: await B.oku(B.O[yol]) });
