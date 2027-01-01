@@ -36,9 +36,10 @@ Görev listesinde OLMAYAN, aynı karar: `iptal-ters-kayit-255` madde 21, `buyuk-
 - Rastgele ikizin bulduğu, bu işte düzelen: silinmiş kartı geri getiren faturada 500; aynı taksidin ikinci kez yazılması; taksit Silinenler'deyken yazılan iade; silinip dönen taksitten sonra silinen iade; taksit silinmişken silinen tahsilat / borç / fatura. Komşu testin bulduğu: iade silinmişken devir yenilenince iade 2026 dosyasında iptal sayılıyordu; geri yükleme artık nedeniyle reddedilir (yoksa iki yıl ayrışırdı).
 
 ## 6. Denenen / denenmeyen / sınırlar
+(Komşu testlerin çoğu son üç küçük düzeltmeden önceki kopyada koşuldu; düzeltmelerin dokunduğu testler, yeni testler ve ikiz son kodda.)
 DENENEN: "Nasıl bozulur?" listesi (devredilmiş dosya, Devri Yenile oturumu, iki kişi, iki kez, yarıda kesilme, yetkisiz). Yeni testler UTC ve Europe/Istanbul. Komşu 439 test dosyası (bütün `*-258`, mutabakat, güvenilirlik, devir, Silinenler'e dokunanlar). Ekran: `silinenler-258` 128 / 128 (görüntülere bakıldı), `217` 69 / 69, `banka-210b` 90 / 90.
 TABANDA DA KIRMIZI, aynı ileti (dokunulmadı): `toplu-200-258` taban 7, benim 7 ("isOwn is not defined"); `kart-iki-kismen-258` 2 / 2; `kilit4b2-iade-mahsup-252` 1 / 1; `t3hiz-esdegerlik-250` 2 / 2; e2e `izt3-250` 3 / 3 (test "kayıt" arıyor, ekran "borç" yazıyor), e2e `toplu-200-258` 2 / 2.
-Kâhin-cari: KAHIN_SATIRI
+Kâhin-cari (`--mutasyonsuz`, 262 senaryo): taban 475 fark, benim 475 fark; çıktılar satır satır aynı. Kâhinin silinip dönen fatura / taksit / mahsubu kapsayıp kapsamadığı okunmadı; aynılık yalnız "bozulmadı" demektir.
 DENENMEYEN: tam `npm test`, bütün e2e yığını, Windows, 100 binlik ölçüm, kâhin-defter.
 BİLİNEN SINIR:
 - Arada mahsubun yerini başka tahsilat aldıysa mahsup, kartı bu arada yeniden kurulduysa taksit geri yüklenmez; neden yazar.
