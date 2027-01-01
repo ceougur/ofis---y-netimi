@@ -6,10 +6,14 @@
 // DERS 59 — hangi yanlış kod geçerdi? Arşivi okumayan: A 30/0/70, B 15/0/85, C "Açık". Yalnız 01.01'i kesim sayan: B 40 yerine 15 ya da iki kez sayıp 55. Yalnız son arşivi okuyan: ikinci devirde 60 eksik. Kaporayı
 //   devirde unutan: H 2.700. Oturumun faturasını saymayan: 20 yerine 60.
 import assert from "node:assert/strict";
+import { renameSync, rmSync, writeFileSync } from "node:fs";
 import { before, describe, it } from "node:test";
+import { archiveFileOf } from "../server/lib/devir/archives.mjs";
+import { boot } from "./banka-210-ortak.mjs";
 import { bitir, oturum, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
-import { MAYIS, OCAK, SON_GUN, SUBAT, elle, gorunum, kos, once, ozet } from "./fixtures/ikiz-255-ortak.mjs";
-import { islemler } from "./fixtures/para-254-ortak.mjs";
+import { MAYIS, OCAK, SON_GUN, SUBAT, devret, elle, gorunum, kos, once, ozet, sorgu } from "./fixtures/ikiz-255-ortak.mjs";
+import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
+import { dataDirOf, geriAl, liveOf } from "./fixtures/devir-d4c1-ortak.mjs";
 import { duzenleGovdesi } from "./fixtures/siparis-fatura-258.mjs";
 import { TAMAM, siparisIsleri } from "./fixtures/siparis-devir-258.mjs";
 
@@ -158,4 +162,120 @@ describe("Devri Yenile: oturumda sipariş yazılmaz, düzeltilen Aralık faturas
       for (const ad of ["devirsiz", "devirli"]) assert.deepEqual([r[ad].ilk[no], r[ad].sip[no], r[ad].para[no].bakiye / 100], [h.once, h.sip, h.bakiye], ad);
       assert.deepEqual(r.devirli.para[no], r.devirsiz.para[no], "bütün ekran ve raporlar");
     });
+});
+
+/** Devredilecek şirket (002); gün elle ilerletilir. */
+async function ac(ilk) {
+  const s = saat(ilk);
+  const side = await boot({ now: s.now });
+  const { company } = (await side.api.post("/api/companies", { name: "Sipariş Devri" })).data;
+  const p = islemler(side.api, company.id);
+  return { s, side, company, p, i: siparisIsleri(p), api: side.api, kapat: () => side.server.close() };
+}
+const baglar = dosya => JSON.stringify([
+  sorgu(dosya, "SELECT * FROM trade_docs ORDER BY id"), sorgu(dosya, "SELECT * FROM trade_doc_lines ORDER BY id"), sorgu(dosya, "SELECT id, invoice_id, qty, order_line_id FROM invoice_lines WHERE order_line_id <> '' ORDER BY id"),
+]);
+
+describe("Devri Geri Al", () => {
+  it("sipariş, kalan ve fatura bağı devirden önceki hâlinde; devirden sonra girilen sipariş ve teklif sayısıyla söylenir", { timeout: 120_000 }, async () => {
+    const { s, side, company, p, i, api, kapat } = await ac("2026-12-01");
+    try {
+      const C = await p.cari("Geri Ltd");
+      const bir = await i.siparis(C, "2026-12-01", [["Sandalye", 100, 30]]);
+      const iki = await i.siparis(C, "2026-12-02", [["Masa", 10, 200]]);
+      s.gun("2026-12-20");
+      await i.fatura(bir, [60], "2026-12-20");
+      s.gun("2027-01-03");
+      await i.fatura(bir, [5], "2027-01-03");
+      const dosya = liveOf(side, company.id);
+      const [once, kalanlar] = [baglar(dosya), [await i.ozet(bir.id), await i.ozet(iki.id)]];
+      assert.deepEqual(kalanlar, ["Kısmen Faturalandı | 65/0/35", "Açık | 0/0/10"]);
+      s.gun("2027-01-05");
+      await devret(api, company.id);
+      assert.deepEqual([await i.ozet(bir.id), await i.ozet(iki.id)], kalanlar, "devir kalanı değiştirmez");
+      // Devirden sonra: yeni sipariş ve teklif, eski siparişte kapatma ve fatura.
+      s.gun("2027-01-08");
+      const yeni = await i.siparis(C, "2027-01-08", [["Raf", 4, 50]]);
+      await i.teklif(C, "2027-01-08", [["Raf", 4, 50]]);
+      await i.durum(iki.id, "close");
+      await i.fatura(bir, [35], "2027-01-08");
+      const { info, job } = await geriAl(api, { company: company.id, code: company.code });
+      assert.equal(job.state, "done", JSON.stringify(job).slice(0, 600));
+      assert.deepEqual(info.sonrakiKayit.tablolar.find(row => row.tablo === "trade_docs"), { tablo: "trade_docs", ad: "Teklif ve Siparişler", eklenen: 2, degisen: 1, silinen: 0 });
+      assert.equal(baglar(dosya), once, "belgeler, satırlar ve fatura bağları satır satır aynı");
+      assert.deepEqual([await i.ozet(bir.id), await i.ozet(iki.id)], kalanlar);
+      assert.equal((await api.get(p.w(`offers/${yeni.id}`))).status, 404);
+      // Aynı yıl yeniden devredilir: kalan yine doğru.
+      await devret(api, company.id);
+      assert.deepEqual([await i.ozet(bir.id), await i.ozet(iki.id)], kalanlar, "yeniden devir");
+    } finally {
+      await kapat();
+    }
+  });
+});
+
+describe("ikinci devir, arşivin kaybı ve numara", () => {
+  it("iki arşiv birlikte sayılır; biri açılamazsa kalan hesaplanamaz ve fatura durur, dosya dönünce kendiliğinden düzelir; numara her yıl 1'den; rapor sayıyı yazar", { timeout: 180_000 }, async () => {
+    const { s, side, company, p, i, api, kapat } = await ac("2026-12-01");
+    try {
+      const C = await p.cari("İki Yıl Ltd");
+      const bir = await i.siparis(C, "2026-12-01", [["Sandalye", 100, 30], ["Masa", 7, 200]]);
+      const kapali = await i.siparis(C, "2026-12-02", [["Raf", 10, 50]]);
+      const silinen = await i.siparis(C, "2026-12-03", [["Dolap", 1, 50]]);
+      await i.teklif(C, "2026-12-03", [["Dolap", 1, 50]]);
+      assert.deepEqual([bir, kapali, silinen].map(x => x.number), ["SIP2026000001", "SIP2026000002", "SIP2026000003"]);
+      await p.ok("sil", api.del(p.w(`offers/${silinen.id}`)));
+      s.gun("2026-12-20");
+      await i.fatura(bir, [20, 3], "2026-12-20");
+      await i.fatura(kapali, [4], "2026-12-20");
+      s.gun("2027-01-05");
+      const rapor = async () => (await p.ok("Devir Raporu", api.get(`/api/admin/devir/rapor?company=${company.id}&year=${s.now().getFullYear() - 1}`)));
+      await devret(api, company.id);
+      const gecen = r => (r.rapor || r).rows.filter(row => row[1] === "Yeni Yıla Geçen Teklif ve Sipariş").map(row => row[2]);
+      assert.deepEqual(gecen(await rapor()), ["1 teklif, 2 sipariş — kendi numarasıyla arşivde de yeni yılda da durur"]);
+      // Yeni yılın numarası 1'den; geçen yıla tarih atılan belge geçen yılın sırasını sürdürür, silinen numara yeniden verilmez.
+      const ocak = await i.siparis(C, "2027-01-05", [["Sehpa", 8, 25]]);
+      const teklif = await i.teklif(C, "2027-01-05", [["Sehpa", 8, 25]]);
+      const gecikme = await i.siparis(C, "2026-12-30", [["Sehpa", 1, 25]]);
+      assert.deepEqual([ocak.number, teklif.number, gecikme.number, (await i.oku(bir.id)).number], ["SIP2027000001", "TKF2027000001", "SIP2026000004", "SIP2026000001"]);
+      await i.durum(kapali.id, "close");
+      s.gun("2027-06-15");
+      await i.fatura(bir, [30, 0], "2027-06-15");
+      await i.fatura(ocak, [8], "2027-06-15");
+      s.gun("2028-01-05");
+      await devret(api, company.id, "2027-12-31");
+      assert.deepEqual(gecen(await rapor()), ["2 teklif, 4 sipariş — kendi numarasıyla arşivde de yeni yılda da durur"]);
+      s.gun("2028-01-10");
+      await i.fatura(bir, [10, 1], "2028-01-10");
+      const beklenen = { bir: "Kısmen Faturalandı | 60/0/40 · 4/0/3", kapali: "Kapatıldı | 4/0/6", ocak: "Tamamlandı | 8/0/0" };
+      const goruntu = async () => ({ bir: await i.ozet(bir.id), kapali: await i.ozet(kapali.id), ocak: await i.ozet(ocak.id) });
+      assert.deepEqual(await goruntu(), beklenen);
+      assert.deepEqual([(await i.siparis(C, "2028-01-10", [["Sehpa", 1, 25]])).number, (await i.teklif(C, "2028-01-10", [["Sehpa", 1, 25]])).number], ["SIP2028000001", "TKF2028000001"]);
+      assert.deepEqual((await i.oku(bir.id)).invoices.map(row => row.archivedYear), ["2026", "2027", ""], "faturaları yılıyla listelenir");
+      await reddi("41 yazılamaz", i.faturaDene(bir, [41, 0], "2028-01-10", { force: true }), 409, "order-exceeds", /kalan 40 Adet, siz 41 yazdınız/);
+      // Arşivin biri yok ya da bozuk.
+      for (const yil of ["2026", "2027"]) {
+        const dosya = archiveFileOf(dataDirOf(side, company.id), yil);
+        for (const hal of ["yok", "bozuk"]) {
+          renameSync(dosya, `${dosya}.saklanan`);
+          if (hal === "bozuk") writeFileSync(dosya, "bu bir veri dosyası değil ".repeat(400));
+          const neden = new RegExp(`${yil} arşivi açılamadı \\(dosya bulunamadı ya da bozuk\\); o yıl kesilen faturalar sayılamıyor\\. Yönetici Yönetim › Yedekler › Devir Yedekleri'nden ${yil} arşivini geri yüklemeli\\.`);
+          assert.equal(await i.ozet(bir.id), "Kalan Hesaplanamıyor | null/0/null · null/0/null", `${yil} ${hal}`);
+          assert.match((await i.oku(bir.id)).remainingError, neden);
+          await reddi(`${yil} ${hal}: fatura`, i.faturaDene(bir, [1, 0], "2028-01-10"), 409, "order-remaining-unknown", neden);
+          assert.equal(await i.listede(bir.id), "Kalan Hesaplanamıyor");
+          const siparissiz = await p.fatura(C, "2028-01-10", 1, { rest: "open" });
+          await p.iptal(siparissiz.id);
+          if (hal === "bozuk") rmSync(dosya);
+          renameSync(`${dosya}.saklanan`, dosya);
+          assert.deepEqual(await goruntu(), beklenen, `${yil} ${hal}: dosya dönünce`);
+        }
+      }
+      await i.fatura(bir, [40, 3], "2028-01-10");
+      assert.equal(await i.ozet(bir.id), "Tamamlandı | 100/0/0 · 7/0/0");
+      await p.mutabakat("ikinci devirden sonra");
+    } finally {
+      await kapat();
+    }
+  });
 });
