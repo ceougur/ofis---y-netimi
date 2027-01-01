@@ -1,15 +1,15 @@
 // 2.5.8 (S-258-14, S-258-37) — GERİ ALINAN İŞLEM HİÇ YAPILMAMIŞ GİBİ, taksit kartında: rastgele dizide Borç Yaz silinip geri yüklenir, stoktan iade / iade faturası yazılıp silinir; araya kalıcı işlemler
-// girer. İkiz caride o çiftler hiç yoktur. Karşılaştırılan: dört günün Gecikmiş'i, bakiye, her kartın Toplam / Kalan'ı ve her taksitin tutarı ile kalanı. Yalnız programın kendi API'si; tohumlu.
+// girer. İkiz caride o çiftler hiç yoktur. "artis" (S-258-113): karttaki borç sonradan büyür, kimi zaman eski tutarına döner; ikizinde artış, aynı vadeyle o gün yazılmış ayrı bir borçtur (borçtan önce kapansın diye vadesi bir gün erken). Karşılaştırılan: dört günün Gecikmiş'i, bakiye, her kartın Toplam / Kalan'ı ve her taksitin tutarı ile kalanı. Yalnız programın kendi API'si; tohumlu.
 import { boot } from "../banka-210-ortak.mjs";
 import { rng } from "../mutabakat/motor.mjs";
 import { createLogger } from "../../server/lib/logger.mjs";
 import { islemler, saat } from "./para-254-ortak.mjs";
 
-const KAPSAM = { borc: ["borc"], "borc-stok": ["borc", "stokiade"], hepsi: ["borc", "borc", "stokiade", "iade"] };
+const KAPSAM = { artis: ["artis"], borc: ["borc"], "borc-stok": ["borc", "stokiade"], hepsi: ["borc", "borc", "stokiade", "iade"] };
 const ILK = [2026, 8, 1];
 const gun = n => new Date(Date.UTC(...ILK) + n * 86_400_000).toISOString().slice(0, 10);
 
-/** Bir müşterinin dizisi. Tutarlar 10'un katı; k: kaçıncı gün; cift: ikizde olmayan adım; h: hedef adımın numarası. */
+/** Bir müşterinin dizisi. Tutarlar 10'un katı; k: kaçıncı gün; cift: ikizde olmayan adım (yerine varsa ikizde o yapılır); h: hedef adımın numarası. */
 function diziUret(R, kapsam) {
   const pick = liste => liste[R.int(0, liste.length - 1)];
   const adim = [];
@@ -50,6 +50,12 @@ function diziUret(R, kapsam) {
     if (yazilan < cift && (!acik.length || R.chance(0.6))) {
       const tur = pick(KAPSAM[kapsam]);
       yazilan += 1;
+      if (tur === "artis") {
+        const h = pick(borclar);
+        const x = ekle({ a: "artir", h: h.no, t: R.int(1, 40) * 10, cift: true, yerine: "ayri" });
+        if (R.chance(0.5)) acik.push(x);
+        continue;
+      }
       const aday = borclar.filter(x => x.a === (tur === "iade" ? "fatura" : "borc") && !silinmis.has(x.no));
       if (tur !== "stokiade" && !aday.length) continue;
       const h = tur === "stokiade" ? null : pick(aday);
@@ -60,11 +66,13 @@ function diziUret(R, kapsam) {
     } else {
       const [x] = acik.splice(R.int(0, acik.length - 1), 1);
       if (x.a === "borcsil") silinmis.delete(x.h);
-      ekle({ a: { borcsil: "geriyukle", iade: "iadeiptal", stokiade: "stoksil" }[x.a], h: x.a === "borcsil" ? x.h : x.no, cift: true });
+      if (x.a === "artir") ekle({ a: "azalt", h: x.h, t: x.t, o: x.no, cift: true, yerine: "ayrisil" });
+      else ekle({ a: { borcsil: "geriyukle", iade: "iadeiptal", stokiade: "stoksil" }[x.a], h: x.a === "borcsil" ? x.h : x.no, cift: true });
     }
     if (R.chance(0.4)) ekle({ a: pick(["in", "karttan", "alacak", "alis", "stokiade", "stokiade", "iade"]), t: R.int(1, 20) * 10, i: R.int(0, kartSay - 1), r: R.int(0, 9) });
   }
-  return adim;
+  // Büyüyen faturaya iade ikizinde başka borca düşer: karşılaştırılmaz.
+  return kapsam === "artis" ? adim.filter(x => x.a !== "iade") : adim;
 }
 const yaz = x => `${x.no}@${x.k}:${x.a}${x.t ? ` ${x.t}` : ""}${x.v ? ` v${x.v}` : ""}${x.taksitler ? ` [${x.taksitler.map(z => z.join(":")).join(" ")}]` : ""}${x.h !== undefined ? ` ←${x.h}` : ""}${x.a === "karttan" ? ` kart ${x.i + 1}` : ""}`;
 
@@ -82,7 +90,7 @@ export async function geriAlmaIkizi({ tohum, adet, kapsam = "hepsi" }) {
     const cariler = [];
     for (let n = 0; n < adet; n++) {
       const adim = diziUret(R, kapsam);
-      for (const kim of ["A", "B"]) cariler.push({ n, adim: kim === "A" ? adim : adim.filter(x => !x.cift), C: await p.cari(`Cari ${n} ${kim}`), id: {}, kart: [], fatura: [], ret: [], gecikmis: [] });
+      for (const kim of ["A", "B"]) cariler.push({ n, adim: kim === "A" ? adim : adim.filter(x => !x.cift || x.yerine).map(x => (x.yerine ? { ...x, a: x.yerine } : x)), borc: new Map(adim.map(x => [x.no, { ...x }])), C: await p.cari(`Cari ${n} ${kim}`), id: {}, kart: [], fatura: [], ret: [], gecikmis: [] });
     }
     const bos = { cash: [], cheques: [], endorse: [], rest: "open" };
     const satir = (t, ek = {}) => ({ name: "Hizmet", qty: t / 10, unitPrice: 10, discountRate: 0, vatRate: 0, ...ek });
@@ -95,7 +103,20 @@ export async function geriAlmaIkizi({ tohum, adet, kapsam = "hepsi" }) {
         return null;
       };
       const hareket = async (kind, ek = {}) => (await dene(api.post(w(`accounts/${o.C}/entries`), { kind, amount: String(x.t), date, note: kind, method: "cash", similarOk: true, cashForce: true, ...ek })))?.entryId;
+      const tutarla = async fark => {
+        const h = o.borc.get(x.h);
+        const t = h.t + fark;
+        const d = h.a === "fatura" ? await ok("fatura", api.get(w(`invoices/${o.id[x.h].id}`))) : null;
+        const oldu = d
+          ? await dene(api.post(w(`invoices/${d.id}/edit`), { kind: d.kind, accountId: o.C, number: d.number, issueDate: d.issueDate, updatedAt: d.updatedAt, lines: [satir(t)], payment: { ...bos, dueDate: d.dueDate }, force: true, cashForce: true }))
+          : await dene(api.put(w(`accounts/${o.C}/entries/${o.id[x.h]}`), { kind: "debt", amount: String(t), date: gun(h.k), dueDate: gun(h.v), similarOk: true, cashForce: true }));
+        if (oldu) h.t = t;
+      };
       const islem = {
+        artir: () => tutarla(x.t),
+        azalt: () => tutarla(-x.t),
+        ayri: async () => (await dene(api.post(w(`accounts/${o.C}/entries`), { kind: "debt", amount: String(x.t), date: gun(o.borc.get(x.h).k), dueDate: gun(o.borc.get(x.h).v - ([60, 100, 140].includes(o.borc.get(x.h).v) ? 0 : 1)), note: "artış", similarOk: true })))?.entryId,
+        ayrisil: () => dene(api.del(w(`accounts/${o.C}/entries/${o.id[x.o]}?cashForce=1`))),
         borc: () => hareket("debt", { dueDate: gun(x.v) }),
         in: () => hareket("in"),
         alacak: () => hareket("credit"),

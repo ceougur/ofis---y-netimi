@@ -52,7 +52,7 @@
 // para karşı tarafın AÇIK iadelerini ve kendi tarafının yükümlülüklerini TEK sırada, en eskiden kapatır (K-b; önceden açık iade yalnız artan parayla).
 // Kural cari türüne bakmaz (K-f). Cari bakiye, Kasa ve yevmiye değişmez.
 import { roundMoney } from "./money.mjs";
-import { chooseCover, debtIdOf, s2, withEditCuts } from "./cover-scope.mjs";
+import { chooseCover, debtIdOf, grownPart, s2, withEditCuts } from "./cover-scope.mjs";
 
 const cents = value => Math.round((Number(value) || 0) * 100);
 const RECEIVABLE = new Set(["sale", "smm"]);
@@ -312,7 +312,7 @@ function settleLedgerOnce({ lines, invoices, links = new Map(), chequeEvents = n
   // (artanı genel sıraya düşer); kapsanan kısım en eski borç sırasında atlanır; karttan sonra doğan borç kapsanmaz.
   const coverPlans = lines
     .filter(line => line.origin === "plan" && line.kind === "plan" && line.covers && line.planId && !planOwner.has(line.planId) && cents(line.coverTotal) > 0)
-    .map(line => ({ planId: line.planId, at: String(line.at || line.date || ""), total: cents(line.coverTotal), sale: line.coverSale || "", debt: line.coverDebt, gross: cents(line.coverGross ?? line.coverTotal), source: line.coverSource || "" }))
+    .map(line => ({ planId: line.planId, at: String(line.at || line.date || ""), total: cents(line.coverTotal), sale: line.coverSale || "", debt: line.coverDebt, base: line.coverBase || null, gross: cents(line.coverGross ?? line.coverTotal), source: line.coverSource || "" }))
     .sort((a, b) => a.at.localeCompare(b.at));
   const coverIds = new Set(coverPlans.map(plan => plan.planId));
   // Borcun doğduğu an: fatura için kaydedildiği an (düzenleme ve taslak süresi değiştirmez), öbürleri için satırın kaydı.
@@ -669,7 +669,10 @@ function settleLedgerOnce({ lines, invoices, links = new Map(), chequeEvents = n
     // 2.4.6: iadeye bağlı ve bağsız geri ödeme kapsamda da aynı kuralla bölünür (kartın açıldığı ana kadarki satırlarla; geri ödeme borç değildir, kapsanmaz).
     // 2.5.0 İzleyen tur 2 (§20.2): hangi borcun karta girdiği Tek Yükümlülük Kuyruğu'yla AYNI seçimle (lib/cover-scope.mjs chooseCover — S110 / S120; açık borç kart tutarını aşmıyorsa
     // bütün açık borç s2 sırasıyla). Önceden en YENİ borçtan (newestFirst) — kuyruk başka kalemi seçiyordu.
-    const { chosen, candidates, sure } = coverChoice(plan, passes(known, knownOffsets, coverage, false).receivable.obligations, known);
+    const opened = passes(known, knownOffsets, coverage, false).receivable.obligations;
+    // S-258-113 = A: karttan sonra büyüyen borcun artan kısmı kartın değildir (kuyrukla aynı; bu kalemler yalnız bu kartın ölçüsüdür).
+    if (plan.base) for (const item of opened) if (!item.planned && item.free > 0) item.free -= grownPart(plan.base, coverGet.id(item), coverGet.amount(item), item.free);
+    const { chosen, candidates, sure } = coverChoice(plan, opened, known);
     const taken = item => parts.get(item.lineId) || 0;
     for (const reserved of [item => wholeHeld.get(item.lineId) || 0, () => 0]) for (const item of chosen) {
       const take = Math.min(item.free - taken(item) - reserved(item), rest);

@@ -24,6 +24,16 @@ export const s2 = (a, b) =>
   : (a.sub || 0) - (b.sub || 0);
 
 /**
+ * 2.5.8 (S-258-113 = A): borcun, kart açıldıktan sonra BÜYÜMÜŞ kısmı (kuruş). O kısım kartın değildir, borcun kendi vadesiyle ayrı durur; iki hesap kapsamı kurarken onu kenara koyar. İki farkın küçüğü
+ * alınır: artışla birlikte yazılan ödeme artışı kapatır; karttan önceki ödemenin silinmesi artış değildir.
+ * @param {Record<string, [number, number]> | null | undefined} base  kart açılırken carinin borçlarının tutarı ve açığı (kartın açılış izinde; routes/plans.mjs nameCoverDebts)
+ */
+export function grownPart(base, id, amount, left) {
+  const was = base?.[id];
+  return was ? Math.max(0, Math.min(amount - was[0], left - was[1])) : 0;
+}
+
+/**
  * Satışla açılan kartın KENDİ satışı (S110 "stoktan satışta o satışı"; Ç5-B kapanış düzeltmesi ORTA-1 + S133 = C).
  * @param {{ at: string, sale: string, gross: number }} card  kartın kayıt anı, açılış izindeki satış (stok hareketi kimliği), açıldığı andaki tutarı (kuruş)
  * @param {Array<object>} items  carinin bütün borç / alacak kalemleri (kapanmışlar dahil)

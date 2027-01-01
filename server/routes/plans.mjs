@@ -2804,7 +2804,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     }
     return out;
   }
-  const { returnCuts, saleSources, coverDebts, ledgerPlansByAccount } = createAccountLines({ store });
+  const { returnCuts, saleSources, coverDebts, coverTraces, ledgerPlansByAccount } = createAccountLines({ store });
   function forAccount(accountId, user) {
     if (!accountId) return [];
     const cutsOf = returnCuts();
@@ -2814,14 +2814,14 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const rows = store.all(`${PLAN_SQL} WHERE p.deleted_at IS NULL AND p.account_id = ? ORDER BY (p.status = 'active') DESC, p.created_at`, accountId).filter(plan => writtenBy(store, plan.createdAt));
     const covering = rows.filter(plan => plan.coversBalance && !imported.has(plan.id)).map(plan => plan.id);
     const sales = saleSources(covering);
-    const debts = coverDebts(covering);
+    const traces = coverTraces(covering);
     // 2.5.2 D4a TUR 13 — O1 (S-DKA611-1 = A): Ana Defter'in eski kural kararı (lib/ledger-opening.mjs oldRulePinnedPlans) — cari defteri (lib/accounts.mjs excelPaid) aynı kartı aynı yerde tutar.
     // 2.5.2 G1 (S-DKA611-1 = A, BM-G1-0): cari tarafı frozenInside verir — 'ikisi de içeride' kart da (donmuş defterde maddesi varsa) eski yerinde (lib/account-lines.mjs ile AYNI karar).
     const pinned = imported.size ? oldRulePinnedPlans(store, { ids: rows.filter(plan => imported.has(plan.id) && !plan.coversBalance).map(plan => plan.id), frozenInside: true }) : new Set();
     return rows.map(plan => {
       const shaped = shape(plan, user);
       const seqOf = new Map(shaped.items.map(item => [item.id, item.seq]));
-      return { ...shaped, itemCount: shaped.items.length, returnCuts: cutsOf.get(plan.id) || 0, importId: imported.has(plan.id) ? "import" : "", saleMoveId: sales.get(plan.id) || "", ...(debts.has(plan.id) ? { coverDebt: debts.get(plan.id) } : {}), entries: shaped.entries.map(entry => ({ ...entry, itemSeq: entry.itemId ? seqOf.get(entry.itemId) || null : null })), ...(pinned.has(plan.id) ? { pinnedOld: 1 } : {}), ...(devirShares.has(plan.id) ? { devirOpenMinor: devirShares.get(plan.id) } : {}) };
+      return { ...shaped, itemCount: shaped.items.length, returnCuts: cutsOf.get(plan.id) || 0, importId: imported.has(plan.id) ? "import" : "", saleMoveId: sales.get(plan.id) || "", ...traces.get(plan.id), entries: shaped.entries.map(entry => ({ ...entry, itemSeq: entry.itemId ? seqOf.get(entry.itemId) || null : null })), ...(pinned.has(plan.id) ? { pinnedOld: 1 } : {}), ...(devirShares.has(plan.id) ? { devirOpenMinor: devirShares.get(plan.id) } : {}) };
     });
   }
   // 2.5.8: kartın BORCU — açılırken bütün açığı karta giren tek borç — bir kez bulunup kartın açılış izine yazılır (`coverDebt`; satışla açılan kartın saleMoveId'si gibi). Kapsam seçimi
@@ -2841,7 +2841,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const write = () => {
       for (const { seq, cover } of found) {
         const debt = cover.sole && !(cover.sole.outside > 0.005) ? debtIdOf(cover.sole.key) : "";
-        store.run(`UPDATE audit_events SET payload_json = json_set(payload_json, '$.coverDebt', ?${cover.near ? ", '$.coverSame', 1" : ""}) WHERE rowid = ?`, debt, seq);
+        const base = (!debt || cover.near) && cover.base ? [JSON.stringify(cover.base)] : [];
+        store.run(`UPDATE audit_events SET payload_json = json_set(payload_json, '$.coverDebt', ?${cover.near ? ", '$.coverSame', 1" : ""}${base.length ? ", '$.coverBase', json(?)" : ""}) WHERE rowid = ?`, debt, ...base, seq);
       }
     };
     if (store.inTransaction) write();

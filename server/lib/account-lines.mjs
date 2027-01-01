@@ -120,20 +120,22 @@ export function createAccountLines({ store }) {
   }
   // 2.5.8: kartın borcu (hangi borç taksitlendirildi) — açılış izindeki `coverDebt` (routes/plans.mjs nameCoverDebts). Kart kimliği → borcun kimliği; açılırken tek borcu bulunmayan kartta
   // boş; daha aranmamış kart ve borcu tutar eşitliğiyle aranmaya devam eden kart (`coverSame`) haritada YOK. Yazılana kadar bellekte tutulmaz.
-  const coverDebtCache = new Map();
-  function coverDebts(planIds) {
-    const missing = planIds.filter(id => !coverDebtCache.has(id));
+  // coverBase (S-258-113 = A): birden çok borcu taşıyan kart açılırken carinin borçlarının tutarı ve açığı. coverTraces ikisini kart satırının alanları olarak verir.
+  const coverTraceCache = new Map();
+  function coverTraces(planIds) {
+    const missing = planIds.filter(id => !coverTraceCache.has(id));
     const found = new Map();
     if (missing.length) {
       for (const row of store.all("SELECT entity_id AS planId, payload_json AS payload FROM audit_events WHERE type = 'plan.created' AND entity_id IN (SELECT value FROM json_each(?))", JSON.stringify(missing))) {
         const created = parsePayload(row.payload);
         if (!Object.hasOwn(created, "coverDebt")) continue;
-        found.set(row.planId, created.coverSame ? undefined : String(created.coverDebt || ""));
-        if (!store.inTransaction) coverDebtCache.set(row.planId, found.get(row.planId));
+        found.set(row.planId, { ...(created.coverSame ? {} : { coverDebt: String(created.coverDebt || "") }), ...(created.coverBase ? { coverBase: created.coverBase } : {}) });
+        if (!store.inTransaction) coverTraceCache.set(row.planId, found.get(row.planId));
       }
     }
-    return new Map(planIds.map(id => [id, coverDebtCache.has(id) ? coverDebtCache.get(id) : found.get(id)]).filter(([, debt]) => debt !== undefined));
+    return new Map(planIds.map(id => [id, coverTraceCache.get(id) || found.get(id)]).filter(([, trace]) => trace));
   }
+  const coverDebts = planIds => new Map([...coverTraces(planIds)].filter(([, trace]) => trace.coverDebt !== undefined).map(([id, trace]) => [id, trace.coverDebt]));
   // Mizan (v2.0.7): tüm carilerin kartları, hareketleriyle; carinin defteri (accountLedger) Cari kartıyla aynı girdiyi alır. closeRule (2.5.0 Ç7b tur 3b): kapatma kuralı (lib/accounts.mjs waivedOf).
   function ledgerPlansByAccount() {
     const out = new Map();
@@ -160,12 +162,12 @@ export function createAccountLines({ store }) {
     const pinned = oldRulePinnedPlans(store, { ids: plans.filter(plan => plan.importId && !plan.coversBalance).map(plan => plan.id), frozenInside: true });
     const covering = plans.filter(plan => plan.coversBalance && !plan.importId).map(plan => plan.id);
     const sales = saleSources(covering);
-    const debts = coverDebts(covering);
+    const traces = coverTraces(covering);
     for (const plan of plans) {
       const own = entries.get(plan.id) || [];
       const paid = roundMoney(own.reduce((sum, entry) => sum + (entry.kind === "in" ? Number(entry.amount) || 0 : -(Number(entry.amount) || 0)), 0));
       if (!out.has(plan.accountId)) out.set(plan.accountId, []);
-      out.get(plan.accountId).push({ ...plan, itemCount: counts.get(plan.id) || 0, planned: roundMoney(planned.get(plan.id) || 0), returnCuts: cutsOf.get(plan.id) || 0, saleMoveId: sales.get(plan.id) || "", ...(debts.has(plan.id) ? { coverDebt: debts.get(plan.id) } : {}), totals: { paid }, entries: own, ...(pinned.has(plan.id) ? { pinnedOld: 1 } : {}) });
+      out.get(plan.accountId).push({ ...plan, itemCount: counts.get(plan.id) || 0, planned: roundMoney(planned.get(plan.id) || 0), returnCuts: cutsOf.get(plan.id) || 0, saleMoveId: sales.get(plan.id) || "", ...traces.get(plan.id), totals: { paid }, entries: own, ...(pinned.has(plan.id) ? { pinnedOld: 1 } : {}) });
     }
     return out;
   }
@@ -198,14 +200,14 @@ export function createAccountLines({ store }) {
     const pinned = oldRulePinnedPlans(store, { ids: plans.filter(plan => plan.importId && !plan.coversBalance).map(plan => plan.id), frozenInside: true });
     const covering = plans.filter(plan => plan.coversBalance && !plan.importId).map(plan => plan.id);
     const sales = saleSources(covering);
-    const debts = coverDebts(covering);
+    const traces = coverTraces(covering);
     for (const plan of plans) {
       const own = entries.get(plan.id) || [];
       const paid = roundMoney(own.reduce((sum, entry) => sum + (entry.kind === "in" ? Number(entry.amount) || 0 : -(Number(entry.amount) || 0)), 0));
       if (!out.has(plan.accountId)) out.set(plan.accountId, []);
-      out.get(plan.accountId).push({ ...plan, itemCount: counts.get(plan.id) || 0, planned: roundMoney(planned.get(plan.id) || 0), returnCuts: cutsOf.get(plan.id) || 0, saleMoveId: sales.get(plan.id) || "", ...(debts.has(plan.id) ? { coverDebt: debts.get(plan.id) } : {}), totals: { paid }, entries: own, ...(pinned.has(plan.id) ? { pinnedOld: 1 } : {}) });
+      out.get(plan.accountId).push({ ...plan, itemCount: counts.get(plan.id) || 0, planned: roundMoney(planned.get(plan.id) || 0), returnCuts: cutsOf.get(plan.id) || 0, saleMoveId: sales.get(plan.id) || "", ...traces.get(plan.id), totals: { paid }, entries: own, ...(pinned.has(plan.id) ? { pinnedOld: 1 } : {}) });
     }
     return out;
   }
-  return { entriesOf, entriesByAccount, ledgerLinesOf, returnCuts, scanReturnCuts, saleSources, coverDebts, ledgerPlansByAccount, ledgerPlansOf };
+  return { entriesOf, entriesByAccount, ledgerLinesOf, returnCuts, scanReturnCuts, saleSources, coverDebts, coverTraces, ledgerPlansByAccount, ledgerPlansOf };
 }
