@@ -1,7 +1,8 @@
 // 2.5.8 (S-258-81 = A) — eski faturası açık müşteriye yeni iş için açılan Mevcut Borç kartı: tutarı açık borçlardan yalnız birine eşitse kart o borcun kartıdır (fatura da, Borç Yaz da), eski fatura
 // kendi vadesiyle durur. Tutar hiçbirine eşit değilse S123 = C sürer. Devredilmemiş dosya ile devredilmiş ikizi; beklenen sayılar ELLE (sorunun örneğinden).
 // Kartın borcu açılırken bir kez bulunup kartın açılış izine yazılır: fatura sonradan büyüse, karttan önceki ödeme silinse, kartın Toplam'ı inse de kart o borcun kartıdır ("sonradan" hücreleri).
-// DERS 59: kartı en eski borçtan dolduran kod ilk hücrede Ekim'i 0, iade hücrelerinde kartın tutarını 500 verir; kartın yalnız bölünmüş kısmına eşit faturayı seçen kod "bölünmüş kısmı" hücresinde Ekim'i 300 verir.
+// Açılırken tek borcu bulunmayan kart ("borcu belli değil" hücreleri) içine aldığı borçlarla kalır: sonradan değişen bir faturanın tutarı karta eşit düşse de o faturanın kartı olmaz.
+// DERS 59: eşitliği sonradan da arayan kod "borcu belli değil" hücrelerinde Ekim'i 100 / 700 / 700 verir, hiç aramayan kod "belirsiz karttan sonra" hücresinde 0. Kartı en eski borçtan dolduran kod ilk hücrede Ekim'i 0, iade hücrelerinde kartın tutarını 500 verir; kartın yalnız bölünmüş kısmına eşit faturayı seçen kod "bölünmüş kısmı" hücresinde Ekim'i 300 verir.
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
 import { DEVIR_GUNU, MAYIS, OCAK, SUBAT, dagit, elle, faturaya, g, iade, karttan, kos, parcaliFatura, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
@@ -65,6 +66,11 @@ const H = {
   "sonradan: taksitsiz açılan kart dağıtılır, fatura 700 olur": { adim: [eski, yeni, kart("11.09", 600, []), dagit("12.09", 0, 2, "01.11"), buyut("20.09", 1, 700)], bekle: [[100, 500, 800, 800, 800], 800, [600, 0, 600]] },
   "sonradan: Toplu Taksit'in kartı, eskinin ödemesi silinir, yenisi 700 olur": { adim: [eski, yeni, bagliOdeme("10.09", 0, 100), topluTaksit("11.09", 2, "01.11", 3), odemeSil("20.09"), buyut("21.09", 1, 700)], bekle: [[100, 500, 500, 800, 800], 800, [600, 0, 600]] },
   "yeni yılda: devreden 700'lük faturaya alınan 100 silinir": { adim: [eski, parcaliFatura("10.09", 700, "01.03"), bagliOdeme("08.01", 1, 100), kart("10.01", 600, [["01.03", 300], ["01.04", 300]]), odemeSil("12.01")], bekle: [[100, 100, 100, 100, 800], 800, [600, 0, 600]] },
+  "borcu belli değil: kart iki borcu birden almış, yenisi 700 olur": { adim: [eski, yeni, kart("11.09", 700, [["01.11", 350], ["01.02", 350]]), buyut("20.09", 1, 700)], bekle: [[0, 450, 450, 800, 800], 800, [700, 0, 700]] },
+  "borcu belli değil: eşit iki fatura, eskisi 700 olur": { adim: [parcaliFatura("01.09", 600, "02.10"), yeni, kart("11.09", 600, IKI), buyut("20.09", 0, 700)], bekle: [[100, 1000, 1000, 1300, 1300], 1300, [600, 0, 600]] },
+  "borcu belli değil: eşit iki fatura, eskinin ödemesi silinir": { adim: [parcaliFatura("01.09", 700, "02.10"), yeni, bagliOdeme("10.09", 0, 100), kart("11.09", 600, IKI), odemeSil("20.09")], bekle: [[100, 1000, 1000, 1300, 1300], 1300, [600, 0, 600]] },
+  // İlk kart 100 + 500'ü içine alır (600'lük iki fatura var: belli değil); ikinci kart tutarı eşit kalan faturanındır, birincinin 100'ü açıkta kalır.
+  "belirsiz karttan sonra tutarı eşit ikinci kart": { adim: [eski, parcaliFatura("05.09", 600, "10.10"), yeni, kart("11.09", 600, IKI), kart("12.09", 600, IKI)], bekle: [[100, 700, 700, 1300, 1300], 1300, [600, 0, 600]] },
   // S123 = C yerinde: kartın tutarı (1.000) hiçbir faturaya eşit değil, yalnız bölünmüş kısmı (600) eşit.
   "yalnız bölünmüş kısmı bir faturaya eşit": { adim: [parcaliFatura("01.09", 300, "02.10"), yeni, parcaliFatura("10.09", 400, "01.12"), kart("11.09", 1000, [["01.02", 600]])], bekle: [[0, 300, 700, 1300, 1300], 1300, [1000, 0, 1000]] },
 };

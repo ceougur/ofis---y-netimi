@@ -711,7 +711,10 @@ function buildApp(overrides, opening) {
       log.error?.("Taksit kartı kilit onarımı çalışmadı", error);
       errorLog.recordJob("Taksit kartı kilit onarımı", error);
     }
-    // 2.5.8: önceki sürümle açılmış Mevcut Borç kartlarının borcu bir kez yazılır (routes/plans.mjs nameCoverDebts). Başarısız olsa da program açılır; seçim tutar eşitliğiyle sürer.
+  }
+  // 2.5.8: önceki sürümle açılmış Mevcut Borç kartlarının borcu bir kez yazılır (routes/plans.mjs nameCoverDebts); Devri Yenile oturumunun dosyasında da (orada fatura büyütülebilir). Başarısız olsa da
+  // program açılır; seçim tutar eşitliğiyle sürer.
+  if (openRepairs || renewMode) {
     try {
       context.plans.nameCoverDebts();
     } catch (error) {

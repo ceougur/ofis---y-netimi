@@ -1,11 +1,13 @@
 // 2.5.8 (S-258-81 = A) — 2.5.7'nin GERÇEK koduyla açılmış Mevcut Borç kartları: programın ilk açılışında her kartın borcu bir kez bulunup kartın açılış izine yazılır; fatura sonradan büyüse, karttan
 // önceki ödeme silinse de kart o borcun kartı kalır, eski borç kendi vadesiyle durur. Güncellemeden önce tutarı değişmiş kartın borcu bilinemez: boş yazılır, 2.5.7'deki sayı sürer.
+// Borç, 2.5.7'de silinmiş kart Silinenler'den dönünce ve Devri Yenile oturumunun dosyası açılınca da yazılır.
 // DERS 59: borcu yazmayan kod "Büyür", "Ödeme Silinir" ve "Yeni Yılda"da Gecikmiş Borç'u 0 verir; en yeni borcu kartın borcu sayan kod "İki Borç Bir Kartta"nın izini dolu yazar.
 import assert from "node:assert/strict";
 import { after, describe, it } from "node:test";
 import { at } from "./fixtures/devir-d4b2-ortak.mjs";
 import { liveOf } from "./fixtures/devir-d4c1-ortak.mjs";
 import { dosyaAc, islemler, klasor } from "./fixtures/fatura-255-ortak.mjs";
+import { bitir, oturum, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { devret, sorgu } from "./fixtures/ikiz-255-ortak.mjs";
 import { CURRENT, tagsAvailable } from "./guvenilirlik/surumler.mjs";
 import { removeTestDir } from "./helpers.mjs";
@@ -65,6 +67,37 @@ describe("2.5.7 ile açılmış taksit kartının borcu ilk açılışta yazıl�
     assert.deepEqual(await o.gecikmis(), sayilar);
     await o.ac("2026-11-25");
     assert.deepEqual([await o.izler(), await o.gecikmis()], [izler, { Büyür: 500, "Ödeme Silinir": 500, "Önceden Büyümüş": 500, "İki Borç Bir Kartta": 350 }]);
+  });
+  it("2.5.7'de silinmiş kart Silinenler'den dönünce borcu yazılır: sonra fatura büyür, eski 100 gecikmiş kalır", async () => {
+    const o = await ofis({ Dönen: 600 }, "2026-11-01");
+    o.D.gun("2026-09-11");
+    await o.kart("Dönen", "2026-09-11", [["2026-11-01", 300], ["2027-02-01", 300]]);
+    await o.p.yaz("kart sil", `plans/${o.K["Dönen"]}`, undefined, "del");
+    await o.ac("2026-10-26");
+    assert.deepEqual(await o.izler(), { Dönen: null });
+    const cop = at("/api/admin/trash", o.sirket);
+    const { id } = (await o.D.ok("Silinenler", o.D.api.get(cop))).find(row => row.id.endsWith(`:${o.K["Dönen"]}`) || row.ref === o.K["Dönen"]);
+    await o.D.ok("geri yükle", o.D.api.post(at("/api/admin/trash/restore", o.sirket), { id, cashForce: true }));
+    assert.deepEqual([await o.izler(), await o.gecikmis()], [{ Dönen: o.F["Dönen"] }, { Dönen: 100 }]);
+    await o.buyut(o.F["Dönen"], 700);
+    assert.deepEqual(await o.gecikmis(), { Dönen: 100 });
+  });
+  it("yıl 2.5.7 ile devredilmiş; fatura Devri Yenile oturumunda büyür: eski 100 gecikmiş (devredilmemiş dosyadaki gibi)", async () => {
+    const o = await ofis({ Oturumda: 600 }, "2027-03-01");
+    o.D.gun("2026-09-11");
+    await o.kart("Oturumda", "2026-09-11", [["2027-03-01", 300], ["2027-04-01", 300]]);
+    o.D.gun("2027-01-05");
+    await devret(o.D.api, o.sirket);
+    await o.ac("2027-01-10");
+    assert.deepEqual(await o.gecikmis(), { Oturumda: 0 }); // S-258-105 = A: payı 2.5.7 devirde yazmıştır, Devri Yenile'ye kadar böyle kalır
+    const job = await yenileBaslat(o.D.api, o.sirket);
+    const yeniYil = o.p;
+    o.p = islemler(o.D.srv.app, o.D.api, { adres: url => oturum(url, o.sirket, job) });
+    await o.D.ok("kilit", o.D.api.put(oturum("/api/admin/period-lock", o.sirket, job), { lockedUntil: "", force: true }));
+    await o.buyut(o.F["Oturumda"], 700);
+    await bitir(o.D.api, job);
+    o.p = yeniYil;
+    assert.deepEqual(await o.gecikmis(), { Oturumda: 100 });
   });
   it("yıl sonu 2.5.7 ile devredilmiş dosya: yeni yılda devreden faturaya açılan kartın borcu yazılır; devirle gelen kart aranmaz", async () => {
     const o = await ofis({ "Yeni Yılda": 700, Devreden: 600 }, "2027-03-01");

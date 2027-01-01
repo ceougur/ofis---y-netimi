@@ -118,8 +118,8 @@ export function createAccountLines({ store }) {
     }
     return out;
   }
-  // 2.5.8: kartın borcu (hangi borç taksitlendirildi) — açılış izindeki `coverDebt` (routes/plans.mjs nameCoverDebts). Kart kimliği → borcun kimliği; borcu bilinmeyen kart haritada YOK. Yazılana kadar
-  // bellekte tutulmaz.
+  // 2.5.8: kartın borcu (hangi borç taksitlendirildi) — açılış izindeki `coverDebt` (routes/plans.mjs nameCoverDebts). Kart kimliği → borcun kimliği; açılırken tek borcu bulunmayan kartta
+  // boş; daha aranmamış kart ve borcu tutar eşitliğiyle aranmaya devam eden kart (`coverSame`) haritada YOK. Yazılana kadar bellekte tutulmaz.
   const coverDebtCache = new Map();
   function coverDebts(planIds) {
     const missing = planIds.filter(id => !coverDebtCache.has(id));
@@ -128,11 +128,11 @@ export function createAccountLines({ store }) {
       for (const row of store.all("SELECT entity_id AS planId, payload_json AS payload FROM audit_events WHERE type = 'plan.created' AND entity_id IN (SELECT value FROM json_each(?))", JSON.stringify(missing))) {
         const created = parsePayload(row.payload);
         if (!Object.hasOwn(created, "coverDebt")) continue;
-        found.set(row.planId, String(created.coverDebt || ""));
+        found.set(row.planId, created.coverSame ? undefined : String(created.coverDebt || ""));
         if (!store.inTransaction) coverDebtCache.set(row.planId, found.get(row.planId));
       }
     }
-    return new Map(planIds.map(id => [id, coverDebtCache.get(id) || found.get(id) || ""]).filter(([, debt]) => debt));
+    return new Map(planIds.map(id => [id, coverDebtCache.has(id) ? coverDebtCache.get(id) : found.get(id)]).filter(([, debt]) => debt !== undefined));
   }
   // Mizan (v2.0.7): tüm carilerin kartları, hareketleriyle; carinin defteri (accountLedger) Cari kartıyla aynı girdiyi alır. closeRule (2.5.0 Ç7b tur 3b): kapatma kuralı (lib/accounts.mjs waivedOf).
   function ledgerPlansByAccount() {

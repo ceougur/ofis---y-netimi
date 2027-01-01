@@ -2822,7 +2822,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   }
   // 2.5.8: kartın BORCU — açılırken bütün açığı karta giren tek borç — bir kez bulunup kartın açılış izine yazılır (`coverDebt`; satışla açılan kartın saleMoveId'si gibi). Kapsam seçimi
   // (lib/cover-scope.mjs) onu tutara bakmadan tanır: fatura sonradan büyüse, karttan önceki ödeme silinse, kartın Toplam'ı inse de kart o borcun kartı kalır, eski borç kendi vadesiyle durur.
-  // Tek borç bulunmazsa boş yazılır, seçim tutar eşitliğiyle sürer. Devirle gelen kartın payı devirde yazılmıştır, aranmaz. accountId boşsa borcu yazılmamış bütün kartlar (Toplu Taksit; önceki sürümün kartları ilk açılışta): sıralar tek okumada (ders 47).
+  // Tek borç bulunmazsa boş yazılır, kart o borçları eskiden yeniye içine almış sayılır. Tutarı karta eşit tek borcu borcu belirsiz bir kart da görmüşse (S-258-66 = A) seçim tutar eşitliğiyle sürer
+  // (`coverSame`). Devirle gelen kartın payı devirde yazılmıştır, aranmaz. accountId boşsa borcu yazılmamış bütün kartlar (Toplu Taksit; önceki sürümün kartları ilk açılışta): sıralar tek okumada (ders 47).
   function nameCoverDebts(accountId = "") {
     const rows = store.all(
       `SELECT p.id, p.account_id AS accountId, e.rowid AS seq FROM plans p JOIN audit_events e ON e.entity_id = p.id AND e.type = 'plan.created'
@@ -2834,7 +2835,10 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const queues = accountId ? new Map([[accountId, queueByLedger(accountId, accounts()?.detail?.(accountId, AUDITOR, { withRemaining: false })?.ledger)]]) : module?.legacyView ? null : module?.allObligations?.();
     const found = rows.map(row => ({ seq: row.seq, cover: queues?.get(row.accountId)?.coverage?.get(row.id) })).filter(row => row.cover);
     const write = () => {
-      for (const { seq, cover } of found) store.run("UPDATE audit_events SET payload_json = json_set(payload_json, '$.coverDebt', ?) WHERE rowid = ?", cover.sole && !(cover.sole.outside > 0.005) ? debtIdOf(cover.sole.key) : "", seq);
+      for (const { seq, cover } of found) {
+        const debt = cover.sole && !(cover.sole.outside > 0.005) ? debtIdOf(cover.sole.key) : "";
+        store.run(`UPDATE audit_events SET payload_json = json_set(payload_json, '$.coverDebt', ?${cover.near ? ", '$.coverSame', 1" : ""}) WHERE rowid = ?`, debt, seq);
+      }
     };
     if (store.inTransaction) write();
     else store.tx(write);

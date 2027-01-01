@@ -312,7 +312,7 @@ function settleLedgerOnce({ lines, invoices, links = new Map(), chequeEvents = n
   // (artanı genel sıraya düşer); kapsanan kısım en eski borç sırasında atlanır; karttan sonra doğan borç kapsanmaz.
   const coverPlans = lines
     .filter(line => line.origin === "plan" && line.kind === "plan" && line.covers && line.planId && !planOwner.has(line.planId) && cents(line.coverTotal) > 0)
-    .map(line => ({ planId: line.planId, at: String(line.at || line.date || ""), total: cents(line.coverTotal), sale: line.coverSale || "", debt: line.coverDebt || "", gross: cents(line.coverGross ?? line.coverTotal), source: line.coverSource || "" }))
+    .map(line => ({ planId: line.planId, at: String(line.at || line.date || ""), total: cents(line.coverTotal), sale: line.coverSale || "", debt: line.coverDebt, gross: cents(line.coverGross ?? line.coverTotal), source: line.coverSource || "" }))
     .sort((a, b) => a.at.localeCompare(b.at));
   const coverIds = new Set(coverPlans.map(plan => plan.planId));
   // Borcun doğduğu an: fatura için kaydedildiği an (düzenleme ve taslak süresi değiştirmez), öbürleri için satırın kaydı.

@@ -3,7 +3,7 @@
 //   - satışla açılan kart o satışı (S110 "stoktan satışta o satışı");
 //   - borcu kartın açılış izinde yazılı kart o borcu (2.5.8; routes/plans.mjs nameCoverDebts): borcun ya da kartın tutarı sonradan değişse de. Borç artık yoksa aşağıdaki eşitlik aranır;
 //   - elle kartta tutarı karta eşit TEK elle borç varsa o borç (S110 "elle kartta taksitlendirilen borcu"); yoksa kartın bütün tutarına eşit TEK açık borç, fatura da olabilir (S-258-81 = A:
-//     eski fatura kendi vadesiyle durur);
+//     eski fatura kendi vadesiyle durur). Kart açılırken tek borcu bulunmadıysa (izde boş) bu eşitlik sonradan aranmaz: değişen bir faturanın tutarı karta rastlantıyla eşit düşebilir;
 //   - yoksa yalnız ELLE borçlar, eskiden yeniye (S120); elle borçlar kartı doldurmuyorsa artan kapasite öbür açık borçlara s2 sırasıyla (S123 = C — kural yok, tur 2b-2'den beri).
 // Açık borç kart tutarını aşmıyorsa (ya da Excel / Tablodan Aktar kartında) eski kural: bütün açık borç s2 sırasıyla.
 // Önceden bu seçim YALNIZ Tek Yükümlülük Kuyruğu'nda (lib/obligation-queue.mjs coverEvent) vardı; kapama defteri (lib/invoice-settle.mjs — iade, İptal Et, Düzenle, iptal
@@ -49,7 +49,8 @@ export function ownSaleOf(card, items, get) {
 /**
  * Kartın tüketeceği kalemler ve sırası.
  * @param {object} o
- * @param {{ at: string, sale: string, debt: string, gross: number, source: string }} o.card  debt: kartın borcunun kimliği (debtIdOf); boşsa bilinmiyor
+ * @param {{ at: string, sale: string, debt: string, gross: number, source: string }} o.card  debt: kartın borcunun kimliği (debtIdOf); boşsa kart açılırken
+ *   tek borcu bulunmadı, yoksa daha aranmadı
  * @param {number} o.cap  kartın tüketebileceği (kuruş)
  * @param {number} o.openDebt  carinin o andaki açık borcu (kartın adayları + öbür kartların / taksitli faturaların açık taksitleri; kuruş)
  * @param {Array<object>} o.candidates  kartın tüketebileceği açık kalemler, s2 sırasıyla
@@ -73,7 +74,7 @@ export function chooseCover({ card, cap, openDebt, candidates, items, get, room 
   if (equal.length === 1) return { rule: "S110-elle", chosen: equal, own: null, elle: equal, sure: !blurred(equal[0]) };
   const loose = target => get.left(target) - (get.returned?.(target) || 0);
   const free = candidates.filter(target => loose(target) > 0);
-  const same = cap === full ? free.filter(target => loose(target) === cap) : [];
+  const same = cap === full && card.debt !== "" ? free.filter(target => loose(target) === cap) : [];
   if (same.length === 1) return { rule: "S110-elle", chosen: same, own: null, elle: same, sure: !blurred(same[0]) };
   const allFit = free.reduce((sum, target) => sum + loose(target), 0) <= cap + room;
   return { rule: "S120", chosen: [...elle, ...candidates.filter(target => !get.elle(target))], own: null, elle, sure: (free.length < 2 || allFit) && !free.some(blurred) };
