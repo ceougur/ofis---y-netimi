@@ -8986,6 +8986,16 @@ button.hof-source-card:focus-visible {
   background: var(--do-ink);
   content: "";
 }
+.hof-rc-table.is-mali.is-foot-free tfoot {
+  position: relative;
+  bottom: auto;
+}
+/* Yüksek karşıtlık: zemin rengi silinir; çizgi zeminle çizildiği için sistem yazı rengini alır. */
+@media (forced-colors: active) {
+  .hof-rc-table.is-mali tfoot::before {
+    background: CanvasText;
+  }
+}
 .hof-rc-table td.hof-rc-link,
 .hof-rc-table th.hof-rc-link {
   width: 1%;

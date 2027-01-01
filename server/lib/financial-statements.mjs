@@ -13,6 +13,7 @@ import { BALANCE_SHEET_ITEMS, CHART, JOURNAL_CLASS, PLAN_SUBS, balanceSheetItemO
 import { ruleDiffCorrectionPlan, ruleDiffCorrectionYear } from "./ledger-opening.mjs";
 import { frozenSums } from "./ledger-snapshots.mjs";
 import { voucherNoText } from "./ledger-vouchers.mjs";
+import { dayText } from "./plans.mjs";
 import { createStockValuation, loadValuationInput } from "./stock-valuation.mjs";
 
 const CLOSING_CLASS = JOURNAL_CLASS["voucher-close"];
@@ -131,8 +132,10 @@ export function estimatedCost({ entries, valuation, from, to, frozen = null }) {
   // S209 = B: kırpılan ürünler (t = b ve a − 1 — eksi stok gibi); tutar b'nin (yoksa a − 1'in) kırpılan değeri.
   const clipped = new Map();
   for (const row of [...atB.clipped, ...(atA ? atA.clipped : [])]) if (!clipped.has(row.id)) clipped.set(row.id, row);
-  // Stoksuz dönemde (önceki yıl sonu stoku, dönem 153 hareketi ve t stoku 0) tahmin yoktur: maliyet kesin 0 (hizmet işletmesi "Satışların Maliyeti Tahminidir" uyarısı görmez).
-  const involved = prev.totals.dssMinor !== 0 || atB.totals.dssMinor !== 0 || flow !== 0 || negative.size > 0 || clipped.size > 0 || (atA ? atA.totals.dssMinor !== 0 || flowOf(dayBefore(from), entries) !== 0 : false);
+  // Stoksuz dönemde (önceki yıl sonu stoku, dönem 153 hareketi ve t stoku 0) tahmin yoktur: maliyet kesin 0 (hizmet işletmesi "Satışların Maliyeti Tahminidir" uyarısı görmez). Eksi miktarla
+  // devreden ve yılda hareket görmemiş ürün de böyledir (değeri 0).
+  const negativeMoved = valuation.movedInYear ? [...negative.keys()].some(id => valuation.movedInYear(id, to)) : negative.size > 0;
+  const involved = prev.totals.dssMinor !== 0 || atB.totals.dssMinor !== 0 || flow !== 0 || negativeMoved || clipped.size > 0 || (atA ? atA.totals.dssMinor !== 0 || flowOf(dayBefore(from), entries) !== 0 : false);
   return {
     estimated: posted621 ? !first && involved : involved,
     posted: posted621,
@@ -155,21 +158,23 @@ export function estimatedCost({ entries, valuation, from, to, frozen = null }) {
 export function notFinalReasons(facts = {}) {
   const out = [];
   const add = (kod, baslik, aciklama, ayrinti) => out.push({ kod, baslik, aciklama, ...(ayrinti && ayrinti.length ? { ayrinti } : {}) });
-  if (facts.openingMinor) add("tamamlanmamis-acilis", "Tamamlanmamış Açılış", "Eşleştirilecek Açılış Bakiyeleri (519) sıfır değil; açılış bakiyeleri öz sermayeye dağıtılmadı.");
+  if (facts.openingMinor) add("tamamlanmamis-acilis", "Tamamlanmamış Açılış", "Eşleştirilecek Açılış Bakiyeleri (519) sıfır değil; açılış bakiyeleri öz sermayeye dağıtılmadı. Yönetim › Sistem › Dönem Kilidi ve Mutabakat › Açılış Eşleştirme'den dağıtın.");
   if (facts.openingReview) {
     add("acilis-onay-bekliyor", "Onay Bekleyen Açılış Kaydı", `Açılış Olabilir listesinde onay bekleyen ${facts.openingReview} kayıt var; karar verilene kadar tutarları Eşleştirilecek Açılış Bakiyeleri'nde (519) durur. Yönetim › Sistem › Açılış Olabilir Kayıtlar'dan karar verin.`);
   }
-  if (facts.costEstimated) add("smm-tahmini", "Satışların Maliyeti Tahminidir", "Dönem sonu stok değerlemesi yapılmadı; satışların maliyeti dönemsel ağırlıklı ortalama alış fiyatıyla tahmin edildi.");
+  if (facts.costEstimated) add("smm-tahmini", "Satışların Maliyeti Tahminidir", "Dönem sonu stok değerlemesi yapılmadı; satışların maliyeti dönemsel ağırlıklı ortalama alış fiyatıyla tahmin edildi. Yıl içinde giderilmez; Yıl Sonu Devri'nde kesinleşir.");
   if (facts.reconciliation === false || facts.unbalanced > 0) {
     const parts = [];
     if (facts.unbalanced > 0) parts.push(`Dönemde borç ve alacak toplamı eşit olmayan ${facts.unbalanced} madde var.`);
-    if (facts.reconciliation === false) parts.push("Ana defter ile alt defterler arasında fark var (Defter Mutabakatı).");
+    if (facts.reconciliation === false) parts.push("Ana defter ile alt defterler arasında fark var (Raporlar › Ana Defter › Defter Mutabakatı).");
     add("defter-farki", "Defter Mutabakatı Farkı ya da Dengesiz Madde", parts.join(" "), facts.reconciliationDetail);
   }
   if (facts.balanceDiffMinor) add("aktif-pasif-farki", "Aktif ile Pasif Eşit Değil", `Aktif toplamı pasif toplamından ${tlText(facts.balanceDiffMinor)} farklı; fark ayrı satırda gösterildi (denkleştirme kaydı yapılmaz).`);
   if (facts.ruleDiff?.length) {
     // Tur 4 (ORTA-2; tasarım §11.2): Kural Farkı Düzeltme Fişi'nden sonra kalan fark — ayrıntı Yönetim'in düzeltme planının KALANI (fiş satırı biçiminde).
-    const text = facts.ruleDiffUnlocked
+    const text = facts.ruleDiffReversed
+      ? `Dönem Kilidi yokken Kural Farkı Düzeltme Fişi (${facts.ruleDiffUnlocked}) bu tarihte duruyordu; tutarı tabloda fazladan sayılıyor. Fiş ${dayText(facts.ruleDiffReversed)} tarihinde ters kaydedildi; o günden sonraki tablolarda yoktur.`
+      : facts.ruleDiffUnlocked
       ? `Dönem Kilidi yokken Kural Farkı Düzeltme Fişi (${facts.ruleDiffUnlocked}) duruyor; tutarı tabloda fazladan sayılıyor. Fişi Yönetim › Sistem › Kural Farkı Düzeltme'den Ters Kaydedin.`
       : facts.ruleDiffWide
       ? "Kilitli dönemin defteri güncel kuraldan farklı ve düzeltme fişi bu dönemin içinde; kalan fark alt defter hesapları yüzünden kesin hesaplanamıyor. Aşağıda farkın bu tablonun hesaplarına düşen kısmı var."
@@ -178,20 +183,20 @@ export function notFinalReasons(facts = {}) {
       : "Kilitli dönemin donmuş defteri güncel kuralla türetilen defterden farklı; tablo donmuş defterdendir.";
     add("kural-farki", "Kural Değişikliği Farkı", text, facts.ruleDiff);
   }
-  if (facts.negativeStock?.length) add("eksi-stok", "Eksi Stok", "Eksi miktarlı ürünler dönem sonu stokuna 0 değerle girdi.", facts.negativeStock.map(row => `${row.name} (${row.qty} ${row.unit})`.trim()));
+  if (facts.negativeStock?.length) add("eksi-stok", "Eksi Stok", "Eksi miktarlı ürünler dönem sonu stokuna 0 değerle girdi. Eksik alış faturası varsa Faturalar'dan girin.", facts.negativeStock.map(row => `${row.name} (${row.qty} ${row.unit})`.trim()));
   if (facts.clippedCost?.length) {
     add("eksi-birim-maliyet", "Eksi Birim Maliyet", "Alış iadesi alışlarından değerli olan ürünlerin birim maliyeti 0 alındı; formülün verdiği eksi değer (aşağıda) stok değerine katılmadı.", facts.clippedCost.map(row => `${row.name}: ${tlText(row.clippedMinor)}`));
   }
   if (facts.negativeBalances?.length) add("eksi-bakiye", "İmkânsız Ters Bakiye", "Eksi olamayacak hesaplarda eksi bakiye var.", facts.negativeBalances);
   if (facts.unclassifiedReceiptsMinor) add("siniflandirilmamis-tahsilat", "Sınıflandırılmamış Tahsilat", "Cariye bağlanmadan alınan tahsilatlar gelir yazılmadı, pasifte bekliyor.", [`${UNCLASSIFIED_RECEIPTS}: ${tlText(facts.unclassifiedReceiptsMinor)}`]);
   if (facts.debitTax) add("borclu-360", "Borçlu Ödenecek Vergi", "Ödenecek Vergi ve Fonlar (360) borç bakiyeli; Diğer Çeşitli Dönen Varlıklar'da gösterildi.");
-  if (facts.openYears?.length) add("kapanmamis-yil", "Kapanmamış Önceki Yıl", "Devri yapılmamış önceki yılların sonucu kapanış fişi görmedi.", facts.openYears.map(String));
-  if (facts.vatMonths?.length) add("onceki-yil-kdv", "Önceki Yıl KDV Mahsubu Yapılmamış", "Önceki yılın bazı aylarında KDV mahsubu yapılmadı.", facts.vatMonths);
+  if (facts.openYears?.length) add("kapanmamis-yil", "Kapanmamış Önceki Yıl", "Devri yapılmamış önceki yılların sonucu kapanış fişi görmedi. Yönetim › Yıl Sonu Devri'nden devredin.", facts.openYears.map(String));
+  if (facts.vatMonths?.length) add("onceki-yil-kdv", "Önceki Yıl KDV Mahsubu Yapılmamış", "Önceki yılın bazı aylarında KDV mahsubu yapılmadı. Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinden yapın.", facts.vatMonths);
   if (facts.vatChanged?.length) {
-    add("kdv-mahsubu-guncel-degil", "KDV Mahsubu Güncel Değil", "Mahsuptan sonra bu aylara KDV'yi değiştiren kayıt girildi. Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinde mahsubu geri alıp yeniden yapın.", facts.vatChanged);
+    add("kdv-mahsubu-guncel-degil", "KDV Mahsubu Güncel Değil", "Mahsuptan sonra bu aylara KDV'yi değiştiren kayıt girildi. Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinde mahsubu geri alıp yeniden yapın; sonraki ayların mahsubu varsa önce onları, en son aydan başlayarak geri alın.", facts.vatChanged);
   }
   if (facts.unclassified?.length) add("siniflandirilmamis-hesap", "Sınıflandırılmamış Hesap", "Bazı hesaplar gelir tablosunun hiçbir kalemine düşmedi; tutarları tabloya katılmadı.", facts.unclassified);
-  if (facts.bookType && facts.bookType !== "balance") add("bilgi-amacli", "Bilgi Amaçlı", "Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır.");
+  if (facts.bookType && facts.bookType !== "balance") add("bilgi-amacli", "Bilgi Amaçlı", "Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır. Defter Türü Fatura Ayarları › Firma Bilgisi'nden seçilir.");
   return out;
 }
 
@@ -317,6 +322,7 @@ export function incomeStatement({ entries, valuation, from, to, bookType = "unse
     ruleDiff: rule.ruleDiff,
     ruleDiffRemainder: rule.remainder,
     ruleDiffUnlocked: rule.unlocked,
+    ruleDiffReversed: rule.reversed,
     ruleDiffWide: rule.wide,
     negativeStock: cost.negative,
     clippedCost: cost.clipped,
@@ -425,7 +431,10 @@ function unlockedCorrection({ store, from = "", to, accounts = () => true }) {
     )
     .map(row => ({ account: String(row.account), sub: row.sub, debit: Math.max(Number(row.net), 0), credit: Math.max(-Number(row.net), 0) }))
     .filter(line => accounts(line.account));
-  return { exact: true, corrected: !lines.length, unlocked: true, vouchers: active.map(voucher => voucherNoText(voucher.year, voucher.no)), lines, over: [] };
+  // Tablo gününden sonra hepsi ters kaydedildiyse yapılacak iş kalmamıştır: son ters kaydın günü.
+  const later = store.all("SELECT date FROM ledger_vouchers WHERE reversal_of IN (SELECT value FROM json_each(?)) ORDER BY date", JSON.stringify(active.map(voucher => voucher.id)));
+  const reversed = later.length === active.length ? later.at(-1).date : "";
+  return { exact: true, corrected: !lines.length, unlocked: true, reversed, vouchers: active.map(voucher => voucherNoText(voucher.year, voucher.no)), lines, over: [] };
 }
 
 /** Ham fark satırları + KALAN → Kesin Değil ayrıntısı ve bilgi satırı (Gelir Tablosu ve Bilanço AYNI işlev). */
@@ -442,7 +451,7 @@ function ruleFacts(rawRows, correction) {
   }
   const lines = correction.lines.map(line => `${line.account}${line.sub ? ` (${line.sub})` : ""}: ${tlText(line.debit - line.credit)}`);
   for (const row of correction.over) lines.push(`${row.year} · Fazla Düzeltme (${correction.vouchers.join(", ")}): ${tlText(row.minor)}`);
-  return { ruleDiff: lines, remainder: true, ...(correction.unlocked ? { unlocked: correction.vouchers.join(", ") } : {}), bilgi: [] };
+  return { ruleDiff: lines, remainder: true, ...(correction.unlocked ? { unlocked: correction.vouchers.join(", "), reversed: correction.reversed } : {}), bilgi: [] };
 }
 
 /**
@@ -931,6 +940,7 @@ export function balanceSheet({ entries, valuation, date, bookType = "unset", clo
     ruleDiff: rule.ruleDiff,
     ruleDiffRemainder: rule.remainder,
     ruleDiffUnlocked: rule.unlocked,
+    ruleDiffReversed: rule.reversed,
     negativeStock: [...negativeStock.values()],
     clippedCost: stockAt.clipped,
     negativeBalances: impossible.map(fmt),

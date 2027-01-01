@@ -877,6 +877,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           headers: ["Hesap", "Hesap Adı", "Devir", "Borç", "Alacak", "Bakiye", "Yön"],
           types: ["", "", "money", "money", "money", "money", ""],
           rows: trial.accounts.map(row => [row.code, row.name, money(row.opening), money(row.debit), money(row.credit), money(Math.abs(row.balance)), row.balance > 0.005 ? "Borç" : row.balance < -0.005 ? "Alacak" : ""]),
+          // Ekranda satırın düğmesi: hesabın aynı dönemdeki Büyük Defter'i.
+          rowLinks: n => trial.accounts.slice(0, n).map(row => ({ tur: "buyuk-defter", hesap: row.code, from: range.from, to: range.to })),
           summary: [["Dönem Borç", money(trial.totals.debit)], ["Dönem Alacak", money(trial.totals.credit)], ["Fark", money(trial.totals.difference)]],
         };
       },
