@@ -206,7 +206,7 @@ for (let i = Number(firstText); i < Number(firstText) + Number(countText); i += 
     await r1.markAll(isaretli);
     row.r1 = await r1.sonuc();
     // Yeni kodun kendi "eskiden yeniye" sonucu: sıra bağımsızlığının ölçüsü.
-    for (const yol of (process.env.YOLLAR || "").split(",").filter(Boolean)) {
+    if (process.env.YENI_SIRA === "1") for (const yol of (process.env.YOLLAR || "").split(",").filter(Boolean)) {
       [process.env.GS_YOL, process.env.GS_TET = ""] = yol.split(":");
       const n = new Cari(); await n.open(p.opening);
       for (const op of p.ops) if (op.op !== "lock") await n.run(op, { marks: false });

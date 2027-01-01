@@ -22,7 +22,7 @@
      const queueWith = own => buildObligations(input().accountInput(accountId, today(), all.flatMap(line => (line.id === paymentId ? own(line) : [line])), { history: "all" }));
      const result = queueWith(line => [{ ...line, date, debit: payMinor / 100, debtFirst: true, measure: true }]);
      const stays = spent(result, paymentId, closure => isMoney(closure) && closure.born <= date);
-@@ -158,6 +158,62 @@
+@@ -158,6 +158,64 @@
      return { id: pair.id, amount: pair.amount, createdBy: pair.createdBy, createdAt: pair.createdAt };
    }
  
@@ -62,7 +62,7 @@
 +   * Kutu değişikliğini (ya da borcun tarihinin değişmesini) öbür işaretli ödemelerle birlikte yazar (yalnız çağıranın işlemi içinde): before = orderedShares'in değişiklikten önceki sonucu.
 +   * Yalnız payı o güne kadar bu ölçüye uyan ödeme yeni ölçüye geçer; arada başka kaydı değişmiş olan yerinde kalır. Dönüş: değişen öbür ödemeler.
 +   */
-+  function resplit(user, accountId, from, before, { paymentId = "" } = {}) {
++  function resplit(user, accountId, from, before, { paymentId = "", sign = 0 } = {}) {
 +    const after = orderedShares(accountId, from);
 +    if (!after) return [];
 +    const lock = [period?.lockedUntil?.() || "", period?.devirBase?.() || ""].sort().at(-1);
@@ -76,16 +76,18 @@
 +    };
 +    const others = rows.filter(row => row.id !== paymentId);
 +    const own = rows.find(row => row.id === paymentId);
-+    const all = others.every(fits);
-+    const changed = others.filter(row => fits(row) && !(lock && row.date <= lock)).filter(row => write(row, "resplit"));
-+    if (own && all) write(own, "mark");
++    // sign −1: kutu işaretlendi, öbürlerinin borca giden payı yalnız azalır; +1: kaldırıldı, yalnız artar; 0: borcun tarihi değişti.
++    const tet = process.env.GS_TET || "";
++    const wayOf = row => (tet.includes("artar") || (tet.includes("karma") && markedBy(row.id) === "create") ? sign : 0);
++    const changed = others.filter(row => fits(row) && !(lock && row.date <= lock) && (after.get(row.id) - Number(row.expenseOpen)) * wayOf(row) >= 0).filter(row => write(row, "resplit"));
++    if (own && rowsOf(others.map(row => row.id)).every(row => after.get(row.id) === Number(row.expenseOpen))) write(own, "mark");
 +    return changed.map(row => ({ id: row.id, date: row.date, amount: row.amount }));
 +  }
 +
    // ---------- Karşılığını Yaz (go-sozlesme.md §5) ----------
    const isCandidate = item => item.side === "receivable" && item.kind === "payment" && (item.origin === "cheque" || (item.origin === "account" && item.lineKind === "out"));
    const rowsOf = ids => store.all(`SELECT e.id, e.rowid AS seq, e.account_id AS accountId, e.kind, e.amount, e.date, e.note, e.source, e.invoice_id AS invoiceId, e.refund_of AS refundOf, e.created_at AS createdAt, e.gl_reason AS glReason, e.expense_open_minor AS expenseOpen, e.devir_run AS devirRun,
-@@ -289,5 +345,5 @@
+@@ -289,5 +347,5 @@
      }
      return { written, skipped, total: total / 100 };
    }
@@ -98,7 +100,7 @@
          k7.capture();
          const cardRefund = corporateOf(input, body) && input.kind === "in";
          const extra = {};
-+        const wide = process.env.GS_TET === "genis" && expense;
++        const wide = (process.env.GS_TET || "").includes("genis") && expense;
 +        const sharesWere = wide ? expenses.orderedShares(account.id, input.date) : null;
          if (expense) {
            // Gider Ödemesi (S-PG-3): önce ödeme gününün sonundaki açık borç kapanır (A), kalanı gider karşılığı olur (K). Karşılık önce yazılır; Kasa / banka / kilit reddi ikisini de geri alır.
@@ -107,7 +109,7 @@
          }
          saveExpenseDefault(user, body, account, expense);
          const entry = addEntry(user, account.id, { ...input, ...(reason ? { glReason: reason } : {}), ...extra, finRef, pos: finRef && !corporateOf(input, body) ? posMetaOf(body) : null });
-+        if (wide) expenses.resplit(user, account.id, input.date, sharesWere);
++        if (wide) expenses.resplit(user, account.id, input.date, sharesWere, { sign: -1 });
          normalAfter?.(entry.id); // Ç5-A tur 3c: bağlı tahsilatın 120 payı yazımdan sonra (aşarsa 409, işlem geri alınır)
          if (input.kind === "credit") assertCreditOverWriteOff(account.id, body);
          audit(user, `account.entry.${input.kind}`, entry.id, { accountId: account.id, accountName: account.name, ...input, finRef, receiptNo: entry.receiptNo, ...(cardRefund ? { cardRefund: true } : {}), ...(reason ? { reason } : {}), ...(expense ? { expense: expense.code, expenseOpen: extra.expenseOpenMinor } : {}) });
@@ -126,7 +128,7 @@
              step.expenseWritten = { amount: roundMoney(kMinor / 100), open: roundMoney((payMinor - kMinor) / 100) };
            }
          }
-+        if (resplitFrom) expenses.resplit(user, account.id, resplitFrom, sharesWere, { paymentId: expense?.mode === "set" ? previous.id : "" });
++        if (resplitFrom) expenses.resplit(user, account.id, resplitFrom, sharesWere, { paymentId: expense?.mode === "set" ? previous.id : "", sign: !boxed ? 0 : expense.mode === "set" ? -1 : 1 });
          saveExpenseDefault(user, body, party, expense);
          let dropped = false;
          try {
@@ -134,7 +136,7 @@
          // 2.5.1 M2 tur 5 — SK-64 = A (AYNEN yukarıda, PUT): Ödeme satırının (POS İadesi dahil) SİLİNMESİ de aynı ret (örnek: bakiye −76,45 iken 500'lük Ödeme silinirse −576,45 → ret, −76,45 kalır).
          const writeOffGuard = writeOffGuardFor(account.id, previous, "delete");
          // 2.5.5 (S-PG-1): Gider Ödemesi karşılığıyla birlikte silinir; Silinenler'de tek öğe — karşılık yükte (geri alınca aynı kimlik, tutar ve yazım anıyla döner).
-+        const wide = process.env.GS_TET === "genis" && Number(previous.expenseOpen) >= 0;
++        const wide = (process.env.GS_TET || "").includes("genis") && Number(previous.expenseOpen) >= 0;
 +        const sharesWere = wide ? expenses.orderedShares(account.id, previous.date) : null;
          const pair = expenses.removePair(user, { ...previous, accountId: account.id });
          const coversNow = () => plans()?.debtCovers?.(account.id, previous.id, user);
@@ -142,7 +144,7 @@
          const coversPast = covers ? returnRecut()?.withoutLater(user, { accountId: account.id, since: previous.createdAt }, coversNow) : null;
          const discounts = previous.kind === "debt" ? plans()?.discountGuard?.(account.id, user, { debtIds: [previous.id] }) : null;
          store.run("DELETE FROM account_entries WHERE id = ?", previous.id);
-+        if (wide) expenses.resplit(user, account.id, previous.date, sharesWere);
++        if (wide) expenses.resplit(user, account.id, previous.date, sharesWere, { sign: 1 });
          writeOffGuard?.check();
          if (previous.kind === "credit") plans()?.respreadDiscount?.(user, account.id, previous.id, { removed: true });
          let shrunk = null;
@@ -150,7 +152,7 @@
            if (payload.kind === "credit") plans()?.assertDiscountBack?.(user, account.id, item.ref, { amount, date: payload.date, cardLeft: payload.cardLeft });
            const isOpening = restoredOpening(payload, account.id);
            const [glReason, expenseOpenMinor] = restoredReason(payload);
-+          const wide = process.env.GS_TET === "genis" && expenseOpenMinor >= 0;
++          const wide = (process.env.GS_TET || "").includes("genis") && expenseOpenMinor >= 0;
 +          const sharesWere = wide ? expenses.orderedShares(account.id, payload.date) : null;
            // 2.5.5: karşılık ödemesinden önce, silinmeden önceki kimliği, tutarı ve yazım anıyla.
            if (expenseOpenMinor >= 0 && payload.expense?.id && Number(payload.expense.amount) > 0) {
@@ -159,7 +161,7 @@
              refundOf,
              glReason, expenseOpenMinor,
            );
-+          if (wide) expenses.resplit(user, account.id, payload.date, sharesWere);
++          if (wide) expenses.resplit(user, account.id, payload.date, sharesWere, { sign: -1 });
            // 2.5.8: tahsilat silinmişken alınan kayıtla birlikte normal borca sığmıyorsa aynı gün kuralı bu tahsilattan kalkar (şüpheliden düşer; geri yükleme reddedilmez).
            const room = doubtfulSkip === SKIP_LATER ? doubtful().headroom(account.id) : null;
            dropped = room?.openMinor > 0 && room.roomMinor < 0;

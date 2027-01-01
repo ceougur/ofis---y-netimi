@@ -40,6 +40,24 @@ for (const tur of ["Alacak Yaz", "alış faturası"]) {
   await yaz("  sonuç", c, b); await api.put("/api/admin/period-lock", { lockedUntil: "", force: true });
   await kutu(c, a, 8000, "2026-09-10", true); await yaz("  kilit kalkınca işaretlendi", c, a, b);
 }
+{ // unutulan ödeme geriye tarihli, kutusu işaretli yazılır
+  const c = await go.cari("geriye", "supplier"); await inp(c, 10000, "2026-10-01"); await go.alis(c, 6000, "2026-10-05");
+  const b = await gid(c, 4000, "2026-10-20"); await yaz("5 yalnız 20.10 ödemesi (4.000) işaretli", c, b); const a = await gid(c, 8000, "2026-10-10"); await yaz("  unutulan 10.10 ödemesi (8.000) işaretli yazıldı", c, a, b);
+  await go.sil(c, a); await yaz("  o ödeme silindi", c, b); await go.geriAl(a); await yaz("  geri yüklendi", c, a, b);
+}
+for (const nasil of ["silindi", "4.000'e indirildi"]) {
+  const c = await go.cari(`borç ${nasil}`, "supplier"); await inp(c, 50000, "2026-09-02"); const kr = (await go.alacak(c, 8000, "2026-09-05")).entryId; const a = await gid(c, 20000, "2026-09-26");
+  if (nasil === "silindi") await go.sil(c, kr); else await go.duzelt(c, kr, { kind: "credit", amount: 4000, date: "2026-09-05", note: "x" });
+  await yaz(`6 50.000 alınmış, 8.000 borç, 20.000 gider ödemesi; borç ${nasil}`, c, a);
+  const d = await go.cari(`borç baştan ${nasil}`, "supplier"); await inp(d, 50000, "2026-09-02"); if (nasil !== "silindi") await go.alacak(d, 4000, "2026-09-05"); const e = await gid(d, 20000, "2026-09-26"); await yaz("  hiç yazılmamış / baştan 4.000 olsaydı", d, e);
+}
+{ // avans, sonraki borç: eskiden yeniye işaretlemede aynı borç iki kez açık sayılıyor mu
+  for (const bas of [false, true]) {
+    const c = await go.cari(`sonraki borç ${bas}`, "supplier"); await inp(c, 1000, "2026-09-01"); const a = bas ? await gid(c, 5000, "2026-09-10") : await ode(c, 5000, "2026-09-10"); await go.alacak(c, 3000, "2026-09-15"); const b = bas ? await gid(c, 2000, "2026-09-20") : await ode(c, 2000, "2026-09-20");
+    if (!bas) { await kutu(c, a, 5000, "2026-09-10", true); await yaz("7 1.000 alınmış; 5.000 ödeme, sonra 3.000 borç, 2.000 ödeme: biri işaretli", c, a, b); await kutu(c, b, 2000, "2026-09-20", true); }
+    await yaz(bas ? "  ikisi baştan işaretli" : "  ikisi eskiden yeniye işaretli", c, a, b);
+  }
+}
 { // denetim ve iz
   await go.mutabakat("son"); console.log("mutabakat testi tamam; iz:", JSON.stringify(go.store.all("SELECT type, COUNT(*) AS n FROM audit_events WHERE payload_json LIKE '%resplit%' GROUP BY type")));
 }
