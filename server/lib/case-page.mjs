@@ -1,7 +1,7 @@
 import { personsOf, samePerson } from "./dataset-bonds.mjs";
 import { applyPatch } from "./sources.mjs";
 
-// Not, telefon ve haciz satırının yazıldığı veri sayfası (S-258-21): aynı Dosya No ofisin iki sayfasında iki ayrı kişinin olabilir. Tablolarda sayfa kolonu yok; sayfa, satırın
+// Not, telefon, haciz (S-258-21) ve belgenin (S-258-82) yazıldığı veri sayfası: aynı Dosya No ofisin iki sayfasında iki ayrı kişinin olabilir. Tablolarda sayfa kolonu yok; sayfa, satırın
 // "eklendi" denetim kaydında durur (caseSource). Kimlik düzeltmede, silip geri yüklemede ve devirde aynı kalır. 2.5.8'den önce yazılan satırda sayfa yoktur.
 const writtenOn = "json_extract(a.payload_json, '$.caseSource')";
 // Numaranın bugün bulunduğu sayfalar; silinmiş kaydın sayfası sayılmaz. Dizin sayfayla başlar: önce sayfa adları (dizinde atlayarak), sonra her sayfada numara aranır; tablo taranmaz.
@@ -51,7 +51,7 @@ export function ownCaseRows(store, { key, page }) {
     const others = [...near.values()].some(value => value < 2);
     const written = new Map(
       store
-        .all(`SELECT a.entity_id AS id, ${writtenOn} AS page FROM json_each(?) j CROSS JOIN audit_events a ON a.entity_id = j.value WHERE a.type IN ('case.note.created', 'case.phone.created', 'case.lien.created')`, JSON.stringify(rows.map(row => row.id)))
+        .all(`SELECT a.entity_id AS id, ${writtenOn} AS page FROM json_each(?) j CROSS JOIN audit_events a ON a.entity_id = j.value WHERE a.type IN ('case.note.created', 'case.phone.created', 'case.lien.created', 'case.document.created')`, JSON.stringify(rows.map(row => row.id)))
         .map(row => [row.id, row.page || ""]),
     );
     const out = [];

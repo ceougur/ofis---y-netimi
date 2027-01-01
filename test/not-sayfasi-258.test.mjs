@@ -1,4 +1,4 @@
-// 2.5.8 ET-30 (S-258-21 = A) — Aynı Dosya No ofisin iki sayfasında iki ayrı kişinin olabilir: yeni yazılan not, telefon ve haciz yalnız yazıldığı sayfadaki kişinin geçmişinde
+// 2.5.8 ET-30 (S-258-21 = A, belge S-258-82) — Aynı Dosya No ofisin iki sayfasında iki ayrı kişinin olabilir: yeni yazılan not, telefon, haciz ve belge yalnız yazıldığı sayfadaki kişinin kartında
 // görünür. Eski satırın sayfası yazılmamıştır: iki kişide de kalır, yanında "kime ait olduğu belli değil". 2.5.7'nin görev çözümüyle (gorev-sayfasi-257) aynı kural; göç yok.
 // Nasıl bozulur?: satır yazılırken sayfa saklanmaz · sayfa adı ya da tablosu değişince kendi satırı "başkasının" olur · sayfa ya da kayıt silinince satır hiçbir kartta görünmez ·
 // silinip geri yüklenen satır sayfasını unutur · bir sayfada numara değişince öbür kişinin satırı da gider · devirde denetim kaydı taşınmaz · tek sayfalı ofiste yazı çıkar.
@@ -10,6 +10,7 @@ import { DatabaseSync } from "node:sqlite";
 import { beforeEach, describe, it } from "node:test";
 import vm from "node:vm";
 import { createLogger } from "../server/lib/logger.mjs";
+import { readZip } from "../server/lib/zip.mjs";
 import { boot, must } from "./banka-210-ortak.mjs";
 import { liveOf } from "./fixtures/devir-d4c1-ortak.mjs";
 import { devret } from "./fixtures/ikiz-255-ortak.mjs";
@@ -24,8 +25,9 @@ const defter = api => {
     sayfalar: async () => (await must("sayfalar", api.get(`${W}/sessions`))).sessions,
     sayfa: async ad => (await d.sayfalar()).find(item => item.name === ad)?.key,
     gecmis: async (page, no = NO, kim = api) => {
-      const { items } = await must("geçmiş", kim.get(ek(`${W}/cases/${encodeURIComponent(no)}/activity`, `hofPage=${encodeURIComponent(page)}`)));
-      return items.map(item => `${item.text || item.phone || item.title || `${item.type} ${item.amount}`}${item.unsure ? " ?" : ""}`).sort();
+      const oku = yol => must(yol, kim.get(ek(`${W}/cases/${encodeURIComponent(no)}/${yol}`, `hofPage=${encodeURIComponent(page)}`)));
+      const [{ items }, { documents }] = await Promise.all([oku("activity"), oku("documents")]);
+      return [...items, ...documents].map(item => `${item.text || item.phone || item.title || item.name || `${item.type} ${item.amount}`}${item.unsure ? " ?" : ""}`).sort();
     },
     yaz: async (page, kim, tel, { no = NO, istemci = api } = {}) => {
       const kayit = yol => ek(`${W}/cases/${encodeURIComponent(no)}/${yol}`, `hofPage=${encodeURIComponent(page)}`);
@@ -33,6 +35,7 @@ const defter = api => {
         note: (await must("not", istemci.post(kayit("notes"), { note: `${kim} notu` }))).id,
         phone: (await must("telefon", istemci.post(kayit("phones"), { phone: tel, label: "Cep" }))).id,
         lien: (await must("haciz", istemci.post(kayit("liens"), { title: `${kim} haczi`, placedAt: "2026-10-01" }))).id,
+        document: (await must("belge", istemci.raw("POST", kayit(`documents?name=${encodeURIComponent(`${kim} belgesi.txt`)}`), { body: Buffer.from(`${kim} sözleşmesi`), headers: { "content-type": "application/octet-stream", "x-hof-upload": "1" } }))).data.id,
       };
     },
   };
@@ -40,9 +43,9 @@ const defter = api => {
 };
 /** 2.5.8'den önce yazılmış satır: denetim kaydında sayfa yok. */
 const eskit = (db, ids) => { for (const id of Object.values(ids)) db.prepare("UPDATE audit_events SET payload_json = json_remove(payload_json, '$.caseSource') WHERE entity_id = ? AND type LIKE 'case.%.created'").run(id); };
-const NIL = ["05001112233", "Nil haczi", "Nil notu"];
-const MEHMET = ["05321234567", "Mehmet haczi", "Mehmet notu"];
-const ESKI = ["05321112233", "Eski haczi", "Eski notu"];
+const NIL = ["05001112233", "Nil belgesi.txt", "Nil haczi", "Nil notu"];
+const MEHMET = ["05321234567", "Mehmet belgesi.txt", "Mehmet haczi", "Mehmet notu"];
+const ESKI = ["05321112233", "Eski belgesi.txt", "Eski haczi", "Eski notu"];
 const soru = satirlar => satirlar.map(satir => `${satir} ?`);
 const hepsi = (...listeler) => listeler.flat().sort();
 
@@ -76,9 +79,14 @@ describe("ET-30: aynı Dosya No iki sayfada", { concurrency: false }, () => {
       await must("Rehber seçilir", api.post(`${W}/sessions/select`, { key: rehber }));
       await must("not", api.post(ek(`${W}/cases/${encodeURIComponent(NO)}/notes`, `hofPage=${encodeURIComponent(ilk)}`), { note: "İkinci pencere" }));
       assert.deepEqual([(await d.gecmis(ilk)).includes("İkinci pencere"), (await d.gecmis(rehber)).includes("İkinci pencere")], [true, false]);
+      // Toplu indirme de açık sayfanın kişisine göre.
+      for (const [page, kim] of [[ilk, "Nil"], [rehber, "Mehmet"]]) {
+        const zip = await api.raw("GET", ek(`${W}/cases/${encodeURIComponent(NO)}/documents/archive`, `hofPage=${encodeURIComponent(page)}`));
+        assert.deepEqual(readZip(zip.buffer).map(dosya => dosya.name).sort(), ["Eski belgesi.txt", `${kim} belgesi.txt`]);
+      }
       // Numarası tek sayfada olan kişide eski satır da işaretsiz.
       eskit(side.db, await d.yaz(ilk, "Lale", "05321234567", { no: "2026/40" }));
-      assert.deepEqual(await d.gecmis(ilk, "2026/40"), ["05321234567", "Lale haczi", "Lale notu"]);
+      assert.deepEqual(await d.gecmis(ilk, "2026/40"), ["05321234567", "Lale belgesi.txt", "Lale haczi", "Lale notu"]);
     } finally { await kapat(); }
   });
 
@@ -93,14 +101,14 @@ describe("ET-30: aynı Dosya No iki sayfada", { concurrency: false }, () => {
       // Sayfa, yazan kişinin penceresinden: personel Rehber'de yazar.
       const { client } = await kisi(side.server, api, "yazan", "avukat");
       await d.yaz(rehber, "Derya", "05321112233", { istemci: client });
-      assert.deepEqual([(await d.gecmis(ilk)).some(satir => /Derya/.test(satir)), (await d.gecmis(rehber)).filter(satir => /Derya/.test(satir))], [false, ["Derya haczi", "Derya notu"]]);
+      assert.deepEqual([(await d.gecmis(ilk)).some(satir => /Derya/.test(satir)), (await d.gecmis(rehber)).filter(satir => /Derya/.test(satir))], [false, ["Derya belgesi.txt", "Derya haczi", "Derya notu"]]);
     } finally { await kapat(); }
   });
 
   it("düzelt, sil, geri yükle: satır sayfasını korur; Kayıt Tahsilatı kalır ve Toplam Tahsilat değişmez", async () => {
     try {
       await must("düzelt", api.put(`${W}/notes/${nil.note}`, { note: "Nil notu" }));
-      for (const [yol, id] of [["notes", nil.note], ["phones", nil.phone], ["liens", nil.lien]]) await must("sil", api.del(`${W}/${yol}/${id}`));
+      for (const [yol, id] of [["notes", nil.note], ["phones", nil.phone], ["liens", nil.lien], ["documents", nil.document]]) await must("sil", api.del(`${W}/${yol}/${id}`));
       assert.deepEqual(await d.gecmis(ilk), soru(ESKI));
       for (const satir of (await must("silinenler", api.get("/api/admin/trash"))).filter(item => /^Nil|Cep/.test(item.title))) await must("geri yükle", api.post("/api/admin/trash/restore", { id: satir.id }));
       assert.deepEqual([await d.gecmis(ilk), await d.gecmis(rehber)], [hepsi(NIL, soru(ESKI)), hepsi(MEHMET, soru(ESKI))]);
@@ -147,7 +155,7 @@ describe("ET-30: aynı Dosya No iki sayfada", { concurrency: false }, () => {
       await d.yaz(rehber, "Derya", "05321234567", { no: "2026/40" });
       assert.deepEqual(await d.gecmis(ilk, "2026/40"), []);
       await must("sil", api.post(ek(`${W}/deleted`, `hofPage=${encodeURIComponent(rehber)}`), { caseKey: "2026/40" }));
-      assert.deepEqual([await d.gecmis(ilk, "2026/40"), await d.gecmis(ilk)], [soru(["05321234567", "Derya haczi", "Derya notu"]), hepsi(NIL, soru(ESKI))]);
+      assert.deepEqual([await d.gecmis(ilk, "2026/40"), await d.gecmis(ilk)], [soru(["05321234567", "Derya belgesi.txt", "Derya haczi", "Derya notu"]), hepsi(NIL, soru(ESKI))]);
     } finally { await kapat(); }
   });
 
@@ -156,7 +164,7 @@ describe("ET-30: aynı Dosya No iki sayfada", { concurrency: false }, () => {
       await tabloYukle(api, "Aralık", [[NO, "NİL ER"], ["2026/40", "Can Ak"]], "session");
       const aralik = await d.sayfa("Aralık");
       await d.yaz(aralik, "Ek", "05321234567");
-      const NILIN = hepsi(NIL, soru(ESKI), ["05321234567", "Ek haczi", "Ek notu"]);
+      const NILIN = hepsi(NIL, soru(ESKI), ["05321234567", "Ek belgesi.txt", "Ek haczi", "Ek notu"]);
       assert.deepEqual([await d.gecmis(ilk), await d.gecmis(aralik), await d.gecmis(rehber)], [NILIN, NILIN, hepsi(MEHMET, soru(ESKI))]);
       await d.yaz(ilk, "Lale", "05321112233", { no: "2026/40" });
       assert.deepEqual(await d.gecmis(aralik, "2026/40"), [], "Lale Uz ile Can Ak");
@@ -252,7 +260,7 @@ describe("ET-30: aynı Dosya No iki sayfada", { concurrency: false }, () => {
       await d.yaz(ilk, "Lale", "05321112233", { no: lale });
       assert.equal((await must("yeni kayıt", api.post(ek(`${W}/cases`, `hofPage=${encodeURIComponent(rehber)}`), { caseKey: lale, client: "Derya Dal" }))).caseKey, lale);
       await d.yaz(rehber, "Derya", "05321234567", { no: lale });
-      assert.deepEqual([await d.gecmis(ilk, lale), await d.gecmis(rehber, lale)], [["05321112233", "Lale haczi", "Lale notu"], ["05321234567", "Derya haczi", "Derya notu"]]);
+      assert.deepEqual([await d.gecmis(ilk, lale), await d.gecmis(rehber, lale)], [["05321112233", "Lale belgesi.txt", "Lale haczi", "Lale notu"], ["05321234567", "Derya belgesi.txt", "Derya haczi", "Derya notu"]]);
     } finally { await kapat(); }
   });
 });
@@ -282,7 +290,7 @@ describe("ET-30: devredilmiş dosya", { concurrency: false }, () => {
         assert.deepEqual([await y.gecmis(ilk), await y.gecmis(rehber)], [hepsi(NIL, soru(ESKI)), hepsi(MEHMET, soru(ESKI))], arsiv || "yeni yıl");
       }
       await d.yaz(rehber, "Yeni", "05321112233");
-      assert.deepEqual([await d.gecmis(ilk), (await d.gecmis(rehber)).filter(satir => /Yeni/.test(satir))], [hepsi(NIL, soru(ESKI)), ["Yeni haczi", "Yeni notu"]]);
+      assert.deepEqual([await d.gecmis(ilk), (await d.gecmis(rehber)).filter(satir => /Yeni/.test(satir))], [hepsi(NIL, soru(ESKI)), ["Yeni belgesi.txt", "Yeni haczi", "Yeni notu"]]);
     } finally {
       await side.server.close();
     }
@@ -311,5 +319,12 @@ await renderActivity(); })()`, { HOF, esc: String, caseUrl: (key, son) => `${key
     const esle = /items\.filter\(item => item\.type === "phone"\)\.map\((item => .*?)\)\]\),\n/.exec(oku("hof-doc-share.js"))[1];
     const ad = vm.runInNewContext(`[{ phone: "1", label: "Cep" }, { phone: "2", label: "Cep", unsure: true }, { phone: "3", label: "" }].map(${esle}).map(item => item.ad)`);
     assert.deepEqual([...ad], ["Cep", "Cep · kime ait olduğu belli değil", ""]);
+    // Belgenin alt yazısı (kart, yan yana görünüm, ön izleme aynı işlevden).
+    const belge = oku("hof-documents.js");
+    const alt = vm.runInNewContext(`${/ {2}const metaOf = .*\n/.exec(belge)[0]} [metaOf({ actorName: "Ofis" }), metaOf({ actorName: "Ofis", unsure: true }), metaOf({ unsure: true }, false)]`, { KIND_LABELS: {}, size: () => "1 KB", HOF: { formatDateTime: () => "1 Ekim" } });
+    assert.deepEqual([...alt], ["Dosya · 1 KB · Ofis · 1 Ekim", "Dosya · 1 KB · Ofis · 1 Ekim · kime ait olduğu belli değil", "Dosya · 1 KB · 1 Ekim · kime ait olduğu belli değil"]);
+    assert.equal(belge.match(/\bmetaOf\(item/g).length, 3);
+    // Toplu indirme bağlantısı da pencerenin şirketini ve sayfasını taşır (HOF.apiUrl).
+    assert.match(belge, /clickDownload\(HOF\.apiUrl\(`\$\{listUrl\(key\)\}\/archive/);
   });
 });
