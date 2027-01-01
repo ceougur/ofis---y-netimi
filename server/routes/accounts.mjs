@@ -2787,7 +2787,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     if (!all) return [];
     const wanted = [];
     const owners = new Map();
-    for (const [accountId, result] of all) for (const item of result.items) if (dueItemOf(item)) {
+    // Sıra, kuyruğun baştan kurulduğu andaki cari sırasıdır (lib/obligation-input.mjs batchInputs): önbellek değişen cariyi sona koyar, program yeniden açılınca aynı günlü kalemler yer değiştirirdi.
+    for (const { id: accountId } of store.all("SELECT id FROM accounts WHERE deleted_at IS NULL ORDER BY name COLLATE NOCASE, rowid")) for (const item of all.get(accountId)?.items || []) if (dueItemOf(item)) {
       wanted.push(item);
       if (item.origin === "offset" || item.lineId.startsWith("devir-")) owners.set(item.lineId, accountId);
     }
