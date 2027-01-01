@@ -2027,8 +2027,11 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   // karşılanıyorsa o kadarı avansla ödenmiş sayılır; önce bu geçişte zaten yazılmış ön ödeme (preA) kendi payını ayırır (aynı para iki kartta sayılmasın).
   const measured = [...cards.values()].filter(row => row.kind === "cover" && row.measure).sort((a, b) => (a.at === b.at ? a.rank - b.rank : a.at < b.at ? -1 : 1));
   for (const card of measured) {
-    const { preA, overhang, preDebt, set } = card.measure;
-    let claim = preA + card.leftover;
+    const { preA, overhang, preDebt, short, set } = card.measure;
+    // S-258-9 = A: kartın kendi borcundan Mahsup Et'in düştüğü pay avansla ödenmiş değildir: müşterinin başka borcuna alınmış parayla karşılanmaz.
+    const netted = [...(short || [])].reduce((sum, [key, amount]) => sum + Math.min(amount, (itemByKey.get(key)?.closures || []).reduce((part, c) => (c.mode === "offset" && !c.reverse && c.payer.at > String(card.at || "") ? part + c.amount : part), 0)), 0);
+    const owed = Math.max(0, card.leftover - netted);
+    let claim = preA + owed;
     if (!(claim > 0) && !card.wholeShort) continue;
     for (const target of set) {
       if (!(claim > 0)) break;
@@ -2037,7 +2040,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       target.advClaimed = (target.advClaimed || 0) + take;
       claim -= take;
     }
-    let advance = Math.max(0, card.leftover - claim);
+    let advance = Math.max(0, owed - claim);
     if (card.wholeShort) {
       const { debt, amount, money } = card.wholeShort;
       const spare = Math.min(amount, Math.max(0, money - (debt.advClaimed || 0)));

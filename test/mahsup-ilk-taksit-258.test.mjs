@@ -96,6 +96,8 @@ const H = {
   "iki faturanın iki kartı": { adim: [parcaliFatura("01.11", 600, "01.12"), elleKart("02.11", 600, [["10.12", 150], ["10.01", 450]]), parcaliFatura("03.11", 900, "01.12"), elleKart("04.11", 900, TAM), mahsup("05.11", 250, 1)], gec: [0, 400, 1250], bak: 1250, kart: [[150, 450], [0, 250, 400]] },
   // İki fatura önce, kartlar sonra: hangisi hangisinin belli değil. 70, ikinci kartın 20 Aralık taksitinden (160 → 90).
   "borcu belli olmayan iki kart": { adim: [parcaliFatura("01.11", 170, "01.03"), parcaliFatura("02.11", 410, "20.02"), elleKart("03.11", 170, [["01.12", 50], ["10.01", 50]]), elleKart("04.11", 410, [["20.12", 160]]), mahsup("08.12", 70, 1)], gec: [50, 140, 190], bak: 510, kart: [[50, 50], [90]] },
+  // Birinci işe ödenen 110 yalnız birinci kartta Tahsil Edilen'dir; ikinci işin 300'lük mahsubu ikinci kartta Alış'tır.
+  "iki iş, kısmen bölünmüş: birinciye tahsilat 110, ikinciye mahsup 300": { adim: [borcYaz("01.11", 300, "10.01"), elleKart("02.11", 300, [["20.12", 100]]), tahsilat("03.11", 110), parcaliFatura("04.11", 400, "20.12"), elleKart("05.11", 400, [["01.12", 250]]), mahsup("08.11", 300)], gec: [0, 100, 290], bak: 290, kart: [[0], [0]], ust: [110, 0], ust2: [0, 300] },
   // Şüpheli 300 açık borcun önce vadesi geleninden ayrılır: Ocak 250 + Şubat 50.
   "şüpheli 300 sonra": { adim: [...S, mahsup("05.11", 250), supheli("10.11", 300)], gec: [0, 0, 350], bak: 650, kart: [[0, 250, 400]] },
   "Kartı Kapat, Borçta Kalsın": { adim: [...S, mahsup("05.11", 250), kartiKapat("10.12", 0)], gec: [0, 650, 650], bak: 650, kart: [[0, 250, 400]] },
@@ -117,6 +119,7 @@ describe("2.5.8 ET-17 — Mahsup Et kartın ilk açık taksitinden düşer (devi
     assert.deepEqual(kartlar.map(kart => kart.items.map(item => Number(item.remaining))), h.kart, "taksitlerin kalanı");
     assert.equal(kartlar.reduce((sum, kart) => sum + Number(kart.totals.remaining), 0), h.kalan ?? h.bak, "kartların Kalan'ı = borç (S-255-9 = A)");
     if (h.ust) assert.deepEqual([Number(kartlar[0].totals.paid), Number(kartlar[0].totals.nettedBuy)], h.ust, "kartın üstünde Tahsil Edilen, Alış");
+    if (h.ust2) assert.deepEqual([Number(kartlar[1].totals.paid), Number(kartlar[1].totals.nettedBuy)], h.ust2, "ikinci kartın üstünde Tahsil Edilen, Alış");
     if (h.dokum) assert.deepEqual(kartlar[0].items.map(item => [Number(item.paid), Number(item.nettedBuy)]), h.dokum, "taksitlerin [Alınan, Mahsup / alış] payı");
   });
   it("dört yol bütün ekranlarda aynı (kart, cari, liste, Kalan)", () => {
