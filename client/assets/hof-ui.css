@@ -10861,12 +10861,38 @@ input[type="search"]::-webkit-search-cancel-button {
   .hof-inv-pills { grid-template-columns: 1fr; }
   .hof-inv-pick { grid-template-columns: 1fr; }
 }
-/* 2.5.8 (S-258-121 = A): çok dar pencerede müşteri kutusu satırı tek başına alır, düğmeler altına iner; alt alta dizilen kalem araçlarının gri zemini kalkar. */
+/* 2.5.8 (S-258-121 = A): çok dar pencerede müşteri kutusu satırı tek başına alır, düğmeler altına iner. */
 @media (max-width: 640px) {
   .hof-inv-account-row { flex-wrap: wrap; }
   .hof-inv-account-row > :first-child { flex-basis: 100%; }
   .hof-inv-account-new, .hof-inv-account-retail { margin-top: 0; }
+}
+/* 2.5.8 (müşteri): dar pencerede fatura formu ve kartı kesilmez: kalemler Teklif'teki gibi alt alta dizilir, kartın tutarı başlığın altına iner; alt alta inen kalem araçlarının gri zemini
+   kalkar (S-258-121 = A). */
+@media (max-width: 760px) {
+  .hof-invoices-modal .hof-plan-head:has(> .hof-chq-amount) { grid-template-columns: minmax(0, 1fr); }
+  .hof-invoices-modal .hof-plan-head > .hof-chq-amount { justify-items: start; }
+  .hof-inv-doc-lines, .hof-inv-doc-lines tbody { display: block; }
+  .hof-inv-doc-lines thead { display: none; }
+  .hof-inv-doc-lines tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; padding: 10px; border-bottom: 1px solid var(--do-border); }
+  .hof-inv-doc-lines tbody tr > td { display: block; padding: 0; border: 0; }
+  .hof-inv-doc-lines tbody tr > td[data-label] { text-align: left; }
+  .hof-inv-doc-lines td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 3px; color: var(--do-muted); font: 700 10.5px var(--do-font); }
+  .hof-inv-doc-lines tbody tr > td:first-child { display: none; }
+  .hof-inv-doc-lines tbody tr > td.hof-inv-doc-name, .hof-inv-doc-lines tbody tr > td.hof-inv-doc-code { grid-column: 1 / -1; }
   .hof-plan-section .hof-inv-line-tools, .hof-plan-section .hof-inv-line-tools span { padding: 0; border-radius: 0; background: none; }
+  .hof-inv-lines { display: block; min-width: 0; }
+  .hof-inv-lines thead { display: none; }
+  .hof-inv-lines tbody { display: grid; gap: 10px; padding: 8px; }
+  .hof-inv-lines .hof-inv-line { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; border: 1px solid var(--do-border); border-radius: 12px; }
+  .hof-inv-lines .hof-inv-line > td { display: block; width: auto; min-width: 0; padding: 0 !important; border: 0; text-align: left; }
+  .hof-inv-lines td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 3px; color: var(--do-muted); font: 700 10.5px var(--do-font); }
+  .hof-inv-lines .hof-inv-line > td.hof-inv-code, .hof-inv-lines .hof-inv-line > td.hof-inv-name { grid-column: 1 / -1; }
+  .hof-inv-lines .hof-inv-line > td.hof-inv-no { order: -2; }
+  .hof-inv-lines .hof-inv-line > td.hof-inv-line-actions { order: -1; text-align: right; }
+  .hof-inv-lines .hof-inv-narrow { max-width: none; }
+  .hof-inv-lines .hof-inv-hint-row:not([hidden]), .hof-inv-lines .hof-inv-hint-row > td { display: block; }
+  .hof-inv-lines .hof-inv-hint-row > td:first-child { display: none; }
 }
 /* ---------- Teklif ve Sipariş (2.5.8; hof-teklif.js) ---------- */
 .hof-offers-modal { width: min(1280px, 100%); height: calc(100vh - 36px); }

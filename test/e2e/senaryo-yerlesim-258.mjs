@@ -6,7 +6,7 @@
 //   5. T1-52: belge boşluk tuşuyla işaretlenince odak o kutuda kalır. Tarayıcısız ÜRETİLEMEDİ, kod değişmedi; bu adım kırmızı çıkarsa kusur gerçektir.
 //   6. T2-65 telefon (390 × 844): şirketi olmayan hesapta şirket kutusu yok; öbür sekmede girilen tahsilat bu sekmenin listesine gelir, açık form silinmez.
 //   7. Ölçüler (T1-32, T2-62, T2-50 / T3-36, T3-51): KDV Mahsup penceresinde satırlar üst üste binmez; telefonda belge no ve Taksitler sekmeleri pencereden taşmaz; Ofis Adı'nın Kaydet'i kutuyla
-//      aynı hizada biter; Mesajlar açıkken bildirim ve vade uyarısı ekranın içinde.
+//      aynı hizada biter; Mesajlar açıkken bildirim ve vade uyarısı ekranın içinde. Dar pencerede fatura formunun ve kartının kalemleri sağdan kesilmez (müşteri, 01.01.2027).
 //   8. T2-62, S-258-121: Düzenle'den Vazgeç, açılan faturanın kartına döner; değişiklik yoksa soru çıkmaz.
 //   9. T3-51 / T4-31: çok sayfalı tabloda alt satırdaki toplam hiçbir genişlikte kesilmez, yanındaki sayının üstüne binmez. T1-66: eklenen kayıt Sayfalar kutusundaki sayıya yansır.
 // DERS 59 (beklenen ↔ yanlış kod): 1 işaretli firmada düğme var ↔ düğmeyi hesaba dek saklayan · 2 cümle bir kez ↔ iki yerde bırakan · 4 ikinci dönüş de ↔ yalnız ilkini düzelten ·
@@ -180,18 +180,34 @@ try {
       await shot(`7-kdv-${width}`);
       await o.kapat();
     }
-    for (const width of [641, 390, 360]) {
+    for (const width of [800, 641, 390, 360]) {
       await page.setViewportSize({ width, height: 844 });
       await page.evaluate(id => void window.HOF.invoices.openDoc(id), fatura.id);
+      await page.waitForSelector(`${F} [data-act="modify"]`);
+      // Müşteri (01.01.2027): dar pencerede fatura kartı da kesilmez — tutar pencerenin içinde, kalemler alt alta; geniş pencerede tablo.
+      const [tutar, kart] = [await kutu(`${F} .hof-chq-amount strong`), await kutu(`${UST} .hof-modal`)];
+      const satirlar = await page.$eval(`${F} .hof-inv-doc-lines`, node => ({ tasan: node.parentElement.scrollWidth - node.parentElement.clientWidth, tablo: Boolean(node.querySelector("thead").getClientRects().length), yazi: node.innerText }));
+      ok(tutar.right <= kart.right - 10 && satirlar.tasan <= 1 && satirlar.tablo === width > 760 && /Hizmet/.test(satirlar.yazi), `${width}: kartın tutarı pencerenin içinde (${tutar.right} / ${kart.right}), kalemler ${satirlar.tablo ? "tablo" : "alt alta"}, taşan ${satirlar.tasan}`);
+      await shot(`7-kart-${width}`);
       await page.click(`${F} [data-act="modify"]`);
       await page.waitForSelector(`${F} .hof-inv-nextno b`);
       const [no, pencere] = [await kutu(`${F} .hof-inv-nextno b`), await kutu(`${UST} .hof-modal`)];
       ok(no.right <= pencere.right - 10 && no.left > pencere.left && (await tasan()) <= 0, `${width}: belge no pencerenin içinde (${no.left}–${no.right}, pencere ${pencere.left}–${pencere.right})`);
-      // S-258-121 = A: çok dar pencerede müşteri kutusu satırı tek başına alır, düğmeler altında; kalem araçlarının gri zemini yoktur. Geniş pencerede yan yana ve zeminli.
+      // S-258-121 = A: çok dar pencerede (640 ve altı) müşteri kutusu satırı tek başına alır, düğmeler altında; dar pencerede (760 ve altı) kalem araçlarının gri zemini yoktur. Geniş pencerede yan yana ve zeminli.
       const [musteri, yeni] = [await kutu(`${F} .hof-inv-account-row > :first-child`), await kutu(`${F} .hof-inv-account-new`)];
       const zemin = await page.$$eval(`${F} .hof-inv-line-tools, ${F} .hof-inv-line-tools span`, nodes => nodes.filter(node => getComputedStyle(node).backgroundColor !== "rgba(0, 0, 0, 0)").length);
-      if (width > 640) ok(yeni.left >= musteri.right && zemin > 0, `${width}: müşteri kutusu ile düğmeler yan yana`);
-      else ok(musteri.right - musteri.left >= width - 100 && yeni.top >= musteri.bottom && zemin === 0, `${width}: müşteri kutusu ${musteri.right - musteri.left} piksel, düğmeler altında, gri zemin yok (${zemin})`);
+      if (width > 640) ok(yeni.left >= musteri.right, `${width}: müşteri kutusu ile düğmeler yan yana`);
+      else ok(musteri.right - musteri.left >= width - 100 && yeni.top >= musteri.bottom, `${width}: müşteri kutusu ${musteri.right - musteri.left} piksel, düğmeler altında`);
+      ok(width > 760 ? zemin > 0 : zemin === 0, `${width}: kalem araçlarının gri zemini ${width > 760 ? "var" : "yok"} (${zemin})`);
+      // Müşteri (01.01.2027): dar pencerede kalem tablosu sağdan kesilmez; bütün kutular tablonun içinde, başlıkları üstlerinde. Geniş pencerede tablo tablodur.
+      const kalem = await page.$eval(`${F} .hof-inv-lines-scroll`, node => {
+        const sag = node.getBoundingClientRect().right;
+        const kutular = [...node.querySelectorAll("input, select, button, [data-line-net]")].filter(item => item.getClientRects().length);
+        const miktar = getComputedStyle(node.querySelector('[data-f="qty"]').closest("td"), "::before").content;
+        return { kutu: kutular.length, disarida: kutular.filter(item => item.getBoundingClientRect().right > sag).length, baslik: miktar, tablo: Boolean(node.querySelector("thead").getClientRects().length) };
+      });
+      if (width > 760) ok(kalem.tablo && kalem.baslik === "none", `${width}: kalemler tablo (başlık satırıyla)`);
+      else ok(kalem.kutu >= 9 && kalem.disarida === 0 && kalem.baslik === '"Miktar"' && !kalem.tablo, `${width}: kalemin ${kalem.kutu} kutusu da tablonun içinde (dışarıda ${kalem.disarida})`);
       await shot(`7-belge-no-${width}`);
       await o.kapat();
     }
