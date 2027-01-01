@@ -1420,31 +1420,39 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const change = returnId ? roundMoney(account.ledger.reduce((sum, line) => (line.sourceId === returnId ? sum + (Number(line.credit) || 0) - (Number(line.debit) || 0) : sum), 0)) : 0;
     return { cards: account.plans || [], view: queueByLedger(accountId, lines), balance: roundMoney((Number(account.totals?.balance) || 0) + change), change };
   }
-  // S-258-62 = A, S-258-64 = A: bir işin borcu azalınca (iade, Düzenle, silme) KENDİ kartı küçülür. Kart o borcun tamamını tek başına taşıyorsa kesilecek kısımlar azalmadan önceki tek borç sırasından okunur
+  // S-258-62 = A, S-258-64 = A: bir işin borcu azalınca (iade, Düzenle, silme) KENDİ kartı küçülür; borç birden çok karta bölünmüşse kartların taksitleri tek liste gibi kesilir (S-258-87). Kartlar yalnız o borcu,
+  // borcun da tamamını taşıyorsa kesilecek kısımlar azalmadan önceki tek borç sırasından okunur
   // (kartın kendi hesabı cariden alınan parayı görmez): önce açık kısım, vadesi önce gelenden; taksitlere bölünmemiş kısım, borcun kendi vadesinde duran bir taksit gibidir. Açığı aşan azalma, müşterinin başka
   // açık borcu varsa ödenmiş kısımdan da düşer: o para karşılıksız kalmıştır, öbür borca sayılır (freed; trace: belgesi olmayan azalmada kartın izine yazılır). Kart birden çok borcu taşıyorsa, borcun kart dışında kısmı varsa (KS38-3 = A) ya da müşterinin başka
-  // borcu yokken kartta sıra farkı doğmuyorsa null: çağıran bugünkü yolu izler. Kart açılmadan önce alınmış peşinat kart dışında açık kısım değildir. key: azalan borcun sıradaki anahtarı. Dönüş: { id, cut, items, freed }.
+  // borcu yokken kartta sıra farkı doğmuyorsa null: çağıran bugünkü yolu izler. Kart açılmadan önce alınmış peşinat kart dışında açık kısım değildir. key: azalan borcun sıradaki anahtarı. Dönüş: [{ id, cut, items, freed }].
   function cutOwnCover(user, accountId, before, { key, amount, note = "", trace = false }) {
     const holders = amount > 0.005 ? [...(before?.view?.coverage || [])].filter(([, row]) => row.debts.includes(key)) : [];
-    const [planId, cover] = holders.length === 1 ? holders[0] : [];
-    if (cover?.sole?.key !== key) return null;
-    const row = store.get("SELECT id, name, total, status, close_rule AS closeRule FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
-    const card = before.cards.find(plan => plan.id === planId);
-    const map = before.view.installments?.get(planId);
-    if (!shrinkable(row) || !card?.totals || !map) return null;
-    const total = Number(row.total) || 0;
-    if (cover.sole.outside - (cover.stockCut || 0) > 0.005) return null;
-    const parts = itemsOf(planId).map(item => ({ item, vade: item.dueDate, amount: Number(item.amount) || 0, open: Math.max(0, Math.min(Number(item.amount) || 0, Number(map.get(item.id)?.remaining) || 0)) }));
-    const planned = roundMoney(parts.reduce((sum, part) => sum + part.open, 0));
-    const loose = roundMoney(total - parts.reduce((sum, part) => sum + part.amount, 0));
-    const looseOpen = Math.max(0, Math.min(loose, roundMoney((shownTotalsOf(card, before.view)?.remaining || 0) - planned)));
-    const open = roundMoney(planned + looseOpen);
-    // Müşterinin bu kartın dışındaki açık borcu.
+    if (!holders.length || holders.some(([, cover]) => cover.sole?.key !== key)) return null;
+    // Borcun hiçbir karta alınmamış kısmı: en son açılan kartın dışarıda bıraktığı.
+    if (Math.min(...holders.map(([, cover]) => cover.sole.outside - (cover.stockCut || 0))) > 0.005) return null;
+    const rows = new Map();
+    const parts = [];
+    let unsplit = 0;
+    for (const [planId, cover] of holders) {
+      const row = store.get("SELECT id, name, total, status, close_rule AS closeRule FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
+      const card = before.cards.find(plan => plan.id === planId);
+      const map = before.view.installments?.get(planId);
+      if (!shrinkable(row) || !card?.totals || !map) return null;
+      rows.set(planId, row);
+      const own = itemsOf(planId).map(item => ({ planId, item, vade: item.dueDate, amount: Number(item.amount) || 0, open: Math.max(0, Math.min(Number(item.amount) || 0, Number(map.get(item.id)?.remaining) || 0)) }));
+      const planned = roundMoney(own.reduce((sum, part) => sum + part.open, 0));
+      const loose = roundMoney((Number(row.total) || 0) - own.reduce((sum, part) => sum + part.amount, 0));
+      if (loose > 0.005) parts.push({ planId, item: null, vade: cover.sole.vade, amount: loose, open: Math.max(0, Math.min(loose, roundMoney((shownTotalsOf(card, before.view)?.remaining || 0) - planned))) });
+      unsplit = roundMoney(unsplit + Math.max(0, loose));
+      parts.push(...own);
+    }
+    // Aynı vadede bölünmemiş kısım önce.
+    parts.sort((a, b) => (a.vade < b.vade ? -1 : a.vade > b.vade ? 1 : Number(Boolean(a.item)) - Number(Boolean(b.item))));
+    const open = roundMoney(parts.reduce((sum, part) => sum + part.open, 0));
+    // Müşterinin bu kartların dışındaki açık borcu.
     const others = roundMoney(before.balance - open);
-    if (!(others > 0.005) && !(loose > 0.005 && amount < open - 0.005)) return null;
-    const at = parts.findIndex(part => part.vade >= cover.sole.vade);
-    if (loose > 0.005) parts.splice(at < 0 ? parts.length : at, 0, { item: null, amount: loose, open: looseOpen });
-    let rest = Math.min(amount, total);
+    if (!(others > 0.005) && !(unsplit > 0.005 && amount < open - 0.005)) return null;
+    let rest = Math.min(amount, roundMoney(parts.reduce((sum, part) => sum + part.amount, 0)));
     const takeUpTo = limit => {
       for (const part of parts) {
         const take = roundMoney(Math.min(rest, limit(part) - (part.take || 0)));
@@ -1454,14 +1462,19 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       }
     };
     takeUpTo(part => part.open);
-    const free = others > 0.005 ? rest : 0;
-    if (free) takeUpTo(part => part.amount);
-    const cut = roundMoney(parts.reduce((sum, part) => sum + (part.take || 0), 0));
-    if (!(cut > 0.005)) return null;
-    const freed = free ? roundMoney(free - rest) : 0;
-    const items = [];
-    cutPlan({ id: planId, name: row.name, total }, cut, user, { accountId, reason: note || "İade", log: items, targets: parts.filter(part => part.item && part.take > 0.005), freed: trace ? freed : 0 });
-    return { id: planId, cut, items, freed };
+    for (const part of parts) part.closed = part.take || 0;
+    if (others > 0.005) takeUpTo(part => part.amount);
+    const cuts = [];
+    for (const [id, row] of rows) {
+      const own = parts.filter(part => part.planId === id && part.take > 0.005);
+      const cut = roundMoney(own.reduce((sum, part) => sum + part.take, 0));
+      if (!(cut > 0.005)) continue;
+      const freed = roundMoney(own.reduce((sum, part) => sum + part.take - part.closed, 0));
+      const items = [];
+      cutPlan({ id, name: row.name, total: Number(row.total) || 0 }, cut, user, { accountId, reason: note || "İade", log: items, targets: own.filter(part => part.item), freed: trace ? freed : 0 });
+      cuts.push({ id, cut, items, freed });
+    }
+    return cuts.length ? cuts : null;
   }
   const bankLinkedText = count => `Bu kartta banka hesabına bağlı ${count} tahsilat/iade var; kart silinmez. Önce o hareketleri karttan tek tek silin (banka hesabından düşer, eksi bakiye denetlenir), sonra kartı silin.`;
   const GROW_COVER = "Bu kart carinin açıldığı günkü borcunu taksitlendirir; tutarı büyütülemez (küçültülebilir). Sonradan doğan borç için cari kartında + Taksit Planı → Carinin Mevcut Borcu ile yeni kart açın.";
@@ -2859,9 +2872,9 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     };
     if (!covers || !(decrease > 0.005)) return { ids: [], cuts };
     const own = cutOwnCover(user, accountId, covers.before, { key: covers.key, amount: decrease, note, trace: true });
-    if (own) {
-      add(own.id, own.cut, own.items);
-      if (own.freed) cuts[own.id].freed = own.freed;
+    for (const cut of own || []) {
+      add(cut.id, cut.cut, cut.items);
+      if (cut.freed) cuts[cut.id].freed = cut.freed;
     }
     const after = own ? null : coverageNow(accountId, user);
     let room = decrease;

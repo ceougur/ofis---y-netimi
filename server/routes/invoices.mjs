@@ -3483,11 +3483,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     let refund = legacyClosing && returnId ? refundOf(returnId) : 0;
     // S-258-62 = A: iade kendi işinin kartından düşer (plans.cutOwnCover); o yol geçerli değilse aşağıdaki ölçüler.
     const own = returnId && !keptReturn && !pre.past && !legacyClosing ? cutCoverOf(user, pre.row.accountId, pre.row.id, plans().coverBefore(user, pre.row.accountId, returnId), note) : null;
-    if (own) {
-      cuts[own.id] = own.cut;
-      cutItems[own.id] = own.items;
-      touched.plans.add(own.id);
+    for (const cut of own || []) {
+      cuts[cut.id] = cut.cut;
+      cutItems[cut.id] = cut.items;
+      touched.plans.add(cut.id);
     }
+    const freed = freedCuts(own);
     for (const planId of keptReturn || own ? [] : Object.keys(pre.coveredBy)) {
       let delta = roundMoney((pre.coveredBy[planId] || 0) - (post.coveredBy[planId] || 0));
       const offset = Math.min(refund, Math.max(0, delta));
@@ -3541,7 +3542,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const payment = parseJson(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", returnId)?.j, {});
       const hadKept = payment.keptCovers !== undefined;
       if (Object.keys(cuts).length || ownItems || keptIds.length || hadKept) {
-        const next = { ...payment, ...(Object.keys(cuts).length ? { coverCuts: cuts, coverCutItems: cutItems } : {}), ...(own?.freed > 0.005 ? { coverFreed: { [own.id]: own.freed } } : {}), ...(ownItems ? { ownCutItems: ownItems } : {}) };
+        const next = { ...payment, ...(Object.keys(cuts).length ? { coverCuts: cuts, coverCutItems: cutItems } : {}), ...(freed ? { coverFreed: freed } : {}), ...(ownItems ? { ownCutItems: ownItems } : {}) };
         if (keptIds.length) next.keptCovers = keptCovers;
         else delete next.keptCovers;
         // 2.5.3 P1d: kaydın dağılımı keptCovers'la birlikte; Düzenle yeni yazım anıdır (undoReturnCuts eski kesintileri — kilit kalkınca yapılan dahil — geri büyüttü): keptCut düşer.
@@ -3728,14 +3729,20 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // carinin borcundan büyük kalan kartlar iadedeki gibi kırpılır (trimCovers). Kesim kaydı yazılmaz (iade belgesi yok; artırma kartı büyütmez — SK-42 (b) bugünkü davranış).
   // limit: faturanın azalan tutarı — kart payındaki azalış onu aşamaz (Düzenle'deki öbür değişiklik — ör. eklenen peşin — kartı küçültmez).
   // S241 = A (§20.1): dönüş — kesilen tutar ve taksitler kart kart (iade belgesinin coverCuts / coverCutItems'ı gibi; çağıran faturanın editCuts kaydına yazar).
-  // S-258-62 = A: faturanın borcu before.change kadar azaldı — fatura tek bir Mevcut Borç kartındaysa o kart küçülür (plans.cutOwnCover); değilse null.
+  // S-258-62 = A: faturanın borcu before.change kadar azaldı — fatura Mevcut Borç kartındaysa o kart (bölünmüşse kartlar) küçülür (plans.cutOwnCover); değilse null.
   const cutCoverOf = (user, accountId, invoiceId, before, note) => (before?.view ? plans().cutOwnCover(user, accountId, before, { key: `inv:${invoiceId}`, amount: before.change, note }) : null);
+  // Kartların ödenmiş kısmından kesilen pay: { [kart]: TL }; yoksa null.
+  const freedCuts = own => {
+    const list = (own || []).filter(cut => cut.freed > 0.005);
+    return list.length ? Object.fromEntries(list.map(cut => [cut.id, cut.freed])) : null;
+  };
   function shrinkCoversByEdit(user, pre, touched, note, limit, shares, before) {
     const out = { cuts: {}, items: {} };
     const own = cutCoverOf(user, pre.row.accountId, pre.row.id, { ...before, change: limit }, note);
     if (own) {
-      touched.plans.add(own.id);
-      return { cuts: { [own.id]: own.cut }, items: { [own.id]: own.items }, ...(own.freed > 0.005 ? { freed: { [own.id]: own.freed } } : {}) };
+      for (const cut of own) touched.plans.add(cut.id);
+      const freed = freedCuts(own);
+      return { cuts: Object.fromEntries(own.map(cut => [cut.id, cut.cut])), items: Object.fromEntries(own.map(cut => [cut.id, cut.items])), ...(freed ? { freed } : {}) };
     }
     const post = coverState(pre.row.id);
     if (!post) return out;
