@@ -1859,6 +1859,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     // (Ön ödeme ölçümü olaylar bittikten sonra — measureAdvance: kartın günü borcun gününden önce olabilir, kapanış sonra gelir.)
     const leftover = rest;
     card.leftover = leftover;
+    for (const { target } of card.consumedFrom || []) for (const row of target.pairs || []) row.card = true;
     if (cutBack > 0) card.spare = (card.openedOver || chosen).reduce((sum, target) => sum + Math.max(0, target.left - (target.wholeHeld || 0)), 0);
     // 2.5.7 (A28): taksitlere bölünmemiş kısmın durduğu borçlar — taksitlerin tükettiğinden artan, önceki kartların bölünmemiş kısmına ayrılmamış açık. Yalnız ölçü (routes/plans.mjs taken): kuyruk değişmez.
     let whole = Math.max(0, (card.coverGross || 0) - (card.coverTotal || 0));
@@ -1950,50 +1951,93 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   //   S102 = A: birden çok önceki gün netleşmesinde en YENİ önce geri alınır (aynı günün netleşmesi kalır, önceki günün karşı kalemi açılır).
   //   S103 = A: verilen avansın kalemle kapanışı netleşme DEĞİLDİR (kesin) — geri alınan yalnız iki yükümlülük kaleminin netleşmesi.
   // FATURA DURUMU (G2) bu kurallardan etkilenmez (karşı yönlü iki fatura birbirini yalnız Mahsup Et ile kapatır — karar (5)).
-  const nettings = [];
+  // Netleşme defteri: eşleşen iki kalem satırı birlikte taşır (pairs, yazılış sırasıyla); eşleşmesi olan kalemler vade sırasında durur (matched).
+  const matched = { debit: [], credit: [] };
+  const drop = (list, row) => {
+    const at = list.indexOf(row);
+    if (at >= 0) list.splice(at, 1);
+  };
+  const pair = (debit, credit, amount, date) => {
+    const row = { debit, credit, amount, date, forward: debit.closures.at(-1), reverse: credit.closures.at(-1) };
+    for (const [list, item] of [[matched.debit, debit], [matched.credit, credit]]) {
+      if (!item.pairs?.length) {
+        let low = 0;
+        for (let high = list.length; low < high;) {
+          const middle = (low + high) >> 1;
+          if (s2(list[middle], item) < 0) low = middle + 1;
+          else high = middle;
+        }
+        list.splice(low, 0, item);
+      }
+      (item.pairs ||= []).push(row);
+    }
+  };
+  const unpair = (row, amount) => {
+    row.amount -= amount;
+    for (const [list, item, closure] of [[matched.debit, row.debit, row.forward], [matched.credit, row.credit, row.reverse]]) {
+      closure.amount -= amount;
+      if (closure.amount > 0) continue;
+      for (const rows of [item.closures, item.freeClosures]) drop(rows, closure);
+      drop(item.pairs, row);
+      if (!item.pairs.length) drop(list, item);
+    }
+  };
   const isPurchaseReturn = target => target.sign > 0 && ((target.kind === "note" && kindOf(target.line) === "purchase_return") || (target.kind === "stock" && target.line?.stockReason === "preturn"));
-  const freePayment = item => !item.due && !item.linkedOnly && (item.kind === "payment" || item.kind === "stock");
+  const freePayment = item => !item.due && !item.linkedOnly && (input.idlePairs || item.kind === "payment" || item.kind === "stock" || item.kind === "note");
   const reopen = (target, amount) => {
     target.left += amount;
     const list = listFor(target, true);
     if (!list.includes(target)) list.push(target);
   };
-  const unnet = item => {
-    const reopened = new Set();
-    // 2.5.2 KİLİT TUR 4b-2 (S-KS35-6 = A): Mahsup Et'in kilitle kesilen kısmının kalemi kilitli dönemdeki (≤ L) netleşmeyi geri almaz — kilit anındaki kapanış yerinde kalır.
-    const undo = nettings.filter(row => row.amount > 0 && row.date < item.born && !(item.offsetCut && row.date <= item.lockDay)).sort((a, b) => (a.date !== b.date ? (a.date < b.date ? 1 : -1) : b.seq - a.seq));
-    for (const row of undo) {
-      if (!(item.left > 0)) break;
-      const take = Math.min(item.left, row.amount);
-      row.amount -= take;
-      for (const [owner, closure] of [[row.debit, row.forward], [row.credit, row.reverse]]) {
-        closure.amount -= take;
-        if (!(closure.amount > 0)) {
-          owner.closures.splice(owner.closures.indexOf(closure), 1);
-          const free = owner.freeClosures.indexOf(closure);
-          if (free >= 0) owner.freeClosures.splice(free, 1);
+  // S95 = A, S102 = A: bağsız ödeme kendi tarafının borçlarını olağan sırasıyla kapatır; önceki günlerde karşı tarafla netleşmiş tutar da sıradadır. Borcun açık kısmı yetmezse netleşmesi geri alınır
+  // (en yenisi önce); böylece açılan karşı kalemler ödeme bitince kalanlarla yeniden netleşir. O günün netleşmesi yerinde kalır (S97 = A). Kart açılırken borçtan düşülmüş netleşme (kart kalanı
+  // taşır) en son çözülür.
+  const payOwn = (item, list, against) => {
+    const [own, other] = item.sign < 0 ? ["debit", "credit"] : ["credit", "debit"];
+    const whole = item.line?.origin === "doubtful" || item.line?.origin === "stock"; // kendi borcunu arayan satır: borç sıranın sonunda olabilir
+    const freed = new Set();
+    for (const late of [false, true]) {
+      // 2.5.2 KİLİT TUR 4b-2 (S-KS35-6 = A): Mahsup Et'in kilitle kesilen kısmının kalemi kilitli dönemdeki (≤ L) netleşmeyi geri almaz — kilit anındaki kapanış yerinde kalır.
+      const loose = row => row.date < item.born && !(item.offsetCut && row.date <= item.lockDay) && Boolean(row.card) === late;
+      const lent = new Map();
+      let need = whole ? Infinity : item.left;
+      for (const debt of matched[own]) {
+        if (!(need > 0)) break;
+        const amount = debt.pairs.reduce((sum, row) => (loose(row) ? sum + row.amount : sum), 0);
+        if (!(amount > 0)) continue;
+        lent.set(debt, amount);
+        need -= amount;
+      }
+      for (const [debt, amount] of lent) debt.left += amount;
+      meet(item, [list], [...new Set([...against, ...lent.keys()])].filter(debt => debt.left > 0));
+      for (const [debt, amount] of lent) {
+        let undone = Math.max(0, amount - debt.left);
+        debt.left -= amount - undone;
+        for (const row of undone > 0 ? debt.pairs.filter(loose).reverse() : []) {
+          const take = Math.min(undone, row.amount);
+          if (!(take > 0)) break;
+          undone -= take;
+          unpair(row, take);
+          reopen(row[other], take);
+          freed.add(row[other]);
         }
       }
-      // Ödemenin kendi tarafı: tahsilat (−) borç kalemini, bizim Ödememiz (+) alacak kalemini kapatır; öbür kalem yeniden açılır.
-      if (item.sign < 0) {
-        row.debit.left += take;
-        close(row.debit, item, take, item.lockFreed ? "locked" : "auto", item.born);
-        reopen(row.credit, take);
-        reopened.add(row.credit);
-      } else {
-        row.credit.left += take;
-        close(item, row.credit, take, item.lockFreed ? "locked" : "auto", item.born);
-        reopen(row.debit, take);
-        reopened.add(row.debit);
-      }
+      if (!(item.left > 0)) break;
     }
-    // bothQueues'un asıl geçişi: karşı tarafın boştaki parasıyla eşleşmeyen para, yeniden açılan kendi borcunu kapatır.
-    for (const debt of input.idlePairs ? [...reopened].sort(s2) : []) {
-      const list = listFor(debt, false);
-      meet(debt, [list], list.filter(other => !other.due));
-      const own = listFor(debt, true);
-      if (!(debt.left > 0) && own.includes(debt)) own.splice(own.indexOf(debt), 1);
+    for (const debt of [...freed].filter(debt => debt.left > 0).sort(byPlace)) {
+      const { born } = debt;
+      debt.born = item.born;
+      if (debt.sign > 0 || input.idlePairs) ownMoneyFirst(debt);
+      meet(debt, [listFor(debt, false)], [...listFor(debt, false)]);
+      debt.born = born;
     }
+    for (const side of [open.netDebit, open.netCredit]) for (let i = side.length - 1; i >= 0; i -= 1) if (!(side[i].left > 0)) side.splice(i, 1);
+  };
+  // Gelen borç önce kendi tarafının boştaki parasını alır (fatura listesindeki gibi; S99 = A): satışta her zaman (müşterinin avansı ile ona borcumuz birlikte açıkken — S109), alışta yalnız iadesi
+  // olan iki yönlü caride (S105 = A: alışın kalanı verilen avans dahil tek vade sırasıyla kapanır).
+  const ownMoneyFirst = debt => {
+    const list = listFor(debt, false);
+    meet(debt, [list], list.filter(other => !other.due && !other.offsetCut && other.side === debt.side));
   };
   // Ç5-B tur 2b-2 (S99 = A "fatura listesi, kart, Vade Takip, zil AYNI sayıyı gösterir" + S98 = A "avans da kalemdir, vade (= ödeme günü) sırasına girer"): fatura
   // durumunda (side) da karşı tarafın NETLEŞMEMİŞ bağsız parası (müşteriye yaptığımız Ödeme / tedarikçinin bize yaptığı ödeme — avans) gelen bağsız paranın karşısında
@@ -2054,7 +2098,6 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     const { home } = debt;
     const freed = debt.closures.map(({ payer, amount }) => [payer, amount]);
     for (const [money] of freed) for (const row of money.closures) if (row.payer === debt) row.amount = 0;
-    for (const row of nettings) if (row.debit === debt || row.credit === debt) row.amount = 0;
     const list = listFor(debt, true);
     if (list.includes(debt)) list.splice(list.indexOf(debt), 1);
     Object.assign(debt, { closures: [], freeClosures: [], left: 0 });
@@ -2071,6 +2114,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       closeDiscount(item, open.rDue, discount);
       if (!(item.left > 0)) return;
     }
+    if (mode === "net" && item.due && (item.sign > 0 || input.idlePairs)) ownMoneyFirst(item);
     const lists = againstOf(item);
     const all = lists.length === 1 ? lists[0] : [...lists[0], ...lists[1].filter(isFreeMoney)];
     // 2.5.8 (S-258-10 = A): Mevcut Borç kartından alınan, taksitleri aşan para o kartta kalır: önce kartın bölünmemiş kısmının durduğu borcu kapatır, artanı sıradakine gider.
@@ -2091,8 +2135,9 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       if (!(item.left > 0)) return;
     }
     const money = moneyLast(item) ? all.filter(other => other.kind === "payment") : [];
-    meet(item, lists, money.length ? all.filter(other => other.kind !== "payment") : all);
-    if (mode === "net" && item.left > 0 && !item.line?.measure && freePayment(item) && nettings.length) unnet(item);
+    const first = money.length ? all.filter(other => other.kind !== "payment") : all;
+    if (mode === "net" && matched[item.sign < 0 ? "debit" : "credit"].length && !item.line?.measure && freePayment(item)) payOwn(item, lists[0], [...first]);
+    else meet(item, lists, first);
     if (money.length && item.left > 0) meet(item, lists, money);
     if (item.left > 0) listFor(item, true).push(item);
   };
@@ -2175,7 +2220,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
         const [target, payer] = mode === "side" ? (item.due ? [item, other] : [other, item]) : item.sign > 0 ? [item, other] : [other, item];
         const date = item.born > other.born ? item.born : other.born;
         close(target, payer, take, payer.lockFreed ? "locked" : "auto", date);
-        if (mode === "net" && item.due && other.due) nettings.push({ debit: target, credit: payer, amount: take, date, seq: nettings.length, forward: target.closures.at(-1), reverse: payer.closures.at(-1) });
+        if (mode === "net" && item.due && other.due) pair(target, payer, take, date);
       }
       for (const list of lists) for (let i = list.length - 1; i >= 0; i -= 1) if (!(list[i].left > 0)) list.splice(i, 1);
     }
