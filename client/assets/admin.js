@@ -792,33 +792,36 @@
     trashPage = Number(button.dataset.page);
     loadTrash();
   });
+  // Geri yüklemenin soruları (her biri en çok bir kez, art arda da çıkabilir): siparişte kalandan fazla (2.5.8 kural 6), stok eksiye, Kasa eksiye (2.5.8, S-258-31 = A) ve banka hesabı eksiye
+  // (Yargıç K2, plan §3.9 K7; Hakem K5: cash-negative + accountId). Engelle (cash-blocked), pasif hesap ve yetki engeli sorulmaz; nedeni bildirilir.
+  const RESTORE_ASKS = [
+    { flag: "orderForce", title: "Siparişten Fazla", why: "siparişte kalandan fazlasını yazıyor", when: data => data.code === "order-exceeds" },
+    { flag: "stockForce", title: "Eksi Stok", why: "stok eksiye düşecekti", when: data => data.code === "stock-negative" },
+    { flag: "cashForce", title: "Eksi Bakiye", why: "bakiye eksiye düşecekti", when: data => data.code === "cash-negative" && !data.accountId },
+    { flag: "negativeOk", title: "Eksi Bakiye", why: "işlem banka hesabının bakiyesini eksiye düşürüyor", when: data => data.code === "cash-negative" && data.accountId },
+  ];
+  async function askedRestore(send) {
+    const flags = {};
+    for (;;) {
+      try {
+        // cashForce yalnız Kasa'nın onayıdır: banka hesabı ayrıca sorulur.
+        return await send({ ...flags, ...(flags.cashForce && !flags.negativeOk ? { negativeOk: false } : {}) });
+      } catch (error) {
+        const ask = error?.status === 409 && RESTORE_ASKS.find(item => !flags[item.flag] && item.when(error.data || {}));
+        if (!ask) throw error;
+        const go = await HOF.confirm({ title: ask.title, message: `${String(error.message || "").replace(/\s*Yine de kaydedilsin mi\?\s*$/, "")} Yine de geri yüklensin mi?`, confirmLabel: "Yine de Geri Yükle", cancelLabel: "Vazgeç", danger: true });
+        if (!go) throw new HOF.ApiError(`Geri yüklenmedi: ${ask.why}.`, 409, { code: "bank-negative-cancelled" });
+        flags[ask.flag] = true;
+      }
+    }
+  }
   $("#adm-trash").addEventListener("click", async event => {
     const button = event.target.closest("[data-restore]");
     if (!button) return;
     const id = button.closest("tr").dataset.id;
     button.disabled = true;
     try {
-      const send = (extra = {}) => HOF.api("/api/admin/trash/restore", { method: "POST", body: { id, ...extra } });
-      let result;
-      try {
-        result = await send();
-      } catch (error) {
-        // Yargıç K2 (plan §3.8, §3.9 K7): banka hesabını eksiye düşüren geri yükleme Uyar'daki hesapta sorulur ("Yine de Geri Yükle" →
-        // negativeOk). Engelle (cash-blocked), pasif hesap ve yetki engeli sorulmaz; nedeni bildirilir. Hakem K5: banka hesabının reddi
-        // cash-negative + accountId (plan §7).
-        // 2.5.8: siparişte kalandan fazlasını yazan fatura / taslak geri yüklenirken de sorulur.
-        if (error?.data?.code === "order-exceeds") {
-          const more = await HOF.confirm({ title: "Siparişten Fazla", message: `${error.message} Yine de geri yüklensin mi?`, confirmLabel: "Yine de Geri Yükle", cancelLabel: "Vazgeç", danger: true });
-          if (!more) throw new HOF.ApiError("Geri yüklenmedi: siparişte kalandan fazlasını yazıyor.", 409, { code: "bank-negative-cancelled" });
-          result = await send({ orderForce: true });
-          HOF.toast(result.message || "Geri yüklendi.", { type: "success" });
-          return loadTrash();
-        }
-        if (error?.data?.code !== "cash-negative" || !error.data.accountId) throw error;
-        const go = await HOF.confirm({ title: "Eksi Bakiye", message: String(error.message || "").replace(/Yine de kaydedilsin mi\?\s*$/, "Yine de geri yüklensin mi?"), confirmLabel: "Yine de Geri Yükle", cancelLabel: "Vazgeç", danger: true });
-        if (!go) throw new HOF.ApiError("Geri yüklenmedi: işlem banka hesabının bakiyesini eksiye düşürüyor.", 409, { code: "bank-negative-cancelled" });
-        result = await send({ negativeOk: true });
-      }
+      const result = await askedRestore(flags => HOF.api("/api/admin/trash/restore", { method: "POST", asksItself: true, body: { id, ...flags } }));
       HOF.toast(result.message || "Geri yüklendi.", { type: "success" });
       loadTrash();
     } catch (error) {

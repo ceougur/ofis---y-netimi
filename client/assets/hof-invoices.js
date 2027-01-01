@@ -3591,7 +3591,7 @@
     loadList();
   }
   // v2.0.17 (müşteri): Sil — taslak, kaydedilmiş (etkiler iptaldeki gibi tek işlemde geri alınır) ve iptal edilmiş belge
-  // Silinenler'e gider; Yönetim → Silinenler'den geri yüklenirse etkisiz, "İptal Edildi" olarak döner.
+  // Silinenler'e gider; Yönetim → Silinenler'den geri yüklenirse silinmeden önceki hâliyle döner (2.5.8, S-258-31 = A).
   // Alışta ve müşterinin numarasıyla gelen iadede numara karşı tarafındır: belge silinince aynı numara yeniden girilir (S-258-85).
   const numberedByUs = doc => isOwn(doc.kind) || Boolean(doc.internalNumber);
   const deleteIntro = (status, docs) =>
@@ -3599,7 +3599,7 @@
       ? "Taslak deftere işlenmemişti; Silinenler'e gider, oradan geri alınabilir."
       : status === "cancelled"
         ? "Belge zaten iptal edilmişti (etkisiz); listeden kalkar, Silinenler'e gider."
-        : `Bütün etkileri birlikte geri alınır (stok, cari borç/alacak, peşin tahsilat/ödeme ve Kasa, çek/senet, taksit kartı); belge Silinenler'e gider, geri yüklenirse “İptal Edildi” olarak etkisiz döner.${docs.some(numberedByUs) ? " Belgenin numarası kullanılmış sayılır, yeni belgeye verilmez; yalnız entegratöre hiç gitmemiş son e-Belge numarası yeniden kullanılır." : ""}`;
+        : `Bütün etkileri birlikte geri alınır (stok, cari borç/alacak, peşin tahsilat/ödeme ve Kasa, çek/senet, taksit kartı); belge Silinenler'e gider. Oradan geri yüklenirse kendi numarası, tarihi ve bütün etkileriyle döner.${docs.some(numberedByUs) ? " Belgenin numarası kullanılmış sayılır, yeni belgeye verilmez; belge geri yüklenirse yine bu numarayı taşır. Yalnız entegratöre hiç gitmemiş son e-Belge numarası yeniden kullanılır." : ""}`;
   function deleteForm(doc) {
     HOF.formModal({
       title: `${docTitle(doc)} Silinsin mi?`,

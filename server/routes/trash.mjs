@@ -229,7 +229,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
         actorId: item.deleted_by,
         actorName: item.actor_name,
         restorable: true,
-        note: item.kind === "invoice" ? (item.was_status === "draft" ? "Taslak olarak Fatura listesine geri döner." : "Etkisiz, “İptal Edildi” olarak Fatura listesine geri döner (stok, cari, Kasa değişmez).") : item.kind === "free-row" || item.kind === "free-column" ? "Eski sırasına araya eklenir; o arada eklenenler kayar, üzerine yazılmaz." : item.kind === "stock-move" ? "Aynı miktar ve tarihle geri eklenir; mevcut stok yeniden hesaplanır." : HISTORY_KINDS[item.kind] ? "Kaydın işlem geçmişine aynı haliyle geri döner." : "Aynı tutar ve tarihle geri eklenir; Kasa yeniden hesaplanır.",
+        note: item.kind === "invoice" ? (item.was_status === "draft" ? "Taslak olarak Fatura listesine geri döner." : item.full ? "Kendi numarası, tarihi ve bütün etkileriyle geri döner (stok, cari, Kasa, çek/senet, taksit kartı); hiç silinmemiş gibi." : "Etkisiz, “İptal Edildi” olarak Fatura listesine geri döner (stok, cari, Kasa değişmez).") : item.kind === "free-row" || item.kind === "free-column" ? "Eski sırasına araya eklenir; o arada eklenenler kayar, üzerine yazılmaz." : item.kind === "stock-move" ? "Aynı miktar ve tarihle geri eklenir; mevcut stok yeniden hesaplanır." : HISTORY_KINDS[item.kind] ? "Kaydın işlem geçmişine aynı haliyle geri döner." : "Aynı tutar ve tarihle geri eklenir; Kasa yeniden hesaplanır.",
       });
     }
     return newestFirst(items);
@@ -559,8 +559,8 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
     } else if (item.kind === "stock-move" && stock?.restoreMove) {
       message = stock.restoreMove(user, item, payload, { force: banking.forced(body), banking });
     } else if (item.kind === "invoice" && invoices?.restoreDeleted) {
-      // v2.0.17: silinen fatura satırlarıyla geri gelir; kaydedilmiş belge "İptal Edildi" olarak (etkisiz) döner.
-      message = invoices.restoreDeleted(user, item, payload, { orderOk: body.orderForce === true });
+      // 2.5.8 (S-258-31 = A): silinen kaydedilmiş fatura bütün etkileriyle döner; etkileri saklanmamış eski silme ve iptal edilmişken silinen belge "İptal Edildi" döner.
+      message = invoices.restoreDeleted(user, item, payload, { orderOk: body.orderForce === true, stockOk: body.stockForce === true, cashOk: body.cashForce === true, negativeOk: banking.forced(body) });
     } else if (item.kind === "free-row" || item.kind === "free-column") {
       const sheet = store.get("SELECT deleted_at FROM free_sheets WHERE id = ?", payload.sheetId);
       if (!sheet) throw new HttpError(409, "Satırın sayfası artık yok; geri yüklenemez.");

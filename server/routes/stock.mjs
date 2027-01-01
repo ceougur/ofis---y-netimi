@@ -944,6 +944,15 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     // 2.5.7 (S-255-18 = A): belgenin karta yazdığı fiyatlar etkisi geri alınmadan ÖNCE okunur, kart SONRA yenilenir. removeFor'a konmaz: Düzenle de onu çağırır, belge yeniden yazılmadan kart okunamaz.
     pricesOf: invoiceId => invoicePricesOf(store, invoiceId),
     // traced: belgenin izi yazıldıktan sonra çağrılıyor (Düzenle).
+    restorePrice: (itemId, invoiceId) => restoreCardPrice(store, itemId, invoiceId, lastTraceAt(store)),
+    // 2.5.8 (S-258-31 = A): geri yüklenen faturanın ürünleri — stok geri yüklemeyle azalıp eksiye düşüyorsa sorulur (bütün ürünler tek soruda).
+    levels: itemIds => new Map(itemIds.map(itemId => [itemId, stockLevel(store.get(`${ITEM_SQL} WHERE i.id = ?`, itemId), movesOf(itemId)).qty])),
+    assertLevels(itemIds, before, force = false) {
+      if (force) return;
+      const after = this.levels(itemIds);
+      const short = itemIds.filter(itemId => after.get(itemId) < -1e-9 && after.get(itemId) < before.get(itemId) - 1e-9).map(itemId => ({ ...store.get("SELECT name, unit, kind FROM stock_items WHERE id = ?", itemId), before: before.get(itemId), after: after.get(itemId) })).filter(item => item.kind !== "service");
+      if (short.length) throw new HttpError(409, `Belge geri gelince stok eksiye düşer: ${short.map(item => `“${item.name}” ${qtyText(item.before)} ${item.unit} iken ${qtyText(item.after)} ${item.unit} olur`).join("; ")}.`, { code: "stock-negative", available: short[0].before, after: short[0].after });
+    },
     refreshPrices: (prices, { traced = false } = {}) => refreshCardPrices(store, prices, traced ? lastTraceAt(store) : now()),
     publish: (user, itemIds) => itemIds.forEach(itemId => changed(user, { itemId })),
   };

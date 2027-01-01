@@ -472,6 +472,23 @@ export function createStore(db) {
         throw error;
       }
     },
+    /**
+     * 2.5.8 (S-258-31 = A) — süren EN DIŞ işlemin o tablolarda değiştirdikleri: { before: işlemden önceki satırlar, added: işlemde eklenmiş (duran) satırlar }; her satırda __rowid. Silinen belgenin
+     * etkileri Silinenler'e bununla yazılır (lib/invoice-restore.mjs). Kapının kapsamından okunur; kapısız ya da çözülemeyen yazım varsa null.
+     */
+    touchedRows(tables) {
+      if (!scope || depth === 0 || scope.unknown) return null;
+      const out = {};
+      for (const table of tables) {
+        const born = scope.born.get(table);
+        const added = [...(scope.inserted.get(table) || [])];
+        out[table] = {
+          before: [...(scope.before.get(table) || new Map())].filter(([rowid]) => !born?.has(rowid)).map(([, row]) => ({ ...row })),
+          added: added.length ? store.all(`SELECT rowid AS __rowid, * FROM ${table} WHERE rowid IN (SELECT value FROM json_each(?))`, JSON.stringify(added)) : [],
+        };
+      }
+      return out;
+    },
     /** Mutabakat denetimi ekle: fn({ tables }) — hata fırlatırsa işlem geri alınır; after() başarılı COMMIT sonrası. */
     addCommitGuard(guard) {
       guards.push(guard);

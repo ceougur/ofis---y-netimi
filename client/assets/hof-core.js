@@ -524,13 +524,14 @@
   HOF.ApiError = ApiError;
   // v2.0.13: Kasa'yı eksiye düşürecek çıkışta sunucu "cash-negative" döner; burada sorulur, onaylanırsa aynı istek
   // "cashForce" ile yeniden gönderilir (her form ayrı ayrı ele almasın). Vazgeçilirse form açık kalır.
+  // asksItself: soruyu çağıran kendi sözleriyle sorar (Silinenler: "Yine de Geri Yükle").
   HOF.api = async (path, options = {}) => {
     try {
       return await rawApi(path, options);
     } catch (error) {
       const body = options.body;
       const removing = String(options.method || "").toUpperCase() === "DELETE";
-      if (error?.status !== 409 || error.data?.code !== "cash-negative" || (!removing && (!body || typeof body !== "object"))) throw error;
+      if (error?.status !== 409 || error.data?.code !== "cash-negative" || options.asksItself === true || (!removing && (!body || typeof body !== "object"))) throw error;
       // Hakem K5 (plan §7): banka hesabının eksi bakiye reddi de cash-negative'dir ama accountId taşır; onu formun kendi sorusu sorar
       // (HOF.bank.withConfirms: hesabın adı ve bakiyesiyle, işlemin adıyla "Yine de İptal Et / Sil / Geri Yükle"). Burada yalnız Kasa sorulur.
       if (error.data?.accountId) throw error;

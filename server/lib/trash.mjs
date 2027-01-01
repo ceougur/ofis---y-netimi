@@ -38,7 +38,7 @@ export function createTrash(store, { now: clock = systemClock } = {}) {
   const field = name => `CASE WHEN json_valid(t.payload_json) THEN json_extract(t.payload_json, '$.${name}') END`;
   const open = () =>
     store.all(`SELECT t.id, t.kind, t.ref, t.dataset_key, t.title, t.detail, t.deleted_by, t.deleted_at, COALESCE(u.display_name, '') AS actor_name,
-      ${field("amount")} AS amount, ${field("date")} AS date, ${field("kind")} AS entry_kind, ${field("wasStatus")} AS was_status, ${field("receiptNo")} AS receipt_no
+      ${field("amount")} AS amount, ${field("date")} AS date, ${field("kind")} AS entry_kind, ${field("wasStatus")} AS was_status, ${field("receiptNo")} AS receipt_no, ${field("effects.v")} AS full
       FROM trash t LEFT JOIN users u ON u.id = t.deleted_by WHERE t.restored_at IS NULL ORDER BY t.deleted_at DESC, t.rowid DESC`);
   const get = id => store.get("SELECT * FROM trash WHERE id = ? AND restored_at IS NULL", String(id || ""));
   const markRestored = (id, user) => store.run("UPDATE trash SET restored_at = ?, restored_by = ? WHERE id = ?", now(), user?.id || "", id);
