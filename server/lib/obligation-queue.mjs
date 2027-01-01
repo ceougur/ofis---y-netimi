@@ -602,10 +602,15 @@ function implicitRefunds(input) {
   const noteKeyOf = item => (item.kind === "note" ? item.line.sourceId : item.line?.origin === "stock" ? item.line.sourceId || "" : "");
   const isNote = item => Boolean(noteKeyOf(item)) && !item.due;
   const openNotes = first.items.filter(item => isNote(item) && item.left > 0);
-  // Bir tarafın iadelerinin geri ödeme dışında kapattığı − iadeye gidemeyen paranın (bağlı, karttan) boşta kalanı: bağsız paranın iade yüzünden boşta kalan kısmı en çok budur.
-  const ownReturned = items => {
+  // Bir tarafın iadelerinin geri ödeme dışında kapattığı − iadeye gidemeyen paranın (bağlı, karttan) boşta kalanı: bağsız paranın iade yüzünden boşta kalan kısmı en çok budur. Borcu başka parayla
+  // kapanmış Mevcut Borç kartının yalnız tahsilatını taşıyan taksiti de boşta kalmış paradır (taksit tutarı kartın tükettiği borcu aşar).
+  const ownReturned = (state, side) => {
     let sum = 0;
-    for (const item of items) {
+    for (const card of side === "r" ? state.cards.values() : []) {
+      if (card.kind === "cover") sum -= Math.max(0, card.installments.reduce((total, inst) => total + inst.amount, 0) - (card.consumedFrom || []).reduce((total, { take }) => total + take, 0));
+    }
+    for (const item of state.items) {
+      if (item.side !== side) continue;
       if (isNote(item)) for (const c of item.closures) sum += c.reverse && c.payer?.due && c.payer.kind !== "pseudo" ? c.amount : 0;
       else if (!item.due && !isMoney(item)) sum -= item.left;
     }
@@ -621,7 +626,7 @@ function implicitRefunds(input) {
     if (!notes.length) continue;
     // 2.5.8 ET-63 (S-258-37 = A): bu tarafın KENDİ iadesi borcu kapattığı için boşta kalan para artan değildir — iade edilen malın bedelidir, karşı tarafın iadesinin geri ödemesi sayılmaz. Yalnız onu
     // aşan para sayılır (lib/invoice-settle.mjs passes ile aynı kural). Bağlı ya da karttan alınmış paranın boşta kalanı iadenin payından önce düşer.
-    let returned = ownReturned(second.items.filter(item => item.side === sideName));
+    let returned = ownReturned(second, sideName);
     // 2.5.5: ölçüm satırı (line.measure — arrive) iadeyi yalnız karşı tarafın o güne kadar alınmış ve boşta kalmış parası kadar geri öder: iadeden SONRA alınan para o satışın değildir. Fazlası
     // iadenin kapattığı borcu yeniden açardı, o borç "açık" değildir.
     const idle = second.items.filter(item => isMoney(item) && item.side === otherSide && item.left > 0).sort(eventOrder).map(({ date, left }) => ({ date, left }));

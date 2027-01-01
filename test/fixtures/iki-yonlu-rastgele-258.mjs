@@ -27,7 +27,9 @@ function taraf(kayitlar, yon, { acikIade = [], geri = new Map(), giden = new Map
       if (!b.borc.kartli) p.kartDisi += pay;
     }
   };
-  for (const tur of ["bagli", "iade"]) for (const p of paralar) if (p.k.tur === tur && p.k.hedef) for (const b of borclar.filter(x => x.borc === p.k.hedef).sort(vadeSirasi)) kapat(b, p);
+  // Kendi faturasına gidenler: önce para, sonra iade; Mevcut Borç kartına giren faturada ise yazım sırasıyla (S255 = A: iadeden sonra yazılmış bağlı ödeme iadeden sonra).
+  const onde = p => (p.k.hedef.ikiKart || p.k.tur === "bagli" ? 0 : 1);
+  for (const p of paralar.filter(x => x.k.hedef).sort((a, b) => onde(a) - onde(b) || sirala(a, b))) for (const b of borclar.filter(x => x.borc === p.k.hedef).sort(vadeSirasi)) kapat(b, p);
   const gelenBorc = [];
   const gelenPara = [];
   for (const x of [...borclar, ...paralar].sort(sirala)) {
@@ -97,16 +99,17 @@ const ISLEM = {
   },
   /** Tek satış, iki Mevcut Borç kartı (bir işin iki kartı). */
   ikiKartliSatis: async (x, d) => {
-    if (d.kayitlar().some(k => k.yon === "r" || (k.yon === "p" && k.tur === "para"))) return; // kartlar yalnız bu satışı böler
+    if (d.kayitlar().some(k => k.yon === "r" || (k.yon === "p" && k.tur === "para"))) return; // kartlar yalnız bu satışı, tamamıyla böler
     const k = await d.belge("r", "sale", x);
     if (!k) return;
-    k.ikiKart = [];
+    Object.assign(k, { ikiKart: [], taksitler: [] });
     for (const [pay, gun] of [[x.tutar / 2, 30], [x.tutar / 2, 60]]) {
       const r = await d.dene("borç kartı", d.p.api.post(d.p.w("plans"), { name: "Kart", registeredOn: d.gun, total: String(pay), accountId: d.o.C, mode: "auto", count: "2", firstDue: tarih(x.gunNo + gun)[0], coversBalance: true }));
-      if (r) k.ikiKart.push(r.id ?? r.plan.id);
+      if (!r) continue;
+      k.ikiKart.push(r.id ?? r.plan.id);
+      k.taksitler.push(...(await d.p.ok("kart", d.p.api.get(d.p.w(`plans/${k.ikiKart.at(-1)}`)))).items.map(i => [i.dueDate, Number(i.amount)]));
     }
     d.o.kartlar.push(...k.ikiKart);
-    k.kartli = false;
   },
   satisIade: async (x, d) => d.iade("r", x),
   alisIade: async (x, d) => d.iade("p", x),
@@ -201,11 +204,17 @@ async function oku(p, o, ad) {
   const { headers, rows } = await p.rapor("acik-faturalar", `account=${o.C}`);
   const kalan = new Map(rows.map(row => [row[headers.indexOf("Fatura No")], Number(String(row[headers.indexOf("Kalan")]).replace(/\./g, "").replace(",", ".").replace(/[^\d.-]/g, ""))]));
   const liste = new Map((await p.ok("fatura listesi", p.api.get(p.w(`invoices?tab=all&limit=200&account=${o.C}`)))).invoices.map(row => [row.id, Number(row.open)]));
-  const belgeler = o.defter.filter(k => k.fatura && !k.yok).map(k => {
-    const rapordan = kalan.get(k.belgeNo) || 0;
-    const listeden = liste.get(k.fatura);
-    return { no: k.no, yon: k.yon, kart: Boolean(k.kart || k.ikiKart), devirli: listeden === undefined, program: k.kart ? listeden ?? null : rapordan, liste: listeden ?? null, model: beklenen.get(k) };
-  });
+  const belgeler = [];
+  for (const k of o.defter.filter(x => x.fatura && !x.yok)) {
+    const listede = liste.has(k.fatura);
+    // Kartlı satışın borcu kartında durur: belgenin kendi açığı fatura penceresinden. Arşive gitmiş kartlı belgenin böyle bir ekranı yoktur (program: null → karşılaştırılmaz, kartın Kalan'ı okunur).
+    let program = kalan.get(k.belgeNo) || 0;
+    if (k.kart || k.ikiKart) {
+      const f = listede ? await p.ok("fatura", p.api.get(p.w(`invoices/${k.fatura}`))) : null;
+      program = f && Number(f.ownOpen ?? f.open) + (k.kart ? Number(f.noted) || 0 : 0);
+    }
+    belgeler.push({ no: k.no, yon: k.yon, kart: Boolean(k.kart || k.ikiKart), program, liste: listede && !k.kart && !k.ikiKart ? liste.get(k.fatura) : null, model: beklenen.get(k) });
+  }
   const { totals } = await p.ok("cari", p.api.get(p.w(`accounts/${o.C}`)));
   const kartlar = [];
   for (const id of o.kartlar) kartlar.push(Number((await p.ok("kart", p.api.get(p.w(`plans/${id}`)))).totals.remaining));
