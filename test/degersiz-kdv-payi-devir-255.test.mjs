@@ -262,7 +262,7 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.4'ün GERÇEK koduyla d
       D.gun("2027-02-20");
       kapanmis.did[0] = await p.supheliAl(kapanmis.C, 6000, "2027-02-20");
       const yeniden = await p.form(kapanmis.C, kapanmis.did[0], "2027-02-20", "6000");
-      assert.deepEqual([yeniden.vatShareMinor, yeniden.vatShareWhy], [0, CIKARMA], "Kayıtları Kapanmış");
+      assert.deepEqual([yeniden.vatShareMinor, yeniden.vatShareWhy], surum ? [0, CIKARMA] : [100000, ""], "Kayıtları Kapanmış"); // 2.5.8 (8. iş): BEKLENTİ BİLEREK DEĞİŞTİ — bu kodun satırı düştüğü borcu saklar
       const yeni = o["Yeni Borç"]; // 2027'nin faturası 2027'nin kaydında: devirle gelen satırların yeni günü onu susturmaz
       await p.fatura(yeni.C, "2027-02-20", { net: 5000, kdv: 20 });
       const pay = await p.form(yeni.C, await p.supheliAl(yeni.C, 6000, "2027-02-20"), "2027-02-20", "6000");

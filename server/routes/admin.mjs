@@ -7,6 +7,7 @@ import { auditSight, createAuditLog, stampOf } from "../lib/audit-log.mjs";
 import { BACKUP_NAME } from "../lib/backup.mjs";
 import { bookTypeLabel } from "../lib/book-type.mjs";
 import { auditBackups } from "../lib/backup-audit.mjs";
+import { caseCards } from "../lib/case-page.mjs";
 import { screenOf } from "../lib/error-log.mjs";
 import { HttpError, SECURITY_HEADERS, limited, ok, readJson, sendBuffer, text } from "../lib/http.mjs";
 import { rowTitle } from "./trash.mjs";
@@ -464,7 +465,7 @@ export function registerAdminRoutes(router, context) {
     const named = context.dataset?.recordNames?.(rows) || [];
     return rows.map((row, index) => named[index] || rowTitle(row.values));
   };
-  const auditLogFor = user => createAuditLog({ store, roleName, can: auditSight(user), rowNames, hiddenTabs: () => context.dataset?.hiddenTabs?.() || [], companyCode: context.company?.()?.code || "" });
+  const auditLogFor = user => createAuditLog({ store, roleName, can: auditSight(user), rowNames, hiddenTabs: () => context.dataset?.hiddenTabs?.() || [], cardOf: context.dataset ? caseCards(store, context.dataset) : undefined, companyCode: context.company?.()?.code || "" });
   const auditQuery = url => {
     const get = name => text(url.searchParams.get(name));
     const day = name => (/^\d{4}-\d{2}-\d{2}$/.test(get(name)) && !Number.isNaN(Date.parse(get(name))) ? get(name) : "");

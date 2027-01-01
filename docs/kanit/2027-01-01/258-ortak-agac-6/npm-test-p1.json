@@ -1,0 +1,75 @@
+{
+  "ad": "258-ortak-agac-6/npm-test-p1",
+  "komut": "node tools/test-parca.mjs 1/4",
+  "commit": "f0dc94f72282f4a26073078a426e62bfcaf28d1c",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5796 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2027-01-01T00:00:14.020Z",
+  "sure_sn": 2310.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 3062,
+    "gecen": 3055,
+    "basarisiz": 7,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "parca": {
+    "no": 1,
+    "toplam": 4,
+    "dosya": 272,
+    "depo": 1087,
+    "ozet": "591265c4fb6f8518c4b7a79154b6b9ecb7bd44af0659f291bba4a0d5f571f57d"
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 7 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "A1 — Kurulum Sihirbazı ortasında SIGKILL (elektrik kesintisi) › işlem geçmişi yazılırken kesinti → bağ, Devir Kapanışı, kurulum kaydı, istek kaydı yok; aynı istek kimliğiyle yeniden çalışır; İşlem No boşluksuz",
+      "konum": "test/banka-210-ariza.test.mjs:92:3",
+      "hata": "İşlem No kesintide harcanmadı · + actual - expected · + 'BNK-2026-000004' (beklenen BNK-2027-000004, gelen BNK-2026-000004)"
+    },
+    {
+      "ad": "Gözden geçirme 2.4.2: sıfırlama, eski tarihli Hata belgesi, geri alınan test numarası › G3 (sıra numarası tarih sırasına uymalı; önce eski tarihli): 10 gün önce tarihli, EDM'nin reddettiği (Hata) e-Arşiv İptal Et ile iptal edilir",
+      "konum": "test/ebelge-242-test-seri.test.mjs:173:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'TEA2026461142209' (beklenen TEA2027840207044, gelen TEA2026461142209)"
+    },
+    {
+      "ad": "Gözden geçirme 2.4.2: sıfırlama, eski tarihli Hata belgesi, geri alınan test numarası › G2: Şirket Verisini Sıfırla'dan sonra test numarası EDM'ye gitmiş numaraya dönmez",
+      "konum": "test/ebelge-242-test-seri.test.mjs:185:3",
+      "hata": "Expected values to be strictly equal: · 502 !== 200 (beklenen 200, gelen 502)"
+    },
+    {
+      "ad": "Fatura modülü ↔ EDM (program uçları) › Kes, Sonra Gönder: etkiler hemen işlenir, numara gönderimde verilir; Gönderilecekler sekmesi; Kes ve Gönder",
+      "konum": "test/einvoice-edm.test.mjs:268:3",
+      "hata": "The input did not match the regular expression /^[A-Z]{3}2026\\d{9}$/. Input: · 'TEF2027000000002' (beklenen , gelen TEF2027000000002)"
+    },
+    {
+      "ad": "Fatura modülü ↔ EDM (program uçları) › Gönderilecekler'den silme: etkiler kalır, Müşteri Fişi numarası alır; sonra yine e-Belge olarak gönderilebilir",
+      "konum": "test/einvoice-edm.test.mjs:301:3",
+      "hata": "The input did not match the regular expression /^FIS2026\\d{9}$/. Input: · 'FIS2027000000001' (beklenen , gelen FIS2027000000001)"
+    },
+    {
+      "ad": "G7 iadenin yalnız açıklaması › [G7-5, değişmez] stok iadesi: miktar, fiyat, tarih ya da cari değişince yeniden kesilir (2.5.4 ile aynı)",
+      "konum": "test/gunluk-255.test.mjs:463:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "G7 iadenin yalnız açıklaması › [G7-5, değişmez] iade faturası: miktar, tarih, kalem değişince ve kilitli dönemde bugünkü yol (2.5.4 ile aynı)",
+      "konum": "test/gunluk-255.test.mjs:521:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "docs/kanit/2027-01-01/258-ortak-agac-6/npm-test-p1.log.gz",
+  "klasor": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/y8",
+  "ham_cikti_sha256": "9003c2bcbd7412938fb4c509af34c0f2f922f7bae59946f96ad29a98583ccb58",
+  "ham_cikti_bayt": 1306095
+}

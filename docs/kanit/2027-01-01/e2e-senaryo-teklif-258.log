@@ -1,0 +1,199 @@
+
+> destekofis@2.5.7 test:senaryo-teklif-258
+> node --disable-warning=ExperimentalWarning test/e2e/senaryo-teklif-258.mjs
+
+
+■ 1. Elle yazılan firmaya teklif
+  ✓ Fatura penceresinin üstü: ["Faturalar*","Teklifler","Siparişler"]
+  ✓ boş liste cümlesi
+  ✓ sol menü: Teklif, Banka'nın hemen altında: ["Taksitler","Banka","Teklif","Raporlar"]
+  ✓ sol menüden açılan pencere: ["Teklif",["Faturalar","Teklifler*","Siparişler"]]
+  ✓ odak Firma / Ad Soyad'da: "name"
+  ✓ tarihler (hazır 15 gün): ["2026-11-05","2026-11-20"]
+  ✓ alıcı alanları Tab sırasıyla doldu: ["Yıldız Mobilya","Selim Yıldız","0500 111 22 33","selim@yildiz.test","Kadıköy","1234567890","Bağdat Cad. 5","Kadıköy","İstanbul"]
+  ✓ stok satış fiyatı geldi: "10.000,00"
+  ✓ ad + Tab ile stok kartı bağlandı: ["Sandalye","1.000,00","20"]
+  ✓ Genel Toplam ₺41.200,00 (beklenen ₺41.200,00)
+  ✓ serbest satır notu
+  ✓ 1366 × 768'de kaydırmadan ilk iki kalem görünür (alt kenar 644)
+  ✓ kayıt: ["TKF2026000001","waiting","",41200,"Selim Yıldız",3,"","240 × 90 cm, meşe"]
+  ✓ cari, hareket, stok, Kasa, fatura, taksit satırı yazılmadı: {"cari":3,"hareket":0,"stok":2,"kasa":0,"fatura":0,"taksit":0}
+  ✓ Teklif TKF2026000001 Bekliyor Yıldız Mobilya · 05.11.2026
+  ✓ PDF: numara, alıcı, toplam
+  ✓ Excel: TKF2026000001 Yıldız Mobilya.xlsx
+
+■ 2. Kabul: yeni cari, düşürülen miktar
+  ✓ SIP2026000001 siparişi açıldı. “Yıldız Mobilya” carisi açıldı. ×
+  ✓ sipariş: ["open",17480,["Yemek Masası 1","Sandalye 6"]]
+  ✓ açılan cari: ["Yıldız Mobilya","0500 111 22 33","1234567890","İstanbul",0]
+  ✓ teklifin aslı değişmedi: ["accepted",41200,"SIP2026000001"]
+  ✓ sipariş kolonları: ["#","Ürün / Hizmet","Sipariş","Faturalanan","Kalan","Birim Fiyat","İsk.","KDV","Tutar"]
+  ✓ Sipariş / Faturalanan / Kalan: ["1 Adet/0/1","6 Adet/0/6"]
+  ✓ siparişe dönmüş teklifte Düzenle kapalı
+  ✓ neden yazılı: Düzenle: TKF2026000001 kabul edildi, SIP2026000001 siparişi açıldı; teklif değiştirilemez ve silinemez. Değişiklik siparişte yapılır; teklifi yeniden açmak için önce siparişi silin. Sil: TKF2026000001 kabul edildi, SIP2026000001 siparişi açıldı; teklif değiştirilemez ve silinemez. Değişiklik siparişte yapılır; teklifi yeniden açmak için önce siparişi silin.
+  ✓ elle yazılan teklifin kartında kabulde açılan cari: ["Yıldız Mobilya",true]
+
+■ 3. Cariden teklif ve kabul
+  ✓ Genel Toplam ₺11.000,00 (beklenen ₺11.000,00)
+  ✓ cariye bağlı teklif: ["account-81819efc-e153-4771-92d7-4330a58b7d89","0532 123 45 67",11000]
+  ✓ cari sorulmaz
+  ✓ yeni cari açılmadı, sipariş aynı caride: [4,"account-81819efc-e153-4771-92d7-4330a58b7d89"]
+
+■ 4. Teklifsiz sipariş
+  ✓ elle alıcı ve geçerlilik yok: [null,null,null]
+  ✓ tarih adı Sipariş Tarihi
+  ✓ carisiz kaydedilmedi: Siparişin carisini seçin. Sipariş yalnız var olan cariye yazılır; yeni müşteriyi önce Cariler'den “+ Yeni Cari” ile açın ya da ona teklif verin.
+  ✓ odak cari kutusunda: true
+  ✓ sipariş Açık, bağlı teklifi yok: ["open","account-81819efc-e153-4771-92d7-4330a58b7d89",null,900.6,""]
+  ✓ Faturaya Dönüştür açık (adımları senaryo-siparis-fatura-258'de)
+
+■ 5. Aynı adlı iki kişi
+  ✓ Veli Kaya · No 3 0216 111 22 33 · Müşteri · telefon aynı, ad aynı || Veli Kaya · No 2 0532 111 22 33 · Müşteri · ad aynı || Yeni Cari Aç Teklifteki bilgilerle ayrı bir cari açılır
+  ✓ seçim yapılmadan kaydedilmez
+  ✓ hiçbir şey yazılmadı: [4,6]
+  ✓ seçilen kişiye bağlandı, yeni cari yok: [true,4]
+  ✓ Yeni Cari Aç ayrı cari açtı
+
+■ 6. Ret ve geri alma
+  ✓ reddedilen teklifte Kabul Edildi yok
+  ✓ yeniden Bekliyor: "waiting"
+
+■ 7. Süresi dolmuş teklif
+  ✓ 01.10.2026 TKF2026000006 Ayşe Demir 0532 123 45 67 16.10.2026 Süresi Doldu ₺1.000,00 ₺200,00 ₺1.200,00
+  ✓ Teklifin süresi 16.10.2026'da doldu. Yine de kabul edilsin mi?
+  ✓ Vazgeç: hiçbir şey yazılmadı: [11,"expired"]
+  ✓ Yine de Kabul Et: sipariş açıldı: [12,"accepted"]
+
+■ 8. İki kullanıcı aynı teklifte
+  ✓ ilk kayıt duruyor; ileti: TKF2026000007 siz bakarken değişti; değişiklikleriniz kaydedilmedi. Belgeyi yeniden açıp tekrar deneyin. Güncel Hâlini Aç
+  ✓ Güncel Hâlini Aç öbürünün kaydını gösterdi
+  ✓ TKF2026000007 zaten kabul edildi; SIP2026000007 siparişi açıldı. İkinci sipariş açılmaz. Kopyala ×
+  ✓ tek sipariş: 7
+
+■ 9. Siparişte bilgisi
+  ✓ stok listesi: "Elde 10 · Siparişte 8 · Kalır 2"
+  ✓ siparişi olmayan üründe yazı yok: null
+  ✓ stok kartı: "Elde 10 · Siparişte 8 · Kalır 2"
+  ✓ 8690001 Yemek Masası Elde 10 · Siparişte 8 · Kalır 2 Adet · Satış ₺10.000,00
+  ✓ fatura formunun ürün önerisi
+  ✓ satış durmadı
+
+■ 10. Kapat / aç, tahsilat, kopyala
+  ✓ tahsilat açıklaması dolu: "SIP2026000010 siparişi için kapora"
+  ✓ faturasız siparişte düğmenin adı: "Siparişi İptal Et"
+  ✓ onay penceresi düğmenin adını taşır: ["Siparişi İptal Et","Siparişi İptal Et"]
+  ✓ kısmen faturalı siparişte düğmenin adı: "Kalanı Kapat"
+  ✓ onay penceresi: Kalanı Kapat
+  ✓ Kopyala yeni form açar, kaydedilene kadar yazmaz
+  ✓ kopya yeni numarayla, bağsız: [true,null,1200]
+
+■ 11. Dövizli teklif ve ayrı TOPLAM
+  ✓ dövizde Kur kutusu görünür
+  ✓ TL stok fiyatı USD diye yazılmadı: ""
+  ✓ Elde 40 · Siparişte 6 · Kalır 34 Adet · Satış Fiyatı ₺1.000,00; fiyatı USD olarak yazın
+  ✓ Genel Toplam 30,60 USD (beklenen 30,60 USD)
+  ✓ kur boş kaydedildi, uyarı yok: ["USD",0,30.6]
+  ✓ para birimi başına ayrı TOPLAM: ["TRY","USD"]
+  ✓ TL toplamı = satırlar: "₺58.200,00"
+  ✓ TOPLAM satırları tek blok; arasından alttaki satır görünmez: ["sticky","rgb(238, 246, 241)"]
+  ✓ arama: toplam süzülen satırların: ["USD"]
+  ✓ PDF süzgeci listeyle aynı
+  ✓ liste Excel'i: Teklif Listesi.xlsx
+
+■ 12. Yerleşim: 390 × 844 ve komşu görünüm
+  ✓ + Yeni Teklif ile Teklif Ayarları aynı yazı ve boyda: "\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif|12px|700|32px|1px|10px"
+  ✓ PDF ile Excel aynı boyda: "Manrope, \"DM Sans\", ui-sans-serif, system-ui, sans-serif|12.5px|750|32px|1px|10px"
+  ✓ Kur kutusu komşusuyla aynı: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif|14px|44|1px|10px
+  ✓ kalem kutuları aynı boyda: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif|12.5px|32px|1px|8px
+  ✓ liste 390: yana taşma yok {"fazla":0,"sayfa":0,"disari":[]}
+  ✓ liste tablosu 390'da kendi içinde de taşmaz (0)
+  ✓ form 390: yana taşma yok {"fazla":0,"sayfa":0,"disari":[]}
+  ✓ sipariş 390: yana taşma yok {"fazla":0,"sayfa":0,"disari":[]}
+
+■ 13. Yetkisiz ve yalnız gören kullanıcı
+  ✓ yetkisi olmayanın sol menüsünde Teklif yok, Fatura var: ["invoices"]
+  ✓ yetkisi olmayanda Teklifler / Siparişler ve Yeni Teklif yok: [null,false]
+  ✓ yalnız gören: yazma düğmesi yok: ["back","email"]
+  ✓ yalnız gören: + Yeni Teklif yok: null
+  ✓ “Tek Kişi” için cari açılması gerekiyor; Cari Yönetimi yetkiniz yok. Var olan cariyi seçin ya da cariyi yetkili birine açtırıp yeniden Kabul Edildi'ye basın.
+  ✓ var olan cariyi seçerek kabul etti: ["account-81819efc-e153-4771-92d7-4330a58b7d89",5]
+
+■ 14. Lisansı bitmiş ofis
+  ✓ salt okunur ofiste yetki listesi: [true,false]
+  ✓ yazma düğmesi yok: []
+  ✓ sunucu yazmayı reddetti (403)
+
+■ 15. + Yeni, Hızlı Arama, paylaşma, kaydedilmemiş form, arşiv
+  ✓ + Yeni: Yeni Kayıt, Yeni Cari, Yeni Satış Faturası, Yeni Alış Faturası, Yeni Teklif, Çek / Senet Al, Çek / Senet Ver, Yeni Taksit Kartı, Yeni Ürün, Yeni Banka Hesabı, Görev Ata
+  ✓ Forma Dön: yazılan duruyor: "Yarım Kalan"
+  ✓ Hızlı Arama › Yeni Teklif formu açtı
+  ✓ Hızlı Arama: teklif listesi bir kez: [["Teklif"],["Teklif"]]
+  ✓ değiştirilen ad pencerede: "Fiyat Teklifi"
+  ✓ TKF2026000010 PDF'i indi
+  ✓ TKF2026000011 PDF'i indi
+  ✓ https://wa.me/905001112233?text=Sayın Paylaşılan Firma, 05.11.2026 tarihli TKF2026000010 numaralı teklifimiz: ₺1.200,00. 20.11.2026 tarihine kadar geçerlidir. PDF ektedir.
+  ✓ süresi dolmuş: https://wa.me/905001112233?text=Sayın Paylaşılan Firma, 01.10.2026 tarihli TKF2026000011 numaralı teklifimiz: ₺1.200,00. PDF ektedir.
+  ✓ e-postasız alıcıda yol söylenir
+  ✓ ilk basışta iki seçenek: ["Bilgisayardaki E-Posta Programı","Gmail"]
+  ✓ vazgeçince seçim yazılmaz: [0,null]
+  ✓ seçimden sonra PDF iner
+  ✓ Gmail adresi: alıcı ve konu: ["https://mail.google.com/mail/","paylas@ornek.test","Teklif TKF2026000010"]
+  ✓ Gmail iletisinin metni: Sayın Paylaşılan Firma, 05.11.2026 tarihli TKF2026000010 numaralı teklifimiz: ₺1.200,00. 20.11.2026 tarihine kadar geçerlidir. PDF ektedir.
+  ✓ bildirim Gmail'i söyler
+  ✓ siparişte sorulmaz, Gmail açılır: ["ayse@ornek.test","Sipariş SIP2026000014"]
+  ✓ faturada da Gmail: ayse@ornek.test | Belgeniz FIS2026000000003 · | Sayın Ayşe Demir, 05.11.2026 tarihli FIS2026000000003 numaralı belgeniz: ₺120,00. Vade: 05.11.2026. PDF ektedir.
+  ✓ üç basış, üç ileti: 3
+  ✓ bildirim e-posta programını söyler
+  ✓ Değiştir: seçim program oldu, Gmail açılmadı, PDF yeniden inmedi: [0,3,"program"]
+  ✓ arşiv yılı salt okunur: ["offers.view"]
+
+■ 16. Hızlı yazımda ürün, yavaş ağda miktar
+  ✓ “Kıs” önerileri: ["8690077 Kısa Dolap","KSK Kıskaç"]
+  ✓ hızlı yazım + Enter: yazılan ürün gelir: ["Kıskaç","KSK","50,00"]
+  ✓ hızlı yazım + Enter: imleç Miktar'da: true
+  ✓ yarım adda Enter eski listenin ilk ürününü yazmaz: ["Kıska",""]
+  ✓ yenilenen listede Enter gösterilen ürünü seçer: "KSK"
+  ✓ barkodun yanıtı miktar yazılırken gelir: rakamlar yerinde: ["12345","qty"]
+
+■ 17. Takvimde olmayan gün (31.11.2026)
+  ✓ takvimde olmayan gün yazıldı: ["",true]
+  ✓ Teklif Tarihi: 31.11.2026 kaydedilmez: ["Teklif Tarihi geçerli bir tarih değil. Takvimden seçin.","issueDate",[25,5]]
+  ✓ takvimde olmayan gün yazıldı: ["",true]
+  ✓ Geçerlilik Tarihi: 31.11.2026 kaydedilmez: ["Geçerlilik Tarihi geçerli bir tarih değil. Takvimden seçin.","validUntil",[25,5]]
+  ✓ takvimde olmayan gün yazıldı: ["",true]
+  ✓ Teslim Tarihi: 31.11.2026 kaydedilmez: ["Teslim Tarihi geçerli bir tarih değil. Takvimden seçin.","deliveryDate",[25,5]]
+  ✓ tarih kutusu [data-f="deliveryDate"]: "2026-11-30"
+  ✓ tarih kutusu [data-f="validUntil"]: "2026-11-30"
+  ✓ tarih kutusu [data-f="issueDate"]: "2026-11-30"
+  ✓ düzeltilen tarihler: ["2026-11-30","2026-11-30","2026-11-30"]
+  ✓ boşaltılan Teklif Tarihi bugün sayılmaz: ["Teklif Tarihi'ni yazın.","2026-11-30"]
+  ✓ takvimde olmayan gün yazıldı: ["",true]
+  ✓ kabulde Sipariş Tarihi: 31.11.2026 geçmez: ["Sipariş Tarihi geçerli bir tarih değil. Takvimden seçin.",[27,5]]
+  ✓ takvimde olmayan gün yazıldı: ["",true]
+  ✓ kabulde Teslim Tarihi: 31.11.2026 geçmez: ["Teslim Tarihi geçerli bir tarih değil. Takvimden seçin.",[28,5]]
+
+■ 18. Seçilmemiş cari ve boş miktar
+  ✓ boş miktar sıfır sayılmaz: ["“Dolap” için kabul edilen miktarı yazın; siparişe girmeyecekse 0 yazın.","0",[29,6]]
+  ✓ yazılıp seçilmemiş cariyle sipariş açılmaz: ["“Kabul Müşterisi” listeden seçilmedi. Cariyi listeden seçin; yeni cari açılacaksa kutuyu boşaltın.",[30,6]]
+  ✓ seçilen cariye tek sipariş, yeni cari yok: [true,[31,6]]
+  ✓ işaretli müşteri varken yazılan cari yok sayılmaz: ["“Başka Müşteri” listeden seçilmedi. Cariyi listeden seçin; yukarıdaki işaretli seçenek geçerliyse kutuyu boşaltın.",[32,7]]
+  ✓ kutu boşaltılınca işaretli müşteriye yazılır: [true,[33,7]]
+  ✓ formda seçilmemiş cari: "Müşteriyi listeden seçin; cari açmadan teklif verecekseniz “Elle Yaz”a geçin."
+
+■ 19. 1024 genişlikte kalem kutuları
+  ✓ 1024 genişlikte kalem kutuları: {"code":"8690001: sığar","qty":"1: sığar","unit":"Adet: sığar","unitPrice":"10.000,00: sığar","vatRate":"%10: sığar"}
+  ✓ KDV kutusu en az 84 piksel (faturadaki gibi)
+
+■ 20. Silinmiş carinin teklifi
+  ✓ yalnız süresi dolmuş teklifi olan cari silinir: [200,""]
+  ✓ silinmiş carinin teklifi dokunmadan kaydedildi: []
+  ✓ yalnız Yetkili değişti: cari bağı ve adres durur: [true,"Satın Alma","Uzun Sok. 5","İzmir","35000","Türkiye"]
+  ✓ alıcı elle değişti: silinmiş cariye bağ kalkar, adresin posta kodu durur: [false,"Satın Alma","Uzun Sok. 5","İzmir","35000","Türkiye"]
+  ✓ adres değişti: ekranda görünmeyen eski posta kodu kalmaz: [false,"Satın Alma","Uzun Sok. 5","Manisa","",""]
+
+■ 21. Dolu formdan Hızlı Arama ile geçiş
+  ✓ Hızlı Arama'dan geçişte soru: "Kaydedilmemiş Değişiklik"
+  ✓ Forma Dön: yazılan duruyor: "Uzun Form Ltd"
+  ✓ sayfa hatası yok
+
+✓ senaryo-teklif-258: 151 geçti, 0 kaldı, 0 denenmedi

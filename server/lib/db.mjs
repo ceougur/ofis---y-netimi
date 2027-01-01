@@ -1,4 +1,6 @@
 // SQLite bağlantısı ve küçük sorgu yardımcıları (node:sqlite, bağımlılıksız).
+import { existsSync, readdirSync, renameSync } from "node:fs";
+import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
 // Kullanıcı isteklerinin yazımları kilitli dosyada bu kadar bekler (sonra SQLITE_BUSY). Arka plan işleri kısa sınamayla atlar (probeWritable; İş P1).
@@ -79,6 +81,38 @@ export function storageFailure(error, { write = true } = {}) {
   if (isDiskFull(error)) return { code: "disk-full", message: `Sunucu bilgisayarın diskinde yer kalmadı; ${done}. Diskte yer açıp yeniden deneyin.` };
   if (isLockError(error)) return { code: "db-busy", message: `Şirketin veri dosyası şu anda başka bir işlem ya da program tarafından kullanılıyor; ${done}. Birkaç saniye sonra yeniden deneyin.` };
   return null;
+}
+
+/** 2.5.8 (S-258-23 = A): dosyanın KENDİSİ bozuk (SQLITE_CORRUPT 11, SQLITE_NOTADB 26). Kilit, izin ve dolu disk bozukluk değildir. */
+export const isBrokenFile = error => [11, 26].includes((Number(error?.errcode) || 0) & 0xff);
+/** Bozuk sayfa açılışta görünmez, okunduğu anda (arka planda) programı düşürürdü: bütün sayfalar açılışta bakılır (100.000 iletilik kayıtta 0,1 sn). */
+export function assertSoundFile(db) {
+  const result = db.prepare("PRAGMA quick_check(1)").get()?.quick_check;
+  if (result !== "ok") throw Object.assign(new Error(`dosya bozuk: ${result}`), { errcode: 11 });
+}
+/** Bozuk (kapalı) dosyayı yanındaki -wal / -shm ile ".bozuk-<an>" adıyla saklar; yeni ad döner (dosya yoksa ""). Yarıda düşerse adlar geri alınır: sahipsiz kalan -wal yeni dosyaya karışmaz. */
+export function setAsideDatabase(file) {
+  const aside = `${file}.bozuk-${new Date().toISOString().replace(/[:.]/g, "-")}`;
+  const moved = [];
+  try {
+    for (const tail of ["-wal", "-shm", ""]) {
+      if (!existsSync(file + tail)) continue;
+      renameSync(file + tail, aside + tail);
+      moved.push(tail);
+    }
+  } catch (error) {
+    for (const tail of moved) renameSync(aside + tail, file + tail);
+    throw error;
+  }
+  return moved.includes("") ? path.basename(aside) : "";
+}
+/** setAsideDatabase'in sakladığı dosyalar (-wal / -shm dahil): [{ path, at }]; at = saklandığı an (ISO), adından okunamazsa "". */
+export function setAsideFiles(file) {
+  const [dir, prefix] = [path.dirname(file), `${path.basename(file)}.bozuk-`];
+  return readdirSync(dir).filter(name => name.startsWith(prefix)).map(name => {
+    const at = /^(\d{4}-\d\d-\d\dT\d\d)-(\d\d)-(\d\d)-(\d{3}Z)/.exec(name.slice(prefix.length));
+    return { path: path.join(dir, name), at: at ? `${at[1]}:${at[2]}:${at[3]}.${at[4]}` : "" };
+  });
 }
 
 export function createStore(db) {
@@ -437,6 +471,23 @@ export function createStore(db) {
         noteLost(error);
         throw error;
       }
+    },
+    /**
+     * 2.5.8 (S-258-31 = A) — süren EN DIŞ işlemin o tablolarda değiştirdikleri: { before: işlemden önceki satırlar, added: işlemde eklenmiş (duran) satırlar }; her satırda __rowid. Silinen belgenin
+     * etkileri Silinenler'e bununla yazılır (lib/invoice-restore.mjs). Kapının kapsamından okunur; kapısız ya da çözülemeyen yazım varsa null.
+     */
+    touchedRows(tables) {
+      if (!scope || depth === 0 || scope.unknown) return null;
+      const out = {};
+      for (const table of tables) {
+        const born = scope.born.get(table);
+        const added = [...(scope.inserted.get(table) || [])];
+        out[table] = {
+          before: [...(scope.before.get(table) || new Map())].filter(([rowid]) => !born?.has(rowid)).map(([, row]) => ({ ...row })),
+          added: added.length ? store.all(`SELECT rowid AS __rowid, * FROM ${table} WHERE rowid IN (SELECT value FROM json_each(?))`, JSON.stringify(added)) : [],
+        };
+      }
+      return out;
     },
     /** Mutabakat denetimi ekle: fn({ tables }) — hata fırlatırsa işlem geri alınır; after() başarılı COMMIT sonrası. */
     addCommitGuard(guard) {

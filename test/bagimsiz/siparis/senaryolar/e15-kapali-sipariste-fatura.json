@@ -1,0 +1,19 @@
+{"ad": "e15-kapali-sipariste-fatura",
+ "aciklama": "Kapalı siparişin faturası silinir, geri yüklenir (fazla sorusu aynen); sipariş kapalı kalır; kalan 0 olsa da Yeniden Aç denince Tamamlandı",
+ "kural": ["K4.4", "K4.3", "K3.11"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S1", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}]},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "60"}], "toplam": "7200.00"},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F2", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "30"}], "toplam": "3600.00"},
+  {"olay": "kalani_kapat", "bugun": "2026-10-03", "siparis": "S1"},
+  {"olay": "fatura_sil", "bugun": "2026-10-04", "fatura": "F2", "bekle": {"siparis": {"S1": {"durum": "Kapatıldı", "1": ["100", "60", "0", "40"]}}}},
+  {"olay": "fatura_duzenle", "bugun": "2026-10-04", "fatura": "F1", "satirlar": [{"satir": "1", "miktar": "70.001"}], "toplam": "8400.12", "bekle": {"siparis": {"S1": {"1": ["100", "70.001", "0", "29.999"]}}}},
+  {"olay": "fatura_geri_yukle", "bugun": "2026-10-04", "fatura": "F2", "bekle": {"sonuc": "red", "neden": "fazla_onayi"}},
+  {"olay": "fatura_duzenle", "bugun": "2026-10-04", "fatura": "F1", "satirlar": [{"satir": "1", "miktar": "70"}], "toplam": "8400.00"},
+  {"olay": "fatura_geri_yukle", "bugun": "2026-10-04", "fatura": "F2", "bekle": {"siparis": {"S1": {"durum": "Kapatıldı", "1": ["100", "100", "0", "0"]}}}},
+  {"olay": "yeniden_ac", "bugun": "2026-10-05", "siparis": "S1", "bekle": {"siparis": {"S1": {"durum": "Tamamlandı"}}}},
+  {"olay": "fatura_sil", "bugun": "2026-10-05", "fatura": "F2", "bekle": {"siparis": {"S1": {"durum": "Kısmen Faturalandı"}}}},
+  {"olay": "fatura_sil", "bugun": "2026-10-05", "fatura": "F1", "bekle": {"siparis": {"S1": {"durum": "Açık"}}}},
+  {"olay": "kalani_kapat", "bugun": "2026-10-05", "siparis": "S1", "bekle": {"siparis": {"S1": {"durum": "İptal Edildi"}}}}
+ ]}

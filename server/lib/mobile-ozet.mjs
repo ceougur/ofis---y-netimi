@@ -176,7 +176,7 @@ export function kapiIstemcisi({ url, fetchImpl, simdi, kayitSimdi = simdi, kayit
         signal: AbortSignal.timeout(30_000),
       });
     } catch (error) {
-      return { ok: false, code: "kapi-ag", error: `Kapıcıya ulaşılamadı (${error?.cause?.code || error?.name || "ağ"}).` };
+      return { ok: false, code: "kapi-ag", error: `Kapıcıya ulaşılamadı (${error?.cause?.code || error?.name || "ağ"}).`, ...(error?.name === "TimeoutError" ? { zamanAsimi: true } : {}) };
     }
     const tarih = Date.parse(yanit.headers?.get?.("date") || "");
     if (Number.isFinite(tarih)) saatOlc(tarih);
@@ -187,7 +187,7 @@ export function kapiIstemcisi({ url, fetchImpl, simdi, kayitSimdi = simdi, kayit
       veri = null;
     }
     if (yanit.ok && veri?.ok) return { ok: true, data: veri.data, status: yanit.status };
-    return { ok: false, status: yanit.status, code: veri?.code || `kapi-http-${yanit.status}`, error: veri?.error || `Kapıcı yanıtı ${yanit.status}`, ...(veri?.zaman ? { zaman: veri.zaman } : {}), ...(veri?.silindi ? { silindi: veri.silindi } : {}) };
+    return { ok: false, status: yanit.status, code: veri?.code || `kapi-http-${yanit.status}`, error: veri?.error || `Kapıcı yanıtı ${yanit.status}`, ...(veri?.zaman ? { zaman: veri.zaman } : {}), ...(veri?.silindi ? { silindi: veri.silindi } : {}), ...(veri?.metaIleti ? { metaIleti: veri.metaIleti } : {}) };
   }
   return {
     // Kayıtta zaman gövdede de (imzalı) ve imzanınkiyle AYNI; kapıcı daha eski kaydı yeniden oynatma sayar (silinmiş cihaz geri gelmez).
@@ -203,5 +203,7 @@ export function kapiIstemcisi({ url, fetchImpl, simdi, kayitSimdi = simdi, kayit
     // 2.4.8 W7: ek = { sirOzeti (tek kullanımlık sırrın SHA-256 özeti; sır kapıcıya gitmez), firma (bağlama sayfasında "Bağlanacak Program") }.
     waOturum: (ofis, anahtar, ek = {}) => istek(ofis, "POST", `/v1/ofis/${ofis.id}/wa/oturum`, JSON.stringify({ v: 1, ofis: ofis.id, anahtar, sirOzeti: String(ek.sirOzeti || ""), firma: String(ek.firma || "") })),
     waAl: (ofis, oturum) => istek(ofis, "POST", `/v1/ofis/${ofis.id}/wa/oturum/${oturum}/al`, JSON.stringify({ v: 1, ofis: ofis.id })),
+    // 2.5.8: WhatsApp belirtecini yenile (kapıcı saklamaz). belirtec yalnız bu isteğin gövdesinde, HTTPS içinde.
+    waYenile: (ofis, anahtar, belirtec) => istek(ofis, "POST", `/v1/ofis/${ofis.id}/wa/yenile`, JSON.stringify({ v: 1, ofis: ofis.id, anahtar, belirtec })),
   };
 }

@@ -717,7 +717,7 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
     const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
     return `${next.slice(0, 8)}${String(Math.min(day, last)).padStart(2, "0")}`;
   }
-  function planView(row, { map = null } = {}) {
+  function planView(row, { map = null, values = settings() } = {}) {
     const accountsById = map || new Map(store.all("SELECT id, bank_name, name FROM bank_accounts").map(item => [item.id, item]));
     const payload = payloadOf(row);
     const runs = store
@@ -743,6 +743,7 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
       toAccountLabel: accountLabel(row.to_account_id),
       partyId: row.party_id,
       amountMinor: Number(row.amount_minor),
+      extra: planExtraOf(row, values),
       currency: row.currency,
       plannedDate: row.planned_date,
       repeat: row.repeat,
@@ -781,62 +782,74 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
       args.push(account, account);
     }
     const map = new Map(store.all("SELECT id, bank_name, name FROM bank_accounts").map(item => [item.id, item]));
-    return { plans: store.all(`SELECT * FROM bank_plans${where.length ? ` WHERE ${where.join(" AND ")}` : ""} ORDER BY planned_date, created_at`, ...args).map(row => planView(row, { map })) };
+    const values = settings();
+    return { plans: store.all(`SELECT * FROM bank_plans${where.length ? ` WHERE ${where.join(" AND ")}` : ""} ORDER BY planned_date, created_at`, ...args).map(row => planView(row, { map, values })) };
   }
   /** Rozet: vadesi gelen planlı işlemler (yazmaz). */
   const dueCount = () => Number(store.get("SELECT COUNT(*) AS n FROM bank_plans WHERE status = 'planned' AND planned_date <= ?", today()).n) || 0;
   /**
    * 2.3.0 İz 3.3 (plan §8.9 "Akış kaynakları: … Planlı Banka, Planlanan Transferler", §8.10 Banka Nakit Akış Raporu; 2.1.0 eşleme 301 "Vade Takip /
    * Zil banka kalemleri (planlı işlemler)"): gerçekleştirilmemiş planlı işlemler, Nakit Akış / Vade Takip kalemi biçiminde (TL). Deftere girmez; tutar
-   * planın tutarıdır; kredi taksitinin faizi ve ödenen faizin BSMV / KKDF'si anapara / faizin üstüne eklenir (2.5.7 B7; planlı işlem listesi ve Gerçekleştir penceresi gibi).
-   * Planlı transferin ücreti, planlı faiz gelirinin stopajı ve BSMV Hariç girilen planlı masrafın BSMV'si (100 yazılır, bankadan 105 çıkar) tutara girmez — gerçekleştiğinde fişten okunur.
+   * bankadan çıkacak / bankaya girecek tutardır ve Gerçekleştir'in yazacağı fişin banka satırından okunur (planBankMinor): kredi taksitinin faizi, ödenen faizin BSMV / KKDF'si,
+   * BSMV Hariç masrafın BSMV'si (100 → 105) eklenir, faiz gelirinin stopajı düşülür (1.000 → 850).
    *   - fee, interest_out, other_out, card_payment, loan_repay → bankadan çıkış; interest_in, other_in, loan_draw → bankaya giriş;
    *   - transfer → iç hareket (internal: true; Gerçek Banka toplamında 0: Banka Nakit Akış Raporu "Planlanan Transfer" kolonu, genel Nakit Akış'a
-   *     girmez, Vade Takip'te tutarsız kalem olarak adıyla).
+   *     girmez, Vade Takip'te tutarsız kalem olarak adıyla). Ücreti varsa bankadan çıkan ayrı kalemdir ("Planlı Transfer Ücreti").
    * Tekrarlı plan yalnız bir sonraki tarihiyle (planned_date) yazılır; sonraki tekrar gerçekleştirilince doğar. Yazmaz.
    */
   const PLAN_OUT = new Set(["fee", "interest_out", "other_out", "card_payment", "loan_repay"]);
-  const PLAN_EXTRA = { loan_repay: ["interestAmount", "Faiz"], interest_out: ["taxAmount", "BSMV / KKDF"] };
-  const planExtraOf = row => {
-    const [field, name] = PLAN_EXTRA[row.kind] || [];
+  const PLAN_EXTRA = { loan_repay: "Faiz", interest_out: "BSMV / KKDF", fee: "BSMV", interest_in: "Stopaj", transfer: "Transfer Ücreti" };
+  /** Planın hesabından çıkacak ya da hesabına girecek tutar (kuruş): Gerçekleştir'in yazacağı fişten. Fiş kurulamıyorsa (masraf türü kaldırılmış) planın tutarı. */
+  function planBankMinor(plan, values) {
+    const amountMinor = Number(plan.amount_minor);
     try {
-      return { name, minor: field ? optionalAmount(payloadOf(row)[field], name) : 0 };
+      const body = planBody(plan);
+      const { lines } = linesOf(plan.kind, body, { account: accounts.rowOf(plan.bank_account_id), counter: accounts.rowOf(plan.to_account_id), amountMinor, values, channelKey: channelOf(body.channel).key });
+      return lines.find(line => line.ref === plan.bank_account_id).tryMinor;
     } catch {
-      return { name, minor: 0 };
+      return amountMinor;
     }
-  };
+  }
+  /** Planın tutarına eklenen (artı) ya da tutarından kesilen (eksi) kısım ve adı. */
+  const planExtraOf = (plan, values) => ({ name: PLAN_EXTRA[plan.kind] || "", minor: planBankMinor(plan, values) - Number(plan.amount_minor) });
   const amountText = amount => `${new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount)} TL`;
   function planFlows() {
     let rows = [];
     try {
-      rows = store.all("SELECT id, kind, bank_account_id AS accountId, to_account_id AS toAccountId, amount_minor AS amountMinor, planned_date AS date, repeat, description, payload_json FROM bank_plans WHERE status = 'planned' ORDER BY planned_date, created_at");
+      rows = store.all("SELECT * FROM bank_plans WHERE status = 'planned' ORDER BY planned_date, created_at");
     } catch {
       return []; // banka tabloları yoksa (göç öncesi veri) planlı işlem yok
     }
     const map = new Map(store.all("SELECT id, bank_name, name FROM bank_accounts").map(item => [item.id, item]));
     const label = id => (map.get(id) ? `${map.get(id).bank_name} · ${map.get(id).name}` : "");
-    return rows.map(row => {
+    const values = rows.length ? settings() : null;
+    return rows.flatMap(row => {
       const transfer = row.kind === "transfer";
-      const extra = planExtraOf(row);
-      const amount = (Number(row.amountMinor) + extra.minor) / 100;
+      const extra = planExtraOf(row, values);
+      const amount = (Number(row.amount_minor) + (transfer ? 0 : extra.minor)) / 100;
       // 2.4.6 (2.4.5 gezinti B7): pil / zil / Vade Takip etiketi bir ad — yazım düzeni (her sözcük büyük): "Planlı Diğer Gider".
-      const name = `Planlı ${typeLabel(row.kind)}${extra.minor ? ` (${extra.name} ${amountText(extra.minor / 100)} Dahil)` : ""}`;
-      return {
-        date: row.date,
+      const name = `Planlı ${typeLabel(row.kind)}${extra.minor && !transfer ? ` (${extra.name} ${amountText(Math.abs(extra.minor) / 100)} ${extra.minor < 0 ? "Düşülmüş" : "Dahil"})` : ""}`;
+      const note = row.description ? ` · ${row.description}` : "";
+      const flow = {
+        date: row.planned_date,
         direction: transfer ? "" : PLAN_OUT.has(row.kind) ? "out" : "in",
         amount,
         source: "bank",
         internal: transfer,
         planKind: row.kind,
-        label: `${name}${transfer ? ` ${amountText(amount)} · ${label(row.accountId)} → ${label(row.toAccountId)}` : ""}${row.description ? ` · ${row.description}` : ""}`,
-        party: transfer ? "" : label(row.accountId),
+        label: `${name}${transfer ? ` ${amountText(amount)} · ${label(row.bank_account_id)} → ${label(row.to_account_id)}` : ""}${note}`,
+        party: transfer ? "" : label(row.bank_account_id),
         detail: row.repeat && row.repeat !== "none" ? `Tekrar: ${PLAN_REPEATS[row.repeat] || row.repeat}` : "",
-        accountId: row.accountId,
-        toAccountId: row.toAccountId,
-        accountLabel: label(row.accountId),
-        toAccountLabel: label(row.toAccountId),
+        accountId: row.bank_account_id,
+        toAccountId: row.to_account_id,
+        accountLabel: label(row.bank_account_id),
+        toAccountLabel: label(row.to_account_id),
         ref: { type: "bankPlan", id: row.id },
       };
+      // Transferin kendisi iç harekettir; ücreti gönderen hesaptan çıkar ve toplamı azaltır → ayrı kalem.
+      return transfer && extra.minor > 0
+        ? [flow, { ...flow, direction: "out", amount: extra.minor / 100, internal: false, planKind: "transfer_fee", label: `Planlı ${extra.name}${note}`, party: flow.accountLabel, toAccountId: "", toAccountLabel: "" }]
+        : [flow];
     });
   }
   /** Zil / tahsilat takvimi kalemleri (routes/dues.mjs; çek dueItems ile aynı alanlar): planlı tarihi geçmiş, bugün ve 7 gün içindeki planlı işlemler. */
@@ -846,7 +859,7 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
       const days = Math.round((Date.parse(`${flow.date}T00:00:00Z`) - Date.parse(`${day}T00:00:00Z`)) / 86_400_000);
       if (!Number.isFinite(days) || days > soonDays) continue;
       out.push({
-        id: `bank|${flow.ref.id}`,
+        id: `bank|${flow.ref.id}${flow.planKind === "transfer_fee" ? "|ucret" : ""}`,
         source: "bank",
         bankPlanId: flow.ref.id,
         direction: flow.direction,
@@ -898,10 +911,11 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
     const current = at(year, month);
     return current >= day ? current : month === 12 ? at(year + 1, 1) : at(year, month + 1);
   }
-  /** Zil önbelleğinin anahtarı: planlı işlemler değişince (ekleme, gerçekleştirme, atlama, iptal) takvim yeniden hesaplanır. */
+  /** Zil önbelleğinin anahtarı: planlı işlemler (ekleme, gerçekleştirme, atlama, iptal) ya da tutarlarının okunduğu masraf ayarları değişince takvim yeniden hesaplanır. */
   const plansFingerprint = () => {
     try {
-      return String(store.get("SELECT COUNT(*) || '/' || COALESCE(MAX(COALESCE(updated_at, created_at)), '') || '/' || COALESCE(MAX(planned_date), '') AS f FROM bank_plans WHERE status = 'planned'")?.f || "");
+      const row = store.get("SELECT COUNT(*) AS n, COUNT(*) || '/' || COALESCE(MAX(COALESCE(updated_at, created_at)), '') || '/' || COALESCE(MAX(planned_date), '') AS f FROM bank_plans WHERE status = 'planned'");
+      return `${row?.f || ""}${Number(row?.n) ? `/${JSON.stringify(settings().fee)}` : ""}`;
     } catch {
       return "";
     }
