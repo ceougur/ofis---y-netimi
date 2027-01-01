@@ -1637,15 +1637,20 @@
   // 2.8: "Kalanın Tamamını Öde" / "… Tahsil Et" (önceki "Tamamı Peşin"): kalan = ödenecek − girilen bütün ödemeler; tıklanınca yol sorulur.
   const payableOf = form => (form.calc ? form.calc.try?.payable ?? form.calc.totals.payable : 0);
   const restOf = form => Math.round((payableOf(form) - paidSum(form)) * 100) / 100;
-  // 2.5.8 (S-258-92, 111 = A): "Kalanın Tamamını …" carinin avansını ve alacağını (tedarikçide borcunu) yeniden istemez; ikisini de düğmeye basılınca sunucu söyler (calc.credit, calc.owed).
-  const restDue = form => Math.max(0, Math.round((restOf(form) - (form.calc?.credit || 0) - (form.calc?.owed?.amount || 0)) * 100) / 100);
+  // 2.5.8 (S-258-92, 111 = A): "Kalanın Tamamını …" carinin avansını ve alacağını (tedarikçide borcunu), düzenlenen faturada Mahsup Et'le kapanmış kısmı yeniden istemez; hepsini düğmeye basılınca sunucu
+  // söyler (calc.credit, calc.owed, calc.offset).
+  const restDue = form => Math.max(0, Math.round((restOf(form) - (form.calc?.offset || 0) - (form.calc?.credit || 0) - (form.calc?.owed?.amount || 0)) * 100) / 100);
   // Alacak faturayı kendiliğinden kapatmaz: kalanı Mahsup Et kapatır (taksitli belgede mahsup yoktur, alacak taksitlerden düşer).
   const owedNote = form => {
-    const owed = Math.min(form.calc?.owed?.amount || 0, restOf(form) - (form.calc?.credit || 0));
+    const owed = Math.min(form.calc?.owed?.amount || 0, restOf(form) - (form.calc?.offset || 0) - (form.calc?.credit || 0));
     const how = form.calc?.owed?.toOffset > 0.004 && form.pay.rest !== "installments" ? `; ${form.kind === "smm" ? "makbuzu" : "faturayı"} kapatmak için Mahsup Et` : "";
     return owed > 0.004 ? `${tlText(owed)} ${form.side === "purchase" ? "borcu" : "alacağı"} düşüldü${how}` : "";
   };
-  const creditNotes = form => [form.calc?.credit > 0 && restOf(form) > 0.004 ? `${tlText(Math.min(form.calc.credit, restOf(form)))} avans düşüldü` : "", owedNote(form)].filter(Boolean).join(", ");
+  const creditNotes = form => {
+    const offset = form.calc?.offset || 0;
+    const rest = restOf(form) - offset;
+    return [offset > 0 && restOf(form) > 0.004 ? `${tlText(offset)} mahsup düşüldü` : "", form.calc?.credit > 0 && rest > 0.004 ? `${tlText(Math.min(form.calc.credit, rest))} avans düşüldü` : "", owedNote(form)].filter(Boolean).join(", ");
+  };
   const creditNote = form => (creditNotes(form) ? ` (${creditNotes(form)})` : "");
   // Avans ya da alacak kalanın tamamını karşılıyorsa yol sorulmaz, nedeni söylenir.
   const coveredNote = form => (restOf(form) > 0.004 && !(restDue(form) > 0.004) ? `Kalan tutar yok: ${creditNotes(form)}.` : "");

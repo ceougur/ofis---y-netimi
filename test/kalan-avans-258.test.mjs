@@ -171,6 +171,19 @@ describe("2.5.8 S-258-92 — Kalanın Tamamını Tahsil Et / Öde carinin avans�
       assert.deepEqual([await avans(govde(id, 1000), f.id), await bakiye(id)], [1000, 500]);
     });
   });
+  it("Düzenle: alışla Mahsup Et yapılmış faturada mahsup edilen 4.000 yeniden istenmez; alışın kendisinde de", async () => {
+    const id = await cari("both");
+    const satis = bekle(await k.admin.post(`${W}/invoices`, govde(id, 30000, { issueDate: "2026-11-02" }))).id;
+    const alis = bekle(await k.admin.post(`${W}/invoices`, govde(id, 4000, { kind: "purchase", issueDate: "2026-11-03" }))).id;
+    bekle(await k.admin.post(`${W}/invoices/${satis}/offsets`, { counterType: "invoice", counterId: alis, amount: 4000, date: "2026-11-04" }));
+    const sor = async (body, existingId) => { const { credit = 0, owed, offset = 0 } = bekle(await k.admin.post(`${W}/invoices/calc`, { ...body, askCredit: true, existingId })); return [offset, credit, owed?.amount || 0]; };
+    assert.deepEqual(await sor(govde(id, 30000, { issueDate: "2026-11-02" }), satis), [4000, 0, 0]);
+    assert.deepEqual(await sor(govde(id, 4000, { kind: "purchase", issueDate: "2026-11-03" }), alis), [4000, 0, 0]);
+    assert.deepEqual(await sor(govde(id, 500), ""), [0, 0, 0]);
+    bekle(await k.admin.post(`${W}/invoices/${satis}/edit`, { ...govde(id, 30000, { issueDate: "2026-11-02", pesin: 26000 }), cashForce: true }));
+    const acik = async f => bekle(await k.admin.get(`${W}/invoices/${f}`)).open;
+    assert.deepEqual([await acik(satis), await acik(alis), await bakiye(id)], [0, 0, 0]);
+  });
   it("serbest meslek makbuzunda da düşer", async () => {
     const id = await cari();
     await kayit(id, "in", 300, "2026-11-03");

@@ -5160,6 +5160,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       ...(advance ? { advance } : {}),
       ...(credit.credit > 0 ? { credit: credit.credit } : {}),
       ...(credit.owed > 0 ? { owed: { amount: credit.owed, toOffset: credit.toOffset } } : {}),
+      ...(credit.offset > 0 ? { offset: credit.offset } : {}),
       party: doc.party,
       partyProblems: buyerIssues.map(issue => issue.text),
       // 2.4.4 (uzman UX9): sorunların cari kartındaki alanları — fatura formu "Cariyi Düzenle"de bunları zorunlu işaretler (denetimin kendisi değişmez).
