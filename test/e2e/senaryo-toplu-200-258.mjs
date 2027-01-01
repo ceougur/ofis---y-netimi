@@ -3,7 +3,7 @@
 //   2. İkinci parçada bağlantı koparsa bildirim ne kadarının silindiğini söyler, kalan 5 belge seçili kalır; yeniden silince biter.
 // Tarayıcısız kısım ve bütün sınırlar: test/toplu-200-258.test.mjs.
 // Çalıştırma: npm run test:senaryo-toplu-200-258
-import { MODAL, W, ortam } from "./gider-255-ortak.mjs";
+import { UST, W, ortam } from "./gider-255-ortak.mjs";
 
 const o = await ortam("senaryo-toplu-200-258");
 const { api, must, ok, esit, adim, shot } = o;
@@ -35,7 +35,7 @@ try {
     await hepsiniSec("drafts");
     ok(/\(205\)/.test(await o.page.textContent('[data-act="bulk-issue"]')), "düğmede 205");
     await o.page.click('[data-act="bulk-issue"]');
-    await o.page.click(`${MODAL} button:has-text("Seçilenleri Kaydet")`);
+    await o.page.click(`${UST} [data-answer="yes"]`); // listede de aynı yazılı düğme var
     await bildirim("^205 belge kaydedildi\\.");
     await shot("1-kaydedildi");
     const rows = satirlar();
@@ -44,14 +44,14 @@ try {
   });
   await adim("2. İkinci parçada bağlantı koparsa kalan söylenir; yeniden silince biter", async () => {
     let istek = 0;
-    await o.page.route("**/api/workspace/invoices/bulk-delete", route => {
+    await o.page.route("**/api/workspace/invoices/bulk-delete*", route => {
       istek += 1;
       return istek === 2 ? route.abort() : route.continue();
     });
     await hepsiniSec("sale");
     await o.page.click('[data-act="bulk-delete"]');
-    await o.page.fill(`${MODAL} input[name="adet"]`, "205");
-    await o.page.click(`${MODAL} form [type="submit"]`);
+    await o.page.fill(`${UST} input[name="adet"]`, "205");
+    await o.page.click(`${UST} form [type="submit"]`);
     const yazi = await bildirim("işlem yarıda kaldı");
     ok(yazi.startsWith("200 belge silindi (Silinenler'den geri alınabilir); işlem yarıda kaldı, 5 belgenin sonucu alınamadı, işlenmeyenler seçili bırakıldı: "), `ne kadarının silindiği yazılır: ${yazi}`);
     await shot("2-yarida");
@@ -59,8 +59,8 @@ try {
     await o.page.waitForFunction(() => /\(5\)/.test(document.querySelector('[data-act="bulk-delete"]')?.textContent || ""), null, { timeout: 20000 });
     esit(await o.page.$$eval("[data-sel]:checked", kutular => kutular.length), 5, "listede işaretli satır");
     await o.page.click('[data-act="bulk-delete"]');
-    await o.page.fill(`${MODAL} input[name="adet"]`, "5");
-    await o.page.click(`${MODAL} form [type="submit"]`);
+    await o.page.fill(`${UST} input[name="adet"]`, "5");
+    await o.page.click(`${UST} form [type="submit"]`);
     await bildirim("^5 belge silindi");
     esit(satirlar().length, 0, "hepsi silindi");
   });
