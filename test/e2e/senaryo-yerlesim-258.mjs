@@ -5,8 +5,12 @@
 //   4. T3-50 / T4-31: kayıt → satırsız Boş Sayfa → kayıt: başlık, alanlar, Belgeler, İşlem Geçmişi yukarıdan aşağı aynı sırada.
 //   5. T1-52: belge boşluk tuşuyla işaretlenince odak o kutuda kalır. Tarayıcısız ÜRETİLEMEDİ, kod değişmedi; bu adım kırmızı çıkarsa kusur gerçektir.
 //   6. T2-65 telefon (390 × 844): şirketi olmayan hesapta şirket kutusu yok; öbür sekmede girilen tahsilat bu sekmenin listesine gelir, açık form silinmez.
+//   7. Ölçüler (T1-32, T2-62, T2-50 / T3-36, T3-51): KDV Mahsup penceresinde satırlar üst üste binmez; telefonda belge no ve Taksitler sekmeleri pencereden taşmaz; Ofis Adı'nın Kaydet'i kutuyla
+//      aynı hizada biter; Mesajlar açıkken bildirim ve vade uyarısı ekranın içinde.
+//   8. T2-62: Düzenle'den Vazgeç, açılan faturanın kartına döner.
+//   9. T3-51 / T4-31: çok sayfalı tabloda alt satırdaki toplam hiçbir genişlikte kesilmez, yanındaki sayının üstüne binmez. T1-66: eklenen kayıt Sayfalar kutusundaki sayıya yansır.
 // DERS 59 (beklenen ↔ yanlış kod): 1 işaretli firmada düğme var ↔ düğmeyi hesaba dek saklayan · 2 cümle bir kez ↔ iki yerde bırakan · 4 ikinci dönüş de ↔ yalnız ilkini düzelten ·
-//   6 12,34 yerinde ↔ sayfayı baştan açan.
+//   7 ekranın içinde VE sohbetin yazı kutusunun üstünde değil ↔ bildirimi görünmez yapan · 9 her genişlikte tam rakam ↔ yalnız 1366'yı düzelten · 6 12,34 yerinde ↔ sayfayı baştan açan.
 // Çalıştırma: node --disable-warning=ExperimentalWarning test/e2e/senaryo-yerlesim-258.mjs
 import { ADMIN_PASSWORD, createUser } from "../helpers.mjs";
 import { MODAL, UST, W, ortam, tl } from "./gider-255-ortak.mjs";
@@ -158,6 +162,108 @@ try {
     await page.keyboard.press("Tab");
     ok((await odak()) !== 0 && (await page.evaluate(() => Boolean(document.activeElement?.closest("#hof-documents")))), "Tab listede sürer, sayfa başına dönmez");
     await shot("5-odak");
+  });
+
+  await o.adim("7. Ölçüler", async () => {
+    const kutu = selector => page.$eval(selector, node => (({ left, right, top, bottom }) => ({ left: Math.round(left), right: Math.round(right), top: Math.round(top), bottom: Math.round(bottom) }))(node.getBoundingClientRect()));
+    const tasan = () => page.$eval(`${UST} .hof-modal`, node => node.scrollWidth - node.clientWidth);
+    for (const [width, height] of [[1366, 768], [390, 844]]) {
+      await page.setViewportSize({ width, height });
+      await page.evaluate(() => void window.HOF.vatOffset({ month: "2026-10" }));
+      await page.waitForSelector("[data-vat-root] .hof-modal-text");
+      await page.waitForTimeout(500);
+      const bosluk = await page.$eval("[data-vat-root]", root => {
+        const parcalar = [...root.children].filter(node => node.getClientRects().length).map(node => node.getBoundingClientRect());
+        return Math.min(...parcalar.slice(1).map((r, i) => Math.round(r.top - parcalar[i].bottom)));
+      });
+      ok(bosluk >= 4, `${width}: KDV Mahsup penceresinde en dar aralık ${bosluk} piksel`);
+      await shot(`7-kdv-${width}`);
+      await o.kapat();
+    }
+    for (const width of [641, 390, 360]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.evaluate(id => void window.HOF.invoices.openDoc(id), fatura.id);
+      await page.click(`${F} [data-act="modify"]`);
+      await page.waitForSelector(`${F} .hof-inv-nextno b`);
+      const [no, pencere] = [await kutu(`${F} .hof-inv-nextno b`), await kutu(`${UST} .hof-modal`)];
+      ok(no.right <= pencere.right - 10 && no.left > pencere.left && (await tasan()) <= 0, `${width}: belge no pencerenin içinde (${no.left}–${no.right}, pencere ${pencere.left}–${pencere.right})`);
+      await shot(`7-belge-no-${width}`);
+      await o.kapat();
+    }
+    for (const width of [390, 360]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.evaluate(() => void window.HOF.plans.open());
+      await page.waitForSelector(`${UST} [data-status="all"]`);
+      await page.waitForTimeout(500);
+      const [tumu, pencere] = [await kutu(`${UST} [data-status="all"]`), await kutu(`${UST} .hof-modal`)];
+      ok(tumu.right <= pencere.right - 10 && (await tasan()) <= 0, `${width}: Tümü düğmesi pencerenin içinde (${tumu.right} ≤ ${pencere.right})`);
+      await shot(`7-taksitler-${width}`);
+      await o.kapat();
+    }
+    const yonetim = await page.context().newPage();
+    await yonetim.setViewportSize({ width: 1366, height: 768 });
+    await yonetim.goto(`${o.server.base}/admin.html#system`);
+    await yonetim.waitForSelector("#adm-office-save", { state: "visible" });
+    await yonetim.waitForTimeout(800);
+    const altlar = await yonetim.$$eval("#adm-office-name, #adm-office-save", nodes => nodes.map(node => Math.round(node.getBoundingClientRect().bottom)));
+    esit(altlar[1] - altlar[0], 0, "Ofis Adı kutusu ile Kaydet aynı hizada biter");
+    await yonetim.close();
+    for (const width of [500, 683, 768, 1024, 1366]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.evaluate(() => {
+        void window.HOF.chat.open();
+        document.body.classList.add("hof-notice-open");
+        if (!document.querySelector(".hof-notices")) document.body.appendChild(Object.assign(document.createElement("div"), { className: "hof-notices", innerHTML: '<div class="hof-notice is-visible">Deneme</div>' }));
+        window.HOF.toast("Kayıt silinemedi: bu cariye bağlı açık taksit kartı var, önce kartı kapatın ya da silin.", { type: "error" });
+      });
+      await page.waitForTimeout(700);
+      const [bildirim, uyari] = [await kutu(".hof-toasts"), await kutu(".hof-notices")];
+      ok([bildirim, uyari].every(r => r.left >= 0 && r.right <= width) && bildirim.right - bildirim.left >= 280 && (width > 767 || Math.max(bildirim.bottom, uyari.bottom) <= 900 - 90), `${width}: bildirim ${bildirim.left}–${bildirim.right}, vade uyarısı ${uyari.left}–${uyari.right}, alt ${bildirim.bottom} / ${uyari.bottom}`);
+      await shot(`7-mesajlar-${width}`);
+      await page.evaluate(() => void window.HOF.chat.close());
+    }
+    await page.setViewportSize({ width: 1366, height: 768 });
+  });
+
+  await o.adim("8. Düzenle'den Vazgeç", async () => {
+    await page.evaluate(id => void window.HOF.invoices.openDoc(id), fatura.id);
+    await page.waitForSelector(`${F} [data-act="modify"]`);
+    const baslik = await page.$eval(`${F} .hof-plan-title h3`, node => node.textContent);
+    await page.click(`${F} [data-act="modify"]`);
+    await page.waitForSelector(`${F} [data-lines]`);
+    await page.click(`${F} .hof-plan-back[data-act="cancel-form"]`);
+    await page.click(`${UST} [data-answer="yes"]`);
+    await page.waitForSelector(`${F} [data-act="modify"]`);
+    esit(await page.$eval(`${F} .hof-plan-title h3`, node => node.textContent), baslik, "aynı faturanın kartı");
+    await o.kapat();
+  });
+
+  await o.adim("9. Çok sayfalı tablo", async () => {
+    const satirlar = Array.from({ length: 1200 }, (_, i) => [`2026/${i + 1}`, `Müvekkil ${i + 1}`, "Açık", i ? "412.500,00" : "123.456.789,45", `${String((i % 28) + 1).padStart(2, "0")}.${i % 2 ? 11 : 12}.2026`]);
+    const s2 = await must("büyük tablo", api.post(`${W}/dataset/stage`, { kind: "excel", fileName: "Büyük.xlsx", sheets: [{ name: "Büyük", matrix: [["Dosya No", "Müvekkil", "Durum", "Tutar", "Duruşma Tarihi"], ...satirlar] }] }));
+    await must("büyük tablo onayı", api.post(`${W}/dataset/commit`, { stageId: s2.stageId, mode: "replace", confirm: true }));
+    await page.reload();
+    await page.waitForSelector('.hof-home-foot [data-kpi="money"]', { timeout: 30000 });
+    for (const width of [768, 1024, 1100, 1200, 1280, 1366, 1500, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForTimeout(400);
+      const olcu = await page.$eval(".hof-home-foot", foot => {
+        const gorunen = [...foot.querySelectorAll(".hof-summary-value, #hof-foot-count")].filter(node => node.getClientRects().length);
+        const r = gorunen.map(node => node.getBoundingClientRect());
+        return { tutar: foot.querySelector('[data-kpi="money"] .hof-summary-value').textContent, kesik: gorunen.some(node => node.scrollWidth > node.clientWidth + 1), binen: r.some((a, i) => r.some((b, j) => i < j && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)) };
+      });
+      esit(olcu, { tutar: "618.044.289", kesik: false, binen: false }, `${width} piksel`);
+      await shot(`9-toplam-${width}`);
+    }
+    await page.setViewportSize({ width: 1366, height: 768 });
+    const sayi = () => page.evaluate(() => [...document.querySelectorAll("#hof-pages-box *")].map(node => node.childElementCount ? "" : node.textContent.trim()).find(yazi => /^[\d.]+ kayıt( \(|$)/.test(yazi)) || "");
+    await page.click(".hof-pages-open");
+    const once = await sayi();
+    await page.keyboard.press("Escape");
+    await page.evaluate(() => window.HOF.api("/api/workspace/records", { method: "POST", body: { sourceName: window.HOF.sourceName(), values: { "Dosya No": "2026/9001", "Müvekkil": "Yeni Kişi" }, sheet: "Büyük" } }).then(() => window.HOF.refreshData()));
+    await page.waitForFunction(() => [...document.querySelectorAll("#hof-pages-box *")].some(node => /\(1 yeni\)/.test(node.textContent)), null, { timeout: 8000 }).catch(() => null);
+    const sonra = await sayi();
+    ok(once === "1.200 kayıt" && /^1\.201 kayıt \(1 yeni\)/.test(sonra), `Sayfalar kutusu: ${once} → ${sonra}`);
   });
 
   await o.adim("6. Telefon", async () => {
