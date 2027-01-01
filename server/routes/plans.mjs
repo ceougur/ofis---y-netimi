@@ -1424,8 +1424,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // borcun da tamamını taşıyorsa kesilecek kısımlar azalmadan önceki tek borç sırasından okunur
   // (kartın kendi hesabı cariden alınan parayı görmez): önce açık kısım, vadesi önce gelenden; taksitlere bölünmemiş kısım, borcun kendi vadesinde duran bir taksit gibidir. Açığı aşan azalma, müşterinin başka
   // açık borcu varsa ödenmiş kısımdan da düşer: o para karşılıksız kalmıştır, öbür borca sayılır (freed; trace: belgesi olmayan azalmada kartın izine yazılır). Kart birden çok borcu taşıyorsa, borcun kart dışında kısmı varsa (KS38-3 = A) ya da müşterinin başka
-  // borcu yokken kartta sıra farkı doğmuyorsa null: çağıran bugünkü yolu izler. Kart açılmadan önce alınmış peşinat kart dışında açık kısım değildir. key: azalan borcun sıradaki anahtarı. Dönüş: [{ id, cut, items, freed }].
-  function cutOwnCover(user, accountId, before, { key, amount, note = "", trace = false }) {
+  // borcu yokken kartta sıra farkı doğmuyorsa null: çağıran bugünkü yolu izler. Kart açılmadan önce alınmış peşinat kart dışında açık kısım değildir. key: azalan borcun sıradaki anahtarı; dry: kart yazılmaz, yalnız kesilecekler döner. Dönüş: [{ id, cut, items, freed }].
+  function cutOwnCover(user, accountId, before, { key, amount, note = "", trace = false, dry = false }) {
     const holders = amount > 0.005 ? [...(before?.view?.coverage || [])].filter(([, row]) => row.debts.includes(key)) : [];
     if (!holders.length || holders.some(([, cover]) => cover.sole?.key !== key)) return null;
     // Borcun hiçbir karta alınmamış kısmı: en son açılan kartın dışarıda bıraktığı.
@@ -1470,8 +1470,9 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       const cut = roundMoney(own.reduce((sum, part) => sum + part.take, 0));
       if (!(cut > 0.005)) continue;
       const freed = roundMoney(own.reduce((sum, part) => sum + part.take - part.closed, 0));
-      const items = [];
-      cutPlan({ id, name: row.name, total: Number(row.total) || 0 }, cut, user, { accountId, reason: note || "İade", log: items, targets: own.filter(part => part.item), freed: trace ? freed : 0 });
+      const targets = own.filter(part => part.item);
+      const items = targets.map(({ item, take }) => ({ id: item.id, seq: item.seq, dueDate: item.dueDate, note: item.note || "", take }));
+      if (!dry) cutPlan({ id, name: row.name, total: Number(row.total) || 0 }, cut, user, { accountId, reason: note || "İade", targets, freed: trace ? freed : 0 });
       cuts.push({ id, cut, items, freed });
     }
     return cuts.length ? cuts : null;
