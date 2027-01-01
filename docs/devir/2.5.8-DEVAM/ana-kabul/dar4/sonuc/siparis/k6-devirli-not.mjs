@@ -1,0 +1,7 @@
+// S-258-56: Aralık siparişi + kaporası eski borca sayıldı, yıl devredildi, Ocak'ta fatura. node k6-devirli-not.mjs <yeni ağaç>
+const [agac] = process.argv.slice(2); const { g, kos, tahsilat, kart, elle } = await import(`${agac}/test/fixtures/ikiz-255-ortak.mjs`); const cik = {}; let yan = "";
+const siparis = elle("20.12", async (p, o) => { o.s = await p.ok("s", p.api.post(p.w("offers"), { kind: "order", accountId: o.C, issueDate: g("20.12"), lines: [{ name: "Mutfak", qty: 10, unit: "Adet", unitPrice: 3000, vatRate: 0 }] })); });
+const hesap = elle("08.01", async (p, o) => { const s = await p.ok("sip", p.api.get(p.w(`offers/${o.s.id}`))); const b = pay => ({ kind: "sale", accountId: o.C, issueDate: g("08.01"), lines: s.lines.map(l => ({ orderLineId: l.id, name: l.name, qty: 10, unit: l.unit, unitPrice: 3000, vatRate: 0 })), payment: { cash: [], cheques: [], endorse: [], ...pay } });
+  for (const [ad, pay] of [["taksitli", { rest: "installments", installments: { count: 5, firstDue: g("10.02"), everyMonths: 1 } }], ["açık hesap", { rest: "open" }]]) console.log(yan, o.ad, ad, JSON.stringify((await p.ok("calc", p.api.post(p.w("invoices/calc"), b(pay)))).advance)); });
+const hucreler = { taksidiSuren: { adim: [kart("01.12", 5, 1000, "10.01"), siparis, tahsilat("20.12", 5000), hesap] } };
+for (const devirli of [false, true]) { yan = devirli ? "devirli" : "devirsiz"; await kos({ devirli, hucreler, okumalar: ["2027-01-20"], raporlu: false }); }

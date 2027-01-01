@@ -1,0 +1,10 @@
+// İki işi olan müşteri: birinci kartta indirim; indirim ÖBÜR işin kartından düşüyor mu?
+import { kur, yurut, kisa } from "./lib.mjs"; const A = await kur(process.argv[2]);
+// A işi 600 (5 Kasım, 5 Aralık; tamamı ya da 300'ü bölünmüş), B işi 600 (1 Aralık, 1 Ocak; tamamı ya da bir kısmı)
+const N1 = "2026-10-01", N2 = "2026-10-02"; const a = (v, t) => [[N1, "fatura", 0, 600, v], [N2, "kart", 0, 600, t]], b = (v, t) => [["2026-10-03", "fatura", 1, 600, v], ["2026-10-04", "kart", 1, 600, t]];
+const tam1 = [["2026-11-05", 300], ["2026-12-05", 300]], yar1 = [["2026-11-05", 300]], tam2 = [["2026-12-01", 300], ["2027-01-01", 300]], yar2 = [["2026-12-01", 300]];
+const H = {}; for (const [x, t1] of [["A tam", tam1], ["A yarım", yar1]]) for (const [y, t2] of [["B tam", tam2], ["B yarım", yar2]]) for (const u of [200, 400]) for (const [kim, j] of [["A'da", 0], ["B'de", 1]]) {
+  const k = [...a("2027-03-01", t1), ...b("2027-02-01", t2), ["2026-11-10", "indirim", "i", j, u, "equal"]]; H[`${x}, ${y}: ${kim} indirim ${u}`] = k; H[`${x}, ${y}: ${kim} indirim ${u}, sonra öbür karttan 300`] = [...k, ["2026-11-12", "karttan", "p", 1 - j, 300]]; H[`${x}, ${y}: ${kim} indirim ${u}, sonra aynı karttan 200`] = [...k, ["2026-11-12", "karttan", "p", j, 200]]; }
+const q = await yurut(A, { hucreler: H, okuma: ["2026-12-15", "2027-01-20"] }); let n = 0;
+for (const ad of Object.keys(H)) { const d = q[ad]["2026-12-15"]; const j = /A'da/.test(ad) ? 0 : 1, u = +ad.match(/indirim (\d+)/)[1], p = /öbür/.test(ad) ? [1 - j, 300] : /aynı/.test(ad) ? [j, 200] : [0, 0]; const bek = [600, 600]; bek[j] -= u; bek[p[0]] -= p[1]; const k = d.kartlar.map(x => x.kal / 100), i = d.kartlar.map(x => x.ind / 100); const ok = String(bek) === String(k) && i[j] === u && !i[1 - j]; if (!ok) n++; console.log(ok ? "  " : "!!", ad, "| Kalan", k.join("/"), "doğrusu", bek.join("/"), "| İndirim", i.join("/"), q[ad].log.join().slice(0, 150), ok ? "" : "\n       " + kisa(d)); }
+console.log("yanlış", n, "/", Object.keys(H).length, q.MUT || "ok");

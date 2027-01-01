@@ -1,0 +1,25 @@
+// Elle model ↔ program: iş = parçalar (taksitler + bölünmemiş kısım borcun vadesiyle). karttan / mahsup: kendi işinin parçaları vade sırasıyla; cariden para, Alacak Yaz: bütün parçalar vade sırasıyla;
+// iade: kendi işinin açık parçaları vade sırasıyla, artanı (ödenmiş pay) öbür işlere vade sırasıyla; indirim: seçime göre kendi kartının TAKSİTLERİNE (artanı aynı kartın bölünmemiş kısmına).
+import { kur, yurut, kisa, rng } from "./lib.mjs"; import { gunEkle } from "./gen.mjs";
+const [, , tree, s0, n, dev = "0", izin = "karttan,tahsilat,alacak,iade,mahsup", bolum = "0.5", goster = "3"] = process.argv; const A = await kur(tree); const I = izin.split(",");
+const H = {}, B = {}; const okuma = ["2026-12-15", "2027-01-20", "2027-02-20", "2027-04-15", "2027-06-30"];
+for (let s = +s0; s < +s0 + +n; s++) {
+  const R = rng(s * 13 + 5), ops = [], P = [], J = [], kul = new Set(); let d = "2026-10-01"; const bek = {};
+  const yeniV = (lo, hi) => { let v; do v = gunEkle("2026-10-20", R.int(lo, hi)); while (kul.has(v)); kul.add(v); return v; };
+  for (let j = 0, m = R.int(1, 3); j < m; j++) { const tutar = R.int(3, 12) * 100, tur = I.includes("iade") || I.includes("mahsup") ? "fatura" : R.pick(["fatura", "borc"]); d = gunEkle(d, 1); const vade = yeniV(0, 200); ops.push([d, tur, j, tutar, vade]); d = gunEkle(d, 1);
+    const bol = R.ch(+bolum) ? tutar : R.int(2, 8) * (tutar / 100) * 10; let k = bol; const t = []; const c = R.int(1, 3); const vs = Array.from({ length: c }, () => yeniV(0, 220)).sort(); vs.forEach((v, i) => { const x = i === c - 1 ? k : Math.floor(k * R.int(3, 6) / 100) * 10; k -= x; t.push([v, x]); P.push({ j, v, sol: x, t: true }); });
+    if (tutar > bol) P.push({ j, v: vade, sol: tutar - bol, t: false }); ops.push([d, "kart", j, tutar, t]); J.push({ tutar, kal: tutar, iade: 0 }); }
+  P.sort((a, b) => (a.v < b.v ? -1 : 1)); const kapat = (u, f) => { for (const p of P) if (f(p)) { const x = Math.min(p.sol, u); p.sol -= x; u -= x; } return u; };
+  const top = f => P.filter(f).reduce((q, p) => q + p.sol, 0); let e = 0; const sonuc = []; const olay = [];
+  for (let i = R.int(2, 6); i > 0; i--) { d = gunEkle(d, R.int(1, 35)); const t = R.pick(I), j = R.int(0, J.length - 1), ad = `e${e++}`; const own = top(p => p.j === j), hep = top(() => true);
+    if (t === "karttan" || t === "mahsup") { const u = Math.min(own, R.int(1, 30) * 10); if (u < 10) continue; ops.push([d, t, ad, j, u]); olay.push([d, () => kapat(u, p => p.j === j)]); olay.at(-1)[1](); J[j].kal -= t === "mahsup" ? u : 0; }
+    else if (t === "tahsilat" || t === "alacak") { const u = Math.min(hep, R.int(1, 30) * 10); if (u < 10) continue; ops.push([d, t, ad, u]); kapat(u, () => true); }
+    else if (t === "iade") { const u = Math.min(J[j].tutar - J[j].iade, R.int(1, 40) * 10, hep); if (u < 10) continue; ops.push([d, t, ad, j, u]); J[j].iade += u; kapat(kapat(u, p => p.j === j), () => true); }
+    else if (t === "indirim") { const u = Math.min(own, R.int(1, 30) * 10); if (u < 10) continue; const sp = R.pick(["equal", "last"]); ops.push([d, t, ad, j, u, sp]); let r = u; const it = P.filter(p => p.j === j && p.t); if (sp === "last") for (const p of [...it].reverse()) { const x = Math.min(p.sol, r); p.sol -= x; r -= x; } else { const ac = it.map(p => ({ p, k: p.sol * 100, a: 0 })); let q = r * 100; while (q > 0) { const l = ac.filter(x => x.k > x.a); if (!l.length) break; const pay = Math.floor(q / l.length); for (const x of pay ? l : l.slice(-1)) { const z = Math.min(pay || q, x.k - x.a); x.a += z; q -= z; } } for (const x of ac) x.p.sol -= x.a / 100; r = q / 100; } kapat(r, p => p.j === j); }
+    sonuc.push([d, P.map(p => ({ ...p }))]); }
+  if (d > "2027-06-25") continue; H[s] = ops; B[s] = { bas: sonuc, P0: null, J };
+  for (const g of okuma) { const x = [...sonuc].reverse().find(r => r[0] <= g); if (x) bek[g] = { gec: Math.round(x[1].filter(p => p.v < g).reduce((q, p) => q + p.sol, 0) * 100), bak: Math.round(x[1].reduce((q, p) => q + p.sol, 0) * 100), j: J.map((_, j) => Math.round(x[1].filter(p => p.j === j).reduce((q, p) => q + p.sol, 0) * 100)) }; } B[s].bek = bek;
+}
+const r = await yurut(A, { hucreler: H, okuma, devirli: dev === "1", kilit: false }); const say = { top: 0, red: 0, bak: 0, gec: 0, kart: 0 }, orn = [], rl = {};
+for (const s of Object.keys(H)) { say.top++; if (r[s].log.length) { say.red++; const k = r[s].log[0].replace(/\d+[.,\d]*/g, "#").slice(0, 160); rl[k] = (rl[k] || 0) + 1; continue; } for (const g of okuma) { const b = B[s].bek[g], x = r[s][g]; if (!b) continue; const t = b.bak !== x.bak ? "bak" : b.gec !== x.gec ? "gec" : JSON.stringify(b.j) !== JSON.stringify(x.kartlar.map(k => k.kal)) ? "kart" : ""; if (t) { say[t]++; orn.push([s, g, t]); break; } } }
+console.log(say, r.MUT || "ok", rl); console.log(orn.map(x => x[0] + x[2]).join(",")); orn.sort((a, b) => H[a[0]].length - H[b[0]].length); for (const [s, g, t] of orn.slice(0, +goster)) console.log(s, t, g, JSON.stringify(H[s]), "\n   beklenen", JSON.stringify(B[s].bek[g]), "\n   ", kisa(r[s][g]));

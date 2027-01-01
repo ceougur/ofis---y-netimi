@@ -1,0 +1,150 @@
+{
+ "bulgular": [
+  {
+   "baslik": "İndirim, iki işi olan müşteride öbür işin taksit kartından düşüyor (taksitleri tam bölünmemiş Mevcut Borç kartı); tek işte de İndirim adı ve tahsilat sınırı yanlış",
+   "sinif": "ORTA",
+   "ornek": "Ayşe Hanım'ın iki işi var. A işi 600 TL (vadesi 1 Mart): kartta 300'ü 5 Kasım taksiti, 300'ü bölünmemiş. B işi 600 TL: 1 Aralık 300, 1 Ocak 300. 10 Kasım'da A kartında 200 indirim yapılır, 12 Kasım'da A kartından 200 tahsil edilir. Tek işte: 1.200 TL borç, taksitlere bölünmemiş Mevcut Borç kartı, 500 indirim.",
+   "eski": "2.5.7'de İndirim düğmesi yok (karşılaştırılamaz).",
+   "yeni": "İki iş: A kalan 300, B kalan 500; İndirim A'da 100, B'de 100; 15 Aralık gecikmiş 200. A'da 400 indirim tek başına da yetiyor (Kalan 300/500, İndirim 300/100). Tek iş: kartın Kalan'ı 700 ama İndirim 0 (Alacak Yaz 500 diye görünüyor), tahsilat sınırı 1.200; karttan 900 tahsilat kabul ediliyor, müşterinin borcu −200 oluyor.",
+   "dogru": "İki iş: A = 600 − 200 − 200 = 200, B = 600; İndirim A'da 200, B'de 0; 15 Aralık gecikmiş = B'nin 1 Aralık taksiti 300 (A'nın 5 Kasım taksiti kapanmış). Tek iş: İndirim 500, karttan en çok 1.200 − 500 = 700; 900 reddedilmeli. Dayanak S-258-7 = A ve baş mimar yorumu: 'bölünmemiş kısma düşen indirim de İndirim'dir; karttan alınabilecek en çok tutar indirimli kalandır'.",
+   "nerede": "yalnız yenide",
+   "yer": "server/lib/obligation-queue.mjs:1962-1971 (closeDiscount), :2685 (taksit indirimleri); server/routes/plans.mjs:349 ve :1902-1903",
+   "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar4/kos.sh kart /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/kart/b10.mjs /tmp/claude-0/s/464153500745/scratchpad/kabul258/y8 (iki iş) · aynı komut …/kart/b2.mjs (tek iş, sınır) · …/kart/b13.mjs (fazla ödeme)",
+   "cikti": "b10: '!! A yarım, B tam: A'da indirim 200, sonra aynı karttan 200 | Kalan 300/500 doğrusu 200/600 | İndirim 100/100' · 'yanlış 16 / 48 ok' (UTC ve Europe/Istanbul aynı). b2: 'MB taksitsiz: indirim 500 … bak 700 … ind0 not500 K700 sınır1200'; 'indirim 500, karttan 900 … bak -200'; aynı durumda Yeni Borç kartı 409 veriyor ('YB taksitsiz … karttan 900 … kalan 700,00 TL'). b13: bütünüyle bölünmüş iki kartta 'tam/tam iş A: indirim 100, avanslı 800' → ind0 / ind100 (indirim B kartında).",
+   "kok": "closeDiscount indirimi yalnız kartın 'installment' ve 'plan-rest' kalemlerine yazıyor. Mevcut Borç kartının bölünmemiş kısmı ayrı kalem değil, altındaki borçta (wholeFrom) duruyor; artan indirim genel sıraya düşüyor ve vadesi önce gelen başka işin taksitini kapatıyor. Aynı pay 'discounts' olarak işaretlenmediği için İndirim toplamına ve roomOf sınırına da girmiyor.",
+   "duzeltme": "closeDiscount, kartın taksitleri dolunca artanı önce o kartın bölünmemiş kısmının durduğu borca (wholeFrom) yazsın ve bu payı kartın 'rest' indirimi olarak versin; roomOf ile İndirim toplamı aynı sayıyı okusun.",
+   "ucDurum": true,
+   "kullaniciyaSorulmali": false,
+   "celiski": "S-258-7 = A, S-258-10 = A, S-258-62/64 = A ve baş mimar yorumları okundu; aykırı karar yok. İndirimsiz cari tahsilatında sınırın kartın kendi hesabından gelmesi (S118 = B) bulgu sayılmadı."
+  },
+  {
+   "baslik": "Yanlış yazılan tahsilat ya da iade, eşit bölünmüş indirimden sonra geri alınınca indirim yanlış taksitlerde kalıyor; gecikmiş borç fazla çıkıyor",
+   "sinif": "ORTA",
+   "ornek": "12.000 TL'lik taksitli fatura, 6 × 2.000, ilk vade 5 Aralık. 10 Aralık'ta yanlışlıkla 4.000'lik mal iadesi (ya da 4.000 tahsilat) yazılır, ardından 1.200 indirim eşit bölünür, yanlış kayıt aynı gün iptal edilir / silinir.",
+   "eski": "2.5.7'de indirim yok.",
+   "yeni": "Taksitler 2.000, 2.000, 1.700, 1.700, 1.700, 1.700; gecikmiş 15 Aralık'ta 2.000, 20 Ocak'ta 4.000. Borç 10.800 doğru.",
+   "dogru": "Yanlış kayıt hiç yazılmamış olsaydı her taksit 2.000 − 200 = 1.800; gecikmiş 1.800 ve 3.600 (ölçü 3: geri alınan işlem hiç yapılmamış gibi; S-258-68 = A'nın aynı mantığı).",
+   "nerede": "yalnız yenide",
+   "yer": "server/routes/invoices.mjs:3872 ve :4446 (taksitli faturanın kendi kartı büyüyünce touched.grown'a girmiyor); server/routes/accounts.mjs:1895 (yalnız 'credit' silinince yeniden dağıtım; tahsilat ve kart kaydı silinince yok)",
+   "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar4/kos.sh kart /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/kart/b3.mjs /tmp/claude-0/s/464153500745/scratchpad/kabul258/y8 equal",
+   "cikti": "'F ikiz gec 1800 / gec 3600 bak 10800 1800 ×6' · 'F iade gec 2000 / gec 4000 bak 10800 2000 2000 1700 1700 1700 1700' · 'F iadeSil' aynı · 'FMB iade gec 1800 / gec 3600' (Mevcut Borç kartında doğru) · karttan, tahsilat, alacak, mahsup, alış: 2000 / 4000. 'last' (son taksitten) seçilince fark yok.",
+   "kok": "İndirimin taksit payları yazıldığı andaki açık taksitlere göre kaydediliyor. İade geri alınınca yeniden dağıtım (respreadLater) yalnız Mevcut Borç kartı için çağrılıyor, taksitli faturanın kendi kartında çağrılmıyor; para, Alacak Yaz ya da mahsup geri alınınca hiç çağrılmıyor.",
+   "duzeltme": "Taksitli faturanın kendi kartı da touched.grown'a yazılsın (iki kart türü aynı olsun). Tahsilat, kart kaydı ve mahsup geri alınınca, o kayıttan sonra yazılmış indirimi olan kartta respreadLater çağrılsın.",
+   "ucDurum": true,
+   "kullaniciyaSorulmali": true,
+   "celiski": "S-258-7 = A 'beş taksite bölersiniz' diyor, sonradan silinen ödemeden söz etmiyor; S-258-68 = A iadede yeniden paylaştırmayı istiyor. İade iptalinin iki kart türünde farklı sonuç vermesi kararla açıklanmıyor (sorusuz düzeltilebilir). Para ve mahsup kısmında kural kullanıcıya sorulmalı."
+  },
+  {
+   "baslik": "İkinci işe Mahsup Et yapılmış müşteride o işten mal iadesi, ilk işin taksit kartını küçültüyor ve para alınmadan 'Alınan' gösteriyor",
+   "sinif": "ORTA",
+   "ornek": "Birinci iş 600 TL: 5 Kasım 300, 5 Aralık 300. İkinci iş 600 TL: 2 Ocak 300, 2 Şubat 300. Müşteriden 200'lük mal alınır, ikinci işin faturasıyla Mahsup Et yapılır; sonra ikinci işten 100'lük mal geri gelir. Borç 900. Kimse para ödemedi.",
+   "eski": "Kartlarda kalan 500 / 400, birinci kartta Alınan 100; gecikmiş 15 Aralık'ta 500, 20 Ocak'ta 700.",
+   "yeni": "Kartlarda kalan 500 / 400, birinci kartta Alınan 100; gecikmiş 15 Aralık'ta 500, 20 Ocak'ta 600.",
+   "dogru": "Birinci iş dokunulmaz: 600. İkinci iş 600 − 200 − 100 = 300. Alınan 0. 15 Aralık gecikmiş 300 + 300 = 600; 20 Ocak'ta da 600 (ikinci işin ocak taksiti kapanmıştır). Dayanak S-258-62 = A: iade yalnız kendi işinin kartını küçültür.",
+   "nerede": "ikisinde de",
+   "yer": "server/lib/obligation-queue.mjs:1708-1720 ve :2046-2105 (Mahsup Et payının karttan düşülmesi), iade tarafı :1965 sonrası meet()",
+   "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar4/kos.sh kart /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/kart/b12.mjs <ağaç> (iki ağaçta da koşuldu) · …/kart/b11.mjs (70 hücre)",
+   "cikti": "y8: 'mahsup 200, iade 100 | Kalan 500/400 | Alınan 100/0 | gecikmiş 15.12 500 20.01 600' · eski: '… Kalan 500/400 | Alınan 100/0 | gecikmiş 15.12 500 20.01 700' · sıra ters olunca aynı · karşılaştırma 'karttan 200, iade 100 | Kalan 600/300 | gecikmiş 600 / 600' doğru · b11'de iki işli ve ilk işi önce vadeli 6 hücrede kalan yanlış.",
+   "kok": "Çıktıdan ve okumadan çıkarım, satır satır izlenmedi: mahsup faturanın bir kısmını kapatmışken kart küçülmüş tutarını yine o borçtan tüketiyor; iadenin payı kendi borcunda yer bulamayıp genel sıraya düşüyor ve vadesi önce gelen öbür kartın taksitini kapatıyor.",
+   "duzeltme": "İadenin kendi faturasındaki payı mahsuptan sonra da o borca ayrılsın (stokta toShrunkDebt'in yaptığı gibi) ve kartın eksiği (missing / front) iade payı düşülerek hesaplansın; öbür kartın taksitine geçmesin.",
+   "ucDurum": true,
+   "kullaniciyaSorulmali": false,
+   "celiski": "S-258-62 = A ve S-258-9 = A ile çelişiyor. Paket metnindeki 'sorulmuş' satırı yalnız mahsubun aynı kartta 'Tahsil Edilen' görünmesini, bir başkası da fatura iptalini anlatıyor; burada öbür işin kalanı ve gecikmiş borç değişiyor. Ana oturum bunun 86'nın satırlarından biri olmadığını doğrulasın (o metni okumam yasaktı)."
+  },
+  {
+   "baslik": "İkinci işin borcu iki karta bölünmüşse iade yine ilk işin kartına sızıyor; aynı para iki kartta 'Alınan'",
+   "sinif": "ORTA",
+   "ornek": "S-258-62'nin birinci örneğinin benzeri. İlk iş 600: 21 Ekim 300, 22 Kasım 300. İkinci iş 500, iki kartta: 300 (5 Ekim) ve 200 (7 Kasım). 15 Eylül'de ikinci işin ilk kartından 100 alınır, 20 Eylül'de 400'lük mal iadesi yazılır. Borç 600.",
+   "eski": "İlk iş kalan 500, Alınan 100; ikinci iş kalan 0 + 100, Alınan 100; 26 Ekim gecikmiş 200.",
+   "yeni": "2.5.7 ile aynı: 500 / 100, Alınan toplamı 200; 26 Ekim gecikmiş 200.",
+   "dogru": "İkinci iş 500 − 400 − 100 = 0, ilk iş 600; Alınan toplamı 100; 26 Ekim gecikmiş = 21 Ekim taksiti 300. İkinci iş tek karttayken program da bu sayıları veriyor.",
+   "nerede": "ikisinde de",
+   "yer": "server/routes/plans.mjs:1396-1397 (cutOwnCover: holders.length === 1 değilse eski yol)",
+   "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar4/kos.sh kart /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/kart/b5.mjs <ağaç> (iki ağaçta da koşuldu) · …/kart/b4.mjs",
+   "cikti": "y8: 'iki kart, karttan 100, iade 400 | ilk iş al/kal 100/500 | ikinci iş al/kal 100/100' gec 200 · 'tek kart, karttan 100, iade 400 | ilk iş al/kal 0/600 | ikinci iş al/kal 100/0' gec 300 · 'iki kart, karttan 100, iade 500 | … 100/500 | … 100/0' (100 TL iki kartta). Eski ağaçta iki kartlı satırlar aynı.",
+   "kok": "Yeni 'kendi kartı' kesimi borcu yalnız bir kart taşıyorsa çalışıyor. Borç iki karttaysa çağıran eski yola dönüyor: kesim kartların kendi hesabındaki açıkla sınırlı kalıyor, karşılığı kalmayan pay ve ödenmiş para öbür işe geçiyor.",
+   "duzeltme": "Borcu yalnız o borcu taşıyan kartların hepsi birlikte taşıyorsa aynı kesim bu kartların taksitlerinin tamamında yapılsın; kesilen ödenmiş pay (freed) da kart kart yazılsın.",
+   "ucDurum": true,
+   "kullaniciyaSorulmali": false,
+   "celiski": "S-258-62 = A ('yalnız kendi işinin kartı', 'bir kez görünür'), S254 = C, KS38-3 = A ve 2.5.6 madde 2.5 (A20: tek işte iki kart) okundu; aykırı karar yok. Ana oturum 86'nın satırlarıyla karşılaştırsın."
+  },
+  {
+   "baslik": "Taksitli fatura 'Açık' yapılıp yeniden taksitli yapılınca indirim karta bağlanmıyor; karttan fazla para alınabiliyor",
+   "sinif": "DÜŞÜK",
+   "ornek": "12.000 TL'lik taksitli faturanın kartında (6 × 2.000) 1.200 indirim yapılmış. Fatura Düzenle'de ödeme 'Açık' yapılıp kaydedilir, ertesi gün yeniden 6 taksite çevrilir; sonra karttan 12.000 tahsil edilir.",
+   "eski": "2.5.7'de indirim yok.",
+   "yeni": "İndirim ilk taksitten düşüyor: taksitler 800, 2.000 × 5; 15 Aralık gecikmiş 800, 20 Ocak 2.800; kartın Kalan'ı 10.800 ama tahsilat sınırı 12.000. 12.000 kabul ediliyor, borç −1.200.",
+   "dogru": "Eşit bölünmüş indirimle taksitler 1.800 × 6, gecikmiş 1.800 ve 3.600, sınır 10.800 (baş mimar yorumu: fatura düzenlenince indirim yeni taksitlere kendi türüyle yeniden bölünür).",
+   "nerede": "yalnız yenide",
+   "yer": "server/routes/invoices.mjs:4175",
+   "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar4/kos.sh kart /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/kart/b7.mjs /tmp/claude-0/s/464153500745/scratchpad/kabul258/y8",
+   "cikti": "'F taksitli-açık-taksitli bak 10800 gec 800 … K10800 sınır12000: 26-12-05:2000>800(i1200) …| 20.01 gec 2800' · '…, karttan 12.000 bak -1200 … al12000 ind0'",
+   "kok": "carryDiscounts yalnız düzenlemeden hemen önce faturanın kartı varsa (edit.planId) çağrılıyor; arada 'Açık' kayıt olunca indirimin bağı kayboluyor.",
+   "duzeltme": "Yeni kart kurulurken edit.planId boşsa, o faturanın kaldırılmış son kartındaki ve caride duran indirimler taşınsın.",
+   "ucDurum": true,
+   "kullaniciyaSorulmali": false,
+   "celiski": "Faturanın taksitsiz yapılmasında indirimin caride kalması (yeni testte 10.800) bulgu sayılmadı; yalnız taksitliye dönüşteki eksik yazıldı."
+  },
+  {
+   "baslik": "İndirim satırının günü kartın açılışından önceye düzeltilince indirim başka taksite geçiyor, İndirim 0 oluyor, sınır indirimi unutuyor",
+   "sinif": "DÜŞÜK",
+   "ornek": "1 Kasım yerine yanlış gün yazıldı sanılıp: 12.000 TL borç, 5 Kasım'da açılmış 6 × 2.000 Mevcut Borç kartı, 10 Aralık'ta 1.200 eşit indirim. Cari kartında 'Taksit indirimi' satırının günü 1 Kasım yapılır.",
+   "eski": "2.5.7'de indirim yok.",
+   "yeni": "Mevcut Borç kartında taksitler 2.000 × 5 ve 800; İndirim 0; 15 Aralık gecikmiş 2.000, 20 Ocak 4.000; sınır 12.000, karttan 12.000 kabul, borç −1.200. Fatura ve Yeni Borç kartında indirimin tamamı ilk taksite geçiyor (gecikmiş 800 / 2.800).",
+   "dogru": "Taksitler 1.800 × 6, gecikmiş 1.800 / 3.600, sınır 10.800. Kodun kendi yorumu: 'Yalnız notu ya da tarihi değişen indirim taksitlerde yer değiştirmez.'",
+   "nerede": "yalnız yenide",
+   "yer": "server/lib/obligation-queue.mjs:1598-1599 (indirimin olay tarihi) ve server/routes/accounts.mjs:1843",
+   "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar4/kos.sh kart /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/kart/b7.mjs /tmp/claude-0/s/464153500745/scratchpad/kabul258/y8",
+   "cikti": "'MB günü 01.11'e alınır … bak 10800 gec 2000 … ind0 not1200 K10800 sınır12000 … 27-05-05:2000>800 | 20.01 gec 4000' · 'MB günü 01.11, karttan 12.000 … bak -1200' · 'F günü 01.11'e alınır … gec 800 … 26-12-05:2000>800(i1200)' · günü 06.11 yapılınca fark yok (1800 / 3600)",
+   "kok": "İndirim sıraya kendi günüyle giriyor; kart o gün henüz açılmamış olduğundan taksitleri bulunamıyor, tutar avans gibi kalıyor.",
+   "duzeltme": "İndirim olayı, yazıldığı kartın açılışından önce sıraya girmesin (günü kart gününden küçükse kartın hemen ardına). Ya da düzeltmede kart gününden önceki tarih açık bir cümleyle reddedilsin.",
+   "ucDurum": true,
+   "kullaniciyaSorulmali": false,
+   "celiski": "S-258-7 = A ve paketteki yorumlar okundu; kartın gününden önceki indirim hakkında karar yok."
+  }
+ ],
+ "okunan": "ORTAK.md, kart.md, BAGIMSIZ-DOGRULAMA-PRENSIBI §3. Sekiz farkın server kısmı baştan sona okundu (ab85f0a1d, 4c5605ef2, 9c7342edb, 73f025ee7, b8af4acbc..44427feb4, f0dc94f72, e2bbf7097, 5a41edb2b); client ve bulut'ta bu farklarda değişiklik yok. 73f025ee7'nin plans.mjs bölümünün son satırları çıktıda kesildi, tam okunmadı. Çevre kod: plans.mjs (indirim işlevleri, cutOwnCover, indirim ucu, roomOf, assertRoom), return-recut.mjs, obligation-queue.mjs (closeDiscount, meet, mahsup ölçümü, coverShares, assemble), invoices.mjs (iade iptali, restoreCuts, carryDiscounts çağrısı), accounts.mjs (aynı gün kuralı), bank/doubtful.mjs (earlierReceipts), hof-plans.js tahsilat formu. Testler: taksit-indirim-258 ve mahsup-ilk-taksit-258 uzun satırları kesilerek baştan sona; iade-kendi-karti-258 ile supheli-ayni-gun-bagli-258'in yalnız baş kısmı. Eski kararlar Python ile arandı (KS38-3, KS43-1, SK-55, A20).",
+ "denenen": [
+  "Ölçü 1, 2 ve döküm, rastgele diziler (fuzz1.mjs, yaklaşık 900 müşteri; karttan, cariden, indirim, iade, mahsup, Alacak Yaz; tam ve kısmen bölünmüş; tek borç iki kart): her müşteride kartların Kalan toplamı = borç, kart dökümü tutarlı. Alınan > para yalnız iade + mahsupta ve tek borcu iki karta bölen iadede çıktı.",
+  "Ölçü 3, ikiz (ikiz.mjs, 8 koşu, yaklaşık 970 çift; işlemi reddedilen çiftler karşılaştırılmadı): iade, mahsup, tahsilat, Alacak Yaz, kart sil / geri yükle, borç sil / geri yükle geri alınınca fark yok; fark yalnız indirimin yerinde çıktı (bulgu 2) ve indirim satırı azaltılıp eski tutarına döndürülünce kapalı kartta payların taksitlere dağılışı değişti (kalanlar aynı).",
+  "Ölçü 4, devirli ↔ devredilmemiş (devir.mjs, 6 koşu, 500 müşteri; 410'unda yılbaşından önce ve sonra indirim; birinde tahsilat sınırı da): fark 0. Bir koşuda 12 müşteri betik hatası yüzünden karşılaştırılamadı; betik düzeltildi, sonraki koşularda ret farkı 0.",
+  "Elle model (model.mjs, 8 koşu): karttan + indirim ve indirim + iade tam bölünmüşte fark 0; karttan + iade kısmen bölünmüşte 130'da 1. Mahsup + iade ve kısmen bölünmüş kartta indirim bulgu 1 ve 3'ü verdi.",
+  "2.5.7 ↔ yeni ağaç (eskiyeni.mjs, 120 tam bölünmüş + 100 kısmen bölünmüş): tam bölünmüşte 1 fark, kısmen bölünmüşte 50 fark; bakılan 7 örnek S-258-62 / 64 ile uyumlu, öbürlerine tek tek bakılmadı.",
+  "İndirimli kartta fatura ve kart düzeltmeleri (b6.mjs, 53 hücre): iptal, iade (tam / kısmi), taksit sil ya da değiştir, Otomatik Dağıt, kapat / aç, şüpheli / değersiz, fazlasını avans yaz; bakiye her hücrede işlemlerle uyumlu.",
+  "Aynı gün şüpheli kuralı (b8.mjs): 80 rastgele düzeltme / sil-geri yükle dizisi, ikizle fark 0, Mutabakat yeşil.",
+  "Her koşunun sonunda Mutabakat Testi çalıştırıldı, yeşil (yalnız küçük b9 betiğinde yok)."
+ ],
+ "dogrulanmadi": [
+  "Tamamı ödenmiş işin malı tamamen geri gelince boşa çıkan para, sonradan alınan kart tahsilatıyla birlikte öbür kartlara vade sırasına tam uymadan dağılabiliyor (model.mjs 700 130 0 karttan,iade 0.4, tohum 736: gecikmiş 260, modelim 210). Mevcut 'kart kendi parasını tutar' kuralının sonucu olabilir; elle modelin o noktadaki varsayımı kesin değil.",
+  "Cariden alınan paradan sonra karttan alınan para, önceki cari parasını öbür karta kaydırıyor (ör. model.mjs tohum 29, 98, 591). Yerleşik S118 / S50 davranışı gibi görünüyor; bulgu sayılmadı.",
+  "İndirim satırının tutarı cari kartında kartın kalanından büyük yapılabiliyor (1.200 → 20.000 kabul, borç −10.000); kartın kendi İndirim düğmesi bunu reddediyor. Karar metninde düzeltme için sınır yok.",
+  "Taksitli faturadan indirim silinip fatura düzenlenince indirim Silinenler'den dönmüyor ve ileti 'taksit kartı silinmiş ya da borcu kalkmış' diyor; oysa fatura ve borç duruyor (kart yenilenmiş). Yalnız söz; yeniden indirim yazılabiliyor."
+ ],
+ "denenmeyen": [
+  "Tarayıcıda ekran (İndirim penceresi, Mahsup Et penceresi, tahsilat formunun önerdiği tutar) açılmadı; form kodu okundu, sunucu yanıtı denendi.",
+  "Mobil, WhatsApp hatırlatması, PDF / Excel raporlarının sayıları.",
+  "Yetkisiz kullanıcıyla Mahsup Et penceresi ve indirim reddinin metni (kod okundu, koşulmadı).",
+  "2.5.5–2.5.7 ile devredilmiş dosyanın bu sürümde açılması, Devri Yenile, iki şirket, yedekten geri yükleme, iki kişinin aynı anda çalışması, yarıda kesilme.",
+  "Çek / senetle kapama, stoktan (faturasız) iade, vadeli Borç Yaz'ın azaltılıp artırılması ayrıca fuzz'a konmadı.",
+  "Bulgu 3 ve 4'ün devredilmiş dosyadaki hâli."
+ ],
+ "testDisi": [
+  "taksit-indirim-258: bölünmemiş kısım hücreleri yalnız Yeni Borç kartıyla; Mevcut Borç kartında (bulgu 1) hiç denenmiyor.",
+  "taksit-indirim-258: iki kartlı hücrelerin hepsinde iki kart da tam bölünmüş; indirimin öbür karta sızmasını yakalamıyor. 'İndirim öbür karta geçmez' denetimi de tam bölünmüş kartla.",
+  "taksit-indirim-258: ikiz hücresi yalnız indirimin kendisinin silinmesini sınıyor; indirimden önce yazılmış yanlış tahsilat / iadenin sonradan geri alınması yok (bulgu 2).",
+  "mahsup-ilk-taksit-258: iade + mahsup yalnız tek işli müşteride; iki işli müşteride iade yok, rastgele dizide de iade ve cariden tahsilat yok (bulgu 3).",
+  "iade-kendi-karti-258: okunan kısmında borcu iki karta bölünmüş iş yok (bulgu 4); dosyanın tamamı okunmadı."
+ ],
+ "yorumDegerlendirmesi": [
+  "'Kartın bölünmemiş kısmına düşen indirim de İndirim'dir; karttan alınabilecek en çok tutar indirimli kalandır': Yeni Borç kartında doğru, Mevcut Borç kartında tutmuyor (bulgu 1).",
+  "'İade yalnız KENDİ işinin açık borcundan düşer': işe Mahsup Et yapılmışsa (bulgu 3) ya da iş iki karttaysa (bulgu 4) tutmuyor.",
+  "'Fatura düzenlenince indirim yeni taksitlere kendi türüyle yeniden bölünür': arada 'Açık' ödeme kaydı olunca tutmuyor (bulgu 5).",
+  "'Düzeltme aynı gün kuralını bozmaz; faturaya ya da karta bağlı ödemede de': düzeltmede bozulma bulunmadı. Ancak KARTTAN alınan sabah ödemesinde aynı gün kuralı hiç çalışmıyor (bank/doubtful.mjs earlierReceipts açıklaması 'karttan alınan taksit ve çek eskisi gibi düşer' diyor): 500 borç, sabah karttan 100, öğleden sonra 400 şüpheli → Şüpheli 300, Gecikmiş 100; aynı 100 cariden ya da faturaya yazılınca Şüpheli 400, Gecikmiş 0 (kart/b9.mjs). S-258-59 metni yalnız 'faturaya' diyor; bu istisna kullanıcıya gösterilmediyse KULLANICIYA SORULMALI.",
+  "'Mal iadesinde ret yoktur': davranış yoruma uyuyor; 1.200 indirimli 12.000'lik işin tamamı iade edilince müşteri 1.200 alacaklı kalıyor."
+ ],
+ "sonrakiSurume": [
+  "Silinen indirimin geri yüklenemediği iletinin sözü (fatura düzenlenmişse 'kart silinmiş ya da borcu kalkmış' yanlış neden).",
+  "Kapalı (kalanı 0) kartta indirim satırı azaltılıp eski tutarına döndürülünce indirimin taksit satırlarına dağılışı değişiyor; kalanlar ve borç aynı.",
+  "Yeni testlere bulgu 1–4'ün ayırt edici hücreleri eklenmeli (iki iş + kısmen bölünmüş kart + indirim; iki iş + mahsup + iade; tek iş iki kart + iade; yanlış kayıt → indirim → geri alma)."
+ ]
+}
