@@ -1505,8 +1505,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       if (fallen.length || settled.length) stock().invoiceStock.refreshPrices([...fallen, ...settled], { traced: true });
       writeOffGuard?.check();
       discounts?.check("Fatura düzenlenemez", { debt: doc.account.id === existing.accountId ? c2(doc.money.payable) : undefined });
-      // S-258-91: tutarı, günü, peşini ya da carisi değişen eski faturadan sonra yapılmış indirimler yeniden bölünür.
-      if (firstMove && moves() !== movesWere) for (const id of new Set([existing.accountId, doc.account.id])) plans()?.respreadAfter?.(user, id, firstMove.at);
+      // S-258-77, 91: tutarı, günü, peşini ya da carisi değişen eski faturadan sonra yazılmış iadeler ve indirimler yeniden paylaştırılır (düzeltilen iadede yukarıda paylaştırıldı).
+      if (!recut && firstMove && moves() !== movesWere) for (const id of new Set([existing.accountId, doc.account.id])) for (const planId of returnRecut()?.settleAfter(user, id, firstMove.at, `Fatura düzenlendi ${existing.number}`) || []) touched.plans.add(planId);
       return written;
     } });
     k7.prime(result);
@@ -4517,7 +4517,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // 2.5.1 M2 tur 2 — S-DKM2-2 = A: iptal cariyi Değersiz Alacak yüzünden eksiye düşürüyorsa 409 (önizlemede de — e-Arşiv iptali entegratöre gitmeden önce).
       writeOffGuard?.check();
       discounts?.check(silent ? "Fatura silinemez" : "Fatura iptal edilemez");
-      plans()?.respreadAfter?.(user, invoice.accountId, writtenAt);
+      if (invoice.kind !== "sale_return") for (const planId of returnRecut()?.settleAfter(user, invoice.accountId, writtenAt, `Fatura iptali ${invoice.number}`) || []) touched.plans.add(planId);
       if (dryRun) throw DRY_RUN;
       return invoice;
       } });
@@ -5828,11 +5828,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const offset = store.get(`${OFFSET_SQL} WHERE id = ? AND (invoice_id = ? OR (counter_type = 'invoice' AND counter_id = ?))`, limited(offsetId, 120, "Mahsup"), row.id, row.id);
     if (!offset) throw new HttpError(404, "Mahsup fişi bulunamadı; kaldırılmış olabilir.");
     period?.assertOpen(offset.date, "Bu mahsup");
-    store.tx(() => {
+    const cards = store.tx(() => {
       store.run("DELETE FROM invoice_offsets WHERE id = ?", offset.id);
       audit(user, "invoice.offset.removed", row.id, { number: row.number, offsetId: offset.id, amount: offset.amount, counterType: offset.counterType, counterId: offset.counterId });
-      plans()?.respreadAfter?.(user, row.accountId, offset.createdAt);
+      return returnRecut()?.settleAfter(user, row.accountId, offset.createdAt, `Mahsup kaldırıldı ${row.number}`) || [];
     });
+    for (const planId of cards) publish(user, { kind: "plans", planId });
     publish(user, { kind: "invoices", invoiceId: row.id, accountId: row.accountId });
     publish(user, { kind: "accounts", accountId: row.accountId });
   }

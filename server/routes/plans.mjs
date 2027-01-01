@@ -44,7 +44,7 @@ const MAX_ITEMS = 360;
 const MAX_IMPORT = 100_000;
 
 // accounts (v2.0.6): cari servisi daha sonra kurulur; her taksit kartı bir cariye aittir (plans.account_id).
-export function registerPlanRoutes(router, { store, bank, auth, audit, events, trash, dataset = null, cash = null, period = null, accounts = () => null, cheques = () => null, invoices = () => null, bankModule = () => null, now: clock = systemClock }) {
+export function registerPlanRoutes(router, { store, bank, auth, audit, events, trash, dataset = null, cash = null, period = null, accounts = () => null, cheques = () => null, invoices = () => null, returnRecut = () => null, bankModule = () => null, now: clock = systemClock }) {
   // İş saati (v2.1.0): context.now (config.now).
   const now = () => clock().toISOString();
   const today = () => isoDay(clock());
@@ -2132,14 +2132,14 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         store.run("UPDATE plan_entries SET item_id = ?, amount = ?, date = ?, note = ?, method = ?, fin_ref = ?, event_id = ?, updated_by = ?, updated_at = ? WHERE id = ?", input.itemId, input.amount, input.date, input.note, input.method, finRef, eventId, user.id, now(), previous.id);
         audit(user, "plan.entry.updated", previous.id, { planId: plan.id, previous, ...input, finRef });
         syncInvoiceCard(user, plan.id);
-        if (input.itemId !== previous.itemId || input.date !== previous.date || roundMoney(input.amount) !== roundMoney(previous.amount)) respreadAfter(user, plan.accountId, previous.createdAt);
+        if (input.itemId !== previous.itemId || input.date !== previous.date || roundMoney(input.amount) !== roundMoney(previous.amount)) step.cards = returnRecut()?.settleAfter(user, plan.accountId, previous.createdAt, "Taksit tahsilatı düzeltildi");
         writeOffGuard?.check();
         return { id: previous.id };
       },
       guard: (outcome, ctx) => step?.k7.guard?.(outcome, ctx),
     });
     step?.k7.prime(result);
-    changed(user, { planId: plan.id });
+    for (const planId of new Set([plan.id, ...(step?.cards || [])])) changed(user, { planId });
     changed(user, { kind: "cash" });
     touchedCase(user, plan);
     ok(res, writeView(plan.id, user));
@@ -2156,6 +2156,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     if (previous.kind === "in") assertNetPaid(plan.id, 0, previous.id, user);
     if (!previous.opening && !previous.chequeId) cash?.guardChange?.(previous, null, url.searchParams.get("cashForce") === "1", previous.kind === "in" ? "Bu taksit tahsilatı silinince" : "Bu taksit iadesi silinince");
     const k7 = banking.negative([previous.finRef], previous.date, banking.forced(null, url));
+    let cards = [];
     const result = bank.post({
       user,
       module: "plan",
@@ -2170,13 +2171,13 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         trash?.add({ kind: "plan-entry", ref: previous.id, title: plan.name, detail: previous.note || (previous.opening ? "Açılış (devir)" : previous.kind === "in" ? "Taksit Tahsilatı" : "Taksit Ödemesi / İadesi"), payload: { ...previous, opening: previous.opening ? 1 : 0, planId: plan.id, planName: plan.name }, user });
         audit(user, "plan.entry.deleted", previous.id, { planId: plan.id, planName: plan.name, ...previous });
         syncInvoiceCard(user, plan.id);
-        respreadAfter(user, plan.accountId, previous.createdAt);
+        cards = returnRecut()?.settleAfter(user, plan.accountId, previous.createdAt, "Taksit tahsilatı silindi") || [];
         writeOffGuard?.check();
         return { id: previous.id };
       },
     });
     k7.prime(result);
-    changed(user, { planId: plan.id });
+    for (const planId of new Set([plan.id, ...cards])) changed(user, { planId });
     changed(user, { kind: "cash" });
     touchedCase(user, plan);
     ok(res, writeView(plan.id, user));

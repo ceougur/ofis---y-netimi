@@ -520,6 +520,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
       const planRef = payload.opening ? "" : bank.keepRef(payload.finRef, { method, date: payload.date }).ref;
       const k7 = banking.restore(user, { refs: [planRef], date: payload.date, force: banking.forced(body), permission: "plans.collect" });
       const itemId = payload.itemId && store.get("SELECT 1 AS found FROM plan_items WHERE id = ?", payload.itemId) ? payload.itemId : null;
+      let cards = [];
       const result = bank.post({
         user,
         module: "plan",
@@ -545,12 +546,12 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
           trash.markRestored(item.id, user);
           // v2.0.24: faturanın kendi kartıysa kartın kalanı faturanın açığına eşitlenir.
           plans?.syncInvoiceCard?.(user, plan.id);
-          plans?.respreadAfter?.(user, plan.accountId, payload.createdAt);
+          cards = returnRecut?.settleAfter(user, plan.accountId, payload.createdAt, "Taksit tahsilatı geri yüklendi") || [];
           audit(user, "plan.entry.restored", item.ref, { planId: plan.id, kind: payload.kind, amount: payload.amount, date: payload.date });
         },
       });
       k7.prime(result);
-      publish(user, { kind: "plans", planId: plan.id });
+      for (const planId of new Set([plan.id, ...cards])) publish(user, { kind: "plans", planId });
       publish(user, { kind: "cash" });
       message = "Taksit hareketi geri eklendi; kart ve Kasa yeniden hesaplandı.";
     } else if (item.kind === "account-entry" && accounts?.restoreEntry) {

@@ -40,9 +40,9 @@ export function createReturnRecut({ store, audit, plans, sources }) {
     .reduce((first, row) => { const from = (ids.has(row.id) && JSON.parse(row.json).since) || first; return from < first ? from : first; }, since);
   /**
    * Çağıranın işleminde, o iadenin kendi değişikliği yazıldıktan sonra. since: o iadenin yazım anı; include: iade duruyorsa kimliği (kendisi de o andaki deftere göre yeniden keser);
-   * grown: iadenin büyüttüğü kartlar [{ id, grow }]; restored: geri yüklenen borç / kart (since: silindiği an). Dönüş: { cards: değişen kartlar, grown: kartların net büyümesi }.
+   * grown: iadenin büyüttüğü kartlar [{ id, grow }]; restored: geri yüklenen borç / kart (since: silindiği an); entryId: değişen cari satırı. Dönüş: { cards: değişen kartlar, grown: kartların net büyümesi }.
    */
-  function recutLater(user, { accountId, since: from, include = "", note = "", grown = [], restored = false }) {
+  function recutLater(user, { accountId, since: from, include = "", note = "", grown = [], restored = false, entryId = "" }) {
     const unchanged = { cards: [], grown };
     const before = accountId && from ? cardsOf(accountId) : new Map();
     if (!before.size) return unchanged;
@@ -54,7 +54,7 @@ export function createReturnRecut({ store, audit, plans, sources }) {
       .filter(row => (row.at > since || row.id === include) && row.at >= oldest && row.cards.every(id => before.get(id)?.live))
       .sort((a, b) => (a.at < b.at ? -1 : Number(a.at > b.at)));
     // O iadeden sonra yazılmış indirimler de bugünkü taksitlere dağılır.
-    const respread = () => plans()?.respreadAfter?.(user, accountId, since);
+    const respread = () => plans()?.respreadAfter?.(user, accountId, since, entryId);
     if (!rows.length) {
       respread();
       return unchanged;
@@ -82,5 +82,14 @@ export function createReturnRecut({ store, audit, plans, sources }) {
       return unchanged;
     }
   }
-  return { recutLater };
+  /**
+   * S-258-77 = A: silinen, düzeltilen, geri alınan ya da geri yüklenen kayıt (tahsilat, Alacak Yaz, Borç Yaz, çek, mahsup, fatura) hiç yazılmamış, baştan bu hâliyle yazılmış ya da hiç silinmemiş
+   * gibidir: ondan sonra yazılmış iadeler ve indirimler yeniden paylaştırılır. since: kaydın yazım anı. Çağıranın işleminde, kaydın değişikliği yazıldıktan sonra. Dönüş: değişen kartlar.
+   */
+  function settleAfter(user, accountId, since, note, entryId = "") {
+    const { cards, grown } = recutLater(user, { accountId, since, note, entryId });
+    plans()?.settleGrown?.(user, accountId, grown, note);
+    return cards;
+  }
+  return { recutLater, settleAfter };
 }
