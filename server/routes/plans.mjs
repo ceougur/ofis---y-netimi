@@ -789,16 +789,17 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const first = store.get("SELECT MIN(date) AS day FROM account_entries WHERE kind = 'credit' AND id IN (SELECT value FROM json_each(?))", JSON.stringify(discountIdsOf(planId))).day || "";
     if (first && day > first) throw new HttpError(409, `Kartta ${trDay(first)} günlü taksit indirimi var; kartın günü ondan sonraya alınamaz. Önce cari kartındaki “Taksit indirimi” satırının gününü ileri alın ya da satırı silin.`, { code: "discount-day", planId });
   }
-  /** Cari kartından düzeltilen indirim: kartın açılışından önceye alınmaz, kartın kalanını aşmaz (S-258-91). */
+  /** Cari kartından düzeltilen indirim: kartın açılışından önceye alınmaz, kartın kalanını aşmaz (S-258-91). Taksit kartlarını görmeyen kişiye kartın günü ve kalanı yazılmaz (S-258-19 = A). */
   function assertDiscountEdit(user, accountId, previous, input) {
     const planId = discountCard(accountId, previous.id);
     const plan = planId ? planRow(planId) : null;
     if (!plan) return;
-    if (input.date !== previous.date && input.date < plan.registeredOn) throw new HttpError(409, `Taksit indiriminin günü, kartın açıldığı ${trDay(plan.registeredOn)} gününden önce olamaz.`, { code: "discount-day", field: "date", planId });
+    const seen = seesPlans(user);
+    if (input.date !== previous.date && input.date < plan.registeredOn) throw new HttpError(409, `Taksit indiriminin günü, kartın açıldığı ${seen ? `${trDay(plan.registeredOn)} gününden` : "günden"} önce olamaz.`, { code: "discount-day", field: "date", ...(seen ? { planId } : {}) });
     if (!(roundMoney(input.amount - previous.amount) > 0.005)) return;
     const own = [...(discountRows(planId)?.values() || [])].reduce((sum, row) => sum + (row.discounts?.[previous.id] || 0), 0);
     const left = roundMoney(shownRemaining(plan, user) + own);
-    if (input.amount > left + 0.005) throw new HttpError(409, `İndirim kartın kalanından (${tl(left)}) büyük olamaz.`, { code: "discount-over", field: "amount", remaining: left });
+    if (input.amount > left + 0.005) throw new HttpError(409, `İndirim kartın kalanından ${seen ? `(${tl(left)}) ` : ""}büyük olamaz.`, { code: "discount-over", field: "amount", ...(seen ? { remaining: left } : {}) });
   }
   /** Silinenler'den dönen indirimin kartı silinmiş ya da borcu kalkmışsa aynı ret: önce kart geri gelir. Çağıranın işleminde, satır yazıldıktan sonra. */
   function assertDiscountHome(accountId, entryId) {

@@ -9,6 +9,7 @@ import { after, before, describe, it } from "node:test";
 import { boot } from "./banka-210-ortak.mjs";
 import { DEVIR_GUNU, OCAK, borcKarti, borcYaz, cek, elle, kart, karttan, kos, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
 import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
+import { kisi } from "./fixtures/yetki-258-ortak.mjs";
 import { createLogger } from "../server/lib/logger.mjs";
 
 const TAKSIT = { count: 6, firstDue: "2026-12-05", everyMonths: 1 };
@@ -117,11 +118,12 @@ describe("2.5.8 S-258-91 — indirimden önceki kayıt hiç yazılmamış gibi (
 });
 
 describe("2.5.8 S-258-91 — kabul edilmeyen indirimler nedenini yazar, hiçbir şey yazılmaz", { timeout: 300_000 }, () => {
-  let side, p;
+  let side, p, sirket;
   const s = saat("2026-12-10");
   before(async () => {
     side = await boot({ log: createLogger("silent"), now: s.now });
-    p = islemler(side.api, (await side.api.post("/api/companies", { name: "Ret" })).data.company.id);
+    sirket = (await side.api.post("/api/companies", { name: "Ret" })).data.company.id;
+    p = islemler(side.api, sirket);
   });
   after(() => side.server.close());
   const kartOf = id => p.ok("kart", p.api.get(p.w(`plans/${id}`)));
@@ -190,5 +192,21 @@ describe("2.5.8 S-258-91 — kabul edilmeyen indirimler nedenini yazar, hiçbir 
     await p.ok("10.000", duzelt(o, { amount: "10000" }));
     const { totals: t, collectLeft } = await kartOf(o.k);
     assert.deepEqual([t.discount, t.remaining, collectLeft ?? 0, await bakiye(o.C)], [10000, 0, 0, 0]);
+  });
+  // S-258-19 = A: ret kalır, kartın günü, kalanı ve kimliği yazılmaz; indirimin kendi satırını düzeltebilir.
+  it("taksit kartlarını görmeyen kişi indirim satırını düzeltirken kartın gününü ve kalanını görmez", async () => {
+    const o = await kur("Görmeyen");
+    const { client, id } = await kisi(side.server, side.api, "kartsiz", "muhasebe", { remove: ["plans.view"] });
+    await p.ok("şirket yetkisi", side.api.put(`/api/companies/access/${id}`, { companies: [sirket] }));
+    const dene = async ek => {
+      const r = await client.put(p.w(`accounts/${o.C}/entries/${o.i}`), { kind: "credit", amount: "1200", date: "2026-12-10", note: "x", similarOk: true, ...ek });
+      const govde = JSON.stringify([r.data, r.error, r.code]);
+      assert.doesNotMatch(govde, /05\.11\.2026|2026-11-05|12\.000|12000|planId|remaining/, govde.slice(0, 300));
+      return r;
+    };
+    await ret(await dene({ date: "2026-11-01" }), "discount-day", /^Taksit indiriminin günü, kartın açıldığı günden önce olamaz\.$/);
+    await ret(await dene({ amount: "20000" }), "discount-over", /^İndirim kartın kalanından büyük olamaz\.$/);
+    assert.equal((await client.put(p.w(`accounts/${o.C}/entries/${o.i}`), { kind: "credit", amount: "1000", date: "2026-12-10", note: "x", similarOk: true })).status, 200);
+    assert.equal((await kartOf(o.k)).totals.discount, 1000);
   });
 });
