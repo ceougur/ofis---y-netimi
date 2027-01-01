@@ -4,19 +4,14 @@
 import { kdvMahsupsuzAylar } from "./devir/plan-reader.mjs";
 import { kdvMahsupSonrasiAylar } from "./devir/preflight.mjs";
 import { monthText, tlText } from "./devir/iletiler.mjs";
-
-const dayBefore = day => {
-  const date = new Date(`${day}T00:00:00Z`);
-  date.setUTCDate(date.getUTCDate() - 1);
-  return date.toISOString().slice(0, 10);
-};
+import { dayBefore, monthLastDay, vatOffsetCarries } from "./vat-carry.mjs";
 
 /**
  * live: güncel türetmenin maddeleri (ledger.check().entries); date: tablo günü; today: bugün. Dönüş (ay sırasıyla, okunur metin):
  *   priorMonths: tablo yılından ÖNCEKİ yılların mahsubu yapılmamış ayları ("Kasım 2025") — Kesin Değil nedeni,
  *   ownMonths: tablo yılının bitmiş, mahsubu yapılmamış ayları — yalnız bilgi,
  *   changed: mahsuptan sonra KDV'si değişmiş aylar ("Mart 2026: Hesaplanan KDV 2.400,00 TL iken 2.600,00 TL") — Kesin Değil nedeni. Yalnız azalış taşıyan ay (indirilecek KDV'si fiştekinden
- *   küçük) neden değildir: azalış sonraki mahsupta düşer.
+ *   küçük) neden değildir: azalış sonraki mahsupta düşer. Devredeni değişmiş ay da burada ("Ocak 2027: Devreden KDV 1.120,00 TL iken 1.440,00 TL").
  */
 export function vatFactsOf({ store, live, date, today }) {
   const yesterday = dayBefore(today);
@@ -24,16 +19,17 @@ export function vatFactsOf({ store, live, date, today }) {
   const table = {};
   const missing = kdvMahsupsuzAylar({ store, live, K, tablo: table });
   const year = date.slice(0, 4);
-  const changed = [];
+  const changed = new Map();
+  const change = (month, text) => changed.set(month, [...(changed.get(month) || []), text]);
   for (const row of kdvMahsupSonrasiAylar({ months: table.months, active: table.active, K, lock: table.lock, opening: table.opening })) {
-    const parts = [];
-    if (row.hesaplananMinor !== row.eskiHesaplananMinor) parts.push(`Hesaplanan KDV ${tlText(row.eskiHesaplananMinor)} iken ${tlText(row.hesaplananMinor)}`);
-    if (row.indirilecekMinor > row.eskiIndirilecekMinor) parts.push(`İndirilecek KDV ${tlText(row.eskiIndirilecekMinor)} iken ${tlText(row.indirilecekMinor)}`);
-    if (parts.length) changed.push(`${monthText(row.ay)}: ${parts.join(" ve ")}`);
+    if (row.hesaplananMinor !== row.eskiHesaplananMinor) change(row.ay, `Hesaplanan KDV ${tlText(row.eskiHesaplananMinor)} iken ${tlText(row.hesaplananMinor)}`);
+    if (row.indirilecekMinor > row.eskiIndirilecekMinor) change(row.ay, `İndirilecek KDV ${tlText(row.eskiIndirilecekMinor)} iken ${tlText(row.indirilecekMinor)}`);
   }
+  // 2.5.8 ET-35 (S-258-15 = A): devredeni defterinkinden ayrılmış mahsup fişleri (geçen yılın son mahsubu Devri Yenile'de başka devredenle yeniden yapılmış).
+  for (const row of vatOffsetCarries((table.active || []).filter(item => monthLastDay(item.month) <= K), live)) if (row.now !== row.before) change(row.month, `Devreden KDV ${tlText(row.before)} iken ${tlText(row.now)}`);
   return {
     priorMonths: missing.filter(row => row.ay.slice(0, 4) < year).map(row => monthText(row.ay)),
     ownMonths: missing.filter(row => row.ay.slice(0, 4) === year).map(row => monthText(row.ay)),
-    changed,
+    changed: [...changed].sort(([a], [b]) => (a < b ? -1 : 1)).map(([month, parts]) => `${monthText(month)}: ${[parts.slice(0, -1).join(", "), parts.at(-1)].filter(Boolean).join(" ve ")}`),
   };
 }

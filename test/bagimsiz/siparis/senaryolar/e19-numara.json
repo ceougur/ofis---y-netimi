@@ -1,0 +1,19 @@
+{"ad": "e19-numara",
+ "aciklama": "Numara belge tarihinin yılından; silinen yeniden verilmez, geri gelen kendi numarasıyla; tarihi başka yıla düzeltilen numarasını korur; teklif ve sipariş ayrı sıra",
+ "kural": ["K5.1", "K5.2", "K5.3", "K5.4"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-12-01", "cari": "M1"},
+  {"olay": "teklif_yaz", "bugun": "2026-12-01", "ad": "T1", "cari": "M1", "tarih": "2026-12-01", "gecerlilik": null, "satirlar": [{"satir": "1", "urun": "A", "miktar": "1", "birimFiyat": "120"}], "bekle": {"no": {"T1": "2026/1"}}},
+  {"olay": "teklif_yaz", "bugun": "2026-12-01", "ad": "T2", "cari": "M1", "tarih": "2026-12-01", "gecerlilik": null, "satirlar": [{"satir": "1", "urun": "A", "miktar": "1", "birimFiyat": "120"}], "bekle": {"no": {"T2": "2026/2"}}},
+  {"olay": "teklif_sil", "bugun": "2026-12-02", "teklif": "T2", "bekle": {"teklif": {"T2": "Silindi"}}},
+  {"olay": "teklif_yaz", "bugun": "2026-12-02", "ad": "T3", "cari": "M1", "tarih": "2026-12-02", "gecerlilik": null, "satirlar": [{"satir": "1", "urun": "A", "miktar": "1", "birimFiyat": "120"}], "bekle": {"no": {"T3": "2026/3"}}},
+  {"olay": "teklif_geri_yukle", "bugun": "2026-12-02", "teklif": "T2", "bekle": {"no": {"T2": "2026/2"}, "teklif": {"T2": "Bekliyor"}}},
+  {"olay": "siparis_yaz", "bugun": "2026-12-02", "ad": "S1", "cari": "M1", "tarih": "2026-12-02", "satirlar": [{"satir": "1", "urun": "A", "miktar": "1", "birimFiyat": "120"}], "bekle": {"no": {"S1": "2026/1"}}},
+  {"olay": "teklif_yaz", "bugun": "2027-01-03", "ad": "T4", "cari": "M1", "tarih": "2026-12-30", "gecerlilik": null, "satirlar": [{"satir": "1", "urun": "A", "miktar": "1", "birimFiyat": "120"}], "bekle": {"no": {"T4": "2026/4"}}},
+  {"olay": "teklif_yaz", "bugun": "2027-01-03", "ad": "T5", "cari": "M1", "tarih": "2027-01-02", "gecerlilik": null, "satirlar": [{"satir": "1", "urun": "A", "miktar": "1", "birimFiyat": "120"}], "bekle": {"no": {"T5": "2027/1"}}},
+  {"olay": "teklif_duzenle", "bugun": "2027-01-03", "teklif": "T4", "tarih": "2027-01-02", "bekle": {"no": {"T4": "2026/4"}}},
+  {"olay": "teklif_yaz", "bugun": "2027-01-03", "ad": "T6", "cari": "M1", "tarih": "2027-01-03", "gecerlilik": null, "satirlar": [{"satir": "1", "urun": "A", "miktar": "1", "birimFiyat": "120"}], "bekle": {"no": {"T6": "2027/2"}}},
+  {"olay": "siparis_yaz", "bugun": "2027-01-03", "ad": "S2", "cari": "M1", "tarih": "2027-01-03", "satirlar": [{"satir": "1", "urun": "A", "miktar": "1", "birimFiyat": "120"}], "bekle": {"no": {"S2": "2027/1"}}},
+  {"olay": "siparis_duzenle", "bugun": "2027-01-03", "siparis": "S1", "tarih": "2027-01-03", "bekle": {"no": {"S1": "2026/1"}}},
+  {"olay": "teklif_kabul", "bugun": "2027-01-03", "teklif": "T1", "siparis": "S3", "tarih": "2026-12-31", "bekle": {"no": {"S3": "2026/2"}}}
+ ]}

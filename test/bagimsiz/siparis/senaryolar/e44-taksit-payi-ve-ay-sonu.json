@@ -1,0 +1,14 @@
+{"ad": "e44-taksit-payi-ve-ay-sonu",
+ "aciklama": "Taksit payında kuruşun altı atılır, fark sonda (girdinin üç örneği); vade ay gününü korur, kısa ayda ay sonu, sonra asıl gün; aralık 2 ve 3 ay",
+ "kural": ["N15", "N16"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M2"},
+  {"olay": "taksit_karti", "bugun": "2026-10-01", "ad": "K1", "cari": "M1", "tarih": "2026-10-01", "tutar": "100.00", "taksit": {"adet": 6, "ilkVade": "2026-11-01", "aralik": 1}, "bekle": {"borc": {"K1": ["16.66", "16.66", "16.66", "16.66", "16.66", "16.70"]}}},
+  {"olay": "taksit_karti", "bugun": "2026-10-01", "ad": "K2", "cari": "M1", "tarih": "2026-10-01", "tutar": "200.00", "taksit": {"adet": 3, "ilkVade": "2026-11-01", "aralik": 1}, "bekle": {"borc": {"K2": ["66.66", "66.66", "66.68"]}}},
+  {"olay": "taksit_karti", "bugun": "2026-10-01", "ad": "K3", "cari": "M1", "tarih": "2026-10-01", "tutar": "1000.00", "taksit": {"adet": 7, "ilkVade": "2026-11-01", "aralik": 1}, "bekle": {"borc": {"K3": ["142.85", "142.85", "142.85", "142.85", "142.85", "142.85", "142.90"]}, "cari": {"M1": "1300"}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": null, "cari": "M2", "tarih": "2026-10-02", "satirlar": [{"satir": null, "urun": "Z", "miktar": "10", "birimFiyat": "120"}], "toplam": "1200.00", "taksit": {"adet": 7, "ilkVade": "2027-01-31", "aralik": 1}, "bekle": {"fatura": {"F1": {"tutarlar": ["171.42", "171.42", "171.42", "171.42", "171.42", "171.42", "171.48"], "vadeler": ["2027-01-31", "2027-02-28", "2027-03-31", "2027-04-30", "2027-05-31", "2027-06-30", "2027-07-31"]}}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F2", "siparis": null, "cari": "M2", "tarih": "2026-10-02", "satirlar": [{"satir": null, "urun": "Z", "miktar": "10", "birimFiyat": "120"}], "toplam": "1200.00", "taksit": {"adet": 4, "ilkVade": "2026-12-30", "aralik": 2}, "bekle": {"fatura": {"F2": {"vadeler": ["2026-12-30", "2027-02-28", "2027-04-30", "2027-06-30"]}}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F3", "siparis": null, "cari": "M2", "tarih": "2026-10-02", "satirlar": [{"satir": null, "urun": "Z", "miktar": "10", "birimFiyat": "120"}], "toplam": "1200.00", "taksit": {"adet": 3, "ilkVade": "2026-11-10", "aralik": 3}, "bekle": {"fatura": {"F3": {"vadeler": ["2026-11-10", "2027-02-10", "2027-05-10"]}}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F4", "siparis": null, "cari": "M2", "tarih": "2026-10-02", "satirlar": [{"satir": null, "urun": "Z", "miktar": "10", "birimFiyat": "120"}], "toplam": "1200.00", "taksit": {"adet": 5, "ilkVade": "2027-11-29", "aralik": 1}, "bekle": {"fatura": {"F4": {"vadeler": ["2027-11-29", "2027-12-29", "2028-01-29", "2028-02-29", "2028-03-29"]}}}}
+ ]}

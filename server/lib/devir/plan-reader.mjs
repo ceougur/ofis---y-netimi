@@ -15,7 +15,7 @@ import { closingDayOf, priorResultsOf } from "../financial-statements.mjs";
 import { bookTypeOf } from "../book-type.mjs";
 import { LEDGER_RULE_VERSION, localDayOf, reconcile, trialBalance } from "../general-ledger.mjs";
 import { taxSharesOfEntries } from "../tax-shares.mjs";
-import { vatCarryAt, vatCarryWalk, vatOpeningResidue } from "../vat-carry.mjs";
+import { vatCarryAt, vatCarryWalk, vatOffsetCarries, vatOpeningResidue, vatPendingCarry } from "../vat-carry.mjs";
 import { CLOSE_RULE_WAIVE, closeDaySql } from "../accounts.mjs";
 import { postedRuleDiffCorrections, ruleDiffCorrectionPlan, ruleDiffCorrectionYear } from "../ledger-opening.mjs";
 import { INVOICE_KINDS } from "../invoice-math.mjs";
@@ -56,6 +56,8 @@ export const DEVIR_TABLE_CLASSES = Object.freeze({
   chat_conversations: { sinif: "D" }, chat_members: { sinif: "D" }, chat_messages: { sinif: "D" }, dataset_rows: { sinif: "D" }, dataset_imports: { sinif: "D" },
   free_sheets: { sinif: "D" }, free_rows: { sinif: "D" }, free_cells: { sinif: "D" }, free_history: { sinif: "D" }, plan_groups: { sinif: "D" }, accounts: { sinif: "D" }, stock_items: { sinif: "D" },
   audit_events: { sinif: "D" }, error_log: { sinif: "D" }, integrity_log: { sinif: "D" }, edoc_usage: { sinif: "D" }, edoc_usage_meta: { sinif: "D" }, einvoice_inbox: { sinif: "D" }, invoice_repeats: { sinif: "D" },
+  // 2.5.8 (göç 71): teklif ve sipariş iki dosyada da kendi numarasıyla durur; siparişin kalanı arşivdeki faturalardan okunur (lib/order-remaining.mjs).
+  trade_docs: { sinif: "D" }, trade_doc_lines: { sinif: "D" },
   message_sends: { sinif: "D" }, wa_batches: { sinif: "D" }, wa_jobs: { sinif: "D" }, wa_job_pdfs: { sinif: "D" },
   maliyet_sekmeler: { sinif: "D" }, maliyet_kartlar: { sinif: "D" }, maliyet_satirlar: { sinif: "D" }, maliyet_adimlar: { sinif: "D" }, maliyet_hucreler: { sinif: "D" }, maliyet_basliklar: { sinif: "D" },
   staff_members: { sinif: "D" }, pos_terminals: { sinif: "D" }, pos_rates: { sinif: "D" }, fx_rates: { sinif: "D" }, bank_holidays: { sinif: "D" }, bank_accounts: { sinif: "D" },
@@ -239,7 +241,7 @@ function tableCounts(store, K) {
 }
 
 /** Şüpheli kayıtların K'deki durumu: yükleyiciler aynen, ≤K kayıt / karşılık / alacak satırlarıyla ayırıcı (lib/doubtful-gl.mjs allocateDoubtful) — K sonrası tahsilat 128'i düşürmesin. */
-function doubtfulAt(store, K) {
+export function doubtfulAt(store, K) {
   const rows = doubtfulRows(store);
   if (!rows.records.length) return { list: [], byParty: new Map(), rows, parties: new Set() };
   const records = rows.records
@@ -800,7 +802,9 @@ function preflightFacts({ store, ledger, live, K, today, accountList, names = ne
   facts.kdvMahsupsuz = kdvMahsupsuzAylar({ store, live, K, tablo: kdvTablo });
   if (!facts.aralikMahsubu.yapildi) facts.aralikMahsubu.bos = mahsubuBos(kdvTablo, live, month);
   // 2.5.2 KTA-2 (b) — S-DKD2-2 = A: mahsuptan sonra değişmiş aylar (preflight.mjs kdvMahsupSonrasiAylar; aynı ay tablosu).
-  facts.kdvMahsupSonrasi = kdvMahsupSonrasiAylar({ months: kdvTablo.months, active: kdvTablo.active, K, lock: kdvTablo.lock, opening: kdvTablo.opening });
+  // 2.5.8 S-258-67 (6): devredeni Devri Yenile'de değişmiş, farkı hiçbir mahsupta kullanılmamış fiş de (yalnız devredilen yılın mahsupları; ölçü lib/vat-carry.mjs).
+  const yilinMahsuplari = (kdvTablo.active || []).filter(row => row.month.slice(0, 4) === K.slice(0, 4) && monthEndOf(row.month) <= K);
+  facts.kdvMahsupSonrasi = kdvMahsupSonrasiAylar({ months: kdvTablo.months, active: kdvTablo.active, K, lock: kdvTablo.lock, opening: kdvTablo.opening, carry: vatPendingCarry(vatOffsetCarries(yilinMahsuplari, live)) });
   // 2.5.3 P2 (KB2-5 = A, S-O1K-1 = A): Aralık mahsubunun ayrı satırla düştüğü önceki yıl payları — planın 191 dönem etiketi (plan.mjs vatCells) bu payları azalışın ayına yazar.
   facts.vatOffsetPrev = new Map();
   if (kdvTablo.months && kdvTablo.active?.length) {
@@ -867,7 +871,7 @@ export function kdvMahsupsuzAylar({ store, live, K, tablo = null }) {
   const lock = store.get("SELECT value FROM settings WHERE key = 'ledger.lockedUntil'")?.value || "";
   // 2.5.3 P2b (S-P2-ESKI-B = A): 2.5.2 devrinin açılışındaki dönem etiketli 191 artığı yılın ilk mahsubunun taşıması (KDV Mahsup Fişi ile aynı işlev — lib/vat-carry.mjs).
   const opening = vatOpeningResidue(live);
-  if (tablo) Object.assign(tablo, { months, lock, opening, active: has(store, "vat_offsets") ? store.all("SELECT id, month, out_minor AS outMinor, in_minor AS inMinor FROM vat_offsets WHERE status = 'active' ORDER BY month") : [] });
+  if (tablo) Object.assign(tablo, { months, lock, opening, active: has(store, "vat_offsets") ? store.all("SELECT id, month, out_minor AS outMinor, in_minor AS inMinor, carry_in_minor AS carryInMinor FROM vat_offsets WHERE status = 'active' ORDER BY month") : [] });
   // 2.5.3 P2 (KB2-1 = A, KB2-5 = A): taşıma KDV Mahsup Fişi'nin yürüyüşüyle (lib/vat-carry.mjs — yıl içinde S4, önceki yılın artığı yalnız Aralık'ta).
   const walk = vatCarryWalk(month => months.get(month)?.input || 0, active, { opening });
   const out = [];

@@ -15,7 +15,7 @@
 //   penceresinde mümkün (eksik sayım: hak ediş fazla gösterilmez).
 import { mkdirSync } from "node:fs";
 import path from "node:path";
-import { openDatabase } from "../db.mjs";
+import { assertSoundFile, isBrokenFile, openDatabase, setAsideDatabase } from "../db.mjs";
 
 const SCHEMA = `
   CREATE TABLE IF NOT EXISTS usage (
@@ -29,17 +29,33 @@ const SCHEMA = `
   CREATE TRIGGER IF NOT EXISTS usage_no_delete BEFORE DELETE ON usage BEGIN SELECT RAISE(ABORT, 'kullanım defteri yalnız eklenir'); END;
 `;
 export const USAGE_LEDGER_FILE = "e-belge-kullanim.sqlite";
+export const USAGE_NOTICE_KEY = "edoc.usageRebuilt";
 
 /**
+ * 2.5.8 (KULLANICI KARARI S-258-23 = A): dosya BOZUKSA ".bozuk-<an>" adıyla saklanır, defter boş açılır (rebuilt: saklanan ad); açılışın olağan aktarması (app.mjs
+ * syncUsageAll) sayacı şirketlerin izinden yeniden kurar, yönetici bir kez bilgilendirilir. S4 durur: Yedekten Geri Yükle ve Şirket Verisini Sıfırla sayacı etkilemez; yalnız
+ * bozuk dosyada, izi şirkette kalmamış eski gönderim (sıfırlanmış şirket) yeni sayaca gelemez, saklanan dosyada durur.
  * @param {{ dir: string, log?: object, fault?: (row) => boolean }} options fault: testlerde kesinti (true → ekleme düşer)
  */
-export function openUsageLedger({ dir, log = console, fault = null }) {
+export function openUsageLedger(options) {
+  try {
+    return openLedgerFile(options);
+  } catch (error) {
+    if (!isBrokenFile(error)) throw error;
+    const rebuilt = setAsideDatabase(path.join(options.dir, USAGE_LEDGER_FILE));
+    options.log?.error?.(`e-Belge kullanım kaydı bozuktu; ${rebuilt} adıyla saklandı, sayaç şirketlerin kayıtlarından yeniden kuruluyor`, error);
+    return { ...openLedgerFile(options), rebuilt };
+  }
+}
+
+function openLedgerFile({ dir, log = console, fault = null }) {
   mkdirSync(dir, { recursive: true });
   const db = openDatabase(path.join(dir, USAGE_LEDGER_FILE));
   // 2.4.9 B1-b (BAŞ MİMAR KARARI; docs/2.4.9-tasarim/B1-createApp-baglanti.md §10/2): kurulum (şema, hazır sorgu) düşerse (uyumsuz şema, bozuk dosya)
   // bağlantı kapatılır, asıl hata aynen fırlatılır — yoksa defter dosyası çöp toplamaya kadar açık kalır. openDatabase PRAGMA'da düşeni zaten kapatır (2.4.8).
   let insert;
   try {
+    assertSoundFile(db);
     db.exec(SCHEMA);
     insert = db.prepare("INSERT OR IGNORE INTO usage (company_id, ettn, env, kind, month, company_code, invoice_id, source, created_at, added_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
   } catch (error) {

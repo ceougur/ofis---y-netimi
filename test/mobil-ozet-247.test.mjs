@@ -201,7 +201,7 @@ describe("M3 program: özet kullanıcıya göre süzülür (K23), şifreli, ciha
     let s = await ctx.read(staffPhone);
     assert.ok(s.veri.sirketler[codes["002"]], "erişim verilince güvenlik yüklemesiyle hemen görünmeli");
     assert.equal(ctx.sync.status().son.neden, "guvenlik");
-    assert.equal((await ctx.admin.put(`/api/companies/access/${ids.saha}`, { companies: [] })).status, 200);
+    assert.equal((await ctx.admin.put(`/api/companies/access/${ids.saha}`, { companies: [codes["001"]] })).status, 200);
     await ctx.sync.idle();
     s = await ctx.read(staffPhone);
     assert.deepEqual(Object.keys(s.veri.sirketler), [codes["001"]], "erişim kalkınca 002 hemen özetten çıkmalı");
@@ -347,6 +347,38 @@ describe("M3: yapılandırma ve kaynak uyumu", () => {
     assert.equal(loadConfig({ env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" }, mobileKapi: true }).mobileKapiUrl, "", "test (ölü lisans adresi) gerçek kapıcıya gitmez");
     assert.equal(loadConfig({ env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9", HUKUK_KAPI_URL: "http://127.0.0.1:7/" }, mobileKapi: true }).mobileKapiUrl, "http://127.0.0.1:7");
     assert.equal(loadConfig({ env: bos, mobileKapi: true, licenseServices: "http://127.0.0.1:9" }).mobileKapiUrl, "");
+  });
+
+  // 2.5.8 iş 18: liste telefonda kaydırdıkça sürer; özetin kendi hasMore'u ("ofisteki listenin devamı var") sayfanınki sanılırsa 60 carilik özet 50'de kalır,
+  // 2.000 carilik ofiste ise devam hiç bitmez.
+  it("çevrimdışı liste sayfa sayfa ve sonuna kadar okunur: hasMore özetteki satırlara göre; arama da öyle", async () => {
+    const eskiBelge = globalThis.document;
+    const oge = { classList: { add() {}, remove() {} }, addEventListener() {}, textContent: "" };
+    globalThis.document = { getElementById: () => oge };
+    try {
+      const ozet = await import("../client/mobil/ozet.js");
+      ozet.bagla({ state: {}, setAuth() {}, serverState() {} });
+      for (const [uc, anahtar] of [["/accounts", "accounts"], ["/stock", "items"]]) {
+        for (const [ofiste, ozette] of [[0, 0], [50, 50], [51, 51], [60, 60], [100, 100], [500, 500], [2000, 500]]) {
+          ozet.enter({ uretim: "2026-12-31T06:00:00.000Z", oturum: { company: "c1" }, sirketler: { c1: { [uc]: { [anahtar]: Array.from({ length: ozette }, (_, i) => ({ id: `k${i}`, name: `Kayıt ${i}`, category: i % 2 ? "tek" : "çift" })), total: ofiste, offset: 0, limit: 500, hasMore: ofiste > ozette } } } });
+          const oku = (q = "") => {
+            const satirlar = [];
+            for (let istek = 1; istek <= 50; istek += 1) {
+              const yanit = ozet.api(`${uc}?limit=50&offset=${satirlar.length}${q}&company=c1`);
+              satirlar.push(...yanit[anahtar]);
+              if (!yanit.hasMore) return { satir: new Set(satirlar.map(o => o.id)).size, istek, toplam: yanit.total };
+            }
+            return { satir: satirlar.length, istek: "bitmedi" };
+          };
+          assert.deepEqual([uc, ofiste, oku()], [uc, ofiste, { satir: ozette, istek: Math.max(1, Math.ceil(ozette / 50)), toplam: ofiste }]);
+          const yari = Math.floor(ozette / 2);
+          assert.deepEqual([uc, ofiste, oku("&q=tek")], [uc, ofiste, { satir: yari, istek: Math.max(1, Math.ceil(yari / 50)), toplam: yari }]);
+        }
+      }
+      ozet.leave();
+    } finally {
+      globalThis.document = eskiBelge;
+    }
   });
 
   it("telefon (client/mobil/ozet.js) imza ve şifreleme bağlam metinlerini protokolle aynı kurar", () => {

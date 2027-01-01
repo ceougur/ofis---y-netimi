@@ -699,7 +699,7 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
       const here = found.filter(name => name === tab);
       if (found.length > 1 && here.length !== 1) return { missing: true };
       const place = here.length || !found.length ? tab : found[0];
-      return isHiddenTab(place, hidden) ? { missing: true } : { tab: displayTab(place, alias) };
+      return isHiddenTab(place, hidden) ? { missing: true } : { tab: displayTab(place, alias), ...(tab && place !== tab ? { from: displayTab(tab, alias) } : {}) };
     });
   }
   // Verinin (gizliler dahil) sekme adları: asıl ve görünen hâlleriyle (ad çakışması denetimi için).
