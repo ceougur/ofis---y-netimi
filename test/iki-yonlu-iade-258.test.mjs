@@ -104,12 +104,24 @@ describe("2.5.8 ET-63 — kapama defteri kuyrukla aynı", () => {
   });
 });
 
+/** Aynı carinin öbür ekranları: Fatura listesindeki durum, takvim / Vade Takip kalemleri, Alacak Yaşlandırma satırı (ilk sütundan sonraki hücreler). */
+async function ekranlar(p, o) {
+  const { invoices } = await p.ok("fatura listesi", p.api.get(p.w(`invoices?tab=all&limit=200&account=${o.C}`)));
+  const takvim = (await p.ok("takvim", p.api.get(p.w("dues")))).items.filter(i => i.person === o.ad).map(i => `${i.label} ${i.amount}`);
+  const yas = (await p.rapor("alacak-yaslandirma")).rows.filter(row => row.includes(o.ad));
+  return { durum: o.f.map(f => invoices.find(row => row.id === f.id).payStateLabel), takvim, yas };
+}
+
 describe("2.5.8 ET-63 — iki yönlü iadede ödenmiş fatura açık görünmez", { timeout: 600_000 }, () => {
   for (const devirli of [false, true]) describe(devirli ? `${DEVIR_GUNU} günü devredilmiş` : "devredilmemiş", () => {
     const r = {};
     before(async () => {
-      const hucreler = Object.fromEntries(Object.entries(H).map(([ad, h]) => [ad, { adim: [...h.adim.map(once), once(elle("20.11", async (p, o) => { r[ad] = { kasim: await oku(p, o) }; }))] }]));
+      const hucreler = Object.fromEntries(Object.entries(H).map(([ad, h]) => [ad, { adim: [...h.adim.map(once), once(elle("20.11", async (p, o) => { r[ad] = { kasim: await oku(p, o), ekran: await ekranlar(p, o) }; }))] }]));
       await kos({ devirli, hucreler, okumalar: [], raporlu: false, sonra: async ({ p, O }) => { for (const [ad, o] of Object.entries(O)) r[ad].ocak = await oku(p, o); await p.mutabakat("sonunda"); } });
+    });
+    it("Fatura listesi, takvim ve Yaşlandırma aynı şeyi söyler", () => {
+      for (const ad of ["sorudaki örnek", "önce alış iadesi", "iki iade eşit: bakiye 0", "stoktan iade", "çekle"]) assert.deepEqual([ad, r[ad].ekran.durum, r[ad].ekran.takvim], [ad, ["Ödendi", "Ödendi"], []]);
+      assert.deepEqual([r["sorudaki örnek"].ekran.yas, r["bir satışın iki kartı"].ekran.yas.length], [[], 1], "Alacak Yaşlandırma: alacağı olmayan cari yok, olan var");
     });
     for (const [ad, { bekle }] of Object.entries(H)) it(ad, () => {
       assert.deepEqual(r[ad].kasim, bekle, "20.11: [satış, alış, bakiye, Gecikmiş, kartlar]");
