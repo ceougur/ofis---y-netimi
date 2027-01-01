@@ -218,7 +218,13 @@ AYNEN: "Son bir tur. İndirim, faturada da kendi taksitlerinden düşsün; yeni 
 "Her cari tek hesapta izlenir (muavin boyutu = cari kimliği): Müşteri → 120 Alıcılar, Tedarikçi → 320 Satıcılar, Diğer → 336 Diğer Çeşitli Borçlar" — hem satış hem alış yapılan caride de satış, alış, ödeme ve tahsilat türünün hesabındadır. Cari kâhini bugün satışı hep 120'ye, alışı hep 320'ye yazıyor; iki yönlü caride mizan bu yüzden ayrılıyordu.
 
 ### 9j. Hem alınan hem satılan cari — S-258-122 ve S-258-123
-YANIT BEKLENİYOR (01.01.2027 22.14 TSİ'de soruldu). Yanıttan sonra, kod donmadan önce burası yazılır; yazılmadan bakım BAŞLAMAZ.
+YANITLANDI (kullanıcı, 02.01.2027, AYNEN: "Önerini uygula."): S-258-122 = A, S-258-123 = C.
+Karar metni (AYNEN, S-258-122 A): "Üçü de düzelsin. Ödenmiş fatura ya da taksit hiçbir ekranda yeniden açılmasın; kart, takvim, Vade Takip ve hatırlatma fatura listesiyle aynı sayıyı versin. Güncellemeden sonra eski kayıtlarda da düzelir. İkinci örnekte ona olan 6.000 TL borcunuz bakiyede durur, takvimde ayrı satır olarak çıkmaz (bugün bütün müşterilerde böyle)."
+Üç örnek ve doğru sayıları:
+1. İadesiz. 1 Eylül satış 10.000 (vade 1 Ekim), 5 Eylül alış 12.000 (vade 30 Ekim), 10 Eylül satış 8.000 (vade 30 Kasım), 15 Eylül tahsilat 10.000, 15 Ekim ödeme 12.000. Sonuç: ilk satış ve alış ödenmiş; ikinci satış 8.000 açık, vadesi 30 Kasım; 30 Kasım'dan önce Gecikmiş 0.
+2. İadeli. 16 Eylül satış 10.000 (vade 30 Eylül), 28 Eylül alış 12.000 (vade 28 Ekim), 3 Ekim tahsilat 10.000, 4 Ekim ödeme 12.000, 11 Kasım satıştan 6.000 iade. Sonuç: iki fatura da ödenmiş kalır; bakiye −6.000 (ona borcunuz), takvimde ayrı satır yok. Alıştan iadede simetriği.
+3. Kaporalı taksit (S109'un örneği; 10.11.2026'daki C yanıtı bununla DEĞİŞTİ). 1 Eylül alış 6.000, 5 Eylül tahsilat 3.000, 10 Eylül üç taksitle satış 9.000 (ilk taksit 10 Ekim), 20 Ekim ödeme 6.000. Sonuç: ilk taksit kaporayla ödenmiş; kalan 6.000, Gecikmiş 0.
+Sonucu: modelin S109 sınıfındaki ve faturadan iadeli iki yönlü caride net görünümdeki suskunluğu kalkar; S106, S107, S108 = C değişmez. S-258-123 = C: iade alacağı dururken gelen ikinci iadede model BİLİNEN SINIR yazar ve susar (örnek SORULAR-12'de). Gider Ödemesi'nin borca giden kısmı da bu sıraya göre ölçülür; yazılmış kayıtlar değişmez.
 
 ### 9k. Gider Ödemesi'nin sırası — S-258-35 = A
 AYNEN: "İkinci adımda düzelsin: hangi sırayla işaretlerseniz işaretleyin aynı sonuç çıksın. Çözümünü yazmadan önce size gösteririm." Çözüm kullanıcıya gösterilip onaylandıktan sonra burası yazılır.
