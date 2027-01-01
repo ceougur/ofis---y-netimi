@@ -9,7 +9,7 @@ import { DEVIR_TARGETS, devirIletisi } from "../lib/devir/iletiler.mjs";
 import { archiveYearsOf, withArchiveDb } from "../lib/devir/archive-invoices.mjs";
 import { shareRemaining } from "../lib/devir/doubtful-piece.mjs";
 import { hasHistory, historyRows } from "../lib/devir/history.mjs";
-import { archivedInvoiceOf, devirBondReason, openReopened, withOriginalPayables } from "../lib/devir/open-items.mjs";
+import { archivedInvoiceOf, carriedInvoiceOf, devirBondReason, openReopened, withOriginalPayables } from "../lib/devir/open-items.mjs";
 import { createHash, randomUUID } from "node:crypto";
 import { methodInput } from "../lib/pay-method.mjs";
 import { SKIP_LATER, doubtfulKeepOf, doubtfulSkipOf } from "../lib/doubtful-gl.mjs";
@@ -2994,7 +2994,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     let invoiceId = "";
     if (payload.invoiceId) {
       try {
-        invoiceId = invoiceLink(account.id, payload.kind, payload.invoiceId);
+        invoiceId = invoiceLink(account.id, payload.kind, carriedInvoiceOf(store, account.id, payload.invoiceId));
       } catch {
         invoiceId = "";
       }

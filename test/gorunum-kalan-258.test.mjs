@@ -1,7 +1,7 @@
 // 2.5.8 gorunum-ekran (S-258-38 = A) — görünüm turunun kalanından SUNUCUDA görülen dört satır. Ekranda ölçülenler: test/e2e/senaryo-yerlesim-258.mjs.
 //   1. T1-22: stoğu zaten eksi ürünün faturası değiştirilmeden kaydedilince "Stok Eksiye Düşecek" sorulmaz; miktar artınca ya da eksiye düşecek yeni ürün eklenince sorulur.
 //   2. T2-41 / T3-22: carisi değiştirilen faturanın İKİNCİ düzenlemesinde de stok satırı kendi yerinde kalır (S-255-12 = A).
-//   3. T1-63: geçen yılın faturasına bağlı tahsilat devirden sonra geri yüklenince "silindiği için" yazmaz; gerçekten silinmiş faturada yazar.
+//   3. T1-63: geçen yılın faturasına bağlı tahsilat devirden sonra geri yüklenince "silindiği için" yazmaz; gerçekten silinmiş faturada yazar. S-258-127 = A: fatura yeni yıla açık geçtiyse bağ kurulur.
 //   4. T2-80: geçen yıl karta sayılıp yeni yılda dönen çek devirli kartta "iade" diye okunur; "fazla" ondan doğmaz.
 // DERS 59 (hangi yanlış kod bu testi geçerdi?): 1 soruyu Düzenle'den bütünüyle kaldıran ↔ 5 Kg ve yeni ürün soruları · 2 stok satırını hep başa koyan ↔ satır ortada (giriş, FATURA, çıkış) · 3 her
 //   faturada yıl yazan ↔ silinmiş fatura · 4 "fazla"yı hep 0 yapan ↔ gerçekten 50 fazla alınan kart.
@@ -75,7 +75,7 @@ it("T2-41: carisi değişen faturanın ikinci düzenlemesinde stok satırı yeri
   }
 });
 
-it("T1-63: devredilmiş yılın faturasına bağlı tahsilat geri yüklenince 'silindiği için' denmez; silinmiş faturada denir", async () => {
+it("T1-63, S-258-127 = A: devredilmiş yılın faturasına bağlı tahsilat geri yüklenir: fatura yeni yıla açık geçtiyse bağ kurulur, geçmediyse nedeni yazar; silinmiş faturada 'silindiği için' denir", async () => {
   const s = saat("2026-12-10");
   const side = await boot({ now: s.now });
   try {
@@ -85,6 +85,13 @@ it("T1-63: devredilmiş yılın faturasına bağlı tahsilat geri yüklenince 's
     const C = await p.cari("Ayşe Demir");
     const [f, iptal] = [await p.fatura(C, "2026-12-10", 1, { rest: "open" }, { fiyat: 1000 }), await p.fatura(C, "2026-12-10", 1, { rest: "open" }, { fiyat: 50 })];
     const silinecek = await p.fatura(C, "2026-12-10", 1, { rest: "open" }, { fiyat: 60 });
+    const kapanan = await p.fatura(C, "2026-12-10", 1, { rest: "open" }, { fiyat: 70 });
+    // İki faturalı müşteri: vadesi önce gelen 500 ile ileri vadeli 1.000. Hangi yanlış kod geçerdi?: bağı düşüren → 400 önce vadesi gelene gider, Gecikmiş 100.
+    const ikiFatura = async ad => {
+      const cari = await p.cari(ad);
+      return { cari, f: [await p.fatura(cari, "2026-12-10", 1, { rest: "open" }, { fiyat: 500 }), await p.fatura(cari, "2026-12-10", 1, { rest: "open" }, { fiyat: 1000, vade: "2027-03-10" })] };
+    };
+    const [silinen, ikiz] = [await ikiFatura("Nur Tan"), await ikiFatura("Nur Tan İkizi")];
     s.gun("2027-01-04");
     // Silinen fatura: önce bağlı tahsilatı, sonra kendisi silinir; hiçbir yılın dosyasında durmaz.
     const silinmis = await p.kayit(C, "in", 60, "2027-01-04", { invoiceId: silinecek.id });
@@ -92,7 +99,12 @@ it("T1-63: devredilmiş yılın faturasına bağlı tahsilat geri yüklenince 's
     await p.ok("fatura sil", api.del(p.w(`invoices/${silinecek.id}`)));
     const tahsilat = await p.kayit(C, "in", 400, "2027-01-04", { invoiceId: f.id });
     const iptalli = await p.kayit(C, "in", 50, "2027-01-04", { invoiceId: iptal.id });
-    for (const e of [tahsilat, iptalli]) await p.ok("sil", api.del(p.w(`accounts/${C}/entries/${e.entryId}`)));
+    const kapali = await p.kayit(C, "in", 70, "2027-01-04", { invoiceId: kapanan.id });
+    for (const e of [tahsilat, iptalli, kapali]) await p.ok("sil", api.del(p.w(`accounts/${C}/entries/${e.entryId}`)));
+    await p.kayit(C, "in", 70, "2026-12-30", { invoiceId: kapanan.id }); // geçen yılın sonuna sonradan yazılan tahsilat: fatura yeni yıla geçmez
+    const bagli = await p.kayit(silinen.cari, "in", 400, "2027-01-04", { invoiceId: silinen.f[1].id });
+    await p.ok("sil", api.del(p.w(`accounts/${silinen.cari}/entries/${bagli.entryId}`)));
+    await p.kayit(ikiz.cari, "in", 400, "2027-01-04", { invoiceId: ikiz.f[1].id });
     await p.ok("iptal", api.post(p.w(`invoices/${iptal.id}/cancel`), { reason: "deneme", force: true }));
     s.gun("2027-01-06");
     await devret(api, sirket);
@@ -100,11 +112,18 @@ it("T1-63: devredilmiş yılın faturasına bağlı tahsilat geri yüklenince 's
       const satir = (await p.ok("Silinenler", api.get(at("/api/admin/trash", sirket)))).find(item => item.ref === ref);
       return (await p.ok("geri yükle", api.post(at("/api/admin/trash/restore", sirket), { id: satir.id }))).message;
     };
-    assert.match(await geri(tahsilat.entryId), new RegExp(`Bağlı olduğu ${f.no} faturası 2026 yılının dosyasında kaldığı için faturaya bağlanmadı`));
+    for (const e of [tahsilat, bagli]) assert.equal(await geri(e.entryId), "Cari hareketi geri eklendi; bakiye ve Kasa yeniden hesaplandı.");
+    assert.match(await geri(kapali.entryId), new RegExp(`Bağlı olduğu ${kapanan.no} faturası 2026 yılının dosyasında kaldığı için faturaya bağlanmadı`));
     assert.match(await geri(iptalli.entryId), new RegExp(`Bağlı olduğu ${iptal.no} faturası iptal edildiği için faturaya bağlanmadı`));
     assert.match(await geri(silinmis.entryId), /Bağlı olduğu fatura silindiği için faturaya bağlanmadı/);
     const { totals } = await p.ok("cari", api.get(p.w(`accounts/${C}`)));
-    assert.equal(totals.balance, 1000 - 400 - 50 - 60, "tutarlar değişmez");
+    assert.equal(totals.balance, 1000 - 400 - 50 - 60 - 70, "tutarlar değişmez");
+    const oku = async ({ cari, f: list }) => {
+      const { totals: toplam } = await p.ok("cari", api.get(p.w(`accounts/${cari}`)));
+      const { satirlar } = await p.acikFaturalar(cari);
+      return [toplam.balance, toplam.overdueDebt, ...list.map(({ no }) => satirlar.find(satir => satir.no === no)?.kalan ?? 0)];
+    };
+    assert.deepEqual([await oku(silinen), await oku(ikiz)], [[1100, 500, 50_000, 60_000], [1100, 500, 50_000, 60_000]], "[bakiye, Gecikmiş, açık faturalar]: silinip geri yüklenen tahsilat hiç silinmemiş gibi");
   } finally {
     await side.server.close();
   }

@@ -34,6 +34,11 @@ export function devirBondReason(store, id, held) {
   if (!year) return "";
   return store.get("SELECT 1 AS found FROM account_entries WHERE id = ?", id) ? held : `31.12.${year} itibarıyla artık açık olmadığı için`;
 }
+/** Silindikten sonra yıl devredilen kaydın bağlı olduğu fatura: yeni yıla açık geçtiyse devrin yazdığı kalemin kimliği, geçmediyse verilen kimlik (S-258-127 = A). */
+export function carriedInvoiceOf(store, accountId, id) {
+  if (!id || store.get("SELECT 1 AS found FROM invoices WHERE id = ?", id) || store.get("SELECT 1 AS found FROM account_entries WHERE id = ?", id)) return id;
+  return store.all("SELECT id FROM account_entries WHERE account_id = ? AND devir_run <> '' AND id LIKE ?", accountId, DEVIR_INVOICE_ITEM).find(row => sourceOf(row.id) === sourceOf(id))?.id || id;
+}
 /** Kaydın bağlı olduğu fatura bu dosyada yoksa arşiv yıllarından birinde durduğu (2.5.8 T1-63): { number, why } ya da null (gerçekten silinmiş). archives: archiveYearsOf. */
 export function archivedInvoiceOf(archives, id) {
   for (const { year, file } of id ? archives : []) {
