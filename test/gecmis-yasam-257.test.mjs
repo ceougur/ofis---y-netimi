@@ -26,7 +26,7 @@ after(async () => {
 describe("2.5.7 K1 — göç 70", () => {
   const goc = MIGRATIONS.find(item => item.version === 70);
   it("eski dosyaya eklenir, hiçbir eski tablo ve satır değişmez; ikinci koşu ve yarım kalmış dosya sorunsuz", () => {
-    assert.equal(LATEST_VERSION, 72); //2.5.8: BEKLENTİ BİLEREK DEĞİŞTİ (göç 71 — Teklif ve Sipariş) — 2.5.8: göç 72 (Değersiz satırının düştüğü borçlar)
+    assert.equal(LATEST_VERSION, 73); //2.5.8: BEKLENTİ BİLEREK DEĞİŞTİ (göç 71 — Teklif ve Sipariş) — 2.5.8: göç 72 (Değersiz satırının düştüğü borçlar), 73 (eski tekrar işareti)
     const store = createStore(new DatabaseSync(":memory:"));
     runMigrations(store);
     store.exec("DROP TABLE error_log; PRAGMA user_version = 69");
@@ -34,7 +34,7 @@ describe("2.5.7 K1 — göç 70", () => {
     const sema = () => store.all("SELECT type, name, sql FROM sqlite_master WHERE name NOT LIKE '%error_log%' ORDER BY type, name");
     const once = sema();
     runMigrations(store);
-    assert.deepEqual([store.get("PRAGMA user_version").user_version, sema()], [72, once]); //2.5.8: BEKLENTİ BİLEREK DEĞİŞTİ (göç 71 — Teklif ve Sipariş) — 2.5.8: göç 72 (Değersiz satırının düştüğü borçlar)
+    assert.deepEqual([store.get("PRAGMA user_version").user_version, sema()], [73, once]); //2.5.8: BEKLENTİ BİLEREK DEĞİŞTİ (göç 71 — Teklif ve Sipariş) — 2.5.8: göç 72 (Değersiz satırının düştüğü borçlar), 73 (eski tekrar işareti)
     assert.equal(store.get("SELECT payload_json AS p FROM audit_events WHERE id = 'e1'").p, "{}");
     // Yarım: tablo var, dizin yok.
     store.exec("DROP INDEX idx_error_log_sig");

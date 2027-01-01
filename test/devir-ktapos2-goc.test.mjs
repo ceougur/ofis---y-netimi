@@ -40,10 +40,10 @@ describe("KTA-POS2 — göç 67 (yeni dosya)", () => {
     await side?.server.close().catch(() => {});
   });
   it("son göç 67; adı; sütunlar NOT NULL DEFAULT '' ve dizinler kısmi", () => {
-    assert.equal(LATEST_VERSION, 72); // 2.5.3 P1 — BEKLENTİ BİLEREK DEĞİŞTİ: göç 68 (iadenin kestiği taksit kaydı — F-5 = A). — 2.5.5: BEKLENTİ BİLEREK DEĞİŞTİ (göç 69 — sürümün yeni alanları ve devir_history). — 2.5.7: BEKLENTİ BİLEREK DEĞİŞTİ (göç 70 — Hata Kaydı; KOD-GOREVI §3 tek göç) — 2.5.8: BEKLENTİ BİLEREK DEĞİŞTİ (göç 71 — Teklif ve Sipariş) — 2.5.8: göç 72 (Değersiz satırının düştüğü borçlar)
+    assert.equal(LATEST_VERSION, 73); // 2.5.3 P1 — BEKLENTİ BİLEREK DEĞİŞTİ: göç 68 (iadenin kestiği taksit kaydı — F-5 = A). — 2.5.5: BEKLENTİ BİLEREK DEĞİŞTİ (göç 69 — sürümün yeni alanları ve devir_history). — 2.5.7: BEKLENTİ BİLEREK DEĞİŞTİ (göç 70 — Hata Kaydı; KOD-GOREVI §3 tek göç) — 2.5.8: BEKLENTİ BİLEREK DEĞİŞTİ (göç 71 — Teklif ve Sipariş) — 2.5.8: göç 72 (Değersiz satırının düştüğü borçlar), 73 (eski tekrar işareti)
     const own = MIGRATIONS.find(item => item.version === 67);
     assert.match(own.name, /POS/);
-    assert.equal(side.store.get("PRAGMA user_version").user_version, 72); // 2.5.3 P1 — BEKLENTİ BİLEREK DEĞİŞTİ: göç 68 (iadenin kestiği taksit kaydı — F-5 = A). — 2.5.5: BEKLENTİ BİLEREK DEĞİŞTİ (göç 69 — sürümün yeni alanları ve devir_history). — 2.5.7: BEKLENTİ BİLEREK DEĞİŞTİ (göç 70 — Hata Kaydı; KOD-GOREVI §3 tek göç) — 2.5.8: BEKLENTİ BİLEREK DEĞİŞTİ (göç 71 — Teklif ve Sipariş) — 2.5.8: göç 72 (Değersiz satırının düştüğü borçlar)
+    assert.equal(side.store.get("PRAGMA user_version").user_version, 73); // 2.5.3 P1 — BEKLENTİ BİLEREK DEĞİŞTİ: göç 68 (iadenin kestiği taksit kaydı — F-5 = A). — 2.5.5: BEKLENTİ BİLEREK DEĞİŞTİ (göç 69 — sürümün yeni alanları ve devir_history). — 2.5.7: BEKLENTİ BİLEREK DEĞİŞTİ (göç 70 — Hata Kaydı; KOD-GOREVI §3 tek göç) — 2.5.8: BEKLENTİ BİLEREK DEĞİŞTİ (göç 71 — Teklif ve Sipariş) — 2.5.8: göç 72 (Değersiz satırının düştüğü borçlar), 73 (eski tekrar işareti)
     checkSchema(side.store);
   });
 });
@@ -68,7 +68,7 @@ describe("KTA-POS2 — göç 67: v2.4.4 → v2.5.1'in GERÇEK kodundan dosya zin
   it("göç zinciri v2.5.1'in sürümünden (54) 67'ye; şema yeni dosyayla aynı", () => {
     assert.deepEqual(facts.kod, ["v2.4.4", "v2.5.1"]);
     assert.equal(facts.surum, 54);
-    assert.equal(side.store.get("PRAGMA user_version").user_version, 72); // 2.5.3 P1 — BEKLENTİ BİLEREK DEĞİŞTİ: göç 68 (iadenin kestiği taksit kaydı — F-5 = A). — 2.5.5: BEKLENTİ BİLEREK DEĞİŞTİ (göç 69 — sürümün yeni alanları ve devir_history). — 2.5.7: BEKLENTİ BİLEREK DEĞİŞTİ (göç 70 — Hata Kaydı; KOD-GOREVI §3 tek göç) — 2.5.8: BEKLENTİ BİLEREK DEĞİŞTİ (göç 71 — Teklif ve Sipariş) — 2.5.8: göç 72 (Değersiz satırının düştüğü borçlar)
+    assert.equal(side.store.get("PRAGMA user_version").user_version, 73); // 2.5.3 P1 — BEKLENTİ BİLEREK DEĞİŞTİ: göç 68 (iadenin kestiği taksit kaydı — F-5 = A). — 2.5.5: BEKLENTİ BİLEREK DEĞİŞTİ (göç 69 — sürümün yeni alanları ve devir_history). — 2.5.7: BEKLENTİ BİLEREK DEĞİŞTİ (göç 70 — Hata Kaydı; KOD-GOREVI §3 tek göç) — 2.5.8: BEKLENTİ BİLEREK DEĞİŞTİ (göç 71 — Teklif ve Sipariş) — 2.5.8: göç 72 (Değersiz satırının düştüğü borçlar), 73 (eski tekrar işareti)
     checkSchema(side.store);
   });
 
