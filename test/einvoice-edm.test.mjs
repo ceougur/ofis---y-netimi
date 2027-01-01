@@ -161,6 +161,8 @@ describe("EDM istemcisi (sahte EDM sunucusu)", () => {
   });
 });
 
+/** Belge bugünün günüyle kesilir: numaradaki yıl belgenin yılıdır. */
+const yilOf = doc => (assert.match(doc.issueDate, /^20\d\d-/), doc.issueDate.slice(0, 4));
 describe("Fatura modülü ↔ EDM (program uçları)", () => {
   let server;
   let edm;
@@ -286,7 +288,7 @@ describe("Fatura modülü ↔ EDM (program uçları)", () => {
     assert.equal(ret.data.code, "invoice-waiting");
     const sent = await api.post(`/api/workspace/invoices/${later.data.id}/send`, {});
     assert.equal(sent.status, 200, JSON.stringify(sent.data));
-    assert.match(sent.data.number, /^[A-Z]{3}2026\d{9}$/);
+    assert.match(sent.data.number, new RegExp(`^[A-Z]{3}${yilOf(sent.data)}\\d{9}$`));
     assert.equal(sent.data.eStatus, "sent");
     assert.equal(edm.state.sent.at(-1).id, sent.data.number, "EDM'ye verilen numarayla gitti");
     const note = server.app.store.get("SELECT note FROM account_entries WHERE source = 'invoice' AND source_id = ?", later.data.id).note;
@@ -306,7 +308,7 @@ describe("Fatura modülü ↔ EDM (program uçları)", () => {
     assert.equal(withdrawn.data.status, "issued", "iptal edilmedi");
     assert.equal(withdrawn.data.eStatus, "withdrawn");
     assert.equal(withdrawn.data.profile, "KAGIT");
-    assert.match(withdrawn.data.number, /^FIS2026\d{9}$/);
+    assert.match(withdrawn.data.number, new RegExp(`^FIS${yilOf(withdrawn.data)}\\d{9}$`));
     const after = (await api.get(`/api/workspace/accounts/${buyerId}`)).data.totals.balance;
     assert.equal(Math.round((after - before) * 100), 60000, "etkiler yerinde (cari +600)");
     assert.equal((await api.get("/api/workspace/invoices?tab=pending")).data.invoices.length, 0);
@@ -314,7 +316,7 @@ describe("Fatura modülü ↔ EDM (program uçları)", () => {
     const sent = await api.post(`/api/workspace/invoices/${later.data.id}/send`, {});
     assert.equal(sent.status, 200, JSON.stringify(sent.data));
     assert.equal(sent.data.profile, "TEMELFATURA");
-    assert.match(sent.data.number, /^[A-Z]{3}2026\d{9}$/);
+    assert.match(sent.data.number, new RegExp(`^[A-Z]{3}${yilOf(sent.data)}\\d{9}$`));
     assert.equal(sent.data.paperNo, withdrawn.data.number, "fiş numarası izi kalır");
     assert.equal(sent.data.eStatus, "sent");
   });
