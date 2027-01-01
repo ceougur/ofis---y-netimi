@@ -2,10 +2,10 @@
 
 <h3>Teklif ve Sipariş</h3>
 
-Fatura penceresinin üstünde **Faturalar**, **Teklifler** ve **Siparişler** durur. Teklif ve sipariş borç yazmaz, stok düşmez; bunlar fatura kaydedilince olur.
+Sol menüde **Teklif**'e basın; teklifler ve siparişler buradadır. Fatura penceresinin üstündeki **Teklifler** ve **Siparişler** de aynı yeri açar. Teklif ve sipariş borç yazmaz, stok düşmez; bunlar fatura kaydedilince olur.
 
 **Teklif vermek**
-1. **Teklifler → + Yeni Teklif** (ya da üstteki **+ Yeni → Yeni Teklif**).
+1. Sol menüde **Teklif → + Yeni Teklif** (ya da üstteki **+ Yeni → Yeni Teklif**).
 2. Alıcıyı yazın ya da **Cariden Seç**'e basın. Elle yazdığınız firma için cari açılmaz.
 3. Ürünü adıyla ya da barkoduyla seçin. Stokta olmayan işi (özel ölçü, montaj) doğrudan yazın; ölçüyü satırın sonundaki **⋯** ile açıklamaya ekleyin.
 4. Geçerlilik Tarihi, Ödeme Koşulu ve Teslim'i yazıp **Kaydet**'e basın.
@@ -22,3 +22,10 @@ Yeni teklifin geçerlilik süresi 15 gün gelir; **Teklif Ayarları**'ndan deği
 **Siparişi izlemek**: Siparişi açınca her ürünün sipariş edilen, faturalanan ve kalan miktarı görünür. **Faturaya Dönüştür** fatura formunu kalan miktarla doldurur. Kapora alırsanız **+ Tahsilat**'a basın; para müşterinin carisine yazılır. Kalan mal gitmeyecekse **Kalanı Kapat**; geri almak için **Yeniden Aç**.
 
 **Stokta ne kaldı?** Açık siparişi olan ürünün yanında "Elde 10 · Siparişte 8 · Kalır 2" yazar. Bu yalnız bilgidir, satışı durdurmaz.
+
+---
+
+# Öbür bölümlerde değişecek yerler (son adayda)
+
+- 3. Ana Ekran, **+ Yeni** satırı: "yeni cari, fatura, **teklif**, çek / senet, taksit kartı, …".
+- Sol menünün göründüğü bütün ekran görüntüleri yeniden alınır (Banka'nın altında **Teklif** var, simgeler biraz küçüldü): k04-ana-ekran ve sol menüsü görünen öbürleri.

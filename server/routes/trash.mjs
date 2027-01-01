@@ -13,6 +13,8 @@ import { bankForm } from "../lib/bank/module-ref.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { cashOpenings, firstCashMovement, hiddenExpected, hiddenKeyOf, isCashOpening, restoringCash } from "../lib/cash-opening.mjs";
 import { canUser } from "../lib/permissions.mjs";
+import { newestFirst, trashPage } from "../lib/trash-list.mjs";
+import { STAFF_KEEP_DAYS } from "../lib/trash.mjs";
 
 const KIND_LABELS = {
   row: "Tablo Kaydı",
@@ -32,6 +34,13 @@ const KIND_LABELS = {
   "stock-move": "Stok Hareketi",
   cheque: "Çek / Senet",
   invoice: "Fatura",
+  "invoice-batch": "Fatura",
+  "invoice-offset": "Mahsup",
+  "plan-item": "Taksit",
+  "plan-group": "Taksit Grubu",
+  "bank-account": "Banka Hesabı",
+  pos: "POS Tanımı",
+  staff: "Personel Kartı",
   // 2.5.8 (routes/offers.mjs).
   offer: "Teklif",
   order: "Sipariş",
@@ -43,6 +52,12 @@ const KIND_LABELS = {
   note: "Not",
   phone: "Telefon",
   lien: "Haciz",
+};
+// 2.5.8 (S-258-34 = A): satırın altında yazan not.
+const TRASH_NOTES = {
+  "plan-item": "Kartına aynı vade, tutar ve açıklamayla geri döner; ona bağlı tahsilatlar yeniden bağlanır.",
+  "plan-group": "Alt gruplarıyla Taksitler'e geri döner.",
+  "invoice-offset": "Aynı gün ve tutarla yeniden kurulur; iki belgenin ödenme durumu yeniden hesaplanır.",
 };
 const DOUBTFUL_KINDS = new Set(["doubtful", "doubtful-provision", "doubtful-writeoff"]);
 // İşlem geçmişi satırları (routes/workspace.mjs HISTORY ile aynı tablolar): aynı kimlikle, silinmeden önceki haliyle geri eklenir.
@@ -84,7 +99,7 @@ export const rowTitle = values => {
   return parts.join(" · ");
 };
 
-export function registerTrashRoutes(router, { store, bank, auth, audit, events, dataset, profile, free, trash, documents, accounts = null, stock = null, cheques = null, invoices = null, offers = null, plans = null, period = null, bankModule = () => null, doubtful = () => null, money: moneyLines = null, now: clock = systemClock }) {
+export function registerTrashRoutes(router, { store, bank, auth, audit, events, dataset, profile, free, trash, documents, accounts = null, stock = null, cheques = null, invoices = null, offers = null, plans = null, returnRecut = null, period = null, bankModule = () => null, doubtful = () => null, staff = () => null, banks = () => null, errorLog = null, money: moneyLines = null, now: clock = systemClock }) {
   const now = () => clock().toISOString();
   // Yargıç K2 (plan §3.8 "Silinenler'den geri yükleme", §9.2/7, §3.9 K7): banka bağlı satır geri yüklenirken kaynak modül yetkisi + bank.move,
   // pasif hesap 400, eksi bakiye son durumla (Engelle 409 cash-blocked, Uyar 409 cash-negative + accountId → "Yine de Geri Yükle" cashForce ya da negativeOk; hakem K5).
@@ -110,12 +125,15 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
     return null;
   };
 
-  function list() {
+  // Silinen personel kartı (KVKK): satırı, adı ve sayısı yalnız bu iki yetkiye birlikte sahip olana gider (routes/staff.mjs editor ile aynı).
+  const seesStaff = user => canUser(user, "staff.manage") && canUser(user, "staff.view");
+  /** Bütün silinenler, en yenisi üstte. actorId, file ve toplu silmenin alanları ekrana gitmez (shown). */
+  function collect(user) {
     const names = sessionNames();
     const multi = names.size > 1;
     const where = key => (multi && names.get(key) ? `Sayfa: ${names.get(key)}` : "");
     const items = [];
-    for (const item of store.all("SELECT d.id, d.source_name AS datasetKey, d.case_key AS caseKey, d.deleted_at AS deletedAt, COALESCE(u.display_name, '') AS actorName FROM deleted_records d LEFT JOIN users u ON u.id = d.deleted_by")) {
+    for (const item of store.all("SELECT d.id, d.source_name AS datasetKey, d.case_key AS caseKey, d.deleted_at AS deletedAt, d.deleted_by AS actorId, COALESCE(u.display_name, '') AS actorName FROM deleted_records d LEFT JOIN users u ON u.id = d.deleted_by")) {
       const row = rowOf(item.datasetKey, item.caseKey);
       const name = row && dataset.recordNames ? dataset.recordNames([{ datasetKey: item.datasetKey, key: item.caseKey, tab: row.tab, values: row.values }])[0] : "";
       items.push({
@@ -124,22 +142,24 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
         title: name || (row && rowTitle(row.values)) || item.caseKey,
         detail: [row?.tab ? `Sekme: ${row.tab}` : "", where(item.datasetKey)].filter(Boolean).join(" · "),
         deletedAt: item.deletedAt,
+        actorId: item.actorId,
         actorName: item.actorName,
         restorable: Boolean(row),
         note: row ? "Eski yerinde yeniden görünür." : "Bu kayıt artık yüklenen tabloda yok (Excel yeniden yüklenmiş olabilir).",
       });
     }
-    for (const item of store.all("SELECT d.id, d.case_key AS caseKey, d.case_title AS caseTitle, d.name, d.sha256, d.deleted_at AS deletedAt, COALESCE(u.display_name, '') AS actorName FROM case_documents d LEFT JOIN users u ON u.id = d.deleted_by WHERE d.deleted_at IS NOT NULL")) {
-      const present = documents?.hasFile ? documents.hasFile(item) : true;
+    for (const item of store.all("SELECT d.id, d.case_key AS caseKey, d.case_title AS caseTitle, d.name, d.sha256, d.deleted_at AS deletedAt, d.deleted_by AS actorId, COALESCE(u.display_name, '') AS actorName FROM case_documents d LEFT JOIN users u ON u.id = d.deleted_by WHERE d.deleted_at IS NOT NULL")) {
       items.push({
         id: `document:${item.id}`,
         kind: "document",
         title: item.name,
         detail: `Kayıt: ${item.caseTitle || item.caseKey}`,
         deletedAt: item.deletedAt,
+        actorId: item.actorId,
         actorName: item.actorName,
-        restorable: present,
-        note: present ? "Kaydın belgelerine geri döner. Silinen belgeler 30 gün saklanır." : "Dosya artık yok.",
+        restorable: true,
+        note: "Kaydın belgelerine geri döner. Silinen belgeler 30 gün saklanır.",
+        file: item,
       });
     }
     for (const item of dataset.hiddenTabs ? dataset.hiddenTabs() : []) {
@@ -150,6 +170,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
         title: item.name || item.original,
         detail: [item.reason === "list" ? "Excel/Sheets'te gizli liste sayfası (açılır listeler buradan okunur)" : "", `${item.rows || 0} kayıt`, item.name && item.name !== item.original ? `Excel'deki adı: ${item.original}` : "", where(item.datasetKey)].filter(Boolean).join(" · "),
         deletedAt: item.at,
+        actorId: item.by,
         actorName: actor?.name || "",
         restorable: true,
         note: "Sekme ve kayıtları eski yerinde yeniden görünür. Veriler silinmemişti.",
@@ -164,6 +185,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
         title: item.column,
         detail: [item.tabName ? `Sekme: ${item.tabName}` : "", item.added ? "Programda eklenmiş sütun" : "", `${item.filled || 0} kayıtta bilgi vardı`, where(item.datasetKey)].filter(Boolean).join(" · "),
         deletedAt: item.at,
+        actorId: item.by,
         actorName: actor?.name || "",
         restorable: true,
         note: "Sütun ve hücreleri eski yerinde yeniden görünür. Veriler silinmemişti.",
@@ -176,19 +198,21 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
         title: item.name,
         detail: where(item.datasetKey),
         deletedAt: item.deletedAt,
+        actorId: item.deletedBy,
         actorName: item.actorName,
         restorable: true,
         note: "Sekmelerin sonuna geri gelir; adı başka bir sekmede kullanılıyorsa “(geri yüklendi)” eklenir.",
       });
     }
     // Silinen taksit kartları (v2.0.4): taksitleri ve hareketleri yerinde durur; geri yüklenince Kasa'ya döner.
-    for (const item of store.all("SELECT p.id, p.name, p.total, p.deleted_at AS deletedAt, COALESCE(u.display_name, '') AS actorName, COALESCE(g.name, '') AS groupName FROM plans p LEFT JOIN users u ON u.id = p.deleted_by LEFT JOIN plan_groups g ON g.id = p.group_id WHERE p.deleted_at IS NOT NULL AND p.invoice_id = ''")) {
+    for (const item of store.all("SELECT p.id, p.name, p.total, p.deleted_at AS deletedAt, p.deleted_by AS actorId, COALESCE(u.display_name, '') AS actorName, COALESCE(g.name, '') AS groupName FROM plans p LEFT JOIN users u ON u.id = p.deleted_by LEFT JOIN plan_groups g ON g.id = p.group_id WHERE p.deleted_at IS NOT NULL AND p.invoice_id = ''")) {
       items.push({
         id: `plan:${item.id}`,
         kind: "plan",
         title: item.name,
         detail: [item.groupName ? `Grup: ${item.groupName}` : "", `Toplam ${new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" }).format(item.total || 0)}`].filter(Boolean).join(" · "),
         deletedAt: item.deletedAt,
+        actorId: item.actorId,
         actorName: item.actorName,
         restorable: true,
         note: "Taksitleri ve hareketleriyle Taksitler listesine geri döner; Kasa yeniden hesaplanır.",
@@ -200,8 +224,14 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
     items.push(...(cheques?.deletedList ? cheques.deletedList() : []));
     // 2.5.8: silinen teklif ve siparişler (kalemleri yerinde durur).
     items.push(...(offers?.deletedList ? offers.deletedList() : []));
-    for (const item of trash.open()) {
-      const payload = JSON.parse(item.payload_json || "{}");
+    // 2.5.8 (S-258-34 = A): silinen banka hesabı ve POS tanımı.
+    items.push(...(banks()?.deletedList?.() || []), ...(banks()?.pos?.deletedList?.() || []));
+    if (seesStaff(user))
+      for (const item of trash.staff())
+        items.push({ id: `trash:${item.id}`, kind: "staff", ref: item.ref, title: item.name, detail: "", deletedAt: item.deleted_at, actorId: item.deleted_by, actorName: item.actor_name, restorable: true, note: `Personel Raporu'na bütün bilgileriyle geri döner. Silinen kart ${STAFF_KEEP_DAYS} gün saklanır, sonra kalıcı olarak silinir.` });
+    const open = trash.open();
+    const oldBatches = open.some(item => item.kind === "invoice" && !item.batch_id) ? trash.batchesFromTrace() : new Map();
+    for (const item of open) {
       const money = item.kind === "payment" || item.kind === "cash" || item.kind === "plan-entry" || item.kind === "account-entry";
       items.push({
         id: `trash:${item.id}`,
@@ -210,26 +240,40 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
         ref: item.ref,
         title: item.title,
         detail: [
-          money ? `${new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" }).format(payload.amount || 0)} · ${String(payload.date || "").split("-").reverse().join(".")}` : "",
-          item.kind === "cash" || item.kind === "plan-entry" ? (payload.kind === "in" ? "Tahsilat" : "Ödeme") : item.kind === "account-entry" ? { debt: "Borç", credit: "Alacak", in: "Tahsilat", out: "Ödeme" }[payload.kind] || "" : "",
+          money ? `${new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" }).format(item.amount || 0)} · ${String(item.date || "").split("-").reverse().join(".")}` : "",
+          item.kind === "cash" || item.kind === "plan-entry" ? (item.entry_kind === "in" ? "Tahsilat" : "Ödeme") : item.kind === "account-entry" ? { debt: "Borç", credit: "Alacak", in: "Tahsilat", out: "Ödeme" }[item.entry_kind] || "" : "",
           item.detail,
+          money && item.receipt_no ? `Makbuz ${item.receipt_no}` : "",
           where(item.dataset_key),
         ]
           .filter(Boolean)
           .join(" · "),
         deletedAt: item.deleted_at,
+        actorId: item.deleted_by,
         actorName: item.actor_name,
         restorable: true,
-        note: item.kind === "invoice" ? (payload.wasStatus === "draft" ? "Taslak olarak Fatura listesine geri döner." : "Etkisiz, “İptal Edildi” olarak Fatura listesine geri döner (stok, cari, Kasa değişmez).") : item.kind === "free-row" || item.kind === "free-column" ? "Eski sırasına araya eklenir; o arada eklenenler kayar, üzerine yazılmaz." : item.kind === "stock-move" ? "Aynı miktar ve tarihle geri eklenir; mevcut stok yeniden hesaplanır." : HISTORY_KINDS[item.kind] ? "Kaydın işlem geçmişine aynı haliyle geri döner." : "Aynı tutar ve tarihle geri eklenir; Kasa yeniden hesaplanır.",
+        ...(item.kind === "invoice" ? { batch: item.batch_id || oldBatches.get(item.ref) || "", seq: item.seq, invoiceKind: item.invoice_kind, payable: item.payable } : {}),
+        note: TRASH_NOTES[item.kind] || (item.kind === "invoice" ? (item.was_status === "draft" ? "Taslak olarak Fatura listesine geri döner." : item.full ? "Kendi numarası, tarihi ve bütün etkileriyle geri döner (stok, cari, Kasa, çek/senet, taksit kartı); hiç silinmemiş gibi." : "Etkisiz, “İptal Edildi” olarak Fatura listesine geri döner (stok, cari, Kasa değişmez).") : item.kind === "free-row" || item.kind === "free-column" ? "Eski sırasına araya eklenir; o arada eklenenler kayar, üzerine yazılmaz." : item.kind === "stock-move" ? "Aynı miktar ve tarihle geri eklenir; mevcut stok yeniden hesaplanır." : HISTORY_KINDS[item.kind] ? "Kaydın işlem geçmişine aynı haliyle geri döner." : "Aynı tutar ve tarihle geri eklenir; Kasa yeniden hesaplanır."),
       });
     }
-    items.sort((a, b) => (a.deletedAt < b.deletedAt ? 1 : -1));
-    return items.map(item => ({ ...item, kindLabel: KIND_LABELS[item.kind] || item.kind }));
+    return newestFirst(items);
   }
+  /** Ekrandaki satır. Belgenin dosyası (bütünüyle okunarak) yalnız gösterilen satırda denetlenir. */
+  const shown = ({ actorId, file, batch, seq, invoiceKind, payable, members, ...item }) => ({
+    ...item,
+    ...(members ? { members: members.map(shown) } : {}),
+    ...(file && documents?.hasFile && !documents.hasFile(file) ? { restorable: false, note: "Dosya artık yok." } : {}),
+    kindLabel: KIND_LABELS[item.kind] || item.kind,
+  });
 
-  router.get("/api/admin/trash", async ({ req, res }) => {
-    auth.requirePermission(req, "records.delete");
-    ok(res, list());
+  // Süzgeç ya da sayfa istenirse sayfa ({ rows, total, page, pages, size, people }); istenmezse bütün satırlar (düz dizi).
+  router.get("/api/admin/trash", async ({ req, res, url }) => {
+    const user = auth.requirePermission(req, "records.delete");
+    const get = name => text(url.searchParams.get(name));
+    if (!["q", "type", "from", "to", "user", "page"].some(name => url.searchParams.has(name))) return ok(res, collect(user).map(shown));
+    const day = name => (/^\d{4}-\d{2}-\d{2}$/.test(get(name)) && !Number.isNaN(Date.parse(get(name))) ? get(name) : "");
+    const data = trashPage(collect(user), { q: get("q"), type: get("type"), from: day("from"), to: day("to"), user: get("user"), tz: get("tz"), page: get("page") });
+    ok(res, { ...data, rows: data.rows.map(shown) });
   });
 
   router.post("/api/admin/trash/restore", async ({ req, res }) => {
@@ -237,7 +281,35 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
     const body = await readJson(req);
     // 2.5.0 Ç5-K (S20 = A, Z9 BAŞ MİMAR KARARI; lib/cash-opening.mjs): Silinenler'den geri gelen para satırı silinmeden önceki hâliyle döner — Kasa açılışından
     // önce tarihli olsa da (S12 yalnız YENİ harekette; Mutabakat Testi "Kasa Açılışından Önce Tarihli Hareket" uyarısı verir). Kapsam yalnız bu isteğin işlemleri.
-    return restoringCash(store, () => restoreItem(user, body, res), { expected: expectedOf(body) });
+    return restoringCash(store, () => restoreItem(user, body, data => ok(res, data)), { expected: expectedOf(body) });
+  });
+
+  // 2.5.8 (S-258-32 = A): "Hepsini Geri Yükle" — birlikte silinen belgeler silmenin TERSİ sırayla, her biri kendi işleminde. Dönebilen döner; dönemeyen Silinenler'de kalır, nedeni yanıttadır.
+  // Soru isteyen (stok, Kasa, banka eksiye; siparişte kalandan fazla) belge onaysız dönmez: ekran soruyu bir kez toplu sorar ve onayla yeniden gönderir, yalnız kalanlar denenir.
+  router.post("/api/admin/trash/restore-batch", async ({ req, res }) => {
+    const user = auth.requirePermission(req, "records.delete");
+    const body = await readJson(req);
+    const batch = text(body?.id).replace(/^batch:/, "");
+    const members = batch ? collect(user).filter(item => item.batch === batch).sort((a, b) => b.seq - a.seq) : [];
+    if (!members.length) throw new HttpError(404, "Birlikte silinen bu belgeler zaten geri yüklenmiş.");
+    const { orderForce, stockForce, cashForce, negativeOk } = body;
+    const results = [];
+    for (const item of members) {
+      const one = { id: item.id, title: item.title, detail: item.detail };
+      const request = { orderForce, stockForce, cashForce, negativeOk, id: item.id };
+      try {
+        const { message } = restoringCash(store, () => restoreItem(user, request, data => data), { expected: expectedOf(request) });
+        results.push({ ...one, ok: true, message });
+      } catch (error) {
+        const known = error instanceof HttpError;
+        if (!known) errorLog?.record(error, { user, method: "POST", route: "/api/admin/trash/restore-batch", entity: item.ref });
+        results.push({ ...one, ok: false, message: known ? error.message : "Beklenmeyen bir hata oldu; belge geri yüklenmedi.", code: known ? error.extra?.code || "" : "error", ...(known && error.extra?.accountId ? { accountId: error.extra.accountId } : {}) });
+      }
+      // Belgeler arasında öbür kullanıcıların isteklerine sıra verilir (her belge kendi işleminde tamamlanmıştır).
+      await new Promise(resolve => setImmediate(resolve));
+    }
+    const restored = results.filter(item => item.ok).length;
+    ok(res, { results, restored, failed: results.length - restored });
   });
 
   // Birleşik tur 8 (DK-B7 ORTA-1; BAŞ MİMAR KARARI 13.11 09:54): geri yüklenecek öğenin silinirkenki nakit satırı özeti (lib/cash-opening.mjs recordingHidden / lib/trash.mjs).
@@ -255,8 +327,20 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
     return null;
   }
 
+  // 2.5.8 (S-258-34 = A): kendi modülünün geri yüklediği öğeler.
+  const needs = (permission, label, restore) => (user, item, payload) => {
+    if (!canUser(user, permission)) throw new HttpError(403, `Geri yüklemek için “${label}” yetkisi gerekir.`, { code: "module-permission" });
+    return restore(user, item, payload);
+  };
+  const RESTORERS = {
+    "plan-item": needs("plans.manage", "Taksit Yönetimi", (...args) => plans.restoreItem(...args)),
+    "plan-group": needs("plans.manage", "Taksit Yönetimi", (...args) => plans.restoreGroup(...args)),
+    "invoice-offset": needs("invoices.manage", "Fatura Kesme ve İptal", (...args) => invoices.restoreOffset(...args)),
+    staff: (...args) => staff().restoreDeleted(...args),
+  };
+
   // Silinenler'den geri yükleme (yukarıdaki uç; eşzamanlı — gövde okunduktan sonra bekleme yok).
-  function restoreItem(user, body, res) {
+  function restoreItem(user, body, reply) {
     const [source, ...rest] = text(body.id).split(":");
     const ref = rest.join(":");
     if (!source || !ref) throw new HttpError(400, "Geri yüklenecek öğe seçilmedi.");
@@ -271,7 +355,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
       });
       profile?.invalidate();
       publish(user, { kind: "records", datasetKey: item.source_name, caseKey: item.case_key });
-      return ok(res, { restored: "row", message: "Kayıt eski yerinde yeniden görünüyor." });
+      return reply({ restored: "row", message: "Kayıt eski yerinde yeniden görünüyor." });
     }
 
     if (source === "column") {
@@ -280,7 +364,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
       const result = dataset.withKey(datasetKey, () => dataset.unhideColumn(user, { tab, column }));
       profile?.invalidate();
       publish(user, { kind: "records", datasetKey });
-      return ok(res, { restored: "column", message: `“${result.column}” sütunu geri geldi.` });
+      return reply({ restored: "column", message: `“${result.column}” sütunu geri geldi.` });
     }
 
     if (source === "tab") {
@@ -289,7 +373,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
       const result = dataset.withKey(datasetKey, () => dataset.unhideTab(user, original));
       profile?.invalidate();
       publish(user, { kind: "source", datasetKey });
-      return ok(res, { restored: "tab", message: `“${result.name}” sekmesi geri geldi.` });
+      return reply({ restored: "tab", message: `“${result.name}” sekmesi geri geldi.` });
     }
 
     if (source === "document") {
@@ -301,7 +385,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
         audit(user, "case.document.restored", item.id, { caseKey: item.case_key, name: item.name });
       });
       publish(user, { kind: "documents", caseKey: item.case_key });
-      return ok(res, { restored: "document", message: `“${item.name}” kaydın belgelerine geri döndü.` });
+      return reply({ restored: "document", message: `“${item.name}” kaydın belgelerine geri döndü.` });
     }
 
     if (source === "free-sheet") {
@@ -310,16 +394,17 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
       const result = dataset.withKey(sheet.dataset_key, () => free.restoreSheet(user, sheet.id));
       profile?.invalidate();
       publish(user, { kind: "records", datasetKey: sheet.dataset_key, free: sheet.id });
-      return ok(res, { restored: "free-sheet", message: result.renamed ? `Sayfa “${result.name}” adıyla geri geldi (eski adı başka bir sekmede kullanılıyor).` : `“${result.name}” sayfası geri geldi.` });
+      return reply({ restored: "free-sheet", message: result.renamed ? `Sayfa “${result.name}” adıyla geri geldi (eski adı başka bir sekmede kullanılıyor).` : `“${result.name}” sayfası geri geldi.` });
     }
 
     if (source === "plan") {
-      const plan = store.get("SELECT id, name FROM plans WHERE id = ? AND deleted_at IS NOT NULL", ref);
+      const plan = store.get("SELECT id, name, account_id AS accountId, deleted_at AS deletedAt FROM plans WHERE id = ? AND deleted_at IS NOT NULL", ref);
       if (!plan) throw new HttpError(404, "Bu taksit kartı zaten geri yüklenmiş.");
-      plans?.assertRestorable?.(plan.id, user);
+      plans?.assertRestorable?.(plan.id);
       // Eski veride (2.1.0 öncesi) kart banka bağlı tahsilatıyla silinmiş olabilir: geri gelince o satırlar hesaba döner (K2 kapıları).
       const bound = store.get("SELECT GROUP_CONCAT(DISTINCT fin_ref) AS refs, MIN(date) AS day FROM plan_entries WHERE plan_id = ? AND fin_ref <> '' AND opening = 0 AND cheque_id = ''", plan.id);
       const k7 = banking.restore(user, { refs: String(bound?.refs || "").split(","), date: bound?.day || "", force: banking.forced(body), permission: "plans.manage" });
+      let cards = [];
       const result = bank.post({
         user,
         module: "plans",
@@ -330,45 +415,63 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
           store.run(`UPDATE plans SET ${FREEZE_CLOSE}, deleted_at = NULL, deleted_by = NULL, updated_by = ?, updated_at = ? WHERE id = ?`, user.id, now(), plan.id);
           // Kartın carisi (v2.0.6) sonradan silindiyse o da geri gelir; kart sahipsiz kalmaz.
           store.run("UPDATE accounts SET deleted_at = NULL, deleted_by = NULL, updated_by = ?, updated_at = ? WHERE deleted_at IS NOT NULL AND id = (SELECT account_id FROM plans WHERE id = ?)", user.id, now(), plan.id);
+          // Önceki sürümle silinmiş kartın borcu (S-258-81 = A) açılışta yazılmamıştır.
+          plans?.nameCoverDebts?.(plan.accountId);
+          // S-258-12 = A: kart hiç silinmemiş gibi döner — silinmişken yazılmış iadeler kartı, yazıldıkları andaki deftere göre keser.
+          cards = returnRecut?.recutLater(user, { accountId: plan.accountId, since: plan.deletedAt, note: "Kart geri yüklendi", away: plan.deletedAt }).cards || [];
+          plans?.assertRestoredFits?.(plan.id, user);
           audit(user, "plan.restored", plan.id, { name: plan.name });
         },
         guard: k7.guard,
       });
       k7.prime(result);
-      publish(user, { kind: "plans", planId: plan.id });
+      for (const planId of new Set([plan.id, ...cards])) publish(user, { kind: "plans", planId });
       publish(user, { kind: "cash" });
-      return ok(res, { restored: "plan", message: `“${plan.name}” taksit kartı geri geldi.` });
+      return reply({ restored: "plan", message: `“${plan.name}” taksit kartı geri geldi.` });
     }
 
     if (source === "account") {
       if (!accounts?.restoreDeleted) throw new HttpError(400, "Bilinmeyen öğe.");
-      return ok(res, { restored: "account", message: accounts.restoreDeleted(user, ref) });
+      return reply({ restored: "account", message: accounts.restoreDeleted(user, ref) });
     }
     if (source === "stock") {
       if (!stock?.restoreDeleted) throw new HttpError(400, "Bilinmeyen öğe.");
-      return ok(res, { restored: "stock", message: stock.restoreDeleted(user, ref) });
+      return reply({ restored: "stock", message: stock.restoreDeleted(user, ref) });
     }
     if (source === "cheque") {
       if (!cheques?.restoreDeleted) throw new HttpError(400, "Bilinmeyen öğe.");
-      return ok(res, { restored: "cheque", message: cheques.restoreDeleted(user, ref) });
+      return reply({ restored: "cheque", message: cheques.restoreDeleted(user, ref) });
     }
 
     if (source === "offer" || source === "order") {
       if (!offers?.restoreDeleted) throw new HttpError(400, "Bilinmeyen öğe.");
-      return ok(res, { restored: source, message: offers.restoreDeleted(user, source, ref) });
+      return reply({ restored: source, message: offers.restoreDeleted(user, source, ref) });
+    }
+
+    if (source === "bank-account" || source === "pos") {
+      const service = source === "pos" ? banks()?.pos : banks();
+      if (!service?.restoreDeleted) throw new HttpError(400, "Bilinmeyen öğe.");
+      // Silmeyle simetrik yetki (routes/bank.mjs, routes/bank-pos.mjs).
+      const [permission, label] = source === "pos" ? ["bank.pos", "POS Tanımlama"] : ["bank.accounts", "Banka Hesabı Tanımlama ve Açılış"];
+      if (!canUser(user, permission)) throw new HttpError(403, `Geri yüklemek için “${label}” yetkisi gerekir.`, { code: "module-permission" });
+      const text_ = service.restoreDeleted(user, ref);
+      publish(user, { kind: "bank" });
+      return reply({ restored: source, message: text_ });
     }
 
     if (source !== "trash") throw new HttpError(400, "Bilinmeyen öğe.");
     const item = trash.get(ref);
-    if (!item) throw new HttpError(404, "Bu öğe zaten geri yüklenmiş.");
+    // Yetkisi olmayana personel kartının varlığı da söylenmez; süresi dolan kart yoktur.
+    if (!item || (item.kind === "staff" && (!seesStaff(user) || trash.staffExpired(item)))) throw new HttpError(404, "Bu öğe zaten geri yüklenmiş.");
     const payload = JSON.parse(item.payload_json || "{}");
     // 2.3.0 İz 1: şüpheli alacak kaydı / karşılığı / Değersiz Alacak satırı (routes/doubtful.mjs restoreDeleted; bank.post op 'restore').
     if (DOUBTFUL_KINDS.has(item.kind)) {
       if (!doubtful?.()?.restoreDeleted) throw new HttpError(400, "Bilinmeyen öğe.");
       const text_ = doubtful().restoreDeleted(user, item, payload);
       publish(user, { kind: "accounts", accountId: payload.accountId });
-      return ok(res, { restored: item.kind, message: text_ });
+      return reply({ restored: item.kind, message: text_ });
     }
+    if (RESTORERS[item.kind]) return reply({ restored: item.kind, message: RESTORERS[item.kind](user, item, payload) });
     let message = "";
     // v2.0.26 (A7): para hareketi kapanmış dönemdeyse geri yüklenmez (silmedeki kuralın aynısı; önceden kapıda nedensiz 409).
     // Tutar kuruşa yuvarlanır, ödeme yolu katı okunur (B7: tanınmayan yol 400; sessizce nakit sayılmaz).
@@ -488,7 +591,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
       message = "Kasa hareketi geri eklendi.";
     } else if (item.kind === "plan-entry") {
       if (!["in", "out"].includes(payload.kind)) throw new HttpError(409, "Hareketin bilgisi eksik; geri yüklenemez.");
-      const plan = store.get("SELECT id, deleted_at AS deletedAt FROM plans WHERE id = ?", payload.planId);
+      const plan = store.get("SELECT id, account_id AS accountId, deleted_at AS deletedAt FROM plans WHERE id = ?", payload.planId);
       if (!plan) throw new HttpError(409, "Hareketin taksit kartı artık yok; geri yüklenemez.");
       if (plan.deletedAt) throw new HttpError(409, `“${payload.planName}” kartı silinmiş. Önce kartı geri yükleyin.`);
       restoreDate(payload.date, "Bu taksit hareketi");
@@ -497,6 +600,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
       const planRef = payload.opening ? "" : bank.keepRef(payload.finRef, { method, date: payload.date }).ref;
       const k7 = banking.restore(user, { refs: [planRef], date: payload.date, force: banking.forced(body), permission: "plans.collect" });
       const itemId = payload.itemId && store.get("SELECT 1 AS found FROM plan_items WHERE id = ?", payload.itemId) ? payload.itemId : null;
+      let cards = [];
       const result = bank.post({
         user,
         module: "plan",
@@ -506,7 +610,12 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
         // K8 (2.3.0, plan §3.10/3 restore): geri gelen tahsilat için kartın kalanı işlemin içinde yeniden okunur (plan-paid / plan-overpay /
         // installment-paid); "Fazlasını Avans Yaz" (overpay:true) yalnız plans.manage. Açılış (devir) satırı ve iade kural dışı.
         prepare: () => {
-          if (payload.kind === "in" && !payload.opening && !store.get("SELECT 1 AS found FROM plan_entries WHERE id = ?", item.ref)) plans?.assertRoom?.(user, plan.id, money(payload.amount), { itemId, overpay: body.overpay === true, op: "restore" });
+          if (payload.kind !== "in" || payload.opening || store.get("SELECT 1 AS found FROM plan_entries WHERE id = ?", item.ref)) return;
+          const room = () => plans?.assertRoom?.(user, plan.id, money(payload.amount), { itemId, overpay: body.overpay === true, op: "restore" });
+          // S-258-100 = A: tahsilattan sonra yazılmış iade kartı onsuz kesti; sığıp sığmadığına o iadeler yokken bakılır (sonra yeniden paylaştırılır). İadeden sonra karttan yeniden para
+          // alındıysa bugünkü karta bakılır: o para, iadenin bıraktığı kalana alınmıştır.
+          const paidSince = at => Boolean(store.get("SELECT 1 AS found FROM plan_entries WHERE plan_id = ? AND kind = 'in' AND created_at > ? LIMIT 1", plan.id, at));
+          if (!returnRecut?.withoutLater(user, { accountId: plan.accountId, since: payload.createdAt, past: true, unless: paidSince }, room)) room();
         },
         write: () => {
           k7.capture();
@@ -522,11 +631,12 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
           trash.markRestored(item.id, user);
           // v2.0.24: faturanın kendi kartıysa kartın kalanı faturanın açığına eşitlenir.
           plans?.syncInvoiceCard?.(user, plan.id);
+          cards = returnRecut?.settleAfter(user, plan.accountId, payload.createdAt, "Taksit tahsilatı geri yüklendi") || [];
           audit(user, "plan.entry.restored", item.ref, { planId: plan.id, kind: payload.kind, amount: payload.amount, date: payload.date });
         },
       });
       k7.prime(result);
-      publish(user, { kind: "plans", planId: plan.id });
+      for (const planId of new Set([plan.id, ...cards])) publish(user, { kind: "plans", planId });
       publish(user, { kind: "cash" });
       message = "Taksit hareketi geri eklendi; kart ve Kasa yeniden hesaplandı.";
     } else if (item.kind === "account-entry" && accounts?.restoreEntry) {
@@ -534,8 +644,8 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
     } else if (item.kind === "stock-move" && stock?.restoreMove) {
       message = stock.restoreMove(user, item, payload, { force: banking.forced(body), banking });
     } else if (item.kind === "invoice" && invoices?.restoreDeleted) {
-      // v2.0.17: silinen fatura satırlarıyla geri gelir; kaydedilmiş belge "İptal Edildi" olarak (etkisiz) döner.
-      message = invoices.restoreDeleted(user, item, payload);
+      // 2.5.8 (S-258-31 = A): silinen kaydedilmiş fatura bütün etkileriyle döner; etkileri saklanmamış eski silme ve iptal edilmişken silinen belge "İptal Edildi" döner.
+      message = invoices.restoreDeleted(user, item, payload, { orderOk: body.orderForce === true, stockOk: body.stockForce === true, cashOk: body.cashForce === true, negativeOk: banking.forced(body) });
     } else if (item.kind === "free-row" || item.kind === "free-column") {
       const sheet = store.get("SELECT deleted_at FROM free_sheets WHERE id = ?", payload.sheetId);
       if (!sheet) throw new HttpError(409, "Satırın sayfası artık yok; geri yüklenemez.");
@@ -566,6 +676,6 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
       message = `${spec.label} kaydın işlem geçmişine geri eklendi.`;
     } else throw new HttpError(400, "Bu öğe geri yüklenemez.");
     if (dropped) message = `${message} ${bank.droppedText(dropped)}`;
-    return ok(res, { restored: item.kind, message });
+    return reply({ restored: item.kind, message });
   }
 }

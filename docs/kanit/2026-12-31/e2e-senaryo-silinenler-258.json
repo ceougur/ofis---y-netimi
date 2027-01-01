@@ -1,0 +1,32 @@
+{
+  "ad": "e2e-senaryo-silinenler-258",
+  "komut": "npm run test:senaryo-silinenler-258",
+  "commit": "4982bbeb21b15dd0b740e3bb6fc7231b7e7adf47",
+  "dal": "ajan-258-kurtarma",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v5796 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-31T10:47:52.927Z",
+  "sure_sn": 28.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 105,
+    "gecen": 105,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-31/e2e-senaryo-silinenler-258.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aad8dbd1d9295ef14",
+  "ham_cikti_sha256": "8151af7d339376418db65101122fcc82b37ce636da6b1e44b57be3d990962594",
+  "ham_cikti_bayt": 4762
+}

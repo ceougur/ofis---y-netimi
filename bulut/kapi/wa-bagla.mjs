@@ -21,6 +21,9 @@
 //   Sır tek kullanımlık: oturum "bekliyor"dan çıkınca (kod / iptal) aynı sırla ikinci gönderim 409; kapıcı yalnız özeti saklar, sabit süreli karşılaştırır.
 //   Süresi geçen oturum her erişimde silinir; zamanlanmış tur da (temizlik.mjs) siler.
 //   Sayfa çerçeveye alınamaz (CSP frame-ancestors 'none' + X-Frame-Options DENY) ve Cross-Origin-Opener-Policy KOYMAZ (pencereyi açanla bağ gerekli).
+//   5. YENİLEME (2.5.8; docs/devir/2.5.6-IS-LISTESI.md "İLK İŞ" SONUÇ): program → POST /v1/ofis/<ofis>/wa/yenile (imzalı, geçerli lisans; gövdede programın geçici açık
+//      anahtarı ve eldeki belirteç — yalnız HTTPS içinde). Kapıcı Meta'da değiştirir (fb_exchange_token), yenisini denetler (debug_token: geçerli, bu uygulamanın, iki
+//      WhatsApp izni de var) ve aynı şifreyle AYNI yanıtta döner. Kovaya, günlüğe hiçbir şey yazılmaz; eski belirteç Meta'da kendi gününe dek geçerli kalır.
 // env: WA_UYGULAMA_KIMLIGI (Meta App ID — gizli değil), WA_KURULUM_KIMLIGI (Embedded Signup yapılandırma kimliği, config_id — gizli değil), WA_UYGULAMA_SIRRI
 // (gizli; W9 kanca imzasıyla aynı App Secret), isteğe bağlı WA_GRAPH_URL (yalnız test), WA_KURULUM_EKLERI (JSON; FB.login extras — D0).
 import { KAPI_KURALLARI as K, OFIS_KIMLIGI, acikAnahtar, b64url, ecdsaDogrula, esitMi, mesaj, sha256Hex, waBaglam, waSifrele } from "../../server/lib/kapi-protokol.mjs";
@@ -34,6 +37,10 @@ const GRAPH_VARSAYILAN = "https://graph.facebook.com";
 export const WA_ONAY_ILETISI = "Bu bağlantı DestekOfis'in Meta onayından sonra çalışır; şimdilik Elle Bağla.";
 export const WA_YALNIZ_PROGRAM = "Bu bağlantı yalnız DestekOfis programından açılır. Bağlantıyı size başkası gönderdiyse pencereyi kapatın.";
 export const WA_OTURUM_YOLU = /^\/v1\/ofis\/([^/]+)\/wa\/oturum(?:\/([A-Za-z0-9_-]{43})\/al)?$/;
+export const WA_YENILE_YOLU = /^\/v1\/ofis\/([^/]+)\/wa\/yenile$/;
+// Yenilenen belirtecin taşıması gereken izinler (biri eksikse program ileti gönderemez ya da şablonları okuyamaz → eskisi kalır).
+export const WA_IZINLERI = Object.freeze(["whatsapp_business_management", "whatsapp_business_messaging"]);
+const BELIRTEC = /^[\x21-\x7e]{1,4096}$/;
 const OTURUM = /^[A-Za-z0-9_-]{43}$/;
 const SIR = /^[A-Za-z0-9_-]{43}$/; // 32 rastgele bayt, base64url
 const SIR_OZETI = /^[0-9a-f]{64}$/; // SHA-256 (onaltılık) — kapıcı sırrın kendisini görmez, yalnız özetini saklar
@@ -57,6 +64,8 @@ const HATA = Object.freeze({
   "kapi-wa-sure": [410, "Bağlama oturumunun süresi doldu (10 dakika); programda WhatsApp'ı Bağla'yı yeniden açın."],
   "kapi-wa-kullanildi": [409, "Bu bağlama oturumu zaten kullanıldı; programda WhatsApp'ı Bağla'yı yeniden açın."],
   "kapi-wa-meta": [502, `Meta bağlantıyı tamamlamadı. ${WA_ONAY_ILETISI}`],
+  "kapi-wa-yenile": [502, "Meta bağlantıyı yenilemedi."],
+  "kapi-wa-meta-ag": [502, "Meta'ya ulaşılamadı."],
   "kapi-wa-koken": [403, "İstek bağlama sayfasından gelmedi."],
   "kapi-wa-sir": [403, WA_YALNIZ_PROGRAM],
   "kapi-hiz": [429, "Çok sık istek; biraz sonra yeniden deneyin."],
@@ -85,6 +94,8 @@ const temizIleti = (deger, gizliler = []) => {
   for (const g of gizliler) if (g && g.length >= 6) s = s.split(g).join("[gizli]");
   return s.slice(0, 200);
 };
+// Meta'nın verdiği süre (sn): yalnız pozitif tam sayı aktarılır; program gerisini kendi kuralıyla tamamlar (server/lib/whatsapp/connection.mjs metaExpiryOf).
+const sureSnOf = deger => (Number.isSafeInteger(Number(deger)) && Number(deger) > 0 ? Number(deger) : null);
 
 // Bağlama sayfasının iletileri (wa-ayar JSON bloğuyla sayfaya; betikte metin yok).
 const SAYFA_ILETILERI = Object.freeze({
@@ -211,6 +222,13 @@ export function createWaBagla({ now, lisansGorunumu, gunceliIste, hizDenetle, wa
     return { meta, govde };
   }
 
+  // WhatsApp bağlama / yenileme yazma işidir: yalnız geçerli lisans (hoşgörü değil).
+  async function gecerliLisans(env, meta) {
+    const gorunum = await lisansGorunumu(env, meta);
+    if (gorunum.durum === "dogrulanamadi") at("kapi-lisans-dogrulanamadi");
+    if (gorunum.durum !== "gecerli") at("kapi-lisans");
+  }
+
   // 1. Oturum aç (program). Gövdede programın geçici açık anahtarı, tek kullanımlık sırrın ÖZETİ (sır kapıcıya gelmez) ve firma adı.
   async function oturumAc(request, env, ofis, yol) {
     const { meta, govde } = await ofisIstegi(request, env, ofis, yol);
@@ -218,10 +236,7 @@ export function createWaBagla({ now, lisansGorunumu, gunceliIste, hizDenetle, wa
     if (!anahtar) at("kapi-istek");
     const sirOzeti = String(govde.sirOzeti || "");
     if (!SIR_OZETI.test(sirOzeti)) at("kapi-istek");
-    // WhatsApp bağlama yazma işidir: yalnız geçerli lisans (hoşgörü değil).
-    const gorunum = await lisansGorunumu(env, meta);
-    if (gorunum.durum === "dogrulanamadi") at("kapi-lisans-dogrulanamadi");
-    if (gorunum.durum !== "gecerli") at("kapi-lisans");
+    await gecerliLisans(env, meta);
     if (!ayarli(env)) at("kapi-wa-ayar");
     await hizDenetle(env, "wa-oturum", ofis, 10);
     await waOturumTemizle(env, now(), 20).catch(() => 0);
@@ -246,7 +261,7 @@ export function createWaBagla({ now, lisansGorunumu, gunceliIste, hizDenetle, wa
     if (o.durum === "hata") return json(200, { ok: true, data: { durum: "hata", ileti: o.ileti || WA_ONAY_ILETISI, ...(o.metaIleti ? { metaIleti: o.metaIleti } : {}) } });
     // appId: belirtecin ait olduğu Meta uygulaması (DestekOfis'in, WA_UYGULAMA_KIMLIGI — gizli değil). Program ekstre şablonunun örnek PDF'ini Meta'ya bununla
     // yükler (Resumable Upload /<App ID>/uploads); vermezsek "WhatsApp'ı Bağla" ile bağlanan şirkette Ekstre şablonu hiç açılamaz.
-    return json(200, { ok: true, data: { durum: "hazir", sifreli: o.sifreli, wabaId: o.wabaId, phoneNumberId: o.phoneNumberId, olay: o.olay, ...(META_KIMLIK.test(String(o.appId || "")) ? { appId: o.appId } : {}) } });
+    return json(200, { ok: true, data: { durum: "hazir", sifreli: o.sifreli, wabaId: o.wabaId, phoneNumberId: o.phoneNumberId, olay: o.olay, ...(META_KIMLIK.test(String(o.appId || "")) ? { appId: o.appId } : {}), ...(sureSnOf(o.sureSn) ? { expires_in: sureSnOf(o.sureSn) } : {}) } });
   }
 
   // 2. Bağlama sayfası (kapi.<alan>/wa/bagla). Oturum kimliği adresin # kısmında (sunucu günlüğüne, Referer'a düşmez); SIR adreste YOK (postMessage ile
@@ -383,8 +398,52 @@ export function createWaBagla({ now, lisansGorunumu, gunceliIste, hizDenetle, wa
       phoneNumberId = bulunan.phoneNumberId;
     }
     const sifreli = await waSifrele(o.anahtar, veri.access_token, waBaglam(o.ofis, id));
-    await env.OZET.put(oturumAnahtari(id), JSON.stringify({ ...o, durum: "hazir", sifreli, wabaId, phoneNumberId, olay, appId: String(env.WA_UYGULAMA_KIMLIGI) }), JSON_TURU);
+    await env.OZET.put(oturumAnahtari(id), JSON.stringify({ ...o, durum: "hazir", sifreli, wabaId, phoneNumberId, olay, appId: String(env.WA_UYGULAMA_KIMLIGI), ...(sureSnOf(veri.expires_in) ? { sureSn: sureSnOf(veri.expires_in) } : {}) }), JSON_TURU);
     return json(200, { ok: true, data: { durum: "hazir" } });
+  }
+
+  // 5. Belirteci yenile (program; imzalı). Eski belirteç, yenisi ve App Secret yanıta / kovaya / günlüğe düz girmez; Meta'nın hata metni temizlenip aktarılır.
+  async function yenile(request, env, ofis, yol) {
+    const { meta, govde } = await ofisIstegi(request, env, ofis, yol);
+    const anahtar = acikAnahtar(govde.anahtar);
+    const eski = typeof govde.belirtec === "string" ? govde.belirtec : "";
+    if (!anahtar || !BELIRTEC.test(eski)) at("kapi-istek");
+    await gecerliLisans(env, meta);
+    if (!ayarli(env)) at("kapi-wa-ayar");
+    await hizDenetle(env, "wa-yenile", ofis, 10);
+    const appId = String(env.WA_UYGULAMA_KIMLIGI);
+    const sir = String(env.WA_UYGULAMA_SIRRI);
+    const taban = String(env.WA_GRAPH_URL || GRAPH_VARSAYILAN).replace(/\/+$/, "");
+    const gizliler = [sir, eski];
+    const red = ileti => at("kapi-wa-yenile", { metaIleti: temizIleti(ileti, gizliler) });
+    const sor = async (yolu, params) => {
+      const u = new URL(`${taban}/${WA_BAGLA_D0.graphSurum}/${yolu}`);
+      for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
+      let yanit;
+      let veri = null;
+      try {
+        yanit = await waFetch(u.toString(), { method: "GET", headers: { accept: "application/json" }, redirect: "manual", signal: AbortSignal.timeout(10_000) });
+        veri = await yanit.json().catch(() => null);
+      } catch {
+        at("kapi-wa-meta-ag");
+      }
+      // Meta'nın kendi arızası (5xx) ret değildir: program ertesi gün yeniden dener, ekranda "ulaşılamadı" yazar.
+      if (yanit.status >= 500) at("kapi-wa-meta-ag");
+      if (!yanit.ok || !veri || veri.error) red(veri?.error?.message || `HTTP ${yanit.status}`);
+      return veri;
+    };
+    const yeni = await sor("oauth/access_token", { grant_type: "fb_exchange_token", client_id: appId, client_secret: sir, set_token_expires_in_60_days: "true", fb_exchange_token: eski });
+    if (typeof yeni.access_token !== "string" || !BELIRTEC.test(yeni.access_token)) red("Yanıtta belirteç yok.");
+    gizliler.push(yeni.access_token);
+    const bilgi = (await sor("debug_token", { input_token: yeni.access_token, access_token: `${appId}|${sir}` })).data || {};
+    if (bilgi.is_valid !== true) red(bilgi.error?.message || "Yeni belirteç geçerli değil.");
+    if (bilgi.app_id !== undefined && String(bilgi.app_id) !== appId) red("Yeni belirteç başka uygulamanın.");
+    const izinler = new Set([...(Array.isArray(bilgi.scopes) ? bilgi.scopes : []), ...(Array.isArray(bilgi.granular_scopes) ? bilgi.granular_scopes.map(x => x?.scope) : [])]);
+    const eksik = WA_IZINLERI.filter(izin => !izinler.has(izin));
+    if (eksik.length) red(`Yeni belirtecin izni eksik: ${eksik.join(", ")}.`);
+    // Süre değişim yanıtından; yoksa denetimdeki bitiş anından (expires_at, Unix sn).
+    const sure = sureSnOf(yeni.expires_in) ?? sureSnOf(Math.floor(Number(bilgi.expires_at) - now() / 1000));
+    return json(200, { ok: true, data: { sifreli: await waSifrele(anahtar, yeni.access_token, waBaglam(ofis, "yenile")), ...(sure ? { expires_in: sure } : {}) } });
   }
 
   /** kapi.mjs fetchHandler'ından. Dönüş Response ya da null (bu modülün yolu değil). */
@@ -395,6 +454,11 @@ export function createWaBagla({ now, lisansGorunumu, gunceliIste, hizDenetle, wa
         if (request.method !== "POST") at("kapi-istek");
         const [, ofis, id] = oturumYolu;
         return id ? await oturumAl(request, env, ofis, id, url.pathname) : await oturumAc(request, env, ofis, url.pathname);
+      }
+      const yenileYolu = WA_YENILE_YOLU.exec(url.pathname);
+      if (yenileYolu) {
+        if (request.method !== "POST") at("kapi-istek");
+        return await yenile(request, env, yenileYolu[1], url.pathname);
       }
       if (!kapiHost) return null;
       if (url.pathname === "/wa/bagla" && (request.method === "GET" || request.method === "HEAD")) return sayfa(env);

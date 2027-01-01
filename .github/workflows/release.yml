@@ -20,16 +20,16 @@ jobs:
     name: Testler (Birim)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           # Etiketler: eski sürümlerin GERÇEK koduyla veri üreten testler (npm test'teki göç testleri, senaryo-banka-210-temel adım 10 v2.0.23).
           fetch-depth: 0
           fetch-tags: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version: "1.24"
       - name: Etiket ile package.json sürümü aynı mı?
@@ -45,16 +45,16 @@ jobs:
     name: Testler (Ekran)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           # Etiketler: eski sürümlerin GERÇEK koduyla veri üreten testler (npm test'teki göç testleri, senaryo-banka-210-temel adım 10 v2.0.23).
           fetch-depth: 0
           fetch-tags: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version: "1.24"
       - name: Etiket ile package.json sürümü aynı mı?
@@ -109,6 +109,7 @@ jobs:
       - run: npm run test:senaryo-mobil-yazma-247
       - run: npm run test:senaryo-mobil-tunel-247
       - run: npm run test:senaryo-mobil-iphone-248
+      - run: npm run test:senaryo-mobil-liste-258
       - run: npm run test:senaryo-defter-turu-250
       - run: npm run test:senaryo-duzeltme-kilidi-250
       - run: npm run test:senaryo-duzeltme-kilidi-tur3-250
@@ -146,6 +147,13 @@ jobs:
       - run: npm run test:yazma-tarama-256
       - run: npm run test:senaryo-gecmis-257
       - run: npm run test:senaryo-teklif-258
+      - run: npm run test:senaryo-siparis-fatura-258
+      - run: npm run test:senaryo-form-258
+      - run: npm run test:senaryo-kucuk-258
+      - run: npm run test:senaryo-silinenler-258
+      - run: npm run test:senaryo-fiyat-sorusu-258
+      - run: npm run test:senaryo-devir-fatura-258
+      - run: npm run test:senaryo-toplu-200-258
       - run: npm run test:senaryo-ana-ekran-256
       - run: npm run test:senaryo-kutular-256
       - run: npm run test:senaryo-kilit-kural-farki-251
@@ -187,6 +195,7 @@ jobs:
       - run: npm run test:senaryo-fatura-iptal-255
       - run: npm run test:senaryo-degersiz-kdv-payi-255
       - run: npm run test:senaryo-kart-kalan-255
+      - run: npm run test:senaryo-kart-258
       - run: npm run test:senaryo-mutabakat-yazisi-255
       - run: npm run test:senaryo-dokunmadan-fatura
       - run: npm run test:senaryo-dokunmadan-para
@@ -252,11 +261,11 @@ jobs:
     needs: windows
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: destekofis-kurulum
           path: dist

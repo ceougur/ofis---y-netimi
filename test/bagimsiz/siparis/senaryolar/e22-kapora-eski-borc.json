@@ -1,0 +1,15 @@
+{"ad": "e22-kapora-eski-borc",
+ "aciklama": "Kullanıcının 3. ve 4. örneği: vadesi geçmiş eski borç kaporayı önce alır",
+ "kural": ["K7.2", "K7.6"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-09-01", "cari": "M1"},
+  {"olay": "siparis_yaz", "bugun": "2026-09-01", "ad": "S1", "cari": "M1", "tarih": "2026-09-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "250", "birimFiyat": "120"}]},
+  {"olay": "cari_ac", "bugun": "2026-09-01", "cari": "M2"},
+  {"olay": "siparis_yaz", "bugun": "2026-09-01", "ad": "S2", "cari": "M2", "tarih": "2026-09-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "250", "birimFiyat": "120"}]},
+  {"olay": "borc", "bugun": "2026-09-01", "ad": "B1", "cari": "M1", "tarih": "2026-09-01", "tutar": "3000.00"},
+  {"olay": "borc", "bugun": "2026-09-01", "ad": "B2", "cari": "M2", "tarih": "2026-09-01", "tutar": "6000.00"},
+  {"olay": "tahsilat", "bugun": "2026-10-01", "ad": "P1", "cari": "M1", "tarih": "2026-10-01", "tutar": "5000.00", "bekle": {"borc": {"B1": "0"}, "avans": {"M1": "2000"}}},
+  {"olay": "tahsilat", "bugun": "2026-10-01", "ad": "P2", "cari": "M2", "tarih": "2026-10-01", "tutar": "5000.00", "bekle": {"borc": {"B2": "1000"}, "avans": {"M2": "0"}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-05", "ad": "F1", "siparis": "S1", "tarih": "2026-10-05", "satirlar": [{"satir": "1", "miktar": "250"}], "toplam": "30000.00", "taksit": {"adet": 5, "ilkVade": "2026-11-10", "aralik": 1}, "bekle": {"fatura": {"F1": {"dusenAvans": "2000", "taksitlenecek": "28000", "tutarlar": ["5600", "5600", "5600", "5600", "5600"], "kalanlar": ["5600", "5600", "5600", "5600", "5600"]}}, "cari": {"M1": "28000"}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-05", "ad": "F2", "siparis": "S2", "tarih": "2026-10-05", "satirlar": [{"satir": "1", "miktar": "250"}], "toplam": "30000.00", "taksit": {"adet": 5, "ilkVade": "2026-11-10", "aralik": 1}, "bekle": {"fatura": {"F2": {"dusenAvans": "0", "taksitlenecek": "30000", "tutarlar": ["6000", "6000", "6000", "6000", "6000"], "kalanlar": ["6000", "6000", "6000", "6000", "6000"]}}, "cari": {"M2": "31000"}, "borc": {"B2": "1000"}}}
+ ]}

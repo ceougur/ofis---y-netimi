@@ -112,7 +112,7 @@ describe("E6: silinen kâğıt / fiş belgenin numarası kullanılmış sayılı
     assert.match(back.data.message, new RegExp(`${fis(1)} geri geldi`));
     assert.doesNotMatch(back.data.message, /sıra numarası düştü/);
     const row = ctx.store.get("SELECT number, seq, status FROM invoices WHERE id = ?", a.id);
-    assert.deepEqual({ ...row }, { number: fis(1), seq: 1, status: "cancelled" }, "kendi numarası ve sırasıyla, etkisiz");
+    assert.deepEqual({ ...row }, { number: fis(1), seq: 1, status: "issued" }, "kendi numarası, sırası ve (2.5.8, S-258-31 = A: beklenti bilerek değişti) etkileriyle");
     for (const n of [1, 2]) assert.equal(ctx.holders(fis(n)).length, 1, `${fis(n)}: ${JSON.stringify(ctx.holders(fis(n)))}`);
     assert.equal(await ctx.nextPaper(), fis(3), "geri yükleme sıradaki numarayı değiştirmez");
   });

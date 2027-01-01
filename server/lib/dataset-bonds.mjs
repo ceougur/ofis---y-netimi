@@ -26,7 +26,8 @@ const isPrint = key => String(key).startsWith("satir:"); // içerik özeti anaht
 // Sekmenin kişi kolonu (ad; "Adı" + "Soyadı" ayrıysa ikisi), telefonu, kimlik numarası ve tutar/tarih kolonları — programın kolon analiziyle.
 const PERSON_HEADER = /^(ad soyad|adi soyadi|ad soyadi|isim soyisim|isim|ad|adi|unvan|unvani|musteri|musteri adi|borclu|borclu adi|kisi|uye|uye adi|ogrenci|hasta|kiraci|cari|cari adi|firma|firma adi|alici|name|customer)$/;
 const IDENTITY_HEADER = /\b(tc|t c|tckn|tc no|tc kimlik|kimlik no|vkn|vergi no|vergi numarasi|vergi kimlik)\b/;
-function layoutOf(rows) {
+/** Örnek satırlardan: kişi kolonu (person / parts), kişi ya da kurum yazan bütün kolonlar (people), telefon, kimlik, tutar ve tarih kolonları. */
+export function layoutOf(rows) {
   const sample = rows.slice(0, 2000);
   const columns = columnOrder(sample).filter(column => column !== "Kayıt Adı"); // 2.5.4: kullanıcının yazdığı kayıt adı kişi değildir (dataset.mjs NAME_COLUMN)
   let analyses = [];
@@ -40,15 +41,19 @@ function layoutOf(rows) {
   const tax = analyses.filter(item => item.role === "tckn" || item.role === "vkn" || (IDENTITY_HEADER.test(foldText(item.column)) && item.role !== "phone")).map(item => item.column);
   const money = analyses.filter(item => item.role === "money").map(item => item.column);
   const dates = analyses.filter(item => item.role === "date").map(item => item.column);
-  return { person, parts: primary.personParts || null, phone: primary.phone || null, tax, money, dates };
+  const people = [...new Set([...analyses.filter(item => item.role === "person" || item.role === "org").map(item => item.column), ...(primary.personParts || []), person].filter(Boolean))];
+  return { person, parts: primary.personParts || null, people, phone: primary.phone || null, tax, money, dates };
 }
 const digits = value => String(value ?? "").replace(/\D+/g, "");
 const clean = value => foldText(value).replace(/\s+/g, " ").trim();
+/** Satırın kişi kolonundaki ad, yazıldığı gibi ("" = yok; toplam satırı kişi değildir). */
+export function personText(values, layout) {
+  const columns = layout.parts || (layout.person ? [layout.person] : []);
+  const name = columns.map(column => String(values?.[column] ?? "").trim()).filter(Boolean).join(" ");
+  return isTotalLabel(name) ? "" : name;
+}
 export function signatureOf(values, layout) {
-  let name = "";
-  if (layout.parts) name = layout.parts.map(column => String(values?.[column] ?? "").trim()).filter(Boolean).join(" ");
-  else if (layout.person) name = String(values?.[layout.person] ?? "");
-  name = isTotalLabel(name) ? "" : clean(name);
+  const name = clean(personText(values, layout));
   let tax = "";
   for (const column of layout.tax) {
     const value = digits(values?.[column]);
@@ -60,6 +65,8 @@ export function signatureOf(values, layout) {
   const phoneDigits = layout.phone ? digits(values?.[layout.phone]) : "";
   return { name, tax, phone: phoneDigits.length >= 10 ? phoneDigits.slice(-10) : "" };
 }
+/** Kayıtların kişi değerleri; kolonlar verilen örnek satırlardan çözülür. */
+export const personsOf = (list, rows) => { const layout = layoutOf(rows); return list.map(values => signatureOf(values, layout)); };
 const projectionOf = (values, cols) => JSON.stringify(cols.map(column => String(values?.[column] ?? "").trim()));
 /** İki satır aynı kişi mi: adları (ya da geçerli kimlik numaraları) ikisinde de var ve aynı; ikisinde de bulunan telefon/kimlik çelişmiyor. */
 export function samePerson(a, b) {

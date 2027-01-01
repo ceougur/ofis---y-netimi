@@ -1,0 +1,18 @@
+{"ad": "e11-iptal-silme-geri-yukleme",
+ "aciklama": "İptal ve silme kalana döner; geri yükleme yeniden düşer, aşarsa sorulur; tam sınırda sorulmaz; iptal ikinci kez olmaz",
+ "kural": ["K3.4", "K3.11"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S1", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}]},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "60"}], "toplam": "7200.00"},
+  {"olay": "fatura_iptal", "bugun": "2026-10-02", "fatura": "F1", "bekle": {"siparis": {"S1": {"durum": "Açık", "1": ["100", "0", "0", "100"]}}, "cari": {"M1": "0"}}},
+  {"olay": "fatura_iptal", "bugun": "2026-10-02", "fatura": "F1", "bekle": {"sonuc": "red", "neden": "zaten_iptal"}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-03", "ad": "F2", "siparis": "S1", "tarih": "2026-10-03", "satirlar": [{"satir": "1", "miktar": "100"}], "toplam": "12000.00"},
+  {"olay": "fatura_sil", "bugun": "2026-10-04", "fatura": "F2", "bekle": {"siparis": {"S1": {"durum": "Açık", "1": ["100", "0", "0", "100"]}}, "cari": {"M1": "0"}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-05", "ad": "F3", "siparis": "S1", "tarih": "2026-10-05", "satirlar": [{"satir": "1", "miktar": "0.001"}], "toplam": "0.12"},
+  {"olay": "fatura_geri_yukle", "bugun": "2026-10-05", "fatura": "F2", "bekle": {"sonuc": "red", "neden": "fazla_onayi", "siparis": {"S1": {"1": ["100", "0.001", "0", "99.999"]}}}},
+  {"olay": "fatura_geri_yukle", "bugun": "2026-10-05", "fatura": "F2", "onay": true, "bekle": {"siparis": {"S1": {"durum": "Tamamlandı", "1": ["100", "100.001", "0", "0"]}}, "cari": {"M1": "12000.12"}}},
+  {"olay": "fatura_sil", "bugun": "2026-10-06", "fatura": "F3"},
+  {"olay": "fatura_sil", "bugun": "2026-10-06", "fatura": "F2", "bekle": {"siparis": {"S1": {"durum": "Açık"}}}},
+  {"olay": "fatura_geri_yukle", "bugun": "2026-10-06", "fatura": "F2", "bekle": {"siparis": {"S1": {"durum": "Tamamlandı", "1": ["100", "100", "0", "0"]}}}}
+ ]}
