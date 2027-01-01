@@ -1864,8 +1864,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         const left = shownRemaining(live, user);
         if (body.remaining !== undefined && Math.abs((Number(body.remaining) || 0) - left) > 0.005) throw new HttpError(409, `Kart siz açtıktan sonra değişti; indirim yazılmadı. Kartın güncel kalanı ${tl(left)}. Kartı yenileyip yeniden deneyin.`, { code: "plan-stale", remaining: left });
         if (amount > left + 0.005) throw new HttpError(400, `İndirim kartın kalanından (${tl(left)}) büyük olamaz.`, { code: "discount-over", field: "amount", remaining: left });
-        // S-258-91: Mevcut Borç kartının bölünmemiş kısmında indirimin duracağı taksit yoktur.
-        const loose = live.coversBalance && !live.invoiceId ? roundMoney(Number(live.total) - itemsOf(live.id).reduce((sum, item) => sum + Number(item.amount), 0)) : 0;
+        // S-258-91: Mevcut Borç kartının bölünmemiş kısmında indirimin duracağı taksit yoktur. Devreden taksitli satışın kaporaya ayrılan kısmı bölünmeyi beklemez.
+        const loose = live.coversBalance && !live.invoiceId ? roundMoney(Number(live.total) - itemsOf(live.id).reduce((sum, item) => sum + Number(item.amount), 0) - (rows.get("rest")?.deducted || 0)) : 0;
         if (loose > 0.005) throw new HttpError(409, `Kartın ${tl(loose)} tutarı daha taksitlere bölünmemiş. Önce Otomatik Dağıt ya da + Taksit ile bölün, sonra indirimi yazın.`, { code: "discount-unplanned", unplanned: loose });
         const open = itemsOf(live.id).map(item => ({ id: item.id, left: Math.round((rows.get(item.id)?.remaining || 0) * 100) }));
         const items = spreadDiscount(open, Math.round(amount * 100), spread);
