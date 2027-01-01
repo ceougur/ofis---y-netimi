@@ -34,7 +34,11 @@ const H = {
   "müşteri iade etti": { adim: [parcaliFatura("16.09", 10000, "30.09"), alis("28.09", 12000, "28.10"), tahsilat("03.10", 10000), odeme("04.10", 12000), iade("11.11", 0, 6000)], acik: [0, 0], bakiye: -6000, gecikmis: 0, acikKalem: [] },
   // Malı iade edince ödediğimiz 10.000'in 6.000'i geri alınacak paradır: vadesi ödediğimiz gün (S98 = A).
   "biz iade ettik": { adim: [parcaliAlis("16.09", 10000, "30.09"), fatura("28.09", 12000, "28.10"), odeme("03.10", 10000), tahsilat("04.10", 12000), iade("11.11", 0, 6000)], acik: [0, 0], bakiye: 6000, gecikmis: 6000, acikKalem: ["2026-10-03 6000"] },
+  // 10.000 satış, 10.000 alışla netleşmişti; 4.000'lik mal geri gelince satışın 6.000'i kalır, alışın 4.000'i bizim borcumuzdur (kendi vadesiyle; iadenin artanı boşta durmaz).
+  "netleşmiş satıştan mal geri geldi": { adim: [parcaliFatura("01.09", 10000, "30.09"), alis("05.09", 10000, "10.10"), iade("20.10", 0, 4000)], acik: [6000, 10000], bakiye: -4000, gecikmis: 0, acikKalem: ["2026-10-10 -4000"] },
   "iki yönde iade": { adim: [parcaliFatura("16.09", 10000, "30.09"), parcaliAlis("28.09", 12000, "28.10"), tahsilat("03.10", 10000), odeme("04.10", 12000), iade("11.11", 0, 6000), iade("12.11", 1, 3000)], acik: [0, 0], bakiye: -3000, gecikmis: 0, acikKalem: [] },
+  // 10.10'da satış ilk alışla netleşti, müşteri o gün ayrıca 3.000 verdi (o günün netleşmesi yerinde kalır, S97 = A). Ödememiz ilk alışı kapatınca satış yeniden açılır: önce müşterinin kendi 3.000'i, kalan 2.000 ikinci alışla.
+  "aynı gün netleşme ve aynı gün para": { adim: [alis("01.10", 5000, "05.10"), alis("07.10", 3000, "08.10"), fatura("10.10", 5000, "10.10"), tahsilat("10.10", 3000), odeme("20.10", 5000)], acik: [0, 3000, 2000], bakiye: -1000, gecikmis: 0, acikKalem: ["2026-10-08 -1000"] },
   // S109'un örneği: 3.000 kapora ilk taksiti kapatır; 6.000 ödememiz alışı. Açık: 10.12 ve 10.01 taksitleri.
   "kaporalı taksit": { adim: [alis("01.09", 6000, "01.09"), tahsilat("05.09", 3000), taksitliFatura("10.09", 9000, 3, "10.11"), odeme("20.10", 6000)], acik: [0, 0, 6000], bakiye: 6000, gecikmis: 0, acikKalem: ["2026-12-10 3000", "2027-01-10 3000"] },
   "çekle ödenmiş": { adim: [...ORNEK, cek("15.09", 10000, "20.12"), cek("15.10", 12000, "20.12", { direction: "out" })], acik: [0, 0, 8000], bakiye: 8000, gecikmis: 0, acikKalem: ["2026-11-30 8000"] },
