@@ -146,6 +146,37 @@ describe("15/1 — silinmişken yapılan iş", () => {
     });
     assert.deepEqual(kartlar, ["50000/0/50000 active"]);
   });
+  it("arada Borç Yaz silinir: silmeden önceki iade, fatura duruyormuş gibi yeniden kesilir", { timeout: 60_000 }, async () => {
+    const kartlar = await ikiz(async (P, silip) => {
+      const [C, I] = [await P.cari("Ali"), await P.urun("Vida")];
+      await P.stok(I, 100, 5, "2026-09-01");
+      const borc = await P.hareket(C, "debt", 600, "2026-09-20");
+      await P.hareket(C, "debt", 900, "2026-09-21");
+      await P.kart(C, "2026-09-25", 900, 3, "2026-10-15", true);
+      const f = await P.fatura(C, "2026-10-01", [mal(I, 4, 100)]);
+      await P.stok(I, 5, 100, "2026-10-05", { kind: "in", reason: "return", pay: "account", accountId: C });
+      // Borç gidince iade faturanın 400'ünü ve karttan 100'ü kapatır; fatura yokken 500'ünü de karttan düşer.
+      await silip(f.id, () => P.hareketSil(C, borc));
+      return { Ali: C };
+    });
+    assert.deepEqual(kartlar, ["80000/0/80000 active"]);
+  });
+  it("arada taksitleri elle değiştirilen karta sonra yazılan iade de yeniden kesilir", { timeout: 60_000 }, async () => {
+    const kartlar = await ikiz(async (P, silip) => {
+      const [C, I] = [await P.cari("Ali"), await P.urun("Vida")];
+      await P.stok(I, 100, 5, "2026-09-01");
+      await P.hareket(C, "debt", 900, "2026-09-21");
+      const kart = await P.kart(C, "2026-09-25", 900, 3, "2026-10-15", true);
+      const f = await P.fatura(C, "2026-10-01", [mal(I, 4, 100)]);
+      await silip(f.id, async () => {
+        const taksitler = (await P.ok("kart", P.api.get(`${W}plans/${kart}`))).items;
+        for (const [i, amount] of [[0, "200"], [1, "400"]]) await P.ok("taksit düzelt", P.api.put(`${W}plans/${kart}/items/${taksitler[i].id}`, { dueDate: taksitler[i].dueDate, amount, note: "" }));
+        await P.stok(I, 5, 100, "2026-10-05", { kind: "in", reason: "return", pay: "account", accountId: C });
+      });
+      return { Ali: C };
+    });
+    assert.deepEqual(kartlar, ["80000/0/80000 active"]);
+  });
   it("arada alınan tahsilat ve açılan yeni fatura: ikisi de durur, fatura döner", { timeout: 60_000 }, async () => {
     await ikiz(async (P, silip) => {
       const C = await P.cari("Ali");
