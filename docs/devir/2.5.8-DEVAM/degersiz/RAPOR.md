@@ -1,6 +1,6 @@
 # RAPOR — D3 degersiz (2.5.8): iş 8, ET-65, iş 6, 7-1.11/4–6, ET-20 — TASLAK
 
-SÜREN KOŞU: komşu testler (297 dosya), kâhin adımları, e2e.
+SÜREN KOŞU: kâhin adımları (kahin-cari, kahin-defter; bu ağaç ve taban).
 
 ## 1. SONUÇ
 Beş adım da kodlandı, her biri kendi testiyle. Taban 23d041078.
@@ -10,7 +10,8 @@ Beş adım da kodlandı, her biri kendi testiyle. Taban 23d041078.
 | 2 ET-65 (S-258-50 = A) | fa6fb9198 | degersiz-kendi-faturasi-258 |
 | 3 iş 6 (S-258-27 = A) | 136305f46 + e751e7539 | degersiz-iade-258 |
 | 4 7-1.11/4 | 58b2a8445 | degersiz-kdv-gecmis-257 (yeni hücre) |
-| 5 7-1.11/6, ET-20 (S-258-28 = A) | e3ad6198e | degersiz-pay-nedeni-258 |
+| 5 7-1.11/6, ET-20 (S-258-28 = A) | e3ad6198e + 20ea04591 | degersiz-pay-nedeni-258 |
+| hepsi | 1a7ad366c, c080e3479 | degersiz-rastgele-258; kuyruk girdisi yalnız dolu satırda genişler |
 
 ## 2. Kabul tablosu
 | Örnek | Önce | Şimdi |
@@ -31,6 +32,7 @@ server/lib: migrations, obligation-queue (closeWriteOff, debtHomeOf), obligation
 ## 4. Beklentisi değişen testler
 - S-258-27: supheli-degersiz-iptal-iade-m2t2 (2 hücre), -m2t3 (2), -m2t4 (1), -m2t5 (2): "başka borç varsa kabul" yerine 409; eski ölçüm, faturası kapanmış ikinci kurulumla korunur.
 - İş 8: degersiz-kdv-gecmis-257 (yalnız bu kodun satırları), degersiz-kdv-payi-devir-255 ("Kayıtları Kapanmış" 0 → 1.000).
+- BEKLENTİSİ GÜNCELLENMEMİŞ, TABANDA DA KIRMIZI (bu işin değil, dokunulmadı): e2e `senaryo-degersiz-iptal-m2t2-251` (3 denetim) ve `senaryo-degersiz-siniri-m2-251` (6 denetim), iki kodda aynı dokuzu. Olası neden S-258-59 (aynı gün önce yazılan tahsilat): aynı sayıların birim testi değişmiş, e2e değişmemiş. ci.yml listesinde, CI kırmızı olur.
 - Göç numarası 71 → 72: on göç / zincir testi.
 
 ## 5. Eski kodda kırmızı / mutasyon / rastgele
@@ -44,7 +46,7 @@ Rastgele (`test/fixtures/degersiz-rastgele-258.mjs`; silme, geri yükleme, iade,
 | 404, 505, 606 (3.032 işlem) | modelden ayrılan | 73 / 226 | 0 / 229 |
 | 404, 505, 606 | yanlış kabul | 17 / 114 | 0 / 119 (21'i durdu) |
 DÜZELEN 124 müşteri + 41 işlem, BOZULAN 0; ikiz farkı (sil = hiç yazılmamış) iki kodda da 0 (52–57 çift). Geri alınan işlem dururken Değersiz yazılan dizilerde (38) fark yalnız tabanda da olanlar.
-Modelin dökümü programın sakladığıdır (dökümün doğruluğu ayrı ölçüldü: is8-rast ve borc-dokumu).
+Modelin dökümü programın sakladığıdır; dökümün doğruluğu ayrı ölçüldü (is8-rast, tohum 58101–58102, 226 soru, bağımsız model): susan → doğru 12, doğru → başka 0.
 
 ## 6. DENENEN / DENENMEYEN / BİLİNEN SINIRLAR
 BİLİNEN SINIRLAR:
@@ -53,7 +55,8 @@ BİLİNEN SINIRLAR:
 - Son devirden ESKİ yılın Değersiz satırında iade eskisi gibi alınır (satır artık silinemez; en erken 2028).
 - Döküm yazıldığı ANIN borcudur: satırdan önce girilmiş bir tahsilat ya da iade sonradan silinirse satır o günkü faturasında durur.
 - 4-p1.1 (S-258-29 = A) ve davalık sınıf S-255-36'ya dokunulmadı.
-DENENEN: iki kişi aynı anda (iade, değersiz) · devir ve ikinci devir · yıl kilidi · sil / geri yükle · tahsilat başka faturaya bağlı · taksitli, Mevcut Borç kartı, Borç Yaz, alışla netleşme · ekran 1366×768 ve 390×844 (görüntülere bakıldı: cari, fatura, iki form, iptal reddi).
+DENENEN (gerçek çıkış kodları): komşu testler UTC 297 dosya, 4.216 test, 2 kırmızı (t3hiz-esdegerlik-250: kuyruk girdisinde boş alan) → c080e3479 ile düzeldi, 4 / 4 yeşil · son kodla Europe/Istanbul 47 dosya ve UTC 99 dosya, 0 kırmızı · ara denetimde (2. adım) devir ağırlıklı 129 dosya yeşil · e2e kucuk-255, degersiz-kdv-payi-255, d5t2, d5t3 × 3 yeşil.
+Ayrıca: iki kişi aynı anda (iade, değersiz) · devir ve ikinci devir · yıl kilidi · sil / geri yükle · tahsilat başka faturaya bağlı · taksitli, Mevcut Borç kartı, Borç Yaz, alışla netleşme · ekran 1366×768 ve 390×844 (görüntülere bakıldı: cari, fatura, iki form, iptal reddi).
 DENENMEYEN: tam npm test, bütün e2e yığını, 100 binlik ölçüm (ana oturum / CI).
 
 ## 7. Yeni bulgular (düzeltilmedi)
