@@ -1048,10 +1048,11 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // Kalan'ı), debt (carinin borcu).
   function coverageOf(accountId, user, exceptPlanId = "", tyk = undefined, ownPlanId = "") {
     const account = accounts()?.detail ? accounts().detail(accountId, user, { withRemaining: false }) : null;
-    if (!account) return { free: 0, kept: null, total: 0, own: 0, debt: 0 };
+    if (!account) return { free: 0, kept: null, total: 0, own: 0, backed: 0, debt: 0 };
     const queue = tyk === undefined ? queueByLedger(accountId, account.ledger) : tyk;
     let covered = 0;
     let ownLeft = 0;
+    let backed = 0;
     let kept = null;
     for (const plan of account.plans || []) {
       const row = store.get("SELECT covers_balance AS covers, status, close_rule AS closeRule FROM plans WHERE id = ?", plan.id);
@@ -1061,12 +1062,17 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       const own = row.covers ? roundMoney(Math.max(0, (Number(plan.totals?.total) || 0) - (Number(plan.totals?.paid) || 0))) : 0;
       const remaining = queue ? shownTotalsOf(plan, queue)?.remaining ?? own : own;
       covered = roundMoney(covered + remaining);
-      if (plan.id === ownPlanId) ownLeft = remaining;
+      if (plan.id === ownPlanId) {
+        ownLeft = remaining;
+        // Kalan'ın bugün duran borca düşen kısmı: taksitlerin kalanı ile bölünmemiş kısmın durduğu borç.
+        const rows = queue?.installments?.get(plan.id);
+        backed = rows ? roundMoney([...rows.values()].reduce((sum, row) => sum + (Number(row.remaining) || 0), Number(queue.coverage?.get(plan.id)?.whole) || 0)) : remaining;
+      }
       if (row.status !== "closed") continue;
       if (remaining > (kept?.remaining || 0.005)) kept = { name: plan.name, remaining };
     }
     const debt = Math.max(0, Number(account.totals?.balance) || 0);
-    return { free: roundMoney(Math.max(0, debt - covered)), kept, total: covered, own: ownLeft, debt };
+    return { free: roundMoney(Math.max(0, debt - covered)), kept, total: covered, own: ownLeft, backed, debt };
   }
   const uncoveredDebt = (accountId, user, exceptPlanId, tyk) => coverageOf(accountId, user, exceptPlanId, tyk).free;
   // 2.5.0 Ç7b tur 3 — karar (4) / 2B-S3 = A (docs/erp/C7B-FATURA-TASARIM.md §16.3): kart küçülmesi vadesi EN ÖNCE gelen taksitin AÇIK kısmından başlar; ödenmiş kısma
@@ -1446,12 +1452,13 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     }
   }
   // S-258-12 = A: silinen Mevcut Borç kartı hiç silinmemiş gibi döner; kart silinmeden önce ya da silindikten sonra alınan para taksitlerinden düşer. Yalnız taksitlendirdiği borç artık yoksa
-  // (silindi, azaltıldı, başka karta alındı) dönmez: carinin kartlarının GÖSTERİLEN Kalan'ı borcunu aşar. Geri yükleme işleminin içinde, kart yazıldıktan sonra çağrılır (ret her şeyi geri alır).
+  // (silindi, azaltıldı, başka karta alındı) dönmez: carinin kartlarının GÖSTERİLEN Kalan'ı borcunu ya da (yerine yeni borç yazılmışsa) kartın Kalan'ı kendi borcunu aşar. Geri yükleme işleminin içinde, kart yazıldıktan sonra çağrılır (ret her şeyi geri alır).
   function assertRestoredFits(planId, user) {
     const plan = store.get("SELECT account_id AS accountId, covers_balance AS covers, invoice_id AS invoiceId, status, close_rule AS closeRule FROM plans WHERE id = ?", planId);
     if (!plan?.covers || plan.invoiceId || !plan.accountId || waivesRemaining(plan)) return;
-    const { total, own, debt } = coverageOf(plan.accountId, user, "", undefined, planId);
-    if (own > 0.005 && total > debt + 0.005) throw new HttpError(409, `Bu kart geri yüklenemez: taksitlendirdiği borç bu arada silinmiş, azaltılmış ya da başka bir taksit kartına alınmış (kartların kalanı ${tl(total)}, carinin borcu ${tl(debt)} olurdu). Taksitlendirilmemiş borç için cari kartında + Taksit Planı → Carinin Mevcut Borcu ile yeni kart açın.`, { code: "cover-exceeds" });
+    const { total, own, backed, debt } = coverageOf(plan.accountId, user, "", undefined, planId);
+    const why = total > debt + 0.005 ? `kartların kalanı ${tl(total)}, carinin borcu ${tl(debt)}` : own > backed + 0.005 ? `kartın kalanı ${tl(own)}, taksitlendirdiği borçtan kalan ${tl(backed)}` : "";
+    if (own > 0.005 && why) throw new HttpError(409, `Bu kart geri yüklenemez: taksitlendirdiği borç bu arada silinmiş, azaltılmış ya da başka bir taksit kartına alınmış (${why} olurdu). Taksitlendirilmemiş borç için cari kartında + Taksit Planı → Carinin Mevcut Borcu ile yeni kart açın.`, { code: "cover-exceeds" });
   }
   // v2.0.26 (gözden geçirme G1): kapatılan kartın vazgeçilen kalanı ana defterde kapatıldığı gün 689'a yazılır (routes/ledger.mjs:
   // closed_at, 2.0.13 öncesi kapatılmışta son güncelleme günü; Kayıt Tarihi'nden önce değil). O gün kapanmış dönemdeyse kart yeniden

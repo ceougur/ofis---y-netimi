@@ -46,6 +46,9 @@ const H = {
   "faturanın borcu": { adim: [parcaliFatura("01.11", 900), borcKarti("05.11", "05.11", 900, 3, "05.12"), para("06.11", 300), kartSil("08.11"), kartGeri("09.11")], bekle: [[300, 600], [900, 600]] },
   // S-258-68 = A: silinmişken yazılmış iade, kart dönünce taksitlerinden düşer (vadesi önce gelenden: 0 / 200 / 300).
   "silinmişken satıştan 400 iade": { adim: [parcaliFatura("01.11", 900), borcKarti("05.11", "05.11", 900, 3, "05.12"), kartSil("08.11"), iade("09.11", 400), kartGeri("10.11")], bekle: [[200, 500], [500, 500]] },
+  // Kart açılmadan önceki güne sonradan yazılan Alacak Yaz kartın borcunu küçültür ama borç durur: kart yine döner (S-258-85/6 denetimi bunu reddetmez).
+  "kart öncesi tarihli Alacak Yaz": { adim: [...BIR, elle("06.11", (p, o) => p.kayit(o.C, "credit", 200, g("03.11"))), kartSil("08.11"), kartGeri("09.11")], bekle: [[600, 700], [900, 700]] },
+  "silinmişken kart öncesi tarihli Alacak Yaz": { adim: [...BIR, kartSil("08.11"), elle("09.11", (p, o) => p.kayit(o.C, "credit", 200, g("03.11"))), kartGeri("10.11")], bekle: [[600, 700], [900, 700]] },
   "aralıkta silinir, ocakta döner": { adim: [...BIR, para("06.11", 300), kartSil("20.12"), tahsilat("11.01", 100), kartGeri("12.01")], bekle: [[200, 500], [900, 500]] },
   // Devirle gelen kart silinemez (devir açılış satırı).
   "ocakta silinir, ocakta döner": { devirsiz: true, adim: [...BIR, para("06.11", 300), kartSil("10.01"), tahsilat("11.01", 100), kartGeri("12.01")], bekle: [[200, 500], [900, 500]] },
@@ -55,7 +58,13 @@ const RET = {
   "borç 400'e düzeltildi": [...BIR, kartSil("08.11"), azalt("09.11", 0, 400), kartGeri("10.11")],
   "kalan borca yeni kart açıldı": [...BIR, para("06.11", 300), kartSil("08.11"), borcKarti("09.11", "09.11", 600, 2, "05.12"), kartGeri("10.11")],
   "kapatılmış kartın borcuna yeni kart açıldı": [...BIR, kartiKapat("07.11", 0), kartSil("08.11"), borcKarti("09.11", "09.11", 900, 3, "05.12"), kartGeri("10.11")],
+  // S-258-85/6 = A: borcun yerine yenisi yazılınca carinin borcu kartı karşılar, kartın KENDİ borcu karşılamaz (önceden kart Kalan 900, taksitleri 0 / 0 / 0 dönüyordu).
+  "borç silindi, yerine aynı tutarda yenisi yazıldı": [...BIR, kartSil("08.11"), hareketSil("09.11", "b", 0), borc("09.11", 900), kartGeri("10.11")],
+  "borç 400'e indi, 600 yeni borç yazıldı": [...BIR, kartSil("08.11"), azalt("09.11", 0, 400), borc("09.11", 600), kartGeri("10.11")],
+  "kısmî kartın borcu 300'e indi, 600 yeni borç yazıldı": [borc("01.11", 900), kismi("02.11", 900, [["05.12", 300]]), kartSil("08.11"), azalt("09.11", 0, 300), borc("09.11", 600), kartGeri("10.11")],
 };
+/** İletinin parantezi: carinin borcu yetiyorsa kartın kendi borcu yazar. */
+const KENDI = { "borç silindi, yerine aynı tutarda yenisi yazıldı": ["900,00", "0,00"], "borç 400'e indi, 600 yeni borç yazıldı": ["900,00", "400,00"], "kısmî kartın borcu 300'e indi, 600 yeni borç yazıldı": ["900,00", "300,00"] };
 const sayi = r => [r.gecikmis, r.geciken, r.bakiye, r.supheli, ...r.kartlar.map(k => `${k.toplam}/${k.kalan}/${k.satirlar.join(" ")}`)];
 
 describe("2.5.8 — silinen taksit kartı geri yüklenir (devirli = devirsiz)", { timeout: 600_000 }, () => {
@@ -94,11 +103,13 @@ describe("2.5.8 — taksitlendirdiği borç kalmamış kart geri yüklenmez", { 
     };
     r.ek = (await kos({ devirli: false, hucreler, okumalar: [], raporlu: false, sonra })).ek;
   });
-  const BAKIYE = { "borç silindi": -300, "borç 400'e düzeltildi": 400, "kalan borca yeni kart açıldı": 600, "kapatılmış kartın borcuna yeni kart açıldı": 900 };
+  const BAKIYE = { "borç silindi, yerine aynı tutarda yenisi yazıldı": 900, "borç 400'e indi, 600 yeni borç yazıldı": 1000, "kısmî kartın borcu 300'e indi, 600 yeni borç yazıldı": 900, "borç silindi": -300, "borç 400'e düzeltildi": 400, "kalan borca yeni kart açıldı": 600, "kapatılmış kartın borcuna yeni kart açıldı": 900 };
   for (const ad of Object.keys(RET)) it(ad, () => {
     const { status, ileti, cop: durur, once } = r.ek[ad];
     assert.equal(status, 409, ileti);
-    assert.match(ileti, /^Bu kart geri yüklenemez: taksitlendirdiği borç bu arada silinmiş, azaltılmış ya da başka bir taksit kartına alınmış \(kartların kalanı [\d.,]+ TL, carinin borcu [\d.,]+ TL olurdu\)\./);
+    assert.match(ileti, /^Bu kart geri yüklenemez: taksitlendirdiği borç bu arada silinmiş, azaltılmış ya da başka bir taksit kartına alınmış \((kartların kalanı [\d.,]+ TL, carinin borcu|kartın kalanı [\d.,]+ TL, taksitlendirdiği borçtan kalan) [\d.,]+ TL olurdu\)\./);
+    const [kalan, kendi] = KENDI[ad] || [];
+    assert.equal(ileti.includes(`(kartın kalanı ${kalan} TL, taksitlendirdiği borçtan kalan ${kendi} TL olurdu)`), Boolean(kalan), ileti);
     assert.equal(durur, true, "kart Silinenler'de kalır");
     assert.equal(once[0], BAKIYE[ad], "bakiye değişmez");
     assert.equal(once[2], ad.includes("yeni kart") ? 1 : 0, "carinin kartları");
