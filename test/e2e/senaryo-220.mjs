@@ -147,7 +147,10 @@ try {
   await page.waitForTimeout(500);
   const mizan = await lastModal(box => ({ preset: box.querySelector(".hof-rep-chip.is-on")?.dataset.preset, foot: [...box.querySelectorAll(".hof-rep-mizan tfoot td")].map(td => td.textContent.trim()) }));
   ok(mizan.preset === "thisYear", `Mizan dönemi: ${mizan.preset} (Bu Yıl)`);
-  ok(mizan.foot[1]?.startsWith("TOPLAM") && money(mizan.foot[4]) === 100000 && money(mizan.foot[5]) === 15000 && money(mizan.foot[6]) === 85000 && mizan.foot[7] === "Borçlu", `Mizan TOPLAM: ${mizan.foot.filter(Boolean).join(" · ")}`);
+  // Ders 13: kartların açılışı (100.000 borç, 10.000 önceden ödenen) 20 gün önceye düşer; ocağın ilk üç haftasında Bu Yıl'da "Devreden" sütunundadır.
+  const acilis = (await call(`/api/workspace/accounts/${plans[0].accountId}`)).ledger.map(row => row.date).sort()[0];
+  const [devreden, borc, alacak] = acilis < `${iso(0).slice(0, 4)}-01-01` ? [90000, 0, 5000] : [0, 100000, 15000];
+  ok(mizan.foot[1]?.startsWith("TOPLAM") && money(mizan.foot[3]) === devreden && money(mizan.foot[4]) === borc && money(mizan.foot[5]) === alacak && money(mizan.foot[6]) === 85000 && mizan.foot[7] === "Borçlu", `Mizan TOPLAM (açılış ${acilis}): ${mizan.foot.filter(Boolean).join(" · ")}`);
   await shot("mizan-toplam");
 
   console.log("\n■ Cari Listesi ve Bakiyeler: toplam borç / toplam alacak / müşteri alacakları / net kartları ve TOPLAM satırı");
