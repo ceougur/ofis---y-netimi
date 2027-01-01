@@ -11,6 +11,7 @@ const PLAN = "advance-probe-plan";
 const LIMIT = 1e12;
 const cents = value => Math.round((Number(value) || 0) * 100);
 const isMoneyIn = line => Number(line.credit) > 0 && (line.kind === "in" || line.origin === "cheque" || line.origin === "plan");
+const isMoneyOut = line => Number(line.debit) > 0 && (line.kind === "out" || line.origin === "cheque" || line.origin === "plan");
 
 export function createInvoiceAdvance({ store }) {
   let inputs = null;
@@ -33,12 +34,17 @@ export function createInvoiceAdvance({ store }) {
     const own = isOwn({ exceptId, ownCheques, planId: planOf(exceptId) });
     const payable = kind === "purchase";
     const lines = linesOf(accountId).filter(line => !own(line));
-    // Belgenin gününde ya da sonra parayla geri verilen kısım artık avans değildir: belge son para iadesinin ertesi günü yazılmış gibi ölçülür (aynı günde borç paradan önce sayılır).
-    const refund = lines.filter(line => line.origin === "account" && line.kind === (payable ? "in" : "out") && line.date >= date).map(line => line.date).sort().at(-1);
-    const moment = (!refund && at) || "9999-12-31T23:59:59.999Z";
-    const probe = { id: PROBE, origin: "invoice", kind: payable ? "credit" : "debt", sourceId: PROBE, label: "", note: "", method: "", invoiceId: "", date: refund ? addDays(refund, 1) : date, at: moment, debit: payable ? 0 : LIMIT, credit: payable ? LIMIT : 0 };
+    // S-258-124: belgeden önce yazılmış para, o an açık duran borcundur; belgeye ondan artanı kalır (bugün ödenen taksit avans değildir). Aynı günde borç paradan önce sayıldığı için belge, kendisinden önce
+    // yazılmış son paranın ertesi günü yazılmış gibi ölçülür. Belgenin gününde ya da sonra parayla geri verilen kısım da böylece avans sayılmaz.
+    const isBack = line => line.origin === "account" && line.kind === (payable ? "in" : "out");
+    const isEarlier = line => (payable ? isMoneyOut(line) : isMoneyIn(line)) && !(at && line.at > at);
+    const last = lines.filter(line => line.date >= date && (isBack(line) || isEarlier(line))).map(line => line.date).sort().at(-1);
+    const moment = (!last && at) || "9999-12-31T23:59:59.999Z";
+    const probe = { id: PROBE, origin: "invoice", kind: payable ? "credit" : "debt", sourceId: PROBE, label: "", note: "", method: "", invoiceId: "", date: last ? addDays(last, 1) : date, at: moment, debit: payable ? 0 : LIMIT, credit: payable ? LIMIT : 0 };
     const settle = input().accountSettleInput(accountId, [...lines, probe], day, { withDue: true });
     settle.invoices = [...settle.invoices.filter(invoice => invoice.id !== exceptId), { id: PROBE, kind, status: "issued", payable: LIMIT, originalId: "", dueDate: dueDate || date, planId: "", issuedAt: moment, planTotal: 0, schedule: [] }];
+    // Düzenlenen faturaya bağlanmış para yine onundur.
+    if (exceptId) for (const [lineId, invoiceId] of settle.links) if (invoiceId === exceptId) settle.links.set(lineId, PROBE);
     const full = input().withExtras(settle, input().obligationExtras(accountId, null, { history: "all" }), accountId);
     const result = buildObligations(full);
     const credit = result.invoices.get(PROBE)?.paid || 0;
