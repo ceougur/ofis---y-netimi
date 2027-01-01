@@ -641,7 +641,7 @@ function buildApp(overrides, opening) {
   context.plans = registerPlanRoutes(router, { ...context, returnRecut: () => context.returnRecut, accounts: () => context.accounts, cheques: () => context.cheques, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module });
   context.accounts = registerAccountRoutes(router, { ...context, stock: () => context.stock, returnRecut: () => context.returnRecut, offers: () => context.offers, plans: () => context.plans, cheques: () => context.cheques, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module, doubtful: () => context.doubtful });
   // Şüpheli Ticari Alacaklar (2.3.0 İz 1; plan §3.11b): cari kartının 128/129 işlemleri; cari servisine (bakiye, Değersiz Alacak satırı) istek anında ulaşır.
-  context.doubtful = registerDoubtfulRoutes(router, { ...context, accounts: () => context.accounts, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module });
+  context.doubtful = registerDoubtfulRoutes(router, { ...context, returnRecut: () => context.returnRecut, accounts: () => context.accounts, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module });
   context.openingReview = registerOpeningReviewRoutes(router, context); // 2.5.0 Ç5-A: KG-16 "Açılış Olabilir" uçları (routes/opening-review.mjs)
   // 2.5.8: silinen / düzeltilen iadeden sonraki iadelerin kart kesimi (lib/return-recut.mjs); stok ve fatura servisleri istek anında ulaşır.
   context.returnRecut = createReturnRecut({ store, audit, plans: () => context.plans, sources: () => [context.stock?.returnCuts, context.invoices?.returnCuts] });

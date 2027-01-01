@@ -1656,6 +1656,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const opened = planRow(params.id);
     const body = await readJson(req);
     let wrote = false;
+    const cards = [];
     const result = store.tx(() => {
       // Kart yazım işleminin İÇİNDE yeniden okunur (birleşik tur 1 deseni): gövde beklenirken kart değiştiyse denetimler ve gövdede olmayan alanlar GÜNCEL karttan;
       // silindiyse 404.
@@ -1730,10 +1731,12 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       writeOffGuard?.check();
       discounts?.check("Taksit kartı düzenlenemez");
       audit(user, "plan.updated", previous.id, { previous: { name: previous.name, total: previous.total, status: previous.status, accountId: previous.accountId }, ...input, accountId, status });
+      // S-258-77: Yeni Borç kartı carinin borcudur; tutarı, günü ya da carisi değişince, silinince ondan sonra yazılmış iadeler yeniden paylaştırılır (Borç Yaz gibi).
+      if (moneyChange && !previous.coversBalance) for (const id of new Set([previous.accountId, accountId].filter(Boolean))) cards.push(...(returnRecut()?.settleAfter(user, id, previous.createdAt, "Taksit kartı düzeltildi") || []));
       return detail(previous.id, user);
     });
     if (wrote) {
-      changed(user, { planId: opened.id });
+      for (const planId of new Set([opened.id, ...cards])) changed(user, { planId });
       changed(user, { kind: "accounts", accountId: result.accountId || "" });
     }
     ok(res, writeView(result.id, user));
@@ -1760,6 +1763,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     // ve çekle gelen tahsilat Kasa'ya hiç girmemişti, sayılmaz).
     cash?.guardRemove?.(store.all("SELECT kind, amount, method, date FROM plan_entries WHERE plan_id = ? AND opening = 0 AND cheque_id = ''", plan.id), url.searchParams.get("cashForce") === "1", "Bu kart silinince tahsilat ve iadeleriyle birlikte");
     // Kart silme de merkezi para yazımından geçer (K6; bank.post op 'delete'): kartın nakit hareketleri Kasa'dan düşer.
+    let cards = [];
     const remove = () => {
       // 2.5.1 M2 tur 4 — S-DKM2T3-1 = A ("taksit kartı silme de aynı sınıf — ölçülür, aynı kuralla ele alınır"; ölçüm: kart silinince Borç Yaz silmesiyle aynı sayılar): Değersiz Alacak satırı olan
       // caride kartın silinmesi cariyi eksiye götürüyorsa fatura iptaliyle aynı ret (lib/bank/doubtful.mjs writeOffBalanceGuard).
@@ -1770,10 +1774,11 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       writeOffGuard?.check();
       discounts?.check("Taksit kartı silinemez");
       audit(user, "plan.deleted", plan.id, { name: plan.name, total: plan.total });
+      if (!plan.coversBalance) cards = returnRecut()?.settleAfter(user, plan.accountId, plan.createdAt, "Taksit kartı silindi") || [];
     };
     // Birleşik tur 8 (DK-B7 ORTA-1; BAŞ MİMAR KARARI 13.11 09:54): silinirken görünürlüğü kalkan nakit satırlarının özeti Silinenler için yazılır (lib/cash-opening.mjs recordingHidden).
     recordingHidden(store, "plan", plan.id, () => (bank ? bank.post({ user, module: "plans", op: "delete", prev: { planId: plan.id, name: plan.name, total: plan.total }, write: remove }) : store.tx(remove)));
-    changed(user, { planId: plan.id });
+    for (const planId of [plan.id, ...cards]) changed(user, { planId });
     changed(user, { kind: "cash" });
     ok(res, { id: plan.id });
   });
@@ -1782,9 +1787,11 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const user = auth.requirePermission(req, "plans.manage");
     const plan = planRow(params.id);
     const body = await readJson(req);
+    let cards = [];
     const result = store.tx(() => {
       let writeOffGuard = null;
       let discounts = null;
+      let resized = false;
       const total = body.total === undefined || body.total === "" ? plan.total : amountOf(body.total, "Toplam tutar");
       if (roundMoney(total) !== roundMoney(Number(plan.total) || 0)) {
         // v2.0.23 (2. gözden geçirme): Otomatik Dağıt da kartın toplamını değiştirir; Düzenle'deki denetimler burada da geçerli
@@ -1797,6 +1804,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         // 2.5.1 M2 tur 5 — ORTA-A (dar kontrol DK-M2T4; BAŞ MİMAR KARARI 28.11 08:22: "Kararın metni kart toplamını düşüren her yolu kapsıyor"): S-DKM2T3-1 = A (28.11 04:49 UTC — KULLANICI
         // KARARIYLA ÖNERİ UYGULANDI, 20:26 yetkisi; AYNEN: "taksit kartı silme de aynı sınıf — ölçülür, aynı kuralla ele alınır") — Otomatik Dağıt kartın toplamını değiştiriyorsa kart
         // düzenlemesiyle AYNI denetim: yazımdan ÖNCE kurulur, kart ve taksitler yazıldıktan SONRA denetlenir; ret işlemin içinde (store.tx) — hiçbir şey yazılmaz. Dönem kilidi önce (yukarıda).
+        resized = !plan.coversBalance;
         writeOffGuard = plan.accountId ? writeOffGuardOf(plan, "plan-distribute") : null;
         discounts = discountGuard(plan.accountId, user);
         store.run(`UPDATE plans SET ${FREEZE_CLOSE}, total = ?, updated_by = ?, updated_at = ? WHERE id = ?`, total, user.id, now(), plan.id);
@@ -1812,9 +1820,10 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       discounts?.check("Otomatik Dağıt kaydedilemez");
       respreadPlan(user, plan.id);
       audit(user, "plan.distributed", plan.id, { total, count: items.length, firstDue: items[0].dueDate, ...(advance > 0.005 ? { advance } : {}) });
+      if (resized) cards = returnRecut()?.settleAfter(user, plan.accountId, plan.createdAt, "Taksit kartı düzeltildi") || [];
       return detail(plan.id, user);
     });
-    changed(user, { planId: plan.id });
+    for (const planId of [plan.id, ...cards]) changed(user, { planId });
     ok(res, writeView(result.id, user));
   });
 

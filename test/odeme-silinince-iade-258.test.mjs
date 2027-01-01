@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
 import { boot } from "./banka-210-ortak.mjs";
 import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
-import { DEVIR_GUNU, MAYIS, OCAK, alis, cek, dagit, elle, g, iade, karsiliksiz, kos, parcaliFatura, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
+import { DEVIR_GUNU, MAYIS, OCAK, alis, cek, dagit, elle, g, iade, karsiliksiz, kos, parcaliFatura, supheli, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
 
 const geriAlinan = adim => Object.assign(adim, { cift: true });
 /** Kimliği saklanan cari hareketi (o.t). */
@@ -52,6 +52,46 @@ const ilkiniDuzelt = (gun, tutar) => elle(gun, (p, o) => p.ok("borç düzelt", p
 const ilkiniTasi = gun => elle(gun, async (p, o) => p.ok("borcu başka müşteriye taşı", p.api.put(ilkBorc(p, o), { amount: "300", accountId: await p.cari(`Başkası ${o.ad}`), similarOk: true })));
 const ilkFaturayiIptal = gun => elle(gun, (p, o) => p.iptal(o.f[0].id));
 const ilkFaturayiDuzelt = (gun, tutar) => elle(gun, (p, o) => p.ok("fatura düzelt", p.api.post(p.w(`invoices/${o.f[0].id}/edit`), { kind: "sale", accountId: o.C, issueDate: g("01.09"), lines: [{ name: "Hizmet", qty: tutar / 10, unitPrice: 10, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true })));
+// Banka › POS İşlemleri › İptal Et (POS cihazı programda bir kez açılır).
+const cihaz = new WeakMap();
+const posluBanka = async p => {
+  await p.api.post(p.w("bank/setup/dismiss"), {});
+  const { id } = await p.ok("banka", p.api.post(p.w("bank/accounts"), { bankName: "Ziraat Bankası", name: "Ziraat", kind: "demand", currency: "TRY", usePos: true, opening: { date: "2026-01-01", amount: "0", confirmed: true } }));
+  await p.ok("POS", p.api.post(p.w("bank/pos"), { name: "Z POS", bankAccountId: id, kind: "physical", providerKind: "bank", tax: "bsmv_incl", valorRule: "business", valorDays: 20, installmentPayout: "monthly", provisionDays: 30, refundCommission: "proportional", validFrom: "2026-01-01", rates: [{ installments: 1, rate: "2,5" }] }));
+  return (await p.ok("POS listesi", p.api.get(p.w("bank/pos")))).pos[0].id;
+};
+const posla = (gun, tutar) => elle(gun, async (p, o) => {
+  if (!cihaz.has(p)) cihaz.set(p, await posluBanka(p));
+  (o.t ||= []).push((await p.kayit(o.C, "in", tutar, g(gun), { method: "card", posId: cihaz.get(p) })).entryId);
+});
+const posIptal = gun => geriAlinan(elle(gun, async (p, o) => {
+  const { sales } = await p.ok("POS işlemleri", p.api.get(p.w("bank/pos/sales?limit=200")));
+  await p.ok("İptal Et", p.api.post(p.w(`bank/pos/sales/${sales.find(sale => sale.party?.id === o.C && sale.status === "active").id}/void`), {}));
+}));
+// Şüpheli Alacak ve Değersiz yazılan satırı.
+const supheliKayit = async (p, o) => (await p.ok("şüpheli", p.api.get(p.w(`accounts/${o.C}/doubtful`)))).records[0];
+const degersiz = (gun, tutar) => elle(gun, (p, o) => p.degersiz(o.C, tutar, g(gun)));
+const degersizSil = gun => geriAlinan(elle(gun, async (p, o) => {
+  const kaydi = await supheliKayit(p, o);
+  o.d = kaydi.writeOffs[0].entryId;
+  await p.ok("Değersiz satırını sil", p.api.del(p.w(`accounts/${o.C}/doubtful/${kaydi.id}/write-offs/${o.d}`)));
+}));
+const supheliSil = gun => geriAlinan(elle(gun, async (p, o) => p.ok("şüpheliyi sil", p.api.del(p.w(`accounts/${o.C}/doubtful/${(await supheliKayit(p, o)).id}`)))));
+// Yeni Borç kartı: kendisi borçtur (o.k'nin son kartı).
+const yeniBorcKarti = (gun, toplam, vade) => elle(gun, async (p, o) => {
+  const { id } = await p.ok("Yeni Borç kartı", p.api.post(p.w("plans"), { name: "Yeni Borç", registeredOn: g(gun), total: String(toplam), accountId: o.C, mode: "manual", coversBalance: false }));
+  o.k.push(id);
+  if (vade) await p.ok("taksit", p.api.post(p.w(`plans/${id}/items`), { dueDate: g(vade), amount: String(toplam) }));
+});
+const sonKart = (p, o, url = "") => p.w(`plans/${o.k.at(-1)}${url}`);
+const kartSil = gun => geriAlinan(elle(gun, async (p, o) => { await p.ok("kartı sil", p.api.del(sonKart(p, o, "?cashForce=1"))); o.silinen = o.k.pop(); }));
+const kartTutari = (gun, tutar) => elle(gun, (p, o) => p.ok("Kartı Düzelt", p.api.put(sonKart(p, o), { total: String(tutar) })));
+const dagitTutari = (gun, tutar, vade) => elle(gun, (p, o) => p.ok("Otomatik Dağıt", p.api.post(sonKart(p, o, "/distribute"), { total: String(tutar), count: 1, firstDue: g(vade), everyMonths: 1 })));
+const kartTasi = gun => geriAlinan(elle(gun, async (p, o) => { await p.ok("kartı başka müşteriye taşı", p.api.put(sonKart(p, o), { accountId: await p.cari(`Başkası ${o.ad}`) })); o.k.pop(); }));
+const cekliFatura = (gun, tutar, cekli) => elle(gun, async (p, o) => {
+  o.f.push(await p.fatura(o.C, g(gun), tutar / 10, { cash: [], rest: "open", cheques: cekli ? [{ instrument: "cheque", amount: String(tutar), dueDate: g("05.10"), serialNo: `F-${o.ad}`.slice(0, 60), bank: "Ziraat" }] : [] }, { fiyat: 10 }));
+});
+const cekiCikar = (gun, yazildigi, tutar) => geriAlinan(elle(gun, (p, o) => p.vadeDegistir(o.C, o.f.at(-1), g(yazildigi), tutar / 10, { cash: [], rest: "open", cheques: [] }, "")));
 const cop = (p, url = "") => p.w("x").replace("/api/workspace/x", `/api/admin/trash${url}`);
 const geriYukle = (gun, kim) => geriAlinan(elle(gun, async (p, o) => {
   const { id } = (await p.ok("Silinenler", p.api.get(cop(p)))).find(row => row.ref === kim(o) || row.id.endsWith(`:${kim(o)}`));
@@ -67,6 +107,9 @@ const IADE = stoktan("09.09", 100);
 const HIC = [[130, 360, 610], 610, [610, 610, [130, 230, 250]]];
 const DURUYOR = [[0, 130, 380], 380, [610, 380, [0, 130, 250]]];
 const OTUZ = [[100, 330, 580], 580, [610, 580, [100, 230, 250]]];
+// İki işin iki kartı; faturasız iade ikinci işin kartından düşer (S162 / S166 = B).
+const IKI_IS = [borc("01.09", 600), kart("01.09", 600, [["05.10", 300], ["05.01", 300]]), borc("02.09", 500), kart("02.09", 500, [["05.11", 250], ["01.12", 250]])];
+const IKI_IS_IADELI = [[450, 700, 1000], 1000, [600, 600, [300, 300]], [400, 400, [150, 250]]];
 // İki borcu (300 + 600) birden taşıyan kart.
 const BOL = [["03.11", 300], ["01.12", 300], ["07.01", 300]];
 const IKI = [borc("01.09", 300), borc("02.09", 600), kart("03.09", 900, BOL)];
@@ -118,6 +161,27 @@ const H = {
   "karttaki fatura 300 → 120": { adim: [...IKIF, IADE, ilkFaturayiDuzelt("12.09", 120)], ikiz: [...IKIF, ilkFaturayiDuzelt("09.09", 120), IADE], bekle: YUZYIRMI },
   "karttaki borç silinir, iki iadenin arasında 60 alınmış": { adim: [...IKI, IADE, tahsilat("10.09", 60), stoktan("11.09", 40), ilkiniSil("12.09")], ikiz: [...IKI, ilkiniSil("09.09"), IADE, tahsilat("10.09", 60), stoktan("11.09", 40)], bekle: [[0, 100, 400], 400, [460, 400, [100, 300]]] },
   "karttaki borç silinip geri yüklenir": { adim: [...IKI, IADE, geriAlinan(ilkiniSil("12.09")), geriYukle("13.09", o => o.t[0])], bekle: [[200, 500, 800], 800, [800, 800, [200, 300, 300]]] },
+  "POS İşlemleri'nden iptal edilen tahsilat": { adim: [...IS, geriAlinan(posla("05.09", 230)), IADE, posIptal("12.09")], bekle: HIC },
+  "yanlış Değersiz Alacak ve şüpheli kaydı silinir": { adim: [...IS, geriAlinan(supheli("04.09", 230)), geriAlinan(degersiz("05.09", 230)), IADE, degersizSil("12.09"), supheliSil("12.09")], bekle: HIC },
+  // İade ilk taksiti (ve şüpheliyi) 130'a indirir; şüpheli 130 Gecikmiş'e girmez.
+  "yanlış Değersiz Alacak silinir, şüpheli kalır": { adim: [...IS, supheli("04.09", 230), geriAlinan(degersiz("05.09", 230)), IADE, degersizSil("12.09")], bekle: [[0, 230, 480], 610, [610, 610, [130, 230, 250]]] },
+  // 710 − 230 değersiz − 100 iade = 380; şüpheli kalanı 500 − 230 − 100 = 170.
+  "silinen Değersiz Alacak geri yüklenir": { adim: [...IS, supheli("04.09", 500), degersiz("05.09", 230), IADE, degersizSil("12.09"), geriYukle("13.09", o => o.d)], bekle: [[0, 0, 210], 380, [610, 380, [0, 130, 250]]] },
+  // Yeni Borç kartı bir borçtur: yerindeyken iade ondan (1 Ekim) düşer, kalkınca ikinci işin kartından.
+  "yanlış Yeni Borç kartı silinir": { adim: [...IKI_IS, geriAlinan(yeniBorcKarti("03.09", 300, "01.10")), IADE, kartSil("12.09")], bekle: IKI_IS_IADELI },
+  "Yeni Borç kartı başka müşteriye taşınır": { adim: [...IKI_IS, geriAlinan(yeniBorcKarti("03.09", 300, "01.10")), IADE, kartTasi("12.09")], bekle: IKI_IS_IADELI },
+  "silinen Yeni Borç kartı geri yüklenir": {
+    adim: [...IKI_IS, yeniBorcKarti("03.09", 300, "01.10"), IADE, kartSil("12.09"), geriYukle("13.09", o => o.silinen), geriAlinan(elle("13.09", (p, o) => { o.k.push(o.silinen); }))],
+    bekle: [[750, 1000, 1300], 1300, [600, 600, [300, 300]], [500, 500, [250, 250]], [300, 200, [200]]],
+  },
+  // 40'lık kart iadenin 40'ını karşılar; 60'ı ikinci işin kartından düşer.
+  "Yeni Borç kartı 300 → 40": { adim: [...IKI_IS, yeniBorcKarti("03.09", 300), IADE, kartTutari("12.09", 40)], ikiz: [...IKI_IS, yeniBorcKarti("03.09", 40), IADE], bekle: [[490, 740, 1040], 1040, [600, 600, [300, 300]], [440, 440, [190, 250]], [40, 0, []]] },
+  "Otomatik Dağıt'ta Toplam 300 → 40": {
+    adim: [...IKI_IS, yeniBorcKarti("03.09", 300, "01.10"), IADE, dagitTutari("12.09", 40, "01.10")], ikiz: [...IKI_IS, yeniBorcKarti("03.09", 40, "01.10"), IADE],
+    bekle: [[490, 740, 1040], 1040, [600, 600, [300, 300]], [440, 440, [190, 250]], [40, 0, [0]]],
+  },
+  // Çekiyle ödenmiş sanılan 230'luk fatura açık kalır; iade vadesi önce gelen ondan düşer, kart 710 kalır.
+  "faturanın çeki Düzenle'de çıkarılır": { adim: [...IS, cekliFatura("05.09", 230, true), IADE, cekiCikar("12.09", "05.09", 230)], ikiz: [...IS, cekliFatura("05.09", 230, false), IADE], bekle: [[360, 590, 840], 840, [710, 710, [230, 230, 250]]] },
   // Kullanıcının elle yeniden böldüğü karta (610 = 2 × 305) dokunulmaz.
   "kart arada yeniden dağıtılır": { adim: [...IS, YANLIS, IADE, dagit("10.09", 0, 2, "01.12"), sil("12.09")], ikizsiz: true, bekle: [[0, 305, 610], 610, [610, 610, [305, 305]]] },
   // Ödeme de iade de yeni yılda yazılmış; kart geçen yıldan.
@@ -168,6 +232,47 @@ it("yeniden paylaştırma Değişiklik Geçmişi'ne nedeniyle bir satır yazar, 
     };
     assert.deepEqual(await silindi(iadeli), { izler: ["Tahsilat silindi"], kartHaberi: true });
     assert.deepEqual(await silindi(iadesiz), { izler: [], kartHaberi: false });
+  } finally {
+    await side.server.close();
+  }
+});
+
+it("öbür geri alma yolları da nedenini yazar, kesimi değişen kartın penceresine haber verir", async () => {
+  const s = saat("2026-09-01");
+  const side = await boot({ now: s.now });
+  try {
+    const p = islemler(side.api, "");
+    const { store, events } = side.server.app.context;
+    const haber = [];
+    const yayin = events.publish;
+    events.publish = (tur, veri, ...ek) => (haber.push(veri), yayin.call(events, tur, veri, ...ek));
+    // [önce yapılanlar, geri alma, neden, kesimi değişen kart (o.k)].
+    const YENI_BORC = [...IKI_IS, yeniBorcKarti("03.09", 300, "01.10"), IADE];
+    const yollar = [
+      [[...IS, posla("05.09", 230), IADE], posIptal("12.09"), "Tahsilat silindi", 0],
+      [[...IS, supheli("04.09", 230), degersiz("05.09", 230), IADE], degersizSil("12.09"), "Değersiz Alacak silindi", 0],
+      [[...IS, supheli("04.09", 500), degersiz("05.09", 230), IADE, degersizSil("10.09")], geriYukle("12.09", o => o.d), "Değersiz Alacak geri yüklendi", 0],
+      [YENI_BORC, kartSil("12.09"), "Taksit kartı silindi", 1],
+      [YENI_BORC, kartTutari("12.09", 40), "Taksit kartı düzeltildi", 1],
+      [YENI_BORC, dagitTutari("12.09", 40, "01.10"), "Taksit kartı düzeltildi", 1],
+      [[...IS, cekliFatura("05.09", 230, true), IADE], cekiCikar("12.09", "05.09", 230), "Fatura düzenlendi", 0],
+    ].map(([adim, geri, neden, sira], i) => ({ adim, geri, neden, sira, o: { ad: `Yol ${i}`, k: [], f: [] } }));
+    for (const { o } of yollar) o.C = await p.cari(o.ad);
+    for (const gun of ["01", "02", "03", "04", "05", "09", "10"].map(no => `2026-09-${no}`)) {
+      s.gun(gun);
+      for (const { adim, o } of yollar) for (const [adimGunu, is] of adim) if (adimGunu === gun) await is(p, o);
+    }
+    s.gun("2026-09-12");
+    for (const { geri, neden, sira, o } of yollar) {
+      const kart = o.k[sira];
+      const { n } = store.get("SELECT MAX(rowid) AS n FROM audit_events");
+      haber.length = 0;
+      await geri[1](p, o);
+      const izler = store.all("SELECT entity_id AS kart, payload_json AS j FROM audit_events WHERE rowid > ? AND type = 'plan.recut'", n).filter(iz => iz.kart === kart).map(({ j }) => JSON.parse(j).reason);
+      assert.equal(izler.length, 1, `${neden}: ${izler}`);
+      assert.ok(izler[0].startsWith(neden), izler[0]);
+      assert.ok(haber.some(x => x.kind === "plans" && x.planId === kart), `${neden}: kart haberi`);
+    }
   } finally {
     await side.server.close();
   }

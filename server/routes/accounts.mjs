@@ -2744,16 +2744,19 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       requireEntryRight(user, previous);
       period?.assertOpen(previous.date, "Bu cari hareketi");
       assertOffsetFree(previous);
+      let cards = [];
       const result = bank.post({
         user, module: "account", op: "delete", prev: previous, posOutcome: "void",
         write: () => {
           const review = openingReviewOf(previous.id); // Ç5-A tur 1e (S51 = A): yük KG-16 durumunu taşır.
           store.run("DELETE FROM account_entries WHERE id = ?", previous.id);
           trash?.add({ kind: "account-entry", ref: previous.id, title: account.name, detail: previous.note || KIND_TEXT[previous.kind], payload: { ...previous, ...review, accountId: account.id, accountName: account.name }, user });
+          cards = returnRecut()?.settleAfter(user, account.id, previous.createdAt, `${KIND_TEXT[previous.kind]} silindi`, previous.id) || []; // S-258-77: cari kartından silmeyle aynı.
           audit(user, "account.entry.deleted", previous.id, { accountId: account.id, accountName: account.name, ...previous, posVoid: true });
           return { id: previous.id };
         },
       });
+      for (const planId of cards) changed(user, { kind: "plans", planId });
       touched(user, account);
       changed(user, { kind: "cash" });
       return result;

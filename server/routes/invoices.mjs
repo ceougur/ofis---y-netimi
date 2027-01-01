@@ -1452,7 +1452,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // S-258-77: faturadan sonra iade yazılmışsa azalışın karttaki payı o iadeler yokken ölçülür; kart önce azalış kadar, sonra iadelerle küçülür.
       const coversPast = covers ? returnRecut()?.withoutLater(user, { accountId: existing.accountId, since: firstMove?.at || "" }, coversNow) : null;
       const first = doc.account.id === existing.accountId ? firstMove : null;
-      const moves = () => JSON.stringify(store.all("SELECT account_id AS a, kind AS k, date AS d, SUM(amount) AS n FROM account_entries WHERE source = 'invoice' AND source_id = ? GROUP BY account_id, kind, date ORDER BY account_id, kind, date", existing.id));
+      const moves = () => JSON.stringify(store.all("SELECT account_id AS a, kind AS k, date AS d, SUM(amount) AS n FROM account_entries WHERE (source = 'invoice' AND source_id = ?1) OR (source = 'cheque' AND source_id IN (SELECT id FROM cheques WHERE invoice_id = ?1 AND deleted_at IS NULL)) GROUP BY account_id, kind, date ORDER BY account_id, kind, date", existing.id));
       const movesWere = moves();
       reverseEffects(user, existing, touched, { force, edit: true, keepPlanId: keepPlan?.id || "" });
       const payment = paymentInput(body, doc, user, { previous: previousLines, keepCheques, existing, at: first?.at || "" });

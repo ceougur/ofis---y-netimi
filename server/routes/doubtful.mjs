@@ -18,7 +18,7 @@ import { HttpError, ok, readJson, text } from "../lib/http.mjs";
 import { canUser } from "../lib/permissions.mjs";
 import { isIsoDate } from "../lib/period.mjs";
 
-export function registerDoubtfulRoutes(router, { store, bank, auth, audit, events, period, now, trash, accounts = () => null, invoices = () => null, bankModule = () => null, companies = null, companyId = "" }) {
+export function registerDoubtfulRoutes(router, { store, bank, auth, audit, events, period, now, trash, accounts = () => null, returnRecut = () => null, invoices = () => null, bankModule = () => null, companies = null, companyId = "" }) {
   const vatShare = createDoubtfulVat({ store, companies, companyId, holdingsOf: (accountId, records, pins) => invoices()?.doubtfulHoldingsOf?.(accountId, records, pins) || new Map() });
   const doubtful = createDoubtful({ store, bank, period, now, accounts, trash, vatShare });
   const banking = bankForm(bankModule);
@@ -29,6 +29,9 @@ export function registerDoubtfulRoutes(router, { store, bank, auth, audit, event
     return user;
   };
   const changed = (user, accountId) => events?.publish?.("workspace.changed", { kind: "accounts", actorId: user.id, actorName: user.display_name, accountId, doubtful: true }, { except: user.id });
+  // S-258-77: silinen ya da geri yüklenen Değersiz satırından sonra yazılmış iadeler taksitlere yeniden paylaştırılır.
+  const settled = (user, accountId, entry, note) => returnRecut()?.settleAfter(user, accountId, entry?.created_at, note, entry?.id) || [];
+  const cardsChanged = (user, cards) => cards.forEach(planId => events?.publish?.("workspace.changed", { kind: "plans", actorId: user.id, actorName: user.display_name, planId }, { except: user.id }));
   const reply = (res, user, accountId, result, replayedId = "") => {
     if (result?.replayed) {
       const list = doubtful.listFor(accountId);
@@ -114,11 +117,14 @@ export function registerDoubtfulRoutes(router, { store, bank, auth, audit, event
   });
   router.delete(`${ACC}/:did/write-offs/:entryId`, async ({ req, res, params }) => {
     const user = requireWriter(req);
+    let cards = [];
     bank.post({ user, module: "doubtful", op: "delete", prev: { recordId: params.did, entryId: params.entryId }, write: ctx => {
       const done = doubtful.removeWriteOff(ctx, { user, accountId: params.id, did: params.did, entryId: params.entryId });
+      cards = settled(user, done.writeOff.accountId, done.writeOff.entry, "Değersiz Alacak silindi");
       audit(user, "doubtful.writeoff.deleted", params.entryId, { accountId: params.id, ...done.writeOff, entry: undefined });
       return { id: params.entryId };
     } });
+    cardsChanged(user, cards);
     changed(user, params.id);
     ok(res, { id: params.entryId, ...doubtful.listFor(params.id) });
   });
@@ -127,12 +133,15 @@ export function registerDoubtfulRoutes(router, { store, bank, auth, audit, event
   function restoreDeleted(user, item, payload) {
     if (!canUser(user, "accounts.manage") || !canUser(user, "accounts.doubtful")) throw new HttpError(403, "Şüpheli alacak kaydını geri yüklemek için Cari Yönetimi ve Şüpheli Alacak İşlemleri yetkisi gerekir.", { code: "doubtful-permission", permission: "accounts.doubtful" });
     let done = null;
+    let cards = [];
     bank.post({ user, module: "doubtful", op: "restore", prev: { trashId: item.id, ref: item.ref }, write: ctx => {
       done = doubtful.restore(ctx, { user, payload });
+      if (payload?.kind === "writeoff") cards = settled(user, done.accountId, payload.entry, "Değersiz Alacak geri yüklendi");
       trash.markRestored(item.id, user);
       audit(user, payload?.kind === "record" ? "doubtful.restored" : payload?.kind === "provision" ? "doubtful.provision.restored" : "doubtful.writeoff.restored", payload?.id || item.ref, { accountId: done.accountId, from: "trash" });
       return { id: done.id };
     } });
+    cardsChanged(user, cards);
     changed(user, done.accountId);
     return done.message;
   }
