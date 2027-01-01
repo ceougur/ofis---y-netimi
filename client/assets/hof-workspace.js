@@ -47,8 +47,9 @@
     trunkZero.lastIndex = start;
     const zero = trunkZero.exec(source);
     const text = zero ? `${source.slice(0, start)}${zero[1]}   ${source.slice(trunkZero.lastIndex)}` : source;
-    // Numaradan sonra gelen oda sayısı ("… 33 2+1") numaraya katılmaz.
-    const group = new RegExp(String.raw`(${PHONE_GAP})(\d{3,}|\d{1,2}(?!\d|\+\d(?!\d)|[^\S\r\n]\+[^\S\r\n]\d(?!\d)))`, "y");
+    const group = new RegExp(String.raw`(${PHONE_GAP})(\d{3,}|\d{1,2}(?!\d))`, "y");
+    // Numaradan sonra gelen oda sayısı ("… 33 2+1") numaraya katılmaz; bitmemiş numaranın iki haneli son öbeği katılır ("… 56 78 + 2 kişi").
+    const rooms = (part, whole) => part[2].length <= 2 && /^(?:\+|[^\S\r\n]\+[^\S\r\n])\d(?!\d)/.test(text.slice(group.lastIndex)) && (whole || part[2].length === 1);
     // "+49 1512 3456789 - 0500 …": boşluklu tire ya da başka bir yazının başlaması, tamamlanmış numaradan sonra yeni yazıdır.
     const dash = part => /[^\S\r\n]-[^\S\r\n]/.test(part[1]);
     const next = part => NEXT_THING.test(text.slice(group.lastIndex - part[2].length));
@@ -59,7 +60,7 @@
     if (mobile) {
       group.lastIndex = FORGOTTEN_90.lastIndex;
       const more = group.exec(text);
-      if (/^5[1-8]/.test(mobile[1]) || !more || dash(more) || next(more)) return { end: FORGOTTEN_90.lastIndex, number: `90${mobile.slice(1).join("")}` };
+      if (/^5[1-8]/.test(mobile[1]) || !more || dash(more) || next(more) || rooms(more, true)) return { end: FORGOTTEN_90.lastIndex, number: `90${mobile.slice(1).join("")}` };
     }
     group.lastIndex = start;
     let digits = "";
@@ -69,7 +70,7 @@
     const note = part =>
       (digits.length >= 10 && /\([^\S\r\n]*$/.test(part[1])) || (part[2].length <= 5 && digits.length >= wholeLength(digits) && /^[^\S\r\n]*-[^\S\r\n]*$/.test(part[1]));
     // Boşluklu tire de numaranın kendi ayracı olabilir ("+7 912 345 - 67 - 89"): numara ancak ülkesinin boyunda biter.
-    const over = part => (digits.length >= 8 && next(part)) || (digits.length >= wholeLength(digits) && dash(part));
+    const over = part => (digits.length >= 8 && next(part)) || rooms(part, digits.length >= wholeLength(digits)) || (digits.length >= wholeLength(digits) && dash(part));
     for (let part = group.exec(text); part && !over(part) && !note(part) && digits.length + part[2].length <= 15; part = group.exec(text)) {
       first ||= part[2];
       digits += part[2];
@@ -81,7 +82,8 @@
   };
   const extractPhones = (value, { strict = false } = {}) => {
     const found = [];
-    let text = String(value ?? "");
+    // Web sayfalarının özel tireleri olağan tiredir (S-258-84).
+    let text = String(value ?? "").replace(/[\u2010-\u2015\u2212\uFE63\uFF0D]/g, "-");
     const plus = /(?<!\d)\+(?=[^\S\r\n(]{0,2}\(?[1-9])/g;
     let from = 0;
     for (let match = plus.exec(text); match; match = plus.exec(text)) {

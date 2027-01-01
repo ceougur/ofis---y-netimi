@@ -10,14 +10,18 @@ const COUNTRY_CODED = /^[^\d+]*(?:\+|00)[\s(]*([1-9]\d*)/;
 const TRUNK_ZERO = /^([^\d+]*(?:\+|00)[\s(]*(?!39(?!\d))[1-9]\d{0,2}\s*\)?\s*)\(0\)/;
 
 // 2.5.8 (KULLANICI KARARLARI S-258-22 = A, S-258-57 = A): BİTMİŞ yurt dışı numaranın arkasındaki not — "(2)", "-12", " - 12", "dahili 12", "[2]" — numaraya girmez. Numarada bulunmayan
-// işaret (harf, köşeli ayraç) sekiz haneden, "(" on haneden sonra nottur. Tire numaranın kendi ayracı da olabilir ("+7 912 345-67-89", "+49 30 123456-78"): tireden öncesi ülkesinin
+// işaret (harf, köşeli ayraç) sekiz haneden, "(" on haneden sonra nottur; tanınmayan işaret (web sayfasının özel tiresi, "·", görünmez işaret) ancak bitmiş numaradan sonra (S-258-84). Tire numaranın kendi ayracı da olabilir ("+7 912 345-67-89", "+49 30 123456-78"): tireden öncesi ülkesinin
 // numara boyundaysa (wholeLength; ülke koduyla) nottur, kısaysa son öbektir ve aynen okunur.
 // Öbür iki okuyucuda (hof-workspace.js phoneAfterPlus, hof-doc-share.js numaraOku) aynı kural.
 const DASH_NOTE = /[-–—]\s*\d{1,5}\D*$/;
 const wholeLength = digits => (/^(?:3[26]|4[57]|53|65|354|372|96[01])/.test(digits) ? 10 : /^(?:4[39]|5[245]|62|86|22[59]|234|358|856|880|964|977)/.test(digits) ? 12 : 11);
 const digitsOf = text => text.replace(/\D/g, "").replace(/^00/, "");
+const NOTE_SIGN = /[\p{L}[\]{}#/+:*]/u;
 function dropNote(value) {
-  const note = [...value.matchAll(/[^\d\s).–—-]/g)].find(sign => digitsOf(value.slice(0, sign.index)).length >= (sign[0] === "(" ? 10 : 8));
+  const note = [...value.matchAll(/[^\d\s).–—-]/gu)].find(sign => {
+    const digits = digitsOf(value.slice(0, sign.index));
+    return digits.length >= (sign[0] === "(" ? 10 : NOTE_SIGN.test(sign[0]) ? 8 : wholeLength(digits));
+  });
   let text = note ? value.slice(0, note.index) : value;
   for (let tail = DASH_NOTE.exec(text); tail; tail = DASH_NOTE.exec(text)) {
     const digits = digitsOf(text.slice(0, tail.index));
