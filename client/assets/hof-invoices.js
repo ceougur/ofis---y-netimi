@@ -3297,7 +3297,7 @@
     if (act === "pay") return payForm(doc);
     if (act === "offset") return offsetForm(doc);
     if (act === "offset-remove") {
-      const go = await HOF.confirm({ title: "Mahsup Kaldırılsın mı?", message: "Mahsup fişi silinir; iki belgenin ödenme durumu yeniden hesaplanır. Cari bakiyesi değişmez.", confirmLabel: "Kaldır", danger: true });
+      const go = await HOF.confirm({ title: "Mahsup Kaldırılsın mı?", message: `Mahsup fişi silinir; iki belgenin ödenme durumu yeniden hesaplanır. Cari bakiyesi değişmez. ${HOF.trashHint()}`, confirmLabel: "Kaldır", danger: true });
       if (!go) return;
       showDoc(await HOF.api(`/api/workspace/invoices/${encodeURIComponent(doc.id)}/offsets/${encodeURIComponent(target.dataset.offset)}`, { method: "DELETE" }));
       HOF.emit("accounts-changed");

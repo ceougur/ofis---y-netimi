@@ -1142,7 +1142,7 @@
     }
   }
   async function removeAccount(account) {
-    const go = await HOF.confirm({ title: "Banka Hesabını Sil", message: `${accountLabel(account)} (${account.code}) silinsin mi?${account.opening?.amountMinor ? " Açılış bakiyesi ters kaydedilir." : ""} Aynı adla yeniden açabilirsiniz; alt hesap kodu (${account.glSub}) yeniden verilmez.`, confirmLabel: "Sil", danger: true });
+    const go = await HOF.confirm({ title: "Banka Hesabını Sil", message: `${accountLabel(account)} (${account.code}) silinsin mi?${account.opening?.amountMinor ? " Açılış bakiyesi ters kaydedilir." : ""} Aynı adla yeniden açabilirsiniz; alt hesap kodu (${account.glSub}) yeniden verilmez. ${HOF.trashHint()}`, confirmLabel: "Sil", danger: true });
     if (!go) return;
     try {
       await api(`/accounts/${encodeURIComponent(account.id)}`, { method: "DELETE" });

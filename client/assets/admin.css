@@ -426,6 +426,28 @@ code {
   display: block;
   margin-top: 2px;
 }
+.adm-trash-batch [data-batch-restore] {
+  margin-top: 4px;
+}
+.adm-trash-member > td {
+  background: var(--do-surface-soft);
+}
+.adm-trash-results {
+  margin: 6px 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.adm-trash-results li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--do-border, #dfe8e2);
+}
+.adm-trash-results small {
+  display: block;
+  margin-top: 2px;
+}
+.adm-trash-results .is-failed small {
+  color: #b3473a;
+}
 .adm-trash-note {
   color: var(--do-faint, #8a9a93);
 }

@@ -1,5 +1,6 @@
 // Silinenler listesinin süzülmesi ve sayfalanması (2.5.8, 15/4). Liste türden türe ayrı yerden toplanır (routes/trash.mjs); arama, tür, kişi ve tarih hepsine burada aynı kuralla uygulanır.
 // Arama yalnız satırda GÖRÜNEN ada ve ayrıntıya bakar: satırda yazmayan bilgi (ör. silinen faturanın kalemi) aranınca "burada var" denmez.
+import { INVOICE_KINDS } from "./invoice-math.mjs";
 import { AUDIT_PAGE_SIZES, amountOf, dayOf, foldText, termsOf } from "./audit-log.mjs";
 
 export const TRASH_PAGE_SIZE = AUDIT_PAGE_SIZES[0];
@@ -9,13 +10,15 @@ export const TRASH_GROUPS = Object.freeze({
   document: ["document"],
   free: ["free-sheet", "free-row", "free-column"],
   account: ["account", "account-entry"],
-  money: ["payment", "cash", "plan", "plan-entry", "account-entry"],
-  invoice: ["invoice"],
+  money: ["payment", "cash", "plan", "plan-item", "plan-group", "plan-entry", "account-entry"],
+  bank: ["bank-account", "pos"],
+  invoice: ["invoice", "invoice-batch", "invoice-offset"],
   offer: ["offer", "order"],
   cheque: ["cheque"],
   stock: ["stock", "stock-move"],
   doubtful: ["doubtful", "doubtful-provision", "doubtful-writeoff"],
   history: ["note", "phone", "lien"],
+  staff: ["staff"],
 });
 
 /** En yeni silinen üstte; aynı anda silinenlerde listeye son giren üstte. Sıra her istekte aynıdır: sayfalar arasında satır yinelenmez, atlanmaz. */
@@ -85,9 +88,45 @@ export function trashFilter({ q = "", type = "", from = "", to = "", user = "", 
   };
 }
 
+const lira = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" });
+/** Birlikte silinenlerin Silinenler'deki satırı; members: hâlâ silinmiş duran belgeler (en yenisi üstte). */
+function batchRow(batch, members) {
+  const kinds = new Map();
+  for (const item of members) {
+    const label = INVOICE_KINDS[item.invoiceKind]?.label || "Fatura";
+    const sum = kinds.get(label) || { n: 0, payable: 0 };
+    kinds.set(label, { n: sum.n + 1, payable: sum.payable + (Number(item.payable) || 0) });
+  }
+  return {
+    id: `batch:${batch}`,
+    kind: "invoice-batch",
+    title: `${members.length} belge birlikte silindi`,
+    // Satış ile alış toplanmaz: her türün adedi ve tutarı ayrı.
+    detail: [...kinds].map(([label, { n, payable }]) => `${label}: ${n} belge, ${lira.format(payable)}`).join(" · "),
+    deletedAt: members[0].deletedAt,
+    actorName: members[0].actorName,
+    restorable: true,
+    note: "Hepsini Geri Yükle dönebilenleri geri yükler; dönemeyenin nedeni yanında yazar.",
+    members,
+  };
+}
+/** 2.5.8 (S-258-32 = A): birlikte silinen faturalar tek satırdır. Süzgece biri bile uyan grup bütünüyle gelir (Hepsini Geri Yükle grubun tamamına uygulanır); tek belgesi kalan grup olağan satırdır. */
+function groupBatches(found, items) {
+  const groups = new Map();
+  for (const item of items) if (item.batch) groups.set(item.batch, [...(groups.get(item.batch) || []), item]);
+  const seen = new Set();
+  return found.flatMap(item => {
+    const members = groups.get(item.batch);
+    if (!members || members.length < 2) return [item];
+    if (seen.has(item.batch)) return [];
+    seen.add(item.batch);
+    return [batchRow(item.batch, members)];
+  });
+}
+
 /** Süzülmüş sayfa: { rows, total, page, pages, size, people }. Süzgeç daraldıysa istenen sayfa artık yoktur: son sayfa verilir. people: listedeki silenler ("Kişi" süzgeci). */
 export function trashPage(items, query = {}) {
-  const found = items.filter(trashFilter(query));
+  const found = groupBatches(items.filter(trashFilter(query)), items);
   const size = TRASH_PAGE_SIZE;
   const pages = Math.max(1, Math.ceil(found.length / size));
   const page = Math.min(pages, Math.max(1, Math.floor(Number(query.page)) || 1));

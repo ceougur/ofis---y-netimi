@@ -389,6 +389,36 @@ export function createPos({ store, bank, money, period, settings, audit, now, lo
     });
     return { id: row.id };
   }
+  // ---------- Silinenler (2.5.8, S-258-34 = A): hiç kullanılmamış POS'un satırı ve oranları yerinde durur ----------
+  const deletedList = () =>
+    store.all("SELECT p.id, p.code, p.name, COALESCE(b.bank_name || ' · ' || b.name, '') AS account, p.deleted_at AS deletedAt, COALESCE(p.deleted_by, '') AS actorId, COALESCE(u.display_name, '') AS actorName FROM pos_terminals p LEFT JOIN bank_accounts b ON b.id = p.bank_account_id LEFT JOIN users u ON u.id = p.deleted_by WHERE p.deleted_at IS NOT NULL").map(row => ({
+      id: `pos:${row.id}`,
+      kind: "pos",
+      title: row.name,
+      detail: [`POS Kodu ${row.code}`, row.account].filter(Boolean).join(" · "),
+      deletedAt: row.deletedAt,
+      actorId: row.actorId,
+      actorName: row.actorName,
+      restorable: true,
+      note: "Komisyon oranlarıyla POS listesine geri döner.",
+    }));
+  function restoreDeleted(user, id) {
+    const row = terminal(text(id));
+    if (!row?.deleted_at) throw bad(404, "Bu POS zaten geri yüklenmiş.", "pos-missing");
+    const account = bankRow(row.bank_account_id);
+    if (!account || account.deletedAt) throw bad(409, `${row.name} geri yüklenmedi: bağlı olduğu banka hesabı${account ? ` (${account.bankName} · ${account.name})` : ""} silinmiş. Önce hesabı geri yükleyin.`, "pos-bank-account");
+    if (codeTaken(row.code)) throw bad(409, `${row.name} geri yüklenmedi: ${row.code} kodu bu arada başka bir POS'a verilmiş. O POS'un kodunu değiştirip yeniden deneyin.`, "pos-code-exists");
+    if (row.provider_account_id && partyRow(row.provider_account_id)?.deletedAt) throw bad(409, `${row.name} geri yüklenmedi: “${partyRow(row.provider_account_id).name}” carisi silinmiş. Önce cariyi geri yükleyin.`, "pos-provider-account");
+    bank.post({
+      user, module: "bank", op: "restore", prev: row,
+      write: () => {
+        store.run("UPDATE pos_terminals SET deleted_by = NULL, deleted_at = NULL WHERE id = ?", row.id);
+        return { id: row.id };
+      },
+      audit: { type: "bank.pos.definition.restored", entityId: row.id, payload: { name: row.name, code: row.code } },
+    });
+    return `${row.name} geri geldi.`;
+  }
   function addRates(user, id, body = {}) {
     const row = mustTerminal(id);
     const rates = ratesInput(body.rates);

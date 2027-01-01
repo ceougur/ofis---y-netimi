@@ -219,12 +219,21 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const used = store.get(`SELECT COUNT(*) AS n FROM plans WHERE deleted_at IS NULL AND ${column} = ?`, group.id).n;
     if (used) throw new HttpError(409, `Bu ${group.parentId ? "alt grupta" : "grupta"} ${used} taksit kartı var. Önce kartları başka gruba taşıyın.`);
     store.tx(() => {
-      const children = store.all("SELECT id FROM plan_groups WHERE parent_id = ?", group.id);
+      const children = store.all("SELECT * FROM plan_groups WHERE parent_id = ? ORDER BY position", group.id);
       for (const child of children) {
         const childUsed = store.get("SELECT COUNT(*) AS n FROM plans WHERE deleted_at IS NULL AND subgroup_id = ?", child.id).n;
         if (childUsed) throw new HttpError(409, "Grubun alt gruplarında taksit kartı var. Önce kartları taşıyın.");
         store.run("DELETE FROM plan_groups WHERE id = ?", child.id);
       }
+      // 2.5.8 (S-258-34 = A): grup, alt gruplarıyla birlikte Silinenler'de durur.
+      trash?.add({
+        kind: "plan-group",
+        ref: group.id,
+        title: group.name,
+        detail: group.parentId ? `Alt grup · ${groupOrNull(group.parentId)?.name || ""}` : children.length ? `${children.length} alt grubuyla` : "",
+        payload: { group: store.get("SELECT * FROM plan_groups WHERE id = ?", group.id), children, plans: store.all(`SELECT id FROM plans WHERE ${column} = ?`, group.id).map(row => row.id) },
+        user,
+      });
       store.run("DELETE FROM plan_groups WHERE id = ?", group.id);
       store.run(`UPDATE plans SET ${column} = NULL WHERE ${column} = ?`, group.id);
       audit(user, "plan.group.deleted", group.id, { name: group.name, parentId: group.parentId });
@@ -1882,6 +1891,18 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const plan = planRow(params.id);
     const previous = itemOf(plan.id, params.itemId);
     store.tx(() => {
+      // 2.5.8 (S-258-34 = A): taksit, ona bağlı tahsilatların kimlikleriyle Silinenler'de durur.
+      const { __rowid: rowid, ...row } = store.get("SELECT rowid AS __rowid, * FROM plan_items WHERE id = ?", previous.id);
+      const no = planItemNumbers(store, [plan.id]).get(previous.id);
+      const entries = store.all("SELECT id FROM plan_entries WHERE item_id = ?", previous.id).map(entry => entry.id);
+      trash?.add({
+        kind: "plan-item",
+        ref: previous.id,
+        title: plan.name,
+        detail: `${no ? `${itemText(no)} · ` : ""}${tl(previous.amount)} · vade ${previous.dueDate.split("-").reverse().join(".")}`,
+        payload: { row, rowid, entries, sum: roundMoney(store.get("SELECT SUM(amount) AS sum FROM plan_items WHERE plan_id = ?", plan.id).sum) },
+        user,
+      });
       store.run("UPDATE plan_entries SET item_id = NULL WHERE item_id = ?", previous.id);
       store.run("DELETE FROM plan_items WHERE id = ?", previous.id);
       audit(user, "plan.item.deleted", previous.id, { planId: plan.id, planName: plan.name, ...previous });
@@ -1889,6 +1910,43 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     changed(user, { planId: plan.id });
     ok(res, writeView(plan.id, user));
   });
+
+  /** Silinenler'den geri yükleme (2.5.8, S-258-34 = A): aynı vade, tutar ve açıklama; hâlâ bağsız duran tahsilatları yeniden bağlanır. */
+  function restoreItem(user, item, { row, rowid, entries = [], sum = 0 }) {
+    const plan = store.get("SELECT id, name, total, deleted_at AS deletedAt FROM plans WHERE id = ?", row.plan_id);
+    if (!plan) throw new HttpError(409, "Taksit geri yüklenmedi: taksit kartı artık yok.", { code: "plan-item-restore" });
+    if (plan.deletedAt) throw new HttpError(409, `Taksit geri yüklenmedi: “${plan.name}” taksit kartı silinmiş. Önce kartı geri yükleyin.`, { code: "plan-item-restore" });
+    const left = store.get("SELECT COALESCE(SUM(amount), 0) AS amount, COUNT(*) AS n FROM plan_items WHERE plan_id = ?", plan.id);
+    // Taksitleri kart tutarını zaten aşan (elle yazılmış) kart, silmeden önceki toplamına kadar döner.
+    if (roundMoney(left.amount + row.amount) > Math.max(roundMoney(plan.total), sum) + 0.004 || left.n >= MAX_ITEMS)
+      throw new HttpError(409, `Taksit geri yüklenmedi: “${plan.name}” kartının taksitleri bu arada yeniden düzenlendi (taksitler ${tl(left.amount)}, kart ${tl(plan.total)}; ${tl(row.amount)} sığmıyor). Gerekiyorsa kartın taksitlerini elle düzeltin.`, { code: "plan-item-restore" });
+    let bound = 0;
+    store.tx(() => {
+      const free = Number(rowid) > 0 && !store.get("SELECT 1 AS found FROM plan_items WHERE rowid = ?", rowid);
+      const values = { ...(free ? { rowid: Number(rowid) } : {}), ...row };
+      store.run(`INSERT INTO plan_items (${Object.keys(values).join(", ")}) VALUES (${Object.keys(values).map(() => "?").join(", ")})`, ...Object.values(values));
+      for (const id of entries) bound += store.run("UPDATE plan_entries SET item_id = ? WHERE id = ? AND plan_id = ? AND item_id IS NULL", row.id, id, plan.id).changes;
+      trash.markRestored(item.id, user);
+      audit(user, "plan.item.restored", row.id, { planId: plan.id, planName: plan.name, dueDate: row.due_date, amount: row.amount });
+    });
+    changed(user, { planId: plan.id });
+    const lost = entries.length - bound;
+    return `Taksit “${plan.name}” kartına geri geldi.${lost ? ` Taksite bağlı ${lost} tahsilat bu arada silinmiş ya da başka taksite sayılmış; yeniden bağlanmadı.` : ""}`;
+  }
+  /** Boş taksit grubu: alt grupları ve silinmiş kartlarının grup bağıyla döner. */
+  function restoreGroup(user, item, { group, children = [], plans: members = [] }) {
+    const word = group.parent_id ? "alt grup" : "grup";
+    if (group.parent_id && !groupOrNull(group.parent_id)) throw new HttpError(409, `“${group.name}” alt grubu geri yüklenmedi: bağlı olduğu grup silinmiş. Önce o grubu geri yükleyin.`, { code: "plan-group-restore" });
+    if (store.get("SELECT 1 AS found FROM plan_groups WHERE name = ? COLLATE NOCASE AND COALESCE(parent_id, '') = ?", group.name, group.parent_id || "")) throw new HttpError(409, `“${group.name}” geri yüklenmedi: bu adda bir ${word} zaten var.`, { code: "plan-group-restore" });
+    store.tx(() => {
+      for (const row of [group, ...children]) store.run(`INSERT INTO plan_groups (${Object.keys(row).join(", ")}) VALUES (${Object.keys(row).map(() => "?").join(", ")})`, ...Object.values(row));
+      for (const id of members) store.run(`UPDATE plans SET ${group.parent_id ? "subgroup_id" : "group_id"} = ? WHERE id = ? AND ${group.parent_id ? "subgroup_id IS NULL AND group_id = ?" : "group_id IS NULL"}`, group.id, id, ...(group.parent_id ? [group.parent_id] : []));
+      trash.markRestored(item.id, user);
+      audit(user, "plan.group.restored", group.id, { name: group.name, parentId: group.parent_id });
+    });
+    changed(user, { groups: true });
+    return `“${group.name}” ${word === "grup" ? "grubu" : "alt grubu"} geri geldi.`;
+  }
 
   // ---------- Hareketler: tahsilat ve ödeme/iade ----------
   const entryInput = (body, planId) => {
@@ -3042,5 +3100,5 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // ikinci kez saymaz; aktarma "kartı var" der.
   const linkedCases = source => new Set(store.all("SELECT case_key AS k FROM plans WHERE deleted_at IS NULL AND case_key <> '' AND case_source = ?", source || "").map(row => row.k));
 
-  return { coverBefore, cutOwnCover, leftBefore, isCover, respreadPlan, respreadDiscount, respreadAfter, respreadRestored, lastDiscountedCard, carryDiscounts, discountGuard, assertDiscountDay, assertDiscountEdit, assertDiscountHome, shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, invoiceCovers, invoiceShares, assertRestorable, assertRestoredFits, assertCloseOpen, bouncedOf, assertRoom, collectRoom: planId => roomOf(planId)?.left ?? null, closeDayOf, trimCovers, shrinkPlan, shrinkListed, shrinkTail, heldOwnRemaining, cutTargets, settleCoverOnCancel, debtCovers, shrinkForDebt, regrowForDebt, settleGrown, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
+  return { restoreItem, restoreGroup, coverBefore, cutOwnCover, leftBefore, isCover, respreadPlan, respreadDiscount, respreadAfter, respreadRestored, lastDiscountedCard, carryDiscounts, discountGuard, assertDiscountDay, assertDiscountEdit, assertDiscountHome, shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, invoiceCovers, invoiceShares, assertRestorable, assertRestoredFits, assertCloseOpen, bouncedOf, assertRoom, collectRoom: planId => roomOf(planId)?.left ?? null, closeDayOf, trimCovers, shrinkPlan, shrinkListed, shrinkTail, heldOwnRemaining, cutTargets, settleCoverOnCancel, debtCovers, shrinkForDebt, regrowForDebt, settleGrown, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
 }

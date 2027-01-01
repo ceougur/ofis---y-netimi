@@ -1094,7 +1094,7 @@
     }
   }
   async function deleteItem(plan, item) {
-    const ok = await HOF.confirm({ title: "Taksiti Sil", message: `${item.no}. taksit (${money(item.amount)}, vade ${HOF.formatDate(item.dueDate)}) silinecek. Ona bağlı tahsilatlar en eski açık taksite sayılır.`, confirmLabel: "Sil", danger: true });
+    const ok = await HOF.confirm({ title: "Taksiti Sil", message: `${item.no}. taksit (${money(item.amount)}, vade ${HOF.formatDate(item.dueDate)}) silinecek. Ona bağlı tahsilatlar en eski açık taksite sayılır. ${HOF.trashHint()}`, confirmLabel: "Sil", danger: true });
     if (!ok) return;
     try {
       applyPlan(await HOF.api(`/api/workspace/plans/${encodeURIComponent(plan.id)}/items/${encodeURIComponent(item.id)}`, { method: "DELETE" }));
@@ -1226,7 +1226,7 @@
         });
         return;
       }
-      const ok = await HOF.confirm({ title: target.parent ? "Alt Grubu Sil" : "Grubu Sil", message: `“${target.name}” silinecek. İçinde kart varsa silinemez; önce kartları taşıyın.`, confirmLabel: "Sil", danger: true });
+      const ok = await HOF.confirm({ title: target.parent ? "Alt Grubu Sil" : "Grubu Sil", message: `“${target.name}” silinecek. İçinde kart varsa silinemez; önce kartları taşıyın. ${HOF.trashHint()}`, confirmLabel: "Sil", danger: true });
       if (!ok) return;
       try {
         await refresh(await HOF.api(`/api/workspace/plans/groups/${encodeURIComponent(target.id)}`, { method: "DELETE" }));

@@ -5992,16 +5992,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (!(amount > 0)) throw new HttpError(400, "Mahsup tutarı sıfırdan büyük olmalı.", { code: "offset-amount-invalid" });
     const date = period ? period.movementDate(body) : (body.date ? String(body.date).slice(0, 10) : today());
     const note = limited(body.note, 300, "Açıklama");
-    if (isSummaryRow(counterId)) throw new HttpError(409, "Devrin özet satırı mahsup edilemez; listeden açık kalemi seçin.", { code: "offset-devir-summary" });
-    const candidates = offsetCandidates(row, user);
-    if (counterType === "invoice" && store.get("SELECT plan_id AS planId FROM invoices WHERE id = ? AND account_id = ?", counterId, row.accountId)?.planId) throw new HttpError(409, PLANNED_OFFSET, { code: "offset-planned" });
-    const counter = (counterType === "invoice" ? candidates.invoices : candidates.entries).find(item => item.id === counterId);
-    if (!counter) throw new HttpError(409, counterType === "invoice" ? "Karşı fatura bu carinin açık, karşı yöndeki faturası olmalı." : "Karşı satır bu carinin kapanmamış Alacak/Borç Yaz satırı olmalı.", { code: "offset-counter-not-open" });
-    const counterLeft = counterType === "invoice" ? counter.open : counter.left;
-    const cards = seesPlans(user);
-    if (amount > candidates.open + 0.004) throw new HttpError(409, `Mahsup tutarı faturanın açık tutarını (${tl(cards ? candidates.open : candidates.suggest)}) aşamaz.`, { code: "offset-exceeds-open" });
-    if (amount > counterLeft + 0.004) throw new HttpError(409, `Mahsup tutarı karşı belgenin kalanını (${tl(cards ? counterLeft : counter.shownOpen ?? counterLeft)}) aşamaz.`, { code: "offset-exceeds-counter" });
-    if (date < row.issueDate || (counterType === "invoice" && date < counter.issueDate) || (counterType === "entry" && date < counter.date)) throw new HttpError(409, "Mahsup tarihi iki belgenin tarihinden önce olamaz.", { code: "offset-date-before" });
+    assertOffset(user, row, { counterType, counterId, amount, date });
     const id = newId("offset");
     store.tx(() => {
       if (counterType === "entry") openReopened(store, bank, row.accountId, counterId, { userId: user.id, at: now(), lock: period?.lockedUntil?.() || "" });
@@ -6012,11 +6003,35 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     publish(user, { kind: "accounts", accountId: row.accountId });
     return id;
   }
+  /** Mahsup bugünkü açık tutarlara ve tarihlere sığıyor mu (Mahsup Et ve Silinenler'den geri yükleme). */
+  function assertOffset(user, row, { counterType, counterId, amount, date }) {
+    if (isSummaryRow(counterId)) throw new HttpError(409, "Devrin özet satırı mahsup edilemez; listeden açık kalemi seçin.", { code: "offset-devir-summary" });
+    const candidates = offsetCandidates(row, user);
+    if (counterType === "invoice" && store.get("SELECT plan_id AS planId FROM invoices WHERE id = ? AND account_id = ?", counterId, row.accountId)?.planId) throw new HttpError(409, PLANNED_OFFSET, { code: "offset-planned" });
+    const counter = (counterType === "invoice" ? candidates.invoices : candidates.entries).find(item => item.id === counterId);
+    if (!counter) throw new HttpError(409, counterType === "invoice" ? "Karşı fatura bu carinin açık, karşı yöndeki faturası olmalı." : "Karşı satır bu carinin kapanmamış Alacak/Borç Yaz satırı olmalı.", { code: "offset-counter-not-open" });
+    const counterLeft = counterType === "invoice" ? counter.open : counter.left;
+    const cards = seesPlans(user);
+    if (amount > candidates.open + 0.004) throw new HttpError(409, `Mahsup tutarı faturanın açık tutarını (${tl(cards ? candidates.open : candidates.suggest)}) aşamaz.`, { code: "offset-exceeds-open" });
+    if (amount > counterLeft + 0.004) throw new HttpError(409, `Mahsup tutarı karşı belgenin kalanını (${tl(cards ? counterLeft : counter.shownOpen ?? counterLeft)}) aşamaz.`, { code: "offset-exceeds-counter" });
+    if (date < row.issueDate || (counterType === "invoice" && date < counter.issueDate) || (counterType === "entry" && date < counter.date)) throw new HttpError(409, "Mahsup tarihi iki belgenin tarihinden önce olamaz.", { code: "offset-date-before" });
+  }
   function removeOffset(user, row, offsetId) {
     const offset = store.get(`${OFFSET_SQL} WHERE id = ? AND (invoice_id = ? OR (counter_type = 'invoice' AND counter_id = ?))`, limited(offsetId, 120, "Mahsup"), row.id, row.id);
     if (!offset) throw new HttpError(404, "Mahsup fişi bulunamadı; kaldırılmış olabilir.");
     period?.assertOpen(offset.date, "Bu mahsup");
     const cards = store.tx(() => {
+      // 2.5.8 (S-258-34 = A): mahsup Silinenler'de durur; aynı gün, tutar ve karşı belgeyle geri kurulur.
+      const { __rowid: rowid, ...raw } = store.get("SELECT rowid AS __rowid, * FROM invoice_offsets WHERE id = ?", offset.id);
+      const owner = raw.invoice_id === row.id ? row : invoiceRow(raw.invoice_id);
+      trash?.add({
+        kind: "invoice-offset",
+        ref: offset.id,
+        title: `${displayNo(owner)} ↔ ${offsetLabel(offset)}`,
+        detail: [parseJson(owner.partyJson, {}).name || owner.accountName, tl(offset.amount), dayText(offset.date)].filter(Boolean).join(" · "),
+        payload: { offset: raw, rowid },
+        user,
+      });
       store.run("DELETE FROM invoice_offsets WHERE id = ?", offset.id);
       audit(user, "invoice.offset.removed", row.id, { number: row.number, offsetId: offset.id, amount: offset.amount, counterType: offset.counterType, counterId: offset.counterId });
       return returnRecut()?.settleAfter(user, row.accountId, offset.createdAt, `Mahsup kaldırıldı ${row.number}`) || [];
@@ -6024,6 +6039,33 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     for (const planId of cards) publish(user, { kind: "plans", planId });
     publish(user, { kind: "invoices", invoiceId: row.id, accountId: row.accountId });
     publish(user, { kind: "accounts", accountId: row.accountId });
+  }
+  /** Kaldırılan mahsup Silinenler'den geri kurulur: Mahsup Et'in denetimleriyle, kendi günü ve yazım anıyla. */
+  function restoreOffset(user, item, { offset, rowid }) {
+    const gone = id => store.get("SELECT title FROM trash WHERE kind = 'invoice' AND ref = ? AND restored_at IS NULL", id)?.title;
+    for (const id of [offset.invoice_id, ...(offset.counter_type === "invoice" ? [offset.counter_id] : [])])
+      if (!store.get("SELECT 1 AS found FROM invoices WHERE id = ?", id)) throw new HttpError(409, `Mahsup geri yüklenmedi: ${gone(id) ? `${gone(id)} silinmiş. Önce faturayı geri yükleyin.` : "mahsubun faturası artık yok."}`, { code: "offset-restore" });
+    const row = invoiceRow(offset.invoice_id);
+    period?.restoreDate(offset.date, "Bu mahsup");
+    try {
+      assertOffset(user, row, { counterType: offset.counter_type, counterId: offset.counter_id, amount: offset.amount, date: offset.date });
+    } catch (error) {
+      if (!(error instanceof HttpError)) throw error;
+      throw new HttpError(error.status, `Mahsup geri yüklenmedi: ${error.message} Gerekiyorsa faturanın kartından yeni mahsup yapın.`, { code: error.extra?.code || "offset-restore" });
+    }
+    const cards = store.tx(() => {
+      if (offset.counter_type === "entry") openReopened(store, bank, row.accountId, offset.counter_id, { userId: user.id, at: now(), lock: period?.lockedUntil?.() || "" });
+      const free = Number(rowid) > 0 && !store.get("SELECT 1 AS found FROM invoice_offsets WHERE rowid = ?", rowid);
+      const values = { ...(free ? { rowid: Number(rowid) } : {}), ...offset };
+      store.run(`INSERT INTO invoice_offsets (${Object.keys(values).join(", ")}) VALUES (${Object.keys(values).map(() => "?").join(", ")})`, ...Object.values(values));
+      trash.markRestored(item.id, user);
+      audit(user, "invoice.offset.restored", row.id, { number: row.number, offsetId: offset.id, amount: offset.amount, counterType: offset.counter_type, counterId: offset.counter_id });
+      return returnRecut()?.settleAfter(user, row.accountId, offset.created_at, `Mahsup geri yüklendi ${row.number}`) || [];
+    });
+    for (const planId of cards) publish(user, { kind: "plans", planId });
+    publish(user, { kind: "invoices", invoiceId: row.id, accountId: row.accountId });
+    publish(user, { kind: "accounts", accountId: row.accountId });
+    return `Mahsup geri kuruldu: ${displayNo(row)}, ${tl(offset.amount)}. İki belgenin ödenme durumu yeniden hesaplandı.`;
   }
   router.get("/api/workspace/invoices/:id/offsets", async ({ req, res, params }) => {
     const user = requireView(req);
@@ -7585,5 +7627,5 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     doc.paymentDraft = {};
     return writeDraft(user, doc);
   }
-  return { prepareRepeats: safeRepeats, returnCuts, pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, searchItems, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
+  return { restoreOffset, prepareRepeats: safeRepeats, returnCuts, pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, searchItems, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
 }
