@@ -572,11 +572,16 @@
     const subSelect = dialog.querySelector('select[name="subgroupId"]');
     const groupName = dialog.querySelector('input[name="groupName"]').closest(".hof-field");
     const subName = dialog.querySelector('input[name="subgroupName"]').closest(".hof-field");
+    // Grup boşaltılıp ya da değiştirilip aynı grup yeniden seçilince alt grubu geri gelir (önceden boş kalıyor, Kaydet alt grubu siliyordu).
+    const chosen = new Map();
+    let shown = groupSelect.value;
     const sync = () => {
+      if (shown) chosen.set(shown, subSelect.value);
+      shown = groupSelect.value;
       groupName.hidden = groupSelect.value !== "\u0001yeni";
       const group = groups.find(item => item.id === groupSelect.value);
       const subs = group ? group.subgroups : [];
-      const current = subSelect.value;
+      const current = chosen.get(shown) ?? subSelect.value;
       subSelect.innerHTML = `<option value="">— Yok —</option>${subs.map(item => `<option value="${esc(item.id)}">${esc(item.name)}</option>`).join("")}<option value="\u0001yeni">+ Yeni Alt Grup Yaz…</option>`;
       subSelect.value = [...subSelect.options].some(option => option.value === current) ? current : "";
       subSelect.disabled = !groupSelect.value;

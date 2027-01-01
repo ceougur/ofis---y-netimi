@@ -71,6 +71,37 @@ export function peopleOf(store) {
 }
 
 /**
+ * Kayda bağlı satırın (not, telefon, haciz) bugün hangi kaydın kartında durduğunu söyleyen işlev: { key, record }; record ({ datasetKey, key, tab, values }) yalnız kişisi belliyse. Hiçbir
+ * kartta görünmeyen satır (kaydı silinmiş, sekmesi gizlenmiş, numarası bugün hiçbir sayfada yok) null. Kartın süzgecinin (ownCaseRows) kendisiyle bulunur. id boşsa satırın sayfası bilinmez.
+ */
+export function caseCards(store, dataset) {
+  const known = new Map();
+  const pagesOf = key => {
+    if (!known.has(key)) {
+      known.set(key, store.all(PAGES, key).map(({ page }) => {
+        const loaded = store.all("SELECT tab, values_json AS v FROM dataset_rows WHERE dataset_key = ? AND case_key = ? ORDER BY position LIMIT 20", page, key);
+        const added = store.all("SELECT values_json AS v FROM records WHERE source_name = ? AND case_key = ?", page, key).map(row => ({ ...row, added: true }));
+        const rows = dataset.visibleRows([...loaded, ...added].map(row => ({ datasetKey: page, key, tab: row.tab || "", values: read(row.v), added: row.added })));
+        const shown = dataset.shownValues(rows);
+        return { rows: rows.map((row, index) => ({ ...row, values: shown[index] })), own: ownCaseRows(store, dataset, { key, page }) };
+      }).filter(page => page.rows.length));
+    }
+    return known.get(key);
+  };
+  return ({ id, key }) => {
+    let found = null;
+    for (const page of pagesOf(key)) {
+      const [row] = page.own([{ id }]);
+      if (!row) continue;
+      // Numara sayfanın birden çok satırındaysa (borçlu ile kefil, iki sekmede iki kişi) hangisinin olduğu bilinmez.
+      if (!row.unsure && page.rows.length === 1) return { key, record: page.rows[0] };
+      found = { key, record: null };
+    }
+    return found;
+  };
+}
+
+/**
  * Kayıt geçmişinin satırlarını açık sayfanın (page) kişisine göre süzen işlev: başka sayfadaki kişinin satırı çıkar. Kime ait olduğu bilinmeyen satır kalır, "unsure" ile: sayfası
  * yazılmamış ve numara başkasının da olduğu bir sayfada, ya da yazıldığı sayfa (veya o sayfadaki numara) bugün yok ya da oradaki kayıt silinmiş, ya da oradaki kişinin aynı kişi olduğu belli değil.
  */

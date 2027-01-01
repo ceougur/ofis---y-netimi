@@ -1285,12 +1285,13 @@
     HOF.emit("insight", insight);
     renderKpis();
     const s = analysis.sector;
+    const verified = verifiedCards(analysis);
     const details = {
       read: `${number(analysis.rowCount)} kayıt, ${number(analysis.columnCount)} kolon${analysis.tabs?.length > 1 ? `, ${number(analysis.tabs.length)} sekme` : ""} · ${number(analysis.ms)} ms`,
       types: typesSummary(analysis),
       importance: analysis.order.slice(0, 4).map(nice).join(" › "),
       sector: s.suggestion === "genel" ? "Belirgin bir sektör bulunamadı" : `${s.suggestionSector?.name} · ${LEVEL_TEXT[s.level]}`,
-      ready: `${number(verifiedCards(analysis))} özet kartı doğrulandı · veri sağlığı %${analysis.quality.score} · arama hazır`,
+      ready: `${verified ? `${number(verified)} özet kartı doğrulandı · ` : ""}veri sağlığı %${analysis.quality.score} · arama hazır`,
     };
     for (const [id] of steps) {
       setStep(id, "active");

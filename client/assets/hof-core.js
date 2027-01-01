@@ -1456,8 +1456,9 @@
     document.addEventListener("keydown", onKey, true);
     if (dismissible) {
       node.querySelector(".hof-modal-close").onclick = () => userClose();
+      // Açan düğmeye çift tıklamanın ikinci basışı pencerenin dışına denk gelir; kapatma sayılmaz.
       node.addEventListener("mousedown", event => {
-        if (event.target === node) userClose();
+        if (event.target === node && !(event.detail > 1)) userClose();
       });
     }
     document.body.appendChild(node);

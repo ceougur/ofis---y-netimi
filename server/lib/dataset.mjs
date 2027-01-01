@@ -520,6 +520,20 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
       return String(written.get(`${item.datasetKey}\u0000${item.key}\u0000${field}`) ?? item.values?.[field] ?? "").replace(/\s+/g, " ").trim();
     });
   }
+  /** Kayıt satırları bugün tabloda görünüyor mu (gizlenen sekmede değil); sekmesi yazılı olmayan satır yerleştiği sekmeyle (view() gibi). list: shownValues'unki; added: programda eklenen kayıt. */
+  function visibleRows(list) {
+    return list.filter(({ datasetKey, key, tab, values, added }) =>
+      withKey(datasetKey, () => {
+        const { hidden } = tabSettings();
+        if (!Object.keys(hidden).length) return true;
+        if (added) return !isHiddenTab(placeRecord(values, APP_TAB), hidden);
+        const stored = String(tab || values.__sheet || "").trim();
+        if (stored || !tabColumns().size) return !isHiddenTab(stored, hidden);
+        const patch = Object.fromEntries(store.all("SELECT field, value FROM overrides WHERE source_name = ? AND case_key = ? AND field NOT LIKE '\\_\\_%' ESCAPE '\\'", datasetKey, key).map(item => [item.field, item.value]));
+        return !isHiddenTab(placeUntabbed({ values }, patch), hidden);
+      }),
+    );
+  }
   /** Kayıtların ekranda görünen değerleri: programda yapılan hücre düzeltmeleriyle (rapor ve aynı numaralı kişilerin ayırt edilmesi). list: recordNames'inki; dönüş: değerler, aynı sırada. */
   function shownValues(list) {
     const patches = new Map();
@@ -790,8 +804,8 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
   const hasData = () => rowCount() > 0 || recordCount() > 0 || Boolean(linkedUrl());
   // Sayfa şeridindeki sayı (2.0.25, müşteri: "sekmeyi sildim, yukarıda hâlâ 109 kayıt diyor"): "Sekmeyi Sil" sekmeyi
   // ekrandan kaldırır, veri durur; şerit gizli sekmenin satırlarını, oraya programda eklenmiş kayıtları (2.5.7) ve "Kaydı Sil" ile silinen
-  // satırları saymaz. Sekmesiz eski satırın yerleşimi (placeRecord) burada izlenmez. Gizli sekme sayımı bütün satırları tarar; sonuç
-  // satır ve kayıt sayısı, silinen sayısı, değişim zamanları ve gizli sekme ayarıyla önbellekte tutulur.
+  // satırları saymaz. Sekmesi yazılı olmayan satır ve sekmesi tablodan kalkmış kayıt, tabloda yerleştiği sekmeyle sayılır (2.5.8). Gizli sekme sayımı
+  // bütün satırları tarar; sonuç satır ve kayıt sayısı, silinen sayısı, değişim zamanları ve gizli sekme ayarıyla önbellekte tutulur.
   const visibleCounts = new Map();
   function visibleCount() {
     const key = activeKey();
@@ -804,17 +818,34 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
     if (!Object.keys(hidden).length) return { rows: total - removed, records: added.count };
     const stamp = `${total}|${removed}|${added.count}|${added.at || ""}|${sget(S.changedAt, "")}|${JSON.stringify(hidden)}`;
     const cached = visibleCounts.get(key);
-    if (cached?.stamp === stamp) return cached.count;
+    // Yerleşim, yapılan düzeltmelere de bakar: yalnız yerleşen satır varsa onlar da izlenir.
+    const edits = () => JSON.stringify(store.get("SELECT COUNT(*) AS n, MAX(updated_at) AS at FROM overrides WHERE source_name = ?", key));
+    if (cached?.stamp === stamp && (!cached.edits || cached.edits === edits())) return cached.count;
     const count = { rows: 0, records: added.count };
     const tabs = new Set();
+    let placed = false;
+    let untabbed = false;
     const sql = "SELECT COALESCE(NULLIF(r.tab, ''), json_extract(r.values_json, '$.__sheet'), '') AS tab, SUM(NOT EXISTS (SELECT 1 FROM deleted_records d WHERE d.source_name = r.dataset_key AND d.case_key = r.case_key)) AS count FROM dataset_rows r WHERE r.dataset_key = ? GROUP BY 1";
     for (const row of store.all(sql, key)) {
       if (row.tab) tabs.add(row.tab);
+      else untabbed = true;
       if (!isHiddenTab(row.tab, hidden)) count.rows += row.count;
     }
-    // Eklendiği sekme artık tabloda yoksa kayıt başka sekmede görünür (placeRecord): sayılır.
-    if (tabs.size) for (const row of store.all(`SELECT COALESCE(json_extract(r.values_json, '$.__sheet'), '') AS tab, COUNT(*) AS count ${live} GROUP BY 1`, key)) if (isHiddenTab(row.tab, hidden) && (tabs.has(row.tab) || row.tab === APP_TAB)) count.records -= row.count;
-    visibleCounts.set(key, { stamp, count });
+    if (tabs.size) {
+      let adrift = false;
+      for (const row of store.all(`SELECT COALESCE(json_extract(r.values_json, '$.__sheet'), '') AS tab, COUNT(*) AS count ${live} GROUP BY 1`, key)) {
+        if (!tabs.has(row.tab) && row.tab !== APP_TAB) adrift = true;
+        else if (isHiddenTab(row.tab, hidden)) count.records -= row.count;
+      }
+      if (adrift || untabbed) {
+        placed = true;
+        const office = readOffice();
+        if (adrift) count.records = office.records.filter(record => !isHiddenTab(record.tab, hidden)).length;
+        tabColumns();
+        for (const row of loadRows().untabbed) if (!office.deleted.has(row.caseKey) && isHiddenTab(placeUntabbed(row, office.overrides.get(row.caseKey)), hidden)) count.rows -= 1;
+      }
+    }
+    visibleCounts.set(key, { stamp, count, edits: placed ? edits() : "" });
     return count;
   }
 
@@ -2027,7 +2058,7 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
   return {
     view, summary, info, stage, commit, sync, unlink, remove, missingRows, resolveMissing, adoptLegacySheetUrl, hasData, start, stop, invalidate, onChange, identity, pinLegacyIdentity,
     sessions, selectSession, renameSession, deleteSession, currentKey: activeKey, settingKey: name => sk(name), withKey, setFreeProvider, dataTabs, baseValue, unflag, hasRecord, liveKey,
-    renameTab, hideTab, unhideTab, hiddenTabs, originalTab, placeOf,
+    renameTab, hideTab, unhideTab, hiddenTabs, originalTab, placeOf, visibleRows,
     addColumn, hideColumn, unhideColumn, hiddenColumns, layoutTab, columnLayout: readLayout,
     setColumnOrder, nameField, recordNames, shownValues,
   };

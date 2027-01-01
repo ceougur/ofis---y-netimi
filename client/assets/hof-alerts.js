@@ -357,6 +357,7 @@
       if (alert.type === "task") {
         await HOF.api(`/api/workspace/tasks/${encodeURIComponent(alert.taskId)}/complete`, { method: "POST" });
         tasks = tasks.filter(task => task.id !== alert.taskId);
+        HOF.emit("task-completed", alert.taskId);
         message = `“${alert.title}” görevi tamamlandı.`;
       } else if (alert.item.recurring) {
         await HOF.api("/api/workspace/dues/settle", { method: "POST", body: { id: alert.item.id, reason: "paid" } });
@@ -662,12 +663,15 @@
     });
   }
 
-  async function loadTasks() {
+  async function readTasks() {
     try {
       tasks = await HOF.api("/api/workspace/tasks?status=open&mine=1");
     } catch {
       tasks = [];
     }
+  }
+  async function loadTasks() {
+    await readTasks();
     await loadUpdate();
     await loadOpening();
     enqueue();
@@ -697,8 +701,12 @@
 
   HOF.whenReady(() => {
     // Açılışta ekran yerleşsin diye bir süre beklenir; takvim geldikçe yeni bildirimler kuyruğa girer.
-    // Kaldırılanlar önce gelir; ilk bildirim kuyruğu kaldırılanları göstermesin.
-    loadDismissed().finally(() => setTimeout(loadTasks, 2500));
+    // Kaldırılanlar önce gelir; ilk bildirim kuyruğu kaldırılanları göstermesin. Zilin sayısı beklemez: görevler, yeni sürüm ve açılış kayıtları hemen okunur.
+    loadDismissed().finally(async () => {
+      setTimeout(loadTasks, 2500);
+      await Promise.all([readTasks(), loadUpdate(), loadOpening()]);
+      updateBadge();
+    });
     HOF.on("dues", () => setTimeout(() => loadUpdate().then(loadOpening).finally(enqueue), 300));
     // Olay tabanlı akış (v2.0.2): gün dönümünde sunucu "alerts.refresh" gönderir; takvim yeniden alınır (sunucuda
     // parmak izi değiştiği için bir kez hesaplanır). Sekme uzun süre arka planda kaldıysa görünür olunca da yenilenir.
@@ -712,6 +720,13 @@
     });
     HOF.on("live:workspace.changed", change => {
       if (change?.kind === "task") tasksSoon();
+    });
+    // Canlı olay işi yapanın kendi ekranına gelmez: Görevler penceresinden tamamlanan görevin köşedeki bildirimi ve zildeki sayısı burada düşer.
+    HOF.on("task-completed", id => {
+      if (!tasks.some(task => task.id === id)) return;
+      tasks = tasks.filter(task => task.id !== id);
+      updateBadge(); // köşe bildirimi kapalıysa enqueue sayıyı yenilemez
+      enqueue();
     });
     HOF.onDom(() => updateBadge());
     // Program açık kaldıkça 3 saati dolan bildirimler yeniden kuyruğa girer.
