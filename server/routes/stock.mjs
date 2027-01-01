@@ -684,6 +684,9 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         const later = same || !(back(previous) || back(input)) ? null : returnRecut()?.recutLater(user, { accountId: stays ? input.accountId : previous.accountId, since: previous.createdAt, include: stays ? previous.id : "", note: "Stok iadesi düzeltildi", grown });
         plans()?.settleGrown?.(user, previous.accountId, later?.grown || grown, "Stok iadesi düzeltildi");
         for (const id of [...grown.map(plan => plan.id), ...(later?.cards || [])]) cards.add(id);
+        // S-258-77 = A: düzeltilen açık hesap satış / alıştan sonra yazılmış iadeler de taksitlere yeniden paylaştırılır.
+        const moved = ["kind", "reason", "pay", "date", "accountId"].some(key => (previous[key] || "") !== (input[key] || "")) || roundMoney(previous.amount) !== roundMoney(input.amount);
+        if (moved && !back(previous) && !back(input)) for (const id of new Set([previous.accountId, input.accountId].filter(Boolean))) for (const planId of returnRecut()?.settleAfter(user, id, previous.createdAt, "Stok hareketi düzeltildi") || []) cards.add(planId);
         // 2.5.7 (S-256-3a = A): düzeltilen girişin fiyatı kartta duruyorsa kart da düzelir; iadeye çevrilen giriş hiç alınmamış gibidir, yeniden alışa çevrilince fiyatı geri gelir. Fiyatsız girişe sonradan yazılan fiyat fiyatsız karta geçer.
         const cardPrice = purchase && !input.reason && input.unitPrice > 0 && !(Number(previous.unitPrice) > 0) && !(Number(product.unitPrice) > 0);
         if (cardPrice) store.run("UPDATE stock_items SET unit_price = ?, updated_at = ? WHERE id = ?", input.unitPrice, now(), item.id);
@@ -730,7 +733,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
           const later = returnRecut()?.recutLater(user, { accountId: previous.accountId, since: previous.createdAt, note: "Stok iadesi silindi", grown });
           plans()?.settleGrown?.(user, previous.accountId, later?.grown || grown, "Stok iadesi silindi");
           cards = [...new Set([...grown.map(plan => plan.id), ...(later?.cards || [])])];
-        }
+        } else if (previous.pay === "account") cards = returnRecut()?.settleAfter(user, previous.accountId, previous.createdAt, "Stok hareketi silindi") || [];
         trash?.add({ kind: "stock-move", ref: previous.id, title: item.name, detail: `${previous.kind === "in" ? "Giriş" : "Çıkış"} ${qtyText(previous.qty)} ${item.unit}${previous.note ? ` · ${previous.note}` : ""}`, payload: { ...previous, itemId: item.id, itemName: item.name, unit: item.unit }, user });
         audit(user, "stock.move.deleted", previous.id, { itemId: item.id, itemName: item.name, ...previous });
         if (previous.kind === "in" && !previous.reason && canUser(user, "stock.manage")) refreshCardPrices(store, [{ itemId: item.id, price: previous.unitPrice, id: previous.id, at: previous.createdAt }], lastTraceAt(store));
@@ -1013,14 +1016,14 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
             bank.eventFor("stock_moves", { kind: move.kind, pay: move.pay, amount: move.amount, date: move.date, method: move.method, event_id: payload.eventId || "" }), openingFlag(move), payload.createdBy || user.id, payload.createdAt || now(), user.id, now(),
           );
           const back = move.reason === "return" && move.pay === "account";
-          syncAccount(user, item, entry.ref, move, "", back ? payload.createdAt : "");
+          syncAccount(user, item, entry.ref, move, "", payload.createdAt || "");
           // 2.5.0 İzleyen tur 2 — İş 5 (§20.5): geri yüklenen müşteri iadesi kartı yeniden küçültür (silmede geri büyümüştü; kayıtla).
           if (back && plans()?.trimCovers) {
             cards = trimReturn(user, entry.ref, move.accountId, accountNote(item, move)).map(plan => plan.id);
             // S-258-68 = A: hiç silinmemiş gibi — kart, iadenin ilk yazıldığı andaki deftere göre kesilir; sonraki iadeler de yeniden.
             const later = returnRecut()?.recutLater(user, { accountId: move.accountId, since: payload.createdAt || "", include: entry.ref, note: "Stok iadesi geri yüklendi" });
             cards = [...new Set([...cards, ...(later?.cards || [])])];
-          }
+          } else if (move.pay === "account") cards = returnRecut()?.settleAfter(user, move.accountId, payload.createdAt || "", "Stok hareketi geri yüklendi") || [];
         }
         trash.markRestored(entry.id, user);
         audit(user, "stock.move.restored", entry.ref, { itemId: item.id, kind: move.kind, qty: move.qty });
@@ -1031,7 +1034,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     k7.prime(result);
     changed(user, { itemId: item.id });
     changed(user, { kind: "cash" });
-    // 2.5.0 İzleyen tur 3 (§21.2): geri yüklenen müşteri iadesi kartı yeniden küçülttüyse cari ve kart ekranları da yenilenir (yalnız iade yolu).
+    // 2.5.0 İzleyen tur 3 (§21.2): geri yüklenen hareket kartı değiştirdiyse cari ve kart ekranları da yenilenir.
     if (cards.length) {
       publishAccounts(user, [move.accountId]);
       publishCards(user, cards);

@@ -17,10 +17,16 @@ const kart = (gun, toplam, taksitler) => elle(gun, async (p, o) => {
   o.k.push(id);
   for (const [vade, tutar] of taksitler) await p.ok("taksit", p.api.post(p.w(`plans/${id}/items`), { dueDate: g(vade), amount: String(tutar) }));
 });
-const stoktan = (gun, tutar) => elle(gun, async (p, o) => {
+const stok = (gun, tutar, hareket) => elle(gun, async (p, o) => {
   o.urun ||= (await p.ok("ürün", p.api.post(p.w("stock"), { name: `Mal ${o.ad}`, unit: "Adet", unitPrice: "10", openingQty: "1000", openingCash: false, openingDate: g(gun) }))).id;
-  await p.ok("stoktan iade", p.api.post(p.w(`stock/${o.urun}/moves`), { kind: "in", reason: "return", qty: String(tutar / 10), unitPrice: "10", pay: "account", accountId: o.C, date: g(gun) }));
+  const { moves } = await p.ok("stok hareketi", p.api.post(p.w(`stock/${o.urun}/moves`), { ...hareket, qty: String(tutar / 10), unitPrice: "10", pay: "account", accountId: o.C, date: g(gun) }));
+  (o.m ||= []).push(moves.find(move => !o.m?.includes(move.id) && move.pay === "account").id);
 });
+const stoktan = (gun, tutar) => stok(gun, tutar, { kind: "in", reason: "return" });
+const stokSatis = (gun, tutar) => stok(gun, tutar, { kind: "out" });
+const hareket = (p, o) => p.w(`stock/${o.urun}/moves/${o.m[0]}`);
+const stokSil = gun => geriAlinan(elle(gun, (p, o) => p.ok("stok hareketi sil", p.api.del(hareket(p, o)))));
+const stokDuzelt = (gun, yazildigi, tutar) => elle(gun, (p, o) => p.ok("stok hareketi düzelt", p.api.put(hareket(p, o), { kind: "out", qty: String(tutar / 10), unitPrice: "10", pay: "account", accountId: o.C, date: g(yazildigi) })));
 const satir = (p, o, url = "") => p.w(`accounts/${o.C}/entries/${o.t.at(-1)}${url}`);
 const sil = gun => geriAlinan(elle(gun, (p, o) => p.ok("hareket sil", p.api.del(satir(p, o, "?cashForce=1")))));
 const duzelt = (gun, tutar, ek = {}) => elle(gun, (p, o) => p.ok("hareket düzelt", p.api.put(satir(p, o), { amount: String(tutar), cashForce: true, similarOk: true, ...ek })));
@@ -71,6 +77,10 @@ const H = {
   // Yanlış borç ve yanlış açık fatura yerindeyken iade onlardan düşer, kart küçülmez.
   "yanlış Borç Yaz silinir": { adim: [...IS, geriAlinan(borc("03.09", 300)), IADE, sil("12.09")], bekle: HIC },
   "yanlış açık fatura iptal edilir": { adim: [...IS, geriAlinan(parcaliFatura("03.09", 300)), IADE, iptal("12.09")], bekle: HIC },
+  "yanlış veresiye stok satışı silinir": { adim: [...IS, geriAlinan(stokSatis("03.09", 300)), IADE, stokSil("12.09")], bekle: HIC },
+  // 40'lık satış iadenin 40'ını karşılar; 60'ı ilk taksitten düşer.
+  "veresiye stok satışı 300 → 40": { adim: [...IS, stokSatis("03.09", 300), IADE, stokDuzelt("12.09", "03.09", 40)], ikiz: [...IS, stokSatis("03.09", 40), IADE], bekle: [[170, 400, 650], 650, [650, 650, [170, 230, 250]]] },
+  "silinen veresiye stok satışı geri yüklenir": { adim: [...IS, stokSatis("03.09", 300), IADE, stokSil("12.09"), geriYukle("13.09", o => o.m[0])], bekle: [[430, 660, 910], 910, [710, 710, [230, 230, 250]]] },
   // Arada yazılanlar yerinde kalır.
   "arada 60 alınır": { adim: [...IS, YANLIS, IADE, tahsilat("10.09", 60), sil("12.09")], bekle: [[70, 300, 550], 550, [610, 550, [70, 230, 250]]] },
   "iki iadenin arasındaki yanlış tahsilat": { adim: [...IS, stoktan("04.09", 20), YANLIS, IADE, sil("12.09")], bekle: [[110, 340, 590], 590, [590, 590, [110, 230, 250]]] },
