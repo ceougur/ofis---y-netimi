@@ -1,0 +1,21 @@
+{"ad": "e14-kalani-kapat",
+ "aciklama": "Kapatılmış siparişte yazma kapalı, var olan fatura açık; adı Kapatıldı / İptal Edildi; Yeniden Aç kaldığı yerden",
+ "kural": ["K4.2", "K4.3", "K4.4", "K4.7"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S1", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}]},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "60"}], "toplam": "7200.00"},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "D1", "tur": "taslak", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "10"}], "toplam": "1200.00"},
+  {"olay": "yeniden_ac", "bugun": "2026-10-02", "siparis": "S1", "bekle": {"sonuc": "red", "neden": "durum_uygun_degil"}},
+  {"olay": "kalani_kapat", "bugun": "2026-10-03", "siparis": "S1", "bekle": {"siparis": {"S1": {"durum": "Kapatıldı", "1": ["100", "60", "10", "40"]}}, "sipariste": {"A": "0"}}},
+  {"olay": "kalani_kapat", "bugun": "2026-10-03", "siparis": "S1", "bekle": {"sonuc": "red", "neden": "durum_uygun_degil"}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-03", "ad": "F2", "siparis": "S1", "tarih": "2026-10-03", "satirlar": [{"satir": "1", "miktar": "1"}], "toplam": "120.00", "onay": true, "bekle": {"sonuc": "red", "neden": "siparis_kapali"}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-03", "ad": "D2", "tur": "taslak", "siparis": "S1", "tarih": "2026-10-03", "satirlar": [{"satir": "1", "miktar": "1"}], "toplam": "120.00", "bekle": {"sonuc": "red", "neden": "siparis_kapali"}},
+  {"olay": "taslagi_kaydet", "bugun": "2026-10-03", "fatura": "D1", "onay": true, "bekle": {"sonuc": "red", "neden": "siparis_kapali"}},
+  {"olay": "siparis_duzenle", "bugun": "2026-10-03", "siparis": "S1", "satirlar": [{"satir": "1", "urun": "A", "miktar": "200", "birimFiyat": "120"}], "bekle": {"sonuc": "red", "neden": "siparis_kapali"}},
+  {"olay": "fatura_duzenle", "bugun": "2026-10-04", "fatura": "F1", "satirlar": [{"satir": "1", "miktar": "70"}], "toplam": "8400.00", "bekle": {"siparis": {"S1": {"durum": "Kapatıldı", "1": ["100", "70", "10", "30"]}}, "sipariste": {"A": "0"}}},
+  {"olay": "fatura_duzenle", "bugun": "2026-10-04", "fatura": "F1", "satirlar": [{"satir": "1", "miktar": "100.001"}], "toplam": "12000.12", "bekle": {"sonuc": "red", "neden": "fazla_onayi"}},
+  {"olay": "fatura_iptal", "bugun": "2026-10-05", "fatura": "F1", "bekle": {"siparis": {"S1": {"durum": "İptal Edildi", "1": ["100", "0", "10", "100"]}}, "sipariste": {"A": "0"}}},
+  {"olay": "yeniden_ac", "bugun": "2026-10-06", "siparis": "S1", "bekle": {"siparis": {"S1": {"durum": "Açık", "1": ["100", "0", "10", "100"]}}, "sipariste": {"A": "100"}}},
+  {"olay": "taslagi_kaydet", "bugun": "2026-10-06", "fatura": "D1", "bekle": {"siparis": {"S1": {"durum": "Kısmen Faturalandı", "1": ["100", "10", "0", "90"]}}}}
+ ]}

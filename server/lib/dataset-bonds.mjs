@@ -60,6 +60,8 @@ export function signatureOf(values, layout) {
   const phoneDigits = layout.phone ? digits(values?.[layout.phone]) : "";
   return { name, tax, phone: phoneDigits.length >= 10 ? phoneDigits.slice(-10) : "" };
 }
+/** Kayıtların kişi değerleri; kolonlar verilen örnek satırlardan çözülür. */
+export const personsOf = (list, rows) => { const layout = layoutOf(rows); return list.map(values => signatureOf(values, layout)); };
 const projectionOf = (values, cols) => JSON.stringify(cols.map(column => String(values?.[column] ?? "").trim()));
 /** İki satır aynı kişi mi: adları (ya da geçerli kimlik numaraları) ikisinde de var ve aynı; ikisinde de bulunan telefon/kimlik çelişmiyor. */
 export function samePerson(a, b) {

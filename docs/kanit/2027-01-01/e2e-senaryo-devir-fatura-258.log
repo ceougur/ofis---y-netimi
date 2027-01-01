@@ -1,0 +1,45 @@
+
+> destekofis@2.5.7 test:senaryo-devir-fatura-258
+> node --disable-warning=ExperimentalWarning test/e2e/senaryo-devir-fatura-258.mjs
+
+
+■ 1 Ana sayfa: Fatura kutusu devreden açık faturaları da sayar; rozetler vadesi geçmiş adedi
+  ✓ kutu: ["₺4.900,00","Açık satış faturası ₺2.200 vadesi geçmiş","2"]
+  ✓ kutunun açıklaması 213 fatura
+
+■ 2 Kutu = pencere: Açık Bakiye, Vadesi Geçmiş; satırlar ve Toplam yalnız bu yılın belgeleri; tek cümle
+  ✓ Satış sekmesi: ["₺4.900,00","₺2.200,00"]
+  ✓ Toplam (KDV Dahil) yalnız bu yıl: "₺2.100,00"
+  ✓ cümle: "Açık Bakiye'nin ₺2.800,00 tutarı geçen yıldan devreden 3 faturanındır; bu listede yer almaz, dökümü Açık Faturalar raporunda, taksitli olanlarınki Taksit Kartları penceresindedir."
+
+■ 3 Daha Fazla Göster'de sayı kaybolmaz
+  ✓ satırlar (önce 200): [true,210]
+  ✓ ikinci sayfadan sonra: ["₺4.900,00","₺2.200,00"]
+
+■ 4 Süzgeçler: Alış, Vadesi Geçmiş, tarih, arama
+  ✓ Alış sekmesi: ["₺650,00","₺650,00"]
+  ✓ cümle (tek fatura): "Açık Bakiye'nin ₺650,00 tutarı geçen yıldan devreden 1 faturanındır; bu listede yer almaz, dökümü Açık Faturalar raporundadır."
+  ✓ Vadesi Geçmiş: ["₺2.200,00","₺2.200,00"]
+  ✓ arama: kaya: ["₺1.400,00","₺800,00"]
+  ✓ arama: yalnız bu yılın müşterisi: ["₺2.100,00","₺0,00"]
+  ✓ devreden yokken cümle yok: null
+
+■ 5 Bağlantılar: Açık Faturalar raporu (Açık Alacak 4.100 = 4.900 − taksitli 800) ve Taksit Kartları
+  ✓ rapor: Açık Alacak 4.100,00 · Açık Borç 650,00 · Demir Yapı
+  ✓ Taksit Kartları: Kaya İnşaat 800,00
+
+■ 6 Dar ekran (390×844) ve 1366×768: cümle taşmaz
+  ✓ 1366×768: taşma 0
+  ✓ 390×844: taşma 0
+
+■ 7 Finans Raporları yetkisi olmayan kullanıcı: aynı sayı, rapor adı düz yazı
+  ✓ Satış sekmesi: ["₺4.900,00",null,"Taksit Kartları"]
+
+■ 8 Sipariş kartı: geçen yılın faturası arşiv yılıyla; arşiv dosyası yokken sayı uydurulmaz, neden bir kez yazar
+  ✓ yeni yılda kalan: [["100 Adet","60","40"],true,true]
+  ✓ arşiv dosyası yok: [["100 Adet","Hesaplanamıyor","Hesaplanamıyor"],false,1]
+  ✓ Faturalar bölümü 'kesilmedi' demez
+  ✓ dosya dönünce: ["100 Adet","60","40"]
+  ✓ sayfa hatası yok
+
+✓ senaryo-devir-fatura-258: 23 geçti, 0 kaldı, 0 denenmedi

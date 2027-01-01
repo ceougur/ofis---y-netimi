@@ -8,17 +8,19 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
-import { DEVIR_TABLE_CLASSES, POS_CARRY_SALES_SQL } from "./plan-reader.mjs";
+import { DEVIR_TABLE_CLASSES, POS_CARRY_SALES_SQL, doubtfulAt } from "./plan-reader.mjs";
 import { removeDevirVouchers } from "../ledger-vouchers.mjs";
 import { nextDayOf, writeOpenings } from "./apply.mjs";
 import { ARCHIVE_ROOT, archiveDirOf, archiveFileOf, readArchiveFacts, readDevirYears } from "./archives.mjs";
 import { ARCHIVE_TRASH_DIR } from "./swap.mjs";
 import { invoiceItemKey, invoiceShareKey } from "./doubtful-piece.mjs";
-import { kalemKunyesi } from "./open-items.mjs";
+import { sourceOf } from "./history.mjs";
+import { entryOffsets, kalemKunyesi, pastManualEntries, writtenByDevir } from "./open-items.mjs";
 import { doubtfulState } from "../bank/doubtful.mjs";
 import { createObligationInput } from "../obligation-input.mjs";
-import { buildObligations } from "../obligation-queue.mjs";
-import { DEVIR_PRICES_KEY, devirPricesOf, lastTraceAt, newYearPrices, refreshCardPrices, writeDevirPrices } from "../stock-price.mjs";
+import { buildObligations, devirSideOf } from "../obligation-queue.mjs";
+import { withArchiveDb } from "./archive-invoices.mjs";
+import { DEVIR_PRICES_KEY, correctedPricesAt, cutBasesOf, devirPricesOf, fallenOf, lastTraceAt, newYearPrices, refreshCardPrices, samePrice, writeDevirPrices } from "../stock-price.mjs";
 
 export const RENEW_JOURNAL = "devri-yenile.json";
 export const DEVIR_SOURCE_FILE = "devir-kaynagi.sqlite";
@@ -276,6 +278,26 @@ export function bondsOfNewYear(store) {
 }
 
 /**
+ * Kalemi olmayan (31.12'de kapanmış ya da netleşmiş) belgenin mahsubu, devirde ya da ilk Devri Yenile'de arşiv başvurusuna çevrilmiştir; mahsup yaşar, bağın ölçüsü aynıdır.
+ * Dönüş: bondsOfNewYear biçiminde yeni Map (kalem kimliği devrin vereceği kimlik; cari: mahsubun carisi).
+ */
+function withEmptiedOffsets(store, bonds, year) {
+  const out = new Map([...bonds].map(([kalem, bond]) => [kalem, { ...bond, satirlar: [...bond.satirlar] }]));
+  if (!has(store, "archive_refs") || !has(store, "invoice_offsets")) return out;
+  for (const row of store.all(
+    `SELECT DISTINCT o.id, o.account_id AS cari, o.amount AS tutar, o.date AS tarih, r.field AS alan, r.archive_id AS belge, CASE WHEN r.field = 'invoice_id' OR o.counter_type = 'invoice' THEN 'inv' ELSE 'line' END AS tur
+     FROM main.archive_refs r JOIN main.invoice_offsets o ON o.id = r.src_id WHERE r.src_table = 'invoice_offsets' AND r.archive_id <> ''
+       AND ((r.field = 'invoice_id' AND o.invoice_id = '') OR (r.field = 'counter_id' AND o.counter_id = ''))`,
+  )) {
+    const kalem = `devir-${year}-kalem-${row.tur}:${row.belge}`;
+    const bond = out.get(kalem) || { minor: 0, satirlar: [], bosalan: true };
+    const minor = Math.abs(minorOf(row.tutar));
+    out.set(kalem, { ...bond, cari: row.cari, minor: bond.minor + minor, satirlar: [...bond.satirlar, { tablo: "invoice_offsets", satir: row.id, alan: row.alan, tarih: row.tarih, minor, tur: "" }] });
+  }
+  return out;
+}
+
+/**
  * S-YEN-1 = A (M9): devir kalemine bağlı K sonrası kayıt varken kalem yeni planda yoksa, başka cariye geçtiyse ya da tutarı bağlı tutarın ALTINA (ve önceki tutarın altına) indiyse çakışma.
  * oldItems / newItems: Map(kalem → { cari, minor }). Dönüş: [{ kalem, neden, cari, eskiMinor, yeniMinor, bagliMinor, satirlar }].
  * 2.5.4 D1b tur 2 — unchangedItems: önceki planın BUGÜNKÜ kodla yeniden kurulmuş kalemleri (düzeltmesiz). Kalem orada da aynı ya da daha az (ya da hiç yok) ise onu düşüren kullanıcının düzeltmesi
@@ -297,6 +319,51 @@ export function renewConflicts({ bonds, oldItems, newItems, unchangedItems = old
     else if (bond.minor > after.minor && lowered) out.push({ ...base, neden: "tutar-dustu" });
   }
   return out.sort((a, b) => (a.kalem < b.kalem ? -1 : a.kalem > b.kalem ? 1 : 0));
+}
+
+/**
+ * 2.5.8 (S-258-13 = A, S-YEN-1 = A): yeni yılda bağlanan geçen yıl belgesinin KENDİ tutarı — Kapatılacak Fatura'nın ve Mahsup Et'in sınırı: faturada kendi açığı, elle Borç / Alacak Yaz'da mahsupları
+ * düşülmüş tam tutarı. 31.12'de karşı belgeye netleşmiş kısım yeni yılda serbesttir: devrin yazdığı NET kalemle ölçülse bağa yeten belge Bitir'i durdurur, bağın altına inen belge geçerdi.
+ * Ölçü planınki gibi 31.12'dedir: iki dosyada da duran Ocak kayıtları (devirden önce yazılmış tahsilat, iade, mahsup, şüpheli) sayılmaz — sayılsa bağın kendisi belgeden iki kez düşerdi.
+ * store: geçen yılın dosyası (taban ya da düzeltilmiş); wanted: Map(kalem → cari). Dönüş: Map(kalem → { cari, minor, belgeNo }); iptal edilmiş, silinmiş, taksitlendirilmiş belge ile öbür
+ * kalem türleri listede yoktur.
+ */
+function ownAmounts(store, K, wanted) {
+  const out = new Map();
+  const input = createObligationInput({ store });
+  const memo = read => {
+    const known = new Map();
+    return cari => {
+      if (!known.has(cari)) known.set(cari, read(cari));
+      return known.get(cari);
+    };
+  };
+  const doubtful = doubtfulAt(store, K).byParty;
+  const queueOf = memo(cari => {
+    const lines = (input.ledgerLines({ ids: [cari] }).get(cari) || []).filter(line => line.date <= K);
+    const written = new Set(lines.filter(line => line.origin === "invoice").map(line => line.sourceId));
+    const settled = input.accountSettleInput(cari, lines, nextDayOf(K));
+    settled.invoices = settled.invoices.filter(invoice => written.has(invoice.id));
+    settled.offsets = settled.offsets.filter(offset => offset.date <= K);
+    return buildObligations(input.withExtras(settled, input.obligationExtras(cari, doubtful), cari));
+  });
+  const usedOf = memo(cari => entryOffsets(store, cari, K));
+  const manual = (cari, id, amount) => ({ cari, minor: minorOf(amount) - minorOf(usedOf(cari).get(id)), belgeNo: "" });
+  // Bu dosyadan da önceki yılın belgesi (ikinci devir): kendi satırı yoktur, devrin geçmişindedir.
+  const older = memo(cari => new Map([
+    ...[...(devirSideOf(queueOf(cari)) || [])].filter(([id]) => invoiceItemKey(id)).map(([id, state]) => [sourceOf(id), { cari, minor: minorOf(state.remaining), belgeNo: "" }]),
+    ...["debt", "credit"].flatMap(kind => pastManualEntries(store, cari, kind)).map(row => [sourceOf(row.id), manual(cari, sourceOf(row.id), row.amount)]),
+  ]));
+  for (const [kalem, owner] of wanted) {
+    const id = sourceOf(kalem);
+    const doc = store.get("SELECT account_id AS cari, number AS no, status, plan_id AS kart FROM invoices WHERE id = ?", id);
+    const entry = doc ? null : store.get("SELECT account_id AS cari, amount FROM account_entries WHERE id = ? AND source = '' AND kind IN ('debt', 'credit')", id);
+    const own = doc
+      ? doc.status === "issued" && !doc.kart ? { cari: doc.cari, minor: minorOf(queueOf(doc.cari).invoices.get(id)?.open), belgeNo: doc.no || "" } : null
+      : entry ? manual(entry.cari, id, entry.amount) : older(owner).get(id);
+    if (own) out.set(kalem, own);
+  }
+  return out;
 }
 
 // 2.5.4 D1: şüpheliye alınmış faturada bağın kapatabileceği tutar, kalem + aynı faturanın şüpheli payıdır (tek borç sırası ikisini tek fatura sayar). Yalnız kaleme bakılsa, düzeltme payı
@@ -334,23 +401,35 @@ function renewedCardPrice(store, id, cols) {
   if (prices.some(row => row.trace && !store.get("SELECT 1 AS found FROM b.audit_events WHERE id = ?", row.trace))) return null;
   const last = prices.at(-1);
   if (last?.kind === "document") return last.price;
-  return sameRow(store, "stock_items", id, cols) ? null : priceIn(store, "s", id);
+  if (sameRow(store, "stock_items", id, cols)) return null;
+  // Oturumun KARTI okunmaz: kaynak devir öncesidir, düzeltilen Aralık belgesinden sonra yeni yılda iptal edilmiş Ocak alışının fiyatını taşıyabilir. Oturumda fiyat yazılmadıysa yeni yılın kartı
+  // doğrudur (carrySessionPrices onu düşen Aralık belgesinden arındırmıştır).
+  return newDevirPrices(store).session?.[id] ?? priceIn(store, "main", id);
 }
+const newDevirPrices = store => JSON.parse(store.get("SELECT value FROM n.settings WHERE key = ?", DEVIR_PRICES_KEY)?.value || "{}");
 const priceIn = (store, schema, id) => Number(store.get(`SELECT unit_price AS price FROM ${schema}.stock_items WHERE id = ?`, id)?.price) || 0;
 // Yeni yılın yanlış alışı sonradan iptal edilirse kart kesim gününün DÜZELTİLMİŞ fiyatına döner (stock-price.mjs). O fiyat oturumun KARTINDAN okunmaz: kaynak devir öncesidir, kart Ocak alışını da
 // taşır; oturumda yazılanlardan okunur (latePricesOf session). Ocak'ta girilmiş Aralık belgesi (late) devirden ÖNCE yazıldıysa yeni yılın sırasındadır; oturumda eklenen Aralık belgesi ise kesim gününün
 // fiyatıdır (yeni yılda duran alış ondan sonra gelir). late, üstüne yazdığı alış yeni yılda duruyorsa kalır; öyle bir alış yoksa oturumun fiyatı geçer. Kaynak bütün oturumları taşır: önceki Yenile'nin
 // yazdığı kayıt okunmaz (o düzeltme geri alınmış olabilir).
 function carrySessionPrices(store, K, at) {
-  const { prices = {}, late = {}, session = {} } = JSON.parse(store.get("SELECT value FROM n.settings WHERE key = ?", DEVIR_PRICES_KEY)?.value || "{}");
+  const { prices = {}, late = {}, session = {} } = newDevirPrices(store);
   for (const [id, price] of Object.entries(session)) {
     prices[id] = price;
     if (late[id] && !newYearPrices(store, id).some(row => row.kind === "document" && !row.late && row.at < late[id].at)) delete late[id];
   }
   const before = devirPricesOf(store);
+  const ids = [...new Set([...Object.keys(before.prices), ...Object.keys(prices)])].filter(id => store.get("SELECT 1 AS found FROM stock_items WHERE id = ?", id));
+  const old = cutBasesOf(store, ids);
   writeDevirPrices(store, K, prices, at, { late });
-  // Oturumda düşen ya da düzeltilen geç belgenin fiyatını taşıyan kart: oturumun kartı değişmediyse aşağıdaki aktarım ürüne uğramaz.
+  // Oturumda düşen ya da düzeltilen Aralık belgesinin (geç belge dahil) fiyatını taşıyan kart: oturumun kartı değişmediyse aşağıdaki aktarım ürüne uğramaz.
   const fallen = Object.entries(before.K === K ? before.late : {}).filter(([id, row]) => late[id]?.price !== row.price).map(([itemId, row]) => ({ itemId, id: "", at: row.at, price: row.price }));
+  // 2.5.7'den önceki devirden beri düşmüş bir belgenin fiyatını taşıyan karta dokunulmaz: fiyatı oturumdan ÖNCE de düzelmişti, yöneticiye sorulur (stock-price.mjs staleCardPrices).
+  const source = store.all("PRAGMA database_list").find(row => row.name === "b").file;
+  const earlier = (ids.length && withArchiveDb(source, db => ({ prices: correctedPricesAt(db, K), fallen: fallenOf(db) }))) || { prices: new Map(), fallen: new Map() };
+  const asked = id => session[id] === undefined && !(before.K === K && id in before.prices) && earlier.prices.has(id) && samePrice(earlier.prices.get(id), prices[id])
+    && (earlier.fallen.get(id) || []).some(row => samePrice(row.price, old.get(id)));
+  for (const [itemId, price] of cutBasesOf(store, ids)) if (!samePrice(price, old.get(itemId)) && !asked(itemId)) fallen.push({ itemId, id: "", at: "", price: old.get(itemId) });
   if (fallen.length) refreshCardPrices(store, fallen, lastTraceAt(store) || at);
 }
 
@@ -393,8 +472,9 @@ export function cardsBeforeCancel(db, before) {
   }
 }
 /**
- * O kartların yeni yıldaki hâli: iade yeni yılda iptal edilince kart orada büyümez (fatura arşivdedir), oturumun kopyasında büyür (devredilmemiş dosyadaki gibi). Dönüş: Map(kart → { ayni, yazisi,
- * oturumda }): ayni — kartın tutarı, durumu ve taksitleri devirden sonra yeni yılda değişmemiş; yazisi — yalnız yazısı (CARD_TEXT) değişmiş; kapandi — yalnız kapatılmış; oturumda — kullanıcı onu düzeltme oturumunda değiştirmiş.
+ * O kartların yeni yıldaki hâli. İade 2.5.7 ve öncesinde iptal edildiyse kart yeni yılda büyümedi (fatura arşivdedir), oturumun kopyasında büyür (devredilmemiş dosyadaki gibi); 2.5.8'de iptal kartı yeni
+ * yılda da büyütür, iki hâl de kullanıcının değişikliği değildir. Dönüş: Map(kart → { ayni, yazisi, kapandi, oturumda, tam }): ayni — kartın tutarı, durumu ve taksitleri devirden sonra yeni yılda elle
+ * değişmemiş; yazisi — yalnız yazısı (CARD_TEXT) değişmiş; kapandi — yalnız kapatılmış; oturumda — kullanıcı onu düzeltme oturumunda değiştirmiş; tam — toplamı oturumdakiyle aynı (söylenecek eksik yok).
  */
 function grownCards(store, eskiKartlar, diff) {
   const out = new Map();
@@ -402,14 +482,15 @@ function grownCards(store, eskiKartlar, diff) {
   const items = ["eklenen", "degisen", "silinen"].flatMap(key => diff.tablolar.plan_items?.[key] || []);
   if (items.length) for (const row of store.all("SELECT plan_id AS id FROM s.plan_items WHERE id IN (SELECT value FROM json_each(?1)) UNION SELECT plan_id FROM b.plan_items WHERE id IN (SELECT value FROM json_each(?1))", JSON.stringify(items))) touched.add(row.id);
   for (const card of eskiKartlar) {
-    const live = Object.fromEntries(Object.keys(PLAN_CARD).map(table => [table, cardRows(store, "main", table, card.id, cardCols(store, table))]));
-    const same = drop => Object.keys(PLAN_CARD).every(table => {
+    const [live, grownHere] = ["main", "b"].map(schema => Object.fromEntries(Object.keys(PLAN_CARD).map(table => [table, cardRows(store, schema, table, card.id, cardCols(store, table))])));
+    const same = drop => [card, grownHere].some(base => Object.keys(PLAN_CARD).every(table => {
       const text = rows => JSON.stringify(rows.map(row => Object.entries(row).filter(([col]) => table !== "plans" || !drop.includes(col))));
-      return text(live[table]) === text(card[table]);
-    });
+      return text(live[table]) === text(base[table]);
+    }));
     const ayni = same(CARD_TEXT);
     const kapandi = !ayni && live.plans[0]?.status === "closed" && same([...CARD_TEXT, ...CARD_CLOSE]);
-    out.set(card.id, { ayni, yazisi: ayni && !same([]), kapandi, oturumda: touched.has(card.id) });
+    const tam = Boolean(store.get("SELECT 1 AS found FROM main.plans p JOIN s.plans x ON x.id = p.id AND x.total = p.total WHERE p.id = ?", card.id));
+    out.set(card.id, { ayni, yazisi: ayni && !same([]), kapandi, oturumda: touched.has(card.id), tam });
   }
   return out;
 }
@@ -491,7 +572,7 @@ function brokenReturns(store, K) {
 
 // Kartın taksitleri (vade, tutar, sayı) verilen andan sonra yeni yılda değişmiş mi — denetim izinden (routes/plans.mjs).
 const itemsChangedAfter = (store, planId, at) => store.all(
-  `SELECT type, payload_json AS payload FROM main.audit_events WHERE created_at > ?1 AND ((entity_id = ?2 AND type IN ('plan.updated', 'plan.distributed', 'plan.trimmed', 'plan.grown'))
+  `SELECT type, payload_json AS payload FROM main.audit_events WHERE created_at > ?1 AND ((entity_id = ?2 AND type IN ('plan.updated', 'plan.distributed', 'plan.trimmed', 'plan.grown', 'plan.recut'))
      OR (type IN ('plan.item.created', 'plan.item.updated', 'plan.item.deleted') AND json_valid(payload_json) AND json_extract(payload_json, '$.planId') = ?2))`, at, planId,
 ).some(row => {
   if (row.type !== "plan.updated") return true;
@@ -581,9 +662,9 @@ const bondKeyOf = ({ tablo, satir, alan }) => `${tablo}|${satir}|${alan}`;
 
 /**
  * Canlı yeni yılın KOPYASINDA Yenile (dış işlemin içinde; bağlantıya taban `b`, düzeltilmiş kaynak `s`, yeni planın yeni yıl çıktısı `n` ATTACH edilmiş).
- * services: devir-worker.mjs servicesFor(store, time, { bank: true }) — floorRows düzeltilmiş kaynaktan. Dönüş: { sonuc } ya da hata (devirNeden "yenile-*", ayrinti).
+ * services: devir-worker.mjs servicesFor(store, time, { bank: true }) — floorRows düzeltilmiş kaynaktan. kaynak: { once, sonra } — taban ve düzeltilmiş dosyanın kendi store'ları. Dönüş: { sonuc } ya da hata (devirNeden "yenile-*", ayrinti).
  */
-export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPlan, newPlan, user, at, firstAt = "", eskiKartlar = [] }) {
+export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPlan, newPlan, kaynak, user, at, firstAt = "", eskiKartlar = [] }) {
   const stop = (kod, ayrinti) => Object.assign(new Error(kod), { devirNeden: kod, ayrinti });
   const nedenler = []; // 1–3. adımların durma nedenleri BİRLİKTE gösterilir (DEVİR NEDEN DURDU)
   const next = nextDayOf(K);
@@ -628,6 +709,7 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   const bonds = bondsOfNewYear(store);
   const carried = like => store.all("SELECT id, account_id AS cari, amount FROM main.account_entries WHERE devir_run = ? AND id LIKE ?", oldRunId, like).map(row => ({ ...row, minor: Math.abs(minorOf(row.amount)) }));
   const oldItems = addInvoiceShares(new Map(carried(KALEM).map(row => [row.id, { cari: row.cari, minor: row.minor }])), carried("devir-____-supheli-%").map(row => [row.id, row.minor]));
+  const openedItems = new Set(store.all("SELECT id, created_at AS createdAt FROM main.account_entries WHERE devir_run = ? AND id LIKE ?", oldRunId, KALEM).filter(row => !writtenByDevir(row)).map(row => row.id));
   const newPlanItems = planItemsOf(newPlan);
   const oldPlanItems = planItemsOf(oldPlan);
   // İş 7: çakışma satırına cari adı ve belge no (yeni planın kalemi; kalem kalmadıysa önceki planınki; ad yoksa yeni yıl dosyasındaki cari kartı).
@@ -636,11 +718,23 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   const brokenItems = new Set(broken.map(row => invoiceItemKey(`devir-${K.slice(0, 4)}-kalem-inv:${row.fatura}`)));
   // Kaleme yalnız o iade bağlıysa neden iadenin kendi iletisindedir (iki ileti aynı şeyi söylemez).
   const onlyReturns = row => row.satirlar.every(item => item.tablo === "invoices") && brokenItems.has(invoiceItemKey(row.kalem));
-  const conflicts = renewConflicts({ bonds, oldItems, newItems: newPlanItems, unchangedItems: oldPlanItems })
+  // Yeni planın kalemi bağa yetmiyorsa ya da yoksa ölçü belgenin kendi tutarıdır (ownAmounts); yetiyorsa çakışma olamaz, sıra kurulmaz.
+  const [oldFull, newFull, unchangedFull] = [new Map(oldItems), new Map(newPlanItems), new Map(oldPlanItems)];
+  const measured = withEmptiedOffsets(store, bonds, K.slice(0, 4));
+  const short = [...measured].filter(([kalem, bond]) => !(newPlanItems.get(kalem)?.minor >= bond.minor)).map(([kalem, bond]) => [kalem, bond.cari || store.get("SELECT account_id AS cari FROM main.account_entries WHERE id = ?", kalem)?.cari || ""]);
+  const [ownOnce, ownSonra] = short.length ? [kaynak.once, kaynak.sonra].map(source => ownAmounts(source, K, new Map(short))) : [new Map(), new Map()];
+  for (const [kalem, own] of ownOnce) {
+    oldFull.set(kalem, own);
+    unchangedFull.set(kalem, own);
+    if (ownSonra.get(kalem)?.minor > 0) newFull.set(kalem, ownSonra.get(kalem));
+    else newFull.delete(kalem);
+  }
+  for (const [kalem, bond] of measured) if (bond.bosalan && !ownOnce.has(kalem)) measured.delete(kalem);
+  const conflicts = renewConflicts({ bonds: measured, oldItems: oldFull, newItems: newFull, unchangedItems: unchangedFull })
     .filter(row => !onlyReturns(row))
     .map(row => {
       const item = newPlanItems.get(row.kalem) || oldPlanItems.get(row.kalem) || {};
-      return { ...row, cariAd: item.ad || accountName(row.cari), belgeNo: item.belgeNo || "" };
+      return { ...row, cariAd: item.ad || accountName(row.cari), belgeNo: item.belgeNo || ownOnce.get(row.kalem)?.belgeNo || "" };
     });
   if (conflicts.length) nedenler.push({ kod: "yenile-cakisma", ayrinti: { cakisma: conflicts } });
   if (broken.length) nedenler.push({ kod: "yenile-iadeli-fatura", ayrinti: { faturalar: broken.slice(0, 5), adet: broken.length } });
@@ -707,12 +801,12 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   }
   const heldPlans = new Set([...held.satirlar].map(id => store.get("SELECT plan_id AS id FROM main.plan_items WHERE id = ?", id)?.id));
   let cards = 0;
-  for (const [id, { ayni, yazisi, kapandi, oturumda }] of grown) {
+  for (const [id, { ayni, yazisi, kapandi, oturumda, tam }] of grown) {
     if (ayni && !(yazisi && oturumda)) {
       if (!heldPlans.has(id)) writeCard(store, id, yazisi);
       cards += 1;
     } else if (oturumda) clash.push({ tablo: "plans", satir: id, neden: "iki-yerde-degisti" });
-    else out.yeniYildaKalan.push({ tablo: "plans", satir: id, neden: "yeni-yilda-degismis", kapandi, ...store.get("SELECT p.name AS ad, COALESCE(a.name, '') AS cari FROM main.plans p LEFT JOIN main.accounts a ON a.id = p.account_id WHERE p.id = ?", id) });
+    else if (!tam) out.yeniYildaKalan.push({ tablo: "plans", satir: id, neden: "yeni-yilda-degismis", kapandi, ...store.get("SELECT p.name AS ad, COALESCE(a.name, '') AS cari FROM main.plans p LEFT JOIN main.accounts a ON a.id = p.account_id WHERE p.id = ?", id) });
   }
   if (cards) out.birlestirilen.iade_kartlari = { degisen: cards };
   if (clash.length) nedenler.push({ kod: "yenile-iki-yerde", ayrinti: { ...clashNames(store, clash), kayitlar: clash.slice(0, 40) } });
@@ -785,7 +879,8 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   // 2.5.4 D1b: önceki devrin yazdığı değer DOSYADAN okunur — belgenin devir kalemi dosyadaysa bağ ona yönelmişti, yoksa boşaltılmıştı (kart bağı hep boşalır — plan.mjs links). Önceki PLANDAN okunmaz: o plan
   // bugünkü kodla yeniden kurulur, eski sürümün yazmadığı kalemi gösterebilir; devrin boşalttığı bağ 'kullanıcı değiştirdi' sayılıp korunur, iade / tahsilat faturasından kopardı.
   // 2.5.4 D1 tur 2: `bagsiz` bağın faturasının kalemi dosyadadır ama devir bağı boşaltmıştı (plan.mjs) — başvurusu varsa yazdığı değer ''.
-  const writtenBy = link => (link.tablo === "plans" || (link.bagsiz && emptied.has(bondKeyOf(link))) ? "" : ["inv", "line"].map(kind => `devir-${K.slice(0, 4)}-kalem-${kind}:${link.eskiHedef}`).find(id => oldItems.has(id)) || "");
+  // 2.5.8: belge yeni yılda seçilince yazılan 0,00 TL'lik kalem (open-items.mjs openReopened) devrin yazdığı değildir.
+  const writtenBy = link => (link.tablo === "plans" || (link.bagsiz && emptied.has(bondKeyOf(link))) ? "" : ["inv", "line"].map(kind => `devir-${K.slice(0, 4)}-kalem-${kind}:${link.eskiHedef}`).find(id => oldItems.has(id) && !openedItems.has(id)) || "");
   const oldLinks = new Map((oldPlan?.newYear?.baglar || []).map(link => [bondKeyOf(link), link]));
   const links = [];
   for (const link of newPlan.newYear?.baglar || []) {

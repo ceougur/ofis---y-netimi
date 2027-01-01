@@ -31,8 +31,20 @@ export async function ofis({ gun = "2026-12-05", sirket = false, surum = "", onc
   return Object.assign(o, {
     kok, co, api, srv, ortak,
     gun: iso => (t = Date.parse(`${iso}T09:00:00+03:00`)),
+    /** Kayıt silip geri yükleyebilen ama Stok Yönetimi yetkisi olmayan kullanıcı. */
+    yetkisiz: async () => {
+      const istemci = apiOf(await createUser(srv, api.client, { username: "yetkisiz", role: "avukat" }));
+      const { id } = (await must("kullanıcılar", api.get("/api/admin/users"))).find(row => row.username === "yetkisiz");
+      if (co) await must("şirket erişimi", api.put(`/api/companies/access/${id}`, { companies: [co] }));
+      assert.equal((await api.client.patch(`/api/admin/users/${id}`, { grants: { add: [], remove: ["stock.manage"] } })).status, 200);
+      return istemci;
+    },
     depocu: async () => {
-      const istemci = apiOf(await createUser(srv, api.client, { username: "depocu", role: "personel" }));
+      const eski = async () => {
+        await must("depocu", api.post("/api/admin/users", { username: "depocu", name: "depocu", role: "personel", password: "Personel-2026!", mustChangePassword: false }));
+        return srv.login("depocu", "Personel-2026!");
+      };
+      const istemci = surum ? await eski() : apiOf(await createUser(srv, api.client, { username: "depocu", role: "personel" }));
       const kim = (await must("kullanıcılar", api.get("/api/admin/users"))).find(row => row.username === "depocu");
       if (co) await must("şirket erişimi", api.put(`/api/companies/access/${kim.id}`, { companies: [co] }));
       return istemci;
@@ -81,12 +93,14 @@ function islemler(ortak, adres, tik) {
       tik();
       await must("girişi sil", api.del(w(`stock/${urun}/moves/${id}?force=1&cashForce=1`)));
     },
-    geriYukle: async () => {
+    /** id: hareketin kimliği (yoksa en son silinen); kim: geri yükleyen. */
+    geriYukle: async (id = "", kim = api) => {
       tik();
-      const [item] = (await must("Silinenler", api.get(adres("/api/admin/trash")))).filter(row => row.kind === "stock-move");
-      await must("geri yükle", api.post(adres("/api/admin/trash/restore"), { id: item.id, force: true }));
+      const [item] = (await must("Silinenler", api.get(adres("/api/admin/trash")))).filter(row => row.kind === "stock-move" && (!id || row.ref === id));
+      await must("geri yükle", kim.post(adres("/api/admin/trash/restore"), { id: item.id, force: true }));
     },
     elle: (urun, unitPrice) => yaz("kartı düzelt", "put", `stock/${urun}`, { unitPrice: sayi(unitPrice) }),
+    kartYaz: (urun, body) => yaz("kartı düzelt", "put", `stock/${urun}`, body),
     excel: async satirlar => {
       const matrix = [["Ürün", "Birim", "Birim Fiyat"], ...satirlar.map(([ad, fiyat]) => [ad, "Adet", sayi(fiyat)])];
       const on = await yaz("Excel ön izleme", "post", "stock/import/preview", { matrix });
@@ -97,9 +111,9 @@ function islemler(ortak, adres, tik) {
       ortak.cari ||= (await yaz("cari", "post", "accounts", { name: "Toptancı", type: "supplier" })).id;
       return (await yaz("alış", "post", "invoices", govde(kalemler, `A${(ortak.no += 1)}`, date, ek))).id;
     },
-    duzenle: async (id, kalemler) => {
+    duzenle: async (id, kalemler, gun = "") => {
       const d = await must("faturayı oku", api.get(w(`invoices/${id}`)));
-      await yaz("düzenle", "post", `invoices/${id}/edit`, govde(kalemler, d.number, d.issueDate, { updatedAt: d.updatedAt }));
+      await yaz("düzenle", "post", `invoices/${id}/edit`, govde(kalemler, d.number, gun || d.issueDate, { updatedAt: d.updatedAt }));
     },
     iptal: id => yaz("iptal", "post", `invoices/${id}/cancel`, { reason: "Yanlış giriş", force: true, cashForce: true, stockForce: true }),
     topluIptal: ids => yaz("toplu iptal", "post", "invoices/bulk-cancel", { ids, reason: "Yanlış giriş", force: true, cashForce: true, stockForce: true }),

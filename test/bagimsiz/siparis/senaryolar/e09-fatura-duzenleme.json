@@ -1,0 +1,18 @@
+{"ad": "e09-fatura-duzenleme",
+ "aciklama": "Düzenlenen miktar geçerlidir; soru yalnız miktarı artan satır için gelir",
+ "kural": ["K3.5", "K3.10"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M2"},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S1", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}]},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "60"}], "toplam": "7200.00"},
+  {"olay": "fatura_yaz", "bugun": "2026-10-03", "ad": "F2", "siparis": "S1", "tarih": "2026-10-03", "satirlar": [{"satir": "1", "miktar": "40"}], "toplam": "4800.00"},
+  {"olay": "fatura_duzenle", "bugun": "2026-10-04", "fatura": "F1", "satirlar": [{"satir": "1", "miktar": "50"}], "toplam": "6000.00", "bekle": {"siparis": {"S1": {"durum": "Kısmen Faturalandı", "1": ["100", "90", "0", "10"]}}, "cari": {"M1": "10800"}}},
+  {"olay": "fatura_duzenle", "bugun": "2026-10-04", "fatura": "F1", "satirlar": [{"satir": "1", "miktar": "60"}], "toplam": "7200.00", "bekle": {"siparis": {"S1": {"durum": "Tamamlandı"}}}},
+  {"olay": "fatura_duzenle", "bugun": "2026-10-04", "fatura": "F1", "satirlar": [{"satir": "1", "miktar": "60.001"}], "toplam": "7200.12", "bekle": {"sonuc": "red", "neden": "fazla_onayi", "siparis": {"S1": {"1": ["100", "100", "0", "0"]}}}},
+  {"olay": "fatura_duzenle", "bugun": "2026-10-04", "fatura": "F1", "satirlar": [{"satir": "1", "miktar": "120"}], "toplam": "14400.00", "onay": true, "bekle": {"siparis": {"S1": {"1": ["100", "160", "0", "0"]}}}},
+  {"olay": "fatura_duzenle", "bugun": "2026-10-05", "fatura": "F2", "satirlar": [{"satir": "1", "miktar": "40"}, {"satir": null, "urun": null, "miktar": "1", "birimFiyat": "120"}], "toplam": "4920.00", "bekle": {"siparis": {"S1": {"1": ["100", "160", "0", "0"]}}, "cari": {"M1": "19320"}}},
+  {"olay": "fatura_duzenle", "bugun": "2026-10-05", "fatura": "F2", "satirlar": [{"satir": "1", "miktar": "39"}], "toplam": "4680.00", "bekle": {"siparis": {"S1": {"1": ["100", "159", "0", "0"]}}}},
+  {"olay": "fatura_duzenle", "bugun": "2026-10-05", "fatura": "F2", "satirlar": [{"satir": "1", "miktar": "39.001"}], "toplam": "4680.12", "bekle": {"sonuc": "red", "neden": "fazla_onayi"}},
+  {"olay": "fatura_duzenle", "bugun": "2026-10-05", "fatura": "F2", "cari": "M2", "bekle": {"sonuc": "red", "neden": "cari_degistirilemez"}}
+ ]}

@@ -9,6 +9,22 @@ export const taksit = (count, cash = []) => ({ cash, rest: "installments", insta
 export const kurus = value => Math.round((Number(value) || 0) * 100);
 /** Rapor hücresindeki tutar ("3.600,00 TL") → kuruş. */
 export const hucreKurus = text => kurus(String(text ?? "").replace(/\./g, "").replace(",", ".").replace(/[^\d.-]/g, ""));
+/**
+ * Raporun satırları KARŞILAŞTIRMA için sabit sütun sırasıyla. Taksit Kartları'nda kapanış sütunları (2.5.8, ET-44) yalnız listedeki bir kartta böyle tutar varsa gelir; başka müşterinin iadesi bu
+ * müşterinin satırını farklı göstermesin. Karşılaştırmanın bilmediği yeni bir sütun burada durur (sessizce atlanmaz). Öbür raporlar olduğu gibi.
+ */
+const KAPANIS = ["İade / Değersiz ile Kapanan", "İndirim", "Alacak Yaz ile Kapanan", "Alış ile Kapanan"];
+export const raporSatirlari = (id, { headers, rows }) => {
+  if (id !== "taksit-kartlari") return rows;
+  const at = ad => headers.indexOf(ad);
+  assert.deepEqual([at("Toplam"), at("Ödenen")], [5, 6], `Taksit Kartları sütunları: ${headers.join(", ")}`);
+  assert.deepEqual(headers.slice(7, at("Kalan")).filter(ad => !KAPANIS.includes(ad)), [], "Taksit Kartları'nda karşılaştırmanın bilmediği sütun");
+  return rows.map(row => [...row.slice(0, 7), ...KAPANIS.map(ad => (at(ad) < 0 ? "" : row[at(ad)])), ...row.slice(at("Kalan"))]);
+};
+/** Taksit Kartları satırının parçaları (kuruş): [Toplam, Ödenen + kapanışlar + Kalan] — ikisi eşit olmalı. */
+export const kartSatiriTutar = row => [hucreKurus(row[5]), row.slice(6, 8 + KAPANIS.length).reduce((q, hucre) => q + hucreKurus(hucre), 0)];
+/** Kapanış sütunları olmayan eski sürümle karşılaştırılacak satır. */
+export const kapanissiz = row => row.toSpliced(7, KAPANIS.length);
 
 /** Akan sahte saat (yerel 10:00 — her saat diliminde aynı gün): gün değişir, gün içinde gerçek süre akar (aynı günün kayıtları yazım sırasını korur). */
 export function saat(ilk) {
