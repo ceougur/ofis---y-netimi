@@ -6,11 +6,11 @@
 // S-258-112 = A (kullanıcı: "Bu sırada da kendi faturasından düşsün; program size soru sormaz"): başka bir kayıt ÖNCE şüpheliden çıkarılır, sonra değersiz yazılır; değersiz yazılmış faturaya iadenin üç adımı
 //   (satırı sil, iadeyi gir, kalanı yeniden yaz) da bu sıradır. Çıkarılan borcu açık kalan kayıt tutamaz; ters alınma sırasında, kartta, kısmî yazımda, yeni yılda ve Silinenler'den dönünce de.
 // S-258-120 = A (kullanıcı: "Şüpheliye alınan tutar bir faturanın açığına kuruşu kuruşuna eşitse Değersiz yazılınca hep o faturadan düşsün"): başka kayıt çıkarılmasa da, tek kayıtta da. Tutar hem tek faturaya hem en
-//   eski birkaç borcun toplamına eşitse fatura kazanır; çıkarılıp yeniden alınan kayıt yine kendi faturasındandır; araya eski tarihli borç girse de değişmez.
+//   eski birkaç borcun toplamına eşitse fatura kazanır; çıkarılıp yeniden alınan kayıt yine kendi faturasındandır; araya eski tarihli borç girse de değişmez; kayıttan sonra kesilen eşit tutarlı fatura aranmaz.
 // DERS 59 (hangi yanlış kod geçerdi?): yalnız çıkarmadan sonra bakan → Tek Kayıt (1.200 yerine 100) · toplamı öne alan → Toplamı da Tutan (1.100 yerine 0) · çıkarılmış kaydın borcunu sonra alınana kapatan → Yine
 //   Kendi Faturası (1.200 yerine 100) · yalnız tek faturalı satırı bağlayan → İkiye Bölünen · taksitli faturayı atlayan → Taksitli · dökümü geçmişe yazmayan devir → devirli ↔ ikiz ve ikinci devir ·
-//   çıkarmadan sonraki satırı eski borçtan düşen → Önce Çıkarılan (1.200 yerine 100) · kayda alınırken en eski borcu saklayan → Ters Alınan (1.100 yerine 0) · yalnız tam tutarda bağlayan → Parça Parça ·
-//   satırın artanını kaybeden → Taksitli (karttan 200 alınınca 300) · yalnız ekrandaki Kalan'ı değiştiren → Gecikmiş 1.200 ve 900 · satırı faturanın ön ödemesi gibi kuyruğun başına alan → Kısmî.
+//   çıkarmadan sonraki satırı eski borçtan düşen → Önce Çıkarılan (1.200 yerine 100) · kayda alınırken en eski borcu saklayan → Ters Alınan (1.100 yerine 0) · yalnız tam tutarda bağlayan → Parça Parça · kayıttan sonra kesilen faturayı
+//   kaydın sayan → Sonradan Eşit Fatura (700 yerine 1.700) · satırın artanını kaybeden → Taksitli (karttan 200 alınınca 300) · yalnız ekrandaki Kalan'ı değiştiren → Gecikmiş 1.200 ve 900 · satırı faturanın ön ödemesi gibi kuyruğun başına alan → Kısmî.
 import assert from "node:assert/strict";
 import { after, describe, it } from "node:test";
 import { degersiz } from "./fixtures/degersiz-kdv-255-ortak.mjs";
@@ -84,6 +84,8 @@ const hucreler = {
   "Toplamı da Tutan": { adim: [fatura("10.11", 600, "15.11"), fatura("10.11", 500, "20.11"), fatura("10.11", 1100, "15.04"), supheli("01.12", 1100), yaz("10.12", 1100, 1100), tahsilat("25.01", 700)], ocak: ["1100", [600, 500]], subat: ["400", [400]] },
   "Yine Kendi Faturası": { adim: [fatura("10.11", 1200, "15.11"), fatura("10.11", 1100, "15.04"), supheli("01.12", 1100), cikar("15.12", 1100), supheli("18.12", 1100), yaz("20.12", 1100, 1100)], ocak: ["1200", [1200]], subat: ["1200", [1200]] },
   "Eski Tarihli Borç": { adim: [fatura("10.11", 1200, "15.11"), fatura("10.11", 1100, "15.04"), supheli("01.12", 2300), elle("05.12", (p, o) => p.kayit(o.C, "debt", 700, g("10.11"), { dueDate: g("11.11") })), yaz("10.12", 2300, 2300)], ocak: ["700", []], subat: ["700", []] },
+  // Kayıt alınırken tutar hiçbir faturaya uymuyordu; sonradan kesilen eşit tutarlı fatura kaydın değildir (o gün yoktu): satır, duran borçlardan vadesi ilk gelenden düşer.
+  "Sonradan Eşit Fatura": { adim: [fatura("10.11", 1200, "15.11"), fatura("10.11", 500, "20.11"), supheli("01.12", 1000), fatura("05.12", 1000, "15.04"), yaz("10.12", 1000, 1000), faturaya("25.01", 1, 300)], ocak: ["700", [1000, 500, 200]], subat: ["400", [1000, 200, 200]] },
   "İki Kayıt, İade": { adim: [...ikiFatura("15.04"), iade("05.12", 1, 550), yaz("10.12", 1100, 550), cikar("15.12", 1200), cikar("16.12", 1100)], ocak: ["1200", [1200]], subat: ["1200", [1200]] },
   Alışlı: { adim: [...ikiFatura("15.04"), yaz("10.12", 1100, 1100), cikar("15.12", 1200), alis("20.12", 300, "20.12")], ocak: ["900", [1200]], subat: ["900", [1200]] },
 };

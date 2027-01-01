@@ -7,6 +7,7 @@
 //   satırda döküm yoktur: o dosyada susma olduğu gibi.
 //   S-258-120 = A (01.01.2027) — BEKLENTİ BİLEREK DEĞİŞTİ: tutarı faturasının açığına kuruşu kuruşuna eşit kayıt o faturadandır. Aradayken Yazılan 583,33 → 1.000 (6.000'lik kaydın kendi faturası), Çıkarılıp Silinen
 //   583,33 → 318,18 (5.500'lük kaydın: 3.500 × 500 ÷ 5.500), Geriye Borç susma → 500; Aynı Oran, Kutulu 666,67 → 666,66 (ilk 1.000 de aynı faturadan: 166,67'yle birlikte 833,33). Susmayı Geriye Borç, Uymayan tutar.
+//   Kayıttan sonra doğan borç kaydın sayılmaz: Geriye Borç 2.5.6'nın dökümsüz satırında da susma → 500 (1.500 − 1.000).
 //   Geriye Kayıt 0 ↔ 916,67 · Geriye Borç 0 ↔ 878,78 · Aradayken Yazılan 0 ↔ 1.000 · Çıkarılıp Silinen 583,33 ↔ 0 (boş yere susan) · Çıkarılan 0 ↔ 583,33, kutulu 83,33, aynı oranlı 500 · Geri Yükle ret ↔ 1.000'lik KDV'den 1.500 pay.
 import assert from "node:assert/strict";
 import { renameSync, writeFileSync } from "node:fs";
@@ -172,7 +173,8 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.6'nın GERÇEK koduyla 
       if (surum) await her((q, x) => q.reddedilir(x["Çıkarılan"].C, x["Çıkarılan"].did[0], 6000, YENI, /listeden çıkarıldığı için/));
     });
     it("Değersiz'den sonra sırada öne giren kayıt ya da borç varsa pay önerilmez; sona giren kayıt, borç ve sırayı bozmayan silme susturmaz", async () => {
-      for (const [kim, i, tutar, pay] of [["Geriye Kayıt", 1, 5500, 50000], ["Aradayken Yazılan", 0, 6000, 100000], ["Geriye Borç", 0, 5500, 50000]]) await sorulur(kim, i, tutar, YENI, surum ? [0, EKLENEN] : [pay, ""]);
+      for (const [kim, i, tutar, pay] of [["Geriye Kayıt", 1, 5500, 50000], ["Aradayken Yazılan", 0, 6000, 100000]]) await sorulur(kim, i, tutar, YENI, surum ? [0, EKLENEN] : [pay, ""]);
+      await sorulur("Geriye Borç", 0, 5500, YENI, [50000, ""]); // 11.500'lük kayıt iki faturanın toplamıdır, sonradan girilen borç kaydın değildir: 1.500 − yazılmış 1.000
       await sorulur("Geriye Borç, Uymayan", 0, 4000, YENI, [0, EKLENEN]);
       await sorulur("Sonraki Kayıt", 1, 5500, YENI, [50000, ""]);
       await sorulur("Sonraki Kayda Borç", 1, 10500, YENI, [50000, ""]); // 5.000 Borç Yaz + 5.500 fatura

@@ -74,9 +74,10 @@ export function writeOffPieces({ pieces = [], written = [], minor }) {
 }
 
 /**
- * Şüpheli kayıtların kendi borçları (saf; S-258-112, S-258-120 = A). pieces: carinin bütün açık borçları, sırayla [{ key, invoice, plan, minor }]; records: kayıtlar, sırayla [{ id, minor, debts: bilinen
- * borçları }]. Borcu bilinmeyen kayıtta borç ancak tutar onu belli ediyorsa bulunur: öbür kayıtların tutmadığı borçlarda tek faturanın (kartın) açığı ya da en eski borçların toplamı kuruşu kuruşuna o
- * tutarsa (ikisi de tutuyorsa fatura), ya da açık tek borç varsa. Dönüş: Map(kayıt → [{ key, invoice, plan, minor }]); belli olmayan kayıt haritada yoktur.
+ * Şüpheli kayıtların kendi borçları (saf; S-258-112, S-258-120 = A). pieces: carinin bütün açık borçları, sırayla [{ key, invoice, plan, minor, at: yazıldığı an }]; records: kayıtlar, sırayla [{ id, minor, at,
+ * debts: bilinen borçları }]. Borcu bilinmeyen kayıtta borç ancak tutar onu belli ediyorsa bulunur: öbür kayıtların tutmadığı borçlarda tek faturanın (kartın) açığı ya da en eski borçların toplamı kuruşu kuruşuna o
+ * tutarsa (ikisi de tutuyorsa fatura), ya da açık tek borç varsa. Kayıttan sonra yazılmış borç (at) aranmaz: kayıt alınırken yoktu. Dönüş: Map(kayıt → [{ key, invoice, plan, minor }]); belli
+ * olmayan kayıt haritada yoktur.
  */
 export function ownDebts({ pieces = [], records = [] }) {
   const left = pieces.map(piece => piece.minor);
@@ -100,9 +101,9 @@ export function ownDebts({ pieces = [], records = [] }) {
     out.set(id, debts);
     for (const debt of debts) take(places.filter(index => sameDebtHome(debt, pieces[index])), take(places.filter(index => pieces[index].key === debt.key), debt.minor).rest);
   }
-  for (const { id, minor } of records) {
+  for (const { id, minor, at = "\uffff" } of records) {
     if (out.has(id) || !(minor > 0)) continue;
-    const open = places.filter(index => left[index] > 0);
+    const open = places.filter(index => left[index] > 0 && !(pieces[index].at > at));
     const homes = new Map();
     for (const index of open) {
       const home = pieces[index].invoice || pieces[index].plan || pieces[index].key;
@@ -134,7 +135,7 @@ export function priorShares(details) {
   return out;
 }
 
-const INVOICE_COLUMNS = "id, kind, number, try_vat AS vat, try_withheld AS withheld, try_payable AS payable";
+const INVOICE_COLUMNS = "id, kind, number, try_vat AS vat, try_withheld AS withheld, try_payable AS payable, COALESCE(NULLIF(issued_at, ''), created_at) AS at";
 const RETURN_KIND = "kind = 'sale_return' AND status = 'issued'";
 const ids = set => JSON.stringify([...set]);
 const IN_LIST = "IN (SELECT value FROM json_each(?))";
@@ -342,13 +343,15 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
     const held = new Map(records.map(record => [record.id, record.remainingMinor]));
     for (const { id, closedMinor } of released) held.set(id, (held.get(id) || 0) + closedMinor);
     const all = [...new Map([...records, ...released].map(({ id, date }) => [id, date]))].sort((a, b) => (a[1] === b[1] ? 0 : a[1] < b[1] ? -1 : 1)).map(([id]) => {
-      const record = { id, minor: held.get(id), debts: known.get(id).debts || [] };
+      const record = { id, minor: held.get(id), at: known.get(id).at, debts: known.get(id).debts || [] };
       const own = rows.filter(row => row.recordId === id);
       return record.debts.length || !own.length || !own.every(row => row.debts.length) || own.reduce((sum, row) => sum + row.minor, 0) < record.minor ? record : { ...record, debts: own.flatMap(row => row.debts) };
     });
     const open = [...holdingsOf(party, EVERY_DEBT).values()].flat();
-    const { refs } = sourcesOf(party, open);
-    const pieces = open.map((debt, index) => ({ key: debt.key, invoice: refs[index].invoice || "", plan: debt.planId, minor: debt.minor }));
+    const { refs, facts } = sourcesOf(party, open);
+    // Borcun doğduğu an: faturada faturanın kesildiği an (sonradan taksitlendirilse de); Mevcut Borç kartı önceden duran borcu bölüştürür, devrin satırı devrin anını taşır — ikisinde aranmaz.
+    const bornAt = (debt, ref) => facts.get(ref.invoice)?.at || (ref.covers || ref.unknown || debt.lineId.startsWith("devir-") ? "" : debt.at);
+    const pieces = open.map((debt, index) => ({ key: debt.key, invoice: refs[index].invoice || "", plan: debt.planId, minor: debt.minor, at: bornAt(debt, refs[index]) }));
     // Çıkarılmış kayıt borcunu yalnız kendisi listedeyken alınmış kayıtlara karşı tutar; sonra alınan kayıt o borcu alabilir.
     const views = new Map();
     const viewOf = id => {
