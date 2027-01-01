@@ -2,7 +2,8 @@
 """uygula.py <depo kökü>: 2.5.8'in kılavuz değişikliklerini docs/kilavuz/DestekOfis-Kullanim-Kilavuzu.html'e uygular (son adayda, bir kez).
 Her eski söz dosyada TAM BİR KEZ bulunmalı; bulunmazsa hiçbir şey yazılmaz. Sonra: pdf-uret.mjs, pdf-denetle.mjs, metin-denetle.mjs, test/kilavuz*.
 metin-denetle.mjs'in NOT_LABEL listesine girecek madde başları: Pazarlıkla indirim, Eski sürümden kalan kartlar, Teklif verin, Gönderin, Müşteri kabul edince, Faturaya çevirin, Teklifsiz sipariş, Kalan mal gitmeyecekse, Stokta ne kaldı?
-BEKLEYEN (yanıta / pakete bağlı): Silinenler'in "İptal Edildi olarak döner" cümlesi (S-258-31), yıl sonu devrinde teklif, S-258-75…88'in yanıtları, sol menülü ekran görüntüleri."""
+  (01.01.2027 eki) Değersiz yazdıktan sonra iade, iptal ya da silme · Teklif ve sipariş
+BEKLEYEN (pakete bağlı): Silinenler'in "İptal Edildi olarak döner" cümlesi (S-258-31), S-258-108 ve 109'un yanıtı, sol menülü ekran görüntüleri."""
 import sys
 from pathlib import Path
 
@@ -14,9 +15,12 @@ DEGIS = [
     ('yeni cari, fatura, çek / senet, taksit kartı, ürün, banka hesabı, kayıt ya da görev', 'yeni cari, fatura, teklif, çek / senet, taksit kartı, ürün, banka hesabı, kayıt ya da görev'),
     # 6. Uyarılar
     ('<b>Cariyi Aç</b>: kalemin kaynağını açar.</li>', '<b>Cariyi Aç</b>: kalemin kaynağını açar. Kişi tabloda bulunamazsa program o numaradaki kişinin adını gösterip sorar; doğru kişiyse <b>Yine de Aç</b>.</li>'),
+    # 5. Kayıt Kartı
+    ('<b>WhatsApp</b> kayıttaki numaraya yazar.', '<b>WhatsApp</b> kayıttaki numaraya yazar; yurt dışı numarayı başında + ile, yanına not yazmadan girin (nerede bittiği belli olmazsa düğme çıkmaz).'),
     # 9. Cari
     ('faturasız indirimde <b>Alacak Yaz</b> → <b>Neden</b>: <i>İndirim / İskonto</i>.', 'taksit kartı varsa karttaki <b>İndirim</b> (10. bölüm); faturasız indirimde taksit kartı yoksa <b>Alacak Yaz</b> → <b>Neden</b>: <i>İndirim / İskonto</i>.'),
     ('formda <b>Normal Cari Hesaba İşle</b>\'yi işaretleyin.</li>', 'formda <b>Normal Cari Hesaba İşle</b>\'yi işaretleyin. Şüpheliye almadan önce aynı gün girdiğiniz tahsilat düşmez; eski bir kayıtta düşmüşse o ödemeyi <b>Düzenle</b> ile açıp kutuyu işaretleyin.</li>'),
+    ('<b>Şüpheliden Çıkar</b> kalan tutarı normal alacağa geri alır.</li>', '<b>Şüpheliden Çıkar</b> kalan tutarı normal alacağa geri alır.</li>\n  <li><b>Değersiz yazdıktan sonra iade, iptal ya da silme:</b> önce cari kartındaki <i>Değersiz Alacak</i> satırını silin, iadeyi girin (ya da borcu silin, düşürün), kalan tutarı yeniden değersiz yazın.</li>'),
     # 10. Taksitler
     ('Taksitleri sonra <b>Otomatik Dağıt</b> ya da <b>+ Taksit</b> ile de kurabilirsiniz.</li>', 'Taksitleri sonra <b>Otomatik Dağıt</b> ya da <b>+ Taksit</b> ile de kurabilirsiniz. Yeni borçta <b>Borç Tarihi</b> borcun yazılacağı gündür; boş bırakırsanız bugün.</li>'),
     ('  <li><b>Taksit numarası:</b> vade sırasına göredir;', '  <li><b>Pazarlıkla indirim:</b> kartta <b>İndirim</b> → tutarı yazın → <b>Kalan Taksitlere Eşit Böl</b> ya da <b>Son Taksitten Düş</b>. Toplam Tutar değişmez; <b>Kalan</b> ve müşterinin borcu düşer, ayrıca Alacak Yaz girmeyin. Vazgeçerseniz cari kartındaki <i>Taksit indirimi</i> satırını silin; kartı silmek ya da faturayı iptal etmek için de önce bu satırı silin.</li>\n  <li><b>Taksit numarası:</b> vade sırasına göredir;'),
@@ -43,12 +47,15 @@ DEGIS = [
 
 <h3>e-Fatura, e-Arşiv ve e-SMM</h3>'''),
     ('notundaki ilk aydan başlayarak geri alın ve sırayla yeniden mahsup edin.</li>', 'notundaki ilk aydan başlayarak geri alın ve sırayla yeniden mahsup edin. Mahsubu yapılmış ayın faturasını değiştirirken program da uyarır.</li>'),
+    ('her ay düzenlenen faturada her dönem taslak hazır gelir.</li>', 'her ay düzenlenen faturada her dönem taslak hazır gelir. Yıl sonu devrinden sonra da sürer; yeni yılda yeniden kurmayın.</li>'),
     # 15. Raporlar
+    ('<i>Büyük Defter</i> ve <i>Defter Mutabakatı</i>. Mutabakatta', '<i>Büyük Defter</i> ve <i>Defter Mutabakatı</i>. Mizanda hesabın satırındaki <b>Büyük Defter</b> o hesabın hareketlerini açar. Mutabakatta'),
     ('<i>Gider Raporu (Türüne Göre)</i>; gider faturaları ve <b>Gider Ödemesi</b>\'ni gösterir. Faturasız öbür giderler (Kasa çıkışı, banka masrafı, Banka\'daki <i>Diğer Gider</i>, <b>Alacak Yaz</b>) yalnız <i>Gelir Tablosu</i>\'ndadır.</li>', '<i>Gider Raporu (Türüne Göre)</i>; gider faturalarını, <b>Gider Ödemesi</b>\'ni ve faturasız giderleri (Kasa çıkışı, banka masrafı, <i>Diğer Gider</i>, <b>Alacak Yaz</b>) birlikte gösterir.</li>'),
     ('<li><b>Taksitler:</b> <i>Taksit Kartları</i>; gecikenler', '<li><b>Taksitler:</b> <i>Taksit Kartları</i> (iade, alış ya da Alacak Yaz ile kapanan tutar kendi sütununda); gecikenler'),
     # 17. Yönetici İçin
     ('<b>Yönetim → Silinenler</b>\'dedir; <b>Geri Yükle</b> eski yerine getirir.', '<b>Yönetim → Silinenler</b>\'dedir; numara, ad, tutar ya da tarihle arayın, türe, kişiye ve güne göre süzün. <b>Geri Yükle</b> eski yerine getirir.'),
     ('<li>Bağlantının süresi dolarsa <b>Yeniden Bağla</b>, sonra duraklayan gönderimi <b>Devam Et</b> ile sürdürün.</li>', '<li><b>WhatsApp\'ı Bağla</b> ile kurulan bağlantı kendiliğinden yenilenir; yenilenemezse <b>Yönetim → WhatsApp</b> nedenini yazar. Bağlantının süresi dolarsa <b>Yeniden Bağla</b>, sonra duraklayan gönderimi <b>Devam Et</b> ile sürdürün.</li>\n  <li><i>Gönderim Kapalı</i> yazıyorsa <b>Bozuk Kaydı Kenara Al</b>\'a basın; yarım kalan kişilere yeniden gönderin.</li>'),
+    ('  <li><b>Arşiv:</b> devredilen yıl yalnız görüntülenir.', '  <li><b>Teklif ve sipariş:</b> kendi numarasıyla yeni yıla geçer; siparişin kalanı, geçen yıl kesilen faturalar düşülmüş gelir.</li>\n  <li><b>Arşiv:</b> devredilen yıl yalnız görüntülenir.'),
     # 18. Telefondan Kullanım
     ('<b>Müşteri Raporları</b>. Yalnız yetkiniz olan bilgiler görünür.</li>', '<b>Müşteri Raporları</b>. Yalnız yetkiniz olan bilgiler görünür. Liste aşağı kaydırdıkça sürer; arama bütün listede yapılır.</li>'),
     ('<b>Son Özeti Göster</b>\'e basın; son bilgiler salt okunur görünür.</li>', '<b>Son Özeti Göster</b>\'e basın; bütün cariler bakiyesiyle, bütün ürünler miktarıyla salt okunur görünür. Hareketler ilk 50 caride ve 30 üründe durur.</li>'),
