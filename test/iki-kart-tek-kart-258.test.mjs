@@ -4,7 +4,8 @@
 // (20 Şubat 400), iadeyi iki ölçünün büyüğüyle not eden kod "stoktan 100" örneğinin devredilmiş hâlinde (20 Şubat 200), ön ödemeyi iade serbestken ölçen kod "bir kısmı bölünmemiş" örneklerinde (Ödenen toplamı 300),
 // geri yüklenen tahsilatın sığıp sığmadığına iade dururken bakan kod "geri yüklenir" örneklerinde (409), her durumda iadesiz bakan kod "geri yüklenmez" örneklerinde (geri gelir, bakiye 300 eksilir), Mahsup Et'i önce açılan karttan düşen kod Mahsup Et örneklerinde (26 Ekim 500), kilitliyken işin yalnız bir
 // kartını nota alan kod "270'lik iş" örneğinde (kartların Tutar'ı 250), kart seçilmeden alınan parayı öbür işe kaydıran kod "60 alınmış" örneğinde (26 Ekim 240), kartın açıldığı andaki borca yalnız sonradan satır
-// yazılınca bakan kod "alış kartlardan önce" örneğinde (26 Ekim 500), kilit anındaki sınırı kartlara paylaştırmadan ölçen kod "ikinci işe 100 Mahsup Et, ocakta 200 iade" örneğinin kilitli hâllerinde (20 Ocak 200) düşer.
+// yazılınca bakan kod "alış kartlardan önce" örneğinde (26 Ekim 500), kilit anındaki sınırı kartlara paylaştırmadan ölçen kod "ikinci işe 100 Mahsup Et, ocakta 200 iade" örneğinin kilitli hâllerinde (20 Ocak 200), kilitliyken iadeyi ondan
+// önce yazılmış Mahsup Et'in önüne koyan kod "ocakta ikinci işe 200 Mahsup Et" örneğinin kilitli hâllerinde (20 Şubat 300) düşer.
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
 import { MAYIS, OCAK, SUBAT, elle, g, iade, karttan, kos, parcaliFatura, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
@@ -65,8 +66,11 @@ const ekimOnce = [parcaliFatura("01.09", 600, "20.10"), kart("02.09", 600, [["20
 const alisOnce = [parcaliFatura("01.09", 600, "10.10"), kart("02.09", 600, [["10.10", 300], ["10.04", 300]]), alis("05.09", 250), parcaliFatura("10.09", 500, "20.10"), kartlar("11.09", [["20.10", 200]], [["05.02", 300]])];
 // 270'lik iş: önce açılan kart 7 Mart 150, sonra açılan 20 Aralık 120. Mahsup Et 200 aralığı bitirir, marttan 80 düşer; 20'lik iade marttan.
 const is270 = [parcaliFatura("10.09", 270, "20.12"), kartlar("11.09", [["07.03", 150]], [["20.12", 120]])];
+// Birinci iş 300 (10 Şubat), ikinci iş 500: önce açılan kart 7 Mart 300, sonra açılan 20 Aralık 200.
+const aralikli = [parcaliFatura("01.09", 300, "10.02"), kart("02.09", 300, [["10.02", 300]]), parcaliFatura("10.09", 500, "20.12"), kartlar("11.09", [["07.03", 300]], [["20.12", 200]])];
 
-// gec: Gecikmiş Borç (20.01, 07.02, 20.02, 12.05; ekim: 26.10) · kalan: vade → taksitten kalan · acik: kartın bölünmemiş kısmından kalan · odenen: kartların Ödenen toplamı.
+// gec: Gecikmiş Borç (20.01, 07.02, 20.02, 12.05; ekim: 26.10) · kalan: vade → taksitten kalan · acik: kartın bölünmemiş kısmından kalan · odenen: kartların Ödenen toplamı ·
+// devirsiz: devredilmiş dosyada yürümez (kartı olan devreden fatura yeni yılın Mahsup Et listesinde yoktur).
 const H = {
   "tek iş, 300 iade": { adim: () => [...tekIs, iade("10.01", 0, 300)], gec: [0, 0, 0, 300], kalan: { "07.03": 300 }, odenen: 0 },
   "tek iş, 5 Şubat kartından 50 alınmış, 300 iade": { adim: tek => [...tekIs, karttan("15.09", tek ? 0 : 1, 50), iade("10.01", 0, 300)], gec: [0, 0, 0, 250], kalan: { "07.03": 250 }, odenen: 50 },
@@ -93,6 +97,9 @@ const H = {
   // Alış faturası durur: bağı kalkan 250 en eski borca (10 Ekim) sayılır.
   "ikinci işe 250 Mahsup Et, sonra silinir": { adim: () => [...ekimli, mahsup("15.09", 1, 250), mahsupSil("18.09")], ekim: 250, gec: [250, 550, 550, 850], kalan: { "10.10": 50, "10.04": 300, "20.10": 200, "05.02": 300 } },
   "270'lik iş: 200 Mahsup Et, ocakta 20 iade": { adim: () => [...is270, mahsup("15.09", 0, 200), iade("10.01", 0, 20)], gec: [0, 0, 0, 50], kalan: { "07.03": 50 }, kilitliTutar: 270 },
+  // 200 aralık taksitini kapatmıştı; ikinci işin tamamı geri gelince birinci işin şubat taksitine kalır.
+  "ocakta ikinci işe 200 Mahsup Et, sonra ikinci işin tamamı iade": { devirsiz: true, adim: () => [...aralikli, mahsup("10.01", 1, 200), iade("12.01", 1, 500)], gec: [0, 0, 100, 100], kalan: { "10.02": 100 }, kilitliTutar: 800 },
+  "ocakta ikinci işten 300 iade, sonra ikinci işe 200 Mahsup Et": { devirsiz: true, adim: () => [...aralikli, iade("10.01", 1, 300), mahsup("12.01", 1, 200)], gec: [0, 0, 300, 300], kalan: { "10.02": 300 }, kilitliTutar: 800 },
 };
 const SEKIL = { "iki kart": false, "tek kart": true };
 const hucreler = Object.fromEntries(Object.entries(H).flatMap(([ad, { adim }]) => Object.entries(SEKIL).map(([sekil, tek]) => [`${ad} · ${sekil}`, { adim: adim(tek).flatMap(x => (x.parcalar ? ac(x, tek) : [x])) }])));
@@ -100,7 +107,7 @@ const kilitAdimi = (...gunler) => ({ "· kilit": { adim: gunler.map(([gun, kadar
 const KIPLER = {
   "yıl kapanmamış": { devirli: false, kilit: false, hucreler },
   "yıl kilitli": { devirli: false, kilit: true, hucreler },
-  "yıl devredilmiş": { devirli: true, kilit: true, hucreler },
+  "yıl devredilmiş": { devirli: true, kilit: true, hucreler: Object.fromEntries(Object.entries(hucreler).filter(([no]) => !H[no.split(" · ")[0]].devirsiz)) },
   "kilit kalkar": { devirli: false, kilit: true, hucreler: { ...kilitAdimi(["21.01", ""]), ...hucreler } },
   "kilit kalkar, yeniden konur": { devirli: false, kilit: true, hucreler: { ...kilitAdimi(["23.01", ""], ["24.01", "2026-12-31"]), ...hucreler } },
 };
@@ -114,10 +121,10 @@ describe("2.5.8 — bir işin iki taksit kartı tek kart gibi çalışır", { ti
     })) }])));
     await Promise.all(Object.entries(KIPLER).map(async ([kip, ayar]) => { r[kip] = await kos({ ...ayar, okumalar: OKUMALAR, raporlu: false, sonra }); }));
   });
-  for (const [ad, { gec, ekim = 0, kalan, acik = 0, odenen = null, bakiye = null, geri = "", kilitliTutar = 0 }] of Object.entries(H)) for (const sekil of Object.keys(SEKIL)) {
+  for (const [ad, { gec, ekim = 0, kalan, acik = 0, odenen = null, bakiye = null, geri = "", kilitliTutar = 0, devirsiz = false }] of Object.entries(H)) for (const sekil of Object.keys(SEKIL)) {
     const no = `${ad} · ${sekil}`;
     const toplam = Object.values(kalan).reduce((sum, tutar) => sum + tutar, 0) + acik;
-    for (const kip of Object.keys(KIPLER)) it(`${no} — ${kip}`, () => {
+    for (const kip of Object.keys(KIPLER).filter(kip => !(devirsiz && KIPLER[kip].devirli))) it(`${no} — ${kip}`, () => {
       const { kartlar: kartlari, geri: yanit } = r[kip].ek[no];
       assert.deepEqual(
         { geri: yanit, gec: OKUMALAR.map(gun => r[kip][gun][no].gecikmis / 100), bakiye: r[kip][MAYIS][no].bakiye / 100, kalan: kartlari.reduce((sum, k) => sum + k.kalan, 0), taksitler: Object.fromEntries(kartlari.flatMap(k => k.taksitler).filter(([, , n]) => n).map(([vade, , n]) => [`${vade.slice(8)}.${vade.slice(5, 7)}`, n]).sort()) },

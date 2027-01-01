@@ -2149,7 +2149,8 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       for (const p of card.payments) taken.push({ card, at: p.line.devirOpening ? "" : String(p.line.at || ""), money: p.amount - (p.targeted || 0) });
       for (const inst of card.installments) for (const c of inst.closures) {
         if (c.reverse || c.payer?.kind === "advance" || c.payer?.key === `card:${card.planId}`) continue;
-        taken.push({ at: c.mode === "linked" ? "" : String(c.payer?.recorded || "\uffff"), inst, amount: c.amount });
+        // Kilitli yılda kartı küçültmeyen iade taksitleri bağıyla kapatır; payı seçilmiş taksite alınan para değildir, kendi sırasındadır: ondan önce yazılmış Mahsup Et yerini önce alır.
+        taken.push({ at: c.mode === "linked" && c.payer?.kind !== "note" ? "" : String(c.payer?.recorded || "\uffff"), inst, amount: c.amount });
       }
     }
     taken.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
