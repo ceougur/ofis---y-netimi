@@ -16,7 +16,7 @@ const YENILEME = "2027-01-25";
 const OKUMA = ["2027-01-04", "2027-01-24", YENILEME, "2027-04-15", "2028-01-05", "2028-02-10"];
 const gunEkle = (gun, n) => new Date(Date.parse(`${gun}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
 /** Ağırlıklı karışım; sipariş ve faturası öndedir. */
-const KARISIM = Object.entries({ siparis: 12, kes: 24, taslak: 4, taslakKaydet: 4, duzenle: 5, iptal: 5, faturaSil: 4, geriYukle: 4, iade: 8, iadeIptal: 4, kapora: 9, borc: 3, borcSil: 2, karttan: 5, cek: 3, cekTahsil: 3, stokIade: 3, kapat: 3, yenidenAc: 2 }).flatMap(([ad, n]) => Array(n).fill(ad));
+const KARISIM = Object.entries({ siparis: 8, kes: 18, taslak: 5, taslakKaydet: 8, duzenle: 6, iptal: 6, faturaSil: 5, geriYukle: 8, iade: 9, iadeIptal: 9, kapora: 9, borc: 6, borcSil: 6, karttan: 12, cek: 6, cekTahsil: 9, stokIade: 4, kapat: 2, yenidenAc: 4 }).flatMap(([ad, n]) => Array(n).fill(ad));
 
 function uret(tohum, islem, cari) {
   const R = rng(tohum);

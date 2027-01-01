@@ -14,6 +14,7 @@ import { bitir, oturum, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { MAYIS, OCAK, SON_GUN, SUBAT, devret, elle, gorunum, kos, once, ozet, sorgu } from "./fixtures/ikiz-255-ortak.mjs";
 import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
 import { dataDirOf, geriAl, liveOf } from "./fixtures/devir-d4c1-ortak.mjs";
+import { siparisDevirIkizi } from "./fixtures/siparis-devir-rastgele-258.mjs";
 import { duzenleGovdesi } from "./fixtures/siparis-fatura-258.mjs";
 import { TAMAM, siparisIsleri } from "./fixtures/siparis-devir-258.mjs";
 
@@ -161,6 +162,17 @@ describe("Devri Yenile: oturumda sipariş yazılmaz, düzeltilen Aralık faturas
     it(`(${no}) ${h.ad}`, () => {
       for (const ad of ["devirsiz", "devirli"]) assert.deepEqual([r[ad].ilk[no], r[ad].sip[no], r[ad].para[no].bakiye / 100], [h.once, h.sip, h.bakiye], ad);
       assert.deepEqual(r.devirli.para[no], r.devirsiz.para[no], "bütün ekran ve raporlar");
+    });
+});
+
+// Uzun koşu: SIPARIS_DEVIR_TOHUM=1,2,3 SIPARIS_DEVIR_ISLEM=300 node --test test/siparis-devir-258.test.mjs
+describe("tohumlu rastgele ikiz: sipariş, parça fatura, geri alınan işler, devir, Devri Yenile, ikinci devir", () => {
+  const islem = Number(process.env.SIPARIS_DEVIR_ISLEM) || 100;
+  for (const tohum of (process.env.SIPARIS_DEVIR_TOHUM || "11").split(",").map(Number))
+    it(`tohum ${tohum}, ${islem} işlem: devirli = devirsiz`, { timeout: 300_000 }, async () => {
+      const { fark, say } = await siparisDevirIkizi({ tohum, islem, cari: Math.max(5, Math.round(islem / 35)) });
+      assert.ok(say.ok > islem * 0.6 && say.duzeltme > 0, `koşu boşa geçmedi: ${JSON.stringify(say)}`);
+      assert.deepEqual(fark, []);
     });
 });
 
