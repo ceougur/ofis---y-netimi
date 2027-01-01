@@ -162,11 +162,11 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.6'nın GERÇEK koduyla 
     });
     it("Değersiz'den sonra, ondan önceki kayıt çıkarılmış ya da silinmişse pay önerilmez, nedeni yazılır; sırası bozulmayan kayıtta pay doğru", async () => {
       for (const kim of ["Çıkarılan", "Çıkarılan Kutulu", "Silinen Kayıt"]) await sorulur(kim, 0, 6000, YENI, surum ? [0, CIKARMA] : [100000, ""]);
-      await sorulur("Çıkarılan Aynı Oran", 0, 6000, YENI, [0, CIKARMA]); // öbür kaydın yalnız bir kısmı değersiz
+      await sorulur("Çıkarılan Aynı Oran", 0, 6000, YENI, [100000, ""]); // öbür kaydın yalnız bir kısmı değersiz; hangi faturanın kime ait olduğu bellidir (S-258-112 = A, 2.5.8)
       await sorulur("Ters Sıra", 1, 5500, YENI, [50000, ""]);
       for (const kim of ["Önceki Kayıt", "Aynı Oran, Kutusuz"]) await sorulur(kim, 0, 6000, YENI, [100000, ""]);
       await sorulur("Aynı Oran, Kutulu", 0, 4000, YENI, [66667, ""]); // sıra kaydı ama bütün borçlar %20: 4.000 × 1.000 ÷ 6.000
-      await her((q, x) => q.reddedilir(x["Çıkarılan Aynı Oran"].C, x["Çıkarılan Aynı Oran"].did[0], 6000, YENI, /listeden çıkarıldığı için/));
+      if (surum) await her((q, x) => q.reddedilir(x["Çıkarılan"].C, x["Çıkarılan"].did[0], 6000, YENI, /listeden çıkarıldığı için/));
     });
     it("Değersiz'den sonra sırada öne giren kayıt ya da borç varsa pay önerilmez; sona giren kayıt, borç ve sırayı bozmayan silme susturmaz", async () => {
       for (const [kim, i, tutar, pay] of [["Geriye Kayıt", 1, 5500, 50000], ["Aradayken Yazılan", 0, 6000, 58333]]) await sorulur(kim, i, tutar, YENI, surum ? [0, EKLENEN] : [pay, ""]); // 500 × 1.000 ÷ 6.000 + 500

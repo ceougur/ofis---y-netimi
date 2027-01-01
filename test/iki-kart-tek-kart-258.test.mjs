@@ -5,7 +5,8 @@
 // geri yüklenen tahsilatın sığıp sığmadığına iade dururken bakan kod "geri yüklenir" örneklerinde (409), her durumda iadesiz bakan kod "geri yüklenmez" örneklerinde (geri gelir, bakiye 300 eksilir), Mahsup Et'i önce açılan karttan düşen kod Mahsup Et örneklerinde (26 Ekim 500), kilitliyken işin yalnız bir
 // kartını nota alan kod "270'lik iş" örneğinde (kartların Tutar'ı 250), kart seçilmeden alınan parayı öbür işe kaydıran kod "60 alınmış" örneğinde (26 Ekim 240), kartın açıldığı andaki borca yalnız sonradan satır
 // yazılınca bakan kod "alış kartlardan önce" örneğinde (26 Ekim 500), kilit anındaki sınırı kartlara paylaştırmadan ölçen kod "ikinci işe 100 Mahsup Et, ocakta 200 iade" örneğinin kilitli hâllerinde (20 Ocak 200), kilitliyken iadeyi ondan
-// önce yazılmış Mahsup Et'in önüne koyan kod "ocakta ikinci işe 200 Mahsup Et" örneğinin kilitli hâllerinde (20 Şubat 300) düşer.
+// önce yazılmış Mahsup Et'in önüne koyan kod "ocakta ikinci işe 200 Mahsup Et" örneğinin kilitli hâllerinde (20 Şubat 300), kilitliyken iadenin yerini iadeden önce alınmış paraya bakmadan bulan kod "ocakta 300 alınmış"
+// örneklerinin kilitli hâllerinde (7 Şubat 0), o paraya kaydedildiği an yerine tarihiyle bakan kod "ödeme iadeden sonra girilmiş" örneğinde (7 Şubat 250) düşer (S-258-114 = A).
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
 import { MAYIS, OCAK, SUBAT, elle, g, iade, karttan, kos, parcaliFatura, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
@@ -69,6 +70,12 @@ const is270 = [parcaliFatura("10.09", 270, "20.12"), kartlar("11.09", [["07.03",
 // Birinci iş 300 (10 Şubat), ikinci iş 500: önce açılan kart 7 Mart 300, sonra açılan 20 Aralık 200.
 const aralikli = [parcaliFatura("01.09", 300, "10.02"), kart("02.09", 300, [["10.02", 300]]), parcaliFatura("10.09", 500, "20.12"), kartlar("11.09", [["07.03", 300]], [["20.12", 200]])];
 
+// Birinci iş 600 (5 Aralık 300, 15 Şubat 300; iki kart), ikinci iş 500 (5 Şubat 250, 10 Nisan 250).
+const ocakli = [parcaliFatura("01.09", 600, "05.12"), kartlar("02.09", [["05.12", 300]], [["15.02", 300]]), parcaliFatura("10.09", 500, "05.02"), kart("11.09", 500, [["05.02", 250], ["10.04", 250]])];
+const UC_YUZ = { gec: [0, 250, 250, 500], kalan: { "05.02": 250, "10.04": 250 }, odenen: 300, kilitliTutar: 1100 };
+const YUZ = { gec: [0, 250, 450, 700], kalan: { "15.02": 200, "05.02": 250, "10.04": 250 }, kilitliTutar: 1100 };
+const sonradanGirilen = (gun, tarih, tutar) => elle(gun, (p, o) => p.kayit(o.C, "in", tutar, g(tarih)));
+
 // gec: Gecikmiş Borç (20.01, 07.02, 20.02, 12.05; ekim: 26.10) · kalan: vade → taksitten kalan · acik: kartın bölünmemiş kısmından kalan · odenen: kartların Ödenen toplamı ·
 // devirsiz: devredilmiş dosyada yürümez (kartı olan devreden fatura yeni yılın Mahsup Et listesinde yoktur).
 const H = {
@@ -99,6 +106,18 @@ const H = {
   "270'lik iş: 200 Mahsup Et, ocakta 20 iade": { adim: () => [...is270, mahsup("15.09", 0, 200), iade("10.01", 0, 20)], gec: [0, 0, 0, 50], kalan: { "07.03": 50 }, kilitliTutar: 270 },
   // 200 aralık taksitini kapatmıştı; ikinci işin tamamı geri gelince birinci işin şubat taksitine kalır.
   "ocakta ikinci işe 200 Mahsup Et, sonra ikinci işin tamamı iade": { devirsiz: true, adim: () => [...aralikli, mahsup("10.01", 1, 200), iade("12.01", 1, 500)], gec: [0, 0, 100, 100], kalan: { "10.02": 100 }, kilitliTutar: 800 },
+  "ocakta 300 alınmış, birinci işten 300 iade": { adim: () => [...ocakli, tahsilat("10.01", 300), iade("15.01", 0, 300)], ...UC_YUZ },
+  "ocakta 100 alınmış, birinci işten 300 iade": { adim: () => [...ocakli, tahsilat("10.01", 100), iade("15.01", 0, 300)], ...YUZ, odenen: 100 },
+  "ocakta 100 Alacak Yaz, birinci işten 300 iade": { adim: () => [...ocakli, elle("10.01", (p, o) => p.kayit(o.C, "credit", 100, g("10.01"))), iade("15.01", 0, 300)], ...YUZ, odenen: 0 },
+  "ocakta 100 Mahsup Et silinir, birinci işten 300 iade": { devirsiz: true, adim: () => [...ocakli, mahsup("10.01", 1, 100), mahsupSil("12.01"), iade("15.01", 0, 300)], ...YUZ, odenen: 0 },
+  "ocakta 350 alınmış, ikinci işten 250 iade": { adim: () => [...ocakli, tahsilat("10.01", 350), iade("15.01", 1, 250)], gec: [0, 0, 300, 500], kalan: { "15.02": 300, "10.04": 200 }, odenen: 350, kilitliTutar: 1100 },
+  "ocakta birinci işten 100 iade, 300 alınmış, birinci işten 200 iade": { adim: () => [...ocakli, iade("06.01", 0, 100), tahsilat("10.01", 300), iade("15.01", 0, 200)], gec: [0, 150, 250, 500], kalan: { "15.02": 100, "05.02": 150, "10.04": 250 }, odenen: 300, kilitliTutar: 1100 },
+  "ocakta ikinci işin kartından 100 ve cariden 300 alınmış, birinci işten 300 iade": { adim: tek => [...ocakli, karttan("08.01", tek ? 1 : 2, 100), tahsilat("10.01", 300), iade("15.01", 0, 300)], gec: [0, 150, 150, 400], kalan: { "05.02": 150, "10.04": 250 }, odenen: 400, kilitliTutar: 1100 },
+  "ocakta birinci işten 300 iade, sonra 100 alınmış": { adim: () => [...ocakli, iade("10.01", 0, 300), tahsilat("15.01", 100)], gec: [0, 150, 450, 700], kalan: { "15.02": 300, "05.02": 150, "10.04": 250 }, odenen: 100, kilitliTutar: 1100 },
+  "ocakta birinci işten 300 iade, 300'lük ödeme iadeden sonra girilmiş": { adim: () => [...ocakli, iade("15.01", 0, 300), sonradanGirilen("18.01", "10.01", 300)], gec: [0, 0, 250, 500], kalan: { "15.02": 250, "10.04": 250 }, odenen: 300, kilitliTutar: 1100 },
+  "aralıkta 100 alınmış, ocakta birinci işten 300 iade": { adim: () => [...ocakli, tahsilat("28.12", 100), iade("15.01", 0, 300)], ...YUZ, odenen: 100 },
+  "ocakta alınan 300 iadeden sonra silinir": { adim: () => [...ocakli, yanlisOdeme("10.01", 300), iade("15.01", 0, 300), odemeSil("16.01")], gec: [0, 250, 550, 800], kalan: { "15.02": 300, "05.02": 250, "10.04": 250 }, odenen: 0, kilitliTutar: 1100 },
+  "ocakta 300 alınmış, birinci işten 300 iade, iade iptal": { adim: () => [...ocakli, tahsilat("10.01", 300), iade("15.01", 0, 300), iadeIptal("16.01", 0)], gec: [0, 250, 550, 800], kalan: { "15.02": 300, "05.02": 250, "10.04": 250 }, odenen: 300, kilitliTutar: 1100 },
   "ocakta ikinci işten 300 iade, sonra ikinci işe 200 Mahsup Et": { devirsiz: true, adim: () => [...aralikli, iade("10.01", 1, 300), mahsup("12.01", 1, 200)], gec: [0, 0, 300, 300], kalan: { "10.02": 300 }, kilitliTutar: 800 },
 };
 const SEKIL = { "iki kart": false, "tek kart": true };

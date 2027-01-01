@@ -839,7 +839,10 @@ const trimless = prepaid => {
 const freeClosedBy = (target, lock) => (target ? target.closures.filter(c => (c.mode === "auto" || c.mode === "locked") && c.date <= lock && (!c.reverse || !c.payer?.due)).reduce((sum, c) => sum + c.amount, 0) : 0);
 // 2.5.2 KİLİT TUR 4b-2 — S-KS35-6 = A: Mahsup Et'in kilitli tarafının kilit anındaki kapanışı NET görünümde netleşmeyi de sayar (kararın örneği: alış satışla netleşmişti — "bağsız S1'in
 // 150'sini kapatır"). Yalnız Mahsup Et'in tek taraflı kilit sınırında (lockLinks `netting`); öbür bağlarda ölçü AYNEN (yukarıdaki).
-const lockClosedBy = (target, link) => (link.netting ? (target ? target.closures.filter(c => (c.mode === "auto" || c.mode === "locked") && c.date <= link.lock).reduce((sum, c) => sum + c.amount, 0) : 0) : freeClosedBy(target, link.lock));
+const lockClosedBy = (target, link) => (link.netting ? (target ? target.closures.filter(c => (c.mode === "auto" || c.mode === "locked") && c.date <= link.lock).reduce((sum, c) => sum + c.amount, 0) : 0) : freeClosedBy(target, link.lock) + paidBefore(target, link));
+// S-258-114 = A: kilitten sonra, ama iade yazılmadan ÖNCE kaydedilmiş bağsız para taksiti o an kapatmıştır; iade işin Mevcut Borç kartlarında onu açıp parayı öbür işe kaydırmaz (açık yılda iade kartı o anki
+// açıktan keser — routes/plans.mjs cutOwnCover). Ölçü kayıt anıdır, tarih değil. before: iadenin kaydı, yalnız o kartların taksitlerinde (ownReturnLinks); faturanın kendi kartında ölçü kilit günüdür.
+const paidBefore = (target, { lock, before = "" }) => (before && target ? target.closures.reduce((sum, { mode, reverse, date, payer, amount }) => ((mode === "auto" || mode === "locked") && !reverse && date > lock && payer?.recorded && payer.recorded < before && payer.kind !== "note" && !isReturnPayer(payer) ? sum + amount : sum), 0) : 0);
 
 function runQueue(input, mode, pieces) {
   let forced = coverForcing(input, mode, pieces);
@@ -1371,8 +1374,9 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   let ownCoverRest = false; // iadenin kestiği kartlardan birinin bölünmemiş kısmı var (runQueue)
   const ownReturnLinks = (link, own, lock) => {
     const ordered = own.flatMap(card => card.installments).sort(s2);
-    if (own.some(card => card.kind === "cover")) ownCoverRest = true;
-    if (!lockCaps && !link.ownLockPushed) for (const inst of ordered) lockLinks.push({ id: `${link.id}:${inst.key}`, targetKey: inst.key, lock });
+    const covers = own.some(card => card.kind === "cover");
+    if (covers) ownCoverRest = true;
+    if (!lockCaps && !link.ownLockPushed) for (const inst of ordered) lockLinks.push({ id: `${link.id}:${inst.key}`, targetKey: inst.key, lock, before: covers ? link.from.recorded : "" });
     // 2.5.3 P1: kayıtlı iadenin kaydındaki taksiti kartta artık YOKSA (Otomatik Dağıt / taksit silme yeni taksitler yazdı) o kısım kaydı olmayan iade gibi en eski açıktan (heldMissing).
     let cap = link.heldDone ? link.heldMissing || 0 : Infinity;
     for (const inst of ordered) {
@@ -2231,6 +2235,8 @@ const DEBT_HOMES = [
   (item, debt) => Boolean((debt.plan && debt.plan === item.planId) || (debt.invoice && debt.invoice === lastOf(item.invoiceId || (String(item.key).startsWith("inv:") ? item.key : "")))),
   (item, debt) => Boolean(debt.cover) && (debt.cover === lastOf(item.invoiceId) || (/^(inv|line):/.test(item.key) && debt.cover === lastOf(item.key))),
 ];
+// Şüpheli kaydın borcu kayıt alındıktan SONRA taksitlendirilmiş olabilir: o borcu bölüştüren Mevcut Borç kartının taksitleri de odur (S-258-112 = A).
+const cardOfDebt = cards => (item, debt) => (cards.get(item.planId)?.consumedFrom || []).some(({ target }) => DEBT_HOMES[0](target, debt) || DEBT_HOMES[1](target, debt));
 
 // M13 (S3): açık şüpheli kayıtların kalanı, kayıt gününe kadar doğmuş açık borç kalemlerinden S2 sırasıyla şüpheli kuyruğuna (yetmezse sonrakilerden). assemble ve doubtfulBefore'un TEK kuralı.
 // Dönüş: held (kalem anahtarı → kuruş), amount (Σ), byRecord (kalem anahtarı → [{ recordId, minor }] — 2.5.0 Ç5-A tur 3c, K-1 (b); kayıt kimliği girdide `id` varsa).
@@ -2242,7 +2248,7 @@ function holdDoubtful(net, doubtfulRecords = [], pins = []) {
   const held = new Map();
   const holdOwn = (debt, most, each = () => {}) => {
     let rest = Math.min(debt.minor, most);
-    for (const fits of DEBT_HOMES) for (const item of net.items) {
+    for (const fits of [...DEBT_HOMES, cardOfDebt(net.cards)]) for (const item of net.items) {
       if (!(rest > 0) || item.sign < 0 || !fits(item, debt)) continue;
       const take = Math.min(rest, item.left - (held.get(item.key) || 0));
       if (!(take > 0)) continue;

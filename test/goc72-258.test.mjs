@@ -1,7 +1,7 @@
 // 2.5.8 göç 72 — Değersiz Alacak satırının düştüğü borçlar (account_entries.debt_detail) ve şüpheli kaydın kendi borcu (doubtful_receivables.held_debts): yalnız iki sütun, hiçbir satır doldurulmaz. Dosyalar 2.5.7'nin GERÇEK koduyla üretilir: devredilmemiş şirket,
 // devredilmiş şirket (arşivi 70'te kalır) ve 2.5.7'nin yedeği. Sayılar göçten sonra 2.5.7'nin okuduğuyla aynıdır.
 // DERS 59: eski satıra tahminle döküm yazan göç → "boş" denetimi ve A / B kalanları (A 700 yerine 6.000) · arşivi göç ettiren → arşivin sürümü · sütunu okurken arşivi sormayan → devredilmiş şirketin payı ·
-// kendi borcunu yalnız 2.5.8'de alınmış kayıtta bilen → Önce ve Sonra (1.200 yerine 100).
+// kendi borcunu yalnız 2.5.8'de alınmış kayıtta bilen → Önce ve Sonra (1.200 yerine 100) · çıkarırken saklamayan → Sonra Ödenen (500 yerine 0) · pay susunca dökümü de bırakan → Yarım (700 yerine 100).
 import assert from "node:assert/strict";
 import { copyFileSync } from "node:fs";
 import path from "node:path";
@@ -78,14 +78,16 @@ describe("2.5.8 göç 72 — 2.5.7'nin gerçek dosyası", { skip: tagsAvailable(
     }
     // S-258-112 = A: iki kayıt da 2.5.7'de alındı. Önce: 1.200 güncellemeden önce çıkarıldı; Sonra: güncellemeden sonra, yıl kilitliyken çıkarılacak. 1.100 iki hâlde de güncellemeden sonra yazılır.
     const cikarilan = {};
-    for (const ad of ["Önce", "Sonra"]) {
+    // Kısmen ve Sonra Ödenen: 1.100'lük faturanın yalnız 500'ü şüpheliye alınmıştı; Yarım: 1.100'ün 500'ünü 2.5.7 değersiz yazmıştı (eski satır değişmez: 1.200'lükten düşmüştür).
+    for (const [ad, ikinci] of [["Önce", 1100], ["Sonra", 1100], ["Kısmen", 500], ["Sonra Ödenen", 500], ["Yarım", 1100]]) {
       const C = await p.tek.cari(ad);
       const a = await p.tek.fatura(C, "2026-12-10", { net: 1200, vade: "2026-12-11" });
       const b = await p.tek.fatura(C, "2026-12-10", { net: 1000, kdv: 10, vade: "2027-03-15" });
-      const d = [await p.tek.supheliAl(C, 1200, "2026-12-10"), await p.tek.supheliAl(C, 1100, "2026-12-10")];
+      const d = [await p.tek.supheliAl(C, 1200, "2026-12-10"), await p.tek.supheliAl(C, ikinci, "2026-12-10")];
       cikarilan[ad] = { C, a, b, d, cikar: (q, gun) => q.yaz("çıkar", `accounts/${C}/doubtful/${d[0]}/release`, { date: gun }) };
     }
-    await cikarilan["Önce"].cikar(p.tek, "2026-12-10");
+    for (const ad of ["Önce", "Kısmen"]) await cikarilan[ad].cikar(p.tek, "2026-12-10");
+    await p.tek.degersiz(cikarilan["Yarım"].C, cikarilan["Yarım"].d[1], 500, "2026-12-10");
     E.gun("2027-01-02");
     for (const ay of ["2026-11", "2026-12"]) await p.devirli.mahsup(ay);
     E.gun("2027-01-05");
@@ -142,13 +144,15 @@ describe("2.5.8 göç 72 — 2.5.7'nin gerçek dosyası", { skip: tagsAvailable(
     await p.tek.degersiz(C, did, 200, "2027-01-10");
     assert.deepEqual(dosyada(dosya(D, "tek"), db => db.prepare("SELECT debt_detail AS d FROM account_entries WHERE source_id = ?").all(did).map(row => JSON.parse(row.d))), [[{ key: `inv:${f}`, invoice: f, plan: "", minor: 20000 }]]);
     await D.ok("kilit", D.api.put(p.tek.w("").replace("/workspace/", "/admin/period-lock"), { lockedUntil: "2026-12-31", force: true }));
-    await cikarilan.Sonra.cikar(p.tek, "2027-01-10");
+    for (const ad of ["Sonra", "Sonra Ödenen", "Yarım"]) await cikarilan[ad].cikar(p.tek, "2027-01-10");
+    await p.tek.kayit(cikarilan["Sonra Ödenen"].C, "in", 700, "2027-01-10", { invoiceId: cikarilan["Sonra Ödenen"].a }); // 1.200'lükten 500 kalır: 500'lük kaydın tutarı ona da uyar
     const sakli = id => dosyada(dosya(D, "tek"), db => JSON.parse(db.prepare("SELECT held_debts AS d FROM doubtful_receivables WHERE id = ?").get(id).d || "[]")).map(debt => [debt.invoice, debt.minor]);
-    for (const [ad, beklenen] of [["Önce", []], ["Sonra", [[cikarilan.Sonra.b, 110000]]]]) {
+    for (const [ad, beklenen, tutar, acik, paylar] of [["Önce", [], 1100, [1200, 0], [10000]], ["Sonra", [[cikarilan.Sonra.b, 110000]], 1100, [1200, 0], [10000]], ["Kısmen", [], 500, [1200, 600], [4545]],
+      ["Sonra Ödenen", [[cikarilan["Sonra Ödenen"].b, 50000]], 500, [500, 600], [4545]], ["Yarım", [[cikarilan["Yarım"].b, 110000]], 600, [700, 500], [0, 0]]]) {
       const { C, a, b: kdvli, d } = cikarilan[ad];
       assert.deepEqual(sakli(d[1]), beklenen, `${ad}: çıkarma 2.5.8'deyse kaydın borcu o an saklanır`);
-      await p.tek.degersiz(C, d[1], 1100, "2027-01-10", { vatShare: true });
-      assert.deepEqual([await p.tek.acik(a, kdvli), (await p.tek.oku(`accounts/${C}`)).totals.overdueDebt, p.tek.paylar(d[1])], [[1200, 0], 1200, [10000]], ad);
+      await p.tek.degersiz(C, d[1], tutar, "2027-01-10", ad === "Yarım" ? {} : { vatShare: true }); // Yarım: eski satırın borcu kaymış olabilir, pay susar (S-256-9 = A)
+      assert.deepEqual([await p.tek.acik(a, kdvli), (await p.tek.oku(`accounts/${C}`)).totals.overdueDebt, p.tek.paylar(d[1])], [acik, acik[0], paylar], ad);
     }
     await p.tek.mutabakat("güncellemeden sonra yazılan");
     await D.ok("geri yükle", D.api.post("/api/admin/backups/restore", { name: yedek, company: "sirket-001", confirm: "001", password: ADMIN_PASSWORD }));
