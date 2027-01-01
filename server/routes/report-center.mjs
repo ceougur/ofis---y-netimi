@@ -863,6 +863,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     // ===== Ana Defter (v2.0.13) =====
     {
       id: "hesap-mizani",
+      hazir: query => rangeOf(query, "thisYear"),
       group: "Ana Defter",
       title: "Hesap Planı Mizanı",
       description: "Tekdüzen hesap planına göre her hesabın devir, dönem borç, dönem alacak ve bakiyesi. Çift yönlü kayıt: borç toplamı alacak toplamına eşittir.",
@@ -917,6 +918,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     ...defterReports(reportCtx),
     {
       id: "defter-mutabakati",
+      hazir: () => ({}),
       group: "Ana Defter",
       title: "Defter Mutabakatı",
       description: "Ana defter bakiyeleri ile alt defterlerin (Nakit Kasa, Banka, Kredi Kartı, cariler, taksit, çek/senet portföyü) kendi bakiyesinin kuruşu kuruşuna karşılaştırması; kuruş, stok ↔ cari ve çek/senet ↔ cari bağ denetimleri.",
@@ -2131,6 +2133,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     },
     {
       id: "alacak-yaslandirma",
+      hazir: () => ({}),
       group: "Cari",
       title: "Alacak Yaşlandırma",
       description: "Borçlu carilerin bakiyesi ve portföydeki alınan çek/senetler gecikme süresine göre: taksit ve vadeli satış faturası vadesiyle, faturasız cari borcu (devir, Borç Yaz, karşılıksız çek, veresiye satış) hareket tarihiyle; 1–30, 31–60, 61–90, 90+ gün. Carinin dilimlerinin toplamı borç bakiyesidir.",
@@ -3596,6 +3599,13 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     for (const key of ["subtitle", "rows", "footer", "footers", "summary", "notes", "dipnotlar", "uyari"]) if (out[key]) out[key] = deep(out[key]);
     return out;
   };
+  // 2.5.8 (S-258-39): "hazir" raporun sonucu Bilanço'nunkiyle aynı yerde saklanır (routes/financial-statements.mjs compute). hazir(query): sonucu değiştiren süzgeçler. Böyle rapor kişiye bakmaz
+  // (build'e kullanıcı verilmez); yetki, banka adı gizleme ve kırpma her istekte aşağıda. Sonucu birden çok istek paylaştığı için dondurulur.
+  const donuk = value => {
+    if (!value || typeof value !== "object" || Object.isFrozen(value)) return value;
+    Object.values(value).forEach(donuk);
+    return Object.freeze(value);
+  };
   // limit (yalnız iş parçacığında): ilk n satır taşınır; toplam sayı ve TOPLAM satırı bütün satırlardan. inline: iş parçacığının kendisi.
   async function run(user, id, params, { limit = 0, inline = false } = {}) {
     const report = REGISTRY.get(String(id || ""));
@@ -3605,7 +3615,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     // 11.10.2026 hız düzeltmesi: büyük banka raporu ayrı iş parçacığında (aynı kod, salt okunur anlık görüntü); ana iş parçacığı bu sürede
     // öbür isteklere yanıt verir. İşlem içinde (yazımın ortasında) çağrılırsa yerinde hazırlanır.
     if (report.worker && offload && !inline && !store.inTransaction) return offload({ id: report.id, query, user: workerUser(user), limit, time: clock().toISOString() });
-    const built = await report.build(query, user);
+    const built = report.hazir ? await financialStatements().compute({ kind: "report", id: report.id, ...report.hazir(query) }, () => donuk(report.build(query))) : await report.build(query, user);
     const result = canUser(user, "bank.reports") ? built : withoutBankNames(built, bankNameMask(store));
     const rows = result.rows.slice(0, MAX_ROWS);
     // 2.4.3 UX24: footers (bir ya da birden çok TOPLAM satırı); footer yalnız tek satırlık TOPLAM için (eski okurlar).
