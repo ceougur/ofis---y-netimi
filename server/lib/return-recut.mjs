@@ -82,13 +82,15 @@ export function createReturnRecut({ store, audit, plans, sources }) {
   const withoutThese = (rows, read) => asOf(store, { without: new Set(rows.map(row => row.id)) }, read);
   /**
    * Kartı da küçültecek değişiklikten (borcun silinmesi, azaltılması, faturanın iptali) ÖNCE, çağıranın işleminde: since'ten sonra iade yazılmışsa read(), o iadeler hiç yazılmamış ve kartı hiç
-   * kesmemiş gibi okunur → { value }. Böyle iade yoksa null (değişikliği çağıran kendi yerinde yapar). past: geçen yılın faturasına yazılmış iadeler de yok sayılır.
+   * kesmemiş gibi okunur → { value }. Böyle iade yoksa null (değişikliği çağıran kendi yerinde yapar). past: geçen yılın faturasına yazılmış iadeler de yok sayılır;
+   * unless(at): o iadelerin ilkinin anı verilir, true dönerse iadeler yok sayılmaz (null).
    */
-  function withoutLater(user, { accountId, since, past = false }, read) {
+  function withoutLater(user, { accountId, since, past = false, unless = () => false }, read) {
     const cards = accountId && since ? cardsOf(accountId) : new Map();
     const rows = cards.size ? laterReturns(accountId, cards, since) : [];
     const older = past && cards.size ? sources().flatMap(source => source?.past?.(accountId) || []).filter(row => row.at > since) : [];
     if (!rows.length && !older.length) return null;
+    if (unless([...rows, ...older].reduce((first, row) => (!first || row.at < first ? row.at : first), ""))) return null;
     const done = new Error("okundu");
     let value;
     try {

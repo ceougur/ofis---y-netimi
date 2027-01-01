@@ -2,7 +2,7 @@
 // Her örnek iki kez yürür: aynı taksitler iki kartta ve TEK kartta. Beklenen sayılar ELLE; iki hâlde de aynıdır.
 // DERS 59: kartı açılış sırasıyla kesen kod "tek iş, 300 iade"de (20 Şubat 200), kilit kalkınca iadenin eski notunu kesen kod aynı örneğin "kilit kalkar" hâlinde (Kalan toplamı 100) ve "yanlış ödeme" örneklerinde
 // (20 Şubat 400), iadeyi iki ölçünün büyüğüyle not eden kod "stoktan 100" örneğinin devredilmiş hâlinde (20 Şubat 200), ön ödemeyi iade serbestken ölçen kod "bir kısmı bölünmemiş" örneklerinde (Ödenen toplamı 300),
-// geri yüklenen tahsilatın sığıp sığmadığına iade dururken bakan kod "geri yüklenir" örneklerinde (409), Mahsup Et'i önce açılan karttan düşen kod Mahsup Et örneklerinde (26 Ekim 500), kilitliyken işin yalnız bir
+// geri yüklenen tahsilatın sığıp sığmadığına iade dururken bakan kod "geri yüklenir" örneklerinde (409), her durumda iadesiz bakan kod "geri yüklenmez" örneklerinde (geri gelir, bakiye 300 eksilir), Mahsup Et'i önce açılan karttan düşen kod Mahsup Et örneklerinde (26 Ekim 500), kilitliyken işin yalnız bir
 // kartını nota alan kod "270'lik iş" örneğinde (kartların Tutar'ı 250), kart seçilmeden alınan parayı öbür işe kaydıran kod "60 alınmış" örneğinde (26 Ekim 240), kartın açıldığı andaki borca yalnız sonradan satır
 // yazılınca bakan kod "alış kartlardan önce" örneğinde (26 Ekim 500), kilit anındaki sınırı kartlara paylaştırmadan ölçen kod "ikinci işe 100 Mahsup Et, ocakta 200 iade" örneğinin kilitli hâllerinde (20 Ocak 200) düşer.
 import assert from "node:assert/strict";
@@ -33,7 +33,7 @@ const geriYukle = gun => elle(gun, async (p, o) => {
   const cop = url => p.w("x").replace("/api/workspace/x", `/api/admin/trash${url}`);
   const satir = (await p.ok("Silinenler", p.api.get(cop("")))).find(row => row.ref === o.silinen || row.id.endsWith(`:${o.silinen}`));
   const { status, data, error } = await p.api.post(cop("/restore"), { id: satir.id, cashForce: true });
-  o.geri = status === 200 ? GELDI : `${status} ${data?.error || error}`;
+  o.geri = status === 200 ? GELDI : `${status} ${data?.code || data?.error || error}`;
 });
 const iadeDuzelt = (gun, tutar) => elle(gun, (p, o) => p.ok("iade düzenlenir", p.api.post(p.w(`invoices/${o.i[0]}/edit`), { kind: "sale_return", accountId: o.C, originalId: o.f[1].arsiv || o.f[1].id, issueDate: g("10.01"), lines: [{ originLineId: o.f[1].line, name: "Hizmet", qty: String(tutar / 10), unit: "Adet", unitPrice: "10", vatRate: "0" }], payment: {} })));
 const alis = (gun, tutar) => elle(gun, async (p, o) => { o.alis = await p.fatura(o.C, g(gun), tutar / 10, { rest: "open" }, { kind: "purchase", fiyat: 10 }); });
@@ -75,6 +75,8 @@ const H = {
   "ikinci işten 400 iade, yanlış ödeme ertesi gün silinir": { adim: () => [...birinci, ...ikinci, yanlisOdeme("06.01", 300), iade("10.01", 1, 400), odemeSil("11.01")], gec: [0, 0, 300, 700], kalan: { "10.02": 300, "10.04": 300, "07.03": 100 }, odenen: 0 },
   "ikinci işten 400 iade, yanlış ödeme kilit kalktıktan sonra silinir": { adim: () => [...birinci, ...ikinci, yanlisOdeme("06.01", 300), iade("10.01", 1, 400), odemeSil("22.01")], gec: [0, 0, 300, 700], kalan: { "10.02": 300, "10.04": 300, "07.03": 100 }, odenen: 0 },
   "karttan 100 alınır, 400 iade, ödeme silinir, geri yüklenir": { geri: GELDI, adim: () => [...birinci, ...ikinci, karttan("06.01", 1, 100), iade("10.01", 1, 400), kartOdemesiSil("11.01", 1), geriYukle("12.01")], gec: [0, 0, 300, 600], kalan: { "10.02": 300, "10.04": 300 }, odenen: 100 },
+  "karttan 300 alınır, silinir, 300 iade, karttan yeniden 300 alınır: silinen geri yüklenmez": { geri: "409 plan-paid", adim: () => [...birinci, ...ikinci, karttan("06.01", 0, 300), kartOdemesiSil("07.01", 0), iade("08.01", 0, 300), karttan("09.01", 0, 300), geriYukle("10.01")], gec: [0, 300, 300, 500], kalan: { "05.02": 300, "07.03": 200 }, odenen: 300 },
+  "aynısı eylülde, silinen geri yüklenmez": { geri: "409 plan-paid", adim: () => [...birinci, ...ikinci, karttan("12.09", 0, 300), kartOdemesiSil("13.09", 0), iade("14.09", 0, 300), karttan("15.09", 0, 300), geriYukle("16.09")], gec: [0, 300, 300, 500], kalan: { "05.02": 300, "07.03": 200 }, odenen: 300 },
   "aynısı eylülde": { geri: GELDI, adim: () => [...birinci, ...ikinci, karttan("12.09", 1, 100), iade("20.09", 1, 400), kartOdemesiSil("21.09", 1), geriYukle("22.09")], gec: [0, 0, 300, 600], kalan: { "10.02": 300, "10.04": 300 }, odenen: 100 },
   "birinci işin bir kısmı bölünmemiş, ikinci işten 150 iade": { adim: () => [...bolunmemis, iade("10.01", 1, 150)], gec: [50, 100, 300, 600], kalan: { "10.02": 200, "10.04": 200, "25.01": 50, "07.03": 100 }, acik: 50, odenen: 150 },
   "birinci işin bir kısmı bölünmemiş, ikinci işin tamamı iade": { adim: () => [...bolunmemis, iade("10.01", 1, 300)], gec: [50, 50, 250, 450], kalan: { "10.02": 200, "10.04": 200 }, acik: 50, odenen: 150 },

@@ -610,8 +610,10 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
         prepare: () => {
           if (payload.kind !== "in" || payload.opening || store.get("SELECT 1 AS found FROM plan_entries WHERE id = ?", item.ref)) return;
           const room = () => plans?.assertRoom?.(user, plan.id, money(payload.amount), { itemId, overpay: body.overpay === true, op: "restore" });
-          // S-258-100 = A: tahsilattan sonra yazılmış iade kartı onsuz kesti; sığıp sığmadığına o iadeler yokken bakılır (sonra yeniden paylaştırılır).
-          if (!returnRecut?.withoutLater(user, { accountId: plan.accountId, since: payload.createdAt, past: true }, room)) room();
+          // S-258-100 = A: tahsilattan sonra yazılmış iade kartı onsuz kesti; sığıp sığmadığına o iadeler yokken bakılır (sonra yeniden paylaştırılır). İadeden sonra karttan yeniden para
+          // alındıysa bugünkü karta bakılır: o para, iadenin bıraktığı kalana alınmıştır.
+          const paidSince = at => Boolean(store.get("SELECT 1 AS found FROM plan_entries WHERE plan_id = ? AND kind = 'in' AND created_at > ? LIMIT 1", plan.id, at));
+          if (!returnRecut?.withoutLater(user, { accountId: plan.accountId, since: payload.createdAt, past: true, unless: paidSince }, room)) room();
         },
         write: () => {
           k7.capture();
