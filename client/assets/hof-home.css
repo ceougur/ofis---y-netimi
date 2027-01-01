@@ -1843,12 +1843,12 @@ html.hof-home .hof-pulse-report:focus-visible {
   outline-offset: 2px;
   box-shadow: none;
 }
-/* Sayıların saati (sunucunun hesapladığı an); dar yerde yalnız nokta kalır, bağlantı kopunca yazı her boyda görünür. */
+/* "bağlantı bekleniyor": yalnız bağlantı kopukken çizilir, her boyda görünür. */
 html.hof-home .hof-pulse-time {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: var(--home-koyu-soluk);
+  color: var(--home-bugun);
   font: 500 12.5px/1 var(--do-font);
 }
 html.hof-home .hof-pulse-time::before {
@@ -1857,21 +1857,7 @@ html.hof-home .hof-pulse-time::before {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #5fcf95;
-}
-html.hof-home .hof-pulse-time.is-offline {
-  color: var(--home-bugun);
-}
-html.hof-home .hof-pulse-time.is-offline::before {
   background: var(--home-bugun);
-}
-@media (max-width: 1279px) {
-  html.hof-home .hof-pulse-time:not(.is-offline) {
-    width: 8px;
-    gap: 0;
-    overflow: hidden;
-    color: transparent;
-  }
 }
 @media (max-width: 1099px) {
   html.hof-home .hof-home-top-collapse > .hof-pulse-toggle {
@@ -2047,7 +2033,7 @@ html.hof-home .hof-pulse-title {
   letter-spacing: 0.06em;
 }
 html.hof-home .hof-pulse-dot {
-  display: none; /* canlılık noktası üst satırda */
+  display: none;
 }
 html.hof-home .hof-pulse.is-collapsed .hof-pulse-mini {
   display: flex;
