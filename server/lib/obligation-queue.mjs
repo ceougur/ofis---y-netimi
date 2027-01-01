@@ -2674,6 +2674,7 @@ function assemble(input, side, net) {
     const map = new Map();
     const cutRows = new Map(); // taksitin kırpılmış, Alacak Yaz / alışın kapatmadığı payı (kuruş)
     const trimmed = trimShares(card);
+    const loose = []; // sınıftaki kartın taksitleri: [satır, kart seçilmeden alınan paranın kapattığı pay (kuruş)]
     for (const inst of card.installments) {
       const byAccount = inst.closures.filter(c => !c.reverse && c.mode !== "linked").reduce((sum, c) => sum + c.amount, 0);
       // collected (Ç5-B kapanış düzeltmesi, S129 = A): taksitin TAHSİL EDİLEN kısmı — kart tahsilatı (bağlı) + kart seçilmeden gelen bağsız ödemenin payı (tahsilat, evrak,
@@ -2715,6 +2716,7 @@ function assemble(input, side, net) {
       // S-258-51 = A: faturanın kartında bölünmemiş kısmın düşen avansla kapanan payı (fatura kutuluysa); sonradan alınan para avans değildir.
       const deducted = inst.itemId ? 0 : Math.min(inst.amount - inst.left, Math.round((Number(deductedBy.get(card.planId)) || 0) * 100));
       map.set(inst.itemId || "rest", { ...(deducted > 0 ? { deducted: tl(deducted) } : {}), remaining: tl(inst.left), doubtful: tl(held.get(inst.key) || 0), paid: tl(inst.amount - inst.left), collected: tl(collected), returned: tl(returned), byAccount: tl(byAccount), amount: tl(inst.amount), vade: inst.vade, seq: inst.seq || 0, ...(byNote ? { byNote } : {}), ...(discounts ? { discounts } : {}), ...(nettedNote > 0 ? { nettedNote: tl(nettedNote) } : {}), ...(nettedBuy > 0 ? { nettedBuy: tl(nettedBuy) } : {}) });
+      if (inClass && inst.itemId) loose.push([map.get(inst.itemId), inst.closures.reduce((sum, c) => (!c.reverse && c.mode !== "linked" && typeOf(c.payer) === "tahsilat" ? sum + c.amount : sum), 0)]);
     }
     // Sınıftaki kartın (iade kilitli yılın satışına yazılmış; kart küçülmez) yalnız bölünmemiş kısmı burada okunur: taksitlerinin payı yukarıda, kapatan para aşağıda ayrılır.
     const extra = card.kind === "cover" && (!inCover(card) || unplannedOf(card) > 0) ? coverShares(card, map, cutRows, inCover(card) ? null : input.stockCuts) : null;
@@ -2724,6 +2726,14 @@ function assemble(input, side, net) {
     // taşıdığı borcun parayla kapanan kısmı, S101) kartın 'Tahsil Edilen'idir: kuyruk o kısmı kartın kapasitesinden kırptığında (EK-2B 32) yukarıda İade ile Kapanan'a sayılan tutarın o kadarı
     // taksitlerin sırasıyla (vadesi önce gelenden) tahsil edilene aktarılır. Kapama, kalan, gecikmiş DEĞİŞMEZ — YALNIZ GÖSTERİM; sınıf dışında AYNEN.
     if (keptCoverPlans.has(card.planId)) {
+      // S-258-76 = A: iade kartın taksitlerini kuyrukta kart seçilmeden alınan paradan önce kapatır; satırlarda o para, alındığı günkü gibi, vadesi önce gelen taksitin Ödenen'inde kalır (S-258-62 = A:
+      // "ödenen para önce vadesi gelenden düşsün"), iade sonrakilerde. Taksitlerin kalanı ve toplamlar değişmez — YALNIZ GÖSTERİM.
+      let free = loose.reduce((sum, [, paid]) => sum + paid, 0);
+      for (const [row, paid] of loose) {
+        const take = Math.min(free, paid + Math.round(row.returned * 100));
+        for (const [field, sign] of [["collected", 1], ["byAccount", 1], ["returned", -1]]) row[field] = tl(Math.round(row[field] * 100) + sign * (take - paid));
+        free -= take;
+      }
       let money = 0;
       for (const originalId of keptCoverOriginals.get(card.planId) || []) {
         const doc = net.itemByKey.get(`inv:${originalId}`);

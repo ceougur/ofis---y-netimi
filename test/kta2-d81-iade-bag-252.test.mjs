@@ -85,7 +85,8 @@ async function oku(api, ids) {
 }
 // Beklenenler (kuruş): 2.5.1'in gerçek davranışı (kilitsiz yazılmış iade) ve S-KLDK-2 = A (kilitli yazılmış iade, kilit hâlâ kapsıyor).
 const ESKI_GIBI = { kart: [60000, 30000, 30000], skf: 30000, skf2: 30000, gecikmis: 30000, bakiye: 60000 };
-const KURAL = { kart: [60000, 60000, 0], skf: 60000, skf2: 0, gecikmis: 0, bakiye: 60000 };
+// 2.5.8 (S-258-76 = A): kilit varken yazılan iade de kendi işinin kartından düşer; d79'un sayıları kilitsiz yazılanla aynıdır (önceden SKF2'yi kapatıyordu: kart 600 / 600 / 0, SKF2 0, gecikmiş 0).
+const KURAL = ESKI_GIBI;
 
 describe("KTA-2 (a) d81 — iade bağının kilit dalı yalnız kilit VARKEN yazılmış iadede (tek tablo)", () => {
   const cell = (name, beklenen, fn) => it(name, { timeout: 180_000 }, async t => {
@@ -121,8 +122,8 @@ describe("KTA-2 (a) d81 — iade bağının kilit dalı yalnız kilit VARKEN yaz
     await lockTo(api, "2026-12-31");
     return oku(api, ids);
   });
-  cell("DEĞİŞMEZ d79 — kilit 31.12 VARKEN yazıldı: S-KLDK-2 = A (SKF2 0, gecikmiş 0, kart 600 / 600 / 0)", KURAL, async api => oku(api, await kur(api, { preLock: "2026-12-31" })));
-  cell("DEĞİŞMEZ — kilitliyken yazıldı, kilit İLERİ 07.01'e taşındı: kural sürer", KURAL, async api => {
+  cell("d79 — kilit 31.12 VARKEN yazıldı: S-258-76 = A (SKF2 300 açık, gecikmiş 300, kart 600 / 300 / 300)", KURAL, async api => oku(api, await kur(api, { preLock: "2026-12-31" })));
+  cell("kilitliyken yazıldı, kilit İLERİ 07.01'e taşındı: aynı", KURAL, async api => {
     const ids = await kur(api, { preLock: "2026-12-31" });
     await lockTo(api, "2027-01-07");
     return oku(api, ids);

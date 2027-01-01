@@ -25,9 +25,9 @@ const HUCRELER = {
   T4: { ad: "Ocak satışı 300, kart seçilmeden tahsilat 300, Ocak satışının iadesi", adimlar: [ocakSatisi, iade, tahsilat, ocakIadesi], kalan: [300], bakiye: 300 },
   IK: { ad: "iki kart, her birinin faturasına 300 iade", ikiKart: true, adimlar: [iade, [G, (p, o) => p.iade(o.C, o.f[1], G, 1)]], kalan: [600, 600], bakiye: 1200 },
   T7: { ad: "faturaya iade YOK: Ocak satışı, tahsilat 300, satışın iptali — kart bir kez küçülür", adimlar: [ocakSatisi, tahsilat, ocakIptali], kalan: [600], bakiye: 600 },
-  // Kilitliyken iadenin 300'ü en eski borca, vadesi 20.01 olan Ocak satışına gider (kartın ilk taksiti 01.02) → kart 900 görünür; kilit kalkınca iade kendi faturasınındır: kart 600, Ocak satışı 300.
+  // 2.5.8 (S-258-76 = A): kilitliyken de iade kendi işinin kartından düşer: kart 600, Ocak satışı 300 açık (2.5.7'de en eski borca, vadesi 20.01 olan Ocak satışına gidiyordu; kart 900 görünüyordu).
   S: {
-    ad: "ikinci olay kilit KALKTIKTAN sonra: tahsilat 300 ve Ocak satışının iadesi", adimlar: [ocakSatisi, iade], kilitliKalan: [900], kalan: [600], bakiye: 900,
+    ad: "ikinci olay kilit KALKTIKTAN sonra: tahsilat 300 ve Ocak satışının iadesi", adimlar: [ocakSatisi, iade], kalan: [600], bakiye: 900,
     sonra: ["2027-02-16", async (p, o) => { await p.kayit(o.C, "in", 300, "2027-02-16"); await p.iade(o.C, o.ocak, "2027-02-16", 1); }], son: { kalan: 300, toplam: 600, bakiye: 300 }, // 2.5.7: S-256-10 = A — kart seçilmeden alınan 300 karttan ayrıca kesilmez (600 / Tahsil Edilen 300 / 300; önceden toplam 300)
   },
   Z: { ad: "kart var, iade yok (kilit gidip gelir)", adimlar: [], kalan: [900], bakiye: 900 },
@@ -95,7 +95,7 @@ describe("2.5.4 P1 EKİ — kilit kalkınca kart iade payını ikinci kez kaybet
       const es = kilitsiz.ilk[no];
       assert.deepEqual([es.kalan, es.bakiye], elle, "hiç kilitlenmemiş dosya ↔ elle");
       for (const hal in HALLER) assert.equal(kilitli[hal][no].bakiye, elle[1], `bakiye (${hal})`);
-      assert.equal(kilitli.ilk[no].kalan.reduce((a, b) => a + b, 0), (h.kilitliKalan || h.kalan).reduce((a, b) => a + b, 0) * 100, "kilitliyken görünen Kalan ↔ elle");
+      assert.equal(kilitli.ilk[no].kalan.reduce((a, b) => a + b, 0), h.kalan.reduce((a, b) => a + b, 0) * 100, "kilitliyken görünen Kalan ↔ elle");
       assert.deepEqual(kilitli.kalkmis[no], es, "kilit kalkınca = hiç kilitlenmemiş");
       assert.deepEqual(kilitli.geri[no], es, "kilit faturanın gününden önceye alınınca = hiç kilitlenmemiş");
       assert.deepEqual(kilitli.yeniden[no], kilitli.ilk[no], "kilit geri konunca = ilk kilitli hâl");
