@@ -201,11 +201,17 @@ async function oku(p, o, ad) {
   const { headers, rows } = await p.rapor("acik-faturalar", `account=${o.C}`);
   const kalan = new Map(rows.map(row => [row[headers.indexOf("Fatura No")], Number(String(row[headers.indexOf("Kalan")]).replace(/\./g, "").replace(",", ".").replace(/[^\d.-]/g, ""))]));
   const liste = new Map((await p.ok("fatura listesi", p.api.get(p.w(`invoices?tab=all&limit=200&account=${o.C}`)))).invoices.map(row => [row.id, Number(row.open)]));
-  const belgeler = o.defter.filter(k => k.fatura && !k.yok).map(k => {
-    const rapordan = kalan.get(k.belgeNo) || 0;
-    const listeden = liste.get(k.fatura);
-    return { no: k.no, yon: k.yon, kart: Boolean(k.kart || k.ikiKart), devirli: listeden === undefined, program: k.kart ? listeden ?? null : rapordan, liste: listeden ?? null, model: beklenen.get(k) };
-  });
+  const belgeler = [];
+  for (const k of o.defter.filter(x => x.fatura && !x.yok)) {
+    const listede = liste.has(k.fatura);
+    // Kartlı satışın borcu kartında durur: belgenin kendi açığı fatura penceresinden. Arşive gitmiş kartlı belgenin böyle bir ekranı yoktur (program: null → karşılaştırılmaz, kartın Kalan'ı okunur).
+    let program = kalan.get(k.belgeNo) || 0;
+    if (k.kart || k.ikiKart) {
+      const f = listede ? await p.ok("fatura", p.api.get(p.w(`invoices/${k.fatura}`))) : null;
+      program = f && Number(f.ownOpen ?? f.open) + (k.kart ? Number(f.noted) || 0 : 0);
+    }
+    belgeler.push({ no: k.no, yon: k.yon, kart: Boolean(k.kart || k.ikiKart), program, liste: listede && !k.kart && !k.ikiKart ? liste.get(k.fatura) : null, model: beklenen.get(k) });
+  }
   const { totals } = await p.ok("cari", p.api.get(p.w(`accounts/${o.C}`)));
   const kartlar = [];
   for (const id of o.kartlar) kartlar.push(Number((await p.ok("kart", p.api.get(p.w(`plans/${id}`)))).totals.remaining));
