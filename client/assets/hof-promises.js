@@ -179,9 +179,9 @@
           : null,
       go: item =>
         item.foreign
-          ? { label: `Kayda Git (“${item.pageName || "Sayfa"}”)`, allowed: true, run: () => HOF.sessions?.select?.(item.session, { reveal: { caseKey: item.caseKey, tab: item.tab || "" } }) }
+          ? { label: `Kayda Git (“${item.pageName || "Sayfa"}”)`, allowed: true, run: () => HOF.sessions?.select?.(item.session, { reveal: { caseKey: item.caseKey, tab: item.tab || "", names: [item.person] } }) }
           : item.caseKey
-            ? { label: "Kayda Git", allowed: true, run: () => HOF.revealRecord?.(item.caseKey, { tab: item.tab || "" }) }
+            ? { label: "Kayda Git", allowed: true, run: () => HOF.revealRecord?.(item.caseKey, { tab: item.tab || "", names: [item.person] }) }
             : null,
     },
     // Taksit kartı (v2.0.4): tahsilat kartın üstünden.
@@ -454,8 +454,8 @@
         const item = row && dayRows.get(row.dataset.dayKey);
         if (!item) return;
         if (row.dataset.dayKind !== "deadline") openCard(item, row);
-        else if (item.foreign) HOF.sessions?.select?.(item.session, { reveal: { caseKey: item.caseKey, tab: item.tab || "" } });
-        else HOF.revealRecord?.(item.caseKey, { tab: item.tab || "" });
+        else if (item.foreign) HOF.sessions?.select?.(item.session, { reveal: { caseKey: item.caseKey, tab: item.tab || "", names: [item.person] } });
+        else HOF.revealRecord?.(item.caseKey, { tab: item.tab || "", names: [item.person] });
       });
     }
     const html = dayHtml();

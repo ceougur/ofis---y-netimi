@@ -65,7 +65,7 @@ const card = (page, doc, left, top, width, label, value, color = ink) => {
  * Kartın para dışı kapanan tutarları, kendi adıyla: iade / Değersiz Alacak (S151 = B, S158 = A), Alacak Yaz ve alış (S-254-KART-KALAN = B, S-255-9 = A). Tahsilat sayılmaz;
  * Toplam = Tahsil edilen + Kalan + bu tutarlar.
  */
-const closedOtherwise = totals => [["İade / Değersiz ile Kapanan", totals.returned], ["Alacak Yaz ile Kapanan", totals.nettedNote], ["Alış ile Kapanan", totals.nettedBuy]].filter(([, value]) => Number(value) > 0.005);
+const closedOtherwise = totals => [["İade / Değersiz ile Kapanan", totals.returned], ["İndirim", totals.discount], ["Alacak Yaz ile Kapanan", (totals.nettedNote || 0) - (totals.discount || 0)], ["Alış ile Kapanan", totals.nettedBuy]].filter(([, value]) => Number(value) > 0.005);
 export function planStatementPdf(plan, { officeName = "", officeLines = null, userName = "", now = new Date() } = {}) {
   const doc = new PdfDocument({ fonts: loadFonts(), title: `Taksit Ekstresi · ${plan.name}`, author: officeName, subject: "Taksit Ekstresi" });
   const M = 40;
@@ -148,11 +148,12 @@ export function planStatementPdf(plan, { officeName = "", officeLines = null, us
   );
   line(["", "Toplam", tl(plan.totals.planned), tl(plan.totals.paid), tl(plan.totals.remaining), ""], itemWidths, { bold: true, fill: "#f3f4f6" });
   top += 12;
-  section(`Hareketler (${plan.entries.length})`);
+  const entries = plan.entries.filter(entry => !entry.opening || entry.amount > 0); // devrin 0,00'lık açılış kaydı hareket değildir (kart ekranıyla aynı)
+  section(`Hareketler (${entries.length})`);
   const entryWidths = [70, W - 70 - 90 - 90 - 80, 90, 90, 80];
   header(["TARİH", "AÇIKLAMA", "TAHSİLAT", "ÖDEME", "MAKBUZ"], entryWidths);
-  if (!plan.entries.length) line(["", "Henüz hareket yok."], entryWidths);
-  plan.entries.forEach((entry, index) =>
+  if (!entries.length) line(["", "Henüz hareket yok."], entryWidths);
+  entries.forEach((entry, index) =>
     // Açılış (devir) kaydı (v2.0.8): programa girmeden önce ödenmiş kısım; ekstrede ayrı adla görünür.
     line([dayText(entry.date), `${entry.opening ? `Açılış (devir)${entry.note ? ` · ${entry.note}` : ""}` : entry.note || (entry.kind === "in" ? "Tahsilat" : "Ödeme / iade")}${entry.actorName ? ` · ${entry.actorName}` : ""}`, entry.kind === "in" ? tl(entry.amount) : "", entry.kind === "out" ? tl(entry.amount) : "", entry.receiptNo ? `No ${entry.receiptNo}` : ""], entryWidths, {
       colors: [ink, ink, green, red, muted],
@@ -199,8 +200,11 @@ export function receiptPdf(plan, entry, { officeName = "", userName = "", now = 
   top += 20;
   const row = (label, value, { bold = false, size = 9.5, color = ink, lines = 1 } = {}) => {
     page.text(L, top, label, { size: 8, color: muted });
-    const wrapped = doc.wrap(String(value ?? ""), VW, bold ? "bold" : "regular", size).slice(0, lines);
-    wrapped.forEach((line, index) => page.text(V, top + index * (size + 3), index === lines - 1 ? doc.fit(line, VW, bold ? "bold" : "regular", size) : line, { font: bold ? "bold" : "regular", size, color }));
+    const font = bold ? "bold" : "regular";
+    const all = doc.wrap(String(value ?? ""), VW, font, size);
+    const wrapped = all.slice(0, lines);
+    if (all.length > lines) wrapped[lines - 1] = doc.fit(`${wrapped[lines - 1]}…`, VW, font, size); // sığmayan metnin kesildiği görünsün
+    wrapped.forEach((line, index) => page.text(V, top + index * (size + 3), line, { font, size, color }));
     top += Math.max(1, wrapped.length) * (size + 3) + 7;
   };
   row(incoming ? "Kimden" : "Kime", plan.name, { bold: true, size: 11.5, lines: closed.length ? 3 : 2 }); // değer kolonu dar olan makbuzda uzun ad kısalmaz

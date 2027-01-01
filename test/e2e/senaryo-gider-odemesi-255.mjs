@@ -96,7 +96,7 @@ try {
     ok(!(await page.$eval(`${UST} [data-expense-pick]`, node => node.checked)), "topluda kutular işaretsiz gelir");
     await page.click(`${UST} [data-expense-all]`);
     esit([await page.$$eval(`${UST} [data-expense-pick]`, nodes => nodes.length), await o.metin(`${UST} [data-expense-total]`)], [1, tl(2500)], "yazılabilen ve Toplam");
-    esit((await page.$$eval(`${UST} [data-expense-blocked] tbody tr`, rows => rows.map(row => row.lastElementChild.innerText.trim()))).sort(), ["Dönem kilitli (31.10.2026'ya kadar) — önce Dönem Kilidi'ni kaldırın", "Çek / senetle yapılan ödemenin karşılığı buradan yazılmaz; Alacak Yaz ile borcu girin.", "Müşteri carisi"].sort(), "yazılamayan nedenler");
+    esit((await page.$$eval(`${UST} [data-expense-blocked] tbody tr`, rows => rows.map(row => row.lastElementChild.innerText.trim()))).sort(), ["Dönem kilitli (31.10.2026'ya kadar) — önce Dönem Kilidi'ni kaldırın", "Çek / senetle yapılan ödemenin karşılığı buradan yazılmaz; Alacak Yaz ile borcu girin.", "Müşteri carisi: gider karşılığı yalnız Tedarikçi ve Diğer türlü caride yazılır."].sort(), "yazılamayan nedenler");
     await page.selectOption(`${UST} [data-expense-type="0"]`, "fuel");
     await shot("11-toplu-pencere");
     const bildirim = await o.kaydet();

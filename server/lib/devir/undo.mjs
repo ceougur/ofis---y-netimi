@@ -166,7 +166,7 @@ export function countAfterDevir({ livePath, backupPath, cutoff, devirAt = "" }) 
     for (const [table, ad] of Object.entries(UNDO_COUNT_TABLES)) {
       const live = columnsOf("main", table);
       const old = columnsOf("y", table);
-      if (!live.has("id") || !old.has("id")) continue;
+      if (!live.has("id")) continue;
       // Devrin ÜRETTİĞİ satırlar sayılmaz: açılışlar / evrak devir olayı (devir_run), N-13 fişi (kaynak devir:<çalışma>).
       // Banka / POS olayının başka bir modülden doğan kopyası (kasa, cari, taksit, evrak hareketinin İşlem No'lu başlığı — src_table dolu) o modülün satırıyla zaten sayılır (bir kullanıcı işi = bir kayıt).
       // 2.5.2 D4c TUR 2 (DÜŞÜK-2): aynı ilke faturanın ve evrağın cari / kasa / stok satırında (kaynak 'invoice' / 'cheque') — fatura "Faturalar", evrak "Çek ve Senetler" adıyla BİR kez sayılır
@@ -178,6 +178,14 @@ export function countAfterDevir({ livePath, backupPath, cutoff, devirAt = "" }) 
       const own = (alias, cols) => [cols.has("devir_run") ? `${alias}.devir_run = ''` : "", table === "ledger_vouchers" && cols.has("source") ? `COALESCE(${alias}.source, '') NOT LIKE 'devir:%'` : "", ...mirror(alias, cols)].filter(Boolean);
       const where = (alias, cols = live) => (own(alias, cols).length ? ` AND ${own(alias, cols).join(" AND ")}` : "");
       const t = qname(table);
+      // 2.5.8: devir öncesi yedekte bu tablo hiç yoksa (devir daha eski sürümle yapılmış; ör. Teklif ve Siparişler) canlıdaki her satır devirden sonra girilmiştir. Atlanırsa ofise "kayıt yok" denir, belgeler gider.
+      if (!old.has("id")) {
+        const eklenen = Number(db.prepare(`SELECT COUNT(*) AS n FROM main.${t} a WHERE 1 = 1${where("a")}`).get().n) || 0;
+        if (!eklenen) continue;
+        out.tablolar.push({ tablo: table, ad, eklenen, degisen: 0, silinen: 0 });
+        out.eklenen += eklenen;
+        continue;
+      }
       // Yumuşak silme (cari, ürün, evrak, taksit kartı — deleted_at): devir öncesinde silinmemiş, şimdi silinmiş satır "silinen" sayılır (değişen değil).
       const soft = live.has("deleted_at") && old.has("deleted_at");
       const notSoftDeleted = soft ? " AND COALESCE(a.deleted_at, '') = ''" : "";

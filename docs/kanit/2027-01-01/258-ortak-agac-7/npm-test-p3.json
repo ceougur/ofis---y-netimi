@@ -1,0 +1,50 @@
+{
+  "ad": "258-ortak-agac-7/npm-test-p3",
+  "komut": "node tools/test-parca.mjs 3/4",
+  "commit": "4f43716fdf4549785f865884efc5d64bd95fe91d",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v5796 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2027-01-01T06:01:19.961Z",
+  "sure_sn": 1911.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2893,
+    "gecen": 2891,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "parca": {
+    "no": 3,
+    "toplam": 4,
+    "dosya": 274,
+    "depo": 1097,
+    "ozet": "ce50a97b97b471ad7ae6db606aa32395879a1e1895ecdaeee9463d40a88c949b"
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "KİLİT TUR 4b-2 — S-KLDK-2 / S-258-76 = A: kilitten sonraki iade kendi işinin kartından düşer › DEĞİŞMEZ — kilit kaldırıldı (KS35-1 = A, kilitsiz eşdeğer): iade faturayı kapatır, bağsız karta",
+      "konum": "test/kilit4b2-iade-mahsup-252.test.mjs:67:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "Ç5-B tur 2b-2 — S110 / S120 / S122 (kartın taşıdığı borç) ve S123–S125 (BİLİNEN SINIR) › S120 öbür örnekler: elle 900 + F 600, kart 600 ⇒ elle 600 kartta, açık elle 300 + F 600; kart 500 ⇒ elle 500 kartta, açık elle 400 + F 600",
+      "konum": "test/tyk-tur2b2-250.test.mjs:234:3",
+      "hata": "kart 600 · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "docs/kanit/2027-01-01/258-ortak-agac-7/npm-test-p3.log.gz",
+  "klasor": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/y8",
+  "ham_cikti_sha256": "ac66ecc71b272c218976a3eecfe24642cd803e1b8b7bb67c3247b14824a02e70",
+  "ham_cikti_bayt": 1120109
+}

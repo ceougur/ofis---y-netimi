@@ -47,6 +47,14 @@ export function createWhatsappHub({ dataDir, store = null, now = () => new Date(
     },
     snapshot: () => Object.fromEntries(summaries),
   };
+  /** 2.5.8 (S-258-23 = A): Bozuk Kaydı Kenara Al (lib/whatsapp/defter.mjs setAside). Bağlantı kipleri yeni deftere yeniden yazılır; açık şirketlerin kuyrukları toparlanır (app.mjs recoverQueues). */
+  function setAsideLedger() {
+    if (!ledger.broken) return "";
+    const name = ledger.setAside();
+    for (const [companyId, summary] of summaries) remember(companyId, summary);
+    hub.recoverQueues?.();
+    return name;
+  }
   /**
    * 2.5.0 WY: şirketin bu WABA'daki bağlantı kipi ("manual" | "embedded" | null — bilinmiyor). Önce ortak kayıt (bellekte; açılışta bütün şirketlerden, değişince duyuruyla),
    * özet bu WABA'nın değilse / kimliksizse makine defterindeki son kip. Durum bildirimi (lib/whatsapp/hook.mjs) şirket dosyası açılamazken buna bakar.
@@ -56,8 +64,10 @@ export function createWhatsappHub({ dataDir, store = null, now = () => new Date(
     if (item?.mode && item.wabaId === String(wabaId)) return item.mode;
     return ledger.modeOf?.(companyId, wabaId) || null;
   }
-  return {
+  const hub = {
     ledger,
+    setAsideLedger,
+    recoverQueues: null,
     scheduler,
     registry,
     modeOf,
@@ -69,4 +79,5 @@ export function createWhatsappHub({ dataDir, store = null, now = () => new Date(
       ledger.close();
     },
   };
+  return hub;
 }

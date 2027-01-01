@@ -440,21 +440,25 @@ describe("İptal ters kaydı: stoklu belge ve Gelir Tablosu / Bilanço (§3.8)",
 });
 
 describe("İptal ters kaydı: Sil, geri yükle, eski iptal, yarıda kalan", () => {
-  it("21: mahsup yapılmamış ayın faturası Sil → geri yükle — 'İptal Edildi', defterde maddesi yok", async () => {
+  // 2.5.8 (S-258-31 = A): BEKLENTİ BİLEREK DEĞİŞTİ — silinen kaydedilmiş fatura bütün etkileriyle döner (önceden "İptal Edildi", defterde maddesiz). Ters kayıt yine yazılmaz.
+  it("21: mahsup yapılmamış ayın faturası Sil → geri yükle — kaydedilmiş döner, defter silinmeden önceki defter", async () => {
     const D = await ac("2026-02-10");
     const { f } = await O(D);
+    const once = sec(await D.mizan(), "120", "600", "391");
+    assert.ok(once.every(Boolean), once.join());
     D.gun("2026-03-05");
     const sil = await D.sil(f);
     assert.equal(sil.status, 200, sil.error);
+    assert.deepEqual(sec(await D.mizan(), "120", "600", "391"), [0, 0, 0]);
     const cop = await D.ok("Silinenler", D.api.get("/api/admin/trash"));
     const kayit = (Array.isArray(cop) ? cop : Object.values(cop)).flat().find(item => item.kind === "invoice");
     D.tik();
     await D.ok("geri yükle", D.api.post("/api/admin/trash/restore", { id: kayit.id }));
     const doc = await D.oku(`invoices/${f}`);
-    assert.deepEqual([doc.status, doc.canDelete, doc.deleteBlock], ["cancelled", true, ""]);
+    assert.deepEqual([doc.status, doc.canDelete, doc.deleteBlock], ["issued", true, ""]);
     assert.equal(D.satirlar("SELECT cancel_date AS d FROM invoices WHERE id = ?", f)[0].d, "");
-    assert.deepEqual(sec(await D.mizan(), "120", "600", "391"), [0, 0, 0], "cancel_date yazan Sil: 120 6.000");
-    assert.ok(!(await D.yevmiye("2026-01-01", "2026-12-31")).some(row => /Satış|İptal/.test(row[1])));
+    assert.deepEqual(sec(await D.mizan(), "120", "600", "391"), once);
+    assert.ok(!(await D.yevmiye("2026-01-01", "2026-12-31")).some(row => /İptal/.test(row[1])));
     assert.equal(await saglam(D, "21"), 0);
   });
 

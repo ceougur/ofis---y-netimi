@@ -117,9 +117,9 @@ export function buildSupportFile({ store, log, from = "", to = "", program, now 
 
 /** Program Bilgisi satırları: sürüm, veri sürümü, bilgisayar ve kayıt sayıları (ad ve unvan yok). */
 export function programInfo({ store, config, companyCode = "", licenseState = "", from = "", to = "", now }) {
-  const count = table => {
+  const count = (table, where = "") => {
     const found = store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", table);
-    return found ? store.get(`SELECT COUNT(*) AS n FROM ${table}`).n : 0;
+    return found ? store.get(`SELECT COUNT(*) AS n FROM ${table}${where && ` WHERE ${where}`}`).n : 0;
   };
   const day = iso => (iso ? iso.split("-").reverse().join(".") : "");
   const lastBackup = parseJson(store.setting("backup.lastRestore", "") || "null", null);
@@ -142,6 +142,7 @@ export function programInfo({ store, config, companyCode = "", licenseState = ""
     ["Çek / Senet", count("cheques")],
     ["Stok Ürünü", count("stock_items")],
     ["Kasa Hareketi", count("cash_entries")],
-    ["Silinenler", count("trash")],
+    // Silinen personel kartının sayısı da yazılmaz (KVKK; 2.5.8, S-258-34 = A).
+    ["Silinenler", count("trash", "kind <> 'staff'")],
   ];
 }

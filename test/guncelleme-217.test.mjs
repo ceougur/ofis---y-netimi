@@ -1,13 +1,14 @@
 // 2.0.17 madde 4 (kullanıcı: "güncelleme geç geliyor"): periyodik denetim, 30 sn zaman aşımı, elle denetimde 3 deneme,
 // per_page=10, API'siz yedek yol (releases/latest/download/destekofis-guncelleme.json), mesai içinde erteleme.
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import http from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, before, describe, it } from "node:test";
 import { createUpdateOrchestrator, isQuietTime } from "../server/lib/update-orchestrator.mjs";
 import { createUpdater } from "../server/lib/updater.mjs";
+import { waitingSwapOf } from "../server/supervisor.mjs";
 import { buildRelease, makeKeys, makeVersion, releaseFiles, startMockGithub } from "./update-helpers.mjs";
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -212,5 +213,125 @@ describe("orkestratör: periyodik denetim ve mesai içinde erteleme", () => {
     assert.equal(isQuietTime(new Date(2026, 9, 1, 14, 0)), false, "perşembe 14:00 mesai");
     assert.equal(isQuietTime(new Date(2026, 9, 1, 21, 0)), true, "perşembe 21:00");
     assert.equal(isQuietTime(new Date(2026, 9, 3, 14, 0)), true, "cumartesi");
+  });
+});
+
+// 2.5.8 ET-56 (S-258-13 = A): ilk şirketin hazırlanan yıl sonu devri (geri-yukleme.json) yalnız program açılırken uygulanır. Hazır güncelleme ondan ÖNCE kurulursa devir uygulanmıyor, kullanıcı baştan yapıyordu.
+describe("ET-56: uygulanmayı bekleyen devir varken güncelleme sonra kurulur", () => {
+  /** Hazır 9.1.0 + bekleyen işaret. uygulama: başlatma işareti kaldırır mı; hazirMs: uygulamanın hazır olma süresi. */
+  const kur = ({ isaret = "", kaldir = true, hazirMs = 0 } = {}) => {
+    const iz = [];
+    const durum = { isaret, surum: "9.0.0", calisiyor: false };
+    const found = { version: "9.1.0", status: "available", retryable: false, zipPath: "/x.zip", manifest: { package: { size: 1 } } };
+    const updater = {
+      config: () => ({ enabled: true, channel: "stable" }),
+      state: () => ({ failed: {}, history: [], prepared: { version: "9.1.0" } }),
+      check: async () => found,
+      loadPrepared: () => ({ ok: true, found }),
+      prepare: async () => {},
+      discardPrepared() {},
+      clearFailure() {},
+      addHistory() {},
+      // Kurulumun ilk adımı: sınama burada biter (yalnız sıra okunur).
+      download: async () => {
+        iz.push("kurulum");
+        throw new Error("test: indirme yok");
+      },
+    };
+    const controller = {
+      appDir: () => "/a",
+      appVersion: () => durum.surum,
+      setPhase() {},
+      setAppDir() {},
+      release() {},
+      busy: () => false,
+      isRunning: () => durum.calisiyor,
+      stopping: () => false,
+      schemaVersion: () => 1,
+      backupDatabase() {
+        iz.push("kurulum");
+        throw new Error("test: kurulum burada biter");
+      },
+      waitReady: async () => {
+        if (hazirMs) await sleep(hazirMs);
+        iz.push("hazır");
+        return true;
+      },
+      start: async () => {
+        durum.calisiyor = true;
+        iz.push(durum.isaret ? "aç, devri uygula" : "aç");
+        if (kaldir) durum.isaret = "";
+      },
+      stop: async () => {
+        durum.calisiyor = false;
+        iz.push("durdur");
+      },
+    };
+    const orchestrator = createUpdateOrchestrator({ updater, controller, appsDir: path.join(tmpdir(), "destekofis-yok-et56"), runningVersion: "9.0.0", log: quiet, quietTime: () => true, periodicCheckMs: 0, retryDelays: [], applyDelayMs: 0, waitingSwap: () => durum.isaret });
+    return { orchestrator, iz, durum };
+  };
+  const bitir = async orchestrator => {
+    await sleep(60);
+    await orchestrator.idle();
+    orchestrator.stop();
+  };
+
+  it("işaret dosyadan okunur: yoksa boş, varsa kimliği, değişince kimliği de değişir; okunamazsa boş (servis durmaz)", () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "destekofis-et56-"));
+    try {
+      const file = path.join(dir, "geri-yukleme.json");
+      assert.equal(waitingSwapOf(dir), "");
+      writeFileSync(file, "{}");
+      const first = waitingSwapOf(dir);
+      assert.match(first, /^[\d.]+-2$/);
+      writeFileSync(file, '{"a":1}');
+      assert.notEqual(waitingSwapOf(dir), first);
+      const locked = () => {
+        throw Object.assign(new Error("EPERM: operation not permitted, stat"), { code: "EPERM" });
+      };
+      assert.equal(waitingSwapOf(dir, locked), "");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("açılışta bekleyen devir varsa önce program eski sürümle açılıp devri uygular, güncelleme ondan sonra kurulur; işaret yoksa bugünkü gibi önce kurulur", async () => {
+    const bekleyen = kur({ isaret: "devir-1", hazirMs: 40 });
+    await bekleyen.orchestrator.startup();
+    await bitir(bekleyen.orchestrator);
+    assert.deepEqual(bekleyen.iz.slice(0, 2), ["aç, devri uygula", "hazır"], bekleyen.iz.join(" | "));
+    assert.ok(bekleyen.iz.includes("kurulum"), `devirden sonra kurulum denendi: ${bekleyen.iz.join(" | ")}`);
+    const yok = kur();
+    await yok.orchestrator.startup();
+    await bitir(yok.orchestrator);
+    assert.equal(yok.iz[0], "kurulum", yok.iz.join(" | "));
+  });
+
+  it("program çalışırken hazırlanan devir beklerken güncelleme kendiliğinden de 'Şimdi Güncelle' ile de kurulmaz; ileti nedenini ve ne yapılacağını yazar", async () => {
+    const { orchestrator, iz, durum } = kur();
+    durum.calisiyor = true;
+    durum.isaret = "devir-2";
+    await orchestrator.runCheck({ auto: true });
+    await orchestrator.idle();
+    assert.deepEqual(iz, [], "kurulum başlamadı");
+    assert.equal(orchestrator.status().deferred?.version, "9.1.0", "sürüm hazır bekler");
+    await assert.rejects(orchestrator.handle("apply", {}), error => {
+      assert.equal(error.code, "MAINTENANCE");
+      assert.equal(error.message, "İlk şirketin hazırlanan yıl sonu devri ya da geri yüklemesi programın yeniden açılmasını bekliyor; güncelleme o uygulandıktan sonra kurulabilir. Programı kapatıp açın, sonra yeniden deneyin.");
+      return true;
+    });
+    orchestrator.stop();
+  });
+
+  it("işaret silinemeyip takılı kalırsa güncelleme sonsuza dek beklemez: program onunla bir kez açıldıktan sonra kurulur; sonradan hazırlanan yeni devir yine bekletir", async () => {
+    const { orchestrator, iz, durum } = kur({ isaret: "devir-3", kaldir: false });
+    await orchestrator.startup();
+    await sleep(60);
+    await orchestrator.idle();
+    assert.deepEqual(iz.slice(0, 2), ["aç, devri uygula", "hazır"], iz.join(" | "));
+    assert.ok(iz.includes("kurulum"), `aynı işaret artık bekletmez: ${iz.join(" | ")}`);
+    durum.isaret = "devir-4";
+    await assert.rejects(orchestrator.handle("apply", {}), error => error.code === "MAINTENANCE");
+    orchestrator.stop();
   });
 });

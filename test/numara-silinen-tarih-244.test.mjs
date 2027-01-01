@@ -139,7 +139,8 @@ describe("r31e N1 — silinen kâğıt / fiş belgenin tarihi sırayı bağlamaz
       await must("A eski tarihine", ctx.api.post(`${INV}/${a.id}/edit`, ctx.saleBody(day(-4))));
       const back = await must("B geri yükle (sıra uyuyor)", ctx.restore(b.id));
       assert.match(back.message, new RegExp(`${fis(2)} geri geldi`));
-      assert.deepEqual(ctx.row(b.id), { number: fis(2), seq: 2, status: "cancelled", issueDate: day(-4) });
+      // 2.5.8 (S-258-31 = A): BEKLENTİ BİLEREK DEĞİŞTİ — silinen kaydedilmiş belge bütün etkileriyle döner.
+      assert.deepEqual(ctx.row(b.id), { number: fis(2), seq: 2, status: "issued", issueDate: day(-4) });
     } finally {
       await ctx.server.close();
     }

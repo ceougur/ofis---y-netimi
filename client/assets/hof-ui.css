@@ -382,7 +382,7 @@ html.hof-auth-required #root {
   padding: 28px;
   border: 1px solid var(--do-border);
   border-radius: 22px;
-  background: linear-gradient(160deg, #fff 60%, #f5faf6);
+  background: linear-gradient(160deg, #fff 60%, #f5faf6) #fff; /* alttaki düz renk: Windows Yüksek Karşıtlık geçişli zemini kaldırır, pencerenin arkası görünmesin (S-258-110) */
   box-shadow: var(--do-shadow-strong);
   color: var(--do-ink);
   transform: translateY(8px) scale(0.99);
@@ -1015,6 +1015,13 @@ body:has(.hof-modal-backdrop.is-visible) .hof-toasts:has(.hof-toast-long:not(.is
 .hof-table td.num {
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+/* Alış Fiyatı Yanlış Kalmış Ürünler (2.5.8 ET-64): fiyat başlıkları sayıların üstünde, seçim yazısı tablodan ayrı. */
+[data-price-table] th.num {
+  text-align: right;
+}
+[data-price-table] + .hof-modal-text {
+  margin-top: 12px;
 }
 /* Toplu silme penceresinin belge listesi (2.5.7 S-257-1) */
 .hof-bulk-list {
@@ -3696,6 +3703,15 @@ html.hof-no-haciz .filter-strip { display: none !important; }
   background: var(--do-surface-soft);
   outline: none;
 }
+.hof-company-report {
+  align-items: center;
+}
+.hof-company-report > span {
+  margin-right: auto;
+  padding: 0 2px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
 .hof-session-note {
   margin: 4px 8px 2px;
   color: var(--do-faint);
@@ -5352,7 +5368,8 @@ body:not(.hof-free-mode) .category-bar:not(:has(> .category-tabs:not(.hof-catego
 }
 
 /* ---------- Açılır listeler (Excel/Sheets veri doğrulaması, v2.0.2) ---------- */
-.dynamic-detail-grid > .hof-has-choice .detail-value {
+.dynamic-detail-grid > .hof-has-choice .detail-value,
+.dynamic-detail-grid > .hof-has-money > .detail-value:not(.hof-money-text) {
   display: none;
 }
 .hof-choice-pill {
@@ -8970,6 +8987,16 @@ button.hof-source-card:focus-visible {
   background: var(--do-ink);
   content: "";
 }
+.hof-rc-table.is-mali.is-foot-free tfoot {
+  position: relative;
+  bottom: auto;
+}
+/* Yüksek karşıtlık: zemin rengi silinir; çizgi zeminle çizildiği için sistem yazı rengini alır. */
+@media (forced-colors: active) {
+  .hof-rc-table.is-mali tfoot::before {
+    background: CanvasText;
+  }
+}
 .hof-rc-table td.hof-rc-link,
 .hof-rc-table th.hof-rc-link {
   width: 1%;
@@ -10730,6 +10757,11 @@ input[type="search"]::-webkit-search-cancel-button {
 .hof-inv-rest > p { margin: 0 0 6px; }
 .hof-inv-rest .hof-rep-check { margin-right: 14px; }
 .hof-inv-rest small { color: var(--do-faint); }
+.hof-inv-advance { margin: 10px 0 0; padding: 9px 12px; border-radius: 10px; background: #eef1f6; color: #3f5270; }
+.hof-inv-advance p { margin: 0 0 6px; }
+.hof-inv-advance p:last-child { margin: 0; }
+.hof-inv-advance small { display: block; margin-top: 4px; color: inherit; }
+.hof-inv-order-line { display: block; }
 .hof-inv-rest.is-done { color: #2d6a4b; font-weight: 800; }
 .hof-inv-endorse { display: grid; gap: 6px; margin: 6px 0; padding: 8px; border: 1px dashed var(--do-border-strong); border-radius: 10px; }
 .hof-inv-paylist { margin: 0 0 8px; padding-left: 18px; color: var(--do-ink-soft); font: 550 13px/1.6 var(--do-font); }
@@ -10823,7 +10855,7 @@ input[type="search"]::-webkit-search-cancel-button {
 .hof-offer-party-fields { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 14px; }
 .hof-offer-party-fields .hof-offer-wide { grid-column: span 2; }
 .hof-offer-party > small { display: block; margin: 0 0 4px; font: 500 11.5px/1.4 var(--do-font); }
-.hof-offer-lines { min-width: 960px; }
+.hof-offer-lines { min-width: 1046px; }
 .hof-offer-lines td { vertical-align: top; padding-top: 6px; padding-bottom: 6px; }
 .hof-offer-lines input, .hof-offer-lines select { width: 100%; min-width: 0; height: 32px; padding: 0 8px; border: 1px solid var(--do-border-strong); border-radius: 8px; background: #fff; color: var(--do-ink); font: 600 12.5px var(--do-font); }
 .hof-offer-lines input.num { text-align: right; }
@@ -10838,7 +10870,7 @@ input[type="search"]::-webkit-search-cancel-button {
 .hof-offer-lines .hof-offer-price { width: 116px; }
 .hof-offer-lines .hof-offer-disc { width: 64px; }
 .hof-offer-lines .hof-offer-vat { width: 100px; }
-.hof-offer-lines .hof-offer-vat select { padding-right: 22px; }
+.hof-offer-lines .hof-offer-vat select { min-width: 84px; padding-right: 22px; }
 .hof-offer-lines td.hof-offer-net { width: 120px; padding-top: 13px; font-weight: 700; white-space: nowrap; }
 .hof-offer-lines .hof-offer-act { width: 64px; white-space: nowrap; }
 .hof-offer-desc { display: grid; gap: 3px; margin-top: 6px; color: var(--do-muted); font: 700 10.5px var(--do-font); }
@@ -11713,6 +11745,19 @@ input[type="search"]::-webkit-search-cancel-button {
   font: 700 13px var(--do-font);
 }
 .hof-bank-preview-line:empty {
+  display: none;
+}
+/* 2.5.8 ET-K4: kart borcundan fazla ödeme yazısı; önizleme satırıyla aynı kutu, uyarı renginde. */
+.hof-bank-card-over {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--do-radius-small);
+  background: var(--do-warn-soft);
+  color: var(--do-warn);
+  font: 700 13px var(--do-font);
+}
+.hof-bank-card-over[hidden] {
   display: none;
 }
 /* Mobil (§8.12): 720 px'te tablolar karta döner; yatay kaydırma yok. */
