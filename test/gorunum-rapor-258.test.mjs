@@ -79,7 +79,7 @@ describe("T2-39 — aynı günlü kalemlerin sırası program yeniden açılınc
 });
 
 describe("T1-34, T4-27 — devirden sonra taksit kartı ve Devir Raporu", () => {
-  let side, root, kartlar, rapor;
+  let side, root, kartlar, rapor, cariler;
   const now = saat("2026-11-03");
   before(async () => {
     const k = klasor();
@@ -88,6 +88,7 @@ describe("T1-34, T4-27 — devirden sonra taksit kartı ve Devir Raporu", () => 
     const p = islemler(side.api, ROOT);
     const bos = await p.cari("Hareketsiz Kart");
     const dolu = await p.cari("Tahsilatlı Kart");
+    cariler = [bos, dolu];
     kartlar = [await p.kart(bos, "2026-11-03", 300, 3, "2026-12-01"), await p.kart(dolu, "2026-11-03", 300, 3, "2026-12-01")];
     await p.karttan(dolu, 100, "2026-11-03", kartlar[1]);
     now.gun("2027-01-05");
@@ -123,6 +124,22 @@ describe("T1-34, T4-27 — devirden sonra taksit kartı ve Devir Raporu", () => 
         sayac: /data-entry-count>(\d+)</.exec(html)?.[1], satir: [...html.matchAll(/<tr data-entry=/g)].length, yazi: /Henüz hareket yok|Bu karta henüz hareket girilmedi/.test(html), cip: html.includes('data-entry-filter="in"'),
       }, beklenen, plan.name);
       assert.doesNotMatch(html, /Bu süzgeçte hareket yok/);
+    }
+  });
+  // Hangi yanlış kod geçerdi?: yalnız 0,00'lık açılışı gizleyen (kart penceresinin süzgeci) → "Tahsilatlı Kart"; devrin bütün satırlarını gizleyen → Borç / Alacak satırları ve bakiye.
+  it("cari kartında, ekstresinde ve Tüm Cari Hareketleri'nde devreden kartın tutarı boş açılış satırı yok; bakiye aynı (S-258-109 = A)", async () => {
+    const devir = [["Borç", "Devir — Borç Toplamı", 300, 0]];
+    const beklenen = [[300, devir], [200, [...devir, ["Alacak", "Devir — Alacak Toplamı", 0, 100]]]];
+    const rapor = (await must("Tüm Cari Hareketleri", side.api.get(`${W}/report-center/cari-hareketleri?preset=all`))).rows;
+    for (const [i, ad] of ["Hareketsiz Kart", "Tahsilatlı Kart"].entries()) {
+      const cari = await must(ad, side.api.get(`${W}/accounts/${cariler[i]}`));
+      const yeniYil = cari.ledger.filter(row => row.date >= "2027-01-01");
+      assert.deepEqual([cari.totals.balance, yeniYil.map(row => [row.label, row.note, row.debit, row.credit]), yeniYil.at(-1).balance], [...beklenen[i], beklenen[i][0]], ad);
+      const satirlar = rapor.filter(row => row[1] === ad && row[0] === "01.01.2027");
+      assert.deepEqual(satirlar.map(row => [row[2], row[3]]), beklenen[i][1].map(row => row.slice(0, 2)), ad);
+      const ekstre = pdfText(await indir(side.api, `${W}/accounts/${cariler[i]}/ekstre.pdf`));
+      assert.match(ekstre, /Devir — Borç Toplamı/);
+      assert.doesNotMatch(ekstre, /Açılış \(devir\)/);
     }
   });
   it("Devir Raporu'nun özetinde iç kimlik kutusu yok (ekran, PDF, Excel); eski sürümün sakladığı raporda da okunurken atılır", async () => {
