@@ -7,7 +7,7 @@
 //  1. Sil (açık dönem) → kilit → geri yükle: kaydedilmiş satış, peşin satış, alış, satıştan iade, önce İptal sonra Sil, kilit günüyle aynı gün → 409
 //     period-locked, öbür kollarla aynı ileti; belge Silinenler'de kalır, Fatura listesine dönmez.
 //  2. Kilitli tarihli TASLAK → 200, taslak döner (kilit izi taslağı saymaz; silmede de serbest).
-//  3. Kilit sonrası tarihli belge → 200, "İptal Edildi" (etkisiz) döner.
+//  3. Kilit sonrası tarihli belge → 200, bütün etkileriyle (kaydedilmiş) döner. 2.5.8 (S-258-31 = A): BEKLENTİ BİLEREK DEĞİŞTİ — silinen kaydedilmiş belge bütün etkileriyle döner.
 //  4. Kilit açılınca kilitli tarihli belge geri yüklenir; kilit yeniden konunca Mutabakat Testi temiz.
 //  5. Reddedilen denemeden sonra Mutabakat Testi temiz; test kipinde (gateVerify) Kasa girişi ve peşin satış 200.
 //  6. Öbür kollar aynı sırayla (sil → kilit → geri yükle): Kasa, kayıt tahsilatı, cari hareketi, stok hareketi, taksit hareketi, çek/senet, taksit kartı →
@@ -173,10 +173,10 @@ describe("G1 — Silinenler'den geri yükleme kapanmış (kilitli) döneme belge
     await integrityOk(ctx.api, "öbür kolların kilitli denemeleri");
   });
 
-  it("kilit sonrası tarihli eşler 200; belge “İptal Edildi” (etkisiz) döner; Mutabakat Testi temiz", async () => {
+  it("kilit sonrası tarihli eşler 200; belge bütün etkileriyle döner; Mutabakat Testi temiz", async () => {
     for (const branch of Object.values(data.other.open)) await must(`${branch.label} geri yükle (açık dönem)`, restore(branch.id()));
     await must("açık dönem belgesi geri yükle", restore(trashId(ctx.store, data.inv.open.id)));
-    assert.deepEqual(invoiceRow(ctx.store, data.inv.open.id), { status: "cancelled", issueDate: OPEN_DAY });
+    assert.deepEqual(invoiceRow(ctx.store, data.inv.open.id), { status: "issued", issueDate: OPEN_DAY });
     await integrityOk(ctx.api, "açık dönem geri yüklemeleri");
   });
 
@@ -193,10 +193,10 @@ describe("G1 — Silinenler'den geri yükleme kapanmış (kilitli) döneme belge
     assert.equal(res.data?.holderId, ctx.holder.id);
   });
 
-  it("kilit açılınca kilitli tarihli belge geri yüklenir (iptal edilmiş, etkisiz); kilit yeniden konunca Mutabakat Testi temiz, Kasa girişi geçer", async () => {
+  it("kilit açılınca kilitli tarihli belge geri yüklenir (2.5.8: bütün etkileriyle); kilit yeniden konunca Mutabakat Testi temiz, Kasa girişi geçer", async () => {
     await setLock(ctx.api, "");
     await must("kilitsiz geri yükle", restore(trashId(ctx.store, data.inv.unlock.id)));
-    assert.deepEqual(invoiceRow(ctx.store, data.inv.unlock.id), { status: "cancelled", issueDate: LOCKED_DAY });
+    assert.deepEqual(invoiceRow(ctx.store, data.inv.unlock.id), { status: "issued", issueDate: LOCKED_DAY });
     await setLock(ctx.api, LOCK);
     await integrityOk(ctx.api, "kilit yeniden konunca");
     await must("Kasa girişi", ctx.api.post("/api/workspace/cash", { kind: "in", amount: "5", date: TODAY, description: "G1 yeniden kilit" }));

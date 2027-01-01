@@ -98,7 +98,7 @@ describe("15/1 — silinen fatura hiç silinmemiş gibi döner (her tür, iki ke
         const satir = await P.cop(id);
         assert.match(satir.note, /^Kendi numarası, tarihi ve bütün etkileriyle geri döner/);
         const res = await P.ok("geri yükle", P.geri(id));
-        assert.match(res.message, new RegExp(`${number} bütün etkileriyle geri geldi; hiç silinmemiş gibi\\.$`));
+        assert.match(res.message, new RegExp(`${number} geri geldi: bütün etkileriyle, hiç silinmemiş gibi\\.$`));
         assert.deepEqual(farklar(once, P.dokum()), [], `${tur}. geri yükleme`);
         assert.deepEqual(await P.mizan(), mizan);
         assert.equal(await P.cop(id), undefined, "Silinenler'den çıkar");

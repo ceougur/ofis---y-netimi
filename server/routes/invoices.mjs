@@ -5559,7 +5559,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     }
     const lost = restoreEffects(user, item, { row, lines, effects, label, write, done, stockOk, cashOk, negativeOk });
     const bonds = [lost.entries ? `${lost.entries} tahsilat / ödeme` : "", lost.offsets ? `${lost.offsets} mahsup` : ""].filter(Boolean).join(" ve ");
-    return `${label} ${row.number || ""} bütün etkileriyle geri geldi; hiç silinmemiş gibi.${bonds ? ` Bu faturaya bağlı ${bonds} bu arada değiştiği için bağı kurulmadı; gerekiyorsa faturadan yeniden bağlayın.` : ""}${lost.dropped ? ` ${bank.droppedText(lost.dropped)}` : ""}${orderText}`;
+    return `${label} ${row.number || ""} geri geldi: bütün etkileriyle, hiç silinmemiş gibi.${bonds ? ` Bu faturaya bağlı ${bonds} bu arada değiştiği için bağı kurulmadı; gerekiyorsa faturadan yeniden bağlayın.` : ""}${lost.dropped ? ` ${bank.droppedText(lost.dropped)}` : ""}${orderText}`;
   }
   // Etkilerin yazımı (tek işlem): belge → stok, cari, çek → taksit kartları. Silinmişken yazılmış iadeler kartı ondan SONRA yeniden keser (S-258-68 = A, S-258-77 = A).
   function restoreEffects(user, item, { row, lines, effects, label, write, done, stockOk, cashOk, negativeOk }) {

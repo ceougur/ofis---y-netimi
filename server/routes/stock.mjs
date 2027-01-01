@@ -1003,7 +1003,12 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     // v2.0.26 (A7, B7): kapanmış dönemdeki hareket geri yüklenmez; tutar kuruşa yuvarlanır; yol katı okunur (tanınmayan yol
     // 400 — önceden sessizce nakit sayılıyordu).
     period?.restoreDate(payload.date, "Bu stok hareketi");
-    const pay = payload.pay === "account" && !accounts()?.exists(payload.accountId) ? "none" : PAY.has(payload.pay) ? payload.pay : "none";
+    // 2.5.8 (S-258-33 = A): cariye yazılmış hareket yarım dönmez (önceden cari silinmişse yalnız miktar dönüyor, borç ya da alacak kayboluyordu).
+    if (payload.pay === "account" && !accounts()?.exists(payload.accountId)) {
+      const name = payload.accountName || store.get("SELECT name FROM accounts WHERE id = ?", payload.accountId)?.name || "";
+      throw new HttpError(409, name ? `“${name}” carisi silinmiş. Önce cariyi geri yükleyin.` : "Hareketin carisi silinmiş. Önce cariyi geri yükleyin.", { code: "stock-restore-account" });
+    }
+    const pay = PAY.has(payload.pay) ? payload.pay : "none";
     const move = { kind: payload.kind, qty: Number(payload.qty) || 0, unitPrice: Number(payload.unitPrice) || 0, amount: roundMoney(Number(payload.amount) || 0), date: payload.date, note: payload.note || "", pay, reason: payload.reason === "return" && payload.kind === "in" ? "return" : payload.reason === "preturn" && payload.kind === "out" ? "preturn" : "", method: pay === "cash" ? methodInput(payload.method) : "cash", accountId: pay === "account" ? payload.accountId : "", isOpening: Number(payload.isOpening) === 1 };
     // GG2 (K13/7): peşin satış/alışın banka hesabı bağı da döner (hesap silinmişse bağsız; söylenir).
     const kept = pay === "cash" ? bank.keepRef(payload.finRef, { method: move.method, date: move.date }) : { ref: "", dropped: "" };
@@ -1048,7 +1053,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       publishAccounts(user, [move.accountId]);
       publishCards(user, cards);
     }
-    return `Stok hareketi geri eklendi${pay !== payload.pay ? " (carisi silindiği için yalnız miktar olarak)" : ""}.${kept.dropped ? ` ${bank.droppedText(kept.dropped)}` : ""}`;
+    return `Stok hareketi geri eklendi.${kept.dropped ? ` ${bank.droppedText(kept.dropped)}` : ""}`;
   }
   const fingerprint = () => {
     const row = store.get("SELECT (SELECT COUNT(*) || '/' || COALESCE(MAX(COALESCE(updated_at, created_at)), '') FROM stock_moves) AS m, (SELECT COUNT(*) || '/' || COALESCE(MAX(updated_at), '') FROM stock_items) AS i");

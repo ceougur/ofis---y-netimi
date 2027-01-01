@@ -88,6 +88,9 @@ export function createInvoiceRestore({ store, bank, audit }) {
   const asLeft = (item, live) => Object.entries(item.set).every(([key, [, left]]) => same(live?.[key], left));
   function setBack(item) {
     const keys = Object.keys(item.set);
+    const live = liveOf(item);
+    // Para satırının işlem başlığı da bağın geri geldiğini görsün.
+    if (live?.event_id) bank.eventFor(item.table, { ...live, ...Object.fromEntries(keys.map(key => [key, item.set[key][0]])) });
     store.run(`UPDATE ${item.table} SET ${keys.map(key => `${key} = ?`).join(", ")} WHERE id = ?`, ...keys.map(key => item.set[key][0]), item.id);
   }
   const wasChanged = what => new HttpError(409, `${what} Hiçbir kayıt değişmedi; belge Silinenler'de kalır.`, { code: "invoice-restore-changed" });
