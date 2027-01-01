@@ -89,3 +89,31 @@ Yukarıdaki "Şartlar" ve `D3-gorunum.md`'nin "Her satır için" bölümü aynen
 3. **Dokunulmayan dosyalar** (ana oturum ya da başka ajan yazıyor): `server/routes/{plans,accounts,stock,trash,doubtful,cheques}.mjs`, `server/lib/{obligation-*,return-recut,cover-scope,invoice-*}.mjs`, WhatsApp dosyaları, Silinenler ekranı. `server/routes/invoices.mjs`'de yalnız listenin arama süzgeci (T4-35). T1-29 gibi yalnız ekranda olan satır istemci dosyasında düzelir.
 4. **Yetki:** aramaya eklenen her yer o kişinin görme yetkisine uyar; göremediği kaydın adı, telefonu ve sayısı aramada da çıkmaz (T4-22, Hızlı Arama). Arama büyük dosyada yavaşlamaz: satır başına ayrı sorgu yok (ders 47); 20 bin kayıtta önce / sonra süreyi nota yazın.
 5. **Hafif düzen:** bir alt ajan yazar, bir alt ajan tek turda yalnız hata arar. Tam `npm test` KOŞULMAZ (ana oturumda koşulacak); yeni testler, `yazim-duzeni` ve değişen dosyayı okuyan komşular yeter.
+
+# ALTINCI İŞ: EKRAN KÜÇÜKLERİ 2 — yerleşim (01.01.2027 13.36 TSİ)
+
+KULLANICI (01.01.2027 13.36 TSİ, AYNEN): "diğer oturuma bağımsız küçük bir iş daha verebilirsin"
+BAŞ MİMAR KARARI: verilen iş TEK küçük yama, `gorunum-ekran-2`: `D3-gorunum.md` Pay 2'nin yalnız yerleşim ve görünüm olan aşağıdaki 12 satırı. Neden: yalnız ekran dosyaları, para hesabı ve sunucu yok, ana oturumun yazdığı dosyalardan ayrı. Pay 2'nin kalanı (POS İadesi, taslak, Google Sheets, mobil Tahsilat, WhatsApp) ana oturumda.
+
+| Satır | Yapılacak (kaynağı `2.5.8-EKSIK-TARAMASI.md` bölüm 3 ve S-258-80) |
+|---|---|
+| T1-32 + S-258-80 | KDV Mahsup Fişi penceresi: bitişik duran iki öğe; ay kutusunun alttaki cümleye değmesi |
+| S-258-80 | 390 genişlikte fatura düzenlemede belge numarasının sağdan kesilmesi |
+| T1-36 | YALNIZ Kaydet ve Gönder düğmesinin e-Belge durumu okunana dek görünmesi |
+| T1-37 | "Hangi Taksite" kutusu kapalıyken uzun nedenin sonunun okunmaması |
+| T1-52 | Dosyalar bölümünde resim işaretlenince klavye odağının kaybolması |
+| T2-50 / T3-36 | YALNIZ telefonda Taksitler'in "Tümü" düğmesinin 6 piksel taşması ve Ofis Adı'nın Kaydet'inin hizası |
+| T3-50 / T4-31 | YALNIZ satırsız Boş Sayfa'dan eski sekmeye dönünce kart alanlarının Belgeler'in altına inmesi ve 12 haneli toplam |
+| T3-51 | Mesajlar açıkken bildirimin soldan taşması; 1500 pikselde uzun toplamda tarih özetinin sonunun kesilmesi |
+| T3-64 | Tahsilat Ekle'de "Müşterinin borcu…" cümlesinin tutar kutusunun altında değil üstteki paragrafta durması |
+| T3-65 | Boş sayfada kısa ekranda (1366 × 768 ve altı) sayfanın tamamının biraz kayması |
+| T3-66 | Kayıt kartında belge satırının "PDF · boyut · ekleyen · tarih" yazısının dar ekranda kesilmesi |
+| T2-65 | YALNIZ telefon: şirketi olmayan hesapta boş kutu, üst üste binen bildirimler, ikinci sekmenin yenilenmemesi |
+
+"Şartlar" ve `D3-gorunum.md`'nin "Her satır için" bölümü aynen geçerlidir. Farklı olanlar:
+1. **Taban:** kendi son commit'iniz `56c6579f2` (gorunum-ekran-1'in üstü). Yama `git format-patch 56c6579f2 --stdout` ile verilir. "Eski kod" kırmızısı bu tabanda görülür.
+2. **Başlama:** hemen.
+3. **Yalnız ekran:** `client/` ve test dosyaları. `server/` altında hiçbir dosya değişmez; sunucu gerektiren satır BIRAKILIR, nedeni yazılır. `client/assets/hof-ui.css`'te `.hof-modal` kuralına dokunulmaz (S-258-110 = A ana oturumda). `client/assets/hof-invoices.js`'te yalnız iki satırın yeri.
+4. **Tarayıcıyla görülür:** her satır önce Chromium'da üretilir (1366 × 768, 1920 × 1080 ve 390 × 844; satırın kendi genişliği yazılıysa o da), düzeltmeden sonra aynı yer yeniden çekilir ve görüntüye BAKILIR. Üretilemeyen satır "üretilemedi" yazılır, kod yazılmaz. Önce / sonra görüntüleri yamaya girmez; nota satır başına bir cümle yeter.
+5. **Kalıcı sınama:** ölçülebilen satır (taşma, hiza, odak, sıra) bir e2e dosyasında ölçüyle tutulur: `test/e2e/senaryo-yerlesim-258.mjs`; `.github/workflows/ci.yml` listesine ana oturum ekler.
+6. **Hafif düzen:** bir alt ajan yazar, bir alt ajan tek turda yalnız hata arar. Tam `npm test` KOŞULMAZ; `yazim-duzeni`, `ci-kapi-listesi` dışındaki kaynak tarayıcıları (ders 58) ve değişen dosyayı okuyan komşular yeter.
