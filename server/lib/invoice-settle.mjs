@@ -444,6 +444,7 @@ function settleLedgerOnce({ lines, invoices, links = new Map(), chequeEvents = n
       // faturaya mahsup sayılmaz: o iade faturanın kendi kartını küçültür (routes/invoices.mjs ownCard) ve cari kartı satırı kartı eşitlemez (v2.0.24 değişmezi:
       // taksitli faturanın açığı = kartın kalanı); bu iadenin geri ödemesi taksit kartından ya da iade belgesinden girilir.
       if (payment.refundKey && !item.refundOf && !item.planned) payment.closing = (payment.closing || 0) + take;
+      if (payment.refundKey && !item.refundOf) payment.returned = (payment.returned || 0) + take;
     };
     // Faturaya bağlı ödeme: önce açık (kapsanmamış) kısım, sonra kartların kapsadığı kısımlar. 2.5.0 İzleyen tur 4 (§22 — S255 = A): iade OLMAYAN bağlı ödeme (freeOnly) kartların kapsadığı
     // kısma dokunmaz — yalnız gösterilen açığı kapatır; kalanı bağsız ödeme gibi (Tek Yükümlülük Kuyruğu'nda kartın taksitlerine; bu defterde kartın kapsamı bağsız ödemedeki gibi durur).
@@ -640,9 +641,14 @@ function settleLedgerOnce({ lines, invoices, links = new Map(), chequeEvents = n
       for (const open of runs[side].pseudo) for (const { payment, take } of open.taken) give(payment.line.id, open.pseudo, take);
       const notes = runs[other[side]].pool.filter(item => item.refundKey && item.closing > 0).map(item => ({ key: item.refundKey, cap: item.closing }));
       if (!notes.length) continue;
+      // 2.5.8 ET-63 (S-258-37 = A): bu tarafın KENDİ iadesi yüzünden boşta kalan para artan değildir, karşı tarafın iadesinin geri ödemesi sayılmaz; yalnız onu aşan sayılır (Tek
+      // Yükümlülük Kuyruğu'nda implicitRefunds ile aynı kural). Bağlı ya da karttan alınmış paranın boşta kalanı iadenin payından önce düşer.
+      let returned = Math.max(0, runs[side].pool.reduce((sum, item) => sum + (item.refundKey ? item.returned || 0 : freeMoney(item) ? 0 : -item.left), 0));
       for (const payment of runs[side].pool) {
         if (!(payment.left > 0) || !freeMoney(payment)) continue;
-        let rest = payment.left;
+        const held = Math.min(payment.left, returned);
+        returned -= held;
+        let rest = payment.left - held;
         for (const note of notes) {
           if (rest <= 0) break;
           const take = Math.min(rest, note.cap);
