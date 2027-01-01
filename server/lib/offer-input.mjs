@@ -29,12 +29,19 @@ const TR_PHONE = /(?<!\d)(?:(?:\+|00)?90[\s().-]{0,3})?(?:\(?0\)?[\s().-]{0,2})?
 export function phoneKeys(value) {
   const keys = new Set();
   const lines = plainDashes(value).replace(/\s-\s*(?=\(?[0+])/g, "\n");   // "… - 0500 …", "… - +49 …": yeni numara
-  const local = lines.replace(/(^|[,;/|\r\n])([^\d+,;/|\r\n]*(?:\+|00)[\s(]*(?!90)[1-9][^,;/|\r\n]*)/g, (all, start, part, at) => {
-    const { end, number } = foreignPhone(lines.slice(at + start.length)) || {};
-    if (!number) return all;
+  let [local, from] = ["", 0];   // yurt dışı numaraları çıkarılmış yazı; from: okunmuş kısmın sonu
+  for (const { 0: all, 1: start, index } of lines.matchAll(/(^|[,;/|\r\n])([^\d+,;/|\r\n]*(?:\+|00)[\s(]*(?!90)[1-9][^,;/|\r\n]*)/g)) {
+    const at = index + start.length;
+    const { end, number } = (at >= from && foreignPhone(lines.slice(at))) || {};
+    if (!number) continue;
     keys.add(/^90\d{10}$/.test(number) ? number.slice(2) : number.length === 10 ? `+${number}` : number);   // 90'ı unutulmuş Türk cebi ("+500 111 22 33") yurt dışı değildir
-    return `${start}${part.slice(end).match(TR_PHONE)?.join("\n") ?? ""}`;   // aynı parçadaki Türk numarası kalır
-  });
+    const stop = index + all.length;
+    local += `${lines.slice(from, at)}${lines.slice(at + end, stop).match(TR_PHONE)?.join("\n") ?? ""};`;   // aynı parçadaki Türk numarası kalır
+    // "+49 171/1234567": numara ayracın ötesinde bitebilir, kalanı ayrı numara değildir; oradan başlayan Türk numarası kalır ("+43 664/123456 0500/111 22 33").
+    const turkish = lines.slice(stop).search(TR_PHONE);
+    from = Math.max(stop, Math.min(at + end, turkish < 0 ? Infinity : stop + turkish));
+  }
+  local += lines.slice(from);
   const rest = local.replace(TR_PHONE, (all, area, number, at) => {
     // 0'sız ve 90'sız yazılmış on hanenin arkasında iki hane daha varsa Türk numarası değildir ("380 50 123 45 67").
     if (/^\(?[2-58]/.test(all) && /^[ .]{1,2}\d{1,2}(?!\d)/.test(local.slice(at + all.length))) return all;
