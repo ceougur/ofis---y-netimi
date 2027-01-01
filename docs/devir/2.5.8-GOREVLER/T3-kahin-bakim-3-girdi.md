@@ -73,4 +73,52 @@ Sonucu VERİLMEYENLER: (1) Şubat'ın KDV'si 100, 320 ve 900 iken yıl sonu Devr
 - S-258-70 = A: alacaklı kalmış müşterinin kartında Tutar denetlenmez.
 - Taksitin kendi Tutar / Ödenen'i (Kalan'ı değil), taksitten para dışı bir kapanış düşmüşse denetlenmez; bugünkü yazılış korunur.
 - S-258-65 = A (altısı da böyle kalır), üretici KURMAZ: iki borç iki kart, ilk borç silinip 280 iade · kilitli yılda iade, yeni borç ve karttan kalanından fazla para · ödenmiş karta iki iade yazıp ilk yazılandan başlayarak ikisini de iptal · aynı tutarda üç borcun ortadakini silme · geçen yıl ödenmiş kartın iadesini yeni yılda karttan geri verme.
-- YANITI BEKLENEN BEŞ SORU (S-258-75, 76, 77, 78, 79): yanıt gelince bu dosyaya bölüm 8 olarak eklenir. Gelmediyse bu hâller KURULMAZ: ödenmiş eski borcun silinmesi · yıl devrinden ya da kilitten sonra yazılan iade · yanlış ödemenin silinmesi (sonrasında faturasız iade varken) · faturadan büyük çek ve aynı gün şüpheli · karttan, kartın kalanından fazla alınan para.
+- S-258-78 = A (böyle kalır), model bu kutuda SUSAR: bir faturaya bağlanan çek faturanın kalanından büyükse ve müşteri aynı gün şüpheliye alınmışsa, ertesi gün Değersiz yazılabilecek tutar.
+- S-258-79 = A (böyle kalır), KURULMAZ: üç ve daha çok işi olan müşteride karttan, kartın kalanından fazla para alınması.
+- S-258-86 = A (dördü de böyle kalır), KURULMAZ: aynı gün aynı tutarda iki fatura, ikisine ayrı kart, ikincisi kısmen bölünmüş ve karttan fazla para · kart silinmişken eski iadenin silinip kartın geri alınması · alış fiyatı elle yazıldıktan sonra eski alışın düzeltilmesi · geçen yıl karta sığmayan iadenin parasının yeni yılda karttan geri verilmesi.
+
+## 8. 01.01.2027 yanıtları (hepsine A)
+### 8a. Ödenmiş eski borç silinince — S-258-75 = A
+AYNEN: "Uç durum, böyle kalsın: silinen borç hiç yazılmamış gibi olur."
+Eski borç 300, 200'ü ödenmiş. Sonra iki taksitli iş: birincisi 600 (taksitleri sonra), ikincisi 500 (taksitleri önce). Eski borç silinir: birinci kart Kalan 400, ikinci kart Kalan 500, 15 Temmuz'da Gecikmiş 250. Kural: silinen borç hiç yazılmamış, alınan para baştan bu borçlara sayılmış gibi olur; para silindiği gün vadesi önce gelen taksite sayılmaz (S-258-62'nin "silme anında serbest kalan para vadesi önce gelene" yorumu silinen borç için geçersizdir, iade için geçerlidir).
+
+### 8b. Yıl kapandıktan sonra gelen iade — S-258-76 = A
+AYNEN: "Yeni yılda da kendi işinin kartından düşsün; yıl içindeki iadeyle (S-258-62 = A) aynı olsun."
+1. iş 600: 10 Şubat 300, 10 Nisan 300. 2. iş 500: 5 Şubat 300 (alınmış), 7 Mart 200. Yıl devredildi (ya da dönem kilitlendi); 10 Ocak'ta 2. işten 400 iade: birinci kart Kalan 400, ikinci kart Kalan 0, 20 Şubat'ta Gecikmiş 100, borç 400.
+Kartın Tutar'ı küçülmez (S-KLDK-2 = A bu parçasıyla yerinde); yalnız Kalan'ı kendi işinden düşer. S-KLDK-2'nin "iade bağsız gibi en eski borca sayılır" parçası, iade edilen işin kendi taksit kartı varken kalktı. Kilit kalkınca kart hiç kilitlenmemişle aynı olur (KS42-4 = A).
+KURULMAZ (BİLİNEN SINIR): parası önceden ödenmiş işin yıl kapandıktan sonraki iadesinde kartın Toplam'ı ve Ödenen'i (KS41-2 = B: kart küçülmez) · üç iş bir aradayken serbest kalan paranın yeri · kilit ile iade arasında alınan para.
+Sonucu VERİLMEYENLER: (1) 2. işin kartının bir kısmı taksitlere bölünmemiş (faturanın vadesiyle durur). (2) İki iade ard arda. (3) Eski açık fatura 100 ve tek taksitli yeni iş 600 varken yeni işten 200 iade.
+
+### 8c. Yanlış ödeme silinince sonraki mal iadesi — S-258-77 = A
+AYNEN: "Yanlış ödeme silinince ya da düzeltilince sonraki iade de taksitlere yeniden paylaştırılsın (silinen iadeyle, S-258-68 = A, aynı kural)."
+710 borç: 3 Kasım 230, 1 Aralık 230, 7 Ocak 250. 5 Eylül'de yanlış 230 ödeme, 9 Eylül'de faturasız 100 iade, 12 Eylül'de yanlış ödeme silinir: taksitler 130, 230, 250; 10 Kasım'da Gecikmiş 130, borç 610.
+Yanlış girilen borç, çek, Mahsup Et, açık fatura ve veresiye stok satışı geri alınınca da aynı; düzeltilen kayıt baştan bu hâliyle yazılmış sayılır, yazıldığı sırayı korur. S162 = B ve S166 = B (faturasız iade yazıldığı andaki duruma göre keser) değişmez; yalnız geri alınmış kayıt o andan çıkar.
+KURMAYIN: iadeden sonra elle yeniden bölünmüş kart.
+
+### 8d. Kart hangi borcun kartıdır — S-258-81 = A
+AYNEN: "Kartın tutarı açık faturalardan yalnız birine eşitse kart o faturanın kartı olsun; eski fatura kendi vadesiyle dursun."
+100'lük faturanın vadesi 2 Ekim'de doldu. 10 Eylül'de 600'lük yeni fatura (vade 1 Kasım); ertesi gün 600'lük kart: 1 Kasım 300, 1 Şubat 300. 15 Ekim'de Gecikmiş 100, 5 Kasım'da 400, borç 700.
+BAŞ MİMAR YORUMU: stoktan veresiye satış ve karşılıksız çek borcu da bu kurala girer. Tutar hiçbir borca ya da birden çok borca eşitse S123 = C yerindedir.
+
+### 8e. Bir işteki iptal ya da iade öbür işin kartını değiştirmez — S-258-87 = A
+AYNEN: "Bir işte yapılan iptal ya da iade yalnız o işin kartını değiştirsin (a: 200 / 400 · b: kartların toplamı 100 · c: 350 ve 500 · d: 600 ve 0)."
+(a) 500'lük işin kartı açıldı, taksitleri yazılmadı; 600'lük işin kartı 10 Ekim, 10 Kasım, 10 Aralık 200'er. 500'lük fatura iptal: ikinci kart durur, 15 Ekim'de Gecikmiş 200, 15 Kasım'da 400.
+(b) Aynı iki iş; 500'lük alış Mahsup Et ile birinci faturayı kapattı, sonra o fatura iptal edildi: borç 100, birinci kart kapanır, ikinci kartın Kalan'ı 100.
+(c) 900'lük iş (10 Kasım, 10 Aralık, 10 Ocak 300'er) ve 500'lük iş (1 Kasım 250, 10 Şubat 250); birinci işe 250 Mahsup Et ve aynı işten 300 iade (sıra fark etmez): birinci kart Kalan 350, ikinci 500, borç 850.
+(d) 600'lük iş (21 Ekim 300, 22 Kasım 300); 500'lük iş iki kartta: 300 (5 Ekim) ve 200 (7 Kasım). İlk karttan 100 alındı, o işten 400 iade: birinci iş 600, ikinci işin kartları 0 ve 0, 26 Ekim'de Gecikmiş 300, borç 600.
+
+### 8f. Bir kısmı taksitli faturada Mahsup Et — S-258-90 = A
+AYNEN: "Uç durum, böyle kalsın. Faturaya bağlı tahsilat da önce taksitlenmemiş kısmı kapatıyor."
+900'lük faturanın 500'ü taksitte (1 Aralık 200, 1 Şubat 300), 400'ü 15 Ocak'ta. 250 Mahsup Et taksitlenmemiş 400'den düşer: 5 Ocak'ta Gecikmiş 200, borç 650.
+Aynı faturanın iki taksit kartı varsa bu kural KURULMAZ.
+
+### 8g. Taksit indiriminin uç hâlleri — S-258-91 = A (bölüm 1'e ek)
+AYNEN: "Beşi de düzelsin, en basit yolla. 1'de program "Önce kartı taksitlendirin" desin; 2 ve 3'te indirim taksitlere yeniden bölünsün; 4 ve 5'te kayıt kabul edilmesin, nedeni yazılsın."
+12.000'lik kart, 6 × 2.000, indirim 1.200 eşit. Yanlışlıkla 4.000 tahsilat yazıldı, sonra indirim yapıldı, sonra tahsilat silindi: her taksit 1.800, 15 Aralık'ta Gecikmiş 1.800. Taksitleri yazılmamış kartta indirim yapılmaz. İndirimin günü kartın açılışından önceye alınamaz; indirim kartın kalanını aşamaz.
+KURULMAZ: indirim ile silme arasına giren başka tahsilat.
+
+### 8h. Kaporalı taksitli fatura — S-258-97 = A
+AYNEN: "Üçü de düzelsin."
+(a) 30.000'lik taksitli fatura, avans yok, 5 × 6.000. Son taksit silindi, 10 Kasım'da 6.000 ödendi, yeniden 5 taksite bölündü (ilki 10 Aralık): 5 × 6.000, ilki kapalı, 11 Aralık'ta Gecikmiş 0.
+(b) 15.000 kapora, 5 × 3.000. 12 Ekim'de 15.000'lik, 13 Ekim'de 3.000'lik iade; birincisi iptal: 4 × 3.000 açık, 11 Aralık'ta Gecikmiş 3.000.
+(c) 5.000 kapora silindi, 5 × 6.000 oldu, fatura 36.000'e düzeltildi: son taksit 12.000, taksitlerin toplamı 36.000.

@@ -7,7 +7,7 @@ Liste: `docs/devir/2.5.8-EKSIK-TARAMASI.md` bölüm 3 (aynı konu iki kaynaktan 
 - **Pay 1 (raporlar, muhasebe, çıktılar)**: T1-34, T1-56, T1-62, T2-29 / T3-17, T2-38 / T3-15, T2-39 / T3-16, T2-40 / T3-19, T2-42 / T3-23, T2-43 / T3-25, T2-44 / T3-26, T2-45 / T3-27, T2-48 / T3-30, T2-49 / T3-35, T2-57, T2-61, T2-62'nin fiş tablosu, T2-77, T4-27.
 - **Pay 2 (öbür ekranlar ve mobil)**: kalanı.
 - Bu satırlar YAPILMAZ, başka pakettedir ya da düştü: T1-23, T1-24, T1-25, T2-76, T4-26.
-- S-258-80'in iki satırı (KDV Mahsup Fişi penceresinde ay kutusu alttaki cümleye değiyor; 390 genişlikte fatura düzenlemede belge no sağdan kesiliyor) yalnız aşağıda yanıtı "A" yazıyorsa Pay 2'ye girer. S-258-85'in satırları ana oturumdadır, yapılmaz.
+- S-258-80'in iki satırı (KDV Mahsup Fişi penceresinde ay kutusu alttaki cümleye değiyor; 390 genişlikte fatura düzenlemede belge no sağdan kesiliyor) Pay 2'ye girer (yanıtı A). S-258-85'in satırları ana oturumdadır, yapılmaz.
 
 ## Her satır için
 1. Önce bugünkü kodda ÜRETİN (ekran görüntüsü ya da sayı). Üretilemeyen satır "üretilemedi" yazılır, kod yazılmaz.
@@ -16,7 +16,7 @@ Liste: `docs/devir/2.5.8-EKSIK-TARAMASI.md` bölüm 3 (aynı konu iki kaynaktan 
 Aynı ekranın satırları tek commit'te; commit iletisinde satır numaraları.
 
 ## YANITLAR (ana oturum doldurdu)
-- S-258-80 = yanıt bekleniyor (ana oturum başlatmadan önce doldurur; yanıtsızsa iki satıra dokunulmaz).
+- S-258-80 = A (01.01.2027) · İki küçük görünüm kusuru: "İkisi de bu sürümün görünüm düzeltmelerine eklensin."
 - S-258-38 = A (öneri) · Görünüm küçükleri (68 satır): İkinci adımda elden geçsin; işi büyütenler bırakılır, size listesi yazılır.
 
 ## Bitti ölçüsü

@@ -56,8 +56,8 @@ SIRA (4 çekirdek; aynı anda en çok iki kod ajanı, yanında bağımsız kontr
 | 3 | kurtarma, kalanı | D3-kurtarma.md | kart C, devir-fatura, teklif-fatura |
 | 3 | degersiz | D3-degersiz.md | kart C, devir-sayi, devir-fatura, ekran, rapor |
 | 3 | iki-yonlu-iade · gider-sirasi (yalnız çözüm) | D3-iki-yonlu-iade.md · D3-gider-sirasi.md | degersiz |
-| 3 | hazir-rapor | D3-hazir-rapor.md | rapor, kart C |
-| 3 | gorunum-rapor · gorunum-ekran | D3-gorunum.md | ekran, rapor, yetki |
+| 3 | hazir-rapor — ÖBÜR OTURUMDA (01.01.2027) | D3-hazir-rapor.md | burada başlatılmaz; OBUR-OTURUM.md "DÖRDÜNCÜ İŞ" |
+| 3 | gorunum-rapor — ÖBÜR OTURUMDA · gorunum-ekran burada | D3-gorunum.md | ekran, rapor, yetki (birleşti) |
 
 ## 3. Aynı anda ana oturum
 D0-test-duzeni.md (TD-1, Z-3 düzeltmesi, ardından GitHub eylem sürümleri): commit → CI okunur.

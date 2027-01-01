@@ -44,3 +44,18 @@ Yukarıdaki "Şartlar" aynen geçerlidir (kendi kopyanız, gönderme yok, yama +
 4. **Hafif düzen:** yamaları BİR alt ajan yazar, BİR alt ajan üçüne birden tek turda yalnız hata arar; ikinci tur yalnız yetkisi olmayana bilgi sızdıran bulgu için. Tam `npm test` yalnız `yetki-3`ten sonra bir kez; öbürlerinde yeni testler ve görevde yazılı komşular.
 5. **Aynı anda yazılan komşular:** TAKSİT KARTI B (`plans.mjs`, `hof-plans.js`, `accounts.mjs`, `report-center.mjs`), EKRAN (`invoices.mjs`, Ayarlar ve Faturalar ekranları), ana oturum (`client/mobil/{app,yazma}.js`, `mobile-sync.mjs`, `hof-invoices.js`, `hof-teklif.js`, `cover-scope.mjs`, `obligation-queue.mjs`). Buralara en küçük satırla dokunun, notta yazın.
 6. Yetkisi olmayanın yanıtından bir alan çıkarken yetkili kişinin yanıtı bayt bayt aynı kalır; telefonun son özeti (ofis kapalıyken) de aynı kurala uyar.
+
+# DÖRDÜNCÜ İŞ: RAPORLARIN GÖRÜNÜMÜ ve HAZIR RAPOR (01.01.2027 07.55 TSİ)
+
+KULLANICI (01.01.2027 ~07.55 TSİ, AYNEN): "Bağımsız orta boy iş varsa öbür oturuma yine verebilirsin"
+BAŞ MİMAR KARARI: verilen iş iki küçük yama, sırayla; ikisi de yalnız raporlarda. Neden: para çekirdeğine dokunmuyor, göç yok, bekledikleri paketler (EKRAN, RAPOR, YETKİ, kart C) ortak ağaçta, ana oturumun şu an yazdığı dosyalardan (`invoices.mjs`, `plans.mjs`, `obligation-queue.mjs`) ayrı.
+1. `gorunum-rapor` = `D3-gorunum.md`'nin YALNIZ Pay 1'i (raporlar, muhasebe, çıktılar). Pay 2 burada kalır, dokunulmaz.
+2. `hazir-rapor` = `D3-hazir-rapor.md`'nin tamamı (üç rapor ikinci açılışta hazır gelsin).
+
+Yukarıdaki "Şartlar" aynen geçerlidir (kendi kopyanız, gönderme yok, yama + not + sha256, saatte bir ara yama, sorular ana oturuma). Farklı olanlar:
+1. **Taban:** `1849c7ca6`, dal `claude/ajan-258-y7` (ortak ağaç; YETKİ dahil bütün teslimleriniz içinde). `git fetch origin claude/ajan-258-y7` yalnız okumadır. "Eski kod" kırmızısı bu tabanda görülür.
+2. **Başlama:** hemen. İlk yama hazır olunca ikinciyi beklemeden gelir.
+3. **Hafif düzen:** iki işi BİR alt ajan yazar; ikisi bitince BİR alt ajan tek turda yalnız hata arar. Tam `npm test` yalnız `hazir-rapor`dan sonra bir kez.
+4. **Rakam:** hiçbir raporda tutar değişmez; `hazir-rapor`da eski rakam bir an bile görünmez (arada bir kayıt yazıldıysa baştan hesap).
+5. **Aynı anda yazılan komşu:** DEĞERSİZ paketi (`doubtful-gl.mjs`, `bank/doubtful.mjs`, şüpheli / değersiz satırlarını gösteren rapor yerleri). O satırlara dokunmanız gerekirse en küçük satırla ve notta yazarak.
+6. Üretilemeyen ya da işi büyüten satır BIRAKILIR, nedeni notun tablosuna yazılır. 100 binlik ölçüm ana oturumundur.
