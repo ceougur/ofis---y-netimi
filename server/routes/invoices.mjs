@@ -5435,7 +5435,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const names = seesPlans(user) ? store.all("SELECT name FROM plans WHERE id IN (SELECT value FROM json_each(?)) ORDER BY name", JSON.stringify(ids)).map(row => `“${row.name}”`) : [];
     return names.length ? `${names.join(", ")} taksit ${names.length > 1 ? "kartları" : "kartı"}` : "carinin taksit kartı";
   };
-  function restoreBlock(user, row, lines, effects, label) {
+  function restoreBlock(user, row, lines, effects, label, deletedAt) {
     const name = `${label} ${row.number || ""}`.trim();
     const refuse = (why, todo, code) => new HttpError(409, `${name} geri yüklenmez: ${why} ${todo}`, { code });
     const month = vatMonthOf({ kind: row.kind, vatPeriod: row.vat_period, issueDate: row.issue_date });
@@ -5453,7 +5453,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       .map(itemId => store.get("SELECT name, deleted_at AS gone FROM stock_items WHERE id = ?", itemId) || { name: lines.find(line => line.item_id === itemId)?.name || "", gone: true })
       .filter(item => item.gone);
     if (gone.length) throw refuse(`${gone.map(item => `“${item.name}”`).join(", ")} ${gone.length > 1 ? "ürünleri" : "ürünü"} silinmiş.`, "Önce ürünü geri yükleyin.", "invoice-restore-item");
-    if (INVOICE_KINDS[row.kind]?.return) restoreReturnBlock(row, lines, refuse);
+    if (INVOICE_KINDS[row.kind]?.return) restoreReturnBlock(row, lines, refuse, deletedAt);
     for (const item of effects.rows.filter(entry => entry.table === "cheques")) {
       const why = cheques()?.invoiceCheques?.restoreBlock?.(item.id, { own: item.set?.deleted_at !== undefined });
       if (why) throw refuse(why, "", "invoice-restore-cheque");
@@ -5463,7 +5463,11 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const bonded = lock ? effects.rows.filter(item => item.set?.invoice_id?.[0] === row.id && ["account_entries", "cheque_events"].includes(item.table)).map(item => store.get(`SELECT date FROM ${item.table} WHERE id = ? AND invoice_id = ''`, item.id)?.date || "").filter(day => day && day <= lock).sort()[0] : "";
     if (bonded) period.assertBondOpen(bonded, "Bu faturanın geri yüklenmesi", "yeniden kurar");
   }
-  function restoreReturnBlock(row, lines, refuse) {
+  function restoreReturnBlock(row, lines, refuse, deletedAt) {
+    // Devirden önce yazılmış iade, silinmişken Devri Yenile yapıldıysa geçen yılın dosyasında iptal edilmiştir (routes/devir.mjs cancelLateReturns): geri gelirse iki yıl ayrışırdı.
+    const renewed = store.get(`SELECT json_extract(d.payload_json, '$.year') AS year FROM audit_events d JOIN audit_events y ON y.type = 'devir.renewed' AND y.created_at > ? AND json_extract(y.payload_json, '$.year') = json_extract(d.payload_json, '$.year')
+      WHERE d.type = 'devir.completed' AND d.created_at > ? LIMIT 1`, deletedAt, row.created_at);
+    if (renewed) throw refuse(`iade silinmişken ${renewed.year} yılının devri yenilendi ve iade o yılın dosyasında iptal edildi.`, "Gerekiyorsa iadeyi asıl faturadan yeniden girin.", "invoice-restore-renewed");
     const waiting = row.original_id && !store.get("SELECT 1 AS found FROM invoices WHERE id = ?", row.original_id) && store.get("SELECT title FROM trash WHERE kind = 'invoice' AND ref = ? AND restored_at IS NULL", row.original_id);
     if (waiting) throw refuse(`asıl faturası (${waiting.title}) da silinmiş.`, "Önce asıl faturayı geri yükleyin.", "invoice-restore-original");
     let original;
@@ -5534,7 +5538,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       row.cancel_reason = row.cancel_reason || "Silinmişti; geri yüklendi (etkisiz)";
     }
     const lines = (payload.lines || []).map(line => ({ ...line }));
-    if (effects) restoreBlock(user, row, lines, effects, label);
+    if (effects) restoreBlock(user, row, lines, effects, label, item.deleted_at);
     const unlinked = orderLinks.relink(lines, { id: row.id, status: row.status, accountId: row.account_id, title: `${label} ${row.number || ""}`.trim(), confirmed: orderOk });
     if (row.ettn && store.get("SELECT 1 AS found FROM invoices WHERE ettn = ?", row.ettn)) row.ettn = randomUUID();
     row.updated_by = user.id;

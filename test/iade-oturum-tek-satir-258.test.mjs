@@ -125,12 +125,14 @@ describe("ET-58 — ikinci devrin oturumunda önceki yılın arşivi yerinde", (
 describe("ET-27 — yeni yılda silinen iade Devri Yenile'de iptal sayılır", () => {
   const iadesiz = [parcaliFatura("01.12", 500, "20.01"), once(iade("03.01", 0, 100))];
   const sil = elle("10.01", (p, o) => p.ok("iade silinir", p.api.del(p.w(`invoices/${o.i[0]}?force=1&cashForce=1&stockForce=1`))));
-  const geriYukle = async (p, o) => {
+  // 2.5.8 (15/1, S-258-31 = A): silinen iade etkisiz "İptal Edildi" değil, hiç silinmemiş gibi döner → borç ve iptal reddi DURAN'daki gibi.
+  const geriIste = async (p, o) => {
     const items = await p.ok("Silinenler", p.api.get(at("/api/admin/trash", p.company)));
     const kayit = items.find(item => item.ref === o.i[0]);
     assert.ok(kayit, JSON.stringify(items).slice(0, 400));
-    await p.ok("geri yükle", p.api.post(at("/api/admin/trash/restore", p.company), { id: kayit.id }));
+    return p.api.post(at("/api/admin/trash/restore", p.company), { id: kayit.id });
   };
+  const geriYukle = (p, o) => p.ok("geri yükle", geriIste(p, o));
   const HUCRELER = {
     IPTAL: { adim: [...iadesiz, elle("10.01", (p, o) => p.iptal(o.i[0]))] },
     SIL: { adim: [...iadesiz, sil] },
@@ -138,10 +140,10 @@ describe("ET-27 — yeni yılda silinen iade Devri Yenile'de iptal sayılır", (
     SONRAGERI: { adim: [...iadesiz, sil] },
     DURAN: { adim: iadesiz },
   };
-  it("asıl fatura iptal edilir, Bitir biter, borç 0; ikinci Devri Yenile ve Silinenler'den geri yükleme sonucu değiştirmez", { timeout: 300_000 }, async () => {
+  it("asıl fatura iptal edilir, Bitir biter, borç 0; geri yüklenen iade hiç silinmemiş gibidir; silinmişken devir yenilendiyse geri yüklenmez", { timeout: 300_000 }, async () => {
     await kos({ devirli: true, hucreler: HUCRELER, okumalar: ["2027-01-20"], raporlu: false, sonra: async ({ p, O, side, company }) => {
       const borclar = async q => Object.fromEntries(await Promise.all(Object.entries(O).map(async ([no, o]) => [no, (await q.oku(o.C)).bakiye / 100])));
-      const once5 = { IPTAL: 500, SIL: 500, SILGERI: 500, SONRAGERI: 500, DURAN: 400 };
+      const once5 = { IPTAL: 500, SIL: 500, SILGERI: 400, SONRAGERI: 500, DURAN: 400 };
       assert.deepEqual(await borclar(p), once5);
       // 1. oturum: yalnız iptal edilen iadenin faturası iptal edilir (öbürleri ikinci oturuma kalır).
       const ilk = await oturumAc(side, company);
@@ -150,15 +152,20 @@ describe("ET-27 — yeni yılda silinen iade Devri Yenile'de iptal sayılır", (
       assert.equal((await iptalEt(ilk.q, O.DURAN.f[0].id)).status, 409, "duran iadenin faturası iptal edilemez");
       await ilk.bitir();
       assert.deepEqual(await borclar(p), { ...once5, IPTAL: 0, SIL: 0 });
-      // İki yenileme arasında silinen iade geri yüklenir: etkisiz, "İptal Edildi" döner.
-      await geriYukle(p, O.SONRAGERI);
+      // İade silinmişken devir yenilendi: iade 2026 dosyasında iptal sayıldı, geri gelirse iki yıl ayrışırdı → nedeniyle reddedilir.
+      const red = async o => {
+        const res = await geriIste(p, o);
+        assert.equal(res.status, 409, JSON.stringify(res.data ?? res.error));
+        assert.match(res.error, /iade silinmişken 2026 yılının devri yenilendi ve iade o yılın dosyasında iptal edildi\. .*iadeyi asıl faturadan yeniden girin/i);
+      };
+      await red(O.SONRAGERI);
       assert.deepEqual(await borclar(p), { ...once5, IPTAL: 0, SIL: 0 });
       const ikinci = await oturumAc(side, company);
-      for (const no of ["SILGERI", "SONRAGERI"]) assert.equal((await iptalEt(ikinci.q, O[no].f[0].id)).status, 200, no);
+      assert.equal((await iptalEt(ikinci.q, O.SILGERI.f[0].id)).status, 409, "geri yüklenen iadenin faturası iptal edilemez");
+      assert.equal((await iptalEt(ikinci.q, O.SONRAGERI.f[0].id)).status, 200);
       await ikinci.bitir();
-      // İlk yenilemede iptal sayılan iade Bitir'den sonra geri yüklenir.
-      await geriYukle(p, O.SIL);
-      assert.deepEqual(await borclar(p), { IPTAL: 0, SIL: 0, SILGERI: 0, SONRAGERI: 0, DURAN: 400 });
+      await red(O.SIL);
+      assert.deepEqual(await borclar(p), { IPTAL: 0, SIL: 0, SILGERI: 400, SONRAGERI: 0, DURAN: 400 });
       await p.mutabakat("son");
     } });
   });
