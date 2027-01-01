@@ -890,7 +890,9 @@ function runQueue(input, mode, pieces) {
     // kartın taşıdığı borcun bağsız parayla kapanmış kısmı kartın avansla ödenmiş kısmıdır — S101 = A); sınırda yakınsamazsa güvenli kapanış (settleExcess). Kilit izi
     // olmayan ya da sınırlı geçişin ölçümü değiştirmediği caride sonuç önceki tek sınırlı geçişle AYNI (ilk ölçüm kararlı → döngü girmez). Sınırsız ölçüm zaten
     // yakınsamadıysa (güvenli kapanış yolu) önceki gibi tek sınırlı geçiş güvenli kapanışla.
-    let capped = trimless(prepaid);
+    // İade işin kendi kartlarına yazılıyorsa (ownCoverRest) ölçüm zaten iade yokken yapıldı: kırpma yalnız kilitten önceki Mahsup Et gibi kapanışlarındır, devralınır. Baştan başlatılırsa iki kartlı işte
+    // kart seçilmeden alınan para ilk geçişte öbür borca kayar, sınır kalıcı olarak küçülür, iade parası alınmış taksidi kapatırdı.
+    let capped = state.ownCoverRest ? prepaid : trimless(prepaid);
     let cappedState = queueOnce(input, mode, caps, { pieces, forced, prepaid: capped });
     // Aynı tutarsızlığın kilit sınırı yüzü (mutabakat tohum 6): sınır (hedefin kilit gününe kadar BAĞSIZ kapanmış kısmı) bütün kilit bağları SERBEST sayılan ölçüm geçişinde
     // ölçülür; sınırlı geçişte o bağsız para başka kaleme gidebilir — taksit ne bağsız parayla ne bağıyla kapanır, taksitli faturanın açığı kartın kendi kalanını aşar. Karar (3)

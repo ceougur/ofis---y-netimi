@@ -4,7 +4,7 @@
 // (20 Şubat 400), iadeyi iki ölçünün büyüğüyle not eden kod "stoktan 100" örneğinin devredilmiş hâlinde (20 Şubat 200), ön ödemeyi iade serbestken ölçen kod "bir kısmı bölünmemiş" örneklerinde (Ödenen toplamı 300),
 // geri yüklenen tahsilatın sığıp sığmadığına iade dururken bakan kod "geri yüklenir" örneklerinde (409), Mahsup Et'i önce açılan karttan düşen kod Mahsup Et örneklerinde (26 Ekim 500), kilitliyken işin yalnız bir
 // kartını nota alan kod "270'lik iş" örneğinde (kartların Tutar'ı 250), kart seçilmeden alınan parayı öbür işe kaydıran kod "60 alınmış" örneğinde (26 Ekim 240), kartın açıldığı andaki borca yalnız sonradan satır
-// yazılınca bakan kod "alış kartlardan önce" örneğinde (26 Ekim 500) düşer.
+// yazılınca bakan kod "alış kartlardan önce" örneğinde (26 Ekim 500), kilit anındaki sınırı kartlara paylaştırmadan ölçen kod "ikinci işe 100 Mahsup Et, ocakta 200 iade" örneğinin kilitli hâllerinde (20 Ocak 200) düşer.
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
 import { MAYIS, OCAK, SUBAT, elle, g, iade, karttan, kos, parcaliFatura, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
@@ -86,6 +86,7 @@ const H = {
   "200 iade, 250 Mahsup Et": { adim: () => [...ekimli, iade("15.09", 1, 200), mahsup("18.09", 1, 250)], ekim: 300, gec: [300, 350, 350, 650], kalan: { "10.10": 300, "10.04": 300, "05.02": 50 } },
   "100 alınmış, 250 Mahsup Et, ocakta 200 iade": { adim: () => [...ekimli, tahsilat("14.09", 100), mahsup("15.09", 1, 250), iade("10.01", 1, 200)], ekim: 200, gec: [200, 250, 250, 550], kalan: { "10.10": 200, "10.04": 300, "05.02": 50 } },
   "60 alınmış, ikinci işe 400 Mahsup Et": { adim: () => [...ekimOnce, tahsilat("14.09", 60), mahsup("15.09", 1, 400)], ekim: 300, gec: [300, 340, 340, 640], kalan: { "20.10": 300, "10.04": 300, "05.02": 40 } },
+  "100 alınmış, ikinci işe 100 Mahsup Et, ocakta 200 iade": { adim: () => [...ekimOnce, tahsilat("14.09", 100), mahsup("15.09", 1, 100), iade("10.01", 1, 200)], ekim: 300, gec: [300, 400, 400, 700], kalan: { "20.10": 300, "10.04": 300, "05.02": 100 } },
   "alış kartlardan önce kesilmiş, ikinci işe 250 Mahsup Et": { adim: () => [...alisOnce, mahsup("15.09", 1, 250)], ...MAHSUPLU },
   // Alış faturası durur: bağı kalkan 250 en eski borca (10 Ekim) sayılır.
   "ikinci işe 250 Mahsup Et, sonra silinir": { adim: () => [...ekimli, mahsup("15.09", 1, 250), mahsupSil("18.09")], ekim: 250, gec: [250, 550, 550, 850], kalan: { "10.10": 50, "10.04": 300, "20.10": 200, "05.02": 300 } },
