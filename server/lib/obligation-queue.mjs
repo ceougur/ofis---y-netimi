@@ -24,7 +24,7 @@
 // Yazma yolları (taksitli faturanın kendi kartının hedefi, iade → kapsayan kartın küçülmesi, açılış onarımı) lib/invoice-settle.mjs'i AYNEN kullanır (defter kuralı değişmez).
 import { roundMoney } from "./money.mjs";
 import { classifyLine, PAY_STATES } from "./invoice-settle.mjs";
-import { chooseCover, ownSaleOf as ownSaleBy, withEditCuts } from "./cover-scope.mjs";
+import { chooseCover, debtIdOf, ownSaleOf as ownSaleBy, withEditCuts } from "./cover-scope.mjs";
 import { CLOSURE_KINDS, devirRowOf, hasOldNetting, translateDevir } from "./devir/history.mjs";
 import { cardShareKey, doubtfulPieceOf, invoiceItemKey, invoiceShareKey, movementDayOf } from "./devir/doubtful-piece.mjs";
 
@@ -1061,7 +1061,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
           // Açılış günü: ön geçişte bilinen satırların sonu; asıl geçişte Kayıt Tarihi ile tükettiği kalemlerin en geç doğduğu günün büyüğü (coverForcing; Y-1).
           const shifted = forced?.get(line.planId)?.date || "";
           const opened = endCover === line.planId ? END_OF_STREAM : shifted > line.date ? shifted : line.date;
-          const card = cardOf(line.planId, "cover", { date: opened, at, rank: r, coverTotal: cents(line.coverTotal), coverGross: cents(line.coverGross ?? line.coverTotal), source: line.coverSource || "", sale: line.coverSale || "" });
+          const card = cardOf(line.planId, "cover", { date: opened, at, rank: r, coverTotal: cents(line.coverTotal), coverGross: cents(line.coverGross ?? line.coverTotal), source: line.coverSource || "", sale: line.coverSale || "", debt: line.coverDebt || "" });
           // Kapsam tutarı (coverTotal) kartın açıldığı andaki tutardır; kart sonradan küçültülmüşse (iade → coverState, Tutarı Düzenle) taksitleri bugünkü tutardır —
           // eksik kısım "kalan tek kalem" olarak geri EKLENMEZ (iade-210 K: kart 250, Vade Takip 250). 2.5.7 (2.5): iadenin bütün taksitlerini kaldırdığı kart da boştur — açıldığı günkü tutarına
           // dönerse faturanın öbür kartının borcunu alıp vadesi gelmeden gecikmiş sayıyordu.
@@ -1666,12 +1666,13 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     elle: isElle,
     stockSale: item => item.kind === "stock" && item.sign > 0 && !item.line?.stockReason,
     debt: item => item.sign > 0 && DEBT_KINDS.has(item.kind) && !item.ownCard,
+    id: item => debtIdOf(item.key),
     sourceId: item => item.line?.sourceId,
     recorded: item => item.recorded,
     rank: item => item.rank,
     amount: item => item.amount,
   };
-  const coverOf = card => ({ at: card.at, sale: card.sale || "", gross: card.coverGross, source: card.source || "" });
+  const coverOf = card => ({ at: card.at, sale: card.sale || "", debt: card.debt || "", gross: card.coverGross, source: card.source || "" });
   const ownSaleOf = card => ownSaleBy(coverOf(card), items, coverGet);
   const moneyOn = debt => debt.closures.reduce((sum, c) => (!c.reverse && (c.mode === "auto" || c.mode === "locked") && c.payer?.kind === "payment" ? sum + c.amount : sum), 0);
   const coverEvent = (card, schedule) => {

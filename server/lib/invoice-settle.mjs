@@ -52,7 +52,7 @@
 // para karşı tarafın AÇIK iadelerini ve kendi tarafının yükümlülüklerini TEK sırada, en eskiden kapatır (K-b; önceden açık iade yalnız artan parayla).
 // Kural cari türüne bakmaz (K-f). Cari bakiye, Kasa ve yevmiye değişmez.
 import { roundMoney } from "./money.mjs";
-import { chooseCover, s2, withEditCuts } from "./cover-scope.mjs";
+import { chooseCover, debtIdOf, s2, withEditCuts } from "./cover-scope.mjs";
 
 const cents = value => Math.round((Number(value) || 0) * 100);
 const RECEIVABLE = new Set(["sale", "smm"]);
@@ -312,7 +312,7 @@ function settleLedgerOnce({ lines, invoices, links = new Map(), chequeEvents = n
   // (artanı genel sıraya düşer); kapsanan kısım en eski borç sırasında atlanır; karttan sonra doğan borç kapsanmaz.
   const coverPlans = lines
     .filter(line => line.origin === "plan" && line.kind === "plan" && line.covers && line.planId && !planOwner.has(line.planId) && cents(line.coverTotal) > 0)
-    .map(line => ({ planId: line.planId, at: String(line.at || line.date || ""), total: cents(line.coverTotal), sale: line.coverSale || "", gross: cents(line.coverGross ?? line.coverTotal), source: line.coverSource || "" }))
+    .map(line => ({ planId: line.planId, at: String(line.at || line.date || ""), total: cents(line.coverTotal), sale: line.coverSale || "", debt: line.coverDebt || "", gross: cents(line.coverGross ?? line.coverTotal), source: line.coverSource || "" }))
     .sort((a, b) => a.at.localeCompare(b.at));
   const coverIds = new Set(coverPlans.map(plan => plan.planId));
   // Borcun doğduğu an: fatura için kaydedildiği an (düzenleme ve taslak süresi değiştirmez), öbürleri için satırın kaydı.
@@ -580,6 +580,7 @@ function settleLedgerOnce({ lines, invoices, links = new Map(), chequeEvents = n
     elle: item => item.line.origin === "account" && item.line.kind === "debt" && cents(item.line.debit) > 0,
     stockSale: item => item.line.origin === "stock" && cents(item.line.debit) > 0 && !item.line.stockReason,
     debt: item => !item.planned && !item.pseudo && !item.refundOf && cents(item.line.debit) > 0 && COVER_DEBTS.has(coverKind(item.line)),
+    id: item => debtIdOf(item.invoiceId || item.lineId),
     sourceId: item => item.line.sourceId,
     recorded: item => item.bornAt,
     rank: item => rank.get(item.line.id) ?? -1,

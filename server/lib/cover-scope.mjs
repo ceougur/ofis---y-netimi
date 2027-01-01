@@ -1,6 +1,7 @@
 // 2.5.0 İzleyen tur 2 (docs/erp/C7B-FATURA-TASARIM.md §20.2; BAŞ MİMAR KARARI 21.11 18:28 (2)): Mevcut Borç kartının KAPSAM SEÇİMİ — TEK YARDIMCI.
 // Kartın açıldığı anda carinin açık borcu kart tutarından FAZLAYSA hangi borcun karta gireceği KULLANICI KARARIDIR (S110 = A, S120 = A; S123 = C BİLİNEN SINIR):
 //   - satışla açılan kart o satışı (S110 "stoktan satışta o satışı");
+//   - borcu kartın açılış izinde yazılı kart o borcu (2.5.8; routes/plans.mjs nameCoverDebts): borcun ya da kartın tutarı sonradan değişse de. Borç artık yoksa aşağıdaki eşitlik aranır;
 //   - elle kartta tutarı karta eşit TEK elle borç varsa o borç (S110 "elle kartta taksitlendirilen borcu"); yoksa kartın bütün tutarına eşit TEK açık borç, fatura da olabilir (S-258-81 = A:
 //     eski fatura kendi vadesiyle durur);
 //   - yoksa yalnız ELLE borçlar, eskiden yeniye (S120); elle borçlar kartı doldurmuyorsa artan kapasite öbür açık borçlara s2 sırasıyla (S123 = C — kural yok, tur 2b-2'den beri).
@@ -8,6 +9,11 @@
 // Önceden bu seçim YALNIZ Tek Yükümlülük Kuyruğu'nda (lib/obligation-queue.mjs coverEvent) vardı; kapama defteri (lib/invoice-settle.mjs — iade, İptal Et, Düzenle, iptal
 // penceresinin okuduğu kart payları) kartı en YENİ borçtan dolduruyordu (v2.0.23 newestFirst). İki hesap aynı faturayı farklı karta bağlıyordu (ekranda A 'Taksitte', B 'Gecikti';
 // B'nin İptal Et'i kartı kapatıyor, A kartsız kalıyordu). Saf işlev — veri tabanına, saate dokunmaz; iki çağıran kendi kalemlerini aşağıdaki erişimcilerle verir.
+
+import { sourceOf } from "./devir/history.mjs";
+
+/** Kuyruk kaleminin anahtarı (inv:<fatura>, line:<satır>) ya da kapama kaleminin kimliği → borcun kimliği; devreden kalemde eski yıldaki belgenin kimliği. */
+export const debtIdOf = key => sourceOf(String(key || "").replace(/^(?:inv|line):/, ""));
 
 // S2 anahtarı: vade ↑ → belge tarihi ↑ → kayıt anı ↑ → yazım sırası ↑ → alt sıra (taksit no). Kuyruk ve kapama defteri bu sırayı paylaşır.
 export const s2 = (a, b) =>
@@ -43,12 +49,12 @@ export function ownSaleOf(card, items, get) {
 /**
  * Kartın tüketeceği kalemler ve sırası.
  * @param {object} o
- * @param {{ at: string, sale: string, gross: number, source: string }} o.card
+ * @param {{ at: string, sale: string, debt: string, gross: number, source: string }} o.card  debt: kartın borcunun kimliği (debtIdOf); boşsa bilinmiyor
  * @param {number} o.cap  kartın tüketebileceği (kuruş)
  * @param {number} o.openDebt  carinin o andaki açık borcu (kartın adayları + öbür kartların / taksitli faturaların açık taksitleri; kuruş)
  * @param {Array<object>} o.candidates  kartın tüketebileceği açık kalemler, s2 sırasıyla
  * @param {Array<object>} o.items  carinin bütün kalemleri (kendi satış taraması)
- * @param {{ left(x): number, elle(x): boolean, guessed?(x): boolean, returned?(x): number } & Parameters<typeof ownSaleOf>[2]} o.get  guessed: borcu belli olmayan bir kartın gördüğü kalem;
+ * @param {{ left(x): number, elle(x): boolean, id(x): string, guessed?(x): boolean, returned?(x): number } & Parameters<typeof ownSaleOf>[2]} o.get  guessed: borcu belli olmayan bir kartın gördüğü kalem;
  *   returned: kalemin, küçülmüş kartında iadeye giden payı
  * @param {number} [o.room]  kartın iadeyle küçülmüş kısmı (kuruş)
  * @param {number} [o.full]  kartın taksitlere bölünmemiş kısmı dahil tutarı (kuruş); cap yalnız bölünmüş kısımsa tutarı ona eşit fatura aranmaz
@@ -60,6 +66,8 @@ export function chooseCover({ card, cap, openDebt, candidates, items, get, room 
   if (!(openDebt > cap) || card.source === "transfer") return { rule: "s2", chosen: candidates, own: null, elle: [], sure: !(openDebt > cap) && !candidates.some(blurred) };
   const own = ownSaleOf(card, items, get);
   if (own) return { rule: "S110-satis", chosen: candidates.includes(own) ? [own] : [], own, elle: [], sure: true };
+  const known = card.debt ? items.find(item => get.debt(item) && get.id(item) === card.debt) : null;
+  if (known) return { rule: "S110-elle", chosen: candidates.includes(known) ? [known] : [], own: null, elle: [known], sure: true };
   const elle = candidates.filter(get.elle);
   const equal = elle.filter(target => get.left(target) === cap);
   if (equal.length === 1) return { rule: "S110-elle", chosen: equal, own: null, elle: equal, sure: !blurred(equal[0]) };

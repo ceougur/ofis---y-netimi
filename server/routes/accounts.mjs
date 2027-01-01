@@ -2473,6 +2473,13 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       }
       if (!dryRun) audit(user, "account.bulk-plan", "bulk", { created: report.created, skipped: report.skipped.length, total: report.total, count: distribution.count, firstDue: distribution.firstDue, field: byField ? field : "", balance: byBalance });
     });
+    if (!dryRun && byBalance) {
+      try {
+        plans().nameCoverDebts();
+      } catch {
+        // Kartlar açıldı; borçları programın sonraki açılışında yazılır.
+      }
+    }
     if (!dryRun) {
       changed(user, {});
       changed(user, { kind: "plans" });

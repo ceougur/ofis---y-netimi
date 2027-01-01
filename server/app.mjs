@@ -711,6 +711,13 @@ function buildApp(overrides, opening) {
       log.error?.("Taksit kartı kilit onarımı çalışmadı", error);
       errorLog.recordJob("Taksit kartı kilit onarımı", error);
     }
+    // 2.5.8: önceki sürümle açılmış Mevcut Borç kartlarının borcu bir kez yazılır (routes/plans.mjs nameCoverDebts). Başarısız olsa da program açılır; seçim tutar eşitliğiyle sürer.
+    try {
+      context.plans.nameCoverDebts();
+    } catch (error) {
+      log.error?.("Taksit kartlarının borcu yazılamadı", error);
+      errorLog.recordJob("Taksit kartlarının borcunun yazılması", error);
+    }
   }
   // 2.5.0 Ç2 (BS-7 tasarım girdisi; lib/ledger-vouchers.mjs repairLegacyReset): fiş defterini bilmeyen eski sürümde yapılan Şirket Verisini Sıfırla'dan artakalan fişler
   // kapı kurulmadan kaldırılır (iz: Mutabakat Günlüğü "repair" + işlem geçmişi). Başarısız olsa da program açılır.
