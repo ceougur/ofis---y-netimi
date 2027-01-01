@@ -1,6 +1,6 @@
 # RAPOR — D3 degersiz (2.5.8): iş 8, ET-65, iş 6, 7-1.11/4–6, ET-20 — TASLAK
 
-SÜREN KOŞU: mutasyon (16), rastgele dizi (3 tohum), komşu testler (297 dosya), kâhin adımları.
+SÜREN KOŞU: komşu testler (297 dosya), kâhin adımları, e2e.
 
 ## 1. SONUÇ
 Beş adım da kodlandı, her biri kendi testiyle. Taban 23d041078.
@@ -33,6 +33,19 @@ server/lib: migrations, obligation-queue (closeWriteOff, debtHomeOf), obligation
 - İş 8: degersiz-kdv-gecmis-257 (yalnız bu kodun satırları), degersiz-kdv-payi-devir-255 ("Kayıtları Kapanmış" 0 → 1.000).
 - Göç numarası 71 → 72: on göç / zincir testi.
 
+## 5. Eski kodda kırmızı / mutasyon / rastgele
+Taban kopyası, beklenen nedenle kırmızı: borc-dokumu 2 ve goc72 1 (sütun yok) · kendi-faturasi 2 / 2 (A 100, B 1.100) · iade 4 / 4 (200, bakiye 4.400) · pay-nedeni 2 / 3 (1.045,45; not boş; üçüncü hücre iki kodda da doğru) · gecmis-257 4 (yeni arşiv hücresi dahil).
+Mutasyon: 16'da 15 yakalandı. Yaşayan (geç borcun sıradaki yeri) ölü koddu, koddan çıkarıldı.
+Rastgele (`test/fixtures/degersiz-rastgele-258.mjs`; silme, geri yükleme, iade, iptal, stoktan iade, çek, karttan, bağlı tahsilat):
+| Tohum (her biri ≥ 975 işlem) | Ölçü | Taban | Yeni |
+|---|---|---|---|
+| 101, 202, 303 (3.054 işlem) | modelden ayrılan müşteri | 51 / 234 | 0 / 234 |
+| 101, 202, 303 | yanlış kabul edilen iade / iptal | 24 / 133 | 0 / 140 (30'u durdu) |
+| 404, 505, 606 (3.032 işlem) | modelden ayrılan | 73 / 226 | 0 / 229 |
+| 404, 505, 606 | yanlış kabul | 17 / 114 | 0 / 119 (21'i durdu) |
+DÜZELEN 124 müşteri + 41 işlem, BOZULAN 0; ikiz farkı (sil = hiç yazılmamış) iki kodda da 0 (52–57 çift). Geri alınan işlem dururken Değersiz yazılan dizilerde (38) fark yalnız tabanda da olanlar.
+Modelin dökümü programın sakladığıdır (dökümün doğruluğu ayrı ölçüldü: is8-rast ve borc-dokumu).
+
 ## 6. DENENEN / DENENMEYEN / BİLİNEN SINIRLAR
 BİLİNEN SINIRLAR:
 - 2.5.8'den önce kutusuz yazılmış satırın faturası bilinmez: iade eskisi gibi alınır, kalanlar eskisi gibi.
@@ -40,6 +53,7 @@ BİLİNEN SINIRLAR:
 - Son devirden ESKİ yılın Değersiz satırında iade eskisi gibi alınır (satır artık silinemez; en erken 2028).
 - Döküm yazıldığı ANIN borcudur: satırdan önce girilmiş bir tahsilat ya da iade sonradan silinirse satır o günkü faturasında durur.
 - 4-p1.1 (S-258-29 = A) ve davalık sınıf S-255-36'ya dokunulmadı.
+DENENEN: iki kişi aynı anda (iade, değersiz) · devir ve ikinci devir · yıl kilidi · sil / geri yükle · tahsilat başka faturaya bağlı · taksitli, Mevcut Borç kartı, Borç Yaz, alışla netleşme · ekran 1366×768 ve 390×844 (görüntülere bakıldı: cari, fatura, iki form, iptal reddi).
 DENENMEYEN: tam npm test, bütün e2e yığını, 100 binlik ölçüm (ana oturum / CI).
 
 ## 7. Yeni bulgular (düzeltilmedi)
