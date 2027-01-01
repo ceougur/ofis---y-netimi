@@ -3,7 +3,8 @@
 Her eski söz dosyada TAM BİR KEZ bulunmalı; bulunmazsa hiçbir şey yazılmaz. Sonra: pdf-uret.mjs, pdf-denetle.mjs, metin-denetle.mjs, test/kilavuz*.
 metin-denetle.mjs'in NOT_LABEL listesine girecek madde başları: Pazarlıkla indirim, Eski sürümden kalan kartlar, Teklif verin, Gönderin, Müşteri kabul edince, Faturaya çevirin, Teklifsiz sipariş, Kalan mal gitmeyecekse, Stokta ne kaldı?
   (01.01.2027 eki) Değersiz yazdıktan sonra iade, iptal ya da silme · Teklif ve sipariş
-BEKLEYEN (pakete bağlı): Silinenler'in "İptal Edildi olarak döner" cümlesi (S-258-31), S-258-108 ve 109'un yanıtı, sol menülü ekran görüntüleri."""
+  (01.01.2027 akşam eki) Hızlı Arama'da kişi, bankayı ve faturayı kullanan uzman rolü, tek faturayı şüpheliye alma, avanslı müşteride Kalanın Tamamını Tahsil Et, silinen faturanın dönüşü
+BEKLEYEN: sol menülü ekran görüntüleri (üst satırda "canlı" yazısı yok); S-258-122'nin yanıtı kılavuzu değiştirmez."""
 import sys
 from pathlib import Path
 
@@ -12,15 +13,19 @@ DEGIS = [
     ('Sürüm 2.5.7 · Yalnızca bilmeniz gerekenler', 'Sürüm 2.5.8 · Yalnızca bilmeniz gerekenler'),
     ('DestekOfis 2.5.7 · Kısa Kullanım Kılavuzu', 'DestekOfis 2.5.8 · Kısa Kullanım Kılavuzu'),
     # 3. Ana Ekran
+    ('(ör. <b>alış f</b> → Alış Faturaları). Kişi ve cari adları tablonun kendi arama kutusunda aranır.</li>', '(ör. <b>alış f</b> → Alış Faturaları). Kişi adının başını yazarsanız (en az iki harf) kayıtlar ve cariler listenin sonunda, <i>Kişi</i> başlığıyla çıkar.</li>'),
     ('yeni cari, fatura, çek / senet, taksit kartı, ürün, banka hesabı, kayıt ya da görev', 'yeni cari, fatura, teklif, çek / senet, taksit kartı, ürün, banka hesabı, kayıt ya da görev'),
     # 6. Uyarılar
     ('<b>Cariyi Aç</b>: kalemin kaynağını açar.</li>', '<b>Cariyi Aç</b>: kalemin kaynağını açar. Kişi tabloda bulunamazsa program o numaradaki kişinin adını gösterip sorar; doğru kişiyse <b>Yine de Aç</b>.</li>'),
     # 5. Kayıt Kartı
     ('<b>WhatsApp</b> kayıttaki numaraya yazar.', '<b>WhatsApp</b> kayıttaki numaraya yazar; yurt dışı numarayı başında + ile, yanına not yazmadan girin (nerede bittiği belli olmazsa düğme çıkmaz).'),
+    # 7. Banka
+    ('<li><b>Kimler kullanır:</b> yönetici ve muhasebe. Başka birine', '<li><b>Kimler kullanır:</b> yönetici ve muhasebe; uzman rolü de (sektörünüze göre avukat, hekim, emlak danışmanı…) hesap ve POS tanımlama ile ayarlar dışında kullanır. Başka birine'),
     # 9. Cari
     ('faturasız indirimde <b>Alacak Yaz</b> → <b>Neden</b>: <i>İndirim / İskonto</i>.', 'taksit kartı varsa karttaki <b>İndirim</b> (10. bölüm); faturasız indirimde taksit kartı yoksa <b>Alacak Yaz</b> → <b>Neden</b>: <i>İndirim / İskonto</i>.'),
     ('formda <b>Normal Cari Hesaba İşle</b>\'yi işaretleyin.</li>', 'formda <b>Normal Cari Hesaba İşle</b>\'yi işaretleyin. Şüpheliye almadan önce aynı gün girdiğiniz tahsilat düşmez; eski bir kayıtta düşmüşse o ödemeyi <b>Düzenle</b> ile açıp kutuyu işaretleyin.</li>'),
-    ('<b>Şüpheliden Çıkar</b> kalan tutarı normal alacağa geri alır.</li>', '<b>Şüpheliden Çıkar</b> kalan tutarı normal alacağa geri alır.</li>\n  <li><b>Değersiz yazdıktan sonra iade, iptal ya da silme:</b> önce cari kartındaki <i>Değersiz Alacak</i> satırını silin, iadeyi girin (ya da borcu silin, düşürün), kalan tutarı yeniden değersiz yazın.</li>'),
+    ('(karşılıksız çek, protestolu senet, dava, icra). Bakiye değişmez;', '(karşılıksız çek, protestolu senet, dava, icra). Tek bir faturayı alacaksanız tutara o faturanın açığını yazın; değersiz yazdığınızda tutar ve KDV o faturadan düşer. Bakiye değişmez;'),
+    ('<b>Şüpheliden Çıkar</b> kalan tutarı normal alacağa geri alır.</li>', '<b>Şüpheliden Çıkar</b> kalan tutarı normal alacağa geri alır.</li>\n  <li><b>Değersiz yazdıktan sonra iade, iptal ya da silme:</b> program durur, stok kartındaki Müşteri İadesi\'nde de. Önce cari kartındaki <i>Değersiz Alacak</i> satırını silin, iadeyi girin (ya da borcu silin, düşürün), kalan tutarı yeniden değersiz yazın.</li>'),
     # 10. Taksitler
     ('Taksitleri sonra <b>Otomatik Dağıt</b> ya da <b>+ Taksit</b> ile de kurabilirsiniz.</li>', 'Taksitleri sonra <b>Otomatik Dağıt</b> ya da <b>+ Taksit</b> ile de kurabilirsiniz. Yeni borçta <b>Borç Tarihi</b> borcun yazılacağı gündür; boş bırakırsanız bugün.</li>'),
     ('  <li><b>Taksit numarası:</b> vade sırasına göredir;', '  <li><b>Pazarlıkla indirim:</b> kartta <b>İndirim</b> → tutarı yazın → <b>Kalan Taksitlere Eşit Böl</b> ya da <b>Son Taksitten Düş</b>. Toplam Tutar değişmez; <b>Kalan</b> ve müşterinin borcu düşer, ayrıca Alacak Yaz girmeyin. Vazgeçerseniz cari kartındaki <i>Taksit indirimi</i> satırını silin; kartı silmek ya da faturayı iptal etmek için de önce bu satırı silin.</li>\n  <li><b>Taksit numarası:</b> vade sırasına göredir;'),
@@ -28,6 +33,8 @@ DEGIS = [
     # 11. Stok
     ('elle ya da Excel\'den yazdığınız fiyat kalır.</li>', 'elle ya da Excel\'den yazdığınız fiyat kalır. Güncellemeden sonra <b>Alış Fiyatı Yanlış Kalmış Ürünler</b> penceresi çıkarsa ürünleri işaretleyip <b>Seçilenleri Düzelt</b>\'e basın; pencereyi kapatırsanız sonraki girişte yine sorulur.</li>'),
     # 13. Fatura
+    ('(alışta <b>Kalanın Tamamını Öde</b>). Ödenmeyen kısım', '(alışta <b>Kalanın Tamamını Öde</b>). Müşterinin avansı ya da alacağı varsa düğme onu düşüp kalanı yazar; düşülen alacağı faturaya saymak için kaydettikten sonra fatura kartında <b>Mahsup Et</b>\'e basın. Ödenmeyen kısım'),
+    ('<li><b>Kimler görür:</b> yönetici ve muhasebe; başka birine <b>Yönetim → Kullanıcılar → Yetkiler → Fatura</b> ile açılır.</li>', '<li><b>Kimler görür:</b> yönetici, muhasebe ve uzman rolü; başka birine <b>Yönetim → Kullanıcılar → Yetkiler → Fatura</b> ile açılır.</li>'),
     ('son hâlini görüp düzeltmenizi yazın.</li>', 'son hâlini görüp düzeltmenizi yazın. Müşterinin adını ya da adresini cari kartında düzelttiyseniz faturayı <b>Düzenle</b> ile yeniden kaydedin; belge yeni bilgiyi alır.</li>'),
     ('<h3>e-Fatura, e-Arşiv ve e-SMM</h3>', '''<h3>Teklif ve Sipariş</h3>
 <p>Sol menüde <b>Teklif</b>: teklifleriniz ve siparişleriniz buradadır; Fatura penceresinin üstündeki <b>Teklifler</b> ve <b>Siparişler</b> de aynı yeri açar. Teklif ve sipariş borç yazmaz, stok düşmez; bunlar fatura kaydedilince olur.</p>
@@ -53,6 +60,7 @@ DEGIS = [
     ('<i>Gider Raporu (Türüne Göre)</i>; gider faturaları ve <b>Gider Ödemesi</b>\'ni gösterir. Faturasız öbür giderler (Kasa çıkışı, banka masrafı, Banka\'daki <i>Diğer Gider</i>, <b>Alacak Yaz</b>) yalnız <i>Gelir Tablosu</i>\'ndadır.</li>', '<i>Gider Raporu (Türüne Göre)</i>; gider faturalarını, <b>Gider Ödemesi</b>\'ni ve faturasız giderleri (Kasa çıkışı, banka masrafı, <i>Diğer Gider</i>, <b>Alacak Yaz</b>) birlikte gösterir.</li>'),
     ('<li><b>Taksitler:</b> <i>Taksit Kartları</i>; gecikenler', '<li><b>Taksitler:</b> <i>Taksit Kartları</i> (iade, alış ya da Alacak Yaz ile kapanan tutar kendi sütununda); gecikenler'),
     # 17. Yönetici İçin
+    (' Silinen fatura ise <i>İptal Edildi</i> olarak döner; gerekiyorsa yeniden girin.</li>', ' Silinen fatura kendi numarası ve tarihiyle geri gelir; birlikte sildiklerinizi <b>Hepsini Geri Yükle</b> ile getirin. Belge ve personel kartı 30 gün saklanır.</li>'),
     ('<b>Yönetim → Silinenler</b>\'dedir; <b>Geri Yükle</b> eski yerine getirir.', '<b>Yönetim → Silinenler</b>\'dedir; numara, ad, tutar ya da tarihle arayın, türe, kişiye ve güne göre süzün. <b>Geri Yükle</b> eski yerine getirir.'),
     ('<li>Bağlantının süresi dolarsa <b>Yeniden Bağla</b>, sonra duraklayan gönderimi <b>Devam Et</b> ile sürdürün.</li>', '<li><b>WhatsApp\'ı Bağla</b> ile kurulan bağlantı kendiliğinden yenilenir; yenilenemezse <b>Yönetim → WhatsApp</b> nedenini yazar. Bağlantının süresi dolarsa <b>Yeniden Bağla</b>, sonra duraklayan gönderimi <b>Devam Et</b> ile sürdürün.</li>\n  <li><i>Gönderim Kapalı</i> yazıyorsa <b>Bozuk Kaydı Kenara Al</b>\'a basın; yarım kalan kişilere yeniden gönderin.</li>'),
     ('  <li><b>Arşiv:</b> devredilen yıl yalnız görüntülenir.', '  <li><b>Teklif ve sipariş:</b> kendi numarasıyla yeni yıla geçer; siparişin kalanı, geçen yıl kesilen faturalar düşülmüş gelir.</li>\n  <li><b>Arşiv:</b> devredilen yıl yalnız görüntülenir.'),
@@ -62,6 +70,7 @@ DEGIS = [
     ('<b>Müşteri Raporları</b>. Yalnız yetkiniz olan bilgiler görünür.</li>', '<b>Müşteri Raporları</b>. Yalnız yetkiniz olan bilgiler görünür. Liste aşağı kaydırdıkça sürer; arama bütün listede yapılır.</li>'),
     ('<b>Son Özeti Göster</b>\'e basın; son bilgiler salt okunur görünür.</li>', '<b>Son Özeti Göster</b>\'e basın; bütün cariler bakiyesiyle, bütün ürünler miktarıyla salt okunur görünür. Hareketler ilk 50 caride ve 30 üründe durur.</li>'),
     # 19. Bir Sorun mu Var?
+    ('\'nde numarasını, adını ya da tutarını arayın; silinmişse kimin, ne zaman sildiği yazar.</td>', '\'nde numarasını, adını, telefonunu ya da tutarını arayın; silinmişse kimin, ne zaman sildiği, silinmemişse nerede durduğu yazar.</td>'),
     ('    <tr><td>Fatura silinmiyor</td>', '    <tr><td>Notun yanında “kime ait olduğu belli değil” yazıyor</td><td>Eski sürümde yazılmış not; aynı numara iki kişide olduğu için ikisinde de görünür. Kimin olduğunu biliyorsanız o kişinin kartına yeniden yazın, eskisini silin.</td></tr>\n    <tr><td>Fatura silinmiyor</td>'),
 ]
 
