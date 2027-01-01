@@ -228,6 +228,17 @@ try {
     ok(/Belgenin numarası kullanılmış sayılır, yeni belgeye verilmez/.test(sil) && !/sayaç geri alınır/.test(sil), `Fatura Sil: ${sil.slice(0, 420)}`);
     await gor("2-sil");
     await o.kapat();
+    // S-258-85/5: alışta numara satıcınındır, aynı numara yeniden girilir.
+    const Y = await o.cari("Numara Tedarikçisi", "supplier");
+    const { id: alisId } = await alis(Y, "ALS-85", "2026-10-12", 50);
+    await belge(alisId);
+    await page.click(`${UST} [data-act="delete"]`);
+    await page.waitForTimeout(500);
+    const alisSil = await o.metin(UST);
+    ok(/Bütün etkileri birlikte geri alınır/.test(alisSil) && !/numarası kullanılmış sayılır/.test(alisSil), `Alış Sil: ${alisSil.slice(0, 420)}`);
+    await o.kapat();
+    await must("alış silindi", api.del(`${W}/invoices/${alisId}?reason=deneme`));
+    await alis(Y, "ALS-85", "2026-10-12", 50);
     await page.evaluate(() => void window.HOF.invoices.open());
     await page.waitForSelector(`${UST} [data-sel-all]`);
     await page.click(`${UST} [data-sel-all]`);

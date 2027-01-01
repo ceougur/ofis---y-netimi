@@ -3577,17 +3577,19 @@
   }
   // v2.0.17 (müşteri): Sil — taslak, kaydedilmiş (etkiler iptaldeki gibi tek işlemde geri alınır) ve iptal edilmiş belge
   // Silinenler'e gider; Yönetim → Silinenler'den geri yüklenirse etkisiz, "İptal Edildi" olarak döner.
-  const deleteIntro = (status, count = 1) =>
+  // Alışta ve müşterinin numarasıyla gelen iadede numara karşı tarafındır: belge silinince aynı numara yeniden girilir (S-258-85).
+  const numberedByUs = doc => isOwn(doc.kind) || Boolean(doc.internalNumber);
+  const deleteIntro = (status, docs) =>
     status === "draft"
-      ? `${count > 1 ? "Taslaklar" : "Taslak"} deftere işlenmemişti; Silinenler'e gider, oradan geri alınabilir.`
+      ? "Taslak deftere işlenmemişti; Silinenler'e gider, oradan geri alınabilir."
       : status === "cancelled"
         ? "Belge zaten iptal edilmişti (etkisiz); listeden kalkar, Silinenler'e gider."
-        : "Bütün etkileri birlikte geri alınır (stok, cari borç/alacak, peşin tahsilat/ödeme ve Kasa, çek/senet, taksit kartı); belge Silinenler'e gider, geri yüklenirse “İptal Edildi” olarak etkisiz döner. Belgenin numarası kullanılmış sayılır, yeni belgeye verilmez; yalnız entegratöre hiç gitmemiş son e-Belge numarası yeniden kullanılır.";
+        : `Bütün etkileri birlikte geri alınır (stok, cari borç/alacak, peşin tahsilat/ödeme ve Kasa, çek/senet, taksit kartı); belge Silinenler'e gider, geri yüklenirse “İptal Edildi” olarak etkisiz döner.${docs.some(numberedByUs) ? " Belgenin numarası kullanılmış sayılır, yeni belgeye verilmez; yalnız entegratöre hiç gitmemiş son e-Belge numarası yeniden kullanılır." : ""}`;
   function deleteForm(doc) {
     HOF.formModal({
       title: `${docTitle(doc)} Silinsin mi?`,
       eyebrow: "SİL",
-      intro: `${deleteIntro(doc.status)} Tutar ${money(doc.tryPayable)}.`,
+      intro: `${deleteIntro(doc.status, [doc])} Tutar ${money(doc.tryPayable)}.`,
       fields: doc.status === "issued" ? [{ name: "reason", label: "Silme Nedeni", maxlength: 300, placeholder: "ör. Yanlış cariye kaydedildi", autofocus: true }, ...(doc.posCash ? [posOutcomeField()] : [])] : [],
       submitLabel: "Sil",
       onSubmit: async data => {
@@ -3639,7 +3641,7 @@
     HOF.formModal({
       title: `${docs.length.toLocaleString("tr-TR")} Belge Silinsin mi?`,
       eyebrow: "TOPLU SİL",
-      intro: `${note ? `${note} ` : ""}${[counts.issued ? `${counts.issued} kaydedilmiş` : "", counts.cancelled ? `${counts.cancelled} iptal edilmiş` : "", counts.draft ? `${counts.draft} taslak` : ""].filter(Boolean).join(", ")} · toplam ${money(Math.abs(total))}. ${deleteIntro("issued")} İade belgeleri önce silinir. İadesi olan, e-Belgesi gönderilmiş, kilitli dönemdeki ya da taksitinden tahsilat alınmış belge silinmez; nedeni belge belge bildirilir.`,
+      intro: `${note ? `${note} ` : ""}${[counts.issued ? `${counts.issued} kaydedilmiş` : "", counts.cancelled ? `${counts.cancelled} iptal edilmiş` : "", counts.draft ? `${counts.draft} taslak` : ""].filter(Boolean).join(", ")} · toplam ${money(Math.abs(total))}. ${deleteIntro("issued", docs)} İade belgeleri önce silinir. İadesi olan, e-Belgesi gönderilmiş, kilitli dönemdeki ya da taksitinden tahsilat alınmış belge silinmez; nedeni belge belge bildirilir.`,
       fields: counts.issued ? [{ name: "reason", label: "Silme Nedeni", maxlength: 300, placeholder: "ör. Deneme kayıtları", autofocus: true }, ...(posCount ? [posOutcomeField(posCount)] : [])] : [],
       extraHtml: `${bulkListHtml(docs, doc => ({ no: doc.displayNo || doc.number || docTitle(doc), name: doc.accountName || "", amount: money(doc.tryPayable) }))}${bulkCountHtml(docs)}`,
       submitLabel: `Seçilenleri Sil (${docs.length})`,
