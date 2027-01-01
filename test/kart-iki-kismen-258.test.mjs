@@ -67,7 +67,9 @@ const H = {
   // Silinen borcun kartı, önce açılmış kartın bölünmemiş 300'ünü kendi borcu sayıp ayakta kalmaz; kalan kartların taksitleri kesilmez.
   "üç kart kısmen, ortadaki borç silinir": { mayis: 900, adim: UC([["01.02", 300]], borcSil("10.11", 1)), bekle: [300, 600, 1200, [600, 0, 600, [300]], [null, null, 0, null], [600, 0, 600, [300]]] },
   "üç kart kısmen, ortadaki borç silinir, geri yüklenir": { mayis: 1200, adim: UC([["01.02", 300]], borcSil("10.11", 1), borcGeri("11.11", 1)), bekle: [600, 900, 1800, [600, 0, 600, [300]], [600, 0, 600, [300]], [600, 0, 600, [300]]] },
-  "üçüncü kart TAM, stoktan iade 200, sonra onun borcu silinir": { mayis: 700, adim: UC([["20.11", 600]], stokIade("10.11", 200), borcSil("11.11", 2)), bekle: [400, 400, 1000, [600, 0, 400, [100]], [600, 0, 600, [300]], [null, null, 0, null]] },
+  // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.8 S-258-77 = A): iade, silinen borç hiç yazılmamış gibi yeniden paylaştırılır; bir alttaki hücreyle aynı (önceden iade birinci kartın yalnız Kalan'ından düşüyordu).
+  "üçüncü kart TAM, stoktan iade 200, sonra onun borcu silinir": { mayis: 700, adim: UC([["20.11", 600]], stokIade("10.11", 200), borcSil("11.11", 2)), bekle: [400, 400, 1000, [600, 0, 600, [300]], [400, 0, 400, [100]], [null, null, 0, null]] },
+  "iki kart kısmen, stoktan iade 200": { mayis: 700, adim: AB([stokIade("10.11", 200)]), bekle: [400, 400, 1000, [600, 0, 600, [300]], [400, 0, 400, [100]]] },
   "paylar farklı (200 / 450), 800": { mayis: 250, adim: [...ayir([["01.12", 200]], [["01.01", 450]]), tahsilat("10.11", 800)], bekle: [0, 0, 400, [600, 350, 250, [0]], [600, 450, 150, [0]]] },
   // Birinci kartın bölünmemiş 300'ü, 300'lük ikinci kartla aynı tutardadır: ikinci kart onu değil kendi borcunu taşır (kuyruk; faturalı olanda kapama defteri).
   "ikinci kart birincinin bölünmemiş kısmı kadar (300), 500": { mayis: 400, adim: [borc("01.11", 600, "01.05"), elleKart("02.11", 600, [["01.12", 300]]), borc("03.11", 500, "01.06"), elleKart("04.11", 300, [["01.01", 300]]), tahsilat("10.11", 500)], bekle: [100, 100, 600, [600, 300, 300, [0]], [300, 200, 100, [100]]] },
