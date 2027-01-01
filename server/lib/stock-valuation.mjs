@@ -296,5 +296,8 @@ export function createStockValuation({ items = [], moves = [], frozen = null } =
     return days.get(day);
   }
 
-  return { at, yearEnd: (year, options = {}) => at(yearEndDay(year), options), firstYear: Number.isFinite(firstYear) ? firstYear : null };
+  /** Ürünün t'nin yılında t gününe kadar hareketi var mı (yıl sonu devrinin stok açılışı hareket sayılmaz). */
+  const movedInYear = (itemId, day) => (byItem.get(itemId)?.get(yearOf(day)) || []).some(move => move.date <= day && !move.devir);
+
+  return { at, movedInYear, yearEnd: (year, options = {}) => at(yearEndDay(year), options), firstYear: Number.isFinite(firstYear) ? firstYear : null };
 }

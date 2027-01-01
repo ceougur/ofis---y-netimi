@@ -275,7 +275,7 @@ describe("2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yü
     assert.deepEqual(await bag("127", row => row[4] === "Carisiz Kart"), { tur: "taksit", id: carisiz.id });
     assert.deepEqual(await bag("120", row => row[2].includes("Kaynak Borcu"), api, { account: side.ids.deniz }), { tur: "cari", id: side.ids.deniz });
     assert.deepEqual(await bag("101", row => row[0] === "21.11.2026"), { tur: "cek", id: cek.id });
-    assert.deepEqual(await bag("101", row => row[0] === "08.11.2026"), { tur: "cari", id: side.ids.deniz }, "çekin alış satırı carinin satırıdır");
+    assert.deepEqual(await bag("101", row => row[0] === "08.11.2026"), { tur: "cek", id: cek.id }, "çekin alış satırı da evrakı açar (S-258-38 = A)");
     const olay = side.store.get("SELECT id FROM fin_events WHERE type = 'interest_out'").id;
     assert.deepEqual(await bag("780", row => row[0] === "15.05.2026"), { tur: "banka", id: olay });
     assert.deepEqual(await bag("770", row => row[2] === "Maaş"), { tur: "kasa", gun: "2026-04-30" });

@@ -39,8 +39,9 @@ function cariAdlari(store, satirlar) {
 
 /**
  * "Kayda Git" kaynakları: madde önekinden hedef türe, ekranın görme yetkisi ve kimliği bulan sorgu (id → hedef). Burada olmayan önek (fiş, KDV mahsubu, şüpheli alacak …) ve
- * bulunamayan / silinmiş kaynak düğmesizdir. Çekin alış / veriş satırı carinin satırıdır ("account:") → cariyi açar; tahsil / ciro / iade "cheque:" → evrakı açar.
+ * bulunamayan / silinmiş kaynak düğmesizdir. Çekin alış / veriş satırı carinin satırıdır ("account:") → evrakı açar (EVRAK); evrakı göremeyen kişide ya da evrak silinmişse cariyi.
  */
+const EVRAK = { tur: "cek", yetki: "cheques.view", tablolar: ["account_entries", "cheques"], sql: "SELECT e.id, e.source_id AS hedef FROM account_entries e JOIN cheques c ON c.id = e.source_id AND c.deleted_at IS NULL WHERE e.source = 'cheque' AND e.id" };
 const FATURA = { tur: "fatura", yetki: "invoices.view", tablolar: ["invoices"], sql: "SELECT id, id AS hedef FROM invoices WHERE id" };
 const KART = { tur: "taksit", yetki: "plans.view", tablolar: ["plans"], sql: "SELECT id, id AS hedef FROM plans WHERE deleted_at IS NULL AND id" };
 const TAHSIL = { tur: "cek", yetki: "cheques.view", tablolar: ["cheque_collections", "cheques"], sql: "SELECT t.id, t.cheque_id AS hedef FROM cheque_collections t JOIN cheques c ON c.id = t.cheque_id AND c.deleted_at IS NULL WHERE t.id" };
@@ -73,6 +74,8 @@ function kaynakBaglari(store, satirlar, gorur) {
   });
   const istenen = new Map();
   for (const kayit of kayitlar) if (kayit?.kaynak.sql) istenen.set(kayit.kaynak, (istenen.get(kayit.kaynak) || new Set()).add(kayit.id));
+  const cariler = istenen.get(KAYNAKLAR.get("account"));
+  if (cariler && gorur(EVRAK.yetki)) istenen.set(EVRAK, cariler);
   const tablolar = new Set(istenen.size ? store.all("SELECT name FROM sqlite_master WHERE type = 'table'").map(row => row.name) : []);
   const hedefler = new Map();
   for (const [kaynak, idler] of istenen) {
@@ -83,6 +86,8 @@ function kaynakBaglari(store, satirlar, gorur) {
   return kayitlar.map(kayit => {
     if (!kayit) return null;
     if (!kayit.kaynak.sql) return { tur: kayit.kaynak.tur, gun: kayit.gun };
+    const evrak = kayit.kaynak.tur === "cari" ? hedefler.get(EVRAK)?.get(kayit.id) : "";
+    if (evrak) return { tur: EVRAK.tur, id: evrak };
     const id = hedefler.get(kayit.kaynak).get(kayit.id);
     return id ? { tur: kayit.kaynak.tur, id } : null;
   });
@@ -127,6 +132,7 @@ export function defterReports(ctx) {
           types: ["", "", "", "", "", "money", "money", "money", ""],
           rows,
           rowMarks: rows.map((_, index) => (index ? "" : "ara")),
+          pdfCellLines: 6, // Yevmiye Defteri'ndeki gibi: dar Hesap sütununda "191 (KDV İndirim Dönemi: Temmuz 2026)" beş satır; dörtte kesilince yılı okunmuyordu
           // Alt satırlar bütün satırlardan (ekran 200, PDF 20.000 satır gösterse de).
           footers: [
             ["Dönem Toplamı", "", "", "", "", tutar(donem.borcMinor), tutar(donem.alacakMinor), "", ""],

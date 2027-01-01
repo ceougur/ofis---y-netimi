@@ -1501,7 +1501,7 @@
         : "";
       root.innerHTML = writable.length
         ? `<form class="hof-form" novalidate>${pickTable}${blockedTable}<p class="hof-form-error" role="alert"></p><div class="hof-actions"><button type="button" class="hof-button hof-button-ghost" data-expense-close>Vazgeç</button><button type="submit" class="hof-button">Karşılığını Yaz</button></div></form>`
-        : `${blockedTable}${closeRow}`;
+        : `${keep.size ? "" : '<p class="hof-modal-text" data-expense-none>Karşılığı buradan yazılabilecek ödeme yok; her ödemenin nedeni aşağıda.</p>'}${blockedTable}${closeRow}`;
       if (writable.length) sync();
     };
     // Kaydedilemeyen denemeden sonra: chosen (seçilenler) verilir, liste yenilenir, kutular ve türler durur, cümle pencerede kalır. saved: yanıtı gelmeyen önceki deneme aslında kaydedilmiş.
