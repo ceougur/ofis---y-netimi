@@ -1,0 +1,306 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k55-02-c5c-s-258-59-ertesi-gun-okunusu-21-01",
+ "bugun": "2027-01-21",
+ "aciklama": "2.5.8 bakım 55 (KARARLAR §67 Y55-4): k55-01'in carileri ertesi gün okunur; sayılar aynı kalır. TB: ertesi günden başlayarak bağlı 100 Değersiz sınırından düşer (300). TE, TB, TJ gecikmiş S138 = C (yazılmaz). TJ: ertesi gün faturaya 50 (faturanın 400'ü şüpheli → 350). Beklenenler ELLE.",
+ "dayanak": "KARARLAR §67 Y55-1, Y55-4; S-258-59 = A, S264 = A",
+ "adimlar": [
+  {
+   "id": "c-TA",
+   "islem": "cari_ac",
+   "ad": "TA",
+   "isim": "Kb55 TA",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-TC",
+   "islem": "cari_ac",
+   "ad": "TC",
+   "isim": "Kb55 TC",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-TD",
+   "islem": "cari_ac",
+   "ad": "TD",
+   "isim": "Kb55 TD",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-TE",
+   "islem": "cari_ac",
+   "ad": "TE",
+   "isim": "Kb55 TE",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-TB",
+   "islem": "cari_ac",
+   "ad": "TB",
+   "isim": "Kb55 TB",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-TJ",
+   "islem": "cari_ac",
+   "ad": "TJ",
+   "isim": "Kb55 TJ",
+   "tarih": "2026-01-02"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FTA",
+   "tutar": "500",
+   "cari": "TA",
+   "tarih": "2026-12-01",
+   "id": "ta1"
+  },
+  {
+   "islem": "borc",
+   "cari": "TC",
+   "tutar": "300",
+   "tarih": "2026-12-01",
+   "id": "tc1"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F1TD",
+   "tutar": "300",
+   "cari": "TD",
+   "tarih": "2026-12-01",
+   "id": "td1"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FTE",
+   "tutar": "1000",
+   "cari": "TE",
+   "tarih": "2026-12-01",
+   "id": "te1"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FTB",
+   "tutar": "500",
+   "cari": "TB",
+   "tarih": "2026-12-01",
+   "id": "tb1"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FTJ",
+   "tutar": "500",
+   "cari": "TJ",
+   "tarih": "2026-12-01",
+   "id": "tj1"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2TD",
+   "tutar": "500",
+   "cari": "TD",
+   "tarih": "2026-12-02",
+   "id": "td2"
+  },
+  {
+   "islem": "supheli_al",
+   "ad": "S1TC",
+   "cari": "TC",
+   "tutar": "300",
+   "tarih": "2026-12-15",
+   "id": "tc2"
+  },
+  {
+   "islem": "borc",
+   "cari": "TC",
+   "tutar": "500",
+   "tarih": "2027-01-05",
+   "id": "tc3"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "TC",
+   "tutar": "400",
+   "tarih": "2027-01-19",
+   "id": "tc4"
+  },
+  {
+   "islem": "supheli_al",
+   "ad": "S2TC",
+   "cari": "TC",
+   "tutar": "400",
+   "tarih": "2027-01-19",
+   "id": "tc5"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "TA",
+   "tutar": "100",
+   "tarih": "2027-01-20",
+   "fatura": "FTA",
+   "id": "ta2"
+  },
+  {
+   "islem": "supheli_al",
+   "ad": "STA",
+   "cari": "TA",
+   "tutar": "400",
+   "tarih": "2027-01-20",
+   "id": "ta3"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "TD",
+   "tutar": "100",
+   "tarih": "2027-01-20",
+   "fatura": "F2TD",
+   "id": "td3"
+  },
+  {
+   "islem": "supheli_al",
+   "ad": "STD",
+   "cari": "TD",
+   "tutar": "700",
+   "tarih": "2027-01-20",
+   "id": "td4"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "TD",
+   "tutar": "80",
+   "tarih": "2027-01-20",
+   "id": "td5"
+  },
+  {
+   "islem": "supheli_al",
+   "ad": "S1TE",
+   "cari": "TE",
+   "tutar": "200",
+   "tarih": "2027-01-20",
+   "id": "te2"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "TE",
+   "tutar": "100",
+   "tarih": "2027-01-20",
+   "fatura": "FTE",
+   "id": "te3"
+  },
+  {
+   "islem": "supheli_al",
+   "ad": "S2TE",
+   "cari": "TE",
+   "tutar": "800",
+   "tarih": "2027-01-20",
+   "id": "te4"
+  },
+  {
+   "islem": "supheli_al",
+   "ad": "STB",
+   "cari": "TB",
+   "tutar": "400",
+   "tarih": "2027-01-20",
+   "id": "tb2"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "TB",
+   "tutar": "100",
+   "tarih": "2027-01-20",
+   "fatura": "FTB",
+   "id": "tb3"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "TJ",
+   "tutar": "100",
+   "tarih": "2027-01-20",
+   "fatura": "FTJ",
+   "id": "tj2"
+  },
+  {
+   "islem": "supheli_al",
+   "ad": "STJ",
+   "cari": "TJ",
+   "tutar": "400",
+   "tarih": "2027-01-20",
+   "id": "tj3"
+  },
+  {
+   "islem": "degersiz",
+   "supheli": "STB",
+   "tutar": "300,01",
+   "tarih": "2027-01-21",
+   "id": "tb4"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "TJ",
+   "tutar": "50",
+   "tarih": "2027-01-21",
+   "fatura": "FTJ",
+   "id": "tj4"
+  },
+  {
+   "islem": "degersiz",
+   "supheli": "STA",
+   "tutar": "400,01",
+   "tarih": "2027-01-21",
+   "id": "ta4"
+  },
+  {
+   "islem": "degersiz",
+   "supheli": "S2TC",
+   "tutar": "400,01",
+   "tarih": "2027-01-21",
+   "id": "tc6"
+  },
+  {
+   "islem": "degersiz",
+   "supheli": "S2TE",
+   "tutar": "800,01",
+   "tarih": "2027-01-21",
+   "id": "te5"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:tb4:durum": "ret",
+  "adim:ta4:durum": "ret",
+  "adim:tc6:durum": "ret",
+  "adim:te5:durum": "ret",
+  "k1:cari:TA:bakiye": 40000,
+  "k1:cari:TA:gecikmis": 0,
+  "k1:cari:TB:bakiye": 40000,
+  "k1:cari:TC:bakiye": 40000,
+  "k1:cari:TC:gecikmis": 0,
+  "k1:cari:TD:bakiye": 62000,
+  "k1:cari:TD:gecikmis": 0,
+  "k1:cari:TE:bakiye": 90000,
+  "k1:cari:TJ:bakiye": 35000
+ },
+ "elleYok": [
+  "k1:cari:TB:gecikmis",
+  "k1:cari:TE:gecikmis",
+  "k1:cari:TJ:gecikmis"
+ ],
+ "elleBelirsiz": [
+  [
+   "cari TB",
+   "S138"
+  ],
+  [
+   "cari TE",
+   "S138"
+  ],
+  [
+   "cari TJ",
+   "S138"
+  ]
+ ]
+}

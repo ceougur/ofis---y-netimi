@@ -22,6 +22,12 @@ export function bagla(deps) {
   el("offline-open")?.addEventListener("click", openFromLogin);
 }
 export const aktif = () => Boolean(offline.veri);
+/** Son özet şirketin bütün carilerini ve ürünlerini taşıyor mu. Eski sürümün özetinde, kırpılmış özette ve yetkisi olmayan bölümde hayır. */
+export function tamListe(company) {
+  const c = offline.veri?.sirketler?.[company];
+  const tam = (yol, anahtar) => Array.isArray(c?.[yol]?.[anahtar]) && c[yol][anahtar].length === c[yol].total;
+  return !offline.veri?.kirpildi && tam("/accounts", "accounts") && tam("/stock", "items");
+}
 
 // ---------- Eşleme ----------
 export async function sifreAnahtari() {
@@ -153,7 +159,10 @@ export async function tryOffline(path, body) {
     return NO_OFFLINE;
   }
   if (!veri) return NO_OFFLINE;
+  const { company } = d.state;
   enter(veri);
+  // 2.5.8 (S-258-67, bulgu 23): açık şirket özette yoksa özetteki şirkete geçilir; yarıda kalan istek eski şirketindir, sayfa yeni şirketle baştan açılır.
+  if (d.state.company !== company) d.setPage(d.state.page);
   return data(path);
 }
 // app.js api() yerine: özetten M1 uçlarının yanıtı (liste araması / sayfalama özetin içinde). Yazma ve rapor yok.
@@ -178,7 +187,8 @@ function data(full) {
     const all = (Array.isArray(all0[key]) ? all0[key] : []).filter(o => !q || ["name", "refNo", "code", "category"].some(n => String(o?.[n] ?? "").toLocaleLowerCase("tr-TR").includes(q)));
     const offset = Math.max(0, Number(u.searchParams.get("offset")) || 0);
     const limit = Math.max(1, Number(u.searchParams.get("limit")) || 50);
-    return { ...all0, [key]: all.slice(offset, offset + limit), total: q ? all.length : all0.total ?? all.length };
+    // hasMore özetteki satırlara göre: özetin kendi hasMore'u ofisteki listenin özete girmeyen kalanını söyler.
+    return { ...all0, [key]: all.slice(offset, offset + limit), total: q ? all.length : all0.total ?? all.length, offset, limit, hasMore: offset + limit < all.length };
   }
   if (/^\/(accounts|stock)\/[^/]+$/.test(p)) {
     const x = c[decodeURIComponent(p)];

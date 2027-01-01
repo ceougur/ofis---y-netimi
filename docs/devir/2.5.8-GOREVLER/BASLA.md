@@ -7,17 +7,17 @@ Kullanıcı (30.12.2026, AYNEN): "Ben başla dediğimde ilk kod dalgası ile ba�
 - Yanıtlar iş listesine AYNEN, ilgili D1'in "YANITLAR" bölümüne kısa ve numarasıyla yazılmış, commit + gönderilmiş. Yanıtı olmayan soru "yanıt yok, dokunulmaz" diye yazılır.
 - TABAN = bu son commit (`git branch -r --contains <sha>` ile uzakta olduğu görülür). Ürün kodu v2.5.7 ile aynıdır: `git diff --stat v2.5.7 <sha> -- client server bulut tools package.json` boş çıkar.
 
-## 2. İlk dalga: altı ajan, aynı iletide
+## 2. İlk dalga: burada dört ajan (whatsapp, devir, devir-sayi, kart), aynı iletide; MOBİL ve STOK-BANKA öbür oturumda (OBUR-OTURUM.md, 31.12.2026 09.21)
 Agent aracı · tür `destek-ajan` · efor `high` · `isolation: worktree` · arka planda.
 
 | Ad | Görev metni | Şart |
 |---|---|---|
 | whatsapp | D1-whatsapp.md | yok (20, ET-39, ET-51 yanıtlıysa) |
-| mobil | D1-mobil.md | yok (18/3, 18/2 yanıtlıysa) |
+| mobil — ÖBÜR OTURUMDA | D1-mobil.md | burada başlatılmaz |
 | devir | D1-devir.md | yok (ET-58, ET-27, ET-47, ET-57 yanıtlıysa) |
 | devir-sayi | D1-devir-sayi.md | S-258-11 ya da S-258-13 onaylı; ikisi de değilse başlatılmaz |
 | kart | D1-kart.md, yalnız PARÇA A | yok (ET-60, 1-İ, 1-K yanıtlıysa) |
-| stok-banka | D1-stok-banka.md | yok (ET-64, 3-p2.6, 3-p2.10 yanıtlıysa) |
+| stok-banka — ÖBÜR OTURUMDA | D1-stok-banka.md | burada başlatılmaz |
 
 Ajanın metni (aynen; `<…>` doldurulur):
 

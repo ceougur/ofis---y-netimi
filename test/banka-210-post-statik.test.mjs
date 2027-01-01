@@ -8,7 +8,8 @@
 // önce bank.assertNonMoney çağırır), "ham" (göç, şirket sıfırlaması: store.raw kapsamı), "ayri-baglanti" (canlı uygulamanın
 // dışında, ayrı veri tabanı bağlantısıyla çalışan yedek geri yükleme), "cekirdek" (bank.post'un kendisi: işlem başlığını açar ve
 // kopyasını yeniler), "bag" (yalnız para alanı olmayan kolona UPDATE: açıklama, taksit bağı, etki kaydı — çalışma anında da K6 (c)
-// dışıdır; test SET kolonlarını denetler), "tablo-disi" (dinamik tablo adı yalnız para tablosu olmayan tablolar).
+// dışıdır; test SET kolonlarını denetler), "isaret" (2.5.8: yalnız bank.post işlemlerinden çağrılan işlev para satırının "Normal Cari Hesaba İşle" işaretini yazar: doubtful_skip + damga; kolon
+// FREE_COLUMNS'ta DEĞİLDİR, bank.post dışında yazım çalışma anında reddedilir), "tablo-disi" (dinamik tablo adı yalnız para tablosu olmayan tablolar).
 //
 // NASIL BOZARIM: yeni bir dosyada/işlevde para tablosuna ham INSERT/UPDATE/DELETE (ya da tablo adı ${…} ile dinamik) → test
 // kırılır; listedeki bir yazım yeri koddan kalkarsa liste eskir → test kırılır (liste kod incelemesi ister); "para-disi" türündeki
@@ -75,7 +76,7 @@ describe("K6 statik: para tablosuna yazan her yer bank.post içinde ya da izinli
   });
 
   it("izinli liste geçerli: her girdinin dosyası, işlevi, türü ve gerekçesi var", () => {
-    const kinds = new Set(["cekirdek", "yardimci", "para-disi", "bag", "ham", "ayri-baglanti", "tablo-disi"]);
+    const kinds = new Set(["cekirdek", "yardimci", "para-disi", "bag", "isaret", "ham", "ayri-baglanti", "tablo-disi"]);
     assert.ok(ALLOW.length > 0);
     for (const entry of ALLOW) {
       assert.ok(entry.file && entry.function, JSON.stringify(entry));
@@ -105,7 +106,7 @@ describe("K6 statik: para tablosuna yazan her yer bank.post içinde ya da izinli
   });
 
   it("'para-disi' yazıcılar yazdıkları satırı assertWrittenNonMoney ile denetletir, 'yardimci' yazıcılar olayı eventFor ile yazar; 'bag' yalnız para alanı olmayan kolona", () => {
-    for (const entry of ALLOW.filter(item => ["para-disi", "yardimci", "bag"].includes(item.tur))) {
+    for (const entry of ALLOW.filter(item => ["para-disi", "yardimci", "bag", "isaret"].includes(item.tur))) {
       const sites = sitesOf(entry);
       assert.ok(sites.length, `${entry.file} ${entry.function}: yazım yeri bulunamadı`);
       const writes = sites.some(site => site.verb !== "DELETE");
@@ -113,6 +114,10 @@ describe("K6 statik: para tablosuna yazan her yer bank.post içinde ya da izinli
       // Gözden geçirme D10 (bilerek güncellendi): para dışı yazıcı yazdığı satırı yazımdan SONRA okuyup denetletir (assertWrittenNonMoney).
       if (entry.tur === "para-disi" && writes) assert.match(body, /assertWrittenNonMoney\s*\(/, `${entry.file} ${entry.function}: assertWrittenNonMoney yok`);
       if (entry.tur === "yardimci" && writes) assert.match(body, /eventFor\s*\(/, `${entry.file} ${entry.function}: olay yazımı (bank.eventFor) yok`);
+      if (entry.tur === "isaret") {
+        assert.equal(FREE_COLUMNS.account_entries.has("doubtful_skip"), false, "işaret serbest kolon olursa bank.post dışında da yazılabilir");
+        for (const site of sites) assert.deepEqual([site.verb, site.table, ...site.set], ["UPDATE", "account_entries", "doubtful_skip", "updated_by", "updated_at"], `${entry.file}:${site.line} ${entry.function}: yalnız işaret ve damga`);
+      }
       if (entry.tur === "bag") {
         for (const site of sites) {
           assert.equal(site.verb, "UPDATE", `${entry.file} ${entry.function}: yalnız UPDATE`);

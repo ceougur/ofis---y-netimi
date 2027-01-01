@@ -1,0 +1,13 @@
+{"ad": "e34-karsiligi-kalmayan-satir",
+ "aciklama": "Silinmiş faturanın siparişte karşılığı kalmayan satırları bağsız döner, fazla sorusuna girmez, sonradan yeniden bağlanmaz",
+ "kural": ["N5", "N8"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S1", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "60", "birimFiyat": "120"}, {"satir": "2", "urun": "B", "miktar": "40", "birimFiyat": "120"}, {"satir": "3", "urun": "C", "miktar": "10", "birimFiyat": "120"}]},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "60"}, {"satir": "2", "miktar": "40"}, {"satir": "3", "miktar": "10"}], "toplam": "13200.00", "bekle": {"siparis": {"S1": {"durum": "Tamamlandı"}}, "cari": {"M1": "13200"}}},
+  {"olay": "fatura_sil", "bugun": "2026-10-03", "fatura": "F1", "bekle": {"siparis": {"S1": {"durum": "Açık"}}, "cari": {"M1": "0"}}},
+  {"olay": "siparis_duzenle", "bugun": "2026-10-04", "siparis": "S1", "satirlar": [{"satir": "1", "urun": "D", "miktar": "5", "birimFiyat": "120"}, {"satir": "3", "urun": "C", "miktar": "10", "birimFiyat": "120"}], "bekle": {"siparis": {"S1": {"durum": "Açık", "1": ["5", "0", "0", "5"], "3": ["10", "0", "0", "10"]}}}},
+  {"olay": "fatura_geri_yukle", "bugun": "2026-10-05", "fatura": "F1", "bekle": {"siparis": {"S1": {"durum": "Kısmen Faturalandı", "1": ["5", "0", "0", "5"], "3": ["10", "10", "0", "0"]}}, "sipariste": {"D": "5", "C": "0"}, "cari": {"M1": "13200"}}},
+  {"olay": "siparis_duzenle", "bugun": "2026-10-06", "siparis": "S1", "satirlar": [{"satir": "1", "urun": "A", "miktar": "5", "birimFiyat": "120"}, {"satir": "3", "urun": "C", "miktar": "10", "birimFiyat": "120"}], "bekle": {"siparis": {"S1": {"durum": "Kısmen Faturalandı", "1": ["5", "0", "0", "5"]}}, "sipariste": {"A": "5"}}},
+  {"olay": "siparis_duzenle", "bugun": "2026-10-06", "siparis": "S1", "satirlar": [{"satir": "1", "urun": "A", "miktar": "5", "birimFiyat": "120"}], "bekle": {"sonuc": "red", "neden": "faturali_satir_silinemez"}}
+ ]}

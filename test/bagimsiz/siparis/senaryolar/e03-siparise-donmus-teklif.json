@@ -1,0 +1,17 @@
+{"ad": "e03-siparise-donmus-teklif",
+ "aciklama": "Siparişe dönmüş teklif kilitlidir; sipariş silinince yeniden kabul, yeni numara; teklifin yaşayan siparişi varken eskisi geri yüklenmez",
+ "kural": ["K2.3", "K4.6", "K5.2"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "teklif_yaz", "bugun": "2026-10-01", "ad": "T1", "cari": "M1", "tarih": "2026-10-01", "gecerlilik": null, "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}]},
+  {"olay": "teklif_kabul", "bugun": "2026-10-02", "teklif": "T1", "siparis": "S1", "tarih": "2026-10-02", "bekle": {"no": {"T1": "2026/1", "S1": "2026/1"}}},
+  {"olay": "teklif_kabul", "bugun": "2026-10-02", "teklif": "T1", "siparis": "S2", "tarih": "2026-10-02", "bekle": {"sonuc": "red", "neden": "siparise_donmus"}},
+  {"olay": "teklif_duzenle", "bugun": "2026-10-02", "teklif": "T1", "satirlar": [{"satir": "1", "urun": "A", "miktar": "90", "birimFiyat": "120"}], "bekle": {"sonuc": "red", "neden": "siparise_donmus"}},
+  {"olay": "teklif_sil", "bugun": "2026-10-02", "teklif": "T1", "bekle": {"sonuc": "red", "neden": "siparise_donmus"}},
+  {"olay": "teklif_reddet", "bugun": "2026-10-02", "teklif": "T1", "bekle": {"sonuc": "red", "neden": "siparise_donmus", "teklif": {"T1": "Kabul Edildi"}}},
+  {"olay": "siparis_sil", "bugun": "2026-10-03", "siparis": "S1", "bekle": {"teklif": {"T1": "Kabul Edildi, Siparişi Yok"}, "siparis": {"S1": {"durum": "Silindi"}}, "sipariste": {"A": "0"}}},
+  {"olay": "teklif_kabul", "bugun": "2026-10-04", "teklif": "T1", "siparis": "S2", "tarih": "2026-10-04", "bekle": {"teklif": {"T1": "Kabul Edildi"}, "no": {"S2": "2026/2"}, "sipariste": {"A": "100"}}},
+  {"olay": "siparis_geri_yukle", "bugun": "2026-10-04", "siparis": "S1", "bekle": {"sonuc": "red", "neden": "baska_siparis_yasiyor"}},
+  {"olay": "siparis_sil", "bugun": "2026-10-05", "siparis": "S2"},
+  {"olay": "siparis_geri_yukle", "bugun": "2026-10-05", "siparis": "S1", "bekle": {"teklif": {"T1": "Kabul Edildi"}, "no": {"S1": "2026/1"}, "siparis": {"S1": {"durum": "Açık"}}, "sipariste": {"A": "100"}}}
+ ]}

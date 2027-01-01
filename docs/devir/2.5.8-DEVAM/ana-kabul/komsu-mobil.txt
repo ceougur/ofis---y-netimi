@@ -1,0 +1,11 @@
+# mobil: görev metni ve planında adı geçen testler + kaynak tarayıcılar (ders 58)
+test/ci-kapi-listesi.test.mjs
+test/kanit-araci.test.mjs
+test/lisans-servisi-izolasyonu.test.mjs
+test/mobil-247.test.mjs
+test/mobil-karekod-248.test.mjs
+test/mobil-ozet-247.test.mjs
+test/mobil-ozet-olcek-247.test.mjs
+test/mobil-yazma-247.test.mjs
+test/platform-tasinabilirlik.test.mjs
+test/yazim-duzeni.test.mjs
