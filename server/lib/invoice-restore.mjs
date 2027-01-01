@@ -156,7 +156,7 @@ export function createInvoiceRestore({ store, bank, audit }) {
     }
     for (const item of effects.traces) {
       if (stateOf(item.type, item.id, lastTrace()) !== item.after) throw wasChanged("Belge silindikten sonra carinin stok iadesi ya da taksit indirimi değişti.");
-      audit(user, item.type, item.id, item.before ? parseJson(item.before, {}) : item.type === CUTS ? { accountId: effects.invoice.account_id || "", cuts: {}, items: {}, undone: true } : { ...parseJson(item.after, {}), items: {} });
+      audit(user, item.type === CUTS ? "stock.return.cuts" : "account.discount.spread", item.id, item.before ? parseJson(item.before, {}) : item.type === CUTS ? { accountId: effects.invoice.account_id || "", cuts: {}, items: {}, undone: true } : { ...parseJson(item.after, {}), items: {} });
     }
     for (const item of effects.carried || []) {
       const live = store.get("SELECT payload_json AS json FROM trash WHERE id = ? AND restored_at IS NULL", item.id);
@@ -179,12 +179,12 @@ export function createInvoiceRestore({ store, bank, audit }) {
       if (!next.gone && next.status === "active" && (grow > 0.005 || was.status !== next.status)) cards.push(id);
       const freed = roundMoney(effects.freed?.[id] || 0);
       if (!(Math.abs(grow) > 0.005) && !freed) continue;
-      const trace = [freed < 0 || (!freed && grow < 0) ? "plan.trimmed" : "plan.grown", id, { from: was.total, to: next.total, reason: note, ...(freed ? { freed: Math.abs(freed) } : {}) }];
-      audit(user, ...trace);
-      if (freed) traces.push({ seq: lastTrace(), trace });
+      const write = () => audit(user, freed < 0 || (!freed && grow < 0) ? "plan.trimmed" : "plan.grown", id, { from: was.total, to: next.total, reason: note, ...(freed ? { freed: Math.abs(freed) } : {}) });
+      write();
+      if (freed) traces.push({ seq: lastTrace(), id, write });
     }
     // Kartın ödenmiş kısmından kesilen pay izden okunur (plans.mjs trimFreedOf); sonraki iadelerin yeniden kesimi bu izleri sonucuyla değiştirir, pay yeniden yazılır.
-    const keepFreed = () => { for (const { seq, trace } of traces) if (!store.get("SELECT 1 AS found FROM audit_events WHERE rowid = ? AND entity_id = ?", seq, trace[1])) audit(user, ...trace); };
+    const keepFreed = () => { for (const { seq, id, write } of traces) if (!store.get("SELECT 1 AS found FROM audit_events WHERE rowid = ? AND entity_id = ?", seq, id)) write(); };
     return { grown, cards, keepFreed };
   }
 
