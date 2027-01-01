@@ -495,7 +495,11 @@
     const returnRow = row => `<tr data-return-row="${esc(row.id)}"><td>${esc(HOF.formatDate(row.date))}</td><td><b>İade ile Kapandı${row.no ? ` · ${esc(row.no)}. taksit` : ""}</b>${row.number ? ` <span class="hof-plan-receipt">${esc(row.number)}</span>` : ""}<small class="hof-muted">İade ile kapanan ${esc(money(row.amount))} · tahsilat değildir, Kasa’ya girmez</small></td><td class="num"></td><td class="num"></td><td></td></tr>`;
     // 2.5.5 (S-254-KART-KALAN = B, S-255-9 = A): iade, Alacak Yaz ve alışla kapanan tutarların kutuları yalnız varsa; ızgara kutu sayısına göre.
     const extraBoxes = [t.returned, t.discount, noteLeft(t), t.nettedBuy].filter(value => value > 0.005).length;
-    const planWarning = Math.abs(t.unplanned) > 0.005 && plan.items.length ? `<p class="hof-alert">Taksitlerin toplamı (${esc(money(t.planned))}) kartın toplam tutarından (${esc(money(t.total))}) ${t.unplanned > 0 ? "az" : "fazla"}: fark ${esc(money(Math.abs(t.unplanned)))}. Taksitleri düzeltin ya da toplam tutarı güncelleyin.</p>` : "";
+    // 2.5.8: avansla (kapora) kapanan kısım taksitlere bölünmez; fark ondan geliyorsa uyarı değil, kısa bilgi yazılır.
+    const splitTotal = t.total - (t.advance || 0);
+    const splitGap = t.unplanned - (t.advance || 0);
+    const advanceNote = t.advance > 0.005 ? `<p class="hof-edit-meta" data-plan-advance>Kartın ${esc(money(t.advance))} kısmı avansla ödendi; taksitler kalan ${esc(money(splitTotal))} içindir.</p>` : "";
+    const planWarning = Math.abs(splitGap) > 0.005 && plan.items.length ? `<p class="hof-alert">Taksitlerin toplamı (${esc(money(t.planned))}) ${t.advance ? "taksitlere bölünecek tutardan" : "kartın toplam tutarından"} (${esc(money(splitTotal))}) ${splitGap > 0 ? "az" : "fazla"}: fark ${esc(money(Math.abs(splitGap)))}. Taksitleri düzeltin ya da toplam tutarı güncelleyin.</p>` : "";
     const noItems = plan.returnedAll ? '<p class="hof-empty">Faturanın tamamı iade edildi; bu kartta tahsil edilecek taksit yok.</p>' : !plan.items.length ? `<p class="hof-empty">Bu kartta taksit yok. ${manage ? "<b>Otomatik Dağıt</b> ile toplamı eşit taksitlere bölün ya da <b>+ Taksit</b> ile tek tek girin." : ""}${t.paid ? ` Girilen tahsilatlar kalan tutardan düşülür (kalan ${esc(money(t.remaining))}).` : ""}</p>` : '<p class="hof-empty">Bu süzgeçte taksit yok.</p>';
     const span = plan.items.length ? `${plan.items.length} taksit · ${HOF.formatDate(plan.items[0].dueDate)} – ${HOF.formatDate(plan.items.at(-1).dueDate)}` : "Taksit kurulmadı";
     const share = t.total > 0 ? Math.max(0, Math.min(100, Math.round((t.paid / t.total) * 100))) : 0;
@@ -531,7 +535,7 @@
       </section>
       <div class="hof-kpis hof-plans-kpis${extraBoxes ? ` has-${4 + extraBoxes}` : ""}"><div><strong>${esc(money(t.total))}</strong><span>Toplam Tutar</span></div><div><strong class="hof-cash-in">${esc(money(t.paid))}</strong><span>Tahsil Edilen · %${share}${t.paidOut ? ` · iade ${esc(money(t.paidOut))}` : ""}</span></div>${t.returned > 0.005 ? `<div data-plan-returned><strong>${esc(money(t.returned))}</strong><span>İade ile Kapanan · iade / değersiz, tahsilat sayılmaz</span></div>` : ""}${t.discount > 0.005 ? `<div data-plan-discount><strong>${esc(money(t.discount))}</strong><span>İndirim</span></div>` : ""}${noteLeft(t) > 0.005 ? `<div data-plan-netted-note><strong>${esc(money(noteLeft(t)))}</strong><span>Alacak Yaz ile Kapanan · tahsilat sayılmaz</span></div>` : ""}${t.nettedBuy > 0.005 ? `<div data-plan-netted-buy><strong>${esc(money(t.nettedBuy))}</strong><span>Alış ile Kapanan · tahsilat sayılmaz</span></div>` : ""}<div class="hof-cash-balance"><strong>${esc(money(t.remaining))}</strong><span>Kalan${t.extra ? ` · fazla ${esc(money(t.extra))}` : ""}</span></div><div class="${t.overdueCount || t.overdueRest ? "is-late" : ""}" data-plan-late><strong>${esc(money(t.overdue))}</strong><span>Geciken · ${t.overdueCount} taksit${esc(lateExtrasText(t))}</span></div></div>
       <span class="hof-plan-progress hof-plan-progress-wide" aria-hidden="true"><i style="width:${share}%"></i></span>
-      ${planWarning}
+      ${advanceNote}${planWarning}
       <div class="hof-plan-section"><h4>Taksitler <span>${plan.items.length}</span></h4>${plan.items.length ? chips(ITEM_FILTERS, plan.items, view.itemFilter, "data-item-filter") : ""}</div>
       <div class="hof-cash-list hof-plans-items">${items.length ? `<table class="hof-table hof-cash-table hof-plan-items"><thead><tr><th>No</th><th>Vade</th><th class="num">Tutar</th><th class="num">Ödenen</th><th class="num">Kalan</th><th>Durum</th><th></th></tr></thead><tbody>${items.map(itemRow).join("")}</tbody><tfoot><tr><td></td><td>Toplam</td><td class="num">${esc(money(items.reduce((sum, item) => sum + item.amount, 0)))}</td><td class="num hof-cash-in">${esc(money(items.reduce((sum, item) => sum + item.paid, 0)))}</td><td class="num hof-cash-out">${esc(money(items.reduce((sum, item) => sum + item.remaining, 0)))}</td><td colspan="2"></td></tr></tfoot></table>` : noItems}</div>
       <div class="hof-plan-section"><h4>Hareketler <span data-entry-count>${entryRowsAll.length}</span></h4>${plan.entries.length ? chips(ENTRY_FILTERS, entryRowsAll, view.entryFilter, "data-entry-filter") : ""}</div>
@@ -809,10 +813,11 @@
 
   function distributePlan(plan) {
     const hasEntries = plan.entries.length > 0;
+    const advance = plan.totals.advance || 0;
     HOF.formModal({
       title: "Otomatik Dağıt",
       eyebrow: plan.name,
-      intro: `Toplam tutar eşit taksitlere bölünür; her ay aynı gün, kuruş farkı son taksitte.${plan.items.length ? " <b>Mevcut taksitler silinir</b>; girilen tahsilatlar yeni taksitlere en eski vadeden başlayarak sayılır." : ""}`,
+      intro: `${advance > 0.005 ? `Avansla ödenen ${esc(money(advance))} düşülür; kalan ${esc(money(plan.total - advance))}` : "Toplam tutar"} eşit taksitlere bölünür; her ay aynı gün, kuruş farkı son taksitte.${plan.items.length ? " <b>Mevcut taksitler silinir</b>; girilen tahsilatlar yeni taksitlere en eski vadeden başlayarak sayılır." : ""}`,
       fields: [
         { name: "total", label: "Toplam Tutar (₺)", required: true, inputmode: "decimal", value: amountText(plan.total), ...(plan.invoiceId ? { readonly: true, help: `Tutar ${plan.invoiceNumber ? `${plan.invoiceNumber} faturasından` : "faturadan"} gelir; burada taksit sayısı ve vadeler değişir.` } : {}) },
         { name: "count", label: "Taksit Sayısı", required: true, inputmode: "numeric", value: plan.items.length ? String(plan.items.length) : "", placeholder: "Örn. 9", autofocus: true },

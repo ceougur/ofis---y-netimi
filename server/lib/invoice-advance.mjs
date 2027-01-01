@@ -19,9 +19,9 @@ export function createInvoiceAdvance({ store }) {
 
   /**
    * Dönüş: { reached: faturaya ulaşan para (kuruş; çağıran fatura toplamı − peşin ile sınırlar), received: o güne kadar alınmış para satırları }. exceptId: düzenlenen fatura (kendi satırları, peşini, çeki ve kartı sayılmaz); at: onun defterdeki ilk anı (sırası değişmesin; '' = günün sonu);
-   * ownCheques: onun evrakının kimlikleri.
+   * ownCheques: onun evrakının kimlikleri; openDue: taksitsiz (açık hesap) faturanın vadesi — o fatura borç sırasında taksitli gibi önce kendi günüyle değil vadesiyle durur.
    */
-  return function advanceFor({ accountId, date, exceptId = "", at = "", ownCheques = [] }) {
+  return function advanceFor({ accountId, date, exceptId = "", at = "", ownCheques = [], openDue = "" }) {
     const own = exceptId ? store.get("SELECT plan_id AS planId FROM invoices WHERE id = ?", exceptId)?.planId || "" : "";
     const cheques = new Set(ownCheques);
     const lines = linesOf(accountId).filter(line =>
@@ -30,16 +30,17 @@ export function createInvoiceAdvance({ store }) {
     const base = { label: "", note: "", method: "", invoiceId: "", date, at: moment, debit: 0, credit: 0 };
     const probe = [
       { ...base, id: PROBE, origin: "invoice", kind: "debt", sourceId: PROBE, debit: LIMIT },
-      { ...base, id: `plan:${PLAN}`, origin: "plan", planId: PLAN, kind: "plan", covers: true, coverTotal: LIMIT, coverGross: LIMIT, coverSource: "", coverSale: "" },
+      ...(openDue ? [] : [{ ...base, id: `plan:${PLAN}`, origin: "plan", planId: PLAN, kind: "plan", covers: true, coverTotal: LIMIT, coverGross: LIMIT, coverSource: "", coverSale: "" }]),
     ];
     const settle = input().accountSettleInput(accountId, [...lines, ...probe], date, { withDue: true });
-    settle.invoices = [...settle.invoices.filter(invoice => invoice.id !== exceptId), { id: PROBE, kind: "sale", status: "issued", payable: LIMIT, originalId: "", dueDate: date, planId: PLAN, issuedAt: moment, planTotal: LIMIT, schedule: [] }];
+    settle.invoices = [...settle.invoices.filter(invoice => invoice.id !== exceptId), { id: PROBE, kind: "sale", status: "issued", payable: LIMIT, originalId: "", dueDate: openDue || date, planId: openDue ? "" : PLAN, issuedAt: moment, planTotal: openDue ? 0 : LIMIT, schedule: [] }];
     // Bu faturaya kurulmuş bağ taksitli faturada yok sayılır (borç sırasının kendi kuralı): para carinin sırasına döner.
     if (exceptId) for (const [lineId, invoiceId] of settle.links) if (invoiceId === exceptId) settle.links.delete(lineId);
     const result = buildObligations(input().withExtras(settle, input().obligationExtras(accountId, null, { history: "all" }), accountId));
-    const [rest] = result.items.filter(item => item.key === `plan:${PLAN}:rest`);
+    const key = openDue ? `inv:${PROBE}` : `plan:${PLAN}:rest`;
+    const [rest] = result.items.filter(item => item.key === key);
     const closed = rest ? cents(rest.amount) - cents(rest.remaining) : 0;
-    const paidBy = result.closuresOf(`plan:${PLAN}:rest`).filter(closure => closure.kind === "payment" && closure.type === "tahsilat");
+    const paidBy = result.closuresOf(key).filter(closure => closure.kind === "payment" && closure.type === "tahsilat");
     const reached = Math.min(closed, paidBy.reduce((sum, closure) => sum + closure.minor, 0));
     // Formun cümlesi (S-258-56): son günlerde alınan paranın ne kadarı bu faturaya kalıyor.
     const received = lines.filter(line => line.date <= date && isMoneyIn(line)).map(line => ({ date: line.date, minor: cents(line.credit), here: paidBy.reduce((sum, closure) => sum + (closure.lineId === line.id ? closure.minor : 0), 0) }));

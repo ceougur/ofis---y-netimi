@@ -435,7 +435,8 @@ describe("2.5.8 ET-05 — devirden önce yazılmış Ocak iadesi devirden sonra 
     K: { ad: "kart arada kapatılmış (Borçta Kalsın)", adim: [satis, iadeAl("04.01", 300), kartiKapat("08.01", 0), iptal("12.01")], bekle: [[900, 900, 900, 0], [900, 900, 900, 0]] },
     M: { ad: "kart arada yeniden dağıtılmış (2 × 300; 20.01, 20.02): 300 eski vadesiyle geri gelir", adim: [satis, iadeAl("04.01", 300), dagit("08.01", 0, 2, "20.01"), iptal("12.01")], bekle: TAM },
     T: { ad: "devirden sonra 200'lük ikinci iade; ilki iptal", adim: [satis, iadeAl("04.01", 300), ikizIadesi("08.01", 0, 200), iptal("12.01", 0)], bekle: [[700, 300, 700, 0], [700, 400, 700, 0]] },
-    P: { ad: "son taksit silinmiş (300 bölünmemiş), 700 iade, iptal", adim: [satis, taksitSil(3), iadeAl("04.01", 700), iptal("12.01")], bekle: [[900, 500, 900, 0], [900, 900, 900, 0]] },
+    // İadeden önceki kart: 300 (10.01), 300 (10.02), bölünmemiş 300 (faturanın gününden beri açık) → 20.01'de 600; iadenin bölünmemiş kısımdan kestiği 100 de oraya döner.
+    P: { ad: "son taksit silinmiş (300 bölünmemiş), 700 iade, iptal", adim: [satis, taksitSil(3), iadeAl("04.01", 700), iptal("12.01")], bekle: [[900, 600, 900, 0], [900, 900, 900, 0]] },
     W: { ad: "Mevcut Borç kartında 300 iade 100'e düzeltilir", adim: [parcaliFatura("01.12", 900), borcKarti, iadeAl("04.01", 300), duzelt("12.01", 100)], bekle: YUZ },
     W1: { ad: "Mevcut Borç kartında iptal", adim: [parcaliFatura("01.12", 900), borcKarti, iadeAl("04.01", 300), iptal("12.01")], bekle: TAM },
     S: { ad: "düzeltilen iadeden sonra karttan 900 alınmaz, 800 alınır", adim: [satis, iadeAl("04.01", 300), duzelt("12.01", 100), dene("14.01", 900), dene("14.01", 800)], bekle: [[0, 0, 0, 0], [0, 0, 0, 0]], yanit: ["409 plan-overpay 800,00", "alındı"] },
