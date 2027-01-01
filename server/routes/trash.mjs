@@ -351,7 +351,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
           // Kartın carisi (v2.0.6) sonradan silindiyse o da geri gelir; kart sahipsiz kalmaz.
           store.run("UPDATE accounts SET deleted_at = NULL, deleted_by = NULL, updated_by = ?, updated_at = ? WHERE deleted_at IS NOT NULL AND id = (SELECT account_id FROM plans WHERE id = ?)", user.id, now(), plan.id);
           // S-258-12 = A: kart hiç silinmemiş gibi döner — silinmişken yazılmış iadeler kartı, yazıldıkları andaki deftere göre keser.
-          cards = returnRecut?.recutLater(user, { accountId: plan.accountId, since: plan.deletedAt, note: "Kart geri yüklendi", restored: true }).cards || [];
+          cards = returnRecut?.recutLater(user, { accountId: plan.accountId, since: plan.deletedAt, note: "Kart geri yüklendi", away: plan.deletedAt }).cards || [];
           plans?.assertRestoredFits?.(plan.id, user);
           audit(user, "plan.restored", plan.id, { name: plan.name });
         },

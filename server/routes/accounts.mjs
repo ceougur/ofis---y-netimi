@@ -1800,7 +1800,10 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         // BAŞ MİMAR KARARI 28.11 07:14 (4) BM-M2T4-3: "tahsilat artışı ve YENİ Alacak Yaz avans — KABUL".
         // 2.5.7 (S-256-7 = A): azalan Borç Yaz, onu taksitlendiren kartı da küçültür (routes/plans.mjs shrinkForDebt).
         const decrease = previous.kind === "debt" ? roundMoney(previous.amount - (!cariChange && input.kind === "debt" ? input.amount : 0)) : 0;
-        const covers = decrease > 0.005 ? plans()?.debtCovers?.(account.id, previous.id, user) : null;
+        const coversNow = () => plans()?.debtCovers?.(account.id, previous.id, user);
+        const covers = decrease > 0.005 ? coversNow() : null;
+        // S-258-77: borçtan sonra iade yazılmışsa silinen / azalan borcun karttaki payı o iadeler yokken ölçülür.
+        const coversPast = covers ? returnRecut()?.withoutLater(user, { accountId: account.id, since: previous.createdAt }, coversNow) : null;
         const writeOffGuard = WRITE_OFF_GUARDED.edit.has(previous.kind) ? writeOffBalanceGuard(store, account.id, { action: "entry-edit", kind: guardKindOf(previous) }) : null;
         const discounts = decrease > 0.005 ? plans()?.discountGuard?.(account.id, user) : null;
         const meta = finRef && !corporateOf(input, body, previous) ? posMetaOf(body) : null;
@@ -1838,12 +1841,17 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         }
         writeOffGuard?.check();
         // Başka cariye taşınan ya da Alacak'a çevrilen borç bu caride kalmaz: silinmiş gibi, borcu biten kart kapanır.
-        if (covers) step.cards = plans().shrinkForDebt(user, account.id, covers, decrease, "Borç Yaz düzeltildi", { removed: cariChange || input.kind !== "debt" }).ids;
-        discounts?.check("Borç hareketi düzeltilemez");
+        let shrunk = [];
+        const shrink = past => {
+          shrunk = plans().shrinkForDebt(user, account.id, past ? coversPast.value : covers, decrease, "Borç Yaz düzeltildi", { removed: cariChange || input.kind !== "debt" }).ids;
+        };
+        if (covers && !coversPast) shrink(false);
         // Yalnız notu ya da tarihi değişen indirim taksitlerde yer değiştirmez.
         if (previous.kind === "credit" && (cariChange || input.kind !== previous.kind || roundMoney(input.amount) !== roundMoney(previous.amount))) plans()?.respreadDiscount?.(user, account.id, previous.id);
         // Parası, günü, türü, carisi ya da faturası değişen eski hareket: ondan sonra yazılmış iadeler ve indirimler taksitlere yeniden paylaştırılır (S-258-77, 91).
-        if (cariChange || ["kind", "date", "invoiceId"].some(key => input[key] !== previous[key]) || roundMoney(input.amount) !== roundMoney(previous.amount)) for (const id of new Set([account.id, party.id])) step.cards = [...(step.cards || []), ...(returnRecut()?.settleAfter(user, id, previous.createdAt, `${KIND_TEXT[previous.kind]} düzeltildi`, previous.id) || [])];
+        if (cariChange || ["kind", "date", "invoiceId"].some(key => input[key] !== previous[key]) || roundMoney(input.amount) !== roundMoney(previous.amount)) for (const id of new Set([account.id, party.id])) step.cards = [...(step.cards || []), ...(returnRecut()?.settleAfter(user, id, previous.createdAt, `${KIND_TEXT[previous.kind]} düzeltildi`, previous.id, id === account.id && coversPast ? shrink : null) || [])];
+        step.cards = [...shrunk, ...(step.cards || [])];
+        discounts?.check("Borç hareketi düzeltilemez");
         const normalNow = input.doubtfulSkip === SKIP_LATER ? doubtful().keptMinor(party.id, previous.id) > 0 : input.doubtfulSkip;
         const normalChanged = normalWas === null || normalWas === normalNow ? null : normalNow;
         audit(user, "account.entry.updated", previous.id, { accountId: cariChange ? targetId : account.id, ...(cariChange ? { previousAccountId: account.id } : {}), previous, ...input, finRef, ...(normalChanged === null ? {} : { normalAuto: normalChanged }), ...(dropped ? { ruleDropped: true } : {}) });
@@ -1891,13 +1899,20 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         const writeOffGuard = WRITE_OFF_GUARDED.delete.has(previous.kind) ? writeOffBalanceGuard(store, account.id, { action: "entry-delete", kind: guardKindOf(previous) }) : null;
         // 2.5.5 (S-PG-1): Gider Ödemesi karşılığıyla birlikte silinir; Silinenler'de tek öğe — karşılık yükte (geri alınca aynı kimlik, tutar ve yazım anıyla döner).
         const pair = expenses.removePair(user, { ...previous, accountId: account.id });
-        const covers = previous.kind === "debt" ? plans()?.debtCovers?.(account.id, previous.id, user) : null;
+        const coversNow = () => plans()?.debtCovers?.(account.id, previous.id, user);
+        const covers = previous.kind === "debt" ? coversNow() : null;
+        const coversPast = covers ? returnRecut()?.withoutLater(user, { accountId: account.id, since: previous.createdAt }, coversNow) : null;
         const discounts = previous.kind === "debt" ? plans()?.discountGuard?.(account.id, user) : null;
         store.run("DELETE FROM account_entries WHERE id = ?", previous.id);
         writeOffGuard?.check();
         if (previous.kind === "credit") plans()?.respreadDiscount?.(user, account.id, previous.id, { removed: true });
-        const shrunk = covers ? plans().shrinkForDebt(user, account.id, covers, previous.amount, "Borç Yaz silindi", { removed: true }) : null;
-        const recut = returnRecut()?.settleAfter(user, account.id, previous.createdAt, `${KIND_TEXT[previous.kind]} silindi`, previous.id) || [];
+        let shrunk = null;
+        const shrink = past => {
+          shrunk = plans().shrinkForDebt(user, account.id, past ? coversPast.value : covers, previous.amount, "Borç Yaz silindi", { removed: true });
+        };
+        if (covers && !coversPast) shrink(false);
+        // S-258-77: borçtan sonra yazılmış iade varsa kart önce borcun payı kadar küçülür, sonra iadeler keser.
+        const recut = returnRecut()?.settleAfter(user, account.id, previous.createdAt, `${KIND_TEXT[previous.kind]} silindi`, previous.id, coversPast ? shrink : null) || [];
         discounts?.check("Borç hareketi silinemez");
         cards = shrunk?.ids || [];
         trash?.add({ kind: "account-entry", ref: previous.id, title: account.name, detail: previous.note || (Number(previous.expenseOpen) >= 0 ? "Gider Ödemesi" : KIND_TEXT[previous.kind]), payload: { ...previous, ...review, ...(pair ? { expense: pair } : {}), ...(cards.length ? { cards: shrunk.cuts } : {}), accountId: account.id, accountName: account.name }, user });
@@ -3028,11 +3043,10 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         }
         // 2.5.7 (A28): silmenin küçülttüğü kart borçla birlikte döner.
         if (payload.kind === "debt" && plans()?.regrowForDebt) {
-          // S-258-14 = A (ET-14): silme ile geri yükleme arasında yazılmış iadeler kartı, borç hiç silinmemiş gibi yeniden keser (borcun kendi kartı olmasa da: iade o borçtan da düşebilirdi).
+          // S-258-14 = A (ET-14), S-258-77: borçtan sonra yazılmış iadeler (silinmeden önce, silinmişken) kartı, borç hiç silinmemiş gibi yeniden keser (borcun kendi kartı olmasa da: iade o borçtan da düşebilirdi).
           const note = "Borç Yaz geri yüklendi";
-          cards = plans().regrowForDebt(user, account.id, payload.cards, note, { exceptId: item.id, recut: () => returnRecut()?.recutLater(user, { accountId: account.id, since: item.deleted_at || "", note, restored: true }).cards });
-        }
-        cards = [...new Set([...cards, ...(returnRecut()?.settleAfter(user, account.id, payload.createdAt, `${KIND_TEXT[payload.kind]} geri yüklendi`, item.ref) || [])])];
+          cards = plans().regrowForDebt(user, account.id, payload.cards, note, { exceptId: item.id, recut: () => returnRecut()?.recutLater(user, { accountId: account.id, since: payload.createdAt || item.deleted_at || "", away: item.deleted_at || "", note, entryId: item.ref, fromFirst: true }).cards });
+        } else cards = returnRecut()?.settleAfter(user, account.id, payload.createdAt, `${KIND_TEXT[payload.kind]} geri yüklendi`, item.ref) || [];
         trash.markRestored(item.id, user);
         audit(user, "account.entry.restored", item.ref, { accountId: account.id, kind: payload.kind, amount, date: payload.date, method, invoiceId, droppedInvoice: payload.invoiceId && !invoiceId ? payload.invoiceId : "", refundOf, droppedRefund: payload.refundOf && !refundOf ? payload.refundOf : "", ...(dropped ? { ruleDropped: true } : {}) });
       },

@@ -1409,9 +1409,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // Düzenle'den ÖNCE okunur (kapama defteri), yeni etkilerden sonra fark kadar karar (4) ile küçülür. Küçülebilecek kart yoksa okunmaz (ders 47).
       // Yalnız AZALTMADA (tutar düştü ya da cari değişti — borç bu cariden çıktı): Düzenle'de eklenen peşin ödeme kartı küçültmez (ödemedir, iade değil); tutarı düşmeyen Düzenle kapsam okumaz (ders 47).
       const decrease = doc.account?.id && doc.account.id !== existing.accountId ? Number(existing.tryPayable) || 0 : roundMoney((Number(existing.tryPayable) || 0) - c2(doc.money.payable));
-      const coverPre = (existing.kind === "sale" || existing.kind === "smm") && !existing.planId && decrease > 0.005 && plans()?.hasShrinkableCover?.(existing.accountId) ? coverState(existing.id) : null;
-      const coverShares = coverPre ? plans().invoiceShares(existing.accountId, existing.id, user) : null;
-      const coverWas = coverPre ? plans().coverBefore(user, existing.accountId) : null;
+      const coversNow = () => ({ pre: coverState(existing.id), shares: plans().invoiceShares(existing.accountId, existing.id, user), was: plans().coverBefore(user, existing.accountId) });
+      const covers = (existing.kind === "sale" || existing.kind === "smm") && !existing.planId && decrease > 0.005 && plans()?.hasShrinkableCover?.(existing.accountId) ? coversNow() : null;
       // 2.5.1 M2 tur 2 — S-DKM2-2 = A: satıştan iadenin Düzenle'si (iade büyüdü) cariyi Değersiz Alacak satırı varken eksiye götürüyorsa 409; öncesi Düzenle'den önceki bakiye.
       // 2.5.1 M2 tur 3 — S-M2T2-2 = A ("iade gibi reddedilsin (S241 = A ile tutarlı)"): borç yönlü belgenin (satış faturası, SMM, alıştan iade) Düzenle'si TUTARI düşürüyorsa ya da cari değişiyorsa
       // (borç bu cariden çıkar) aynı denetim — eski cari için. Tutarı düşmeyen Düzenle denetlenmez: aynı Düzenle'de eklenen peşin tahsilat bir tahsilattır (sıradan tahsilat da reddedilmez).
@@ -1442,6 +1441,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // anı (issued_at) kullanılmaz: önceki sürümde düzenlenip sırası kaymış fatura kendiliğinden yer değiştirmesin. Cari değiştiyse cari satırları yeni caride sona yazılır, stok yerinde kalır.
       const oldEndorsed = new Set(store.all("SELECT cheque_id AS id FROM cheque_events WHERE invoice_id = ? AND kind = 'endorse'", existing.id).map(item => item.id));
       const firstMove = store.get("SELECT created_at AS at, created_by AS by FROM account_entries WHERE source = 'invoice' AND source_id = ? ORDER BY created_at, rowid LIMIT 1", existing.id) || null;
+      // S-258-77: faturadan sonra iade yazılmışsa azalışın karttaki payı o iadeler yokken ölçülür; kart önce azalış kadar, sonra iadelerle küçülür.
+      const coversPast = covers ? returnRecut()?.withoutLater(user, { accountId: existing.accountId, since: firstMove?.at || "" }, coversNow) : null;
       const first = doc.account.id === existing.accountId ? firstMove : null;
       const moves = () => JSON.stringify(store.all("SELECT account_id AS a, kind AS k, date AS d, SUM(amount) AS n FROM account_entries WHERE source = 'invoice' AND source_id = ? GROUP BY account_id, kind, date ORDER BY account_id, kind, date", existing.id));
       const movesWere = moves();
@@ -1466,10 +1467,14 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // açık durur: S242 = A); cari değişince ya da fatura taksitliye dönünce kayıtlar düşer (BİLİNEN SINIR §20.1). Yeni azalış kaydı kart payının azalışı ölçüldükten SONRA eklenir
       // (ölçüm önceki kayıtlarla — iade kaydının ölçümüyle aynı sıra).
       const keepCuts = editCutsFor(existing, doc, decrease);
-      if (coverPre && (Object.keys(coverPre.coveredBy).length || coverShares.size)) {
-        const cut = shrinkCoversByEdit(user, coverPre, touched, `Fatura düzenlendi ${existing.number}`, decrease, coverShares, coverWas);
-        if (keepCuts && (Object.keys(cut.cuts).length || keepCuts.length)) putEditCuts(existing.id, [...keepCuts, { at: now(), date: today(), amount: roundMoney(decrease), ...cut }]);
-      } else if (keepCuts?.length && decrease > 0.005) putEditCuts(existing.id, [...keepCuts, { at: now(), date: today(), amount: roundMoney(decrease), cuts: {}, items: {} }]);
+      const shrink = past => {
+        const { pre: coverPre, shares, was } = (past ? coversPast.value : covers) || {};
+        if (coverPre && (Object.keys(coverPre.coveredBy).length || shares.size)) {
+          const cut = shrinkCoversByEdit(user, coverPre, touched, `Fatura düzenlendi ${existing.number}`, decrease, shares, was);
+          if (keepCuts && (Object.keys(cut.cuts).length || keepCuts.length)) putEditCuts(existing.id, [...keepCuts, { at: now(), date: today(), amount: roundMoney(decrease), ...cut }]);
+        } else if (keepCuts?.length && decrease > 0.005) putEditCuts(existing.id, [...keepCuts, { at: now(), date: today(), amount: roundMoney(decrease), cuts: {}, items: {} }]);
+      };
+      if (!coversPast) shrink(false);
       // Son durum denetimi — stok: düzenleme bir ürünü eksiye düşürdüyse (ya da eksiyi büyüttüyse) sorulur.
       if (!force.stock) {
         for (const [itemId, was] of stockBefore) {
@@ -1506,7 +1511,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       writeOffGuard?.check();
       discounts?.check("Fatura düzenlenemez", { debt: doc.account.id === existing.accountId ? c2(doc.money.payable) : undefined });
       // S-258-77, 91: tutarı, günü, peşini ya da carisi değişen eski faturadan sonra yazılmış iadeler ve indirimler yeniden paylaştırılır (düzeltilen iadede yukarıda paylaştırıldı).
-      if (!recut && firstMove && moves() !== movesWere) for (const id of new Set([existing.accountId, doc.account.id])) for (const planId of returnRecut()?.settleAfter(user, id, firstMove.at, `Fatura düzenlendi ${existing.number}`) || []) touched.plans.add(planId);
+      if (!recut && firstMove && moves() !== movesWere) for (const id of new Set([existing.accountId, doc.account.id])) for (const planId of returnRecut()?.settleAfter(user, id, firstMove.at, `Fatura düzenlendi ${existing.number}`, "", id === existing.accountId && coversPast ? shrink : null) || []) touched.plans.add(planId);
       return written;
     } });
     k7.prime(result);
@@ -4487,9 +4492,13 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // 2.5.0 Ç7b tur 3 — S206 / S210 / S211 = A: faturayı içine almış Mevcut Borç kartları iptalden ÖNCE kart / bağ defterinden okunur (coverState — iadedeki okumanın aynısı);
       // carinin açık Mevcut Borç kartı yoksa okunmaz (ders 47).
       const saleKind = invoice.kind === "sale" || invoice.kind === "smm";
-      const coverIds = saleKind && plans()?.hasOpenCover?.(invoice.accountId) && mayBeCovered(invoice) ? coversAtCancel(invoice, user).map(([planId]) => planId) : [];
+      const covered = saleKind && Boolean(plans()?.hasOpenCover?.(invoice.accountId));
+      const coversNow = () => (covered && mayBeCovered(invoice) ? coversAtCancel(invoice, user).map(([planId]) => planId) : []);
+      const coverIds = coversNow();
       const cardPrices = stock()?.invoiceStock?.pricesOf(invoice.id) || [];
       const writtenAt = store.get("SELECT MIN(created_at) AS at FROM account_entries WHERE source = 'invoice' AND source_id = ?", invoice.id)?.at || "";
+      // S-258-77: faturadan sonra iade yazılmışsa kartlar önce faturanın iptaliyle kapanır / küçülür (ölçü o iadeler yokken), sonra iadeler keser.
+      const coversPast = covered ? returnRecut()?.withoutLater(user, { accountId: invoice.accountId, since: writtenAt }, coversNow) : null;
       reverseEffects(user, invoice, touched, { force, paidCard });
       const stamp = now();
       store.run("UPDATE invoices SET status = 'cancelled', cancel_date = ?, cancelled_by = ?, cancelled_at = ?, cancel_reason = ?, updated_by = ?, updated_at = ? WHERE id = ?", cancelDate, user.id, stamp, limited(reason, 300, "İptal nedeni"), user.id, stamp, invoice.id);
@@ -4497,7 +4506,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       if (cardPrices.length) stock().invoiceStock.refreshPrices(cardPrices);
       // 2.5.0 Ç7b tur 3 — S206 = A / S210 = A / S211 = A (+ karar (4); docs/erp/C7B-FATURA-TASARIM.md §16.4, §16.8): faturayı içine almış Mevcut Borç kartı KAPANIR (kartta başka borç
       // da varsa o borç kendi vadesiyle carinin kuyruğuna döner; tahsilatı avans); öbür kartlar borçtan büyük kalırsa küçülür (fazlası avans), borcu kalmayan kapanır.
-      if (saleKind && plans()?.settleCoverOnCancel) for (const planId of plans().settleCoverOnCancel(user, invoice.accountId, `Fatura iptali ${invoice.number || ""}`.trim(), { coverIds })) touched.plans.add(planId);
+      const settleCovers = past => {
+        for (const planId of plans().settleCoverOnCancel(user, invoice.accountId, `Fatura iptali ${invoice.number || ""}`.trim(), { coverIds: past ? coversPast.value : coverIds })) touched.plans.add(planId);
+      };
+      if (saleKind && plans()?.settleCoverOnCancel && !coversPast) settleCovers(false);
       // İade iptali: asıl faturanın taksit kartı iadeyle küçüldüyse geri büyür (müşteri borcu yine taksitlerde izlenir).
       if (invoice.kind === "sale_return" && plans()?.shrinkPlan) {
         undoReturnCuts(user, invoice, touched, `İade iptali ${invoice.number}`, { ownWithoutRecord: true });
@@ -4528,7 +4540,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // 2.5.1 M2 tur 2 — S-DKM2-2 = A: iptal cariyi Değersiz Alacak yüzünden eksiye düşürüyorsa 409 (önizlemede de — e-Arşiv iptali entegratöre gitmeden önce).
       writeOffGuard?.check();
       discounts?.check(silent ? "Fatura silinemez" : "Fatura iptal edilemez");
-      if (invoice.kind !== "sale_return") for (const planId of returnRecut()?.settleAfter(user, invoice.accountId, writtenAt, `Fatura iptali ${invoice.number}`) || []) touched.plans.add(planId);
+      if (invoice.kind !== "sale_return") for (const planId of returnRecut()?.settleAfter(user, invoice.accountId, writtenAt, `Fatura iptali ${invoice.number}`, "", coversPast ? settleCovers : null) || []) touched.plans.add(planId);
       if (dryRun) throw DRY_RUN;
       return invoice;
       } });
