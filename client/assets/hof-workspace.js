@@ -57,7 +57,7 @@
       if (/^5[1-8]/.test(mobile[1]) || !more || next(more) || (other ? more[3].length === 1 && room() : more[2] || spacedDash(more) || more[3].length <= 2))
         return { end: FORGOTTEN_90.lastIndex, number: `90${mobile.slice(1).join("")}` };
     }
-    let digits = "", first = "", last = "", end = start;
+    let digits = "", first = "", last = "", end = start, dashed = false;
     // true: numara bitti; false: öbek numaranın; null: belli değil.
     const over = part => {
       const [, gap, sign, block] = part, n = digits.length, short = block.length;
@@ -81,6 +81,7 @@
         const tight = after()[0] === "+";   // "10+2"
         return whole || (block6 && tight && !gap.includes("-")) ? true : block6 || (n >= 10 && tight) ? null : false;
       }
+      if (short <= 2 && spacedDash(part) && !dashed && n >= 10) return whole ? true : null;   // tek boşluklu tire: not ("- 2. hat") ya da son öbek
       if (gap.includes("-") && (short <= 5 || spacedDash(part))) return whole ? true : block6 && short <= 5 ? null : false;
       return (short === 1 || (whole && short === 2)) && /^[^\S\r\n]*\p{L}/u.test(after()) ? null : false;   // "2 kişi"
     };
@@ -92,6 +93,7 @@
       first ||= part[3];
       last = part[3];
       digits += last;
+      dashed ||= spacedDash(part);
       end = group.lastIndex;
     }
     if (digits.length < 8 || digits.startsWith("90")) return null;

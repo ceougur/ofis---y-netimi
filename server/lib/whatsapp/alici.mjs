@@ -60,7 +60,7 @@ function phoneAfterPlus(source, start) {
     if (/^5[1-8]/.test(mobile[1]) || !more || next(more) || (other ? more[3].length === 1 && room() : more[2] || spacedDash(more) || more[3].length <= 2))
       return { end: FORGOTTEN_90.lastIndex, number: `90${mobile.slice(1).join("")}` };
   }
-  let digits = "", first = "", last = "", end = start;
+  let digits = "", first = "", last = "", end = start, dashed = false;
   // true: numara bitti; false: öbek numaranın; null: belli değil.
   const over = part => {
     const [, gap, sign, block] = part, n = digits.length, short = block.length;
@@ -84,6 +84,7 @@ function phoneAfterPlus(source, start) {
       const tight = after()[0] === "+";   // "10+2"
       return whole || (block6 && tight && !gap.includes("-")) ? true : block6 || (n >= 10 && tight) ? null : false;
     }
+    if (short <= 2 && spacedDash(part) && !dashed && n >= 10) return whole ? true : null;   // tek boşluklu tire: not ("- 2. hat") ya da son öbek
     if (gap.includes("-") && (short <= 5 || spacedDash(part))) return whole ? true : block6 && short <= 5 ? null : false;
     return (short === 1 || (whole && short === 2)) && /^[^\S\r\n]*\p{L}/u.test(after()) ? null : false;   // "2 kişi"
   };
@@ -95,6 +96,7 @@ function phoneAfterPlus(source, start) {
     first ||= part[3];
     last = part[3];
     digits += last;
+    dashed ||= spacedDash(part);
     end = group.lastIndex;
   }
   if (digits.length < 8 || digits.startsWith("90")) return null;
@@ -103,6 +105,8 @@ function phoneAfterPlus(source, start) {
 }
 /* YURTDISI-BITIS */
 export { plainDashes };
+// Önünde sabit hat, T.C. kimlik no ya da sıra no ("1- ", "1) ") duran Türk cebi: öndeki rakamlar ülke kodu değildir.
+const TURKISH_AFTER = new RegExp(String.raw`(?:\d\D*[\s().-](?:0|90)${PHONE_GAP}|^[^\d(]*\d{1,2}(?:\s?\)|[.-]\s)\s*)5\d{2}${PHONE_GAP}\d{3}${PHONE_GAP}\d{2}${PHONE_GAP}\d{2}(?!\d)`);
 /** Başında "+" ya da "00" ve ülke kodu olan yazıdaki yurt dışı numara (phoneAfterPlus; end yazıdaki yerdir). */
 export const foreignPhone = value => {
   const text = plainDashes(value).replace(/^([^\d+]*)00/, "$1 +");
@@ -116,6 +120,8 @@ export function waNumber(phone) {
   const foreign = coded ? !coded[1].startsWith("90") : /^\D*(?!90)[1-9]/.test(first);
   // Başında "+" olmayıp 5 ile başlayan yazı 0'sız Türk cebi olabilir (aşağıda). Ülke kodu yazılmamışsa on bir haneden kısa numara tahmin edilmez.
   if (foreign && (coded || !/^\D*5/.test(first))) {
+    // "+"sız yazıda on beşten çok rakam ya da arkada bir Türk cebi varsa hangisinin numara olduğu belli değildir.
+    if (!coded && (digitsOf(first).length > 15 || TURKISH_AFTER.test(first))) return { wa: digitsOf(first), valid: false, reason: "Numara biçimi tanınmadı" };
     const all = plainDashes(phone);
     const number = phoneAfterPlus(coded ? all.slice(all.search(/[^,;/|\n]*\d/)).replace(/^[^\d+]*(?:\+|00)/, "+") : first.replace(/^\D*/, "+"), 1)?.number || "";
     if (number.length >= (coded ? 8 : 11)) return { wa: number, valid: true, reason: "" };

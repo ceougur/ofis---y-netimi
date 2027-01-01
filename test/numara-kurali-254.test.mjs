@@ -100,11 +100,16 @@ const YAZI = [
 const ARTISIZ = [
   ["49 1512 3456789", D], ["49 1512 3456789 (2)", D], ["49 1512 3456789 dahili 12", D], ["49 1512 3456789-12", D], ["7 912 345-67-89", "79123456789"], ["593 98 765 4321", "593987654321"],
   ["500 111 22 33 dahili 12", T], ["500 111 22 33 (12)", T], ["500 111 22 33-12", ""], ["500 111 22 33 / 12", T], ["0500 111 22 33 dahili 12", ""], ["0500 111 22 33-12", ""], ["55 11 91234 5678", "5511912345678"],
+  // Dar kontrol (01.01.2027): önünde sabit hat, T.C. kimlik no ya da sıra no duran Türk cebinde öndeki rakamlar ülke kodu sayılmaz (kart cebi kendisi bulur). Amerika numarası aynen.
+  ["411 22 33 0532 123 45 67", ""], ["444 1 234 0532 123 45 67", ""], ["12345678901 0532 123 45 67", ""], ["1- 0532 123 45 67", ""], ["1) 0532 123 45 67", ""], ["2. 90 532 123 45 67", ""],
+  ["1- 0532 123 45 67 2- 0533 765 43 21", ""], ["1) 532 123 45 67", ""], ["1) 0532 123 45 67 (10-12 arası)", ""], ["1 505 123 4567", "15051234567"], ["1-505-123-4567", "15051234567"], ["1 (505) 123-4567", "15051234567"],
 ];
 
 // S-258-103 = A: numaranın nerede bittiği belli değilse WhatsApp düğmesi çıkmaz (dört okuyucuda da boş). Avusturya'nın on bir haneli numarasının arkasındaki "-12", tam boyundaki numaranın arkasındaki "2 kişi",
 // kısa numaranın son öbeği olabilecek "10+2" ve ayraçsız uzun rakam dizisi.
-const BELIRSIZ = ["+43 664 12 34 56 10+2", "+43 664 123456-12", "+43 664 123456 - 12", "+41 79 123 45 67 2 kişi", "+49 170 1234567 2 kişi", "+376 312 345 · 2", "+49 1512 34567·89", "+62 812 345 678 2 kişi", "+551 111 22 3", "+49 1512 3456789 12345", "+593 987 65 43 21 12345"];
+const BELIRSIZ = ["+43 664 12 34 56 10+2", "+43 664 123456-12", "+43 664 123456 - 12", "+41 79 123 45 67 2 kişi", "+49 170 1234567 2 kişi", "+376 312 345 · 2", "+49 1512 34567·89", "+62 812 345 678 2 kişi", "+551 111 22 3", "+49 1512 3456789 12345", "+593 987 65 43 21 12345",
+  // Tek boşluklu tirenin arkasındaki bir iki hane: not da olabilir, numaranın son öbeği de (sıra hâlindeki boşluklu tireler numaranın kendisidir: TEK).
+  "+43 664 12 34 56 - 2. hat", "+43 664 12 34 56 - 12", "+49 30 123456 - 12", "+43 1 5123456 - 12", "+44 7911 1234 - 56"];
 
 const ayni = (yazi, beklenen, ad = "") => {
   assert.deepEqual(kartNumaralari(yazi), beklenen, `kart: ${JSON.stringify(yazi)} ${ad}`);
