@@ -1681,8 +1681,9 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     // tabanın davranışını o kısımda sürdürür (ayrı kural yazılmadı; sayılar tur 2b-2 raporunda). Elle borcu hiç olmayan caride kart böylece boş kalmaz.
     // 2.5.8 (S-258-66 = A): kartın hangi borcun kartı olduğu, bölünmemiş kısmı dahil tutarıyla aranır. Belli değilse (birden çok borç açık, biri tek başına tutmuyor) seçim 2.5.7'deki gibi yalnız
     // taksitlerin toplamıyladır ve bölünmemiş kısım hiçbir borçta tutulmaz: sonraki kartların payı ve kartların Kalan toplamı kaymaz. O borçlara dokunan sonraki kart da belli sayılmaz.
-    const choose = total => chooseCover({ card: coverOf(card), cap: total, openDebt, candidates, items, get: coverGet, room: cutBack });
-    const byTotal = choose(cap + Math.max(0, card.coverGross - card.coverTotal));
+    const full = cap + Math.max(0, card.coverGross - card.coverTotal);
+    const choose = total => chooseCover({ card: coverOf(card), cap: total, full, openDebt, candidates, items, get: coverGet, room: cutBack });
+    const byTotal = choose(full);
     const pick = byTotal.sure ? byTotal : choose(cap);
     const chosen = pick.chosen;
     let advanceSet = null;

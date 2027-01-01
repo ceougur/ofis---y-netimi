@@ -1,7 +1,8 @@
 // 2.5.0 İzleyen tur 2 (docs/erp/C7B-FATURA-TASARIM.md §20.2; BAŞ MİMAR KARARI 21.11 18:28 (2)): Mevcut Borç kartının KAPSAM SEÇİMİ — TEK YARDIMCI.
 // Kartın açıldığı anda carinin açık borcu kart tutarından FAZLAYSA hangi borcun karta gireceği KULLANICI KARARIDIR (S110 = A, S120 = A; S123 = C BİLİNEN SINIR):
 //   - satışla açılan kart o satışı (S110 "stoktan satışta o satışı");
-//   - elle kartta tutarı karta eşit TEK elle borç varsa o borç (S110 "elle kartta taksitlendirilen borcu");
+//   - elle kartta tutarı karta eşit TEK elle borç varsa o borç (S110 "elle kartta taksitlendirilen borcu"); yoksa kartın bütün tutarına eşit TEK açık borç, fatura da olabilir (S-258-81 = A:
+//     eski fatura kendi vadesiyle durur);
 //   - yoksa yalnız ELLE borçlar, eskiden yeniye (S120); elle borçlar kartı doldurmuyorsa artan kapasite öbür açık borçlara s2 sırasıyla (S123 = C — kural yok, tur 2b-2'den beri).
 // Açık borç kart tutarını aşmıyorsa (ya da Excel / Tablodan Aktar kartında) eski kural: bütün açık borç s2 sırasıyla.
 // Önceden bu seçim YALNIZ Tek Yükümlülük Kuyruğu'nda (lib/obligation-queue.mjs coverEvent) vardı; kapama defteri (lib/invoice-settle.mjs — iade, İptal Et, Düzenle, iptal
@@ -50,10 +51,11 @@ export function ownSaleOf(card, items, get) {
  * @param {{ left(x): number, elle(x): boolean, guessed?(x): boolean, returned?(x): number } & Parameters<typeof ownSaleOf>[2]} o.get  guessed: borcu belli olmayan bir kartın gördüğü kalem;
  *   returned: kalemin, küçülmüş kartında iadeye giden payı
  * @param {number} [o.room]  kartın iadeyle küçülmüş kısmı (kuruş)
+ * @param {number} [o.full]  kartın taksitlere bölünmemiş kısmı dahil tutarı (kuruş); cap yalnız bölünmüş kısımsa tutarı ona eşit fatura aranmaz
  * @returns {{ rule: "s2" | "S110-satis" | "S110-elle" | "S120", chosen: Array<object>, own: object | null, elle: Array<object>, sure: boolean }}  sure (S-258-66 = A): kartın hangi borcun kartı olduğu
  *   belli — kendi satışı, tutarı tutan tek borç, tek açık borç ya da açık borçların hepsi karta sığıyor
  */
-export function chooseCover({ card, cap, openDebt, candidates, items, get, room = 0 }) {
+export function chooseCover({ card, cap, openDebt, candidates, items, get, room = 0, full = cap }) {
   const blurred = target => Boolean(get.guessed?.(target));
   if (!(openDebt > cap) || card.source === "transfer") return { rule: "s2", chosen: candidates, own: null, elle: [], sure: !(openDebt > cap) && !candidates.some(blurred) };
   const own = ownSaleOf(card, items, get);
@@ -61,13 +63,12 @@ export function chooseCover({ card, cap, openDebt, candidates, items, get, room 
   const elle = candidates.filter(get.elle);
   const equal = elle.filter(target => get.left(target) === cap);
   if (equal.length === 1) return { rule: "S110-elle", chosen: equal, own: null, elle: equal, sure: !blurred(equal[0]) };
-  const chosen = [...elle, ...candidates.filter(target => !get.elle(target))];
   const loose = target => get.left(target) - (get.returned?.(target) || 0);
   const free = candidates.filter(target => loose(target) > 0);
-  const same = free.filter(target => loose(target) === cap);
-  const alone = same.length === 1 && same[0] === chosen.find(target => loose(target) > 0);
+  const same = cap === full ? free.filter(target => loose(target) === cap) : [];
+  if (same.length === 1) return { rule: "S110-elle", chosen: same, own: null, elle: same, sure: !blurred(same[0]) };
   const allFit = free.reduce((sum, target) => sum + loose(target), 0) <= cap + room;
-  return { rule: "S120", chosen, own: null, elle, sure: (free.length < 2 || allFit || alone) && !free.some(blurred) };
+  return { rule: "S120", chosen: [...elle, ...candidates.filter(target => !get.elle(target))], own: null, elle, sure: (free.length < 2 || allFit) && !free.some(blurred) };
 }
 
 // ---------- S241 = A (2.5.0 İzleyen tur 2; tasarım §20.1): Düzenle ile azaltma İADEYLE AYNI ----------

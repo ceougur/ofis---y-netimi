@@ -606,8 +606,9 @@ function settleLedgerOnce({ lines, invoices, links = new Map(), chequeEvents = n
     }
     for (const value of books.values()) if (value > 0) other += value;
     const openDebt = candidates.reduce((sum, item) => sum + item.free, 0) + other;
-    const choose = total => chooseCover({ card: plan, cap: total, openDebt, candidates, items: obligations, get: coverGet });
-    const byTotal = choose(Math.max(plan.total, plan.gross));
+    const full = Math.max(plan.total, plan.gross);
+    const choose = total => chooseCover({ card: plan, cap: total, full, openDebt, candidates, items: obligations, get: coverGet });
+    const byTotal = choose(full);
     return { chosen: (byTotal.sure ? byTotal : choose(plan.total)).chosen, candidates, sure: byTotal.sure };
   };
   const other = { receivable: "payable", payable: "receivable" };
