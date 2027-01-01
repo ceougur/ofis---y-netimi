@@ -895,7 +895,7 @@
     let at = methodNode.closest(".hof-field");
     while (at?.nextElementSibling?.matches?.("[data-bank-pick]")) at = at.nextElementSibling;
     at.after(box);
-    const ctl = { data, value, recorded: value, installments: 1, authCode: "", cardLast4: "", refundOf: "", sourceless: false, origins: null, metaOk: !row, forced: "" };
+    const ctl = { data, value, recorded: value, installments: 1, saved: 0, authCode: "", cardLast4: "", refundOf: "", sourceless: false, origins: null, metaOk: !row, forced: "" };
     const attr = field => `name="${field}"`;
     const read = () => {
       const pick = box.querySelector("[data-pos-select]");
@@ -948,6 +948,8 @@
       if (event.target.matches("[data-pos-select]")) {
         read();
         ctl.forced = "";
+        // Başka POS'un oranlarında bulunmayan taksit silinmişti; kaydın POS'una dönülünce kaydın taksiti geri gelir (2.5.8 T1-27).
+        if (ctl.saved && ctl.value === ctl.recorded) ctl.installments = ctl.saved;
         return render();
       }
       read();
@@ -966,7 +968,7 @@
       api(`/pos/row?row=${encodeURIComponent(row)}`)
         .then(result => {
           const sale = result.sale;
-          if (sale) Object.assign(ctl, { value: ctl.value || sale.posId, recorded: ctl.recorded || sale.posId, installments: sale.installments || 1, authCode: sale.authCode || "", cardLast4: sale.cardLast4 || "", refundOf: sale.originId || "", sourceless: Boolean(sale.sourceless) });
+          if (sale) Object.assign(ctl, { value: ctl.value || sale.posId, recorded: ctl.recorded || sale.posId, installments: sale.installments || 1, saved: sale.installments || 1, authCode: sale.authCode || "", cardLast4: sale.cardLast4 || "", refundOf: sale.originId || "", sourceless: Boolean(sale.sourceless) });
           ctl.metaOk = true;
           if (form.isConnected) render();
         })

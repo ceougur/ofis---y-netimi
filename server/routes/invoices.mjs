@@ -1469,7 +1469,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const recut = existing.kind === "sale_return" && (existing.originalId || doc.original?.archived) && !sameReturn;
       if (recut) undoReturnCuts(user, existing, touched, `İade düzenlendi ${existing.number}`, { ownWithoutRecord: false });
       const pre = recut ? originalStateOf(doc.original, existing.accountId) : null;
-      const written = writeIssued(user, doc, payment, { id: existing.id, force, edit: { ...existing, rebought }, pre, keepEvents, keepers, keepPlan, oldCard, keepCheques, sameReturn, first, firstMove, oldEndorsed });
+      const written = writeIssued(user, doc, payment, { id: existing.id, force, edit: { ...existing, rebought, stockBefore }, pre, keepEvents, keepers, keepPlan, oldCard, keepCheques, sameReturn, first, firstMove, oldEndorsed });
       // S-258-68 = A: düzeltilen iade baştan bu hâliyle yazılmış gibidir; ondan sonraki iadeler kartı yeniden keser.
       if (recut && firstMove) for (const planId of returnRecut()?.recutLater(user, { accountId: existing.accountId, since: firstMove.at, include: first ? existing.id : "", note: `İade düzenlendi ${existing.number}`, grown: touched.grown }).cards || []) touched.plans.add(planId);
       // 2.5.0 İzleyen tur 2 — S241 = A (tasarım §20.1): Düzenle azalışlarının kaydı (payment_json.editCuts; kuyruk ve kapama defteri her kaydı faturaya gelen iade gibi okur — lib/cover-scope.mjs
@@ -4213,7 +4213,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
             note: noteFor(input),
             reason: stockReason(doc.kind),
             invoiceId,
-            force: force.stock === true,
+            // 2.5.8 T1-22: Düzenle'de faturanın eski ürünü burada sorulmaz; son durum denetimi yalnız stok düzenlemeden öncekinden de eksiye düşerse sorar. Yeni eklenen ürün burada sorulur.
+            force: force.stock === true || edit?.stockBefore.has(input.itemId) === true,
             unitCost: doc.kind !== "purchase" || index !== lastLineOf.get(input.itemId) ? 0 : edit ? editedCardPrice(edit, input.itemId, linePrices[index], recorded.get(input.itemId)) : linePrices[index],
             first: firstMove && { ...firstMove, by: keepers?.goods({ itemId: input.itemId, kind: stockKind(doc.kind), qty: line.qty })?.createdBy || user.id },
           });
