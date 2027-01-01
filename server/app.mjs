@@ -840,6 +840,8 @@ function buildApp(overrides, opening) {
       // 2.5.8 (teklif planı kural 14): neden ayrıca yazılır.
       if (/^\/api\/workspace\/offers(\/|$)/.test(pathname))
         throw new HttpError(403, `${archive.year} devir düzeltme oturumunda teklif ve sipariş yazılmaz: yeni yılın faturaları bu dosyada görünmediği için siparişin kalanı yanlış çıkardı. Oturumu bitirip teklif ve siparişi çalışma yılında düzenleyin.`, { code: "devir-renew-read-only" });
+      if (/^\/api\/admin\/trash(\/|$)/.test(pathname))
+        throw new HttpError(403, `${archive.year} devir düzeltme oturumunda Silinenler'den geri yükleme yapılmaz; oturum yalnız yeni düzeltmeleri aktarır. Teklif ve siparişi oturumu bitirip çalışma yılında geri yükleyin; silinmiş bir ${archive.year} kaydı gerekiyorsa oturumda yeniden yazın.`, { code: "devir-renew-read-only" });
       throw new HttpError(403, `${archive.year} devir düzeltme oturumunda yalnız fatura, cari, kasa, stok, çek / senet, taksit, banka ve KDV mahsup kayıtları ile Dönem Kilidi değiştirilir; bu işlem oturumda yapılamaz.`, { code: "devir-renew-read-only" });
     }
   }
