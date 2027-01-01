@@ -85,6 +85,15 @@ describe("2.5.8 gorunum-ekran-1 — ekran (istemcinin gerçek kodu)", () => {
     assert.match(kaynak("hof-ui.css"), /\.dynamic-detail-grid > \.hof-has-money > \.detail-value:not\(\.hof-money-text\) \{\n  display: none;/, "ham düğüm ekranda gizli");
   });
 
+  it("T1-32: kartta telefon aranan tutar hücresi ham değeriyle okunur (ham ve görünen yazı birleşince uydurma numara çıkardı)", () => {
+    const okunan = [];
+    const ham = { textContent: "5000000" };
+    const target = { textContent: "CEPHE BEDELİ50000005.000.000,00", querySelector: secici => (secici === ".detail-value" ? ham : { textContent: "CEPHE BEDELİ" }) };
+    const kod = dilim("hof-workspace.js", '    const label = HOF.columnOf(target.querySelector?.(".detail-label"));', "[0];");
+    vm.runInNewContext(`(() => { ${kod} })()`, { target, header: "", HOF: { columnOf: node => node.textContent }, extractPhones: value => { okunan.push(value); return []; } });
+    vm.runInNewContext(`(() => { ${kod} })()`, { target: { textContent: "0532 123 45 67" }, header: "Telefon", HOF: { columnOf: () => "" }, extractPhones: value => { okunan.push(value); return []; } });
+    assert.deepEqual(okunan, ["5000000", "0532 123 45 67"]);
+  });
   it("T1-33: doğrulanan özet kartı yoksa '0 özet kartı doğrulandı' yazılmaz; varsa sayısı yazılır", () => {
     const yazi = kart => {
       const ortam = { number: String, typesSummary: () => "", nice: String, LEVEL_TEXT: {}, verifiedCards: () => kart, analysis: { rowCount: 1, columnCount: 2, ms: 3, order: [], sector: { suggestion: "genel" }, quality: { score: 90 } } };
@@ -126,7 +135,8 @@ describe("2.5.8 gorunum-ekran-1 — ekran (istemcinin gerçek kodu)", () => {
     const HOF = { datasetKey: "ana", data: { rows: [satir, ic] }, vocab: { record: "dosya" }, sessions: { pages: () => [{ key: "ana" }, { key: "rehber" }] }, plans: { recordLabel: row => (row === ic ? row.ad : `${row.__hofKey} · ${row.ad}`) } };
     const { taskRecord, recordsByKey } = calistir(`${dilim("hof-workspace.js", "  const taskRecord = ", "\n  };")}\n${dilim("hof-workspace.js", "  const recordsByKey = ", "\n  };")}`, "taskRecord, recordsByKey", { HOF, esc: String });
     const yaz = (task, tek = true) => taskRecord(task, recordsByKey(HOF.data.rows), tek).replace(/<[^>]*>/g, "");
-    assert.equal(yaz({ caseKey: "2026/12" }), " · dosya 2026/12 · Nil Er Kayda Git");
+    assert.equal(yaz({ caseKey: "2026/12" }), " · dosya 2026/12 Kayda Git", "sayfası yazılmamış eski görev: numara bugün başka kişinin olabilir");
+    assert.equal(yaz({ caseKey: "2026/12", place: { session: "ana", tab: "Dosyalar", from: "Eski Liste" } }), " · dosya 2026/12 Kayda Git", "görevin sekmesi değişmiş: Kayda Git de sorar");
     assert.equal(yaz({ caseKey: "2026/12", place: { session: "ana", tab: "Dosyalar" } }), " · dosya 2026/12 · Nil Er Kayda Git");
     assert.equal(yaz({ caseKey: "satir:9" }), " · dosya Lale Uz Kayda Git");
     assert.equal(yaz({ caseKey: "2026/12" }, false), " · dosya 2026/12", "sayfası yazılmamış eski görev, iki sayfalı ofis");
@@ -326,11 +336,12 @@ describe("2.5.8 gorunum-ekran-1 — sunucu", { concurrency: false }, () => {
     for (const [ara, beklenen] of [
       ["kapıcıya", [`2026/12 · Nil Er kaydındaki not silinmedi; ${GECMIS}.`]], ["bıraktı anahtarı", [`2026/12 · Nil Er kaydındaki not silinmedi; ${GECMIS}.`]], ["ISLAK İMZA", ["2026/40 · Lale Uz kaydındaki görüşme notu silinmedi; kartında duruyor."]],
       ["ARAÇ haczi", [`2026/12 · Nil Er kaydındaki haciz silinmedi; ${GECMIS}.`]], ["01.10.2026", [`2026/12 · Nil Er kaydındaki haciz silinmedi; ${GECMIS}.`]],
-      ["0532 123 45 67", tel], ["+90 532 123 45 67", tel], ["905321234567", tel], ["(0532) 123-45-67", tel], ["5321234567", tel], ["123 45 67", tel],
+      ["0532 123 45 67", tel], ["+90 532 123 45 67", tel], ["905321234567", tel], ["(0532) 123-45-67", tel], ["5321234567", tel], ["123 45 67", tel], ["0532.123.45.67", tel],
     ]) assert.deepEqual(await nerede(ara), beklenen, ara);
     for (const ara of ["%", "0532 111 22 33", "kapıcı yokki"]) assert.match((await nerede(ara))[0], /kayıt bulunamadı/, ara);
     // Kısa sayı telefonda aranmaz (T4-35'teki gibi ilgisiz satır getirirdi).
-    assert.ok(!(await nerede("123")).some(text => text.includes("telefon")));
+    // "0001234" gibi çek numarasının baştaki sıfırları haneden sayılmaz; "1.234.567" tutardır.
+    for (const ara of ["123", "0001234", "00000012", "1.234.567"]) assert.ok(!(await nerede(ara)).some(text => text.includes("kaydındaki telefon")), ara);
   });
 
   it("T4-22: aynı Dosya No iki kişideyken yalnız yazıldığı sayfadaki kişinin adı; eski (sayfası yazılmamış) notta ad yazılmaz", async () => {
@@ -342,7 +353,7 @@ describe("2.5.8 gorunum-ekran-1 — sunucu", { concurrency: false }, () => {
     assert.deepEqual(await nerede("zamansız"), [`2026/12 · Nil Er kaydındaki not silinmedi; ${GECMIS}.`]);
     side.db.prepare("UPDATE audit_events SET payload_json = json_remove(payload_json, '$.caseSource') WHERE entity_id = ?").run(eski.id);
     const [cevap] = await nerede("zamansız");
-    assert.equal(cevap, `2026/12 numaralı kayıttaki not silinmedi; ${GECMIS} (numara birden çok kayıtta, kime ait olduğu belli değil).`);
+    assert.equal(cevap, `2026/12 numaralı kayıttaki not silinmedi; ${GECMIS} (kime ait olduğu belli değil).`);
     // Görüşme notu numaraya bağlıdır, iki sayfada da görünür.
     assert.equal((await api.client.put(`${W}/case-notes/${encodeURIComponent("2026/12")}`, { note: "Ortak görüşme" })).status, 200);
     assert.ok(!/Nil|Mehmet/.test((await nerede("ortak görüşme")).join()), "kişi adı yok");
@@ -368,9 +379,37 @@ describe("2.5.8 gorunum-ekran-1 — sunucu", { concurrency: false }, () => {
     assert.match((await nerede("gizlenecek", oteki))[0], /kayıt bulunamadı/);
   });
 
+  it("T4-22: çok kayıtta geçen söz: bakılmayan satır varsa 'bulunamadı' denmez, başka kayıt olduğu söylenir", async () => {
+    const ekle = (no, kac, soz) => { for (let i = 0; i < kac; i += 1) side.db.prepare("INSERT INTO notes (id, case_key, note, created_by, created_at) VALUES (?, ?, ?, 'x', '2026-10-01T00:00:00.000Z')").run(`kalabalik-${soz}-${no}-${i}`, no, `${soz} ${i}`); };
+    await yaz("2026/40", "notes", { note: "Yıldızlı ilk" });
+    ekle("2099/1", 200, "Yıldızlı"); // bugün hiçbir sayfada olmayan numara: kartı yok
+    assert.deepEqual(await nerede("yıldızlı"), ["Bu söz çok kayıtta geçiyor, hepsine bakılamadı; aramaya bir söz daha ekleyin."]);
+    assert.deepEqual(await nerede("yıldızlı ilk"), [`2026/40 · Lale Uz kaydındaki not silinmedi; ${GECMIS}.`]);
+    await yaz("2026/40", "notes", { note: "Papatyalı ilk" });
+    ekle("2026/12", 200, "Papatyalı");
+    const [biri, ...kalan] = await nerede("papatyalı");
+    assert.match(biri, /^2026\/12/);
+    assert.deepEqual(kalan, ["Bu aramaya uyan başka kayıt da var; numara, ad ya da tutarla daraltın."]);
+  });
+
+  it("T4-22: numara aynı sayfada iki satırdaysa ad yazılmaz; gizli sekmedeki sekmesiz satırın ve programda eklenen kaydın notu çıkmaz", async () => {
+    const hazir = await must("oku", api.post(`${W}/dataset/stage`, { kind: "excel", fileName: "uc.xlsx", sheets: [["Borçlu", ["Dosya No", "Ad", "Semt"], ["2028/1", "Ada Bir", "Merkez"]], ["Kefil", ["Dosya No", "Ad", "Teslim Yeri"], ["2028/1", "Ege İki", "Depo"], ["2028/2", "Su Üç", "Depo"]]].map(([name, ...matrix]) => ({ name, matrix, start: { r: 0, c: 0 } })) }));
+    await must("yükle", api.post(`${W}/dataset/commit`, { stageId: hazir.stageId, mode: "session", confirm: true }));
+    const page = (await sayfalar()).find(item => item.current).key;
+    await must("yeni kayıt", api.post(`${W}/records?hofPage=${encodeURIComponent(page)}`, { values: { "Dosya No": "2028/3", Ad: "Can Dört", "Teslim Yeri": "Depo" }, sheet: "Kefil" }));
+    side.db.prepare("UPDATE dataset_rows SET tab = '', values_json = json_remove(values_json, '$.__sheet') WHERE case_key = '2028/2'").run();
+    for (const no of ["2028/1", "2028/2", "2028/3"]) await yaz(no, "notes", { note: `Menekşe ${no.at(-1)}` }, page);
+    const cikan = async () => (await nerede("menekşe")).map(text => text.split(" not ")[0]).sort();
+    assert.deepEqual(await cikan(), ["2028/1 numaralı kayıttaki", "2028/2 · Su Üç kaydındaki", "2028/3 · Can Dört kaydındaki"]);
+    await must("gizle", api.post(`${W}/tabs/hide?hofPage=${encodeURIComponent(page)}`, { tab: "Kefil", confirm: true }));
+    assert.deepEqual(await cikan(), ["2028/1 · Ada Bir kaydındaki"]);
+    await must("sayfa sil", api.post(`${W}/sessions/delete`, { key: page, confirm: true }));
+    await must("ilk sayfa", api.post(`${W}/sessions/select`, { key: ilk }));
+  });
+
   it("T4-22: personel kartı aranmaz (KVKK, 2.4.4) ve yanıt bunu söyler; yalnız geçmişi gören kullanıcıya personel adı yazılmaz; geçmiş yetkisi olmayan soramaz", async () => {
     await must("personel", api.post(`${W}/staff`, { fullName: "Saklı Çalışan", phone: "0500 111 22 33" }));
-    for (const ara of ["Saklı Çalışan", "0500 111 22 33"]) assert.match((await nerede(ara)).join(), /^Bu aramaya uyan kayıt bulunamadı.* Personel kartı burada aranmaz; kendi ekranından bakın\.$/);
+    for (const ara of ["Saklı Çalışan", "0500 111 22 33"]) assert.match((await nerede(ara)).join(), /^Bu aramaya uyan kayıt bulunamadı.* Telefon en az 7 hanesiyle aranır\. Personel kartı, kaldırılan sekmedeki kaydın notu ve serbest sayfa satırının notu burada aranmaz; kendi ekranından bakın\.$/);
     const denetci = await kisi(side.server, api, "denetci", "personel", { add: ["audit.view"] });
     assert.deepEqual(await nerede("kapıcıya", denetci.client), [`2026/12 · Nil Er kaydındaki not silinmedi; ${GECMIS}.`], "notu kaydın kartında herkes görür");
     const personel = await kisi(side.server, api, "sade", "personel");
@@ -444,7 +483,7 @@ describe("2.5.8 gorunum-ekran-1 — sunucu", { concurrency: false }, () => {
     side.db.prepare("UPDATE invoices SET number = 'SAT2027000000001' WHERE id = ?").run(b.id);
     const bul = async q => (await must(q, api.get(`${W}/invoices?q=${encodeURIComponent(q)}`))).invoices.map(item => item.id).sort();
     assert.deepEqual(await bul("93"), [a.id, c.id, d.id].sort());
-    assert.deepEqual(await bul("4222"), []);
+    assert.deepEqual([await bul("4222"), await bul("feedbee")], [[], []], "sekiz haneden kısa ETTN parçası");
     assert.deepEqual(await bul("öbür"), [b.id, c.id, d.id].sort());
     assert.deepEqual(await bul("sat2027"), [b.id]);
     assert.deepEqual([await bul("FEEDBEE1"), await bul("feedbee1-1111-4222-8333-944455556666")], [[b.id], [b.id]]);

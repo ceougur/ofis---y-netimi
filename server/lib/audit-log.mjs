@@ -590,8 +590,9 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
   const CASE_SCAN = 200; // tür başına bakılan satır: kartta görünmeyenler sınırı doldurmasın
   // Telefon yazıldığı gibi saklanır: "+90 532 …", "0532 …" ve "532…" aynı numaradır; yalnız hanelerine bakılır. Yedi haneden kısası tutar ya da dosya no da olabilir.
   const phoneDigits = q => {
-    const digits = /^[\d\s()+-]+$/.test(q) && !dayOf(q.trim()) ? q.replace(/\D/g, "") : "";
-    return digits.length < 7 ? "" : digits.replace(/^(?:00)?90(?=\d{10}$)|^0+/, "");
+    const digits = /^[\d\s().+-]+$/.test(q) && !dayOf(q.trim()) ? q.replace(/\D/g, "") : "";
+    const bare = digits.replace(/^(?:00)?90(?=\d{10}$)|^0+/, ""); // "0001234" çek numarasıdır: sıfırsız hali sayılır
+    return bare.length < (q.includes(".") ? 10 : 7) ? "" : bare; // noktalı kısa sayı tutardır
   };
   const DIGITS = column => `replace(replace(replace(replace(replace(replace(${column}, ' ', ''), '-', ''), '(', ''), ')', ''), '.', ''), '+', '')`;
   function caseRows(terms, q) {
@@ -608,15 +609,16 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
             if (!day) return [[`${spec.column} GLOB ?`, globOf(term)]];
             return spec.days ? [[`(${spec.days.map(column => `substr(${column}, 1, 10) = ?`).join(" OR ")})`, ...spec.days.map(() => day)]] : [["0"]];
           });
-      const list = store.all(`SELECT ${spec.id || "id"} AS id, case_key AS key FROM ${spec.table} WHERE ${parts.map(([sql]) => sql).join(" AND ")} ORDER BY rowid DESC LIMIT ${CASE_SCAN}`, ...parts.flatMap(([, ...values]) => values));
+      const list = store.all(`SELECT ${spec.id || "id"} AS id, case_key AS key FROM ${spec.table} WHERE ${parts.map(([sql]) => sql).join(" AND ")} ORDER BY rowid DESC LIMIT ${CASE_SCAN + 1}`, ...parts.flatMap(([, ...values]) => values));
+      if (list.length > CASE_SCAN) more = true; // bakılmayan satır var
       const said = new Set();
-      for (const item of list) {
+      for (const item of list.slice(0, CASE_SCAN)) {
         const card = cardOf(item);
         if (!card) continue;
         const no = /^(?:satir:|case-)/.test(card.key) ? "" : card.key;
         const name = card.record ? String(rowNames([card.record])[0] || "") : "";
         const label = card.record ? (no ? rowLabel(no, name) : name) : no && `${no} numaralı`;
-        const text = `${label ? `${label} ${card.record ? "kaydındaki" : "kayıttaki"}` : "Adı yazılmamış kayıttaki"} ${spec.kind} silinmedi; ${spec.place}${card.record ? "" : " (numara birden çok kayıtta, kime ait olduğu belli değil)"}.`;
+        const text = `${label ? `${label} ${card.record ? "kaydındaki" : "kayıttaki"}` : "Adı yazılmamış kayıttaki"} ${spec.kind} silinmedi; ${spec.place}${card.record ? "" : " (kime ait olduğu belli değil)"}.`;
         if (said.has(text)) continue;
         if (said.size === LIVE_MAX) {
           more = true;
@@ -741,12 +743,12 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
     const found = liveRows(terms, new Set(deleted.map(event => event.entityId)), q);
     const live = [...(has("invoices") ? [] : events(standing, LIVE_MAX + 1).map(cancelledSentence)), ...found.rows];
     answers.push(...live.slice(0, LIVE_SHOWN));
-    if (found.more || live.length > LIVE_SHOWN) answers.push({ state: "more", text: "Bu aramaya uyan başka kayıt da var; numara, ad ya da tutarla daraltın." });
+    if (found.more || live.length > LIVE_SHOWN) answers.push({ state: "more", text: answers.length ? "Bu aramaya uyan başka kayıt da var; numara, ad ya da tutarla daraltın." : "Bu söz çok kayıtta geçiyor, hepsine bakılamadı; aramaya bir söz daha ekleyin." });
     if (!answers.length) {
       const closed = [...new Set(LIVE.filter(spec => !can(spec.table)).map(spec => AREAS[TABLE_PERMISSIONS[spec.table]]))];
       const head = closed.length ? `Bu aramaya uyan silme izi yok; duran kayıt görebildiğiniz bölümlerde bulunamadı (görme yetkiniz olmadığı için aranmayan: ${closed.join(", ")}).` : "Bu aramaya uyan kayıt bulunamadı ve bu şirketin geçmişinde silme izi yok.";
       const elsewhere = closed.length ? "Kayıt başka şirkette ya da bir arşiv yılında olabilir." : "Kayıt başka şirkette ya da bir arşiv yılında olabilir ya da hiç kaydedilmemiştir.";
-      answers.push({ state: "none", text: `${head} ${lostSentence() || elsewhere} Personel kartı burada aranmaz; kendi ekranından bakın.` });
+      answers.push({ state: "none", text: `${head} ${lostSentence() || elsewhere} Telefon en az 7 hanesiyle aranır. Personel kartı, kaldırılan sekmedeki kaydın notu ve serbest sayfa satırının notu burada aranmaz; kendi ekranından bakın.` });
     }
     return { answers, found: answers[0].state !== "none" };
   }

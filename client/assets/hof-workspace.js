@@ -899,8 +899,9 @@
     const foreign = Boolean(place) && place.session !== HOF.datasetKey;
     const row = foreign ? null : place?.tab ? (HOF.data?.rows || []).find(item => item.__hofKey === task.caseKey && String(item.__sheet || "") === place.tab) : records.get(task.caseKey);
     const opens = place ? !place.deleted && !place.missing && (foreign ? HOF.sessions.pages().some(page => page.key === place.session) : Boolean(row)) : Boolean(row) && (own || singlePage);
-    // Kişinin adı yalnız görevin kaydı kesinse (düğme de o zaman çıkar); yoksa bugünkü gibi Dosya No: aynı numara başka kişinin olabilir.
-    const name = (row && (own || opens) && HOF.plans?.recordLabel?.(row)) || (own ? "" : task.caseKey);
+    // Kişinin adı yalnız görevin kaydı kesinse; yoksa Dosya No: sayfası yazılmamış ya da başka sekmeye geçmiş (place.from; Kayda Git de sorar) numara bugün başka kişinin olabilir.
+    const sure = own || (opens && place && !place.from);
+    const name = (row && sure && HOF.plans?.recordLabel?.(row)) || (own ? "" : task.caseKey);
     const go = opens ? ` <button type="button" class="hof-link-button" data-go="${esc(task.caseKey)}"${place ? ` data-go-page="${esc(place.session)}" data-go-tab="${esc(place.tab || "")}" data-go-from="${esc(place.from || "")}"` : ""}>Kayda Git</button>` : "";
     return ` · ${esc(HOF.vocab.record)}${name ? ` ${esc(name)}` : ""}${place?.deleted ? " · sayfası silinmiş" : go}`;
   };
@@ -1648,7 +1649,7 @@
     const header = cell ? HOF.tableHeaders(cell.closest("table"))[cell.cellIndex] || "" : "";
     const label = HOF.columnOf(target.querySelector?.(".detail-label"));
     if (!/(telefon|tel\b|gsm|cep)/i.test(`${header} ${label}`)) return;
-    const number = extractPhones(target.textContent)[0];
+    const number = extractPhones((target.querySelector?.(".detail-value") || target).textContent)[0]; // kartta ham değer: tutarın görünen yazısıyla birleşince numaraya benzer
     if (!number) return;
     event.preventDefault();
     openWhatsApp(number);
