@@ -3151,6 +3151,30 @@ html.hof-home .hof-home-foot .hof-summary-help {
 html.hof-home .hof-home-foot [data-kpi="money"] > .hof-summary-help {
   flex-shrink: 100000000; /* tarih özetinden önce "44 kayıtta tutar" kısalır */
 }
+/* 2.5.8 T3-51 / T4-31: çok sayfalı tabloda yer daralınca toplamın rakamı kesiliyordu. Tutar hiç kesilmez; sıra: "kayıtta tutar", tarih özetinin sonu, en son adlar (tamamı ipucunda). */
+html.hof-home .hof-home-foot > #hof-summary {
+  container-type: inline-size;
+}
+html.hof-home .hof-home-foot .hof-summary-value {
+  max-width: none;
+}
+html.hof-home .hof-home-foot > #hof-summary .hof-summary-card[data-kpi="money"] {
+  flex-shrink: 0.1;
+}
+@media (max-width: 1279px) {
+  /* Sayfa düğmelerinin yanında tutara yer kalmıyorsa düğmeler alt satıra iner. */
+  html.hof-home .hof-home-foot {
+    flex-wrap: wrap;
+  }
+  html.hof-home .hof-home-foot > #hof-summary {
+    flex-basis: 320px;
+  }
+}
+@container (max-width: 740px) {
+  html.hof-home .hof-home-foot [data-kpi="money"] > .hof-summary-help {
+    display: none;
+  }
+}
 html.hof-home .hof-foot-count {
   flex: none;
   margin-left: auto;
