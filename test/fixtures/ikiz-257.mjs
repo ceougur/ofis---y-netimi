@@ -137,6 +137,8 @@ export function diziUret(R, yol, { iadeli = 0, karisik = 0, arada = 0 } = {}) {
   for (let i = R.int(2, 5); i > 0; i--) rastgele();
   if (ASIL[hazir] && !say(ASIL[hazir])) ekle(ASIL[hazir]);
   if (hazir && !say(hazir)) ekle(hazir);
+  // İadenin taksitlerini tükettiği kartın silinecek taksiti yoktur: hedeften hemen önce taksitleri duran bir kart daha.
+  if (tur === "tek-taksit-siler") ekle("kart");
   const x = ekle(tur);
   const hedef = adim.indexOf(x);
   hedefVar = true;
@@ -251,9 +253,12 @@ async function taraf({ now, company = "" }) {
     },
     "mahsup-kaldir": async (o, x) => (await ok("mahsup kaldır", api.del(w(`invoices/${o.mahsup[x.f].f}/offsets/${o.mahsup[x.f].id}`))), silinen(o.mahsup[x.f].id)),
     "tek-taksit-siler": async (o, x) => {
-      const { items } = await ok("kart oku", api.get(w(`plans/${o.kart[x.p]}`)));
+      let kart = o.kart[x.p];
+      const oku = async () => (await ok("kart oku", api.get(w(`plans/${kart}`)))).items;
+      let items = await oku();
+      if (!items.length) [kart, items] = [(kart = o.kart.at(-1)), await oku()];
       const { id } = items[x.i % items.length];
-      await ok("taksit sil", api.del(w(`plans/${o.kart[x.p]}/items/${id}`)));
+      await ok("taksit sil", api.del(w(`plans/${kart}/items/${id}`)));
       return silinen(id);
     },
     "kart-sil": async (o, x) => (await ok("kart sil", api.del(w(`plans/${o.kart[x.p]}?cashForce=1`))), silinen(o.kart[x.p])),
@@ -458,7 +463,7 @@ export async function ikizDevir({ yollar }) {
       // Devirden gelen kart ve çek silinmez (devir açılış satırı, 409 devir-row): silinip geri yüklenen kayıt yeni yılda açılır; taksit tahsilatı ve çekin işlemleri devirden gelenle sınanır.
       if (yol.startsWith("siparis") && hazir !== "siparis") await herkes(T => T.yap(T.O[yol], { a: "siparis", t: 30000, k: "2027-01-12" }, gun));
       // Yeni yılda silinip geri yüklenen iadenin aslı, mahsubun iki faturası.
-      if (geri === "geri-yukle") for (const a of hazir === "mahsup" ? ["fatura", "alis"] : ASIL[hazir] ? [ASIL[hazir]] : []) await herkes(T => T.yap(T.O[yol], { a, t: 40000, k: "2027-01-11", n: 2, ilk: "2027-01-15", pesin: 5000 }, gun));
+      if (geri === "geri-yukle") for (const a of hazir === "mahsup" ? ["fatura", "alis"] : ASIL[hazir] ? [ASIL[hazir]] : []) await herkes(T => T.yap(T.O[yol], { a, t: 40000, k: "2027-01-12", n: 2, ilk: "2027-01-15", pesin: 5000 }, gun));
       const yeni = geri === "geri-yukle" || hazir === "siparis" || Object.values(ASIL).includes(hazir) ? hazir : "";
       if (yeni) await herkes(T => T.yap(T.O[yol], { a: yeni, t: 20000, k: "2027-01-12", f: 0, g: 0, nakit: 9000, s: 0, avans: true, n: 2, ilk: "2027-01-15", pesin: 5000, vade: "2027-02-15" }, gun));
       const son = liste => A.O[yol][liste].length - 1;

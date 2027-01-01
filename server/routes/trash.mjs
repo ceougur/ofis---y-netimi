@@ -99,7 +99,7 @@ export const rowTitle = values => {
   return parts.join(" · ");
 };
 
-export function registerTrashRoutes(router, { store, bank, auth, audit, events, dataset, profile, free, trash, documents, accounts = null, stock = null, cheques = null, invoices = null, offers = null, plans = null, returnRecut = null, period = null, bankModule = () => null, doubtful = () => null, staff = () => null, errorLog = null, money: moneyLines = null, now: clock = systemClock }) {
+export function registerTrashRoutes(router, { store, bank, auth, audit, events, dataset, profile, free, trash, documents, accounts = null, stock = null, cheques = null, invoices = null, offers = null, plans = null, returnRecut = null, period = null, bankModule = () => null, doubtful = () => null, staff = () => null, banks = () => null, errorLog = null, money: moneyLines = null, now: clock = systemClock }) {
   const now = () => clock().toISOString();
   // Yargıç K2 (plan §3.8 "Silinenler'den geri yükleme", §9.2/7, §3.9 K7): banka bağlı satır geri yüklenirken kaynak modül yetkisi + bank.move,
   // pasif hesap 400, eksi bakiye son durumla (Engelle 409 cash-blocked, Uyar 409 cash-negative + accountId → "Yine de Geri Yükle" cashForce ya da negativeOk; hakem K5).
@@ -225,8 +225,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
     // 2.5.8: silinen teklif ve siparişler (kalemleri yerinde durur).
     items.push(...(offers?.deletedList ? offers.deletedList() : []));
     // 2.5.8 (S-258-34 = A): silinen banka hesabı ve POS tanımı.
-    const banks = bankModule?.();
-    items.push(...(banks?.deletedList ? banks.deletedList() : []), ...(banks?.pos?.deletedList ? banks.pos.deletedList() : []));
+    items.push(...(banks()?.deletedList?.() || []), ...(banks()?.pos?.deletedList?.() || []));
     if (seesStaff(user))
       for (const item of trash.staff())
         items.push({ id: `trash:${item.id}`, kind: "staff", ref: item.ref, title: item.name, detail: "", deletedAt: item.deleted_at, actorId: item.deleted_by, actorName: item.actor_name, restorable: true, note: `Personel Raporu'na bütün bilgileriyle geri döner. Silinen kart ${STAFF_KEEP_DAYS} gün saklanır, sonra kalıcı olarak silinir.` });
@@ -448,7 +447,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
     }
 
     if (source === "bank-account" || source === "pos") {
-      const service = source === "pos" ? bankModule?.()?.pos : bankModule?.();
+      const service = source === "pos" ? banks()?.pos : banks();
       if (!service?.restoreDeleted) throw new HttpError(400, "Bilinmeyen öğe.");
       // Silmeyle simetrik yetki (routes/bank.mjs, routes/bank-pos.mjs).
       const [permission, label] = source === "pos" ? ["bank.pos", "POS Tanımlama"] : ["bank.accounts", "Banka Hesabı Tanımlama ve Açılış"];

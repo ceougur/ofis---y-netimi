@@ -1571,7 +1571,7 @@ export function createPos({ store, bank, money, period, settings, audit, now, lo
   }
 
   return {
-    list, detail, create, update, setStatus, remove, addRates, movePending, rateRows,
+    list, detail, create, update, setStatus, remove, deletedList, restoreDeleted, addRates, movePending, rateRows,
     pick, reconcile, runQueue, drain, confirm, beforeLock, settleDue: drain,
     pendingStats, calendarView, flows, sales, saleDetail, saleByRef, eventInfo, choices, voidTarget, preview, origins,
     commissionInvoices, commissionReport, createCommissionDrafts, autoDrafts, invoiceIssued, checkItems, problems, dueGroups, isReady,

@@ -803,7 +803,7 @@ function buildApp(overrides, opening) {
   registerDueRoutes(router, { ...context, calendar: () => context.tableReports?.calendar });
   const documents = registerDocumentRoutes(router, context);
   undo.push(() => documents.stop());
-  registerTrashRoutes(router, { ...context, staff: () => context.staff, documents, invoices: context.invoices, bankModule: () => context.bankAccounts?.module, doubtful: () => context.doubtful });
+  registerTrashRoutes(router, { ...context, staff: () => context.staff, banks: () => context.bankAccounts, documents, invoices: context.invoices, bankModule: () => context.bankAccounts?.module, doubtful: () => context.doubtful });
   registerFreeRoutes(router, { ...context, readGoogleSheet });
   registerChatRoutes(router, context);
   registerDatasetRoutes(router, context);

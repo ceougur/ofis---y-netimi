@@ -32,6 +32,7 @@ import { assertLines, carryLines, openingLines, reclassLines } from "./voucher.m
 import { bankPassiveError, negativeConfirmed } from "./module-ref.mjs";
 import { CHEQUE_SUB_NAMES, assertNoPendingCollections, chequeSubTrial } from "./collections.mjs";
 import { mainOfSub } from "../cheque-gl.mjs";
+import { canUser } from "../permissions.mjs";
 
 // limit: hesabın limit alanı (plan §3.5 "KMH Limiti alanı" yalnız Vadesiz; §3.9 "KMH ya da kart limiti"; Kredi Hesabı'nda ekranın "Kredi Limiti" bilgi
 // alanı — eksi bakiye denetimine girmez). Limit alanı olmayan türde 0'dan büyük limit 400 bank-limit (hakem K7).
