@@ -3,7 +3,8 @@
 // DERS 59: kartı açılış sırasıyla kesen kod "tek iş, 300 iade"de (20 Şubat 200), kilit kalkınca iadenin eski notunu kesen kod aynı örneğin "kilit kalkar" hâlinde (Kalan toplamı 100) ve "yanlış ödeme" örneklerinde
 // (20 Şubat 400), iadeyi iki ölçünün büyüğüyle not eden kod "stoktan 100" örneğinin devredilmiş hâlinde (20 Şubat 200), ön ödemeyi iade serbestken ölçen kod "bir kısmı bölünmemiş" örneklerinde (Ödenen toplamı 300),
 // geri yüklenen tahsilatın sığıp sığmadığına iade dururken bakan kod "geri yüklenir" örneklerinde (409), Mahsup Et'i önce açılan karttan düşen kod Mahsup Et örneklerinde (26 Ekim 500), kilitliyken işin yalnız bir
-// kartını nota alan kod "270'lik iş" örneğinde (kartların Tutar'ı 250) düşer.
+// kartını nota alan kod "270'lik iş" örneğinde (kartların Tutar'ı 250), kart seçilmeden alınan parayı öbür işe kaydıran kod "60 alınmış" örneğinde (26 Ekim 240), kartın açıldığı andaki borca yalnız sonradan satır
+// yazılınca bakan kod "alış kartlardan önce" örneğinde (26 Ekim 500) düşer.
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
 import { MAYIS, OCAK, SUBAT, elle, g, iade, karttan, kos, parcaliFatura, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
@@ -35,8 +36,10 @@ const geriYukle = gun => elle(gun, async (p, o) => {
   o.geri = status === 200 ? GELDI : `${status} ${data?.error || error}`;
 });
 const iadeDuzelt = (gun, tutar) => elle(gun, (p, o) => p.ok("iade düzenlenir", p.api.post(p.w(`invoices/${o.i[0]}/edit`), { kind: "sale_return", accountId: o.C, originalId: o.f[1].arsiv || o.f[1].id, issueDate: g("10.01"), lines: [{ originLineId: o.f[1].line, name: "Hizmet", qty: String(tutar / 10), unit: "Adet", unitPrice: "10", vatRate: "0" }], payment: {} })));
+const alis = (gun, tutar) => elle(gun, async (p, o) => { o.alis = await p.fatura(o.C, g(gun), tutar / 10, { rest: "open" }, { kind: "purchase", fiyat: 10 }); });
+/** Alış faturası o gün kesilir; adımlarda alis(…) varsa o fatura kullanılır. */
 const mahsup = (gun, sira, tutar) => elle(gun, async (p, o) => {
-  const alisi = await p.fatura(o.C, g(gun), tutar / 10, { rest: "open" }, { kind: "purchase", fiyat: 10 });
+  const alisi = o.alis || (await p.fatura(o.C, g(gun), tutar / 10, { rest: "open" }, { kind: "purchase", fiyat: 10 }));
   o.mahsup = { fatura: o.f[sira].id, no: (await p.mahsup(o.f[sira].id, "invoice", alisi.id, tutar, g(gun))).offsetId };
 });
 const mahsupSil = gun => elle(gun, (p, o) => p.ok("Mahsup Et silinir", p.api.del(p.w(`invoices/${o.mahsup.fatura}/offsets/${o.mahsup.no}`))));
@@ -56,6 +59,10 @@ const bolunmemis = [parcaliFatura("01.09", 600, "20.11"), kart("02.09", 600, [["
 // Mahsup Et: birinci iş 600 (10 Ekim 300, 10 Nisan 300), ikinci iş 500: önce açılan kart 5 Şubat 300, sonra açılan 20 Ekim 200.
 const ekimli = [parcaliFatura("01.09", 600, "10.10"), kart("02.09", 600, [["10.10", 300], ["10.04", 300]]), parcaliFatura("10.09", 500, "20.10"), kartlar("11.09", [["05.02", 300]], [["20.10", 200]])];
 const MAHSUPLU = { ekim: 300, kalan: { "10.10": 300, "10.04": 300, "05.02": 250 }, gec: [300, 550, 550, 850] };
+// Birinci iş 600 (20 Ekim 300, 10 Nisan 300), ikinci iş 500: önce açılan kart 5 Şubat 300, sonra açılan 10 Ekim 200. Kart seçilmeden alınan 60, 10 Ekim'e sayılır.
+const ekimOnce = [parcaliFatura("01.09", 600, "20.10"), kart("02.09", 600, [["20.10", 300], ["10.04", 300]]), parcaliFatura("10.09", 500, "10.10"), kartlar("11.09", [["05.02", 300]], [["10.10", 200]])];
+// Alış faturası ikinci işten ve kartlarından önce kesilmiş; Mahsup Et'ten sonra başka kayıt yok. Önce açılan kart 20 Ekim 200, sonra açılan 5 Şubat 300.
+const alisOnce = [parcaliFatura("01.09", 600, "10.10"), kart("02.09", 600, [["10.10", 300], ["10.04", 300]]), alis("05.09", 250), parcaliFatura("10.09", 500, "20.10"), kartlar("11.09", [["20.10", 200]], [["05.02", 300]])];
 // 270'lik iş: önce açılan kart 7 Mart 150, sonra açılan 20 Aralık 120. Mahsup Et 200 aralığı bitirir, marttan 80 düşer; 20'lik iade marttan.
 const is270 = [parcaliFatura("10.09", 270, "20.12"), kartlar("11.09", [["07.03", 150]], [["20.12", 120]])];
 
@@ -78,6 +85,8 @@ const H = {
   "250 Mahsup Et, 200 iade": { adim: () => [...ekimli, mahsup("15.09", 1, 250), iade("18.09", 1, 200)], ekim: 300, gec: [300, 350, 350, 650], kalan: { "10.10": 300, "10.04": 300, "05.02": 50 } },
   "200 iade, 250 Mahsup Et": { adim: () => [...ekimli, iade("15.09", 1, 200), mahsup("18.09", 1, 250)], ekim: 300, gec: [300, 350, 350, 650], kalan: { "10.10": 300, "10.04": 300, "05.02": 50 } },
   "100 alınmış, 250 Mahsup Et, ocakta 200 iade": { adim: () => [...ekimli, tahsilat("14.09", 100), mahsup("15.09", 1, 250), iade("10.01", 1, 200)], ekim: 200, gec: [200, 250, 250, 550], kalan: { "10.10": 200, "10.04": 300, "05.02": 50 } },
+  "60 alınmış, ikinci işe 400 Mahsup Et": { adim: () => [...ekimOnce, tahsilat("14.09", 60), mahsup("15.09", 1, 400)], ekim: 300, gec: [300, 340, 340, 640], kalan: { "20.10": 300, "10.04": 300, "05.02": 40 } },
+  "alış kartlardan önce kesilmiş, ikinci işe 250 Mahsup Et": { adim: () => [...alisOnce, mahsup("15.09", 1, 250)], ...MAHSUPLU },
   // Alış faturası durur: bağı kalkan 250 en eski borca (10 Ekim) sayılır.
   "ikinci işe 250 Mahsup Et, sonra silinir": { adim: () => [...ekimli, mahsup("15.09", 1, 250), mahsupSil("18.09")], ekim: 250, gec: [250, 550, 550, 850], kalan: { "10.10": 50, "10.04": 300, "20.10": 200, "05.02": 300 } },
   "270'lik iş: 200 Mahsup Et, ocakta 20 iade": { adim: () => [...is270, mahsup("15.09", 0, 200), iade("10.01", 0, 20)], gec: [0, 0, 0, 50], kalan: { "07.03": 50 }, kilitliTutar: 270 },
