@@ -1104,6 +1104,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const own = balance && known.length ? writeOffDebtGuard(store, party, known, { action, kind, writtenOn: vatOf.writtenOn }) : null;
     return balance && { check: () => (balance.check(), own?.check()) };
   }
+  // S-258-116 = A: stoktan müşteri iadesi, üründen yapılan satışın değersiz yazılmış kısmına inemez.
+  const stockReturnGuardOf = (party, itemId, action) => writeOffBalanceGuard(store, party) && writeOffDebtGuard(store, party, itemId, { action, writtenOn: vatOf.returnedOn });
   // 2.4.5 madde 6 → 2.5.0 Ç5-B: carinin elle Borç / Alacak, açılış, stok ve karşılıksız satırlarının Kalan'ı — TYK'nın NET görünümünden (G1; karar (5)).
   // Dönüş: defter satırı kimliği → { side, remaining, covered } (TL).
   // result: çağıranın aynı defterle kurduğu kuyruk (cari kartı) — verilirse yeniden kurulmaz.
@@ -7731,5 +7733,5 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     doc.paymentDraft = {};
     return writeDraft(user, doc);
   }
-  return { restoreOffset, prepareRepeats: safeRepeats, writeOffGuardOf, returnCuts, pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, searchItems, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
+  return { restoreOffset, prepareRepeats: safeRepeats, writeOffGuardOf, stockReturnGuardOf, returnCuts, pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, searchItems, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
 }

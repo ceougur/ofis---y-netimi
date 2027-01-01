@@ -1049,6 +1049,7 @@ function pastDropOf(store, lines) {
  * tahsilat da düşülmüş açık. Çağrı writeOffBalanceGuard gibidir (önce kurulur, yazımlardan sonra check). writtenOn: lib/bank/doubtful-vat.mjs. Son devirden ESKİ yılın satırı silinemez
  * (Devri Yenile yalnız son yılı açar): çıkmaz olmasın diye sayılmaz, işlem eskisi gibi kabul edilir.
  * S-258-99 = A: faturasız borçta (Borç Yaz, cariye verilen para ve stok satışı satırı, Yeni Borç kartı) da aynı kural. kind: cari hareketinin türü ("out": ödeme).
+ * S-258-116 = A: stoktan müşteri iadesinde de (debtIds yerine ürün, writtenOn yerine returnedOn).
  */
 export function writeOffDebtGuard(store, party, debtIds, { action = "cancel", kind = "", writtenOn }) {
   const read = () => {
@@ -1066,6 +1067,7 @@ export function writeOffDebtGuard(store, party, debtIds, { action = "cancel", ki
       const fatura = ["bu faturanın", "faturadan", "Faturanın"];
       const borc = ["bu borcun", "borçtan", "Borcun"];
       const kart = ["bu kartın", "karttan", "Kartın"];
+      const satis = ["bu üründen yapılan satışın", "satıştan", "Satışın"];
       const { what, then, names: [whose, from, Whose] } = {
         cancel: { what: "Fatura iptal edilemez", then: "faturayı iptal edin", names: fatura },
         return: { what: "İade faturası kaydedilemez", then: "iadeyi kaydedin", names: fatura },
@@ -1077,6 +1079,9 @@ export function writeOffDebtGuard(store, party, debtIds, { action = "cancel", ki
         "entry-edit:out": { what: "Ödeme hareketi düzeltilemez", then: "ödeme hareketini düzeltin", names: borc },
         "stock-delete": { what: "Stok hareketi silinemez", then: "stok hareketini silin", names: borc },
         "stock-edit": { what: "Stok hareketi düzeltilemez", then: "stok hareketini düzeltin", names: borc },
+        "stock-return": { what: "Müşteri iadesi kaydedilemez", then: "iadeyi kaydedin", names: satis },
+        "stock-return-edit": { what: "Müşteri iadesi düzeltilemez", then: "iadeyi düzeltin", names: satis },
+        "stock-return-restore": { what: "Müşteri iadesi geri yüklenemez", then: "iadeyi geri yükleyin", names: satis },
         "plan-delete": { what: "Taksit kartı silinemez", then: "taksit kartını silin", names: kart },
         "plan-edit": { what: "Taksit kartı düzenlenemez", then: "taksit kartını düzenleyin", names: kart },
         "plan-distribute": { what: "Otomatik Dağıt kaydedilemez", then: "Otomatik Dağıt'ı yeniden yapın", names: kart },

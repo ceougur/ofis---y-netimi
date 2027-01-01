@@ -380,35 +380,87 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
    * gösteren satırlar (geçen yılın satırı past; 2.5.8'den önce kutusuz yazılmış satırın borcu bilinmez, sayılmaz); total: faturanın iadeler düşülmüş tutarı ya da borcun tutarı (iptal edilmiş, silinmiş
    * ya da başka cariye geçmişse 0); left: Değersiz satırları yazılmamış sayılınca borcun açık kalanı (tahsilat da düşülmüş). debtIds: borcun kimlikleri (stoktan satışta cari satırı ve hareket).
    */
-  function writtenOn(party, debtIds) {
-    const names = new Set(debtIds.filter(Boolean).map(lastPart));
-    const own = rowsOf(party);
+  const writtenOn = (party, debtIds) => writtenReader(party)(debtIds);
+  // Birden çok borç sorulurken satırlar, kartlar ve açık borçlar bir kez okunur (açık borçlar ancak değersiz yazılmış borçta).
+  function writtenReader(party) {
     // Borcu taksitlendiren Mevcut Borç kartı (açılış izindeki coverDebt; stoktan taksitli satışta saleMoveId): kartın taksitinden yazılan da bu borçtandır.
     const cards = store.all(
       `SELECT p.id, json_extract(c.payload_json, '$.coverDebt') AS debt, json_extract(c.payload_json, '$.saleMoveId') AS sale
          FROM plans p CROSS JOIN audit_events c ON c.entity_id = p.id AND c.type = 'plan.created' WHERE p.account_id = ? AND p.covers_balance = 1`,
       party,
     );
-    for (const card of cards) if (names.has(card.debt) || names.has(card.sale)) names.add(card.id);
-    const isOn = ({ key = "", invoice = "", plan = "" }) => [invoice, plan, lastPart(key)].some(name => names.has(name));
-    const minorOn = row => (row.debts.length ? row.debts.filter(isOn).map(debt => debt.minor) : row.detail.filter(part => names.has(part.fatura)).map(part => part.tutar)).reduce((sum, minor) => sum + minor, 0);
-    const rows = [...pastOf(party, true).rows.map(row => ({ ...row, past: true })), ...own.map(row => ({ ...row, past: false }))]
-      .map(row => ({ date: row.date, recordId: row.recordId, past: row.past, minor: minorOn(row) })).filter(row => row.minor > 0);
-    const moved = store.get(`SELECT 1 AS found FROM invoices WHERE id ${IN_LIST} AND account_id <> ?`, ids(names), party);
-    if (!rows.length || moved) return { rows, total: 0, left: 0 };
-    const debts = [...holdingsOf(party, [{ id: "", date: "9999-12-31", remainingMinor: Number.MAX_SAFE_INTEGER }]).values()].flat();
-    const { refs } = sourcesOf(party, debts);
-    const plain = store.get(
-      `SELECT amount FROM account_entries WHERE id ${IN_LIST} AND account_id = ? AND kind IN ('debt', 'out') UNION ALL SELECT total FROM plans WHERE id ${IN_LIST} AND account_id = ? AND covers_balance = 0 AND deleted_at IS NULL`,
-      ids(names), party, ids(names), party,
-    );
-    return {
-      rows,
-      total: [...sourcesOf(party, debtIds.map(invoiceId => ({ invoiceId }))).facts.values()][0]?.totalMinor || toMinor(Number(plain?.amount) || 0),
-      left: debts.reduce((sum, debt, index) => (isOn({ key: debt.key, invoice: refs[index].invoice, plan: refs[index].plan }) ? sum + debt.minor : sum), 0),
+    const written = [...pastOf(party, true).rows.map(row => ({ ...row, past: true })), ...rowsOf(party).map(row => ({ ...row, past: false }))];
+    let open = null;
+    return debtIds => {
+      const names = new Set(debtIds.filter(Boolean).map(lastPart));
+      for (const card of cards) if (names.has(card.debt) || names.has(card.sale)) names.add(card.id);
+      const isOn = ({ key = "", invoice = "", plan = "" }) => [invoice, plan, lastPart(key)].some(name => names.has(name));
+      const minorOn = row => (row.debts.length ? row.debts.filter(isOn).map(debt => debt.minor) : row.detail.filter(part => names.has(part.fatura)).map(part => part.tutar)).reduce((sum, minor) => sum + minor, 0);
+      const rows = written.map(row => ({ date: row.date, recordId: row.recordId, past: row.past, minor: minorOn(row) })).filter(row => row.minor > 0);
+      if (!rows.length || store.get(`SELECT 1 AS found FROM invoices WHERE id ${IN_LIST} AND account_id <> ?`, ids(names), party)) return { rows, total: 0, left: 0 };
+      open ||= [...holdingsOf(party, [{ id: "", date: "9999-12-31", remainingMinor: Number.MAX_SAFE_INTEGER }]).values()].flat();
+      const { refs } = sourcesOf(party, open);
+      const plain = store.get(
+        `SELECT amount FROM account_entries WHERE id ${IN_LIST} AND account_id = ? AND kind IN ('debt', 'out') UNION ALL SELECT total FROM plans WHERE id ${IN_LIST} AND account_id = ? AND covers_balance = 0 AND deleted_at IS NULL`,
+        ids(names), party, ids(names), party,
+      );
+      return {
+        rows,
+        total: [...sourcesOf(party, debtIds.map(invoiceId => ({ invoiceId }))).facts.values()][0]?.totalMinor || toMinor(Number(plain?.amount) || 0),
+        left: open.reduce((sum, debt, index) => (isOn({ key: debt.key, invoice: refs[index].invoice, plan: refs[index].plan }) ? sum + debt.minor : sum), 0),
+      };
     };
   }
 
+  // Ürünün bu cariyle alışverişi: açık hesap stok satışları ve stoktan müşteri iadeleri (back), faturalar ve iade faturaları (iadeler eksi).
+  const TRADE = `SELECT m.id, COALESCE(e.id, '') AS entry, '' AS invoice, m.kind = 'in' AS back, CAST(ROUND(m.amount * 100) AS INTEGER) AS minor
+      FROM stock_moves m LEFT JOIN account_entries e ON e.source = 'stock' AND e.source_id = m.id
+     WHERE m.item_id = ?1 AND m.account_id = ?2 AND m.pay = 'account' AND ((m.kind = 'out' AND m.reason <> 'preturn') OR (m.kind = 'in' AND m.reason = 'return'))
+    UNION ALL
+    SELECT i.id, '', CASE i.kind WHEN 'sale' THEN i.id ELSE i.original_id END, 0, SUM(CASE i.kind WHEN 'sale' THEN 1 ELSE -1 END * CAST(ROUND(l.payable * 100) AS INTEGER))
+      FROM invoice_lines l JOIN invoices i ON i.id = l.invoice_id
+     WHERE l.item_id = ?1 AND i.account_id = ?2 AND i.status = 'issued' AND i.kind IN ('sale', 'sale_return') GROUP BY i.id`;
+  /**
+   * S-258-116 = A — stoktan (faturasız) müşteri iadesi: writtenOn'un karşılığı, { rows, total, left }. İadenin hangi satıştan geldiği kayıtta yoktur: aynı üründen bu cariye yapılan bütün satışlar (devredilmiş
+   * yıllardakiler de) birlikte okunur, iade önce değersiz yazılmamış satışlardan sayılır; total / left değersiz yazılmış satışların, kesin olarak onlara düşen iadeden sonraki kalanıdır.
+   */
+  function returnedOn(party, itemId) {
+    const sales = new Map();
+    const seen = new Set();
+    let back = 0;
+    const collect = db => db.all(TRADE, itemId, party).forEach(row => {
+      if (seen.has(row.id)) return;
+      seen.add(row.id);
+      if (row.back) {
+        back += row.minor;
+        return;
+      }
+      const key = lastPart(row.invoice) || row.id;
+      const sale = sales.get(key) || { ids: row.invoice ? [key] : [row.id, row.entry], billed: Boolean(row.invoice), minor: 0 };
+      sales.set(key, { ...sale, minor: sale.minor + row.minor });
+    });
+    collect(store);
+    for (const year of closedArchives(companies, companyId, devirBaseOf(store.setting(DEVIR_YEARS_KEY, "")))) withArchiveDb(year.file, collect);
+    const writtenOf = writtenReader(party);
+    const out = { rows: [], total: 0, left: 0 };
+    for (const sale of sales.values()) {
+      const state = writtenOf(sale.ids);
+      const total = sale.billed ? state.total : sale.minor;
+      if (!state.rows.length || !(total > 0)) back -= Math.max(0, sale.minor);
+      else {
+        out.rows.push(...state.rows);
+        out.total += total;
+        out.left += state.left;
+      }
+    }
+    return { ...out, total: out.total - Math.max(0, back) };
+  }
+
+  // Fatura canlı dosyada duruyor (iptal) ya da bütün arşivler okundu ve hiçbirinde yok (silinmiş). Arşivde duran ya da arşivi okunamayan faturanın bugünkü tutarı bilinmez.
+  const vanished = id => {
+    const inFile = db => Boolean(db.get("SELECT 1 AS found FROM invoices WHERE id = ?", id));
+    return inFile(store) || archiveYearsOf(companies, companyId, { missing: true }).every(year => withArchiveDb(year.file, inFile) === false);
+  };
   /**
    * Silinenler'den dönen satırın düştüğü borç arada iptal edilmiş, silinmiş ya da küçülmüşse: { invoice: fatura mı, minor: o borçtan değersiz yazılan, leftMinor: borcun bugünkü tutarı }; yerindeyse
    * null. Satır yazıldıktan SONRA çağrılır. Taksiti dağıtılmış kartın borcu kartındadır, burada bakılmaz; faturası canlı dosyada olmayan ve arşivden okunamayan borç bilinmez, sayılmaz.
@@ -417,14 +469,15 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
     for (const { key, invoice } of detailOf(text)) {
       const id = invoice || (String(key).startsWith("line:") ? lastPart(key) : "");
       if (!id) continue;
-      const { rows, total } = writtenOn(party, [id]);
+      const sold = invoice ? null : store.get("SELECT m.item_id AS item FROM account_entries e JOIN stock_moves m ON m.id = e.source_id WHERE e.id = ? AND e.source = 'stock'", id);
+      const { rows, total } = sold ? returnedOn(party, sold.item) : writtenOn(party, [id]);
       const minor = rows.reduce((sum, row) => sum + (row.past ? 0 : row.minor), 0);
       if (minor <= total) continue;
-      if (invoice && !(total > 0) && !store.get("SELECT 1 AS found FROM invoices WHERE id = ?", id) && archiveYearsOf(companies, companyId).length) continue;
+      if (invoice && !(total > 0) && !vanished(id)) continue;
       return { invoice: Boolean(invoice), minor, leftMinor: total };
     }
     return null;
   }
 
-  return { writeOffVatShare, shareStillFree, writtenOn, goneDebt };
+  return { writeOffVatShare, shareStillFree, writtenOn, returnedOn, goneDebt };
 }

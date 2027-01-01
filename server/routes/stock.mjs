@@ -563,6 +563,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     };
     const posted = bank.post({ user, module: "stock", op: "create", requestId: banking.requestId(req, body), scope: "stock.move.create", body: { ...body, itemId: item.id }, similarOk: body.similarOk === true, prepare, guard: k7.guard, write: () => {
       k7.capture();
+      const writeOff = returnGuard(input, item.id);
       const moveId = insertMove(user, item.id, input);
       touched = syncAccount(user, item, moveId, input);
       // Alımda birim fiyat verildiyse ürünün son birim fiyatı güncellenir (stok değeri güncel kalsın).
@@ -585,6 +586,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       }
       // Açık hesaba müşteri iadesi: borç azalır; taksitlendirilmiş borç kalandan büyük kalmasın (kart da küçülür).
       if (input.reason === "return" && input.pay === "account" && plans()?.trimCovers) trimmed = trimReturn(user, moveId, input.accountId, accountNote(item, input));
+      writeOff?.check();
       return { id: moveId };
     } });
     k7.prime(posted);
@@ -606,6 +608,8 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
   // 2.5.0 BİRLEŞİK TUR 1 (YB-1): hareket düzeltmesinde iyimser kilit (lib/row-version.mjs; gövdede updatedAt varsa).
   const MOVE_STALE = { code: "stock-move-stale", message: "Bu stok hareketi siz açtıktan sonra başka biri tarafından değiştirildi; düzeltmeniz kaydedilmedi. Listeyi yenileyip yeniden deneyin." };
   const onAccount = move => move.kind === "out" && move.pay === "account";
+  // S-258-116 = A: değersiz yazılmış satışın malı stoktan müşteri iadesiyle dönüyorsa program durur. Yazımdan önce kurulur, sonra denetlenir.
+  const returnGuard = (move, itemId, op = "") => (move.reason === "return" && move.pay === "account" ? invoices()?.stockReturnGuardOf?.(move.accountId, itemId, `stock-return${op}`) : null);
   /**
    * Silinen ya da azalan açık hesap satış, Borç Yaz satırının kurallarıyla durur: değersiz yazılmış tutar (S-258-99 = A) ve taksit indirimi (S-258-101 = A) açıkta kalmaz. Yazımdan önce kurulur. kept: satıştan
    * cariye kalan. Kart borcunu hareketin cari satırıyla, satışla açılan kart hareketin kendisiyle tanır.
@@ -678,6 +682,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         const { product, previous, input, finRef, k7 } = step;
         k7.capture();
         const guard = saleGuard(user, previous, "edit");
+        const writeOff = returnGuard(input, item.id, "-edit");
         const purchase = previous.kind === "in" && !previous.reason && canUser(user, "stock.manage");
         const settled = purchase && !input.reason && previous.date !== input.date ? settledPrices(store, [item.id]) : [];
         // 2.5.7 G13: açılış stokuna para yazılmaz (amount 0, değeri miktar × birim fiyat); düzeltme tutar yazınca kartın Toplam Giriş'i açılış kadar büyüyordu.
@@ -707,6 +712,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         const moved = ["kind", "reason", "pay", "date", "accountId"].some(key => (previous[key] || "") !== (input[key] || "")) || roundMoney(previous.amount) !== roundMoney(input.amount);
         if (moved && !back(previous) && !back(input)) for (const id of new Set([previous.accountId, input.accountId].filter(Boolean))) for (const planId of returnRecut()?.settleAfter(user, id, previous.createdAt, "Stok hareketi düzeltildi") || []) cards.add(planId);
         guard?.check(onAccount(input) && input.accountId === previous.accountId ? input.amount : 0);
+        writeOff?.check();
         // 2.5.7 (S-256-3a = A): düzeltilen girişin fiyatı kartta duruyorsa kart da düzelir; iadeye çevrilen giriş hiç alınmamış gibidir, yeniden alışa çevrilince fiyatı geri gelir. Fiyatsız girişe sonradan yazılan fiyat fiyatsız karta geçer.
         const cardPrice = purchase && !input.reason && input.unitPrice > 0 && !(Number(previous.unitPrice) > 0) && !(Number(product.unitPrice) > 0);
         if (cardPrice) store.run("UPDATE stock_items SET unit_price = ?, updated_at = ? WHERE id = ?", input.unitPrice, now(), item.id);
@@ -1046,6 +1052,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       write: () => {
         k7.capture();
         if (!store.get("SELECT 1 AS found FROM stock_moves WHERE id = ?", entry.ref)) {
+          const writeOff = returnGuard(move, item.id, "-restore");
           store.run(
             "INSERT INTO stock_moves (id, item_id, kind, qty, unit_price, amount, date, note, pay, reason, method, account_id, fin_ref, event_id, is_opening, created_by, created_at, updated_by, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             entry.ref, item.id, move.kind, move.qty, move.unitPrice, move.amount, move.date, move.note, move.pay, move.reason, move.method, move.accountId, kept.ref,
@@ -1060,6 +1067,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
             const later = returnRecut()?.recutLater(user, { accountId: move.accountId, since: payload.createdAt || "", include: entry.ref, note: "Stok iadesi geri yüklendi" });
             cards = [...new Set([...cards, ...(later?.cards || [])])];
           } else if (move.pay === "account") cards = returnRecut()?.settleAfter(user, move.accountId, payload.createdAt || "", "Stok hareketi geri yüklendi") || [];
+          writeOff?.check();
         }
         trash.markRestored(entry.id, user);
         audit(user, "stock.move.restored", entry.ref, { itemId: item.id, kind: move.kind, qty: move.qty });

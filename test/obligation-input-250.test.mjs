@@ -457,7 +457,13 @@ describe("2.5.0 Ç5-A tur 3b — carinin satırlarını kuran zincir (lib/accoun
     // 2.5.7 P3: Mevcut Borç kartının kapsam özetine YENİ alanlar takes / debts (kartın hangi borçtan ne taşıdığı — Borç Yaz azalınca kart küçülür, S-256-7 = A) — hakemde yok; özetten çıkarılır.
     // 2.5.8 S-258-62, 64: aynı özete YENİ alan sole (borcu tek başına taşıyan kart, bölünmemiş kısmının vadesi).
     // Davranış farkı DEĞİL: kuyruğun kendisi, taksitler ve defter aynı kalır.
-    const eskiAlanlar = text => { const row = JSON.parse(text); for (const [, cover] of row.kuyruk.coverage?.["[Map]"] || []) { delete cover.takes; delete cover.debts; delete cover.sole; } return JSON.stringify(row); };
+    // 2.5.8 S-258-81: kart satırına YENİ alan coverDebt (kartın borcu); açılırken tek borcu bulunmayan kartta boş gelir — yalnız boş değer çıkarılır, dolusu özette kalır.
+    const eskiAlanlar = text => {
+      const row = JSON.parse(text);
+      for (const [, cover] of row.kuyruk.coverage?.["[Map]"] || []) { delete cover.takes; delete cover.debts; delete cover.sole; }
+      for (const line of [row.defter, row.kartListesi, row.satirlar].flat()) if (line?.coverDebt === "") delete line.coverDebt;
+      return JSON.stringify(row);
+    };
     const differ = Object.keys(digests).filter(key => !changedByRule(key) && eskiAlanlar(digests[key]) !== eskiAlanlar(hakem.cariler[key]));
     assert.deepEqual(differ, [], `hakemden farklı çıktı (taşıma davranışı değiştirdi): ${differ.slice(0, 5).join(" · ")}`);
     const ruled = Object.keys(digests).filter(changedByRule);
