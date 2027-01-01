@@ -104,7 +104,7 @@ const ARTISIZ = [
 
 // S-258-103 = A: numaranın nerede bittiği belli değilse WhatsApp düğmesi çıkmaz (dört okuyucuda da boş). Avusturya'nın on bir haneli numarasının arkasındaki "-12", tam boyundaki numaranın arkasındaki "2 kişi",
 // kısa numaranın son öbeği olabilecek "10+2" ve ayraçsız uzun rakam dizisi.
-const BELIRSIZ = ["+43 664 12 34 56 10+2", "+43 664 123456-12", "+43 664 123456 - 12", "+41 79 123 45 67 2 kişi", "+49 170 1234567 2 kişi", "+376 312 345 · 2", "+49 1512 34567·89", "+62 812 345 678 2 kişi", "+551 111 22 3"];
+const BELIRSIZ = ["+43 664 12 34 56 10+2", "+43 664 123456-12", "+43 664 123456 - 12", "+41 79 123 45 67 2 kişi", "+49 170 1234567 2 kişi", "+376 312 345 · 2", "+49 1512 34567·89", "+62 812 345 678 2 kişi", "+551 111 22 3", "+49 1512 3456789 12345", "+593 987 65 43 21 12345"];
 
 const ayni = (yazi, beklenen, ad = "") => {
   assert.deepEqual(kartNumaralari(yazi), beklenen, `kart: ${JSON.stringify(yazi)} ${ad}`);

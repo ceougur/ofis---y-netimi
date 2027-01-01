@@ -66,7 +66,7 @@
       if (n < 8) return false;
       const size = wholeLength(digits), whole = n >= size, block6 = n >= 11 && last.length >= 6;   // block6: abone no'su tek parça yazılmış ("+43 664 123456")
       if (FIXED_LENGTH.test(digits) || next(part)) return true;
-      if (n + short > 15) return whole ? true : null;
+      if (n + short > 15) return whole && (sign || /[-(]/.test(gap) || short <= 2) ? true : null;   // fazla haneli
       if (sign) {
         // Arkada yedi ya da daha çok rakam varsa ayrı numaradır; boşluklu işaret ancak bitmiş görünen numaradan sonra nottur.
         const many = after().match(new RegExp(String.raw`^(?:${PHONE_GAP}\d)*`))[0].replace(/\D/g, "").length + short >= 7;
