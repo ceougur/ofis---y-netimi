@@ -53,11 +53,10 @@ export function createReturnRecut({ store, audit, plans, sources }) {
       .flatMap(source => source.list(accountId).map(row => ({ ...row, source })))
       .filter(row => (row.at > since || row.id === include) && row.at >= oldest && row.cards.every(id => before.get(id)?.live))
       .sort((a, b) => (a.at < b.at ? -1 : Number(a.at > b.at)));
-    // Kestiği taksitler değişen kartta, o iadeden sonra yazılmış indirim de yeni taksitlere dağılır.
-    const touched = [...grown.map(plan => plan.id), ...rows.filter(row => row.id === include).flatMap(row => row.cards)];
-    const respread = cards => { for (const id of new Set([...touched, ...cards])) plans()?.respreadLater?.(user, id, since); };
+    // O iadeden sonra yazılmış indirimler de bugünkü taksitlere dağılır.
+    const respread = () => plans()?.respreadAfter?.(user, accountId, since);
     if (!rows.length) {
-      respread([]);
+      respread();
       return unchanged;
     }
     const keep = new Error("değişiklik yok");
@@ -72,14 +71,14 @@ export function createReturnRecut({ store, audit, plans, sources }) {
         const overpaid = id => after.get(id).total < before.get(id).total - 0.005 && plans()?.signedLeftOf(id) < -0.005;
         if (!cards.length || cards.some(overpaid) || changedByHand(cards, since)) throw keep;
         traceResult(user, rowid, cards, before, after, note, since);
-        respread(cards);
+        respread();
         const net = new Map(grown.map(plan => [plan.id, plan.grow]));
         for (const id of cards) net.set(id, roundMoney((net.get(id) || 0) + after.get(id).total - before.get(id).total));
         return { cards, grown: [...net].filter(([, grow]) => grow > 0.005).map(([id, grow]) => ({ id, grow })) };
       });
     } catch (error) {
       if (error !== keep) throw error;
-      respread([]);
+      respread();
       return unchanged;
     }
   }

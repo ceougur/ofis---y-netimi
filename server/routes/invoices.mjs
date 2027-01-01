@@ -1430,6 +1430,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
             ? writeOffBalanceGuard(store, existing.accountId, { action: "edit", kind: "purchase" })
             : null;
       const discounts = decrease > 0.005 ? plans()?.discountGuard?.(existing.accountId, user) : null;
+      if (existing.planId && doc.date > existing.issueDate) plans()?.assertDiscountDay?.(existing.planId, doc.date);
       // BULGU-2 (§19.6): faturanın KENDİ kartı açık, tahsilatsız ve yeni ödeme planı kayıtlıyla aynıysa kart kaldırılıp yeniden kurulmaz (writeIssued karar verir).
       const keepPlan = ownPlanToKeep(existing);
       const oldCard = existing.planId ? store.get("SELECT ref_no AS refNo, name, note, phone, group_id AS groupId, subgroup_id AS subgroupId, case_key AS caseKey, case_source AS caseSource, case_title AS caseTitle FROM plans WHERE id = ? AND invoice_id = ? AND deleted_at IS NULL", existing.planId, existing.id) : null;
@@ -1442,6 +1443,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const oldEndorsed = new Set(store.all("SELECT cheque_id AS id FROM cheque_events WHERE invoice_id = ? AND kind = 'endorse'", existing.id).map(item => item.id));
       const firstMove = store.get("SELECT created_at AS at, created_by AS by FROM account_entries WHERE source = 'invoice' AND source_id = ? ORDER BY created_at, rowid LIMIT 1", existing.id) || null;
       const first = doc.account.id === existing.accountId ? firstMove : null;
+      const moves = () => JSON.stringify(store.all("SELECT account_id AS a, kind AS k, date AS d, SUM(amount) AS n FROM account_entries WHERE source = 'invoice' AND source_id = ? GROUP BY account_id, kind, date ORDER BY account_id, kind, date", existing.id));
+      const movesWere = moves();
       reverseEffects(user, existing, touched, { force, edit: true, keepPlanId: keepPlan?.id || "" });
       const payment = paymentInput(body, doc, user, { previous: previousLines, keepCheques, existing, at: first?.at || "" });
       const kept = new Set(payment.cheques.map(item => item.id).filter(Boolean));
@@ -1502,6 +1505,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       if (fallen.length || settled.length) stock().invoiceStock.refreshPrices([...fallen, ...settled], { traced: true });
       writeOffGuard?.check();
       discounts?.check("Fatura düzenlenemez", { debt: doc.account.id === existing.accountId ? c2(doc.money.payable) : undefined });
+      // S-258-91: tutarı, günü, peşini ya da carisi değişen eski faturadan sonra yapılmış indirimler yeniden bölünür.
+      if (firstMove && moves() !== movesWere) for (const id of new Set([existing.accountId, doc.account.id])) plans()?.respreadAfter?.(user, id, firstMove.at);
       return written;
     } });
     k7.prime(result);
@@ -4207,7 +4212,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         if (payment.advance > 0) plans().growForInvoice(user, planId, payment.advance, payment.rest, "Önce Avansı Düş", { unplanned: payment.advance });
         store.run("UPDATE invoices SET plan_id = ? WHERE id = ?", planId, invoiceId);
         touched.plans.add(planId);
-        if (edit?.planId && doc.account.id === edit.accountId) plans().carryDiscounts?.(user, edit.planId, planId);
+        const discounted = edit && doc.account.id === edit.accountId ? edit.planId || plans().lastDiscountedCard?.(invoiceId) : "";
+        if (discounted) plans().carryDiscounts?.(user, discounted, planId);
       }
       // Satıştan iade: müşterinin borcu düştü; taksitlendirilmiş borç kalandan büyük kalmasın (kart küçülür).
       // v2.0.24: asıl faturayı taksitlendiren kart küçülür (kendi kartı / kapsayan Mevcut Borç kartı). Carinin bakiyesine
@@ -4465,7 +4471,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const saleKind = invoice.kind === "sale" || invoice.kind === "smm";
       const coverIds = saleKind && plans()?.hasOpenCover?.(invoice.accountId) && mayBeCovered(invoice) ? coversAtCancel(invoice, user).map(([planId]) => planId) : [];
       const cardPrices = stock()?.invoiceStock?.pricesOf(invoice.id) || [];
-      const returnAt = invoice.kind === "sale_return" ? store.get("SELECT MIN(created_at) AS at FROM account_entries WHERE source = 'invoice' AND source_id = ?", invoice.id)?.at || "" : "";
+      const writtenAt = store.get("SELECT MIN(created_at) AS at FROM account_entries WHERE source = 'invoice' AND source_id = ?", invoice.id)?.at || "";
       reverseEffects(user, invoice, touched, { force, paidCard });
       const stamp = now();
       store.run("UPDATE invoices SET status = 'cancelled', cancel_date = ?, cancelled_by = ?, cancelled_at = ?, cancel_reason = ?, updated_by = ?, updated_at = ? WHERE id = ?", cancelDate, user.id, stamp, limited(reason, 300, "İptal nedeni"), user.id, stamp, invoice.id);
@@ -4478,7 +4484,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       if (invoice.kind === "sale_return" && plans()?.shrinkPlan) {
         undoReturnCuts(user, invoice, touched, `İade iptali ${invoice.number}`, { ownWithoutRecord: true });
         // S-258-68 = A: iptal edilen iadeden sonraki iadeler taksitlere yeniden paylaştırılır.
-        const later = returnRecut()?.recutLater(user, { accountId: invoice.accountId, since: returnAt, note: `İade iptali ${invoice.number}`, grown: touched.grown });
+        const later = returnRecut()?.recutLater(user, { accountId: invoice.accountId, since: writtenAt, note: `İade iptali ${invoice.number}`, grown: touched.grown });
         for (const planId of later?.cards || []) touched.plans.add(planId);
         plans().settleGrown?.(user, invoice.accountId, later?.grown || touched.grown, `İade iptali ${invoice.number}`);
       }
@@ -4504,6 +4510,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // 2.5.1 M2 tur 2 — S-DKM2-2 = A: iptal cariyi Değersiz Alacak yüzünden eksiye düşürüyorsa 409 (önizlemede de — e-Arşiv iptali entegratöre gitmeden önce).
       writeOffGuard?.check();
       discounts?.check(silent ? "Fatura silinemez" : "Fatura iptal edilemez");
+      plans()?.respreadAfter?.(user, invoice.accountId, writtenAt);
       if (dryRun) throw DRY_RUN;
       return invoice;
       } });
@@ -5817,6 +5824,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     store.tx(() => {
       store.run("DELETE FROM invoice_offsets WHERE id = ?", offset.id);
       audit(user, "invoice.offset.removed", row.id, { number: row.number, offsetId: offset.id, amount: offset.amount, counterType: offset.counterType, counterId: offset.counterId });
+      plans()?.respreadAfter?.(user, row.accountId, offset.createdAt);
     });
     publish(user, { kind: "invoices", invoiceId: row.id, accountId: row.accountId });
     publish(user, { kind: "accounts", accountId: row.accountId });

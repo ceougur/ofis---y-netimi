@@ -1786,6 +1786,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         const k7 = negativeOf([previous.finRef, finRef], previous.date < input.date ? previous.date : input.date, negativeForced(body));
         current.push(previous);
         step = { previous, input, finRef, k7, normalAfter, party, expense, reason, normalWas: untouched ? boxed === true || doubtfulKept : null };
+        if (previous.kind === "credit" && input.kind === "credit" && !cariChange) plans()?.assertDiscountEdit?.(user, account.id, previous, input);
       },
       write: () => {
         const { previous, input, finRef, k7, normalAfter, party, expense, reason, normalWas } = step;
@@ -1841,6 +1842,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         discounts?.check("Borç hareketi düzeltilemez");
         // Yalnız notu ya da tarihi değişen indirim taksitlerde yer değiştirmez.
         if (previous.kind === "credit" && (cariChange || input.kind !== previous.kind || roundMoney(input.amount) !== roundMoney(previous.amount))) plans()?.respreadDiscount?.(user, account.id, previous.id);
+        // Parası, günü, türü, carisi ya da faturası değişen eski hareket: ondan sonra yapılmış indirimler yeniden bölünür.
+        if (cariChange || ["kind", "date", "invoiceId"].some(key => input[key] !== previous[key]) || roundMoney(input.amount) !== roundMoney(previous.amount)) for (const id of new Set([account.id, party.id])) plans()?.respreadAfter?.(user, id, previous.createdAt, previous.id);
         const normalNow = input.doubtfulSkip === SKIP_LATER ? doubtful().keptMinor(party.id, previous.id) > 0 : input.doubtfulSkip;
         const normalChanged = normalWas === null || normalWas === normalNow ? null : normalNow;
         audit(user, "account.entry.updated", previous.id, { accountId: cariChange ? targetId : account.id, ...(cariChange ? { previousAccountId: account.id } : {}), previous, ...input, finRef, ...(normalChanged === null ? {} : { normalAuto: normalChanged }), ...(dropped ? { ruleDropped: true } : {}) });
@@ -1894,6 +1897,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         writeOffGuard?.check();
         if (previous.kind === "credit") plans()?.respreadDiscount?.(user, account.id, previous.id, { removed: true });
         const shrunk = covers ? plans().shrinkForDebt(user, account.id, covers, previous.amount, "Borç Yaz silindi", { removed: true }) : null;
+        plans()?.respreadAfter?.(user, account.id, previous.createdAt, previous.id);
         discounts?.check("Borç hareketi silinemez");
         cards = shrunk?.ids || [];
         trash?.add({ kind: "account-entry", ref: previous.id, title: account.name, detail: previous.note || (Number(previous.expenseOpen) >= 0 ? "Gider Ödemesi" : KIND_TEXT[previous.kind]), payload: { ...previous, ...review, ...(pair ? { expense: pair } : {}), ...(cards.length ? { cards: shrunk.cuts } : {}), accountId: account.id, accountName: account.name }, user });
@@ -3027,6 +3031,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
           const note = "Borç Yaz geri yüklendi";
           cards = plans().regrowForDebt(user, account.id, payload.cards, note, { exceptId: item.id, recut: () => returnRecut()?.recutLater(user, { accountId: account.id, since: item.deleted_at || "", note, restored: true }).cards });
         }
+        plans()?.respreadAfter?.(user, account.id, payload.createdAt, item.ref);
         trash.markRestored(item.id, user);
         audit(user, "account.entry.restored", item.ref, { accountId: account.id, kind: payload.kind, amount, date: payload.date, method, invoiceId, droppedInvoice: payload.invoiceId && !invoiceId ? payload.invoiceId : "", refundOf, droppedRefund: payload.refundOf && !refundOf ? payload.refundOf : "", ...(dropped ? { ruleDropped: true } : {}) });
       },

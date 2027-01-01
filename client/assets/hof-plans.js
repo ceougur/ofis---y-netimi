@@ -901,7 +901,10 @@
     HOF.toast(`${amountText(parseTl(amount))} TL indirim yazıldı. Kalan ${amountText(result.totals.remaining)} TL.`, { type: "success" });
     return result;
   }
-  const discountPlan = plan => askDiscount(plan, { onSubmit: async chosen => applyPlan(await sendDiscount(plan, chosen)) });
+  const discountPlan = plan => {
+    if (plan.coversBalance && !plan.invoiceId && plan.totals.unplanned > 0.005) return HOF.toast(`Kartın ${money(plan.totals.unplanned)} tutarı daha taksitlere bölünmemiş. Önce Otomatik Dağıt ya da + Taksit ile bölün, sonra indirimi yazın.`, { type: "warning", timeout: 8000 });
+    return askDiscount(plan, { onSubmit: async chosen => applyPlan(await sendDiscount(plan, chosen)) });
+  };
   // Toplam düşürüldüyse nedeni sorulur; vazgeçilirse hiçbir şey kaydedilmez. İndirim yazılamayacak kartta (carisiz, kapalı, yetki yok) bugünkü gibi sorulmaz.
   async function askLower(plan, total) {
     const lower = Math.round((plan.total - parseTl(total)) * 100) / 100;

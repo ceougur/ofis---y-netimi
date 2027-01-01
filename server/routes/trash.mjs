@@ -511,7 +511,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
       message = "Kasa hareketi geri eklendi.";
     } else if (item.kind === "plan-entry") {
       if (!["in", "out"].includes(payload.kind)) throw new HttpError(409, "Hareketin bilgisi eksik; geri yüklenemez.");
-      const plan = store.get("SELECT id, deleted_at AS deletedAt FROM plans WHERE id = ?", payload.planId);
+      const plan = store.get("SELECT id, account_id AS accountId, deleted_at AS deletedAt FROM plans WHERE id = ?", payload.planId);
       if (!plan) throw new HttpError(409, "Hareketin taksit kartı artık yok; geri yüklenemez.");
       if (plan.deletedAt) throw new HttpError(409, `“${payload.planName}” kartı silinmiş. Önce kartı geri yükleyin.`);
       restoreDate(payload.date, "Bu taksit hareketi");
@@ -545,6 +545,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
           trash.markRestored(item.id, user);
           // v2.0.24: faturanın kendi kartıysa kartın kalanı faturanın açığına eşitlenir.
           plans?.syncInvoiceCard?.(user, plan.id);
+          plans?.respreadAfter?.(user, plan.accountId, payload.createdAt);
           audit(user, "plan.entry.restored", item.ref, { planId: plan.id, kind: payload.kind, amount: payload.amount, date: payload.date });
         },
       });

@@ -856,6 +856,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       store.run("UPDATE cheque_events SET effects_json = ? WHERE id = ?", JSON.stringify({ reverted: effects.length > 0 }), history[0].id);
       store.run("UPDATE cheques SET deleted_by = ?, deleted_at = ? WHERE id = ?", user.id, now(), cheque.id);
       audit(user, "cheque.deleted", cheque.id, { serialNo: cheque.serialNo, amount: cheque.amount, dueDate: cheque.dueDate, direction: cheque.direction, instrument: cheque.instrument, accountName: cheque.accountName || cheque.drawer || "" });
+      for (const accountId of touchedBy(effects).accountIds) plans()?.respreadAfter?.(user, accountId, history[0].createdAt);
       result = { id: cheque.id, effects };
     } }));
     changed(user, { chequeId: result.id, ...touchedBy(result.effects) });
