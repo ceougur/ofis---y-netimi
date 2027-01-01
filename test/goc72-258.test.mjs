@@ -66,6 +66,15 @@ describe("2.5.8 göç 72 — 2.5.7'nin gerçek dosyası", { skip: tagsAvailable(
       await q.yaz("çıkar", `accounts/${C}/doubtful/${d[0]}/release`, { date: "2026-12-10" });
       k[ad] = { C, a, b, d: d[1] };
     }
+    // 1.200'ü değersiz yazılmış fatura + 5.000 başka borç: kutusuz eski satırın faturası bilinmez.
+    const eski = {};
+    for (const [ad, ek] of [["Kutusuz", {}], ["Kutulu", { vatShare: true }]]) {
+      const C = await p.tek.cari(ad);
+      const f = await p.tek.fatura(C, "2026-12-10", { net: 1000, kdv: 20, qty: 10 });
+      await p.tek.kayit(C, "debt", 5000, "2026-12-10", { dueDate: "2027-12-01" });
+      await p.tek.degersiz(C, await p.tek.supheliAl(C, 1200, "2026-12-10"), 1200, "2026-12-10", ek);
+      eski[ad] = { C, f, line: (await p.tek.oku(`invoices/${f}`)).lines[0].id };
+    }
     E.gun("2027-01-02");
     for (const ay of ["2026-11", "2026-12"]) await p.devirli.mahsup(ay);
     E.gun("2027-01-05");
@@ -125,5 +134,8 @@ describe("2.5.8 göç 72 — 2.5.7'nin gerçek dosyası", { skip: tagsAvailable(
     D = await ac("2027-01-10");
     p = ac2(D);
     await denetle("tek");
+    // 6. iş (S-258-27): eski satırda yalnız KDV dökümünün gösterdiği fatura bilinir; kutusuz eski satırda iade 2.5.7'deki gibi alınır (bilinen sınır).
+    const iade = ({ C, f, line }) => p.tek.dene("invoices", { kind: "sale_return", accountId: C, originalId: f, issueDate: "2027-01-10", lines: [{ originLineId: line, name: "Hizmet", qty: 5, unitPrice: 100, discountRate: 0, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true });
+    assert.deepEqual([await iade(eski.Kutusuz), await iade(eski.Kutulu)].map(r => [r.status, r.code]), [[200, undefined], [409, "doubtful-writeoff-invoice"]]);
   });
 });
