@@ -1087,12 +1087,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   }
   /**
    * Carinin şüpheli kayıtlarının tuttuğu borçlar, Değersiz satırları yazılmamış sayılarak (Değersiz Alacak'ın KDV payı okur — lib/bank/doubtful-vat.mjs; yazılmış satırın hangi faturadan
-   * düştüğü kendi dökümündedir). records: [{ id, date, remainingMinor: kalan + yazılmış Değersiz }]. Dönüş: Map(kayıt → borçlar) — lib/obligation-queue.mjs doubtfulHoldings.
+   * düştüğü kendi dökümündedir). records: [{ id, date, remainingMinor: kalan + yazılmış Değersiz }]; pins: yerinde duran saklı borçlar. Dönüş: Map(kayıt → borçlar) — lib/obligation-queue.mjs doubtfulHoldings.
    * Satırlar geçmişle birleşimden (withExtras) SONRA süzülür: devredilmiş yılın Değersiz satırı da yazılmamış sayılır.
    */
-  function doubtfulHoldingsOf(accountId, records) {
+  function doubtfulHoldingsOf(accountId, records, pins = []) {
     const input = withExtras(accountSettleInput(accountId, ledgerFor(accountId), today()), obligationExtras(accountId, new Map([[accountId, records]])), accountId);
-    return doubtfulHoldings({ ...input, lines: input.lines.filter(line => line.origin !== "doubtful") });
+    return doubtfulHoldings({ ...input, lines: input.lines.filter(line => line.origin !== "doubtful") }, pins);
   }
   // 2.4.5 madde 6 → 2.5.0 Ç5-B: carinin elle Borç / Alacak, açılış, stok ve karşılıksız satırlarının Kalan'ı — TYK'nın NET görünümünden (G1; karar (5)).
   // Dönüş: defter satırı kimliği → { side, remaining, covered } (TL).

@@ -1441,7 +1441,7 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
     const share = vatShareOf(record, Math.min(minorOr(amount, quote.offerMinor), quote.limitMinor), ctx);
     return { vatShareMinor: share.minor, vatShareWhy: share.why, vatShareNote: share.note, recordId: record.id, ...quoteOut(quote), blocked, blockedText, today: quoteOut(days.today), best: quoteOut(days.best), anyMinor: days.anyMinor || 0, balanceMinor };
   }
-  /** Kaydın kalanından `minor` kadarının KDV payı (lib/bank/doubtful-vat.mjs): { minor, detail, why, note }. ctx: çağıranın kurduğu bağlam (yoksa kurulur). */
+  /** Kaydın kalanından `minor` kadarının KDV payı (lib/bank/doubtful-vat.mjs): { minor, detail, why, note, debts }. ctx: çağıranın kurduğu bağlam (yoksa kurulur). */
   function vatShareOf(record, minor, ctx = null) {
     const { records, state } = ctx ? { records: ctx.rows.records, state: ctx.full.state } : doubtfulState(store, { parties: [record.party] });
     // Geçen yılın Değersiz'i çıkarılır (2.5.8 ET-01): onu pay hesabı arşivdeki satırlarıyla kendisi ekler (doubtful-vat.mjs withPast).
@@ -1458,12 +1458,14 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
     assertWriteOffLimit(record, date, minor);
     const note = limited(body.note ?? "", 300, "Açıklama");
     // 2.5.5 (S-MMI-5 = A): "KDV Payını İndirilecek KDV'ye Al" kutusu — pay satır yazılmadan önceki duruma göre faturadan; pay yoksa hiçbir şey yazılmaz, neden söylenir.
-    const vat = body.vatShare === true ? vatShareOf(record, minor) : null;
+    // 2.5.8: düştüğü borçlar kutu işaretsizken de saklanır (debt_detail); pay hesabı ve borç sırası oradan okur.
+    const share = vatShareOf(record, minor);
+    const vat = body.vatShare === true ? share : null;
     if (vat && !(vat.minor > 0)) throw new HttpError(400, vat.why, { code: "doubtful-vat-share", field: "vatShare" });
     const writer = accounts()?.doubtfulEntry;
     if (!writer) throw new HttpError(503, "Cari servisi hazır değil.");
     const before = writeOffOutside(record);
-    const entry = writer.add(user, record.party, { amount: fromMinor(minor), date, note: note ? `Değersiz alacak · ${note}` : "Değersiz alacak", recordId: record.id, ...(vat ? { vatMinor: vat.minor, vatDetail: JSON.stringify(vat.detail) } : {}) });
+    const entry = writer.add(user, record.party, { amount: fromMinor(minor), date, note: note ? `Değersiz alacak · ${note}` : "Değersiz alacak", recordId: record.id, ...(vat ? { vatMinor: vat.minor, vatDetail: JSON.stringify(vat.detail) } : {}), debtDetail: share.debts.length ? JSON.stringify(share.debts) : "" });
     assertWriteOffFits(record, entry.id, minor, before, why => new HttpError(400, `Değersiz alacak yazılamadı: ${why}. Hiçbir şey kaydedilmedi.`, { code: "doubtful-writeoff-exceeds", field: "amount" }));
     const event = openEvent(ctx, { type: "doubtful_writeoff", date, srcTable: "account_entries", srcId: entry.id, partyId: record.party, minor, chequeId: record.chequeId, description: describe(record, `Değersiz alacak yazıldı${note ? ` · ${note}` : ""}`), user });
     const after = stateOf(record);

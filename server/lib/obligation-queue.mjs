@@ -2111,12 +2111,26 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   return { mode, items, itemByKey, cards, lockLinks };
 }
 
+// Değersiz satırının sakladığı borç (account_entries.debt_detail: { key, invoice, plan, minor }) bugünkü kalemin aynı faturası ya da aynı kartı mı (2.5.8).
+const debtHomeOf = (item, debt) => Boolean((debt.plan && debt.plan === item.planId) || (debt.invoice && debt.invoice === String(item.invoiceId || (String(item.key).startsWith("inv:") ? item.key : "")).split(":").at(-1)));
+
 // M13 (S3): açık şüpheli kayıtların kalanı, kayıt gününe kadar doğmuş açık borç kalemlerinden S2 sırasıyla şüpheli kuyruğuna (yetmezse sonrakilerden). assemble ve doubtfulBefore'un TEK kuralı.
 // Dönüş: held (kalem anahtarı → kuruş), amount (Σ), byRecord (kalem anahtarı → [{ recordId, minor }] — 2.5.0 Ç5-A tur 3c, K-1 (b); kayıt kimliği girdide `id` varsa).
 // 2.5.4 (S-254-IKI-SUPHELI = A): devreden kalem kayda KENDİ belge günüyle girer (`holdDay`; yalnız carinin bütün günleri kesinse — withDevir), devrin günüyle değil. Yoksa iki şüpheli kaydı olan caride
 // ilk kayıt, kendisinden sonra kesilmiş ve vadesi önce gelen faturayı da tutuyordu: Gecikmiş 1.500 yerine 0. Devirsiz dosyada `holdDay` yoktur, davranış aynıdır.
-function holdDoubtful(net, doubtfulRecords = []) {
+// pins (2.5.8; yalnız doubtfulHoldings): tamamı değersiz yazılmış kayıtların saklı borçları — yerinde durur, başka kayıt onu tutamaz. Borç artık yoksa (ödenmiş, iade edilmiş) yok sayılır.
+function holdDoubtful(net, doubtfulRecords = [], pins = []) {
   const held = new Map();
+  for (const pin of pins) {
+    let rest = pin.minor;
+    for (const fits of [item => item.key === pin.key, item => debtHomeOf(item, pin)]) for (const item of net.items) {
+      if (!(rest > 0) || item.sign < 0 || !fits(item)) continue;
+      const take = Math.min(rest, item.left - (held.get(item.key) || 0));
+      if (!(take > 0)) continue;
+      held.set(item.key, (held.get(item.key) || 0) + take);
+      rest -= take;
+    }
+  }
   const byRecord = new Map();
   let amount = 0;
   const openDebit = net.items.filter(item => item.sign > 0 && item.left > 0).sort(s2);
@@ -2147,10 +2161,10 @@ function holdDoubtful(net, doubtfulRecords = []) {
  * 2.5.5 (S-MMI-5 = A): carinin şüpheli kayıtlarının tuttuğu borçlar, kayıt kayıt — holdDoubtful'un dökümü (net görünüm; buildObligations ile aynı ön geçişler). Değersiz Alacak'ın KDV payı
  * okur (lib/bank/doubtful-vat.mjs). Dönüş: Map(kayıt kimliği → [{ key, lineId, invoiceId, planId, at: yazıldığı an, minor }]), borçlar kapama sırasıyla (S2).
  */
-export function doubtfulHoldings(given) {
+export function doubtfulHoldings(given, pins = []) {
   const input = withDevir(withPosRefunds(withEditCuts(given)));
   const net = runQueue(input, "net", implicitRefunds(input));
-  const { byRecord } = holdDoubtful(net, input.doubtfulRecords || []);
+  const { byRecord } = holdDoubtful(net, input.doubtfulRecords || [], pins);
   const out = new Map();
   for (const { key, lineId = "", invoiceId = "", planId = "", at = "" } of net.items.filter(item => byRecord.has(item.key)).sort(s2)) {
     for (const { recordId, minor } of byRecord.get(key)) {
