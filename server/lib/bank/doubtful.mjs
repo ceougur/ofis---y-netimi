@@ -964,6 +964,8 @@ export function writeOffBalanceGuard(store, party, { action = "cancel", kind = "
         // 2.5.1 M2 tur 4 — S-DKM2T3-1 = A (Borç Yaz satırı) ve aynı sınıftaki taksit kartı (ölçüm: kartın silinmesi / tutarının düşürülmesi Borç Yaz'la aynı sayıları verir).
         "entry-delete": { what: "Borç hareketi silinemez", act: "silmeden", by: "bu silmeyle", then: "borç hareketini silin", op: "borç hareketinin silinmesi" },
         "entry-edit": { what: "Borç hareketi düzeltilemez", act: "düzeltmeden", by: "bu düzeltmeyle", then: "borç hareketini düzeltin", op: "borç hareketinin düzeltilmesi" },
+        "stock-delete": { what: "Stok hareketi silinemez", act: "silmeden", by: "bu silmeyle", then: "stok hareketini silin", op: "stok hareketinin silinmesi" },
+        "stock-edit": { what: "Stok hareketi düzeltilemez", act: "düzeltmeden", by: "bu düzeltmeyle", then: "stok hareketini düzeltin", op: "stok hareketinin düzeltilmesi" },
         "plan-delete": { what: "Taksit kartı silinemez", act: "silmeden", by: "bu silmeyle", then: "taksit kartını silin", op: "taksit kartının silinmesi" },
         "plan-edit": { what: "Taksit kartı düzenlenemez", act: "düzenlemeden", by: "bu düzenlemeyle", then: "taksit kartını düzenleyin", op: "taksit kartının düzenlenmesi" },
         // 2.5.1 M2 tur 5 — SK-64 = A (28.11 06:13 UTC — KULLANICI KARARIYLA ÖNERİ UYGULANDI, 20:26 yetkisi; AYNEN: "Değersiz Alacak satırı olan caride Ödeme satırının silinmesi ya da Alacak Yaz
@@ -1045,10 +1047,11 @@ function pastDropOf(store, lines) {
  * düşürülmesi de aynı." Kural: işlem faturayı küçültüyorsa kalanı, ondan değersiz yazılmış tutarın altına inemez. Kalan iki ölçünün küçüğüdür: fatura − iadeler; işlem açık kalanı da düşürdüyse
  * tahsilat da düşülmüş açık. Çağrı writeOffBalanceGuard gibidir (önce kurulur, yazımlardan sonra check). writtenOn: lib/bank/doubtful-vat.mjs. Son devirden ESKİ yılın satırı silinemez
  * (Devri Yenile yalnız son yılı açar): çıkmaz olmasın diye sayılmaz, işlem eskisi gibi kabul edilir.
+ * S-258-99 = A: faturasız borçta (Borç Yaz ve stok satışı satırı, Yeni Borç kartı) da aynı kural.
  */
-export function writeOffInvoiceGuard(store, party, invoiceId, { action = "cancel", writtenOn }) {
+export function writeOffDebtGuard(store, party, debtIds, { action = "cancel", writtenOn }) {
   const read = () => {
-    const { rows, total, left } = writtenOn(party, invoiceId);
+    const { rows, total, left } = writtenOn(party, debtIds);
     const lines = rows.filter(row => !row.past || archiveOfLine(store, row.date).renewable);
     return { lines, total, left, written: lines.reduce((sum, row) => sum + row.minor, 0) };
   };
@@ -1059,10 +1062,20 @@ export function writeOffInvoiceGuard(store, party, invoiceId, { action = "cancel
       const { lines, total, left, written } = read();
       const room = left < before.left ? Math.min(total, left) : total;
       if (total >= before.total || written <= room) return;
-      const words = {
-        cancel: { what: "Fatura iptal edilemez", then: "faturayı iptal edin" },
-        return: { what: "İade faturası kaydedilemez", then: "iadeyi kaydedin" },
-        edit: { what: "Fatura düzenlenemez", then: "faturayı düzenleyin" },
+      const fatura = ["bu faturanın", "faturadan", "Faturanın"];
+      const borc = ["bu borcun", "borçtan", "Borcun"];
+      const kart = ["bu kartın", "karttan", "Kartın"];
+      const { what, then, names: [whose, from, Whose] } = {
+        cancel: { what: "Fatura iptal edilemez", then: "faturayı iptal edin", names: fatura },
+        return: { what: "İade faturası kaydedilemez", then: "iadeyi kaydedin", names: fatura },
+        edit: { what: "Fatura düzenlenemez", then: "faturayı düzenleyin", names: fatura },
+        "entry-delete": { what: "Borç hareketi silinemez", then: "borç hareketini silin", names: borc },
+        "entry-edit": { what: "Borç hareketi düzeltilemez", then: "borç hareketini düzeltin", names: borc },
+        "stock-delete": { what: "Stok hareketi silinemez", then: "stok hareketini silin", names: borc },
+        "stock-edit": { what: "Stok hareketi düzeltilemez", then: "stok hareketini düzeltin", names: borc },
+        "plan-delete": { what: "Taksit kartı silinemez", then: "taksit kartını silin", names: kart },
+        "plan-edit": { what: "Taksit kartı düzenlenemez", then: "taksit kartını düzenleyin", names: kart },
+        "plan-distribute": { what: "Otomatik Dağıt kaydedilemez", then: "Otomatik Dağıt'ı yeniden yapın", names: kart },
       }[action];
       const last = lines.at(-1);
       const many = lines.length > 1 ? `${lines.length} Değersiz Alacak satırıyla` : `${dayText(last.date)} tarihinde`;
@@ -1070,12 +1083,12 @@ export function writeOffInvoiceGuard(store, party, invoiceId, { action = "cancel
       const past = lines.filter(row => row.past);
       const year = past.length ? archiveOfLine(store, past[0].date).year : "";
       const fix = past.length
-        ? `yönetici Yönetim › Yıl Sonu Devri'nde Devri Yenile ile ${year} yılını açıp ${pastDropOf(store, past).drop} ve yenilemeyi bitirsin, sonra ${words.then}${again}`
-        : `önce Değersiz Alacak ${lines.length > 1 ? "satırlarını" : "satırını"} silin (${WRITEOFF_FIX_WHERE}), sonra ${words.then}${again}`;
+        ? `yönetici Yönetim › Yıl Sonu Devri'nde Devri Yenile ile ${year} yılını açıp ${pastDropOf(store, past).drop} ve yenilemeyi bitirsin, sonra ${then}${again}`
+        : `önce Değersiz Alacak ${lines.length > 1 ? "satırlarını" : "satırını"} silin (${WRITEOFF_FIX_WHERE}), sonra ${then}${again}`;
       throw new HttpError(
         409,
-        `${words.what}: bu faturanın ${tl(written)} tutarı ${many} değersiz alacak yazılmış; işlemden sonra ${room > 0 ? `faturadan ${tl(room)} kalırdı` : "faturadan bir şey kalmazdı"}. ` +
-          `Faturanın kalanı, değersiz yazılmış tutarın altına inemez; inseydi fark carinin başka borcundan düşerdi. Ne yapmalı: ${fix}. Hiçbir şey kaydedilmedi.`,
+        `${what}: ${whose} ${tl(written)} tutarı ${many} değersiz alacak yazılmış; işlemden sonra ${from} ${room > 0 ? `${tl(room)} kalırdı` : "bir şey kalmazdı"}. ` +
+          `${Whose} kalanı, değersiz yazılmış tutarın altına inemez; inseydi fark carinin başka borcundan düşerdi. Ne yapmalı: ${fix}. Hiçbir şey kaydedilmedi.`,
         { code: "doubtful-writeoff-invoice", writeOffMinor: written, limitMinor: room, date: last.date, ...(year ? { year } : {}) },
       );
     },

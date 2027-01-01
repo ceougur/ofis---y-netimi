@@ -376,24 +376,36 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
     return { minor: total, detail, why: "", note: [from, rest].filter(Boolean).join(" "), debts: debtsTaken };
   }
   /**
-   * 2.5.8 iş 6 (S-258-27 = A) — faturadan değersiz yazılmış tutar: { rows: [{ date, recordId, past, minor }], total, left } (kuruş). rows: dökümü faturayı gösteren satırlar (geçen yılın satırı past;
-   * 2.5.8'den önce kutusuz yazılmış satırın faturası bilinmez, sayılmaz); total: faturanın iadeler düşülmüş tutarı (iptal edilmiş ya da başka cariye geçmiş faturada 0); left: Değersiz satırları
-   * yazılmamış sayılınca faturanın açık kalanı (tahsilat da düşülmüş).
+   * 2.5.8 iş 6 (S-258-27, 99 = A) — borçtan (fatura, cari borç satırı, Yeni Borç kartı) değersiz yazılmış tutar: { rows: [{ date, recordId, past, minor }], total, left } (kuruş). rows: dökümü borcu
+   * gösteren satırlar (geçen yılın satırı past; 2.5.8'den önce kutusuz yazılmış satırın borcu bilinmez, sayılmaz); total: faturanın iadeler düşülmüş tutarı ya da borcun tutarı (iptal edilmiş, silinmiş
+   * ya da başka cariye geçmişse 0); left: Değersiz satırları yazılmamış sayılınca borcun açık kalanı (tahsilat da düşülmüş). debtIds: borcun kimlikleri (stoktan satışta cari satırı ve hareket).
    */
-  function writtenOn(party, invoiceId) {
-    const invoice = lastPart(invoiceId);
+  function writtenOn(party, debtIds) {
+    const names = new Set(debtIds.filter(Boolean).map(lastPart));
     const own = rowsOf(party);
-    const minorOn = row => (row.debts.length ? row.debts.map(debt => [debt.invoice, debt.minor]) : row.detail.map(part => [part.fatura, part.tutar])).reduce((sum, [id, minor]) => (id === invoice ? sum + minor : sum), 0);
+    // Borcu taksitlendiren Mevcut Borç kartı (açılış izindeki coverDebt; stoktan taksitli satışta saleMoveId): kartın taksitinden yazılan da bu borçtandır.
+    const cards = store.all(
+      `SELECT p.id, json_extract(c.payload_json, '$.coverDebt') AS debt, json_extract(c.payload_json, '$.saleMoveId') AS sale
+         FROM plans p CROSS JOIN audit_events c ON c.entity_id = p.id AND c.type = 'plan.created' WHERE p.account_id = ? AND p.covers_balance = 1`,
+      party,
+    );
+    for (const card of cards) if (names.has(card.debt) || names.has(card.sale)) names.add(card.id);
+    const isOn = ({ key = "", invoice = "", plan = "" }) => [invoice, plan, lastPart(key)].some(name => names.has(name));
+    const minorOn = row => (row.debts.length ? row.debts.filter(isOn).map(debt => debt.minor) : row.detail.filter(part => names.has(part.fatura)).map(part => part.tutar)).reduce((sum, minor) => sum + minor, 0);
     const rows = [...pastOf(party, true).rows.map(row => ({ ...row, past: true })), ...own.map(row => ({ ...row, past: false }))]
       .map(row => ({ date: row.date, recordId: row.recordId, past: row.past, minor: minorOn(row) })).filter(row => row.minor > 0);
-    const moved = store.get("SELECT 1 AS found FROM invoices WHERE id = ? AND account_id <> ?", invoice, party);
+    const moved = store.get(`SELECT 1 AS found FROM invoices WHERE id ${IN_LIST} AND account_id <> ?`, ids(names), party);
     if (!rows.length || moved) return { rows, total: 0, left: 0 };
     const debts = [...holdingsOf(party, [{ id: "", date: "9999-12-31", remainingMinor: Number.MAX_SAFE_INTEGER }]).values()].flat();
     const { refs } = sourcesOf(party, debts);
+    const plain = store.get(
+      `SELECT amount FROM account_entries WHERE id ${IN_LIST} AND account_id = ? AND kind = 'debt' UNION ALL SELECT total FROM plans WHERE id ${IN_LIST} AND account_id = ? AND covers_balance = 0 AND deleted_at IS NULL`,
+      ids(names), party, ids(names), party,
+    );
     return {
       rows,
-      total: sourcesOf(party, [{ invoiceId: invoice }]).facts.get(invoice)?.totalMinor || 0,
-      left: debts.reduce((sum, debt, index) => (refs[index].invoice === invoice ? sum + debt.minor : sum), 0),
+      total: [...sourcesOf(party, debtIds.map(invoiceId => ({ invoiceId }))).facts.values()][0]?.totalMinor || toMinor(Number(plain?.amount) || 0),
+      left: debts.reduce((sum, debt, index) => (isOn({ key: debt.key, invoice: refs[index].invoice, plan: refs[index].plan }) ? sum + debt.minor : sum), 0),
     };
   }
 

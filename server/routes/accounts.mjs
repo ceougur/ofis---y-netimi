@@ -1646,6 +1646,12 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   // düzeltme: Borç, Ödeme ve Alacak (tutar / tür / cari değişince bakiye düşebilir). Tahsilat yok (BM-M2T4-3: tahsilat artışı avans — kabul). Denetim yalnız bakiye DÜŞÜP EKSİYE giderse reddeder.
   const WRITE_OFF_GUARDED = { delete: new Set(["debt", "out"]), edit: new Set(["debt", "out", "credit"]) };
   const guardKindOf = previous => (previous.kind === "out" && posRefundOf(null, previous) ? "pos-refund" : previous.kind);
+  // 2.5.8 (S-258-99 = A): değersiz yazılmış Borç Yaz satırı, carinin başka borcu olsa da durur (faturadaki kural).
+  const writeOffGuardFor = (accountId, previous, op) => {
+    if (!WRITE_OFF_GUARDED[op].has(previous.kind)) return null;
+    const ofDebt = previous.kind === "debt" && invoiceModule()?.writeOffGuardOf;
+    return ofDebt ? ofDebt(accountId, previous.id, `entry-${op}`) : writeOffBalanceGuard(store, accountId, { action: `entry-${op}`, kind: guardKindOf(previous) });
+  };
   // 2.5.0 BİRLEŞİK TUR 1 (YB-1): hareket düzeltmesinde iyimser kilit (lib/row-version.mjs; gövdede updatedAt varsa).
   const ENTRY_STALE = { code: "account-entry-stale", message: "Bu cari hareketi siz açtıktan sonra başka biri tarafından değiştirildi; düzeltmeniz kaydedilmedi. Listeyi yenileyip yeniden deneyin." };
   // Hakem K5: onay cashForce (plan §3.9) ya da eşanlamlı negativeOk (module-ref.mjs negativeConfirmed).
@@ -1804,7 +1810,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         const covers = decrease > 0.005 ? coversNow() : null;
         // S-258-77: borçtan sonra iade yazılmışsa silinen / azalan borcun karttaki payı o iadeler yokken ölçülür.
         const coversPast = covers ? returnRecut()?.withoutLater(user, { accountId: account.id, since: previous.createdAt }, coversNow) : null;
-        const writeOffGuard = WRITE_OFF_GUARDED.edit.has(previous.kind) ? writeOffBalanceGuard(store, account.id, { action: "entry-edit", kind: guardKindOf(previous) }) : null;
+        const writeOffGuard = writeOffGuardFor(account.id, previous, "edit");
         const discounts = decrease > 0.005 ? plans()?.discountGuard?.(account.id, user, { debtIds: [previous.id] }) : null;
         const meta = finRef && !corporateOf(input, body, previous) ? posMetaOf(body) : null;
         const eventId = bank.eventFor("account_entries", { kind: input.kind, source: previous.source, date: input.date, method: input.method, event_id: previous.eventId, fin_ref: finRef, ...(meta ? { pos: meta } : {}) });
@@ -1896,7 +1902,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         const review = openingReviewOf(previous.id);
         // 2.5.1 M2 tur 4 — S-DKM2T3-1 = A (AYNEN yukarıda, PUT): Borç Yaz satırının SİLİNMESİ cariyi eksiye götürüyorsa fatura iptaliyle aynı ret (bakiye 423,55 kalır).
         // 2.5.1 M2 tur 5 — SK-64 = A (AYNEN yukarıda, PUT): Ödeme satırının (POS İadesi dahil) SİLİNMESİ de aynı ret (örnek: bakiye −76,45 iken 500'lük Ödeme silinirse −576,45 → ret, −76,45 kalır).
-        const writeOffGuard = WRITE_OFF_GUARDED.delete.has(previous.kind) ? writeOffBalanceGuard(store, account.id, { action: "entry-delete", kind: guardKindOf(previous) }) : null;
+        const writeOffGuard = writeOffGuardFor(account.id, previous, "delete");
         // 2.5.5 (S-PG-1): Gider Ödemesi karşılığıyla birlikte silinir; Silinenler'de tek öğe — karşılık yükte (geri alınca aynı kimlik, tutar ve yazım anıyla döner).
         const pair = expenses.removePair(user, { ...previous, accountId: account.id });
         const coversNow = () => plans()?.debtCovers?.(account.id, previous.id, user);

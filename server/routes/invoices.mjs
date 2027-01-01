@@ -44,7 +44,7 @@ import { parseAmount, roundMoney } from "../lib/money.mjs";
 import { METHODS, METHODS_IN, METHODS_OUT, methodLabel, methodInput } from "../lib/pay-method.mjs";
 import { bankForm, negativeConfirmed } from "../lib/bank/module-ref.mjs";
 import { posMetaOf } from "../lib/bank/pos.mjs";
-import { doubtfulState, ledgerBalanceMinor, writeOffBalanceGuard, writeOffInvoiceGuard } from "../lib/bank/doubtful.mjs";
+import { doubtfulState, ledgerBalanceMinor, writeOffBalanceGuard, writeOffDebtGuard } from "../lib/bank/doubtful.mjs";
 import { createDoubtfulVat } from "../lib/bank/doubtful-vat.mjs";
 import { canUser, seesPlans } from "../lib/permissions.mjs";
 import { assertRowVersion } from "../lib/row-version.mjs";
@@ -1094,11 +1094,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const input = withExtras(accountSettleInput(accountId, ledgerFor(accountId), today()), obligationExtras(accountId, new Map([[accountId, records]])), accountId);
     return doubtfulHoldings({ ...input, lines: input.lines.filter(line => line.origin !== "doubtful") }, pins);
   }
-  // Değersiz satırı olan caride fatura küçülürken iki ölçü: carinin bakiyesi (S-DKM2-2) ve faturanın kendi kalanı (2.5.8 S-258-27 = A). Değersiz satırı yoksa null, hiçbir şey okunmaz.
+  // Değersiz satırı olan caride borç küçülürken iki ölçü: carinin bakiyesi (S-DKM2-2) ve borcun kendi kalanı (2.5.8 S-258-27, 99 = A: fatura, Borç Yaz, stok satışı, Yeni Borç kartı). Değersiz satırı yoksa null, hiçbir şey okunmaz.
   const vatOf = createDoubtfulVat({ store, companies, companyId, holdingsOf: doubtfulHoldingsOf });
-  function writeOffGuardOf(party, invoiceId, action) {
+  function writeOffGuardOf(party, debtIds, action) {
     const balance = writeOffBalanceGuard(store, party, { action });
-    const own = balance && invoiceId ? writeOffInvoiceGuard(store, party, invoiceId, { action, writtenOn: vatOf.writtenOn }) : null;
+    const known = [debtIds].flat().filter(Boolean);
+    const own = balance && known.length ? writeOffDebtGuard(store, party, known, { action, writtenOn: vatOf.writtenOn }) : null;
     return balance && { check: () => (balance.check(), own?.check()) };
   }
   // 2.4.5 madde 6 → 2.5.0 Ç5-B: carinin elle Borç / Alacak, açılış, stok ve karşılıksız satırlarının Kalan'ı — TYK'nın NET görünümünden (G1; karar (5)).
@@ -7523,5 +7524,5 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     doc.paymentDraft = {};
     return writeDraft(user, doc);
   }
-  return { prepareRepeats: safeRepeats, returnCuts, pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, searchItems, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
+  return { prepareRepeats: safeRepeats, writeOffGuardOf, returnCuts, pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, searchItems, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
 }

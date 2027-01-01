@@ -790,6 +790,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       },
     };
   }
+  // Değersiz satırı olan caride kart küçülür ya da silinirken: bakiye ve (S-258-99 = A) kartın kendi borcundan yazılmış tutar. Mevcut Borç kartı borç değildir, yalnız bakiye.
+  const writeOffGuardOf = (card, action) => invoices()?.writeOffGuardOf?.(card.accountId, card.coversBalance ? "" : card.id, action) ?? writeOffBalanceGuard(store, card.accountId, { action });
   const trDay = day => day.split("-").reverse().join(".");
   /** İndirim kartın açılışından önce durmaz: kartın (faturanın) günü indirimin gününden sonraya alınmaz (S-258-91). Taksitsiz kaydedilmiş faturada planId kaldırılan karttır. */
   function assertDiscountDay(planId, day) {
@@ -1708,7 +1710,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         assertCoverable(accountId, roundMoney(input.total - paid), user, previous.id);
       }
       // 2.5.1 M2 tur 4 — S-DKM2T3-1 = A (aynı sınıf: kartın tutarının düşürülmesi / başka cariye taşınması Borç Yaz'ın tutar düşürmesiyle aynı sayıları verir): eski cari eksiye düşerse ret.
-      const writeOffGuard = moneyChange && previous.accountId ? writeOffBalanceGuard(store, previous.accountId, { action: "plan-edit" }) : null;
+      const writeOffGuard = moneyChange && previous.accountId ? writeOffGuardOf(previous, "plan-edit") : null;
       const discounts = moneyChange ? discountGuard(previous.accountId, user) : null;
       if (input.registeredOn > previous.registeredOn) assertDiscountDay(previous.id, input.registeredOn);
       store.run(
@@ -1761,7 +1763,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const remove = () => {
       // 2.5.1 M2 tur 4 — S-DKM2T3-1 = A ("taksit kartı silme de aynı sınıf — ölçülür, aynı kuralla ele alınır"; ölçüm: kart silinince Borç Yaz silmesiyle aynı sayılar): Değersiz Alacak satırı olan
       // caride kartın silinmesi cariyi eksiye götürüyorsa fatura iptaliyle aynı ret (lib/bank/doubtful.mjs writeOffBalanceGuard).
-      const writeOffGuard = plan.accountId ? writeOffBalanceGuard(store, plan.accountId, { action: "plan-delete" }) : null;
+      const writeOffGuard = plan.accountId ? writeOffGuardOf(plan, "plan-delete") : null;
       const discounts = discountGuard(plan.accountId, user);
       // Yumuşak silme: taksitler ve hareketler yerinde durur; yönetim panelinden geri yüklenir. Kasa'dan düşer.
       store.run("UPDATE plans SET deleted_by = ?, deleted_at = ? WHERE id = ?", user.id, now(), plan.id);
@@ -1795,7 +1797,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         // 2.5.1 M2 tur 5 — ORTA-A (dar kontrol DK-M2T4; BAŞ MİMAR KARARI 28.11 08:22: "Kararın metni kart toplamını düşüren her yolu kapsıyor"): S-DKM2T3-1 = A (28.11 04:49 UTC — KULLANICI
         // KARARIYLA ÖNERİ UYGULANDI, 20:26 yetkisi; AYNEN: "taksit kartı silme de aynı sınıf — ölçülür, aynı kuralla ele alınır") — Otomatik Dağıt kartın toplamını değiştiriyorsa kart
         // düzenlemesiyle AYNI denetim: yazımdan ÖNCE kurulur, kart ve taksitler yazıldıktan SONRA denetlenir; ret işlemin içinde (store.tx) — hiçbir şey yazılmaz. Dönem kilidi önce (yukarıda).
-        writeOffGuard = plan.accountId ? writeOffBalanceGuard(store, plan.accountId, { action: "plan-distribute" }) : null;
+        writeOffGuard = plan.accountId ? writeOffGuardOf(plan, "plan-distribute") : null;
         discounts = discountGuard(plan.accountId, user);
         store.run(`UPDATE plans SET ${FREEZE_CLOSE}, total = ?, updated_by = ?, updated_at = ? WHERE id = ?`, total, user.id, now(), plan.id);
       }
