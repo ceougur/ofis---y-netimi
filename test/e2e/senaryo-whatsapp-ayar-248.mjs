@@ -18,18 +18,20 @@
 //   A5 Bağlantıyı Kaldır (onay penceresi) → "Bağlı Değil"; ayar satırı silindi.
 //   A5b (2.5.0 W-2) Meta abonelik silmeyi reddederse bağlantı yine kaldırılır; uyarı "Meta tarafında kaldırılamadı" + Veri Silme Adımları düğmesi.
 //   A5c (2.5.0 W-1(a)) Yol 2 bağlantısı 53. gün: uyarı satırı, Bağlantı Süresi, Yeniden Bağla; ana ekranda günde bir bildirim; 60. gün Süresi Doldu, Kendime Deneme Gönder
-//       pasif + neden, Yeniden Bağla ve Bağlantıyı Sına etkin. A7'de gerçek kapıcıyla bağlanınca "60 gün kaldı".
+//       pasif + neden, Yeniden Bağla ve Bağlantıyı Sına etkin. A7'de gerçek kapıcıyla bağlanınca "kendiliğinden yenilenir" (2.5.8).
 //   A6 yetkisiz (Personel): Yönetim açılmaz; API 403.
 //   2.4.8 W7 TAŞINAMAZ BAĞLANTI (bağımsız gözden geçirme ORTA; ikinci program + YEREL kapıcı https://kapi.destekofis.test + sahte Facebook SDK / Meta penceresi —
 //   Playwright yönlendirmesi, gerçek Meta'ya istek YOK; dış istek sayılır ve 0 beklenir):
 //   A7 WhatsApp'ı Bağla → pencere → program sırrı postMessage ile verir → sayfa "Bağlanacak Program: <firma>" (HTML yorumlanmaz) → Facebook ile Devam Et →
 //      kapıcı kodu değiştirir → program "Bağlı" (WhatsApp'ı Bağla yolu); sır hiçbir adreste yok; Yönetim sayfası COOP same-origin-allow-popups; kapıcı sayfası çerçeveye
 //      alınamaz (frame-ancestors 'none', X-Frame-Options DENY). App ID kapıcıdan gelir: Ekstre şablonunun örnek PDF'i /<App ID>/uploads ile yüklenir.
+//   A7b (2.5.8) Bağlantı Süresi'nin üç hâli (kendiliğinden yenilenir · deneme düştü · son 7 gün) ve yeniden bağlanınca "ilk bağlanışta yapıldı".
 //   A8 TAŞINAN BAĞLANTI (pencereyi açan yok — bağlantı e-postayla gelmiş): "Bu bağlantı yalnız DestekOfis programından açılır…"; SDK yüklenmez, kapıcıya istek gitmez.
 //   A9 SALDIRGANIN SAYFASI (genel köken) pencereyi açar ve DOĞRU sırrı postMessage ile verir: yok sayılır; aynı ileti; SDK yok, kapıcıya istek yok.
 //   A10 program yerel olmayan adla açılmış (uzak.ofis.example): WhatsApp'ı Bağla pasif + "ofisteki bilgisayardan yapılır" yazısı; Elle Bağla etkin; API 409.
+//   A11 (2.5.8, S-258-23) gönderim kaydının dosyası bozuk: program açılır, kartta "Gönderim Kapalı" + neden, Bozuk Kaydı Kenara Al (onaylı) → gönderim açık, dosya saklı. e-Belge sayacı da bozuk: bir kez bilgi penceresi.
 // Çıkış: "N geçti, M kaldı" (kaldıysa 1). Ekran görüntüleri EKRAN_DIR (varsayılan test/e2e/artifacts/senaryo-whatsapp-ayar-248).
-import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -126,6 +128,8 @@ const kapi = await startKapi({
   lisansFetch: async () => ({ json: async () => ({ ok: true, token: w7Token() }) }),
   ekEnv: { WA_UYGULAMA_KIMLIGI: W7.app, WA_KURULUM_KIMLIGI: W7.config, WA_UYGULAMA_SIRRI: "E2E-META-APP-SECRET-0123456789", WA_GRAPH_URL: "https://meta.kapi.test" },
   waFetch: async url => {
+    // 2.5.8: yenileme isteği — A7b "deneme düştü" görünümü için Meta reddeder.
+    if (new URL(url).searchParams.get("grant_type")) return new Response(JSON.stringify({ error: { message: "Rejected", type: "OAuthException", code: 100 } }), { status: 400, headers: { "content-type": "application/json" } });
     metaExchanges.push(new URL(url).searchParams.get("code"));
     return new Response(JSON.stringify({ access_token: W7.token, token_type: "bearer" }), { status: 200, headers: { "content-type": "application/json" } });
   },
@@ -652,8 +656,8 @@ await step("A7 WhatsApp'ı Bağla uçtan uca: pencere → sır postMessage ile �
   await page2.bringToFront();
   ok((await page2.waitForFunction(() => document.querySelector("[data-wa-state]")?.textContent.trim() === "Bağlı", null, { timeout: 30000 }).then(() => true)), "program Bağlı");
   ok((await page2.textContent('[data-wa-fact="mode"] dd'))?.trim() === "WhatsApp'ı Bağla", "Bağlantı Yolu: WhatsApp'ı Bağla");
-  // 2.5.0 W-1(a): gerçek kapıcı Meta'nın süresini aktarmaz → bağlanma + 60 gün (yapılandırmanın süresi).
-  ok(/tarihine kadar · 60 gün kaldı$/.test((await page2.textContent('[data-wa-fact="tokenExpiry"] dd').catch(() => ""))?.trim() || ""), `Bağlantı Süresi: ${(await page2.textContent('[data-wa-fact="tokenExpiry"] dd').catch(() => ""))?.trim()}`);
+  // 2.5.8 (16/1): kapıcı üzerinden bağlı ofiste program süreyi kendisi uzatır (önceden "60 gün kaldı").
+  ok(/tarihine kadar · kendiliğinden yenilenir$/.test((await page2.textContent('[data-wa-fact="tokenExpiry"] dd').catch(() => ""))?.trim() || ""), `Bağlantı Süresi: ${(await page2.textContent('[data-wa-fact="tokenExpiry"] dd').catch(() => ""))?.trim()}`);
   // App ID kapıcıdan gelir (bulgu ORTA: embedded kipte boştu → Ekstre şablonu açılamıyor, ileti olmayan "Bilgileri Değiştir"e gönderiyordu). Program bağlanınca
   // şablonları kendisi açar: örnek PDF /<App ID>/uploads ile yüklenir, Ekstre Meta'ya gönderilir.
   ok((await page2.textContent('[data-wa-fact="appId"] dd').catch(() => ""))?.trim() === W7.app, "Uygulama Kimliği kapıcıdan geldi");
@@ -667,6 +671,64 @@ await step("A7 WhatsApp'ı Bağla uçtan uca: pencere → sır postMessage ile �
   ok(!requestUrls.some(item => item.includes(secret)) && !kapi.gunluk.some(item => item.adres.includes(secret)), `sır hiçbir istek adresinde yok (${requestUrls.length} istek)`);
   await page2.screenshot({ path: path.join(shots, "wa-248-08-bagla-bagli.png"), fullPage: true }).catch(() => null);
   if (!popup.isClosed()) await popup.close();
+});
+
+// 2.5.8 (16/1, 16/2): Bağlantı Süresi'nin üç hâli ve yeniden bağlanınca eşitleme yazısı. Deneme düşüşü gerçek yoldan: Bağlantıyı Sına → kapıcı → sahte Meta reddeder.
+await step("A7b Bağlantı Süresi: kendiliğinden yenilenir · deneme düştü (kısa neden, ne zaman yeniden) · son 7 gün uyarısı + Yeniden Bağla; aynı numara yeniden bağlanınca 'ilk bağlanışta yapıldı'", async () => {
+  const store = server2.app.store;
+  const DAY = 86_400_000;
+  const fact2 = async key => ((await page2.textContent(`[data-wa-fact="${key}"] dd`).catch(() => "")) || "").trim();
+  const age = left => {
+    const row = JSON.parse(store.setting("whatsapp.meta", "null"));
+    const at = new Date(Date.now() - (60 - left) * DAY).toISOString();
+    store.setSetting("whatsapp.meta", JSON.stringify({ ...row, savedAt: at, embedded: { ...row.embedded, at }, tokenExpiresAt: new Date(Date.now() + left * DAY - 60_000).toISOString() }));
+  };
+  const reload = async () => {
+    await page2.reload();
+    await page2.waitForSelector('[data-wa-fact="tokenExpiry"] dd');
+  };
+  const shots2 = async name => {
+    for (const [width, height] of [[1366, 768], [390, 844]]) {
+      await page2.setViewportSize({ width, height });
+      await page2.locator('[data-wa-fact="tokenExpiry"]').scrollIntoViewIfNeeded();
+      await page2.screenshot({ path: path.join(shots, `wa-248-08${name}-${width}.png`) });
+    }
+    await page2.setViewportSize({ width: 1366, height: 900 });
+  };
+  const sina = async () => {
+    await Promise.all([page2.waitForResponse(res => /\/whatsapp\/connection\/test$/.test(new URL(res.url()).pathname)), page2.click('[data-wa-action="test"]')]);
+    await page2.waitForFunction(() => /yenilenemedi/.test(document.querySelector('[data-wa-fact="tokenExpiry"] dd')?.textContent || ""), null, { timeout: 15000 }).catch(() => null);
+  };
+  await reload();
+  await shots2("b-yenilenir");
+  age(50);
+  await reload();
+  await sina();
+  ok(/tarihine kadar · 50 gün kaldı · kendiliğinden yenilenemedi: Meta yenilemeyi kabul etmedi; son 30 günde her gün yeniden denenir$/.test(await fact2("tokenExpiry")), `50 gün kala deneme düştü: ${await fact2("tokenExpiry")}`);
+  ok((await page2.textContent("[data-wa-state]"))?.trim() === "Bağlı", "deneme düşse de durum Bağlı (sınama sonucu değişmez)");
+  age(28);
+  await reload();
+  await sina();
+  ok(/tarihine kadar · 28 gün kaldı · kendiliğinden yenilenemedi: Meta yenilemeyi kabul etmedi; her gün yeniden denenir$/.test(await fact2("tokenExpiry")), `28 gün kala deneme düştü: ${await fact2("tokenExpiry")}`);
+  ok(!(await page2.$("[data-wa-token-why]")) && !(await page2.$('[data-wa-action="reconnect"]')), "28 gün kala uyarı satırı ve Yeniden Bağla yok (önceki gibi)");
+  await shots2("c-deneme-dustu");
+  age(5);
+  await reload();
+  ok(/· 5 gün kaldı · kendiliğinden yenilenemedi: Meta yenilemeyi kabul etmedi; her gün yeniden denenir$/.test(await fact2("tokenExpiry")), `son 7 gün: ${await fact2("tokenExpiry")}`);
+  ok(/süresi doluyor — yeniden bağlayın.*5 gün kaldı/.test((await page2.textContent("[data-wa-token-why]").catch(() => "")) || ""), "son 7 gün uyarısı aynen");
+  ok(!(await page2.isDisabled('[data-wa-action="reconnect"]')), "Yeniden Bağla etkin");
+  await shots2("d-son-7-gun");
+  // 16/2: ilk bağlanışta iki eşitleme de tuttu (A7); aynı numara yeniden bağlanınca Meta 135000 der.
+  const connection = server2.app.context.whatsapp.connection;
+  const admin = store.get("SELECT * FROM users WHERE username = 'admin'");
+  fake2.state.failNext = { sticky: true, match: /smb_app_data/, status: 400, body: { error: { message: "Synchronization Request made outside of allowed time window", type: "OAuthException", code: 135000 } } };
+  connection.saveEmbedded(admin, { token: W7.token, wabaId: WABA, phoneNumberId: PNID, olay: "FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING", appId: W7.app });
+  await connection.embeddedSteps(admin);
+  fake2.state.failNext = null;
+  await reload();
+  ok((await fact2("steps")) === "Kişi Eşitlemesi: ilk bağlanışta yapıldı, yeniden gerekmiyor · Geçmiş Eşitlemesi: ilk bağlanışta yapıldı, yeniden gerekmiyor", `Meta Adımları: ${await fact2("steps")}`);
+  await page2.locator('[data-wa-fact="steps"]').scrollIntoViewIfNeeded();
+  await page2.screenshot({ path: path.join(shots, "wa-248-08e-esitleme.png") });
 });
 
 await step("A8 TAŞINAN BAĞLANTI (pencereyi açan yok): ileti, düğme pasif, SDK yüklenmez, kapıcıya istek yok", async () => {
@@ -737,6 +799,60 @@ await step("A10 program yerel olmayan adla açık (uzak.ofis.example): WhatsApp'
   ok(api.status === 409 && api.body.code === "whatsapp-embedded-local", `API 409 whatsapp-embedded-local (${api.status} ${api.body.code || ""})`);
   await tab.screenshot({ path: path.join(shots, "wa-248-11-uzak-ad.png"), fullPage: true }).catch(() => null);
   await remote.close();
+});
+
+await step("A11 gönderim kaydı bozuk: program açılır, Gönderim Kapalı + neden; Bozuk Kaydı Kenara Al → gönderim açık, dosya saklanır", async () => {
+  const dataDir = path.join(root, "bozuk");
+  mkdirSync(dataDir, { recursive: true });
+  for (const name of ["whatsapp-gonderim.sqlite", "e-belge-kullanim.sqlite"]) writeFileSync(path.join(dataDir, name), Buffer.alloc(8192, 0x41));
+  const third = await startTestServer({ dataDir, backupDir: path.join(root, "bozuk-yedek"), env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" }, whatsappGraphUrl: fake.url, whatsappWorker: "manual", log: { info() {}, warn() {}, debug() {}, error() {} } });
+  try {
+    const api = createClient(third.base);
+    await api.login("admin", ADMIN_PASSWORD);
+    ok((await api.put("/api/workspace/whatsapp/connection", { phoneNumberId: PNID, wabaId: WABA, token: TOKEN })).status === 200, "ön koşul: bağlantı kayıtlı");
+    ok((await api.post("/api/workspace/whatsapp/connection/test", {})).status === 200, "ön koşul: bağlantı sınandı");
+    const ctx3 = await browser.newContext({ viewport: { width: 1366, height: 768 } });
+    const tab = await ctx3.newPage();
+    tab.setDefaultTimeout(20000);
+    tab.on("pageerror", error => pageErrors.push(`bozuk kayıt: ${error.message}`));
+    await login(tab, third.base);
+    await tab.waitForSelector(`${TOP} [data-edoc-usage-notice]`);
+    await tab.waitForTimeout(300);
+    ok(/bozulmuştu.*yeniden kurdu.*değişmedi/.test(await tab.textContent(TOP)), "e-Belge sayacı da bozuktu: ana ekranda bir bilgi penceresi (ne oldu, ne değişmedi)");
+    await tab.screenshot({ path: path.join(shots, "wa-248-12-ebelge-sayaci.png") });
+    const seen = tab.waitForResponse(res => res.url().includes("/api/admin/edoc-usage-notice") && res.request().method() === "DELETE");
+    await tab.click(`${TOP} [data-edoc-usage-ok]`);
+    await seen;
+    const asked = tab.waitForResponse(res => res.url().includes("/api/admin/edoc-usage-notice"));
+    await tab.reload();
+    await asked;
+    await tab.waitForTimeout(500);
+    ok((await tab.$$("[data-edoc-usage-notice]")).length === 0, "Anladım'dan sonra yeniden gösterilmez");
+    await tab.goto(`${third.base}/admin.html#whatsapp`);
+    await tab.waitForSelector('[data-wa-action="set-aside"]');
+    ok((await tab.textContent("[data-wa-state]")).trim() === "Gönderim Kapalı", `durum: ${await tab.textContent("[data-wa-state]")}`);
+    ok(/dosyası bozulmuş.*gönderim kapalı.*öbür bölümleri çalışır/.test(await tab.textContent("[data-wa-record-why]")), "neden görünür yazıyla");
+    await tab.waitForFunction(() => /bilinmiyor/.test(document.querySelector("#adm-wa-sending")?.textContent || ""));
+    ok(true, "Bu Ay sayısı 0 değil, 'bilinmiyor'");
+    await tab.screenshot({ path: path.join(shots, "wa-248-12-bozuk-kayit.png") });
+    await tab.setViewportSize({ width: 390, height: 844 });
+    await tab.screenshot({ path: path.join(shots, "wa-248-12-bozuk-kayit-390.png") });
+    await tab.setViewportSize({ width: 1366, height: 768 });
+    await tab.click('[data-wa-action="set-aside"]');
+    await tab.waitForSelector(`${TOP} .hof-modal-text, ${TOP} p`);
+    await tab.waitForTimeout(300);
+    await tab.screenshot({ path: path.join(shots, "wa-248-12-bozuk-kayit-onay.png") });
+    ok(/bir yıl sonra kendiliğinden silinir.*Bu ay şirketi eski bir yedekten geri yüklediyseniz ya da Şirket Verisini Sıfırla'yı/.test(await tab.textContent(TOP)), "onay: dosya bir yıl saklanır, uyarı bu ayı ve sıfırlamayı söyler");
+    ok(/silinmez.*saklanır/.test(await tab.textContent(TOP)), "onay penceresi: dosya silinmez, saklanır");
+    await tab.click(`${TOP} button:has-text("Kenara Al")`);
+    await tab.waitForSelector('[data-wa-action="set-aside"]', { state: "detached" });
+    ok((await tab.textContent("[data-wa-state]")).trim() === "Bağlı", `gönderim yeniden açık: ${await tab.textContent("[data-wa-state]")}`);
+    ok(readdirSync(dataDir).filter(name => name.startsWith("whatsapp-gonderim.sqlite.bozuk-")).length === 1, "bozuk dosya saklandı");
+    await tab.screenshot({ path: path.join(shots, "wa-248-12-bozuk-kayit-sonra.png") });
+    await ctx3.close();
+  } finally {
+    await third.close();
+  }
 });
 
 ok(externalRequests.length === 0, `yerel olmayan istek yok (${externalRequests.slice(0, 3).join(" | ") || "—"})`);

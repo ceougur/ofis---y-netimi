@@ -259,12 +259,14 @@ describe("D2 arşiv kayıt defteri ve salt okunur açma", () => {
       const refused = await admin.get(`/api/workspace/cash${q}&hofArchive=2023`);
       assert.equal(refused.status, 409, JSON.stringify(refused.data));
       assert.equal(refused.data.code, "archive-changed");
+      assert.match(refused.data.error, /Destek ekibini arayın; arşiv devir yedeğinde duruyor\.$/); // S-258-96 = A: arşivi geri yükleyen düğme yok
       assert.equal(schemaOf(old.file), LATEST_VERSION - 1, "değişmiş arşiv göç ettirilmedi");
       const missing = await makeArchive(server.app, second.id, { year: "2022" });
       rmSync(missing.file);
       const gone = await admin.get(`/api/workspace/cash${q}&hofArchive=2022`);
       assert.equal(gone.status, 503);
       assert.equal(gone.data.code, "archive-missing");
+      assert.match(gone.data.error, /Destek ekibini arayın; arşiv devir yedeğinde duruyor\.$/);
       const none = await admin.get(`/api/workspace/cash${q}&hofArchive=2019`);
       assert.equal(none.status, 404);
       assert.equal(none.data.code, "archive-not-found");

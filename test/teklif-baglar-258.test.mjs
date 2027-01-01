@@ -85,6 +85,42 @@ describe("silme engelleri", () => {
     assert.deepEqual([doc.accountDeleted, doc.party.name], [true, "Engel Ltd"]);
     hata(await k.admin.post(`${T}/${s.id}/open`, {}), 409, "offer-state", /Önce Silinenler'den cariyi geri yükleyin/);
   });
+  it("cari: süresi dolmuş teklif engel değildir; son günündeki ve süresiz teklif engeldir", async () => {
+    // Bugün 10.01.2027.
+    for (const [validUntil, engel] of [["2027-01-09", false], ["2027-01-10", true], ["", true]]) {
+      const cari = await k.cari(`Süre ${validUntil || "yok"} Ltd`);
+      const t = await k.teklif({ accountId: cari.id, issueDate: "2027-01-02", validUntil });
+      const yanit = await k.admin.del(`${W}/accounts/${cari.id}`);
+      if (engel) assert.deepEqual(hata(yanit, 409, "offer-linked", /açık teklifi var .*Reddedildi olarak işaretleyin/).offers, [t.number], validUntil);
+      else bekle(yanit);
+    }
+    // Dolmuş teklifin yanında açık sipariş varsa yalnız sipariş söylenir.
+    const cari = await k.cari("Süre ve Sipariş Ltd");
+    await k.teklif({ accountId: cari.id, issueDate: "2027-01-02", validUntil: "2027-01-09" });
+    const s = await k.siparis(cari.id);
+    assert.deepEqual(hata(await k.admin.del(`${W}/accounts/${cari.id}`), 409, "offer-linked", /açık siparişi var/).offers, [s.number]);
+  });
+  it("silinmiş carinin teklifi: alıcıya dokunmayan kayıt bağı ve bilgileri değiştirmez; cari geri yüklenince teklif yine onundur", async () => {
+    const cari = await k.cari("Silinen Ltd", { address: "Uzun Sok. 5", city: "İzmir", district: "Konak", postalCode: "35000", country: "Türkiye", taxOffice: "Konak", phone: "0532 123 45 67" });
+    const t = await k.teklif({ accountId: cari.id, party: { contact: "Muhasebe" }, issueDate: "2027-01-02", validUntil: "2027-01-20" });
+    const red = bekle(await k.admin.post(`${T}/${t.id}/reject`, { updatedAt: t.updatedAt }));
+    bekle(await k.admin.del(`${W}/accounts/${cari.id}`));
+    bekle(await k.admin.post(`${T}/${t.id}/reopen`, { updatedAt: red.updatedAt }));
+    const satirlar = () => JSON.stringify([k.store.get("SELECT * FROM trade_docs WHERE id = ?", t.id), k.store.all("SELECT * FROM trade_doc_lines WHERE doc_id = ? ORDER BY seq", t.id)]);
+    const once = satirlar();
+    const doc = bekle(await k.admin.get(`${T}/${t.id}`));
+    assert.deepEqual([doc.accountDeleted, doc.accountId, doc.party.postalCode], [true, cari.id, "35000"]);
+    bekle(await k.admin.put(`${T}/${t.id}`, { updatedAt: doc.updatedAt, note: doc.note }));
+    bekle(await k.admin.put(`${T}/${t.id}`, { updatedAt: doc.updatedAt, party: { contact: "Muhasebe" } }));
+    assert.equal(satirlar(), once);
+    const yeni = bekle(await k.admin.put(`${T}/${t.id}`, { updatedAt: doc.updatedAt, party: { contact: "Satın Alma" }, note: "aradı" }));
+    assert.deepEqual([yeni.accountId, yeni.party, yeni.note], [cari.id, { ...doc.party, contact: "Satın Alma" }, "aradı"]);
+    // Silinmiş cari bilerek seçilemez; elle yazılan alıcıda bağ kalkar.
+    hata(await k.admin.put(`${T}/${t.id}`, { updatedAt: yeni.updatedAt, accountId: cari.id }), 400, "offer-invalid", /Seçilen cari bulunamadı/);
+    const oge = (await copte()).find(item => item.kind === "account" && item.id.endsWith(cari.id));
+    bekle(await geriYukle(oge.id));
+    assert.deepEqual([bekle(await k.admin.get(`${T}/${t.id}`)).accountDeleted, bekle(await k.admin.get(`${T}?account=${cari.id}`)).items.map(row => row.id)], [false, [t.id]]);
+  });
   it("ürün: açık siparişte kalanı varken silinmez; yalnız teklifte ya da tamamı faturalanınca silinir", async () => {
     const cari = await k.cari("Ürün Engel Ltd");
     const urun = await k.urun("Engelli Ürün");
@@ -93,6 +129,34 @@ describe("silme engelleri", () => {
     hata(await k.admin.del(`${W}/stock/${urun.id}`), 409, "offer-linked", new RegExp(`açık siparişte \\(${s.number}\\); ürün silinmez`));
     await k.fatura(cari.id, s.lines[0].id, 2);
     bekle(await k.admin.del(`${W}/stock/${urun.id}`));
+  });
+  it("S-258-72: hiç faturası olmayan siparişte düğmenin adı Siparişi İptal Et, bir kısmı faturalanmışsa Kalanı Kapat; ret cümleleri de düğmenin adını söyler", async () => {
+    const cari = await k.cari("Düğme Adı Ltd");
+    const urun = await k.urun("Düğme Ürünü");
+    const s = await k.siparis(cari.id, { lines: [...satir({ itemId: urun.id, qty: 2 }), ...satir({ name: "Montaj" })] });
+    const oku = async () => bekle(await k.admin.get(`${T}/${s.id}`));
+    const urunRet = async () => hata(await k.admin.del(`${W}/stock/${urun.id}`), 409, "offer-linked").message;
+    assert.equal((await oku()).closeLabel, "Siparişi İptal Et");
+    for (const ileti of [await urunRet(), hata(await k.admin.del(`${W}/accounts/${cari.id}`), 409, "offer-linked").message]) assert.match(ileti, /Siparişi İptal Et'e basın/);
+    // Taslak faturalanan sayılmaz; başka satırın faturası siparişin bütününün adını değiştirir.
+    const taslak = await k.fatura(cari.id, s.lines[1].id, 3, { issue: false });
+    assert.equal((await oku()).closeLabel, "Siparişi İptal Et");
+    bekle(await k.admin.del(`${W}/invoices/${taslak.id}`));
+    const kesin = await k.fatura(cari.id, s.lines[1].id, 3);
+    assert.equal((await oku()).closeLabel, "Kalanı Kapat");
+    assert.match(await urunRet(), /Kalanı Kapat'a basın/);
+    assert.match(hata(await k.admin.del(`${T}/${s.id}`), 409, "order-invoiced").message, /Kalanı Kapat'a basın/);
+    // Kapatılınca durum adı düğmenin söylediğiyle aynı.
+    assert.equal(bekle(await k.admin.post(`${T}/${s.id}/close`, {})).stateLabel, "Kapatıldı");
+    bekle(await k.admin.post(`${T}/${s.id}/open`, {}));
+    bekle(await k.admin.post(`${W}/invoices/${kesin.id}/cancel`, { reason: "deneme" }));
+    assert.equal((await oku()).closeLabel, "Siparişi İptal Et");
+    assert.equal(bekle(await k.admin.post(`${T}/${s.id}/close`, {})).stateLabel, "İptal Edildi");
+    // İki sipariş, biri kısmen faturalı: iki ad birlikte yazılır.
+    await k.siparis(cari.id, { lines: satir({ itemId: urun.id, qty: 1 }) });
+    const yarim = await k.siparis(cari.id, { lines: satir({ itemId: urun.id, qty: 5 }) });
+    await k.fatura(cari.id, yarim.lines[0].id, 4);
+    assert.match(await urunRet(), /Siparişi İptal Et'e \(bir kısmı faturalanan siparişte Kalanı Kapat'a\) basın/);
   });
   it("Excel'den taksit yüklemesini Geri Al: teklifi (silinmiş de olsa) olan cari kalır, boş cari kalıcı silinir", async () => {
     const matrix = [["Ad Soyad", "Toplam", "Taksit Sayısı", "İlk Vade"], ...["Yük Teklifli", "Yük Silik Teklifli", "Yük Boş"].map(ad => [ad, "900", "3", "01.03.2027"])];

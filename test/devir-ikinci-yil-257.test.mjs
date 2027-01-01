@@ -31,6 +31,15 @@ const HUCRELER = {
   supheliIade: { ad: "şüpheli müşteriyi alacaklıya düşüren 2027 iadesi", adim: [satis(800), ["2026-12-12", (p, o) => p.supheli(o.C, 800, "2026-12-12")], bagliTahsilat("2027-04-02", 600), ["2027-05-01", (p, o) => p.iade(o.C, o.f, "2027-05-01", 4)]], bakiye: -200, acik: ["alış 200"] },
   geriOdenenIade: { ad: "iadesi 2027'de geri ödenmiş caride 2028 Ocak'ta Alacak Yaz", adim: [satis(300), satis(400), bagliTahsilat("2026-12-20", 400), ["2027-01-02", (p, o) => p.iade(o.C, o.f, "2027-01-02", 1)], ["2027-06-09", (p, o) => p.kayit(o.C, "out", 100, "2027-06-09")], [OCAK, (p, o) => p.kayit(o.C, "credit", 50, OCAK)]], bakiye: 250, acik: ["satış 250"] },
   gecTahsilat: { ad: "mahsuptan sonra geç yazılan 2027 tahsilatı", adim: [satis(400), alis("2027-11-06", 150), mahsup(OCAK, 100), ["2028-01-04", (p, o) => p.kayit(o.C, "in", 200, "2027-12-28")]], bakiye: 50, acik: ["alış 50", "satış 100"] },
+  // 2.5.8 (S8): satırı 31.12'de yazılmamış küçük fatura ikinci devirden sonra da görünür; eski kodda satır kaybolur (bakiye aynı). Yanlış kod: yalnız ilk devrin işaretine bakan.
+  kucukBelge: { ad: "Borç Yaz 300, alış 300, satış 50, alıştan 50 iade; 2027'de 250 tahsilat, 250 ödeme", adim: [
+    ["2026-11-05", (p, o) => p.kayit(o.C, "debt", 300, "2026-11-05")],
+    ["2026-11-10", async (p, o) => { o.a = await p.fatura(o.C, "2026-11-10", 6, acikHesap, { kind: "purchase", fiyat: 50, vade: "2026-12-10" }); }],
+    ["2026-11-25", (p, o) => p.fatura(o.C, "2026-11-25", 1, acikHesap, { fiyat: 50, vade: "2026-12-25" })],
+    ["2026-12-05", (p, o) => p.iade(o.C, o.a, "2026-12-05", 1)],
+    ["2027-03-01", (p, o) => p.kayit(o.C, "in", 250, "2027-03-01")],
+    ["2027-04-01", (p, o) => p.kayit(o.C, "out", 250, "2027-04-01")],
+  ], bakiye: 100, acik: ["satış 50"] },
 };
 const kurus = tutar => Math.round(tutar * 100);
 

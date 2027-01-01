@@ -1,0 +1,50 @@
+{
+  "ad": "258-ortak-agac-4/npm-test-p1",
+  "komut": "node tools/test-parca.mjs 1/2",
+  "commit": "501f3957cec418f4a3a1199db000d583107120ca",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5796 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-31T17:40:57.804Z",
+  "sure_sn": 5038.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 5641,
+    "gecen": 5639,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "parca": {
+    "no": 1,
+    "toplam": 2,
+    "dosya": 536,
+    "depo": 1072,
+    "ozet": "d46cf2966b62b7575ff701d2e32edf405f11f8f90a0d71c8a3a721c906fe5800"
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "mutabakat motoru yıl dönümü (2.4.8 MZ; sahte saat 22.01.2027, çizelge 15.12.2026 → 22.01.2027) › tohum 88: geçen yıl tarihli, geçen yılın serisinde daha geç belgesi olmayan kronoloji denemesi ret beklemez; her işlem ve iki yılın numara sırası tutarlı",
+      "konum": "test/mutabakat-yil-donumu.test.mjs:48:3",
+      "hata": "[ · { · \"at\": \"işlem 285 (kilit-ihlali, 2027-01-02)\", (beklenen , gelen )"
+    },
+    {
+      "ad": "mutabakat motoru yıl dönümü (2.4.8 MZ; sahte saat 22.01.2027, çizelge 15.12.2026 → 22.01.2027) › tohum 29: geçen yılın serisinde daha geç belge varken geçen yıl tarihli belge yine 400 chronology ile reddedilir; her işlem tutarlı",
+      "konum": "test/mutabakat-yil-donumu.test.mjs:52:3",
+      "hata": "[ · { · \"at\": \"işlem 90 (fatura-satis, 2026-12-20)\", (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-31/258-ortak-agac-4/npm-test-p1.log.gz",
+  "klasor": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/y3-tam",
+  "ham_cikti_sha256": "ed2ee5428cde876e438571acee2e95799ecd04e5e923bd92ea238366a5ea8416",
+  "ham_cikti_bayt": 2123784
+}
