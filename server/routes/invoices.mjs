@@ -1652,8 +1652,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const returnable = lines.map(line => ({ id: line.id, left: Math.max(0, Math.round((line.qty - (returned.get(line.id) || 0)) * 1000) / 1000) }));
     const shaped = shape(row, state);
     const fromOrder = orderLinks.viewOf(row, lines);
-    // Satırdaki ürünün stok kartındaki bugünkü fiyatı: formda ürün değişince kendiliğinden gelmiş fiyat yeni ürününkiyle değişir, elle yazılan kalır (S-258-67).
-    const cardPrices = new Map(store.all(`SELECT id, ${kind?.side === "purchase" ? "unit_price" : "sale_price"} AS price FROM stock_items WHERE id IN (SELECT item_id FROM invoice_lines WHERE invoice_id = ?)`, row.id).map(item => [item.id, Number(item.price) || 0]));
+    // Satırdaki ürünün stok kartındaki bugünkü fiyatı ve KDV oranı: formda ürün değişince kendiliğinden gelmiş olan yeni ürününkiyle değişir, elle yazılan kalır (S-258-67, 83).
+    const cards = new Map(store.all(`SELECT id, ${kind?.side === "purchase" ? "unit_price" : "sale_price"} AS price, vat_rate AS vat FROM stock_items WHERE id IN (SELECT item_id FROM invoice_lines WHERE invoice_id = ?)`, row.id).map(item => [item.id, { cardPrice: Number(item.price) || 0, cardVat: item.vat }]));
     // 2.5.2 KTA-IADE (b): asıl faturası devredilmiş yılda (arşivde) olan iade — kartta ve e-Belge'de (BillingReference) asıl belgenin numarası / tarihi arşiv başvurusundan.
     if (kind?.return && !row.originalNumber) {
       const ref = archiveRefOfReturn(row.id, row.originalId);
@@ -1696,7 +1696,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       amountInWords: amountInWords(row.payableTotal, row.currency),
       byRate: vatBreakdown(lines),
       ...(fromOrder ? { order: fromOrder.order } : {}),
-      lines: lines.map(line => ({ ...line, ...(cardPrices.has(line.itemId) ? { cardPrice: cardPrices.get(line.itemId) } : {}), ...(fromOrder?.links.has(line.id) ? { orderLineId: fromOrder.links.get(line.id) } : {}), goods: Boolean(line.goods), returned: returned.get(line.id) || 0, expenseLabel: EXPENSES[line.expenseCode]?.label || "" })),
+      lines: lines.map(line => ({ ...line, ...(cards.get(line.itemId) || {}), ...(fromOrder?.links.has(line.id) ? { orderLineId: fromOrder.links.get(line.id) } : {}), goods: Boolean(line.goods), returned: returned.get(line.id) || 0, expenseLabel: EXPENSES[line.expenseCode]?.label || "" })),
       returnable,
       returns,
       cheques: linkedCheques.map(cheque => ({ id: cheque.id, direction: cheque.direction, instrument: cheque.instrument, instrumentLabel: cheque.instrumentLabel, serialNo: cheque.serialNo, bank: cheque.bank, amount: cheque.amount, dueDate: cheque.dueDate, status: cheque.status, statusLabel: cheque.statusLabel, endorsed: cheque.invoiceId !== row.id, accountId: cheque.accountId })),

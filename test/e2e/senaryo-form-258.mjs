@@ -7,10 +7,12 @@
 //   7. Çok belgede Seçilenleri PDF / Excel / ZIP: 500 belge açılır; 501'de neden yazar.
 //   10. Kayıttan açılan belge (taslak, Düzenle, teklif): ürünün adı ya da kodu değiştirilip Tab'a basılınca yeni ürün bağlanır, fiyatı gelir; elle yazılmış fiyat kalır.
 //   11. Taksit Sayısı, İlk Vade ve Aralık insan hızında (450 ms) yazılırken dönen hesap odağı ve rakamları yutmaz; avansı olan müşteride de.
+//   12. KDV oranı (S-258-83), faturada ve teklifte: %1'lik üründen oranı boş ürüne geçince formun %20'si gelir; yeni kalem önceki ürünün %1'ini almaz; elle seçilen oran kalır.
 //   8. Kalemler (S-258-67), faturada ve teklifte: silinen kaleme yazılan sayı alttaki kalemin kutusunda görünmez; aynı satırda ürün değişince yeni ürünün fiyatı gelir, elle yazılan kalır; adı boş kalem atılmaz.
 // DERS 59 (beklenen ↔ yanlış kod): 1 Kıskaç 60,00 ↔ eski listenin ilk ürünü Kısa Dolap 10.800,00 · 2 miktar 12345 ↔ odağı geri alıp son rakamları yazan 45 / 345 · 4 kayıt yok ↔ vadesiz ya da bugünün
 //   tarihiyle yazan · 7 500 sayfa ↔ ilk 445'ten sonra açılmayan · 8 miktar 1 ↔ 5 · fiyat 9.000,00 ↔ önceki ürünün 50,00'si · 75 ↔ elle yazılanı ezen · iki kalem ↔ 1.000'lik adsız kalemi atan ·
-//   10 stok 19999 ↔ ürünü bağlamayıp satırı stoksuz kaydeden (20000) · 9.000,00 ↔ kayıttaki 50,00'yi bırakan · 75,00 ↔ kayıttan gelen her fiyatı değiştiren.
+//   10 stok 19999 ↔ ürünü bağlamayıp satırı stoksuz kaydeden (20000) · 9.000,00 ↔ kayıttaki 50,00'yi bırakan · 75,00 ↔ kayıttan gelen her fiyatı değiştiren ·
+//   12 %20 ↔ önceki ürünün %1'ini bırakan · %10 ↔ elle seçileni ezen · taslakta %20 ↔ kayıttan gelen her oranı elle seçilmiş sayan.
 // Çalıştırma: npm run test:senaryo-form-258
 import { MODAL, UST, W, ortam } from "./gider-255-ortak.mjs";
 
@@ -597,6 +599,76 @@ try {
       // Kart faturanın tamamıdır (60); işaretliyken düşen 20 taksitlere girmez.
       esit([kart?.total, taksitler.length, taksitler[0]?.gun, taksitler[1]?.gun, taksitler[0]?.tutar], [60, 10, "2026-12-25", "2027-02-25", avans ? 4 : 6], `${kim}: kaydedilen kart ve taksitler`);
     }
+  });
+
+  await adim("12. Ürün değişince KDV oranı", async () => {
+    for (const [name, code, vatRate] of [["Ekmek", "EKM", 1], ["Deterjan", "DTR", ""], ["Bez", "BEZ", ""]]) await must(name, api.post(`${W}/stock`, { name, code, unit: "Adet", unitPrice: 100, salePrice: 200, vatRate, openingQty: 100 }));
+    const ekmek = store.get("SELECT id FROM stock_items WHERE code = 'EKM'").id;
+    const dene = async (govde, ad, { kartOncelikli, kayit }) => {
+      const oran = index => page.inputValue(`${govde} ${satir(index, "vatRate")}`);
+      const sec = (index, kutu, ...rest) => kod(govde, index, kutu, ...rest);
+      await sec(0, "EKM", "Ekmek");
+      const ilk = await oran(0);
+      await sec(0, "DTR", "Deterjan");
+      esit([ilk, await oran(0)], ["1", "20"], `${ad}: Ekmek → Deterjan`);
+      await page.waitForTimeout(700);
+      ok(/240,00/.test(await o.metin(`${govde} .hof-inv-totals .is-total`)), `${ad}: Genel Toplam ${await o.metin(`${govde} .hof-inv-totals .is-total`)}`);
+      await sec(0, "EKM", "Ekmek");
+      await page.click(`${govde} [data-act="add-line"]`);
+      await page.waitForTimeout(150);
+      const yeni = await oran(1);
+      await sec(1, "DTR", "Deterjan");
+      esit([await oran(0), yeni, await oran(1)], ["1", "20", "20"], `${ad}: Ekmek'ten sonraki kalem, boşken ve Deterjan seçilince`);
+      await page.selectOption(`${govde} ${satir(1, "vatRate")}`, "10");
+      await page.click(`${govde} [data-act="add-line"]`);
+      await page.waitForTimeout(150);
+      esit(await oran(2), "10", `${ad}: elle seçilen oran yeni kalemde sürer`);
+      await sec(1, "BEZ", "Bez");
+      const elle = await oran(1);
+      await sec(1, "EKM", "Ekmek");
+      const kart = await oran(1);
+      await sec(1, "DTR", "Deterjan");
+      esit([elle, kart, await oran(1)], ["10", "1", "20"], `${ad}: elle seçilen oran kalır; kartın oranı gelince elle seçilen biter`);
+      await shot(`12-${ad}`);
+      await page.selectOption(`${govde} [data-f="allVat"]`, "10");
+      await sec(1, "EKM", "Ekmek");
+      const hepsi = await oran(1);
+      await sec(1, "BEZ", "Bez");
+      esit([hepsi, await oran(1)], [kartOncelikli ? "1" : "10", "10"], `${ad}: Tüm Kalemlere KDV %10`);
+      // Kayıttan açılan belge: kartın oranıyla kaydedilmiş satırda yeni ürününki gelir, elle seçilmiş %10 kalır.
+      for (const [vatRate, beklenen] of [[1, "20"], [10, "10"]]) {
+        await kayit({ itemId: ekmek, code: "EKM", name: "Ekmek", unit: "Adet", qty: 1, unitPrice: 200, vatRate });
+        await sec(0, "DTR", "Deterjan");
+        esit(await oran(0), beklenen, `${ad}: %${vatRate} ile kaydedilmiş Ekmek → Deterjan`);
+      }
+    };
+    await yeniFatura();
+    await dene(F, "fatura", {
+      kartOncelikli: true,
+      kayit: async line => {
+        const { id } = await must("taslak", api.post(`${W}/invoices`, { kind: "sale", scenario: "goods_sale", accountId: ayse, issueDate: "2026-11-05", status: "draft", lines: [line], payment: { cash: [], cheques: [], endorse: [], rest: "open" } }));
+        await o.kapat();
+        await page.evaluate(belge => void window.HOF.invoices.openDoc(belge), id);
+        await page.click(`${UST} [data-act="edit"]`);
+        await page.waitForSelector(`${F} ${satir(0, "name")}`);
+      },
+    });
+    await o.kapat();
+    await page.evaluate(() => void window.HOF.invoices.open());
+    await page.click(`${F} [data-offer-tab="offer"]`);
+    await page.waitForSelector(`${MODAL} .hof-offer-table`);
+    await page.click(`${MODAL} [data-act="new"]`);
+    await page.waitForSelector(`${MODAL} [data-lines]`);
+    await dene(MODAL, "teklif", {
+      kartOncelikli: false,
+      kayit: async line => {
+        const { id } = await must("teklif", api.post(`${W}/offers`, { kind: "offer", accountId: ayse, lines: [line] }));
+        await o.kapat();
+        await page.evaluate(belge => void window.HOF.offers.open({ id: belge }), id);
+        await page.click(`${MODAL} [data-act="edit"]`);
+        await page.waitForSelector(`${MODAL} ${satir(0, "name")}`);
+      },
+    });
   });
 
   await o.kapat();

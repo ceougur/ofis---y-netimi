@@ -678,15 +678,17 @@
     return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
   };
   const newKey = () => Math.random().toString(36).slice(2, 10);
-  const blankLine = (vat = meta?.settings?.defaults?.vatRate ?? 20) => ({ key: newKey(), itemId: "", name: "", code: "", description: "", serialNo: "", lotNo: "", unit: "Adet", qty: "1", unitPrice: "", discountRate: "", vatRate: String(vat), withholdingCode: "", exemptionCode: "", expenseCode: "", originLineId: "", orderLineId: "", left: null, available: null, itemKind: "", prices: null, more: false, net: null, newItem: false, newSalePrice: "" });
+  const blankLine = (vat = meta?.settings?.defaults?.vatRate ?? 20) => ({ key: newKey(), itemId: "", name: "", code: "", description: "", serialNo: "", lotNo: "", unit: "Adet", qty: "1", unitPrice: "", discountRate: "", vatRate: String(vat), handVat: false, withholdingCode: "", exemptionCode: "", expenseCode: "", originLineId: "", orderLineId: "", left: null, available: null, itemKind: "", prices: null, more: false, net: null, newItem: false, newSalePrice: "" });
+  const formVat = form => String(form?.allVat || (meta?.settings?.defaults?.vatRate ?? 20));
   /** Stok kartının fiyatı, formun fiyat kutusuna yazılacağı biçimde (Fiyatlar KDV Dahil ise KDV'siyle); kartta fiyat yoksa "". */
   const cardPriceText = (price, vatRate, included) => (price > 0 ? priceText(included ? Math.round(price * (1 + Number(vatRate || 0) / 100) * 100) / 100 : price) : "");
   // Kayıttan gelen stoklu satır, formda yeni seçilmiş ürünün satırı gibidir: adı ya da kodu değiştirilince yeni ürün bağlanır. Fiyatı bugün de stok kartının fiyatıysa kendiliğinden gelmiş
   // sayılır, ürün değişince yeni ürününki gelir; değilse elle yazılmıştır, kalır (S-258-67 = A).
+  // Oranda da öyle: bugün de ürünün kartındaki (kartta yoksa formun) oranıysa kendiliğinden gelmiştir; değilse elle seçilmiştir, kalır (S-258-83).
   const pickedFrom = (line, included) => {
-    if (!line.itemId) return {};
+    if (!line.itemId) return { handVat: true };
     const price = cardPriceText(line.cardPrice, line.vatRate, included);
-    return { pickedName: line.name || "", pickedCode: line.code || "", autoPrice: price === priceText(line.unitPrice ?? "") ? price : "" };
+    return { pickedName: line.name || "", pickedCode: line.code || "", autoPrice: price === priceText(line.unitPrice ?? "") ? price : "", handVat: Number(line.vatRate ?? 20) !== Number(line.cardVat ?? formVat()) };
   };
   const lineFrom = (line, { keepOrigin = false, keepOrder = false, included = false } = {}) => ({
     ...blankLine(line.vatRate),
@@ -1532,8 +1534,10 @@
     // kartın adı ve Stok Kodu yazılır ve satır yeniden çizilir (odak korunması yazılan metni de geri getirmez).
     if (focus) document.activeElement?.blur?.();
     Object.assign(line, { itemId: item.id, name: item.name, pickedName: item.name, code: item.code || "", pickedCode: item.code || "", unit: item.unit || "Adet", itemKind: item.kind, available: item.available, newItem: false, newSalePrice: "" });
-    // 2.4.3 (H8): stok kartında KDV oranı tanımlıysa kalemin KDV'si ondan gelir (kullanıcı değiştirebilir); tanımsızsa formun varsayılanı kalır.
-    if (item.vatRate !== null && item.vatRate !== undefined && item.vatRate !== "") line.vatRate = String(item.vatRate);
+    // 2.4.3 (H8): stok kartında KDV oranı tanımlıysa kalemin KDV'si ondan gelir (kullanıcı değiştirebilir); tanımsızsa formunki. Önceki ürünün kartından gelmiş oran kalmaz, elle seçilen kalır (S-258-83).
+    if (item.vatRate !== null && item.vatRate !== undefined && item.vatRate !== "") Object.assign(line, { vatRate: String(item.vatRate), handVat: false });
+    else if (!line.handVat) line.vatRate = formVat(form);
+    if (line.vatRate !== "0") line.exemptionCode = "";
     const price = form.side === "sale" ? item.salePrice : item.unitPrice;
     // 2.5.8 (S-258-67): aynı satırda ürün değişince önceki ürünün kendiliğinden gelen fiyatı kalmaz (stok kartında fiyat yoksa kutu boşalır); elle yazılan ve kayıttan gelen fiyata dokunulmaz.
     if (!line.unitPrice || line.unitPrice === line.autoPrice) {
@@ -2467,6 +2471,7 @@
         rememberPick(form, pickByName(Number(target.dataset.l), target.value.trim()));
       }
       if (target.dataset.f === "vatRate") {
+        line.handVat = true;
         if (target.value !== "0") line.exemptionCode = "";
         else line.more = true;
         renderLines();
@@ -2478,7 +2483,7 @@
       if (target.value === "") return;
       form.allVat = target.value;
       for (const line of form.lines) {
-        line.vatRate = target.value;
+        Object.assign(line, { vatRate: target.value, handVat: true });
         if (target.value !== "0") line.exemptionCode = "";
       }
       renderLines();
@@ -2679,7 +2684,9 @@
   function addLine() {
     const form = view.form;
     const last = form.lines[form.lines.length - 1];
-    form.lines.push(blankLine(form.allVat || (last ? last.vatRate : undefined)));
+    // Yeni kalem, son kalemde elle seçilen oranı sürdürür; son ürünün kartından gelen oranı almaz (S-258-83).
+    const vat = form.allVat || (last?.handVat ? last.vatRate : "");
+    form.lines.push({ ...blankLine(vat || undefined), handVat: Boolean(vat) });
     renderLines();
     body()?.querySelector(`[data-l="${form.lines.length - 1}"][data-f="name"]`)?.focus();
   }
