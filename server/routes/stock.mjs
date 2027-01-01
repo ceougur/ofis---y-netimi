@@ -605,6 +605,9 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
   const cashSide = move => (move && move.pay === "cash" && Number(move.amount) > 0 ? { kind: move.kind === "out" ? "in" : "out", amount: move.amount, method: move.method || "cash", date: move.date } : null);
   // 2.5.0 BİRLEŞİK TUR 1 (YB-1): hareket düzeltmesinde iyimser kilit (lib/row-version.mjs; gövdede updatedAt varsa).
   const MOVE_STALE = { code: "stock-move-stale", message: "Bu stok hareketi siz açtıktan sonra başka biri tarafından değiştirildi; düzeltmeniz kaydedilmedi. Listeyi yenileyip yeniden deneyin." };
+  const onAccount = move => move.kind === "out" && move.pay === "account";
+  // S-258-101 = A: taksit indirimi olan açık hesap satış silinince ya da azalınca indirim müşterinin alacağı olarak kalmaz. Kart borcunu hareketin cari satırıyla, satışla açılan kart hareketin kendisiyle tanır.
+  const discountsOf = (user, move) => (onAccount(move) ? plans()?.discountGuard?.(move.accountId, user, { debtIds: [move.id, store.get("SELECT id FROM account_entries WHERE source = 'stock' AND source_id = ?", move.id)?.id] }) : null);
   const requireMoveRight = (user, move) => {
     if (move.invoiceId) throw new HttpError(409, "Bu hareket bir faturadan geldi; Fatura ekranından iptal edin ya da iade faturası kesin.", { code: "invoice-linked", invoiceId: move.invoiceId });
     if (canUser(user, "stock.manage")) return;
@@ -659,6 +662,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       write: () => {
         const { product, previous, input, finRef, k7 } = step;
         k7.capture();
+        const discounts = discountsOf(user, previous);
         const purchase = previous.kind === "in" && !previous.reason && canUser(user, "stock.manage");
         const settled = purchase && !input.reason && previous.date !== input.date ? settledPrices(store, [item.id]) : [];
         // 2.5.7 G13: açılış stokuna para yazılmaz (amount 0, değeri miktar × birim fiyat); düzeltme tutar yazınca kartın Toplam Giriş'i açılış kadar büyüyordu.
@@ -687,6 +691,8 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         // S-258-77 = A: düzeltilen açık hesap satış / alıştan sonra yazılmış iadeler de taksitlere yeniden paylaştırılır.
         const moved = ["kind", "reason", "pay", "date", "accountId"].some(key => (previous[key] || "") !== (input[key] || "")) || roundMoney(previous.amount) !== roundMoney(input.amount);
         if (moved && !back(previous) && !back(input)) for (const id of new Set([previous.accountId, input.accountId].filter(Boolean))) for (const planId of returnRecut()?.settleAfter(user, id, previous.createdAt, "Stok hareketi düzeltildi") || []) cards.add(planId);
+        const kept = onAccount(input) && input.accountId === previous.accountId ? input.amount : 0;
+        if (kept < previous.amount - 0.005) discounts?.check("Stok hareketi düzeltilemez", { debt: kept });
         // 2.5.7 (S-256-3a = A): düzeltilen girişin fiyatı kartta duruyorsa kart da düzelir; iadeye çevrilen giriş hiç alınmamış gibidir, yeniden alışa çevrilince fiyatı geri gelir. Fiyatsız girişe sonradan yazılan fiyat fiyatsız karta geçer.
         const cardPrice = purchase && !input.reason && input.unitPrice > 0 && !(Number(previous.unitPrice) > 0) && !(Number(product.unitPrice) > 0);
         if (cardPrice) store.run("UPDATE stock_items SET unit_price = ?, updated_at = ? WHERE id = ?", input.unitPrice, now(), item.id);
@@ -724,6 +730,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       guard: k7.guard,
       write: () => {
         k7.capture();
+        const discounts = discountsOf(user, previous);
         store.run("DELETE FROM stock_moves WHERE id = ?", previous.id);
         accountId = accounts()?.stockEntry ? accounts().stockEntry.remove(previous.id) : "";
         // 2.5.0 İzleyen tur 2 — İş 5 (S238 = A'nın komşusu; §20.5): silinen müşteri iadesinin kestiği taksitler aynı taksitlere geri büyür (iade iptali gibi).
@@ -734,6 +741,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
           plans()?.settleGrown?.(user, previous.accountId, later?.grown || grown, "Stok iadesi silindi");
           cards = [...new Set([...grown.map(plan => plan.id), ...(later?.cards || [])])];
         } else if (previous.pay === "account") cards = returnRecut()?.settleAfter(user, previous.accountId, previous.createdAt, "Stok hareketi silindi") || [];
+        discounts?.check("Stok hareketi silinemez");
         trash?.add({ kind: "stock-move", ref: previous.id, title: item.name, detail: `${previous.kind === "in" ? "Giriş" : "Çıkış"} ${qtyText(previous.qty)} ${item.unit}${previous.note ? ` · ${previous.note}` : ""}`, payload: { ...previous, itemId: item.id, itemName: item.name, unit: item.unit }, user });
         audit(user, "stock.move.deleted", previous.id, { itemId: item.id, itemName: item.name, ...previous });
         if (previous.kind === "in" && !previous.reason && canUser(user, "stock.manage")) refreshCardPrices(store, [{ itemId: item.id, price: previous.unitPrice, id: previous.id, at: previous.createdAt }], lastTraceAt(store));

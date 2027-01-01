@@ -2,7 +2,7 @@
 // taksit kartı (ad, bilgi notu, telefon, toplam, taksitler), kart üstünde tahsilat/ödeme girişi, gecikme uyarısı,
 // makbuz ve ekstre PDF'i, Excel'den ilk yükleme. Hareketler Kasa'ya kendiliğinden düşer (routes/cash.mjs bu servisi okur).
 // Hesap kuralı server/lib/plans.mjs içinde (saf, testli); burada yalnızca doğrulama, kayıt ve yetki vardır.
-import { historyAccounts, historyCardEntries, pastBounces, pastHeldReturns } from "../lib/devir/history.mjs";
+import { historyAccounts, historyCardEntries, pastBounces, pastHeldReturns, readHistory } from "../lib/devir/history.mjs";
 import { assertNotDevirRow, devirClosedError, devirRunOf } from "../lib/devir/kurallar.mjs";
 // 2.5.2 D4a tur 2: devir tabanının ertesi günü (YYYY-MM-DD; UTC takvim aritmetiği).
 const nextDayOfBase = iso => new Date(Date.parse(`${iso}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
@@ -758,18 +758,23 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   }
   /**
    * İndirimli kartın borcu kalkınca indirim müşteriye alacak kalmasın: işlem reddedilir, önce indirim satırı silinir (Değersiz Alacak'taki kural: S-DKM2-2 = A, S-DKM2T3-1 = A). Yazımdan önce kurulur,
-   * yazımdan sonra check(): kart silinmiş, başka cariye geçmiş, faturası iptal edilmiş ya da tutarı indirimin altına inmişse 409. debt: kart kalksa da caride kalan borcu (düzenlenen fatura).
+   * yazımdan sonra check(): kart silinmiş, başka cariye geçmiş, faturası iptal edilmiş ya da tutarı indirimin altına inmişse 409. debt: işlemden sonra kartın borcundan kalan (peşin ve düşülen avans hariç).
    * Mevcut Borç kartında borç kartın dışındadır: ancak borcu azalan kartla birlikte cari eksiye düşerse. Mal iadesi denetlenmez: iade belgesinin tutarını kullanıcı yazar.
+   * debtIds: silinen, iptal edilen ya da düzeltilen borç. Kartın borcu oysa (S-258-101) kart artık durmasa da — fatura taksitsiz kaydedilmiş, Mevcut Borç kartı kapatılmış ya da silinmiş — indirim açıkta kalmaz.
    */
-  function discountGuard(accountId, user) {
+  function discountGuard(accountId, user, { debtIds = [] } = {}) {
     const cards = !accountId ? [] : store.all(
-      `SELECT p.id, p.name, p.total, p.status, p.invoice_id AS invoiceId, p.covers_balance AS covers, SUM(e.amount) AS discount
+      `SELECT p.id, p.name, p.total, p.status, p.invoice_id AS invoiceId, p.covers_balance AS covers, p.deleted_at AS deletedAt, SUM(e.amount) AS discount,
+              COALESCE(NULLIF(p.invoice_id, ''), (SELECT COALESCE(NULLIF(json_extract(c.payload_json, '$.coverDebt'), ''), json_extract(c.payload_json, '$.saleMoveId')) FROM audit_events c WHERE c.entity_id = p.id AND c.type = 'plan.created' LIMIT 1)) AS debtId,
+              (SELECT i.number FROM invoices i WHERE i.id = p.invoice_id) AS number
          FROM plans p CROSS JOIN audit_events a ON a.entity_id = p.id AND a.type IN ${DISCOUNT_LINKS}
          CROSS JOIN account_entries e ON e.id = json_extract(a.payload_json, '$.entryId') AND e.kind = 'credit' AND e.account_id = p.account_id
-        WHERE p.account_id = ? AND p.deleted_at IS NULL GROUP BY p.id`, accountId,
-    );
+        WHERE p.account_id = ? GROUP BY p.id`, accountId,
+    ).filter(card => !card.deletedAt || debtIds.includes(card.debtId));
     if (!cards.length) return null;
     const lost = (card, debt) => {
+      if (debtIds.includes(card.debtId) && (debt === undefined || debt < card.discount - 0.005)) return true;
+      if (card.deletedAt) return false;
       const now = store.get("SELECT total, status, invoice_id AS invoiceId, account_id AS accountId, deleted_at AS deletedAt FROM plans WHERE id = ?", card.id);
       const gone = Boolean(now.deletedAt) || now.accountId !== accountId;
       const less = now.total < card.total - 0.005;
@@ -780,27 +785,60 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     return {
       check(what, { debt } = {}) {
         const card = cards.find(row => lost(row, debt));
-        if (card) throw new HttpError(409, `${what}: ${seesPlans(user) ? `“${card.name}” taksit kartına ${tl(card.discount)}` : "müşterinin taksit kartına"} indirim yazılmış; bu işlemden sonra indirim müşterinin alacağı olarak kalırdı. Önce cari kartındaki “Taksit indirimi” satırını silin, sonra yeniden deneyin.`, { code: "plan-discount-left", planId: card.id });
+        const where = card && (!seesPlans(user) ? "müşterinin taksit kartına" : `${card.deletedAt && card.invoiceId ? `${card.number} faturasının taksitlerine` : `“${card.name}” taksit kartına`} ${tl(card.discount)}`);
+        if (card) throw new HttpError(409, `${what}: ${where} indirim yazılmış; bu işlemden sonra indirim müşterinin alacağı olarak kalırdı. Önce cari kartındaki “Taksit indirimi” satırını silin, sonra yeniden deneyin.`, { code: "plan-discount-left", planId: card.id });
       },
     };
   }
   const trDay = day => day.split("-").reverse().join(".");
-  /** İndirim kartın açılışından önce durmaz: kartın (faturanın) günü indirimin gününden sonraya alınmaz (S-258-91). */
+  /** İndirim kartın açılışından önce durmaz: kartın (faturanın) günü indirimin gününden sonraya alınmaz (S-258-91). Taksitsiz kaydedilmiş faturada planId kaldırılan karttır. */
   function assertDiscountDay(planId, day) {
     const first = store.get("SELECT MIN(date) AS day FROM account_entries WHERE kind = 'credit' AND id IN (SELECT value FROM json_each(?))", JSON.stringify(discountIdsOf(planId))).day || "";
-    if (first && day > first) throw new HttpError(409, `Kartta ${trDay(first)} günlü taksit indirimi var; kartın günü ondan sonraya alınamaz. Önce cari kartındaki “Taksit indirimi” satırının gününü ileri alın ya da satırı silin.`, { code: "discount-day", planId });
+    if (!first || day <= first) return;
+    const live = store.get("SELECT 1 AS found FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
+    throw new HttpError(409, `${live ? "Kartta" : "Faturada"} ${trDay(first)} günlü taksit indirimi var; ${live ? "kartın" : "faturanın"} günü ondan sonraya alınamaz. Önce cari kartındaki “Taksit indirimi” satırının gününü ileri alın ya da satırı silin.`, { code: "discount-day", planId });
   }
   /** Cari kartından düzeltilen indirim: kartın açılışından önceye alınmaz, kartın kalanını aşmaz (S-258-91). Taksit kartlarını görmeyen kişiye kartın günü ve kalanı yazılmaz (S-258-19 = A). */
   function assertDiscountEdit(user, accountId, previous, input) {
     const planId = discountCard(accountId, previous.id);
     const plan = planId ? planRow(planId) : null;
-    if (!plan) return;
     const seen = seesPlans(user);
+    if (!plan) {
+      // Kartı kaldırılmış indirim (S-258-101): gün faturanın gününden önce, tutar müşterinin borcundan büyük olamaz.
+      const gone = store.get("SELECT i.issue_date AS day FROM plans p LEFT JOIN invoices i ON i.id = p.invoice_id AND i.status = 'issued' WHERE p.id = ? AND p.account_id = ?", spreadOf(previous.id)?.planId || "", accountId);
+      if (gone?.day && input.date !== previous.date && input.date < gone.day) throw new HttpError(409, `Taksit indiriminin günü, faturanın ${trDay(gone.day)} gününden önce olamaz.`, { code: "discount-day", field: "date" });
+      const room = gone ? roundMoney(previous.amount + Math.max(0, ledgerBalanceMinor(store, accountId)) / 100) : 0;
+      if (gone && roundMoney(input.amount - previous.amount) > 0.005 && input.amount > room + 0.005) throw new HttpError(409, `İndirim müşterinin borcundan (${tl(room)}) büyük olamaz.`, { code: "discount-over", field: "amount", remaining: room });
+      return;
+    }
     if (input.date !== previous.date && input.date < plan.registeredOn) throw new HttpError(409, `Taksit indiriminin günü, kartın açıldığı ${seen ? `${trDay(plan.registeredOn)} gününden` : "günden"} önce olamaz.`, { code: "discount-day", field: "date", ...(seen ? { planId } : {}) });
     if (!(roundMoney(input.amount - previous.amount) > 0.005)) return;
     const own = [...(discountRows(planId)?.values() || [])].reduce((sum, row) => sum + (row.discounts?.[previous.id] || 0), 0);
     const left = roundMoney(shownRemaining(plan, user) + own);
     if (input.amount > left + 0.005) throw new HttpError(409, `İndirim kartın kalanından ${seen ? `(${tl(left)}) ` : ""}büyük olamaz.`, { code: "discount-over", field: "amount", ...(seen ? { remaining: left } : {}) });
+  }
+  // Kartın indirimlerinin toplamı; devirle gelen kartta geçen yılınkiler geçmişten.
+  function liveDiscount(planId, accountId) {
+    const ids = new Set(discountIdsOf(planId));
+    if (!ids.size) return 0;
+    const now = store.get("SELECT COALESCE(SUM(amount), 0) AS sum FROM account_entries WHERE kind = 'credit' AND account_id = ? AND id IN (SELECT value FROM json_each(?))", accountId, JSON.stringify([...ids])).sum;
+    const past = devirCardRun(planId) ? readHistory(store, accountId, { tolerant: true })?.lines || [] : [];
+    return roundMoney(past.reduce((sum, line) => sum + (line.kind === "credit" && ids.has(line.id) ? line.credit : 0), now));
+  }
+  /** Silinen indirimin kartında o an kalan (Silinenler yüküne yazılır); indirim satırı değilse null. */
+  const discountLeft = (user, accountId, entryId) => {
+    const planId = discountCard(accountId, entryId);
+    return planId ? shownRemaining(planRow(planId), user) : null;
+  };
+  /** Silinenler'den dönen indirim kartın gününden önce durmaz, kalanını aşmaz (S-258-101); silindiğinden beri kalan azalmadıysa hiç silinmemiş gibi döner. Satır yazılmadan önce. */
+  function assertDiscountBack(user, accountId, entryId, { amount, date, cardLeft = amount }) {
+    const planId = discountCard(accountId, entryId);
+    if (!planId) return;
+    const plan = planRow(planId);
+    const seen = seesPlans(user);
+    if (date < plan.registeredOn) throw new HttpError(409, `Taksit indirimi geri yüklenemez: indirim ${trDay(date)} günlü, taksit kartı ${seen ? `${trDay(plan.registeredOn)} gününde` : "daha sonra"} açılmış. Önce kartın gününü geri alın ya da indirimi karttan yeniden yazın.`, { code: "discount-day", ...(seen ? { planId } : {}) });
+    const left = shownRemaining(plan, user);
+    if (Math.min(amount, cardLeft) > left + 0.005) throw new HttpError(409, `Taksit indirimi geri yüklenemez: indirim ${tl(amount)}, ${seen ? `kartın kalanı ${tl(left)}` : "kartın kalanı daha az"}; fazlası müşterinin alacağı olarak kalırdı. İndirimi, kalanı aşmayacak şekilde karttaki İndirim ile yeniden yazın.`, { code: "discount-over", ...(seen ? { remaining: left, planId } : {}) });
   }
   /** Silinenler'den dönen indirimin kartı silinmiş ya da borcu kalkmışsa aynı ret: önce kart geri gelir. Çağıranın işleminde, satır yazıldıktan sonra. */
   function assertDiscountHome(accountId, entryId) {
@@ -1961,9 +1999,9 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     // Borç kartında sınır kartın GÖRÜNEN Kalan'ı (iadenin ve kart seçilmeden alınan paranın kapattığı düşülmüş); aşan seçeneksiz RET, 'Fazlasını Avans Yaz'da fazla = tutar − görünen Kalan
     // (avans — tek kuyruk). Var olan tahsilatın düzeltmesi (update) bugünkü kuralla. Sınıf dışında davranış AYNEN.
     const kept = op !== "update" ? invoices()?.coverKeptLeft?.(planId) || null : null;
-    // S-258-7 = A: indirim kartın kendi kalanından düşer; form ve sınır indirimli kalanı okur.
+    // S-258-7 = A: indirim kartın kendi kalanından düşer; form ve sınır indirimli kalanı okur. Bölünmemiş tutardaki indirimin taksit payı yoktur, indirimin tamamı düşer (S-258-101).
     const discounts = discountRows(planId);
-    if (discounts) left = roundMoney(Math.max(0, left - [...discounts.values()].reduce((sum, row) => sum + discountOf(row), 0)));
+    if (discounts) left = roundMoney(Math.max(0, left - Math.max(liveDiscount(planId, plan.accountId), [...discounts.values()].reduce((sum, row) => sum + discountOf(row), 0))));
     const shownRule = kept !== null && toMinor(kept.left) < toMinor(left);
     if (shownRule) left = kept.left;
     return { own, kept, shownRule, left, discounts };
@@ -3068,5 +3106,5 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // ikinci kez saymaz; aktarma "kartı var" der.
   const linkedCases = source => new Set(store.all("SELECT case_key AS k FROM plans WHERE deleted_at IS NULL AND case_key <> '' AND case_source = ?", source || "").map(row => row.k));
 
-  return { coverBefore, cutOwnCover, leftBefore, isCover, respreadPlan, respreadDiscount, respreadAfter, respreadRestored, lastDiscountedCard, carryDiscounts, discountGuard, assertDiscountDay, assertDiscountEdit, assertDiscountHome, shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, invoiceCovers, invoiceShares, assertRestorable, assertRestoredFits, assertCloseOpen, bouncedOf, assertRoom, collectRoom: planId => roomOf(planId)?.left ?? null, closeDayOf, trimCovers, shrinkPlan, shrinkListed, shrinkTail, heldOwnRemaining, cutTargets, settleCoverOnCancel, debtCovers, shrinkForDebt, regrowForDebt, settleGrown, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, nameCoverDebts, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
+  return { coverBefore, cutOwnCover, leftBefore, isCover, respreadPlan, respreadDiscount, respreadAfter, respreadRestored, lastDiscountedCard, carryDiscounts, discountGuard, discountLeft, assertDiscountBack, assertDiscountDay, assertDiscountEdit, assertDiscountHome, shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, invoiceCovers, invoiceShares, assertRestorable, assertRestoredFits, assertCloseOpen, bouncedOf, assertRoom, collectRoom: planId => roomOf(planId)?.left ?? null, closeDayOf, trimCovers, shrinkPlan, shrinkListed, shrinkTail, heldOwnRemaining, cutTargets, settleCoverOnCancel, debtCovers, shrinkForDebt, regrowForDebt, settleGrown, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, nameCoverDebts, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
 }

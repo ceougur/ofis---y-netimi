@@ -1435,8 +1435,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
           : existing.kind === "purchase" && !(doc.account?.id && doc.account.id !== existing.accountId)
             ? writeOffBalanceGuard(store, existing.accountId, { action: "edit", kind: "purchase" })
             : null;
-      const discounts = decrease > 0.005 ? plans()?.discountGuard?.(existing.accountId, user) : null;
-      if (existing.planId && doc.date > existing.issueDate) plans()?.assertDiscountDay?.(existing.planId, doc.date);
+      const discounts = plans()?.discountGuard?.(existing.accountId, user, { debtIds: [existing.id] });
+      if (doc.date > existing.issueDate) plans()?.assertDiscountDay?.(existing.planId || plans().lastDiscountedCard?.(existing.id) || "", doc.date);
       // BULGU-2 (§19.6): faturanın KENDİ kartı açık, tahsilatsız ve yeni ödeme planı kayıtlıyla aynıysa kart kaldırılıp yeniden kurulmaz (writeIssued karar verir).
       const keepPlan = ownPlanToKeep(existing);
       const oldCard = existing.planId ? store.get("SELECT ref_no AS refNo, name, note, phone, group_id AS groupId, subgroup_id AS subgroupId, case_key AS caseKey, case_source AS caseSource, case_title AS caseTitle FROM plans WHERE id = ? AND invoice_id = ? AND deleted_at IS NULL", existing.planId, existing.id) : null;
@@ -1516,7 +1516,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       });
       if (fallen.length || settled.length) stock().invoiceStock.refreshPrices([...fallen, ...settled], { traced: true });
       writeOffGuard?.check();
-      discounts?.check("Fatura düzenlenemez", { debt: doc.account.id === existing.accountId ? c2(doc.money.payable) : undefined });
+      // Peşini artan faturada da (S-258-101): taksitlere ya da açığa kalan, indirimin altına inmez.
+      if (decrease > 0.005 || splitOf(parseJson(existing.paymentJson, {})) - splitOf(payment) > 0.005) discounts?.check("Fatura düzenlenemez", { debt: doc.account.id === existing.accountId ? splitOf(payment) : undefined });
       // S-258-77, 91: tutarı, günü, peşini ya da carisi değişen eski faturadan sonra yazılmış iadeler ve indirimler yeniden paylaştırılır (düzeltilen iadede yukarıda paylaştırıldı).
       if (!recut && firstMove && moves() !== movesWere) for (const id of new Set([existing.accountId, doc.account.id])) for (const planId of returnRecut()?.settleAfter(user, id, firstMove.at, `Fatura düzenlendi ${existing.number}`, "", id === existing.accountId && coversPast ? shrink : null) || []) touched.plans.add(planId);
       return written;
@@ -4491,7 +4492,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       }
       // 2.5.1 M2 tur 2 — S-DKM2-2 = A (iptal de iade de reddedilir; kural ve ileti lib/bank/doubtful.mjs writeOffBalanceGuard): Değersiz Alacak satırı olan caride iptal öncesi bakiye.
       const writeOffGuard = force?.copy === true ? null : writeOffGuardOf(invoice.accountId, invoice.id, "cancel");
-      const discounts = force?.copy === true ? null : plans()?.discountGuard?.(invoice.accountId, user);
+      const discounts = force?.copy === true ? null : plans()?.discountGuard?.(invoice.accountId, user, { debtIds: [invoice.id] });
       // 2.5.0 Ç5-A tur 2 — S160 = A: iptal (ve iptali çağıran silme, e-Belge iptali, Banka'dan Ters Kaydet) aşağıda bu faturaya bağlı tahsilatların bağını düşürür; bağlı
       // tahsilat (cari hareketi 'in' ya da Kapatılacak Fatura ile bağlanmış alınan evrak) kilitli dönemdeyse 409 — kilitli defter sessizce değişmez (yönetici kilidi açar).
       const lock = period?.lockedUntil() || "";
