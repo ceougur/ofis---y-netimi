@@ -1,0 +1,91 @@
+
+> destekofis@2.5.7 test:senaryo-siparis-fatura-258
+> node --disable-warning=ExperimentalWarning test/e2e/senaryo-siparis-fatura-258.mjs
+
+
+■ 1. Kabul penceresinden fatura
+  ✓ Kaydet ve Hemen Faturala açık
+  ✓ başlık: SIP2026000001 siparişinden: siparişte kalan miktarlarla açıldı. Az yazabilir, satır çıkarabilirsiniz; kalanı sipariş kartında durur.
+  ✓ form dolu: ["Mutfak Dolabı","10","2.500,00","SIP2026000001","2026-11-05","Montaj dahil"]
+  ✓ cari sabit: Cari Veli Kaya
+  ✓ satır notu: Siparişte kalan 10 Adet
+  ✓ Vazgeç hiçbir şey yazmaz (fatura, cari, stok, kart): [1,1,2,1]
+
+■ 2. Kapora 20.000
+  ✓ borcu olmayan müşteride uyarı yok
+  ✓ avans: -20000
+
+■ 3. Yarısı faturalanır
+  ✓ avans cümlesi: Bu carinin 15.000,00 TL avansı var; fatura kaydedilince kendiliğinden düşer, Peşin'e yeniden yazmayın.
+  ✓ taksitsiz faturada kutu yok
+  ✓ 15.000'lik fatura avansla kapandı, siparişte 5 kaldı: [15000,0,[5],-5000]
+  ✓ açık sipariş ekranı kendiliğinden Kısmen Faturalandı oldu
+  ✓ fatura kartında sipariş bağlantısı: SIP2026000001
+  ✓ bağlantı sipariş kartını açar: × OPERASYON Teklif ← Liste Sipariş SIP2026000001 Kısmen Faturalandı Veli Kaya · 05.11.2026 ₺30.000,00 Genel Toplam Faturaya Dönüştür + Tahsilat Kalanı Kapat Düzenle Kopyala Sil PDF Yazdır Excel WhatsApp E-Posta Sil: SIP2026000001 siparişinin faturası var (FIS2
+
+■ 4. Kalanı 5 taksit, Önce Avansı Düş
+  ✓ kalan 5 ile açıldı: "5"
+  ✓ kutu işaretli geldi: Önce 5.000,00 TL düşer, 10.000,00 TL taksitlere bölünür.
+  ✓ Önce Avansı Düş işaretli
+  ✓ işaret kaldırıldı: İşaretlemezseniz 15.000,00 TL taksitlere bölünür, avans ilk taksitlerden düşer.
+  ✓ yeniden işaretlendi: Önce 5.000,00 TL düşer, 10.000,00 TL taksitlere bölünür.
+  ✓ peşin 1.000: Önce 5.000,00 TL düşer, 9.000,00 TL taksitlere bölünür.
+  ✓ peşin silindi: Önce 5.000,00 TL düşer, 10.000,00 TL taksitlere bölünür.
+  ✓ kart ekrandaki tutar: [[2000,2000,2000,2000,2000],[0],"Tamamlandı",10000]
+
+■ 5. Dokunmadan kaydet: siparişe bağlı fatura ve taslak
+  ✓ taksitli fatura: hiçbir bilgi değişmedi: []
+  ✓ avansla kapanan fatura: hiçbir bilgi değişmedi: []
+  ✓ taslak siparişe bağlı, Taslakta 3: ["draft","tline-d11f5bc8-a275-4610-8394-9a29117fb975",3]
+  ✓ taslak kendini taslakta saymaz: Siparişte kalan 10 Adet
+  ✓ taslak: hiçbir bilgi değişmedi: []
+
+■ 6. İade siparişi yeniden açmaz
+  ✓ 3.000 iade, sipariş Tamamlandı kaldı: ["sale_return",3000,[0],"Tamamlandı"]
+
+■ 7. İptal edilen faturanın kopyası
+  ✓ iptal kalanı açtı: [5]
+  ✓ kopya siparişten geldiğini yazar: SIP2026000001 siparişinden: siparişte kalan miktarlarla açıldı. Az yazabilir, satır çıkarabilirsiniz; kalanı sipariş kartında durur.
+  ✓ yeniden kesilen fatura siparişten düştü: [[0],"tline-ee7ddc7b-05e0-4562-9966-621360421e1f"]
+  ✓ yaşayan faturanın kopyası siparişten değil
+
+■ 8. Kalandan fazla
+  ✓ satırda yazar: Siparişte kalan 5 Adet; siz 6 yazdınız. Kaydederken sorulur.
+  ✓ soru: × ONAY Siparişten Fazla SIP2026000003: “Mutfak Dolabı” satırında siparişte kalan 5 Adet, siz 6 yazdınız. Fazlasını da faturalamak istiyorsanız kaydedebilirsiniz. Yine de kaydedilsin mi? Vazgeç Yine de Kaydet
+  ✓ Vazgeç yazmadı: [6,5,5,2]
+  ✓ Yine de Kaydet geçirdi, 1 fazla: [[0],1]
+  ✓ sipariş kartı yazar: × OPERASYON Teklif ← Liste Sipariş SIP2026000003 Tamamlandı Veli Kaya · 02.11.2026 ₺15.000,00 Genel Toplam + Tahsilat Düzenle Kopyala Sil PDF Yazdır Excel WhatsApp E-Posta Sil: SIP2026000003 siparişinin faturası var (FIS2026000000005); faturası olan sipariş si
+
+■ 9. Ürünü değişen satır
+  ✓ satır yazar: Ürünü değiştiği için bu satır siparişten koptu; siparişin kalanından düşmez.
+  ✓ ürün
+
+■ 10. Eski borcu ve taksidi olan müşteri (S-258-56)
+  ✓ seçim penceresi: Bu müşterinin 3.000,00 TL açık borcu ve taksidi var. Alacağınız para önce onlara sayılır, artanı avans olarak bekler.
+  ✓ tahsilat penceresi: × No 2 · Ayşe Demir Tahsilat Bu müşterinin 3.000,00 TL açık borcu ve taksidi var. Alacağınız para önce onlara sayılır, artanı avans olarak bekler. Cariden para alındı: bakiyeden düşer, Kasa'ya tahsilat olarak girer, makbuzu alınır. Tutar (₺) * Tahsilat Yolu Na
+  ✓ fatura formu: Alınan 5.000,00 TL'nin 3.000,00 TL'si eski borçlara sayıldı, bu faturadan 2.000,00 TL düşer. Peşin'e yeniden yazmayın. Önce Avansı Düş Önce 2.000,00 TL düşer, 28.000,00 TL taksitlere bölünür.
+  ✓ 28.000 bölünür: Önce 2.000,00 TL düşer, 28.000,00 TL taksitlere bölünür.
+  ✓ hiç düşmüyorsa yolu yazar: Alınan 5.000,00 TL eski borçlara sayıldı, bu faturadan düşmez. Peşin'e yeniden yazmayın. Kaporanın bu faturadan düşmesini isterseniz tahsilatı silip faturanın taksit kartından yeniden yazın.
+  ✓ düşecek avans yoksa kutu yok
+
+■ 11. Dövizli sipariş
+  ✓ kur boş, siparişteki yanında: ["","Siparişteki kur: 40,00"]
+
+■ 12. Telefon genişliği
+  ✓ 390 genişlikte kutu: Önce 5.000,00 TL düşer, 25.000,00 TL taksitlere bölünür.
+  ✓ kutu ekranın içinde
+
+■ 13. Avans bütün faturayı karşılıyor
+  ✓ nedeni yazar: Avans faturanın tamamını karşılıyor; taksit kartı açılmaz.
+  ✓ kart yok, borç 0: ["",0,0]
+
+■ 14. Yetkisi olmayan kişi
+  ✓ Faturaya Dönüştür kapalı
+  ✓ nedeni yazar
+  ✓ kabul penceresinde de kapalı ve nedeni yazılı
+  ✓ banka yetkisi olmayan satışçının faturası: 5 × 5.000: [[5000,5000,5000,5000,5000],[0]]
+  ✓ Mutabakat Testi: true
+  ✓ sayfa hatası yok: []
+  ✓ sayfa hatası yok
+
+✓ senaryo-siparis-fatura-258: 57 geçti, 0 kaldı, 0 denenmedi

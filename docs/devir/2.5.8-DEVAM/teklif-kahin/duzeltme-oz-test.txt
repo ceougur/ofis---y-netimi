@@ -1,0 +1,95 @@
+$ python3 -I ../../../../test/bagimsiz/siparis/oz-test.py (taban ba48221f7)
+1. elle senaryo: 51 dosya, 1547 değer, 0 fark
+  m01 yakalandı K2.1 geçerlilik gününün kendisi geçersiz → e01 e31
+  m02 yakalandı K2.1 son günün kabulü onay ister → e01 e31 e51
+  m03 yakalandı K2.3 siparişe dönmüş teklif kilitsiz → e03 e31 e51
+  m04 yakalandı K2.4 kabulde miktar 0,001 artırılabilir → e04
+  m05 yakalandı K2.4 kabul teklifin aslını değiştirir → e04
+  m06 yakalandı K3.3 taslak faturalanan sayılır → e08 e14 e16 e29 e35 e38
+  m07 yakalandı K3.2 kalan eksi gösterilir → e07 e08 e09 e11 e18 e33
+  m08 yakalandı K4.1 bir satırın fazlası öbürünün kalanını kapatır → e07 e33
+  m09 yakalandı K3.4 iptal edilen fatura kalandan düşmeye devam eder → e07 e11 e13 e14 e16 e17 e20 e37 e39 e40
+  m10 yakalandı K3.4 silinen fatura sayılır → e08 e11 e15 e17 e34 e35 e37 e39
+  m11 yakalandı K3.9 taslak yazarken öbür taslaklar sayılmaz → e08 e35
+  m12 yakalandı K3.9 fatura yazarken taslaklar da sayılır → e08
+  m13 yakalandı K3.10 düzenlemede artmayan satır da sorulur → e09
+  m14 yakalandı K3.9 belge kendini de sayar → e09 e14 e15 e25 e35 e50
+  m15 yakalandı K3.9 fazla sınırı bir binde kayık → e06 e07 e08 e09 e11 e14 e15 e20
+  m16 yakalandı K3.6 iade kalana döner → e12 e39
+  m17 yakalandı K3.7 her kopya bağ taşır → e13
+  m18 yakalandı K3.7 iptal edilmişin kopyası bağ taşımaz → e13 e39 e40
+  m19 yakalandı K3.8 ürünü değişen satır kopmaz → e10 e30
+  m20 yakalandı K3.8 birimi değişen satır kopmaz → e10
+  m21 yakalandı K3.11 geri yüklemede fazla sorulmaz → e11 e15 e35
+  m22 yakalandı K4.4 kapalı siparişe fatura yazılır → e13 e14 e35 e36 e51
+  m23 yakalandı K4.2 kapatılan her siparişin adı Kapatıldı → e14 e15 e21 e35 e36
+  m24 yakalandı K4.2 tamamlanmış sipariş kapatılır → e06
+  m25 yakalandı K4.7 Siparişte kapatılmışı da sayar → e14 e18 e36
+  m26 yakalandı K4.7 Siparişte silinmişi de sayar → e03 e04 e17 e18
+  m27 yakalandı K4.5 miktar faturalananın altına iner → e16 e32
+  m28 yakalandı K4.5 taslaktaki satır silinir → e16
+  m29 yakalandı K4.6 taslağı olan sipariş silinir → e17
+  m30 yakalandı K4.6 teklifin ikinci siparişi geri yüklenir → e03
+  m31 yakalandı K4.6 siparişi silinmiş fatura geri yüklenir → e17
+  m32 yakalandı K5.1 numara yazıldığı günün yılından → e19
+  m33 yakalandı K5.2 silinen numara yeniden verilir → e19 e31
+  m34 yakalandı K6.1 geçen yılın faturası sayılmaz → e20 e37 e38
+  m35 yakalandı K6.2, N10 yenilemede teklif / sipariş yazılır → e20 e38
+  m36 yakalandı K7.2 sıra belge tarihine göre → e24 e28
+  m37 yakalandı K7.2 eşit vadede yeni belge önce → e24 e28
+  m38 yakalandı K7.2 günü gelmemiş taksitler sıraya girmez → e21 e24 e26 e27 e28 e29 e45 e48 e50
+  m39 yakalandı K7.3 kapanmış borç sonraki borç yüzünden açılır → e24 e28 e48
+  m40 yakalandı K7.3 aynı günde para önce sayılır → e24 e28 e48
+  m41 yakalandı K7.4 seçim siparişsizde de işaretli gelir → e21 e48
+  m42 yakalandı K7.4 seçim siparişlide işaretsiz gelir → e20 e21 e22 e23 e24 e25 e26 e29 e46 e50
+  m43 yakalandı K7.6 fatura günü alınan para sayılmaz → e24 e26 e47
+  m44 yakalandı K7.6 sonradan alınan para da kaporadır → e25 e26
+  m45 yakalandı K7.6 eski borca bakılmaz → e22 e24 e25 e46 e48 e50
+  m46 yakalandı K7.6 sınır peşin düşülmemiş toplam → e26
+  m47 yakalandı K7.7 düşen kısmın vadesi ilk taksit → e23 e24
+  m48 yakalandı K7.8 kuruş farkı ilk taksitte → e27 e44
+  m49 yakalandı K7.9 hiçbir şey değişmese de kart yeniden bölünür → e25 e46
+  m50 yakalandı K7.9 toplam değişince düşen avans eski kalır → e25 e29 e45 e46 e50
+  m51 yakalandı K7.9 peşin değişikliği sayılmaz → e25
+  m52 yakalandı K7.5 taksitlenecekten peşin düşülmez → e25 e26
+  m53 yakalandı N1 siparişi silinmiş teklif kilitli kalır → e03 e04 e30 e31
+  m54 yakalandı N2 reddedilmiş teklif silinmez → e31
+  m55 yakalandı N3 geçerlilik siparişin tarihine göre → e31
+  m56 yakalandı N3 düzenlemede geçerlilik tarihten önce olabilir → e31 e51
+  m57 yakalandı N4 tamamlanmış sipariş düzenlenmez → e32
+  m58 yakalandı N5 faturalı satırın ürünü değişir → e32
+  m59 yakalandı N5 karşılığı kalmayan satır bağlı döner → e34 e40
+  m60 yakalandı N6 azaltılmayan satır da faturalanana bakar → e33
+  m61 yakalandı N7 silinmiş taslakta fazla sorusu fatura kuralıyla → e35
+  m62 yakalandı N7 kapalı siparişin taslağı düzenlenir → e35
+  m63 yakalandı N9 kesim gününün kendisi açık → e37
+  m64 yakalandı N9 kesimden eski taslakla devir yapılır → e37
+  m65 yakalandı N10 yenilemede siparişten fatura kesilir → e20 e38
+  m66 yakalandı N11 iadeli faturaya dokunulur → e39
+  m67 yakalandı N11 carisi değişmiş siparişe kopya bağlanır → e40
+  m68 yakalandı N11 iptal edilmiş fatura silinir → e39
+  m69 yakalandı N12 silinmiş fatura da sırada sayılır → e41
+  m70 yakalandı N12 iptal edilmiş fatura sırada sayılmaz → e41
+  m71 yakalandı N12 düzenlemede bir sonraki faturaya bakılmaz → e41
+  m72 yakalandı N13 ilk vade fatura günü de reddedilir → e42 e47
+  m73 yakalandı N13 taslak yazılırken de bakılır → e42
+  m74 yakalandı N14 iptal edilenin peşini alacak kalır → e43
+  m75 yakalandı N15 taksit payı en yakına yuvarlanır → e44
+  m76 yakalandı N16 vade günü 28'e çekilir → e44
+  m77 yakalandı N17 para sayılmış fatura taksitlenir → e45
+  m78 yakalandı N17 kendi peşini de engel sayılır → e45
+  m79 yakalandı N17 sonradan taksitlemede seçim işaretsiz gelir → e45
+  m80 yakalandı N18 yalnız tarihi değişende düşen avans yeniden bulunur → e46
+  m81 yakalandı N18 carisi değişende düşen avans eski kalır → e46
+  m82 yakalandı N19 düşen kısım kendi ilk taksitinden sonra → e47
+  m83 yakalandı N20 eşitlikte sonra yazılan önce → e48 e49
+  m84 yakalandı N21 bekleyen avans vade sırasıyla gider → e28 e48
+  m85 yakalandı N22 düzenlenen borç sona gider → e49
+  m86 yakalandı N22 geri yüklenen fatura sona gider → e49
+  m87 yakalandı N22 carisi değişen fatura eski sırasını korur → e49
+  m88 yakalandı N22 taslak yazıldığı andaki sırayı alır → e49
+  m89 yakalandı N23 yalnız ilk neden yazılır → e08 e31 e32 e37 e38 e51
+2. mutasyon: 89, yakalanan 89, yaşayan 0
+3. rastgele: 20 tohum × 150 işlem, alınmayan 8 · cari 7296 · dusen 146 · dusenSifirdanBuyuk 31 · kabul 2863 · kalem 98699 · olay 3886 · red 1023, 0 hata
+GEÇTİ
+çıkış 0

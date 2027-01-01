@@ -460,15 +460,16 @@ describe("G7 iadenin yalnız açıklaması", () => {
     await integrityOk(o.api, "G7-1");
     await o.kapat();
   });
-  it("[G7-5, değişmez] stok iadesi: miktar, fiyat, tarih ya da cari değişince yeniden kesilir (2.5.4 ile aynı)", async () => {
+  // S-258-68 = A: düzeltilen iade, yazıldığı andaki deftere göre yeniden kesilir; kart, iadesi baştan öyle yazılmış ikizinin kartıyla aynıdır (2.5.7'de sonradan alınan 150 de sayılıyordu).
+  it("[G7-5] stok iadesi: miktar, fiyat, tarih ya da cari değişince yeniden kesilir; kart baştan öyle yazılmış iadeninkiyle aynı", async () => {
     const { o, kurulan } = await stokIadeleri(["Miktar", "Fiyat", "Tarih", "Cari"]);
     const obur = await o.cari("Öbür Müşteri");
     const ekler = [{ qty: "2" }, { unitPrice: "150" }, { date: "2026-08-30" }, { accountId: obur.id }];
     for (const [index, item] of kurulan.entries()) await item.duzelt(ekler[index]);
     assert.deepEqual(await Promise.all(kurulan.map(item => o.taksitler(item.kart))), [
       ["2026-09-16 300 (150)"],
-      ["2026-09-16 300 (150)", "2026-10-16 150 (150)", "2026-11-16 300 (300)"],
-      ["2026-09-16 300 (150)", "2026-10-16 150 (150)", "2026-11-16 150 (150)"],
+      ["2026-09-16 150 (0)", "2026-10-16 300 (300)", "2026-11-16 300 (300)"],
+      ["2026-09-16 300 (150)", "2026-11-16 300 (300)"],
       ["2026-09-16 300 (150)", "2026-10-16 300 (300)", "2026-11-16 300 (300)"],
     ]);
     await integrityOk(o.api, "G7-5");
@@ -518,7 +519,7 @@ describe("G7 iadenin yalnız açıklaması", () => {
     await integrityOk(o.api, "G7-3");
     await o.kapat();
   });
-  it("[G7-5, değişmez] iade faturası: miktar, tarih, kalem değişince ve kilitli dönemde bugünkü yol (2.5.4 ile aynı)", async () => {
+  it("[G7-5] iade faturası: miktar, tarih, kalem değişince kart baştan öyle yazılmış iadeninkiyle aynı (S-258-68 = A); kilitli dönemde düzeltilmez", async () => {
     const o = await kur();
     const sonuc = {};
     const x = await mevcutBorc(o, "Mevcut miktar");
@@ -538,9 +539,9 @@ describe("G7 iadenin yalnız açıklaması", () => {
     sonuc.miktar = [await o.taksitler(x.kart), await o.taksitler(y.kart)];
     sonuc.tarih = await o.taksitler(son.kart);
     assert.deepEqual(sonuc, {
-      kalem: ["2026-09-16 150 (0)", "2026-10-16 150 (150)", "2026-11-16 300 (300)"],
-      miktar: [["2026-09-16 150 (0)", "2026-11-16 150 (150)"], ["2026-10-10 100 (0)", "2026-12-10 200 (200)", "2027-01-10 300 (300)"]],
-      tarih: ["2026-10-10 100 (0)", "2026-11-10 200 (200)", "2026-12-10 300 (300)", "2027-01-10 300 (300)"],
+      kalem: ["2026-10-16 300 (150)", "2026-11-16 300 (300)"],
+      miktar: [["2026-11-16 300 (150)"], ["2026-12-10 300 (200)", "2027-01-10 300 (300)"]],
+      tarih: ["2026-11-10 300 (200)", "2026-12-10 300 (300)", "2027-01-10 300 (300)"],
     });
     const k = son;
     const once = await o.taksitler(k.kart);

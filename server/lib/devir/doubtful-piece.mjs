@@ -44,5 +44,50 @@ export function cardShareKey(id) {
   return piece?.tag.startsWith("t.") ? piece.tag.slice(2) : "";
 }
 
+/**
+ * Devir satırlarının cari kartında yazan Kalan'ı (S-258-57 = A). Şüpheliye alınmış borç yeni yılda birden çok satırdadır (kalem ve kayıtların payları); tek borç sırası onları TEK borç sayar, kalanı da
+ * tektir. Her satır kendi payını yazar, toplamları borcun kalanıdır: pay, kaydının o borçta tuttuğunu; kalem gerisini, en çok kendi tutarı kadar; aşan kısım (Şüpheliden Çıkar, öbür borca bağlı tahsilat)
+ * normale dönmüş paydır. rows: kartın satırları (remaining yerinde değişir) · items: sıranın açık kalemleri · heldOf(kalem anahtarı): kayıtların o borçta tuttuğu [{ recordId, minor }] ·
+ * openRecords: süren şüpheli kayıtların kimlikleri. Dönüş: pay sahibi kalemin kendi satırına kalan (satır kimliği → TL); satırı karta sonradan konan kalem okur (routes/accounts.mjs withReopened).
+ */
+export function shareRemaining(rows, items, heldOf, openRecords) {
+  const cents = value => Math.round((Number(value) || 0) * 100);
+  const own = new Map();
+  const shares = rows
+    .map(row => ({ row, record: doubtfulPieceOf(row.id)?.record, left: 0, room: cents(row.amount) }))
+    .filter(share => share.record)
+    .map(share => ({ ...share, group: invoiceShareKey(share.row.id) || cardShareKey(share.row.id) || `${movementDayOf(share.row.note) || share.row.dueDate}|${share.row.dueDate}` }))
+    .reverse(); // aynı borcun paylarında önce yazılan önce kapanır
+  if (!shares.length) return own;
+  const rowOf = new Map(rows.map(row => [row.id, row]));
+  const parts = [];
+  for (const item of items) {
+    const group = invoiceItemKey(item.lineId) || (item.planId ? item.itemId || item.planId : `${item.day || item.date}|${item.vade}`);
+    const mine = item.side === "receivable" ? shares.filter(share => share.row.id === item.lineId || share.group === group) : [];
+    if (mine.length) parts.push({ item, mine, left: cents(item.remaining) });
+  }
+  const give = (part, minor, wanted) => {
+    let rest = minor;
+    for (const share of part.mine) {
+      const take = wanted(share) ? Math.min(rest, share.room - share.left) : 0;
+      if (!(take > 0)) continue;
+      share.left += take;
+      part.left -= take;
+      rest -= take;
+    }
+  };
+  for (const part of parts) for (const { recordId, minor } of heldOf(part.item.key)) give(part, minor, share => share.record === recordId);
+  for (const part of parts) {
+    const row = rowOf.get(part.item.lineId);
+    const item = row && !doubtfulPieceOf(row.id) ? row : null;
+    // Satırı olmayan borçta (taksit) süren kaydın payı kaydın tuttuğu kadardır; gerisi kartın kendi kalanındadır.
+    give(part, part.left - (item ? cents(item.amount) : 0), share => Boolean(row) || !openRecords.has(share.record));
+    if (item) item.remaining = part.left / 100;
+    own.set(part.item.lineId, part.left / 100);
+  }
+  for (const share of shares) share.row.remaining = share.left / 100;
+  return own;
+}
+
 /** Tamamı şüpheliye alınmış faturanın 0,00 TL'lik kalemi: bağ / mahsup hedefidir; hareket listelerinde (cari kartı, ekstre, Tüm Cari Hareketleri) gösterilmez. */
 export const isEmptyInvoiceItem = line => !line.debit && !line.credit && invoiceItemKey(line.id) !== "";

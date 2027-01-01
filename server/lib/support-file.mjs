@@ -137,6 +137,7 @@ export function programInfo({ store, config, companyCode = "", licenseState = ""
     ["Kullanıcı", count("users")],
     ["Cari", count("accounts")],
     ["Fatura", count("invoices")],
+    ["Teklif ve Sipariş", count("trade_docs")],
     ["Taksit Kartı", count("plans")],
     ["Çek / Senet", count("cheques")],
     ["Stok Ürünü", count("stock_items")],

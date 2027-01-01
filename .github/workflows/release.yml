@@ -109,6 +109,7 @@ jobs:
       - run: npm run test:senaryo-mobil-yazma-247
       - run: npm run test:senaryo-mobil-tunel-247
       - run: npm run test:senaryo-mobil-iphone-248
+      - run: npm run test:senaryo-mobil-liste-258
       - run: npm run test:senaryo-defter-turu-250
       - run: npm run test:senaryo-duzeltme-kilidi-250
       - run: npm run test:senaryo-duzeltme-kilidi-tur3-250
@@ -145,6 +146,14 @@ jobs:
       - run: npm run test:tarih-form-tarama-252
       - run: npm run test:yazma-tarama-256
       - run: npm run test:senaryo-gecmis-257
+      - run: npm run test:senaryo-teklif-258
+      - run: npm run test:senaryo-siparis-fatura-258
+      - run: npm run test:senaryo-form-258
+      - run: npm run test:senaryo-kucuk-258
+      - run: npm run test:senaryo-silinenler-258
+      - run: npm run test:senaryo-fiyat-sorusu-258
+      - run: npm run test:senaryo-devir-fatura-258
+      - run: npm run test:senaryo-toplu-200-258
       - run: npm run test:senaryo-ana-ekran-256
       - run: npm run test:senaryo-kutular-256
       - run: npm run test:senaryo-kilit-kural-farki-251
@@ -186,6 +195,7 @@ jobs:
       - run: npm run test:senaryo-fatura-iptal-255
       - run: npm run test:senaryo-degersiz-kdv-payi-255
       - run: npm run test:senaryo-kart-kalan-255
+      - run: npm run test:senaryo-kart-258
       - run: npm run test:senaryo-mutabakat-yazisi-255
       - run: npm run test:senaryo-dokunmadan-fatura
       - run: npm run test:senaryo-dokunmadan-para

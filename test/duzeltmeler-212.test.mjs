@@ -1,3 +1,4 @@
+// 2.5.8 S-258-8 = A: Yeni Borç kartının tarihi bugündür (adı Borç Tarihi); aşağıdaki kural yalnız Mevcut Borç kartında sürer.
 // 2.0.12: taksit kartının Kayıt Tarihi carinin kayıt tarihidir (müşteri: "tahsilat girince kayıt tarihi değişiyor" — kart
 // formu ve toplu taksitlendirme bugünü yazıyordu). Tek kart (tarih verilmezse), toplu taksitlendirme, cari araması.
 import assert from "node:assert/strict";
@@ -33,38 +34,38 @@ describe("taksit kartının kayıt tarihi carinin tarihidir (2.0.12)", () => {
     assert.ok(hits[0].groupId, "grup kimliği");
   });
 
-  it("tek kart: tarih yazılmazsa carinin tarihi; yazılırsa yazılan; carisiz kart bugün", async () => {
+  it("tek kart: Yeni Borç bugüne, yazılan tarih varsa ona, Mevcut Borç carinin tarihine yazılır; carisiz kart bugün", async () => {
     const [acc] = data(await admin.get("/api/workspace/accounts/search?q=Yasemin"));
     const card = data(await admin.post("/api/workspace/plans", { name: "Yasemin Taşkıran", accountId: acc.id, total: "12000", count: 4, firstDue: soonDue }));
-    assert.equal(card.registeredOn, "2026-03-05", "carinin tarihi");
+    assert.equal(card.registeredOn, today(), "yeni borç bugünün");
     const own = data(await admin.post("/api/workspace/plans", { name: "Yasemin Taşkıran", accountId: acc.id, total: "100", registeredOn: "2026-04-01" }));
     assert.equal(own.registeredOn, "2026-04-01", "kullanıcının yazdığı tarih korunur");
     const alone = data(await admin.post("/api/workspace/plans", { name: "Carisiz Kişi", total: "100" }));
     assert.equal(alone.registeredOn, today());
     // Kart düzenlenince (ör. Kapat) tarih değişmez.
     const closed = data(await admin.put(`/api/workspace/plans/${card.id}`, { status: "closed" }));
-    assert.equal(closed.registeredOn, "2026-03-05");
+    assert.equal(closed.registeredOn, today());
     const cari = data(await admin.get(`/api/workspace/accounts/${acc.id}`));
     assert.equal(cari.registeredOn, "2026-03-05", "carinin tarihi hiçbir işlemde değişmez");
   });
 
-  it("toplu taksitlendirme: her kart kendi carisinin tarihini alır", async () => {
+  it("toplu taksitlendirme: herkese aynı tutar yeni borçtur, bugüne yazılır", async () => {
     const a = data(await admin.post("/api/workspace/accounts", { name: "Kerem Aydın", type: "customer", registeredOn: "2026-02-10" }));
     const b = data(await admin.post("/api/workspace/accounts", { name: "Selin Yurt", type: "customer", registeredOn: "2026-06-21" }));
     const done = data(await admin.post("/api/workspace/accounts/bulk-plan", { ids: [a.id, b.id], amountMode: "fixed", total: "9000", count: "3", firstDue: soonDue, everyMonths: "1", skipExisting: true }));
     assert.equal(done.created, 2);
     const plans = data(await admin.get("/api/workspace/plans?status=all")).plans;
-    assert.equal(plans.find(plan => plan.name === "Kerem Aydın").registeredOn, "2026-02-10");
-    assert.equal(plans.find(plan => plan.name === "Selin Yurt").registeredOn, "2026-06-21");
+    assert.equal(plans.find(plan => plan.name === "Kerem Aydın").registeredOn, today());
+    assert.equal(plans.find(plan => plan.name === "Selin Yurt").registeredOn, today());
   });
-  it("Excel'den yükleme: Excel'de kayıt tarihi yoksa bağlanan mevcut carinin tarihi; varsa Excel'deki", async () => {
+  it("Excel'den yükleme: Excel'de tarih yoksa bugün; varsa Excel'deki", async () => {
     await admin.post("/api/workspace/accounts", { name: "Hakan Demir", type: "customer", phone: "0533 444 55 66", registeredOn: "2026-01-08" });
     const matrix = [["Ad Soyad", "Telefon", "Toplam Tutar", "Taksit Sayısı", "İlk Vade"], ["Hakan Demir", "0533 444 55 66", "6000", "3", soonDueTr], ["Yeni Kişi", "0533 999 00 00", "3000", "3", soonDueTr]];
     const preview = data(await admin.post("/api/workspace/plans/import/preview", { matrix }));
     const result = await admin.post("/api/workspace/plans/import", { matrix, headerAt: preview.headerAt, roles: preview.roles, fileName: "kartlar.xlsx" });
     assert.equal(result.status, 200, JSON.stringify(result.data));
     const plans = data(await admin.get("/api/workspace/plans?status=all")).plans;
-    assert.equal(plans.find(plan => plan.name === "Hakan Demir").registeredOn, "2026-01-08", "mevcut carinin tarihi");
+    assert.equal(plans.find(plan => plan.name === "Hakan Demir").registeredOn, today(), "mevcut carinin yeni borcu: bugün");
     assert.equal(plans.find(plan => plan.name === "Yeni Kişi").registeredOn, today(), "yeni kişi: bugün");
     const dated = [["Ad Soyad", "Telefon", "Kayıt Tarihi", "Toplam Tutar"], ["Hakan Demir", "0533 444 55 66", "20.02.2026", "900"]];
     const p2 = data(await admin.post("/api/workspace/plans/import/preview", { matrix: dated }));

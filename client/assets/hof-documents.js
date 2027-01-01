@@ -46,6 +46,8 @@
   const extOf = name => String(name || "").toLowerCase().split(".").pop();
   // Tarayıcıda doğrudan yazdırılabilenler: PDF, resim (JPG, PNG, GIF, WEBP) ve metin. Word/Excel/UYAP kendi programında.
   const printable = item => Boolean(item.viewable) || item.mime === "text/plain" || item.mime === "text/csv";
+  // Belgenin alt yazısı. Aynı Dosya No birden çok sayfadaysa sahibi bilinmeyen eski belgede, işlem geçmişindeki yazının aynısı çıkar.
+  const metaOf = (item, who = true) => [KIND_LABELS[item.kind] || "Dosya", size(item.size), ...(who ? [item.actorName || "—"] : []), HOF.formatDateTime(item.createdAt), ...(item.unsure ? ["kime ait olduğu belli değil"] : [])].join(" · ");
   const LIST_LIMIT = 6; // kartta ilk 6 belge; fazlası "Tümünü gör" ile belge kartında
   const clickDownload = href => {
     const link = HOF.el("a", { href, download: "", hidden: true });
@@ -194,7 +196,7 @@
     const rows = documents
       .slice(0, documents.length > LIST_LIMIT + 1 ? LIST_LIMIT : documents.length)
       .map(item => {
-        const meta = [KIND_LABELS[item.kind] || "Dosya", size(item.size), item.actorName || "—", HOF.formatDateTime(item.createdAt)].join(" · ");
+        const meta = metaOf(item);
         // Birden çok belgede ad, belge kartını o belgeyle açar (belgeler yan yana).
         const open = many
           ? `<button type="button" class="hof-doc-name" data-doc-gallery="${esc(item.id)}" title="Belge kartında aç: ${esc(item.name)}">${esc(item.name)}</button>`
@@ -461,7 +463,7 @@
       stage.innerHTML = item.kind === "pdf"
         ? `<iframe src="${fileUrl(item.id)}" title="${esc(item.name)}"></iframe>`
         : `<img src="${fileUrl(item.id)}" alt="${esc(item.name)}">`;
-      modal.dialog.querySelector("[data-meta]").textContent = `${KIND_LABELS[item.kind] || "Dosya"} · ${size(item.size)} · ${item.actorName || "—"} · ${HOF.formatDateTime(item.createdAt)}${viewable.length > 1 ? ` · ${index + 1}/${viewable.length}` : ""}`;
+      modal.dialog.querySelector("[data-meta]").textContent = `${metaOf(item)}${viewable.length > 1 ? ` · ${index + 1}/${viewable.length}` : ""}`;
       modal.dialog.querySelector(".hof-doc-viewer-actions").innerHTML = `${viewable.length > 1 ? '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-step="-1" aria-label="Önceki belge">‹ Önceki</button><button type="button" class="hof-button hof-button-small hof-button-ghost" data-step="1" aria-label="Sonraki belge">Sonraki ›</button>' : ""}<a class="hof-button hof-button-small hof-button-ghost" href="${fileUrl(item.id)}" target="_blank" rel="noopener">Yeni Sekmede Aç</a><button type="button" class="hof-button hof-button-small hof-button-ghost" data-viewer-print="${esc(item.id)}">Yazdır</button><a class="hof-button hof-button-small" href="${fileUrl(item.id, true)}" download>İndir</a>${item.canDelete ? `<button type="button" class="hof-button hof-button-small hof-button-danger-ghost" data-viewer-delete="${esc(item.id)}">Sil</button>` : ""}`;
     };
     const step = delta => {
@@ -636,7 +638,7 @@
         .map(item => `<article class="hof-tile${picked.has(item.id) ? " is-picked" : ""}" data-tile="${esc(item.id)}" data-kind="${esc(item.kind)}">
           <header>
             <label class="hof-tile-check" title="Seç"><input type="checkbox" data-pick="${esc(item.id)}" ${picked.has(item.id) ? "checked" : ""} aria-label="Seç: ${esc(item.name)}"></label>
-            <span class="hof-tile-title"><b title="${esc(item.name)}">${esc(item.name)}</b><small>${esc([KIND_LABELS[item.kind] || "Dosya", size(item.size), HOF.formatDateTime(item.createdAt)].join(" · "))}</small></span>
+            <span class="hof-tile-title"><b title="${esc(item.name)}">${esc(item.name)}</b><small>${esc(metaOf(item, false))}</small></span>
           </header>
           <div class="hof-tile-view" data-view="${esc(item.id)}"><div class="hof-tile-loading">${icon(item.kind)}</div></div>
           <footer>
@@ -709,7 +711,7 @@
       } else if (target.hasAttribute("data-bulk-download")) {
         const ids = documents.filter(item => picked.has(item.id)).map(item => item.id);
         if (ids.length === 1) clickDownload(fileUrl(ids[0], true));
-        else if (ids.length) clickDownload(`${listUrl(key)}/archive?ids=${encodeURIComponent(ids.join(","))}`);
+        else if (ids.length) clickDownload(HOF.apiUrl(`${listUrl(key)}/archive?ids=${encodeURIComponent(ids.join(","))}`));
       } else if (target.hasAttribute("data-bulk-print")) {
         printDocuments(documents.filter(item => picked.has(item.id)));
       } else if (target.hasAttribute("data-bulk-whatsapp")) HOF.docShare.open();

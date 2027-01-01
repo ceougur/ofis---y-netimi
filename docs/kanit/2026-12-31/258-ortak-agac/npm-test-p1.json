@@ -1,0 +1,65 @@
+{
+  "ad": "258-ortak-agac/npm-test-p1",
+  "komut": "node tools/test-parca.mjs 1/2",
+  "commit": "7a4e86bd39befe6de601a485604f6eed32d2c26a",
+  "dal": "ajan-258-birlesim2",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5796 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-31T11:04:15.524Z",
+  "sure_sn": 4674.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4989,
+    "gecen": 4984,
+    "basarisiz": 5,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "parca": {
+    "no": 1,
+    "toplam": 2,
+    "dosya": 525,
+    "depo": 1049,
+    "ozet": "52046aa5dd4f93453043006514479e1e891d0189b9a0cb2586413dc874874dfb"
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 5 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "K6 statik: para tablosuna yazan her yer bank.post içinde ya da izinli listede › gerçek kod: liste dışında ham yazım yeri yok; listede eskimiş girdi yok",
+      "konum": "test/banka-210-post-statik.test.mjs:87:3",
+      "hata": "bank.post dışında, izinli listede olmayan para tablosu yazımı · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "S264 = A — Değersiz sınırı aynı günün sırasına uyar (o günün bağlı payından ÖNCE) › (b) aynı gün BAĞSIZ tahsilat: karar kapsamaz — sınır kalan 123,55; Değersiz 3.000 400 doubtful-writeoff-exceeds (kâhin ve v2.4.9 aynı)",
+      "konum": "test/supheli-degersiz-s264-250.test.mjs:55:3",
+      "hata": "bağsız aynı gün: 200 {\"record\":{\"id\":\"dbt-fe3ea6b0-dbad-409a-8d4c-173b87cd4d02\",\"accountId\":\"account-b1b18ee8-f227-4bbe-8cb0-4067077da821\",\"accountName\":\"S264 Müşteri 3\",\"accountRefNo\":\"3\",\"date\":\"2026-09-17\",\"reason\":\"lawsuit\",\"reasonLabel\":\"Dava\",\"note\":\"\",\"chequeId\":\"\",\"chequeSerialNo\":\"\",\"closedDate\":\"\",\"eventId\":\"ev-0mybit0300000-365e90a9-9c13-474e\",\"eventNo\":\"BNK-2026-000007\",\"closeEventId\":\"\",\"closeEventNo\":\"\", · 200 !== 400 (beklenen 400, gelen 200)"
+    },
+    {
+      "ad": "S264 = A — Değersiz sınırı aynı günün sırasına uyar (o günün bağlı payından ÖNCE) › (e) aynı gün BAĞLI 1.000 + BAĞSIZ 500 tahsilat, sonra Şüpheliye Al 3.000: sınır 3.000 − 500 = 2.500 (yalnız bağlı pay geri sayılır); 2.500,01 400, 2.500 kabul",
+      "konum": "test/supheli-degersiz-s264-250.test.mjs:65:3",
+      "hata": "2.500,01 > 2.500: 200 {\"record\":{\"id\":\"dbt-c5231544-038d-4386-aef1-32fbc84e6e2a\",\"accountId\":\"account-c23e8d88-3c44-45f6-95f2-497c2cfeb8de\",\"accountName\":\"S264 Müşteri 4\",\"accountRefNo\":\"4\",\"date\":\"2026-09-17\",\"reason\":\"lawsuit\",\"reasonLabel\":\"Dava\",\"note\":\"\",\"chequeId\":\"\",\"chequeSerialNo\":\"\",\"closedDate\":\"\",\"eventId\":\"ev-0mybit0bk0000-34c6e2c7-487f-4453\",\"eventNo\":\"BNK-2026-000011\",\"closeEventId\":\"\",\"closeEventNo\":\"\", · 200 !== 400 (beklenen 400, gelen 200)"
+    },
+    {
+      "ad": "M2 — Değersiz sınırı ↔ v2.4.9'un gerçek kodu (sınıf sınıf; ders 53 (b)) › aynı olması gerekenler birebir, farklar yalnız beklenen farklar listesinde (karar numarasıyla)",
+      "konum": "test/supheli-degersiz-siniri-m2-v249-251.test.mjs:44:3",
+      "hata": "açıklanmamış fark (karar numarası yok) birleşmez · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "M2 — Değersiz sınırı ↔ v2.4.9'un gerçek kodu (sınıf sınıf; ders 53 (b)) › v2.4.9 ile AYNI sınıflar: tam tutar (A1), kısmi zincir (A2, A3), bağlı = şüpheli (A4), sonradan bağsız → 2.000 (A9), altı yazım sırası (A11–A18), m.10, m.11",
+      "konum": "test/supheli-degersiz-siniri-m2-v249-251.test.mjs:64:3",
+      "hata": "a16d2 · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-31/258-ortak-agac/npm-test-p1.log.gz",
+  "klasor": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/birlesim2",
+  "ham_cikti_sha256": "c8fa0cdc5f95333e8ab4ddf267018d2ddf9c294409551eeadcb407d9e1022187",
+  "ham_cikti_bayt": 1957515
+}

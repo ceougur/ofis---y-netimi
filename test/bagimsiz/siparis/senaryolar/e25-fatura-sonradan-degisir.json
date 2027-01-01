@@ -1,0 +1,14 @@
+{"ad": "e25-fatura-sonradan-degisir",
+ "aciklama": "Kullanıcının 7. örneği: 36.000 olunca 5 × 6.200, ilkinden 1.200 kalır; toplam / plan değişmeyen düzenlemede kart aynen; peşin değişince yeniden bulunur",
+ "kural": ["K7.9", "K7.7"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-09-01", "cari": "M1"},
+  {"olay": "siparis_yaz", "bugun": "2026-09-01", "ad": "S1", "cari": "M1", "tarih": "2026-09-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "300", "birimFiyat": "120"}]},
+  {"olay": "tahsilat", "bugun": "2026-10-01", "ad": "P1", "cari": "M1", "tarih": "2026-10-01", "tutar": "5000.00"},
+  {"olay": "fatura_yaz", "bugun": "2026-10-05", "ad": "F1", "siparis": "S1", "tarih": "2026-10-05", "satirlar": [{"satir": "1", "miktar": "250"}], "toplam": "30000.00", "taksit": {"adet": 5, "ilkVade": "2026-11-10", "aralik": 1}, "bekle": {"fatura": {"F1": {"dusenAvans": "5000", "tutarlar": ["5000", "5000", "5000", "5000", "5000"]}}}},
+  {"olay": "tahsilat", "bugun": "2026-11-10", "ad": "P2", "cari": "M1", "tarih": "2026-11-10", "tutar": "5000.00", "bekle": {"fatura": {"F1": {"kalanlar": ["0", "5000", "5000", "5000", "5000"]}}, "cari": {"M1": "20000"}}},
+  {"olay": "fatura_duzenle", "bugun": "2026-11-15", "fatura": "F1", "satirlar": [{"satir": "1", "miktar": "300"}], "toplam": "36000.00", "bekle": {"fatura": {"F1": {"dusenAvans": "5000", "taksitlenecek": "31000", "tutarlar": ["6200", "6200", "6200", "6200", "6200"], "kalanlar": ["1200", "6200", "6200", "6200", "6200"]}}, "cari": {"M1": "26000"}}},
+  {"olay": "borc", "bugun": "2026-11-16", "ad": "B1", "cari": "M1", "tarih": "2026-09-01", "tutar": "3000.00", "bekle": {"fatura": {"F1": {"dusenAvans": "5000", "dusenKisimKalan": "0", "tutarlar": ["6200", "6200", "6200", "6200", "6200"], "kalanlar": ["4200", "6200", "6200", "6200", "6200"]}}, "borc": {"B1": "0"}, "cari": {"M1": "29000"}}},
+  {"olay": "fatura_duzenle", "bugun": "2026-11-17", "fatura": "F1", "satirlar": [{"satir": "1", "miktar": "300"}], "toplam": "36000.00", "bekle": {"fatura": {"F1": {"dusenAvans": "5000", "tutarlar": ["6200", "6200", "6200", "6200", "6200"], "kalanlar": ["4200", "6200", "6200", "6200", "6200"]}}}},
+  {"olay": "fatura_duzenle", "bugun": "2026-11-18", "fatura": "F1", "pesin": "1000.00", "bekle": {"fatura": {"F1": {"dusenAvans": "2000", "taksitlenecek": "33000", "tutarlar": ["6600", "6600", "6600", "6600", "6600"], "kalanlar": ["1600", "6600", "6600", "6600", "6600"]}}, "cari": {"M1": "28000"}}}
+ ]}

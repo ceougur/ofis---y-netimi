@@ -4,6 +4,7 @@
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { HttpError, SECURITY_HEADERS, limited, ok, parseJson, readBuffer, readJson, sendBuffer, text } from "../lib/http.mjs";
+import { ownCaseRows } from "../lib/case-page.mjs";
 import { MAX_DOCUMENT_BYTES, cleanDocumentName, createDocumentStore, detectDocumentType } from "../lib/documents.mjs";
 import { archiveFileOf } from "../lib/devir/archives.mjs";
 import { createZip } from "../lib/zip.mjs";
@@ -69,15 +70,17 @@ export function registerDocumentRoutes(router, { store, auth, audit, events, con
     actorId: row.created_by,
     actorName: row.actorName || "",
     canDelete: canDelete(user, row),
+    ...(row.unsure ? { unsure: true } : {}),
   });
   const SELECT = "SELECT d.*, u.display_name AS actorName FROM case_documents d LEFT JOIN users u ON u.id = d.created_by";
+  const currentPage = () => (dataset?.currentKey ? dataset.currentKey() : "");
+  // Açık sayfadaki kişinin belgeleri, eskiden yeniye (yeni eklenen listenin sonunda). Başka sayfada aynı Dosya No'lu kişiye yüklenen belge çıkmaz; kime ait olduğu bilinmeyen kalır, "unsure" ile
+  // (S-258-82 = notlardaki kural, S-258-21).
+  const documentsOf = key => ownCaseRows(store, { key, page: currentPage() })(store.all(`${SELECT} WHERE d.case_key = ? AND d.deleted_at IS NULL ORDER BY d.created_at, d.rowid`, key));
 
   router.get("/api/workspace/cases/:key/documents", async ({ req, res, params }) => {
     const user = auth.requireUser(req);
-    const key = caseKeyOf(params.key);
-    // Eskiden yeniye: yeni eklenen belge listenin sonunda.
-    const rows = store.all(`${SELECT} WHERE d.case_key = ? AND d.deleted_at IS NULL ORDER BY d.created_at, d.rowid`, key);
-    ok(res, { documents: rows.map(row => shape(user, row)), maxBytes: MAX_DOCUMENT_BYTES });
+    ok(res, { documents: documentsOf(caseKeyOf(params.key)).map(row => shape(user, row)), maxBytes: MAX_DOCUMENT_BYTES });
   });
 
   router.post("/api/workspace/cases/:key/documents", async ({ req, res, params, url }) => {
@@ -94,7 +97,7 @@ export function registerDocumentRoutes(router, { store, auth, audit, events, con
       "INSERT INTO case_documents (id, case_key, case_title, name, kind, mime, size, sha256, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
       id, key, limited(url.searchParams.get("title"), 200, "Kayıt adı"), name, type.kind, type.mime, body.length, sha, user.id, now(),
     );
-    audit(user, "case.document.created", id, { caseKey: key, name, size: body.length, mime: type.mime });
+    audit(user, "case.document.created", id, { caseKey: key, caseSource: currentPage(), name, size: body.length, mime: type.mime });
     changed(user, key);
     ok(res, shape(user, store.get(`${SELECT} WHERE d.id = ?`, id)));
   });
@@ -106,7 +109,7 @@ export function registerDocumentRoutes(router, { store, auth, audit, events, con
     const user = auth.requireUser(req);
     const key = caseKeyOf(params.key);
     const wanted = new Set(String(url.searchParams.get("ids") || "").split(",").map(item => item.trim()).filter(Boolean));
-    const rows = store.all(`${SELECT} WHERE d.case_key = ? AND d.deleted_at IS NULL ORDER BY d.created_at, d.rowid`, key).filter(row => !wanted.size || wanted.has(row.id));
+    const rows = documentsOf(key).filter(row => !wanted.size || wanted.has(row.id));
     if (!rows.length) throw new HttpError(404, "Dışa aktarılacak belge bulunamadı.");
     const used = new Set();
     const entries = [];
