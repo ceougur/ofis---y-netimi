@@ -98,7 +98,7 @@ describe("15/2 — birlikte silinenler tek satırda, birlikte geri yüklenir", (
     assert.deepEqual([res.status, res.data.restored, res.data.failed], [200, 0, 2]);
     assert.ok(res.data.results.every(item => /yetki/i.test(item.message)), JSON.stringify(res.data.results));
     assert.deepEqual(farklar(once, P.dokum()), []);
-    const yetkisiz = await P.kisi("bakan");
+    const yetkisiz = await P.kisi("bakan", [], ["records.delete"]);
     assert.equal((await hepsi(P, grup.id, {}, yetkisiz)).status, 403);
     // İki kişi aynı anda: her belge bir kez döner.
     const [bir, iki] = await Promise.all([hepsi(P, grup.id), hepsi(P, grup.id)]);

@@ -42,7 +42,7 @@ export function createTrash(store, { now: clock = systemClock } = {}) {
   // Liste (sınırsız, 2.5.8): silinen içeriğin bütünü okunmaz, yalnız satırda yazan alanları.
   const field = name => `CASE WHEN json_valid(t.payload_json) THEN json_extract(t.payload_json, '$.${name}') END`;
   const open = () =>
-    store.all(`SELECT t.id, t.kind, t.ref, t.dataset_key, t.title, t.detail, t.deleted_by, t.deleted_at, COALESCE(u.display_name, '') AS actor_name,
+    store.all(`SELECT t.rowid AS seq, t.id, t.kind, t.ref, t.dataset_key, t.title, t.detail, t.deleted_by, t.deleted_at, COALESCE(u.display_name, '') AS actor_name,
       ${field("amount")} AS amount, ${field("date")} AS date, ${field("kind")} AS entry_kind, ${field("wasStatus")} AS was_status, ${field("receiptNo")} AS receipt_no, ${field("effects.v")} AS full, ${field("batch.id")} AS batch_id,
       CASE WHEN t.kind = 'invoice' THEN ${field("invoice.kind")} END AS invoice_kind, CASE WHEN t.kind = 'invoice' THEN ${field("invoice.try_payable")} END AS payable
       FROM trash t LEFT JOIN users u ON u.id = t.deleted_by WHERE t.restored_at IS NULL AND t.kind <> 'staff' ORDER BY t.deleted_at DESC, t.rowid DESC`);

@@ -253,14 +253,14 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
         actorId: item.deleted_by,
         actorName: item.actor_name,
         restorable: true,
-        ...(item.kind === "invoice" ? { batch: item.batch_id || oldBatches.get(item.ref) || "", invoiceKind: item.invoice_kind, payable: item.payable } : {}),
+        ...(item.kind === "invoice" ? { batch: item.batch_id || oldBatches.get(item.ref) || "", seq: item.seq, invoiceKind: item.invoice_kind, payable: item.payable } : {}),
         note: TRASH_NOTES[item.kind] || (item.kind === "invoice" ? (item.was_status === "draft" ? "Taslak olarak Fatura listesine geri döner." : item.full ? "Kendi numarası, tarihi ve bütün etkileriyle geri döner (stok, cari, Kasa, çek/senet, taksit kartı); hiç silinmemiş gibi." : "Etkisiz, “İptal Edildi” olarak Fatura listesine geri döner (stok, cari, Kasa değişmez).") : item.kind === "free-row" || item.kind === "free-column" ? "Eski sırasına araya eklenir; o arada eklenenler kayar, üzerine yazılmaz." : item.kind === "stock-move" ? "Aynı miktar ve tarihle geri eklenir; mevcut stok yeniden hesaplanır." : HISTORY_KINDS[item.kind] ? "Kaydın işlem geçmişine aynı haliyle geri döner." : "Aynı tutar ve tarihle geri eklenir; Kasa yeniden hesaplanır."),
       });
     }
     return newestFirst(items);
   }
   /** Ekrandaki satır. Belgenin dosyası (bütünüyle okunarak) yalnız gösterilen satırda denetlenir. */
-  const shown = ({ actorId, file, batch, invoiceKind, payable, members, ...item }) => ({
+  const shown = ({ actorId, file, batch, seq, invoiceKind, payable, members, ...item }) => ({
     ...item,
     ...(members ? { members: members.map(shown) } : {}),
     ...(file && documents?.hasFile && !documents.hasFile(file) ? { restorable: false, note: "Dosya artık yok." } : {}),
@@ -291,7 +291,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
     const user = auth.requirePermission(req, "records.delete");
     const body = await readJson(req);
     const batch = text(body?.id).replace(/^batch:/, "");
-    const members = batch ? collect(user).filter(item => item.batch === batch).reverse() : [];
+    const members = batch ? collect(user).filter(item => item.batch === batch).sort((a, b) => b.seq - a.seq) : [];
     if (!members.length) throw new HttpError(404, "Birlikte silinen bu belgeler zaten geri yüklenmiş.");
     const { orderForce, stockForce, cashForce, negativeOk } = body;
     const results = [];
