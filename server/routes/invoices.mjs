@@ -1664,6 +1664,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const ref = archiveRefOfReturn(row.id, row.originalId);
       if (ref) Object.assign(shaped, { originalId: archiveInvoiceToken(ref.year, ref.id), originalNumber: ref.no || "", originalDate: ref.date || "", originalArchiveYear: String(ref.year) });
     }
+    const repeat = repeatOf(row.id);
     return {
       ...shaped,
       closers: numberedClosers(returnInstallmentClosers(row, shaped.closers), row.id),
@@ -1737,8 +1738,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       canReturn: manage && row.status === "issued" && !kind?.return && row.kind !== "smm" && returnable.some(item => item.left > 0) && !bankFee,
       // v2.0.17: pasif düğmenin nedeni ekranda yazılı (yalnız title değil).
       returnBlock: row.status !== "issued" ? "" : bankFee ? bankFeeText(bankFee) : kind?.return ? "" : row.kind === "smm" ? "Serbest meslek makbuzundan iade belgesi olmaz; yanlışsa iptal edin." : returnable.some(item => item.left > 0) ? "" : "İade edilebilecek kalem kalmadı; faturanın tamamı iade edildi.",
-      repeat: repeatOf(row.id),
-      canRepeat: manage && row.status === "issued" && !kind?.return,
+      repeat,
+      canRepeat: manage && !kind?.return && (row.status === "issued" || Boolean(repeat)),
       canSend: edocEnabled && manage && row.status === "issued" && sendsDoc(row) && (row.profile !== "KAGIT" || row.eStatus === "withdrawn") && !paperReceiptBlockOf(row) && E_SENDABLE.has(row.eStatus || "none") && !sendBlockOf(row) && !buyerBlockOf(row) && !testSeriesInLive(row),
       canWithdraw: edocEnabled && manage && row.status === "issued" && row.eStatus === "waiting",
       sendBlock: edocEnabled ? paperReceiptBlockOf(row) || sendBlockOf(row) || buyerBlockOf(row) || (testSeriesInLive(row) ? TEST_LIVE_TEXT(row.number) : "") : "",
@@ -4701,7 +4702,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       edocEnabled,
       settings: { efatura: edocEnabled && s.efatura, earsiv: edocEnabled && s.earsiv, esmm: esmmEnabled && s.esmm, defaults: s.defaults, series: s.series, sellerReady: sellerProblems("KAGIT", s).length === 0 && Boolean(s.seller.name), sellerName: s.seller.name, integrator: edocEnabled ? { ...integratorSummary(s), portal: portalState(s, user) } : null, draftUpload: edocEnabled && s.eOptions.draftUpload === true },
       today: today(),
-      repeated: repeated.length,
+      repeated: repeated.made.length,
+      ...(repeated.stopped ? { repeatStopped: repeated.stopped } : {}),
+      ...(repeated.unread ? { repeatUnread: repeated.unread } : {}),
       lockedUntil: period?.lockedUntil?.() || "",
       canManage: canUser(user, "invoices.manage"),
       canSettings: canUser(user, "invoices.settings"),
@@ -4821,20 +4824,37 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   });
   // ---------- Tekrarlayan fatura ----------
   const REPEAT_SQL = "SELECT id, template_id AS templateId, every_months AS everyMonths, next_date AS nextDate, until_date AS untilDate, active, made, last_invoice_id AS lastInvoiceId FROM invoice_repeats";
-  const repeatOf = templateId => store.get(`${REPEAT_SQL} WHERE template_id = ? AND active = 1 ORDER BY created_at DESC LIMIT 1`, templateId) || null;
-  // Günü gelen tekrarlar için taslak hazırlar (en çok 12 dönem geriye). Deftere yazmaz; kullanıcı Taslaklar'dan keser.
+  // Yıl devredildiyse tekrarlanan fatura arşivdedir: tekrar, hazırladığı son belgede görünür ve oradan durdurulur.
+  const repeatOf = invoiceId =>
+    store.get(`${REPEAT_SQL} WHERE active = 1 AND (template_id = ?1 OR (last_invoice_id = ?1 AND NOT EXISTS (SELECT 1 FROM invoices t WHERE t.id = template_id))) ORDER BY template_id = ?1 DESC, created_at DESC LIMIT 1`, invoiceId) || null;
+  const stopRepeats = invoiceId => store.run("UPDATE invoice_repeats SET active = 0, updated_at = ? WHERE active = 1 AND (template_id = ? OR id = ?)", now(), invoiceId, repeatOf(invoiceId)?.id || "");
+  /** Tekrarlanan fatura ve kalemleri: bu dosyadan ya da devredilmiş yılların arşivinden. Arşiv açılamıyorsa { unread: yıl }, fatura yoksa null. */
+  function repeatTemplate(id) {
+    const row = store.get(`${INVOICE_SQL} WHERE i.id = ?`, id);
+    if (row) return { ...row, lines: linesOf(id) };
+    for (const entry of laterArchives()) {
+      const found = readArchiveInvoice(entry, id, { invoiceSql: INVOICE_SQL, lineSql: LINE_SQL });
+      if (found === null) return { unread: entry.year };
+      if (found) return { ...found.row, lines: found.lines };
+    }
+    return null;
+  }
+  // Günü gelen tekrarlar için taslak hazırlar (en çok 12 dönem geriye). Deftere yazmaz; kullanıcı Taslaklar'dan keser. stopped: duran tekrar sayısı; unread: arşivi açılamayan yıl (tekrar bekler).
   function runRepeats() {
     const day = today();
     const made = [];
+    let stopped = 0;
+    let unread = "";
     for (const rep of store.all(`${REPEAT_SQL} WHERE active = 1 AND next_date <= ?`, day)) {
-      const template = store.get(`${INVOICE_SQL} WHERE i.id = ?`, rep.templateId);
-      if (!template || template.status === "draft") continue;
+      const template = repeatTemplate(rep.templateId);
+      if (template?.unread) unread = template.unread;
+      if (!template || template.unread || template.status === "draft") continue;
       const system = { id: store.get("SELECT created_by AS id FROM invoice_repeats WHERE id = ?", rep.id).id, display_name: "Tekrarlayan Fatura", role: "admin", permissions: [] };
       let next = rep.nextDate;
       let count = 0;
       try {
         while (next <= day && count < 12 && (!rep.untilDate || next <= rep.untilDate)) {
-          const lines = linesOf(template.id).map(line => ({ itemId: line.itemId, name: line.name, code: line.code, description: line.description, unit: line.unit, qty: line.qty, unitPrice: line.unitPrice, discountRate: line.discountRate, vatRate: line.vatRate, withholdingCode: line.withholdingCode, exemptionCode: line.exemptionCode, expenseCode: savedExpense(line) }));
+          const lines = template.lines.map(line => ({ itemId: line.itemId, name: line.name, code: line.code, description: line.description, unit: line.unit, qty: line.qty, unitPrice: line.unitPrice, discountRate: line.discountRate, vatRate: line.vatRate, withholdingCode: line.withholdingCode, exemptionCode: line.exemptionCode, expenseCode: savedExpense(line) }));
           const doc = documentInput({ kind: template.kind, scenario: template.scenario, accountId: template.accountId, issueDate: next, issueTime: template.issueTime, currency: template.currency, rate: template.rate, pricesIncludeVat: Boolean(template.pricesIncludeVat), discountRate: template.discountRate, stoppageRate: template.stoppageRate, note: template.note, lines, status: "draft" }, { mode: "draft" });
           doc.paymentDraft = { rest: "open" };
           const id = writeDraft(system, doc);
@@ -4845,17 +4865,18 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         }
         if (rep.untilDate && next > rep.untilDate) store.run("UPDATE invoice_repeats SET active = 0, updated_at = ? WHERE id = ?", now(), rep.id);
       } catch {
-        // Şablonun carisi silinmiş ya da kalem artık geçersizse tekrar durur; kart üstünde görünür.
+        // Faturanın carisi silinmişse ya da kalemi artık geçersizse tekrar durur; kullanıcıya söylenir.
         store.run("UPDATE invoice_repeats SET active = 0, updated_at = ? WHERE id = ?", now(), rep.id);
+        stopped += 1;
       }
     }
-    return made;
+    return { made, stopped, unread };
   }
   const safeRepeats = () => {
     try {
       return runRepeats();
     } catch {
-      return [];
+      return { made: [], stopped: 0, unread: "" };
     }
   };
   router.post("/api/workspace/invoices/:id/repeat", async ({ req, res, params }) => {
@@ -4870,11 +4891,11 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const untilDate = text(body.untilDate);
     if (untilDate && (!validDate(untilDate) || untilDate < nextDate)) fail400("Bitiş tarihi ilk tekrar tarihinden önce olamaz.", "untilDate");
     store.tx(() => {
-      store.run("UPDATE invoice_repeats SET active = 0, updated_at = ? WHERE template_id = ? AND active = 1", now(), row.id);
+      stopRepeats(row.id);
       store.run("INSERT INTO invoice_repeats (id, template_id, every_months, next_date, until_date, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)", newId("irep"), row.id, every, nextDate, untilDate, user.id, now());
       audit(user, "invoice.repeat.set", row.id, { every, nextDate, untilDate });
     });
-    const made = safeRepeats();
+    const { made } = safeRepeats();
     publish(user, { kind: "invoices", invoiceId: row.id });
     ok(res, { ...detail(row.id, user), repeatMade: made.length });
   });
@@ -4882,7 +4903,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const user = requireManage(req);
     const row = invoiceRow(params.id);
     store.tx(() => {
-      store.run("UPDATE invoice_repeats SET active = 0, updated_at = ? WHERE template_id = ? AND active = 1", now(), row.id);
+      stopRepeats(row.id);
       audit(user, "invoice.repeat.stop", row.id, {});
     });
     publish(user, { kind: "invoices", invoiceId: row.id });
@@ -7407,5 +7428,5 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     doc.paymentDraft = {};
     return writeDraft(user, doc);
   }
-  return { returnCuts, pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, searchItems, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
+  return { prepareRepeats: safeRepeats, returnCuts, pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, searchItems, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
 }

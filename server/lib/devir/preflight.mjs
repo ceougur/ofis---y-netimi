@@ -524,10 +524,10 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
   const repeats = plan?.newYear?.sablonlar || [];
   if (repeats.length) {
     notice({
-      kod: "tekrarlayan-sablon", baslik: "Tekrarlayan Fatura Şablonu Taşınacak",
-      neOldu: `${countText(repeats.length)} etkin tekrarlayan faturanın ${Kt} ve öncesi tarihli şablonu var`,
-      neden: "Şablon yeni yıla taslak olarak taşınır; tekrar yeni yılda bu taslaktan sürer",
-      neYapmali: ["Devirden sonra Faturalar'da taşınan şablonları gözden geçirin"],
+      kod: "tekrarlayan-sablon", baslik: "Tekrarlayan Fatura Yeni Yılda Sürer",
+      neOldu: `${countText(repeats.length)} fatura için Tekrarla açık`,
+      neden: "Yeni yılda da günü gelince taslağı, geçen yılın faturasındaki kalem ve tutarlarla hazırlanır",
+      neYapmali: ["Tutar yeni yılda değişecekse gelen ilk taslağı düzeltip kaydedin; o faturada Tekrarı Durdur'a, sonra Tekrarla'ya basın"],
       nereye: DEVIR_TARGETS.faturalar, adet: repeats.length,
     });
   }

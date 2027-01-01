@@ -81,7 +81,7 @@ export const __devirUygulamaTest = { kes: "", diskDolu: "", bosBayt: null, boz: 
 // maddeleri ve başlatma redleri hiçbir yoldan atlanmaz.
 /** Devir Raporu'nun kalıcı yeri: arsiv/<yıl>/devir-raporu.json (tasarım §4.1 adım 9). */
 export const DEVIR_REPORT_FILE = "devir-raporu.json";
-// Takas şartı (tasarım notu §2): açılışı bu sürümde yazılamayan PARA kalemleri (apply.mjs writeOpenings "yazilmadi"). Şablon taslağı ve arşiv başvurusu para değildir.
+// Takas şartı (tasarım notu §2): açılışı bu sürümde yazılamayan PARA kalemleri (apply.mjs writeOpenings "yazilmadi"). Arşiv başvurusu para değildir.
 const UNWRITTEN_MONEY = Object.freeze({ vergi: "KDV ve Vergi Açılışı", "diger-alt-defter": "Öbür Alt Defter Açılışı", banka: "Banka Hesabı Açılışı (Döviz ya da Bulunamayan Hesap)", "banka-atanmamis": "Hesabı Atanmamış Banka Bakiyesi", pos: "Bekleyen POS Tahsilatı" });
 export function unwrittenMoney(list) {
   const byType = new Map();
@@ -376,6 +376,8 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     }
     const existing = running.get(company.id);
     if (existing && previews.get(existing)?.state === "running") return ok(res, { ...publicJob(previews.get(existing)), joined: true });
+    // Günü gelmiş tekrarlayan faturanın taslağı ön denetimden önce hazırlanır: kapanacak yılın faturası eksik kalmaz (Taslak Fatura maddesi söyler).
+    target.context?.invoices?.prepareRepeats?.();
     const label = createReportHeader({ store: target.store, company: () => company }).companyLabel() || `${company.code} · ${company.name}`;
     // D3 tur 4: şirketin arşiv kaydı (yalnız BU şirketinki; dosya diskte mi) — ön denetim "aynı yıl ikinci kez devredilemez" (BAŞ MİMAR KARARI 27.11); ön izlemeyi hazırlayan ve anı
     // Devir Raporu'nun başlığına (uzman görüşü (6)).

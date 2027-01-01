@@ -942,7 +942,7 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
   const cardById = new Map(cards.map(card => [card.id, card]));
   const cheques = chequesAt(store, K);
   const repeats = has(store, "invoice_repeats")
-    ? store.all("SELECT r.id, r.template_id AS templateId, r.next_date AS nextDate, COALESCE(i.number, '') AS templateNumber FROM invoice_repeats r LEFT JOIN invoices i ON i.id = r.template_id WHERE r.active = 1 AND i.issue_date <= ?", K)
+    ? store.all("SELECT r.id, r.template_id AS templateId, r.next_date AS nextDate, COALESCE(i.number, '') AS templateNumber FROM invoice_repeats r LEFT JOIN invoices i ON i.id = r.template_id WHERE r.active = 1 AND (i.id IS NULL OR i.issue_date <= ?)", K)
     : [];
   const links = linksAfter(store, K, new Set(cheques.map(row => row.id)));
   const { counts, problems } = tableCounts(store, K);

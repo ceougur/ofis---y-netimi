@@ -206,6 +206,8 @@
     try {
       await loadMeta(true);
       if (meta.repeated) HOF.toast(`${meta.repeated} tekrarlayan fatura taslağı hazırlandı; Taslaklar sekmesinde.`, { type: "info", timeout: 7000 });
+      if (meta.repeatStopped) HOF.toast(`${meta.repeatStopped} tekrarlayan fatura durdu: carisi ya da kalemindeki ürün silinmiş. Sürecekse yeni faturasından yeniden Tekrarla'ya basın.`, { type: "warning", timeout: 15000 });
+      if (meta.repeatUnread) HOF.toast(`Tekrarlayan fatura hazırlanamadı: ${meta.repeatUnread} yılının arşivi açılamadı. Arşiv açılınca taslağı kendiliğinden gelir; destek ekibini arayın.`, { type: "warning", timeout: 15000 });
     } catch (error) {
       if (body()) body().innerHTML = `<p class="hof-empty">${esc(error.message)}</p>`;
       return;
