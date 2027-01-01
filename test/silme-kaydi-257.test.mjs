@@ -185,8 +185,8 @@ describe("2.5.7 K1 — silme kaydı ve geçmiş", () => {
     await must("geri yükle", admin.post("/api/admin/trash/restore", { id: oge.id }));
     const metinler = (await nerede(f.number)).map(item => item.text);
     assert.match(metinler[0], /silindi\. 26\.12\.2026 14\.32'de .* tarafından Silinenler'den geri yüklendi\.$/);
-    // v2.0.17 değişmez: etkisiz, İptal Edildi olarak döner.
-    assert.equal(server.app.store.get("SELECT status FROM invoices WHERE id = ?", f.id).status, "cancelled");
+    // 2.5.8 (S-258-31 = A): BEKLENTİ BİLEREK DEĞİŞTİ — silinen kaydedilmiş belge bütün etkileriyle döner.
+    assert.equal(server.app.store.get("SELECT status FROM invoices WHERE id = ?", f.id).status, "issued");
   });
 
   it("silinmiş kullanıcının silmesi adıyla okunur; kişi süzgecinde durur", async () => {

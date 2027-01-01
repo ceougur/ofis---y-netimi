@@ -7,6 +7,7 @@
 // görülmemiş aday varken newAccount yine 409 beklenir.
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
+import { phoneKeys } from "../server/lib/offer-input.mjs";
 import { createUser } from "./helpers.mjs";
 import { T, W, bekle, hata, kur } from "./fixtures/teklif-258.mjs";
 
@@ -43,6 +44,46 @@ describe("cari adayları", () => {
     const { account } = bekle(await kabul(t, { newAccount: true, seen: [firma.id] }));
     assert.equal(account.created, true);
   });
+  it("telefon kutusunda iki numara: carinin ya da teklifin herhangi bir numarası tutarsa cari önerilir, ikinci cari açılmaz", async () => {
+    const kart = {};
+    for (const [ad, phone] of [["Cep ve Sabit", "0500 111 22 41 / 0216 111 22 44"], ["Sabit Önce", "0216 111 33 44 - 0500 111 22 42"], ["Notlu", "0500 111 22 43 (eşi)"], ["Yurt Dışı", "+49 1512 3456789 (2)"], ["Alan Kodu Ayrı", "(0216) - 111 55 02"], ["Bitişik", "0500/1112245"], ["Dahili Notlu", "0216 111 66 07 dahili 245 / 0500 111 22 46"], ["Artısız", "4915123456780"]]) kart[ad] = (await k.cari(ad, { phone })).id;
+    const oner = async phone => {
+      const t = await k.teklif({ party: { name: `Yeni Firma ${phone}`, phone } });
+      const r = await k.admin.post(`${T}/${t.id}/accept`, { updatedAt: t.updatedAt });
+      return r.status === 409 ? r.data.candidates.map(item => [item.name, item.reasons.join("+")]) : r.status;
+    };
+    for (const [phone, ad] of [
+      ["0500 111 22 41", "Cep ve Sabit"], ["+90 216 111 22 44", "Cep ve Sabit"], ["05001112242", "Sabit Önce"], ["0216 111 88 77 / 0500 111 22 43", "Notlu"], ["+49 1512 3456789", "Yurt Dışı"], ["0049 1512 3456789-12", "Yurt Dışı"], ["+49 1512 3456789 dahili 12", "Yurt Dışı"],
+      // Aynı numaranın öbür yazılışları: alan kodundan sonra "/" ya da " - ", sondaki dahili / ek, "+90 0…", yalnız boşlukla ayrılmış iki numara.
+      ["0500/111 22 41", "Cep ve Sabit"], ["0500 - 111 22 43", "Notlu"], ["0216/111 55 02", "Alan Kodu Ayrı"], ["0216 111 55 02 dahili 12", "Alan Kodu Ayrı"], ["0500 111 22 45 (2)", "Bitişik"], ["0500 111 22 45-12", "Bitişik"], ["+90 0500 111 22 45", "Bitişik"], ["0216 111 88 77 0500 111 22 45", "Bitişik"],
+      ["+500 111 22 41", "Cep ve Sabit"], ["0500 111 22 46", "Dahili Notlu"], ["444 0 532 - 0500 111 22 46", "Dahili Notlu"], ["+49 1512 3456780 - 0500 111 22 49", "Artısız"],
+    ])
+      assert.deepEqual(await oner(phone), [[ad, "phone"]], phone);
+    // Hiçbir numarası tutmayan firmaya yeni cari açılır: son yedi hanesi aynı olan başka şehrin numarası, on hanesi Türk cebine benzeyen yurt dışı numara önerilmez; altı haneli yazı numara sayılmaz.
+    for (const phone of ["0500 111 22 47", "0312 / 111 55 02", "0501 - 111 22 43", "+50 0111 2241", "111 222"]) assert.equal(await oner(phone), 200, phone);
+  });
+
+  // Dar kontrol 2 (31.12.2026): kutudaki başka sayı (444'lü numara, dahili) cebi bozmaz; 90'ı unutulmuş Türk cebi ve "+"sız yazılmış yurt dışı numara kendisiyle eşleşir.
+  // DERS 59 — HANGİ YANLIŞ KOD GEÇERDİ? Son yedi haneye bakan: başka alan kodu ve başka cep satırları; her on haneyi Türk numarası sayan: Küba ve Ukrayna satırları.
+  it("aynı numaranın iki yazılışı tutar, başka numara tutmaz", () => {
+    const [cep, cep2, sabit, yurtDisi] = ["0500 111 22 33", "0500 111 22 41", "0216 111 22 33", "+49 1512 3456789"];
+    const tutar = (a, b) => [...phoneKeys(a)].some(key => phoneKeys(b).has(key));
+    for (const [a, b] of [
+      ["+500 111 22 33", cep], ["00500 111 22 33", cep], ["+90 0500 111 22 33", cep], ["500 111 22 33-12", cep], ["(0500)1112233", cep],
+      [`444 0 532 / ${cep}`, cep], [`444 0 532 - ${cep}`, cep], [`444 0 532 ${cep}`, cep], [`444 0 532 / ${cep}`, "444 0 532"], ["444 0 532", "4440532"],
+      [`${sabit} dahili 245 / ${cep}`, cep], [`${sabit} dahili 245 / ${cep}`, sabit], [`${sabit} (245) ${cep}`, cep], [`${sabit}-245 / 500 111 22 33`, cep], [`${sabit}-34`, sabit],
+      ["0500 022 33 44", "+90 500 022 33 44"], [`5000223344 - ${cep}`, "0500 022 33 44"], [`${cep} ${cep2}`, cep2], ["500 111 22 33 500 111 22 41", cep2],
+      ["4915123456789", yurtDisi], ["49 1512 3456789", yurtDisi], [`${yurtDisi} - ${cep}`, yurtDisi], [`${yurtDisi} - ${cep}`, cep], [`${cep} - ${yurtDisi}`, yurtDisi], [`${cep} ${yurtDisi}`, yurtDisi], [`+49 1512 345678 - ${cep}`, cep],
+      ["380 50 123 45 67", "+380 50 123 45 67"], ["+49 1512/3456789", yurtDisi], [`+49 1512/3456789 / ${cep}`, cep],
+    ])
+      assert.deepEqual([tutar(a, b), tutar(b, a)], [true, true], `${a} = ${b}`);
+    for (const [a, b] of [
+      [cep, cep2], [sabit, "0212 111 22 33"], [`444 0 532 - ${cep}`, `444 0 533 / ${cep2}`], [`0216 111 88 77 dahili 245 / ${cep}`, `0216 111 88 66 dahili 245 / ${cep2}`], ["0216 444 0 532", "444 0 532"],
+      ["+53 5001 1122", "0535 001 11 22"], ["380 50 123 45 67", "380 50 123 45 68"], ["111 222", "111 222"], ["+49 1512/3456789", "345 67 89"],
+    ])
+      assert.equal(tutar(a, b), false, `${a} ≠ ${b}`);
+  });
+
   it("11111111111 (kimliği bilinmeyen alıcı) eşleşmeye girmez", async () => {
     await k.cari("Nihai Tüketici", { taxNo: "11111111111" });
     const t = await k.teklif({ party: { name: "Ayrı Kişi", taxNo: "11111111111" } });
@@ -69,6 +110,32 @@ describe("cari adayları", () => {
     assert.equal(order.party.contact, "Ali Bey");
     const iz = k.store.get("SELECT payload_json AS p FROM audit_events WHERE type = 'account.created' AND entity_id = ?", account.id);
     assert.equal(JSON.parse(iz.p).offerNo, t.number);
+  });
+});
+
+// S-258-58 = A. DERS 59: yalnız kabulü düzelten kod son hücreden geçemezdi (kartta silinen ilçe, siparişin düzenlenmesinde belgedekiyle geri gelirdi); Yetkili'yi de boşaltan kod ilkinden.
+describe("siparişin alıcısı carinin kartından (S-258-58)", () => {
+  const YAZILAN = { name: "Kuzey Yapı", contact: "Ali Bey", phone: "0216 111 22 33", email: "bilgi@kuzey.example", address: "Bağdat Cad. 10", district: "Kadıköy", city: "İstanbul", postalCode: "34710", taxOffice: "Kadıköy", taxNo: "1234567890" };
+  const BOS = { contact: "", phone: "", email: "", address: "", district: "", city: "", postalCode: "", country: "", taxOffice: "", taxNo: "" };
+  it("elle yazılmış teklif kayıtlı cariyle kabul edilince kartta boş olan boş kalır; Yetkili tekliftendir", async () => {
+    const cari = await k.cari("Kuzey Mimarlık", { address: "Kızılay Cad. 5 Çankaya Ankara" });
+    const t = await k.teklif({ party: YAZILAN });
+    const { order } = bekle(await kabul(t, { accountId: cari.id }));
+    assert.deepEqual(order.party, { ...BOS, name: "Kuzey Mimarlık", contact: "Ali Bey", address: "Kızılay Cad. 5 Çankaya Ankara" });
+    // Teklif yazıldığı gibi durur; cari kartına da hiçbir şey yazılmaz.
+    assert.deepEqual(bekle(await k.admin.get(`${T}/${t.id}`)).party, { ...BOS, ...YAZILAN });
+    assert.deepEqual({ ...k.store.get("SELECT phone, city, district, tax_no AS taxNo FROM accounts WHERE id = ?", cari.id) }, { phone: "", city: "", district: "", taxNo: "" });
+  });
+  it("cariye yazılmış teklif: sonradan karttan silinen bilgi ne kabulde ne siparişin düzenlenmesinde geri gelir", async () => {
+    const cari = await k.cari("Güney Mimarlık", { address: "Çarşı Cad. 1", district: "Konak", city: "İzmir", phone: "0500 111 22 47" });
+    const t = await k.teklif({ accountId: cari.id, party: { contact: "Muhasebe" } });
+    assert.deepEqual([t.party.district, t.party.city], ["Konak", "İzmir"]);
+    k.store.run("UPDATE accounts SET district = '' WHERE id = ?", cari.id);
+    const { order } = bekle(await kabul(t));
+    assert.deepEqual([order.party.address, order.party.district, order.party.city], ["Çarşı Cad. 1", "", "İzmir"]);
+    k.store.run("UPDATE accounts SET address = 'Liman Yolu 7', city = '' WHERE id = ?", cari.id);
+    const yeni = bekle(await k.admin.put(`${T}/${order.id}`, { updatedAt: order.updatedAt, note: "arandı" }));
+    assert.deepEqual(yeni.party, { ...BOS, name: "Güney Mimarlık", contact: "Muhasebe", phone: "0500 111 22 47", address: "Liman Yolu 7" });
   });
 });
 
@@ -110,6 +177,18 @@ describe("tek işlem", () => {
     assert.deepEqual(order.lines.map(line => [line.name, line.qty, line.sourceLineId]), [["Kapı", 6, kapi.id], ["Kasa", 4, kasa.id]]);
     assert.deepEqual([order.deliveryDate, order.paymentTerms, order.issueDate, order.source.number], ["2027-02-01", "%50 peşin", "2027-01-10", t.number]);
     assert.equal(asil(), once);
+  });
+  it("boş miktar sıfır, boş sipariş tarihi bugün sayılmaz: sipariş ve cari açılmaz, alan söylenir", async () => {
+    const t = await k.teklif({ party: { name: "Boş Kutu AŞ" }, lines: [{ name: "Dolap", qty: 3, unitPrice: 100, vatRate: 20 }, { name: "Montaj", qty: 1, unitPrice: 50, vatRate: 20 }] });
+    const once = sayi();
+    for (const qty of ["", null, "beş"]) {
+      const red = hata(await kabul(t, { lines: [{ id: t.lines[0].id, qty }, { id: t.lines[1].id, qty: 1 }] }), 400, "offer-invalid", /1\. kalem: kabul edilen miktarı yazın; siparişe girmeyecekse 0 yazın/);
+      assert.deepEqual([red.field, red.line], ["qty", 0]);
+    }
+    for (const orderDate of ["", "2027-02-30"]) hata(await kabul(t, { orderDate }), 400, "offer-invalid", /Sipariş tarihi geçerli bir tarih değil/);
+    assert.deepEqual(sayi(), once);
+    const { order } = bekle(await kabul(t, { lines: [{ id: t.lines[0].id, qty: "0" }, { id: t.lines[1].id, qty: "1" }] }));
+    assert.deepEqual([order.issueDate, order.lines.map(line => `${line.name} ${line.qty}`)], ["2027-01-10", ["Montaj 1"]]);
   });
   it("süresi dolmuş teklif sorulur, onaylanınca kabul edilir; bu arada değişmiş teklif 409", async () => {
     const t = await k.teklif({ party: { name: "Geç Kalan" }, validUntil: "2027-01-12" });

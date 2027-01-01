@@ -100,13 +100,25 @@
         title: task.title,
         when: !dated ? "Acil" : days < 0 ? `${Math.abs(days)} gün gecikti` : days === 0 ? "Bugün" : days === 1 ? "Yarın" : `${days} gün kaldı`,
         text: `${dated ? `Son tarih ${due.toLocaleDateString("tr-TR")}` : "Son tarih yok"}${task.actorName ? ` · veren ${task.actorName}` : ""}`,
-        caseKey: task.caseKey || "",
+        // S-258-48: görevin sayfası ve sekmesi biliniyorsa Kayda Git orayı açar; kaydı orada yoksa düğme çıkmaz (Görevler penceresi gibi).
+        caseKey: task.place?.deleted || task.place?.missing ? "" : task.caseKey || "",
+        tab: task.place?.tab || "",
+        place: task.place || null,
         taskId: task.id,
         days: dated ? days : -9999,
         rank: urgent ? -1 : days < 0 ? 1 : 3,
       });
     }
     return out;
+  }
+
+  /** Kayda Git: kalemin ya da görevin sayfası açık değilse o sayfaya geçilir. Taksit kaleminde kartın sakladığı kayıt adı gider: numara başka kişideyse sorulur. */
+  function goToRecord(alert) {
+    const { place, item } = alert;
+    const reveal = { caseKey: alert.caseKey, tab: alert.tab || "", title: item?.caseTitle || "", names: item ? [item.accountName, item.person] : [], from: place?.from || "", unsure: Boolean(alert.taskId) && !place };
+    const page = place ? place.session : item?.foreign ? item.session : item?.caseSource || "";
+    if (!page || page === HOF.datasetKey) return HOF.revealRecord?.(alert.caseKey, reveal);
+    return HOF.sessions?.select?.(page, { reveal: place ? { ...reveal, gone: "Görevin sayfası silinmiş." } : item.foreign ? reveal : { ...reveal, gone: "Kartın bağlı olduğu sayfa silinmiş." } });
   }
 
   // Zil listesinden kaldırılanlar (kişiye özel, sunucuda; v2.0.2).
@@ -232,7 +244,7 @@
             : `${item.days} GÜN SONRA ${soonWord} VAR`,
         title: who(item),
         when: item.state === "overdue" ? `${Math.abs(item.days)} gün gecikti` : item.state === "month" ? "Bu ay" : item.state === "today" ? "Bugün" : item.days === 1 ? "Yarın" : `${item.days} gün kaldı`,
-        text: `${item.caseNo && item.person ? `${item.caseNo} · ` : ""}${item.label}${item.note ? ` · ${item.note}` : ""} · ${item.kind === "month" ? item.dueText : `vade ${item.dueText}`} · ${amount}`,
+        text: `${item.caseNo && item.person ? `${item.caseNo} · ` : ""}${item.label}${item.note ? ` · ${item.note}` : ""} · ${item.kind === "month" ? item.dueText : `${/\(Ödeme Sözü\)$/.test(item.label || "") ? "söz günü" : "vade"} ${item.dueText}`} · ${amount}`,
         caseKey: item.caseKey,
         tab: item.tab,
         planId: item.planId || "",
@@ -345,6 +357,7 @@
       if (alert.type === "task") {
         await HOF.api(`/api/workspace/tasks/${encodeURIComponent(alert.taskId)}/complete`, { method: "POST" });
         tasks = tasks.filter(task => task.id !== alert.taskId);
+        HOF.emit("task-completed", alert.taskId);
         message = `“${alert.title}” görevi tamamlandı.`;
       } else if (alert.item.recurring) {
         await HOF.api("/api/workspace/dues/settle", { method: "POST", body: { id: alert.item.id, reason: "paid" } });
@@ -439,7 +452,7 @@
       if (act === "done") markDone(alert);
       else if (act === "pay") pay(alert.due);
       else if (act === "open") openAction(alert.due)?.run();
-      else if (act === "go") (alert.item?.foreign || alert.due?.foreign ? HOF.sessions?.select?.((alert.item || alert.due).session, { reveal: { caseKey: alert.caseKey, tab: alert.tab || (alert.item || alert.due).tab || "" } }) : HOF.revealRecord?.(alert.caseKey, { tab: alert.tab || "" }));
+      else if (act === "go") goToRecord(alert);
       else if (act === "plan") HOF.plans?.open(alert.planId);
       else if (act === "list") openPanel();
       else if (act === "tasks") HOF.workspace?.openTasks?.();
@@ -642,8 +655,7 @@
       if (button.dataset.pay) pay(item.due);
       else if (button.dataset.open) openAction(item.due)?.run();
       else if (button.dataset.plan) HOF.plans?.open(item.planId);
-      else if (item.item?.foreign || item.due?.foreign) HOF.sessions?.select?.((item.item || item.due).session, { reveal: { caseKey: item.caseKey, tab: item.tab || (item.item || item.due).tab || "" } });
-      else HOF.revealRecord?.(item.caseKey, { tab: item.tab || "" });
+      else goToRecord(item);
     });
     modal.dialog.querySelector(".hof-alert-mute input").addEventListener("change", event => {
       write(muteKey(), !event.target.checked);
@@ -651,12 +663,15 @@
     });
   }
 
-  async function loadTasks() {
+  async function readTasks() {
     try {
       tasks = await HOF.api("/api/workspace/tasks?status=open&mine=1");
     } catch {
       tasks = [];
     }
+  }
+  async function loadTasks() {
+    await readTasks();
     await loadUpdate();
     await loadOpening();
     enqueue();
@@ -686,8 +701,12 @@
 
   HOF.whenReady(() => {
     // Açılışta ekran yerleşsin diye bir süre beklenir; takvim geldikçe yeni bildirimler kuyruğa girer.
-    // Kaldırılanlar önce gelir; ilk bildirim kuyruğu kaldırılanları göstermesin.
-    loadDismissed().finally(() => setTimeout(loadTasks, 2500));
+    // Kaldırılanlar önce gelir; ilk bildirim kuyruğu kaldırılanları göstermesin. Zilin sayısı beklemez: görevler, yeni sürüm ve açılış kayıtları hemen okunur.
+    loadDismissed().finally(async () => {
+      setTimeout(loadTasks, 2500);
+      await Promise.all([readTasks(), loadUpdate(), loadOpening()]);
+      updateBadge();
+    });
     HOF.on("dues", () => setTimeout(() => loadUpdate().then(loadOpening).finally(enqueue), 300));
     // Olay tabanlı akış (v2.0.2): gün dönümünde sunucu "alerts.refresh" gönderir; takvim yeniden alınır (sunucuda
     // parmak izi değiştiği için bir kez hesaplanır). Sekme uzun süre arka planda kaldıysa görünür olunca da yenilenir.
@@ -701,6 +720,13 @@
     });
     HOF.on("live:workspace.changed", change => {
       if (change?.kind === "task") tasksSoon();
+    });
+    // Canlı olay işi yapanın kendi ekranına gelmez: Görevler penceresinden tamamlanan görevin köşedeki bildirimi ve zildeki sayısı burada düşer.
+    HOF.on("task-completed", id => {
+      if (!tasks.some(task => task.id === id)) return;
+      tasks = tasks.filter(task => task.id !== id);
+      updateBadge(); // köşe bildirimi kapalıysa enqueue sayıyı yenilemez
+      enqueue();
     });
     HOF.onDom(() => updateBadge());
     // Program açık kaldıkça 3 saati dolan bildirimler yeniden kuyruğa girer.

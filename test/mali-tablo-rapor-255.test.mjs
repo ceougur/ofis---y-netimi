@@ -175,7 +175,7 @@ describe("2.5.5 Gelir Tablosu ve Bilanço — Örnek Ticaret", () => {
     await must("yeni seri", api.put(SETTINGS, { series: { paper: "GEC" } }));
     await must("geç giriş", api.post("/api/workspace/invoices", { scenario: "service_sale", accountId: ids.deniz, issueDate: "2026-03-10", lines: [{ name: "Montaj", qty: 1, unitPrice: 1000, vatRate: 20 }], payment: { rest: "open" } }));
     const data = await balance(api, "to=2026-12-31");
-    assert.deepEqual(notesWith(data, "KDV Mahsubu Güncel Değil"), ["Kesin Değil — KDV Mahsubu Güncel Değil: Mahsuptan sonra bu aylara KDV'yi değiştiren kayıt girildi. Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinde mahsubu geri alıp yeniden yapın. Mart 2026: Hesaplanan KDV 2.400,00 TL iken 2.600,00 TL"]);
+    assert.deepEqual(notesWith(data, "KDV Mahsubu Güncel Değil"), ["Kesin Değil — KDV Mahsubu Güncel Değil: Mahsuptan sonra bu aylara KDV'yi değiştiren kayıt girildi. Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinde mahsubu geri alıp yeniden yapın; sonraki ayların mahsubu varsa önce onları, en son aydan başlayarak geri alın. Mart 2026: Hesaplanan KDV 2.400,00 TL iken 2.600,00 TL"]);
     const count = text => Number(/— (\d+) Neden/.exec(text)?.[1] || 0);
     assert.equal(count(statusOf(data)), count(statusOf(before)) + 1);
     assert.equal(data.footers[0][3], data.footers[1][3], "Aktif = Pasif");
@@ -248,7 +248,7 @@ describe("2.5.5 mali tablolar — Defter Türü, mahsupsuz önceki yıl, fark, t
       await ornekTicaret(ctx.api, { offsets: OFFSETS.filter(month => month !== "2025-11") });
       const data = await balance(ctx.api, "to=2026-12-31");
       const [note] = notesWith(data, "KDV");
-      assert.match(note, /^Kesin Değil — .*: Önceki yılın bazı aylarında KDV mahsubu yapılmadı\. Kasım 2025$/);
+      assert.match(note, /^Kesin Değil — .*: Önceki yılın bazı aylarında KDV mahsubu yapılmadı\. Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinden yapın\. Kasım 2025$/);
       assert.equal(notesWith(data, "Biten Ay").length, 0);
       assert.deepEqual(data.footers.map(row => row[3]), ["46.400,00 TL", "46.400,00 TL"]);
       const profit = await income(ctx.api, "preset=thisYear");

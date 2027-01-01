@@ -85,6 +85,10 @@ describe("2.5.5 M25 — eski raporların yanıtı ve dosyaları değişmedi", ()
     const { pdfCellLines, ...yevmiye } = got.yevmiye.data;
     assert.equal(pdfCellLines, 6, "Yevmiye: PDF hücresinin en çok satırı");
     got.yevmiye.data = yevmiye;
+    // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.8 S-258-38 = A): Hesap Planı Mizanı'nın satırı o hesabın aynı dönemdeki Büyük Defter'ini açar; yanıtta yeni alan yalnız budur.
+    const { rowLinks, ...mizan } = got["hesap-mizani"].data;
+    assert.deepEqual(rowLinks.map(row => row.hesap), mizan.rows.map(row => row[0]), "Hesap Planı Mizanı: satırın düğmesi");
+    got["hesap-mizani"].data = mizan;
     for (const id of Object.keys(want)) {
       assert.deepEqual(got[id].data, want[id].data, `${id}: yanıt`);
       assert.equal(JSON.stringify(got[id].data), JSON.stringify(want[id].data), `${id}: alan sırası`);

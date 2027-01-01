@@ -1,0 +1,4 @@
+$ python3 -I karsilastir.py --tohum 6 --dizi 200 --islem 200 (taban ba48221f7)
+tohum 6: 200 dizi, 53105 olay, fark 0
+{'dizi': 200, 'üreticinin almadığı deneme': 163, 'olay': 53105, 'sonuc kabul': 39379, 'karşılaştırılan değer': 13571270, 'sonuc red': 13726, 'susulan bölüm: iade kapora kapsamının dışında': 22347, 'null ilk model': 321725, 'susulan bölüm: yenileme çalışması sürüyor': 6561, 'alınmadı: teklifi sonradan reddedilmiş ya da silinmiş siparişi geri yükleme (SORU 2)': 52, 'alınmadı: iadeli carinin faturasına para sayılmış mı (kapsam dışı)': 94, 'alınmadı: bütün satırları siparişten kopmuş fatura sonradan taksitlenirken seçimin geliş hâli (SORU 4)': 4, 'alınmadı: siparişin carisi değiştikten sonra silinmiş faturasını geri yükleme (SORU 1)': 13}
+çıkış 0

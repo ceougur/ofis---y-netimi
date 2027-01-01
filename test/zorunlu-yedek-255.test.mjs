@@ -92,8 +92,8 @@ describe("Zorunlu devir yedeği alınamazsa neden yazılır", () => {
     const adimlar = {
       "diskte yer kalmadı": "Yedeklerin bulunduğu diskte yer açın.",
       "veri tabanının kopyası yedek klasöründe açılamadı (klasörün yolu çok uzun ya da klasöre yazma izni yok)": "Şirketin adı çok uzunsa Yönetim › Şirketler'den kısaltın; programın yedek klasörüne yazabildiğini denetleyin.",
-      [NEDEN]: "Yedeklerin bulunduğu diskte yer açın ve dosyaları kullanan başka program (virüs tarayıcısı, eşitleme) varsa kapatın.",
-      "": "Yedeklerin bulunduğu diskte yer açın ve dosyaları kullanan başka program (virüs tarayıcısı, eşitleme) varsa kapatın.",
+      [NEDEN]: "Yedeklerin bulunduğu diskte yer açın, yedek klasörünün salt okunur olmadığını denetleyin ve dosyaları kullanan başka program (virüs tarayıcısı, eşitleme) varsa kapatın.",
+      "": "Yedeklerin bulunduğu diskte yer açın, yedek klasörünün salt okunur olmadığını denetleyin ve dosyaları kullanan başka program (virüs tarayıcısı, eşitleme) varsa kapatın.",
     };
     for (const uret of [devirUygulamaIletisi, devirYenileIletisi, devirGeriAlIletisi]) {
       for (const [neden, adim] of Object.entries(adimlar)) {

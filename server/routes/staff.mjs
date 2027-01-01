@@ -135,7 +135,7 @@ export function staffInput(body, { previous = null, today }) {
   return values;
 }
 
-export function registerStaffRoutes(router, { auth, store, audit, events, access, now = systemClock }) {
+export function registerStaffRoutes(router, { auth, store, audit, events, access, trash = null, now = systemClock }) {
   const today = () => (typeof now.today === "function" ? now.today() : new Date().toISOString().slice(0, 10));
   const viewer = req => auth.requirePermission(req, "staff.view");
   const editor = req => {
@@ -259,9 +259,29 @@ export function registerStaffRoutes(router, { auth, store, audit, events, access
   router.delete(`${BASE}/:id`, async ({ req, res, params }) => {
     const user = editor(req);
     const row = find(params.id);
-    store.run("DELETE FROM staff_members WHERE id = ?", row.id);
-    audit(user, "staff.deleted", row.id, {});
+    // 2.5.8 (S-258-34 = A): kart 30 gün Silinenler'de durur (lib/trash.mjs purgeStaff). Ad yalnız yüktedir; başlıkta yazmaz, aramada ve geçmişte çıkmaz.
+    store.tx(() => {
+      trash?.add({ kind: "staff", ref: row.id, title: "", payload: row, user });
+      store.run("DELETE FROM staff_members WHERE id = ?", row.id);
+      audit(user, "staff.deleted", row.id, {});
+    });
     changed(user);
     ok(res, { id: row.id, deleted: true });
   });
+
+  /** Silinenler'den geri yükleme (routes/trash.mjs; yetkiyi o denetler). */
+  function restoreDeleted(user, item, payload) {
+    if (!payload?.id || !payload.full_name) throw new HttpError(409, "Personel kartının bilgisi eksik; geri yüklenemez.", { code: "staff-restore" });
+    if (store.get("SELECT 1 AS found FROM staff_members WHERE id = ?", payload.id)) throw new HttpError(409, "Bu personel kartı zaten duruyor.", { code: "staff-restore" });
+    if (payload.tc_no && store.get("SELECT 1 AS found FROM staff_members WHERE tc_no = ?", payload.tc_no)) throw new HttpError(409, "Kart geri yüklenmedi: bu TC No ile yeni bir personel kartı açılmış. Eski kart gerekiyorsa önce yenisini silin.", { code: "staff-duplicate-tc" });
+    store.tx(() => {
+      const { batch, ...row } = payload;
+      store.run(`INSERT INTO staff_members (${Object.keys(row).join(", ")}) VALUES (${Object.keys(row).map(() => "?").join(", ")})`, ...Object.values(row));
+      trash.dropStaff(item.id);
+      audit(user, "staff.restored", payload.id, {});
+    });
+    changed(user);
+    return "Personel kartı geri geldi.";
+  }
+  return { restoreDeleted };
 }
