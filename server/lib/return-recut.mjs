@@ -31,6 +31,16 @@ export function createReturnRecut({ store, audit, plans, sources }) {
       return ids.includes(row.id) || ids.includes(planId);
     });
   }
+  // Taksidi Silinenler'de duran kart elle değiştirilmiş sayılır, yeniden paylaştırma yapılmaz; taksit geri gelince (plans.mjs restoreItem) buradan başlanır.
+  // trimmed: o değişiklik kartı bugünkü ölçüyle küçülttü, taksit artık geri yüklenmez. İz Silinenler'deki kaydın içindedir.
+  function noteSkipped(cards, since, trimmed) {
+    for (const row of store.all("SELECT id, payload_json AS json FROM trash WHERE restored_at IS NULL AND kind = 'plan-item'")) {
+      const payload = JSON.parse(row.json);
+      if (!cards.has(payload.row?.plan_id)) continue;
+      const first = payload.recutSince && payload.recutSince < since ? payload.recutSince : since;
+      store.run("UPDATE trash SET payload_json = ? WHERE id = ?", JSON.stringify({ ...payload, recutSince: first, trimmed: trimmed || payload.trimmed || false }), row.id);
+    }
+  }
   const lastTrace = () => store.get("SELECT COALESCE(MAX(rowid), 0) AS seq FROM audit_events").seq;
   const tracesAfter = rowid => store.all("SELECT rowid AS seq, type, entity_id AS id, payload_json AS json FROM audit_events WHERE rowid > ? AND type IN ('plan.grown', 'plan.trimmed', ?) ORDER BY rowid", rowid, CUTS);
   // Değişiklik Geçmişi ara adımları (kesimi geri al, yeniden kes) değil sonucu yazar: kart başına bir satır, iade başına son kesimi. own: kaydın kendisinin küçülttüğü kartların satırları — satır o
@@ -112,6 +122,7 @@ export function createReturnRecut({ store, audit, plans, sources }) {
     };
     if (!rows.length) return asBefore();
     const keep = new Error("değişiklik yok");
+    let byHand = false;
     try {
       return store.tx(() => {
         const start = lastTrace();
@@ -126,7 +137,9 @@ export function createReturnRecut({ store, audit, plans, sources }) {
         const cards = [...after.keys()].filter(id => after.get(id).items !== before.get(id).items || Math.abs(after.get(id).total - before.get(id).total) > 0.005);
         // Karttan alınmış para kartın yeni tutarına sığmıyorsa (sonradan büyütülen iade) paylaştırma bugünkü gibi kalır: kart, alınanın altına inmez.
         const overpaid = id => after.get(id).total < before.get(id).total - 0.005 && plans()?.signedLeftOf(id) < -0.005;
-        if ((!change && !cards.length) || cards.some(overpaid) || changedByHand(cards, fromFirst ? rows[0].at : since)) throw keep;
+        if ((!change && !cards.length) || cards.some(overpaid)) throw keep;
+        byHand = changedByHand(cards, fromFirst ? rows[0].at : since);
+        if (byHand) throw keep;
         traceResult(user, start, cards, before, after, note, since, own);
         respread();
         const net = new Map(grown.map(plan => [plan.id, plan.grow]));
@@ -135,7 +148,9 @@ export function createReturnRecut({ store, audit, plans, sources }) {
       });
     } catch (error) {
       if (error !== keep) throw error;
-      return asBefore();
+      const result = asBefore();
+      if (byHand) noteSkipped(before, since, [...cardsOf(accountId)].some(([id, card]) => card.total < (before.get(id)?.total ?? 0) - 0.005));
+      return result;
     }
   }
   /**
