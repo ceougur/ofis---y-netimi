@@ -4912,41 +4912,37 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   const repeatOf = invoiceId =>
     store.get(`${REPEAT_SQL} WHERE active = 1 AND (template_id = ?1 OR (last_invoice_id = ?1 AND NOT EXISTS (SELECT 1 FROM invoices t WHERE t.id = template_id))) ORDER BY template_id = ?1 DESC, created_at DESC LIMIT 1`, invoiceId) || null;
   const stopRepeats = invoiceId => store.run("UPDATE invoice_repeats SET active = 0, updated_at = ? WHERE active = 1 AND (template_id = ? OR id = ?)", now(), invoiceId, repeatOf(invoiceId)?.id || "");
-  /** Tekrarlanan fatura ve kalemleri: bu dosyadan ya da devredilmiş yılların arşivinden. Arşiv açılamıyorsa { unread: yıl }, fatura yoksa null. */
+  /** Tekrarlanan fatura ve kalemleri: bu dosyadan ya da devredilmiş yılların arşivinden (year). Arşiv açılamıyorsa { unread: yıl }, fatura yoksa null. */
   function repeatTemplate(id) {
     const row = store.get(`${INVOICE_SQL} WHERE i.id = ?`, id);
     if (row) return { ...row, lines: linesOf(id) };
     for (const entry of laterArchives()) {
       const found = readArchiveInvoice(entry, id, { invoiceSql: INVOICE_SQL, lineSql: LINE_SQL });
       if (found === null) return { unread: entry.year };
-      if (found) return { ...found.row, lines: found.lines };
+      if (found) return { ...found.row, lines: found.lines, year: entry.year };
     }
     return null;
   }
   const repeatUser = id => ({ id, display_name: "Tekrarlayan Fatura", role: "admin", permissions: [] });
   const isLive = id => Boolean(store.get("SELECT 1 AS found FROM invoices WHERE id = ?", id));
-  // 2.5.8 S-258-98 = A: 2.5.7 ile devredilmiş dosyada yenisi elle kurulmuş tekrarın eskisini durdurur; bir kez, taslaklardan önce (göç 73'ün işareti varken). Sonradan durdurulmuş yenisi de sayılır.
-  // Arşiv açılamıyorsa yılını döner: karar ve arşivdeki tekrarlar bekler.
+  // 2.5.8 S-258-98 = A: 2.5.7 ile devredilmiş dosyada yenisi elle kurulmuş tekrarın eskisini durdurur; bir kez, taslaklardan önce (göç 73'ün işareti varken). Sonradan durdurulmuş yenisi de sayılır;
+  // faturası iptal edilmiş tekrar sürdüğü sürece sayılır (taslak hazırlar). Arşiv açılamıyorsa yılını döner: karar ve arşivdeki tekrarlar bekler.
   function retireRenewed() {
     if (!parseJson(store.setting(REPEAT_NOTICE_KEY, ""), null)?.check) return "";
-    const last = devirYearsOfSetting(store.setting(DEVIR_YEARS_KEY, "")).reduce((best, row) => (!best || row.cutoff > best.cutoff ? row : best), null);
-    const since = String(last?.first || last?.at || "");
-    const olds = [];
-    const renewals = [];
-    for (const rep of store.all("SELECT id, template_id AS templateId, last_invoice_id AS lastInvoiceId, every_months AS everyMonths, active, created_by AS createdBy, created_at AS createdAt FROM invoice_repeats ORDER BY created_at, rowid")) {
-      const live = isLive(rep.templateId);
-      if (live ? rep.createdAt <= since : !rep.active) continue;
+    const momentOf = new Map(devirYearsOfSetting(store.setting(DEVIR_YEARS_KEY, "")).map(row => [row.year, row.first || row.at]));
+    const rows = [];
+    for (const rep of store.all("SELECT id, template_id AS templateId, last_invoice_id AS lastInvoiceId, every_months AS everyMonths, active, created_by AS createdBy, created_at AS createdAt, updated_at AS updatedAt FROM invoice_repeats ORDER BY created_at, rowid")) {
       const doc = repeatTemplate(rep.templateId);
       if (doc?.unread) return doc.unread;
-      if (doc?.status === "issued") (live ? renewals : olds).push({ ...rep, doc });
+      if (doc && (doc.status === "issued" || (rep.active && doc.status !== "draft"))) rows.push({ ...rep, doc, since: doc.year ? momentOf.get(doc.year) || "" : "" });
     }
-    const renewed = renewedRepeats(olds, renewals);
+    const renewed = renewedRepeats(rows);
     store.tx(() => {
-      for (const { old, by } of renewed) {
-        store.run("UPDATE invoice_repeats SET active = 0, updated_at = ? WHERE id = ?", now(), old.id);
-        audit(repeatUser(old.createdBy), "invoice.repeat.stop", old.templateId, { number: old.doc.number, accountName: by.doc.accountName, renewedBy: by.doc.number });
+      for (const { old, by } of renewed) for (const row of old) {
+        store.run("UPDATE invoice_repeats SET active = 0, updated_at = ? WHERE id = ?", now(), row.id);
+        audit(repeatUser(row.createdBy), "invoice.repeat.stop", row.templateId, { number: row.doc.number, accountName: by.doc.accountName, renewedBy: by.doc.number });
       }
-      if (renewed.length) store.setSetting(REPEAT_NOTICE_KEY, JSON.stringify({ at: now(), rows: renewed.map(({ old, by }) => ({ name: by.doc.accountName, lines: old.doc.lines.map(line => line.name), running: Boolean(by.active) })) }), null);
+      if (renewed.length) store.setSetting(REPEAT_NOTICE_KEY, JSON.stringify({ at: now(), rows: renewed.map(({ old, by, running }) => ({ name: by.doc.accountName, lines: old[old.length - 1].doc.lines.map(line => line.name), running })) }), null);
       else store.run("DELETE FROM settings WHERE key = ?", REPEAT_NOTICE_KEY);
     });
     return "";
