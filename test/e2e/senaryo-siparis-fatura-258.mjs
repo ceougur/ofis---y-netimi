@@ -497,6 +497,47 @@ try {
     await o.kapat();
   });
 
+  await adim("17. Borcunu bugün ödeyip aynı gün mal alan müşteri (S-258-124); alışla Mahsup Et yapılmış fatura Düzenle'de (S-258-132)", async () => {
+    const sayi = tutar => Number(tutar.replace("₺", "").replace(/\./g, "").replace(",", "."));
+    const tutarKutusu = `${F} [data-pay="cash"][data-i="0"][data-f="amount"]`;
+    const nakit = async soru => {
+      await page.waitForFunction(sel => !document.querySelector(sel)?.disabled, `${F} [data-act="pay-rest"]`, { timeout: 8000 });
+      await page.click(`${F} [data-act="pay-rest"]`);
+      await yazi(`${F} [data-pay-choose]`, soru, "soru");
+      await page.click(`${F} [data-act="pay-rest-method"][data-method="cash"]`);
+      await page.waitForFunction(sel => document.querySelector(sel)?.value, tutarKutusu, { timeout: 8000 });
+      return sayi(await page.inputValue(tutarKutusu));
+    };
+    const a = await o.cari("Bugün Ödeyen", "customer");
+    await o.hareket(a, { kind: "debt", amount: 3000, date: "2026-10-25", dueDate: "2026-11-25" });
+    await o.hareket(a, { kind: "in", amount: 3000, date: "2026-11-05", method: "cash" });
+    await o.kapat();
+    await page.evaluate(account => void window.HOF.invoices.open({ account, scenario: "service_sale" }), await must("cari", api.get(`${W}/accounts/${a}`)));
+    await page.waitForSelector(`${F} [data-l="0"][data-f="name"]`);
+    await kutu(`${F} [data-l="0"][data-f="name"]`, "Montaj");
+    await kutu(satir(0, "unitPrice"), "1000");
+    await page.waitForFunction(sel => !document.querySelector(sel)?.disabled, `${F} [data-act="pay-rest"]`, { timeout: 8000 });
+    const toplam = sayi(await o.metin(`${F} [data-rest-amount]`));
+    esit(await nakit("hangi yolla tahsil edilsin?"), toplam, `borcunu kapatan para avans sayılmaz (toplam ${toplam})`);
+    ok(!(await page.$(`${F} [data-advance]`)), "avans yazısı yok");
+    await shot("17-bugun-odeyen");
+    await kaydet();
+    await kartaDus();
+    esit(await o.bakiye(a), 0, "borcu 0");
+
+    const b = await o.cari("Alıp Satan", "customer");
+    const belge = (kind, qty) => must(kind, api.post(`${W}/invoices`, { kind, profile: "KAGIT", ...(kind === "purchase" ? { number: "ALS-132" } : {}), accountId: b, issueDate: "2026-11-05", status: "issued", lines: [{ name: "Mobilya", qty, unit: "Adet", unitPrice: 1000, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2026-12-04" }, force: true }));
+    const satis = await belge("sale", 30);
+    const alis = await belge("purchase", 4);
+    await must("Mahsup Et", api.post(`${W}/invoices/${satis.id}/offsets`, { counterType: "invoice", counterId: alis.id, amount: 4000, date: "2026-11-05" }));
+    await faturaKarti(satis.id);
+    await page.click(`${F} [data-act="modify"]`);
+    await page.waitForSelector(satir(0, "unitPrice"));
+    esit(await nakit("hangi yolla tahsil edilsin?"), 26000, "Düzenle'de mahsup edilen 4.000 yeniden istenmez");
+    await shot("17-mahsuplu-duzenle");
+    await o.kapat();
+  });
+
   const denge = await must("Mutabakat Testi", api.get(`${W}/ledger/integrity`));
   esit(denge.ok, true, "Mutabakat Testi");
   esit(o.hatalar, [], "sayfa hatası yok");
