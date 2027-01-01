@@ -51,7 +51,9 @@ const H = {
   "A41 karttan alınan para, başka faturanın iptali": { adim: [...a41(karttan("20.11", 0, 350)), iptal("10.12", 1)], bekle: [50, 250, [1200, 350, 0, 0, 0, 850, [0, 50, 200, 200, 200, 200]]] },
   "2.5 iade 300": { adim: ikiKart([iade("11.11", 0, 300)]), bekle: [0, 0] },
   "2.5 iade 200 + 100": { adim: ikiKart([iade("11.11", 0, 200), iade("12.11", 0, 100)]), bekle: [0, 0] },
-  "2.5 iade 300, kalan 200 karttan": { adim: ikiKart([iade("11.11", 0, 300), karttan("20.11", 1, 200)]), bekle: [0, 0] },
+  // S-258-100 = A (2.5.8): iade iki karttan vadesi önce gelen taksite düşer (3 Mart 125, 10 Mart 125, 3 Nisan 50) → kartlarda 75 + 125 kalır; 430'luk iade birinci kartı bitirir, ikincide 70 kalır.
+  "2.5 iade 300, kalan 200 karttan": { adim: ikiKart([iade("11.11", 0, 300), karttan("20.11", 0, 75), karttan("20.11", 1, 125)]), bekle: [0, 0, [75, 75, 0, 0, 0, 0], [125, 125, 0, 0, 0, 0]] },
+  "2.5 iade 430, kalan 70 karttan": { adim: ikiKart([iade("11.11", 0, 430), karttan("20.11", 1, 70)]), bekle: [0, 0, [0, 0, 0, 0, 0, 0], [70, 70, 0, 0, 0, 0]] },
   "1.7 iade 100": { adim: ikiBorc([iade("15.09", 0, 100)]), bekle: [1000, 1000, [500, 0, 0, 0, 0, 500, [200, 300]], [500, 0, 0, 0, 0, 500, [250, 250]]] },
   "1.7 Alacak Yaz 100, iade 100": { adim: ikiBorc([alacakYaz("13.09", 100), iade("15.09", 0, 100)]), bekle: [900, 900, [500, 0, 0, 100, 0, 400, [100, 300]], [500, 0, 0, 0, 0, 500, [250, 250]]] },
   "1.7 iade 100, sonra iade düzenlenip 200": { adim: ikiBorc([iade("15.09", 0, 100), iadeDuzenle("16.09", 0, 0, "15.09", 200)]), bekle: [900, 900, [400, 0, 0, 0, 0, 400, [100, 300]], [500, 0, 0, 0, 0, 500, [250, 250]]] },

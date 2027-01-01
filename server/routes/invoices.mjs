@@ -3547,12 +3547,17 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // S-258-76 = A: borç sırası iadeyi bu işin kartlarına yazdıysa kartların payı oraya yazılandır (iş önceden alınmış parayla ödenmişse kapama defterinin payı eksik ya da boştur); kartın iadeden önceki
     // Kalan'ını aşan kısım, kilit yokken de kartı küçültmez. Tek ölçü okunur: iki ölçü iadeyi farklı karta yazar, büyükleri toplanınca iadeyi aşar (S-258-100 = A).
     const seen = {};
-    if (keptReturn && !due) for (const [planId, rows] of obligationsOf(pre.row.accountId, () => ledgerFor(pre.row.accountId))?.installments || []) {
+    const queue = keptReturn ? obligationsOf(pre.row.accountId, () => ledgerFor(pre.row.accountId)) : null;
+    if (!due) for (const [planId, rows] of queue?.installments || []) {
       const own = roundMoney([...rows.values()].reduce((sum, row) => sum + (Number(row.ownNote?.[returnId]) || 0), 0));
       const share = own > 0.005 && before ? Math.min(own, plans().leftBefore(before, planId)) : own;
       if (share > 0.005 && plans().isCover(planId, pre.row.accountId)) seen[planId] = share;
     }
     if (Object.keys(seen).length) for (const planId of new Set([...Object.keys(keptCovers), ...Object.keys(seen)])) keptCovers[planId] = seen[planId] || 0;
+    // İşin öbür kartları da nota girer (payları 0): kilit dururken onlar da kırpılmaz (KS41-2 = B). Yoksa Mahsup Et erken vadeli kartı bitirmişse öbür kart borçtan büyük sanılıp küçülür.
+    for (const { coverage } of Object.keys(keptCovers).length ? [queue, (pre.past ? plans().coverBefore(user, pre.row.accountId, returnId) : before)?.view].filter(Boolean) : []) {
+      for (const [planId, cover] of coverage) if (cover.sole?.key === `inv:${pre.row.id}` && plans().isCover(planId, pre.row.accountId)) keptCovers[planId] ??= 0;
+    }
     const keptIds = Object.keys(keptCovers);
     // 2.5.3 P1d — KS42-4 = A ("kart iade KAYDINA göre küçülür"): kaydın taksit dağılımı iadenin YAZILDIĞI ANDA — kilit yokken o anda kesilecek taksitler (plans.cutTargets: kartın kendi
     // tahsilatlarına göre vadesi en önce gelen açık taksitten — shrinkPlan'ın sırası; artan sondan). Kilit kalkınca kart bu taksitlerden küçülür (relockCovers → plans.shrinkTail list).

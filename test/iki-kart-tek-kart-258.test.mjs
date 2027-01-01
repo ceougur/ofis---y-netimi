@@ -26,10 +26,12 @@ const kartOdemesiSil = (gun, sira) => elle(gun, async (p, o) => {
   o.silinen = entries.find(entry => entry.kind === "in" && !entry.opening).id;
   await p.ok("kart ödemesi silinir", p.api.del(p.w(`plans/${o.k[sira]}/entries/${o.silinen}?cashForce=1`)));
 });
+const GELDI = "geri geldi";
 const geriYukle = gun => elle(gun, async (p, o) => {
   const cop = url => p.w("x").replace("/api/workspace/x", `/api/admin/trash${url}`);
   const satir = (await p.ok("Silinenler", p.api.get(cop("")))).find(row => row.ref === o.silinen || row.id.endsWith(`:${o.silinen}`));
-  await p.ok("geri yükle", p.api.post(cop("/restore"), { id: satir.id, cashForce: true }));
+  const { status, data, error } = await p.api.post(cop("/restore"), { id: satir.id, cashForce: true });
+  o.geri = status === 200 ? GELDI : `${status} ${data?.error || error}`;
 });
 const iadeDuzelt = (gun, tutar) => elle(gun, (p, o) => p.ok("iade düzenlenir", p.api.post(p.w(`invoices/${o.i[0]}/edit`), { kind: "sale_return", accountId: o.C, originalId: o.f[1].arsiv || o.f[1].id, issueDate: g("10.01"), lines: [{ originLineId: o.f[1].line, name: "Hizmet", qty: String(tutar / 10), unit: "Adet", unitPrice: "10", vatRate: "0" }], payment: {} })));
 const iadeIptal = (gun, sira) => elle(gun, (p, o) => p.iptal(o.i[sira]));
@@ -54,8 +56,8 @@ const H = {
   "tek iş, 200 alınmış, 500 iade (müşteri 100 alacaklı)": { adim: () => [...tekIs, tahsilat("15.09", 200), iade("10.01", 0, 500)], gec: [0, 0, 0, 0], kalan: {}, bakiye: -100 },
   "ikinci işten 400 iade, yanlış ödeme ertesi gün silinir": { adim: () => [...birinci, ...ikinci, yanlisOdeme("06.01", 300), iade("10.01", 1, 400), odemeSil("11.01")], gec: [0, 0, 300, 700], kalan: { "10.02": 300, "10.04": 300, "07.03": 100 }, odenen: 0 },
   "ikinci işten 400 iade, yanlış ödeme kilit kalktıktan sonra silinir": { adim: () => [...birinci, ...ikinci, yanlisOdeme("06.01", 300), iade("10.01", 1, 400), odemeSil("22.01")], gec: [0, 0, 300, 700], kalan: { "10.02": 300, "10.04": 300, "07.03": 100 }, odenen: 0 },
-  "karttan 100 alınır, 400 iade, ödeme silinir, geri yüklenir": { adim: () => [...birinci, ...ikinci, karttan("06.01", 1, 100), iade("10.01", 1, 400), kartOdemesiSil("11.01", 1), geriYukle("12.01")], gec: [0, 0, 300, 600], kalan: { "10.02": 300, "10.04": 300 }, odenen: 100 },
-  "aynısı eylülde": { adim: () => [...birinci, ...ikinci, karttan("12.09", 1, 100), iade("20.09", 1, 400), kartOdemesiSil("21.09", 1), geriYukle("22.09")], gec: [0, 0, 300, 600], kalan: { "10.02": 300, "10.04": 300 }, odenen: 100 },
+  "karttan 100 alınır, 400 iade, ödeme silinir, geri yüklenir": { geri: GELDI, adim: () => [...birinci, ...ikinci, karttan("06.01", 1, 100), iade("10.01", 1, 400), kartOdemesiSil("11.01", 1), geriYukle("12.01")], gec: [0, 0, 300, 600], kalan: { "10.02": 300, "10.04": 300 }, odenen: 100 },
+  "aynısı eylülde": { geri: GELDI, adim: () => [...birinci, ...ikinci, karttan("12.09", 1, 100), iade("20.09", 1, 400), kartOdemesiSil("21.09", 1), geriYukle("22.09")], gec: [0, 0, 300, 600], kalan: { "10.02": 300, "10.04": 300 }, odenen: 100 },
   "birinci işin bir kısmı bölünmemiş, ikinci işten 150 iade": { adim: () => [...bolunmemis, iade("10.01", 1, 150)], gec: [50, 100, 300, 600], kalan: { "10.02": 200, "10.04": 200, "25.01": 50, "07.03": 100 }, acik: 50, odenen: 150 },
   "birinci işin bir kısmı bölünmemiş, ikinci işin tamamı iade": { adim: () => [...bolunmemis, iade("10.01", 1, 300)], gec: [50, 50, 250, 450], kalan: { "10.02": 200, "10.04": 200 }, acik: 50, odenen: 150 },
   "ikinci işten 300 iade, sonra stoktan 100": { adim: () => [...birinci, ...ikinciTers, iade("10.01", 1, 300), stoktanIade("12.01", 100)], gec: [0, 0, 300, 700], kalan: { "10.02": 300, "10.04": 300, "07.03": 100 }, odenen: 0 },
@@ -76,20 +78,20 @@ const KIPLER = {
 describe("2.5.8 — bir işin iki taksit kartı tek kart gibi çalışır", { timeout: 600_000 }, () => {
   const r = {};
   before(async () => {
-    const sonra = async ({ p, O }) => Object.fromEntries(await Promise.all(Object.entries(O).map(async ([ad, o]) => [ad, await Promise.all(o.k.map(async id => {
+    const sonra = async ({ p, O }) => Object.fromEntries(await Promise.all(Object.entries(O).map(async ([ad, o]) => [ad, { geri: o.geri || "", kartlar: await Promise.all(o.k.map(async id => {
       const { totals: t, items } = await p.ok("kart", p.api.get(p.w(`plans/${id}`)));
       return { tutar: Number(t.total), alinan: Number(t.paid), iade: Number(t.returned || 0), kalan: Number(t.remaining), taksitler: items.map(item => [item.dueDate, Number(item.amount), Number(item.remaining)]) };
-    }))])));
+    })) }])));
     await Promise.all(Object.entries(KIPLER).map(async ([kip, ayar]) => { r[kip] = await kos({ ...ayar, okumalar: OKUMALAR, raporlu: false, sonra }); }));
   });
-  for (const [ad, { gec, kalan, acik = 0, odenen = null, bakiye = null }] of Object.entries(H)) for (const sekil of Object.keys(SEKIL)) {
+  for (const [ad, { gec, kalan, acik = 0, odenen = null, bakiye = null, geri = "" }] of Object.entries(H)) for (const sekil of Object.keys(SEKIL)) {
     const no = `${ad} · ${sekil}`;
     const toplam = Object.values(kalan).reduce((sum, tutar) => sum + tutar, 0) + acik;
     for (const kip of Object.keys(KIPLER)) it(`${no} — ${kip}`, () => {
-      const kartlari = r[kip].ek[no];
+      const { kartlar: kartlari, geri: yanit } = r[kip].ek[no];
       assert.deepEqual(
-        { gec: OKUMALAR.map(gun => r[kip][gun][no].gecikmis / 100), bakiye: r[kip][MAYIS][no].bakiye / 100, kalan: kartlari.reduce((sum, k) => sum + k.kalan, 0), taksitler: Object.fromEntries(kartlari.flatMap(k => k.taksitler).filter(([, , n]) => n).map(([vade, , n]) => [`${vade.slice(8)}.${vade.slice(5, 7)}`, n]).sort()) },
-        { gec, bakiye: bakiye ?? toplam, kalan: toplam, taksitler: Object.fromEntries(Object.entries(kalan).sort()) },
+        { geri: yanit, gec: OKUMALAR.map(gun => r[kip][gun][no].gecikmis / 100), bakiye: r[kip][MAYIS][no].bakiye / 100, kalan: kartlari.reduce((sum, k) => sum + k.kalan, 0), taksitler: Object.fromEntries(kartlari.flatMap(k => k.taksitler).filter(([, , n]) => n).map(([vade, , n]) => [`${vade.slice(8)}.${vade.slice(5, 7)}`, n]).sort()) },
+        { geri, gec, bakiye: bakiye ?? toplam, kalan: toplam, taksitler: Object.fromEntries(Object.entries(kalan).sort()) },
       );
       if (odenen !== null) assert.equal(kartlari.reduce((sum, k) => sum + k.alinan, 0), odenen, "kartların Ödenen toplamı");
     });
