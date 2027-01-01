@@ -603,12 +603,11 @@ function implicitRefunds(input) {
   const isNote = item => Boolean(noteKeyOf(item)) && !item.due;
   const openNotes = first.items.filter(item => isNote(item) && item.left > 0);
   // Bir tarafın iadelerinin geri ödeme dışında kapattığı − iadeye gidemeyen paranın (bağlı, karttan) boşta kalanı: bağsız paranın iade yüzünden boşta kalan kısmı en çok budur. Borcu başka parayla
-  // kapanmış Mevcut Borç kartının yalnız tahsilatını taşıyan taksiti de boşta kalmış paradır (taksit tutarı kartın tükettiği borcu aşar).
+  // kapanmış Mevcut Borç kartının taksitleri (tüketilen borcu aşar) yalnız o kartın tahsilatını taşır; böyle caride kural 2.5.7'deki gibi kalır: kartta olmayan borç Kalan'da görünmesin.
   const ownReturned = (state, side) => {
+    const sumOf = (rows, field) => (rows || []).reduce((total, row) => total + row[field], 0);
+    for (const card of state.cards.values()) if (card.kind === "cover" && sumOf(card.installments, "amount") > sumOf(card.consumedFrom, "take")) return 0;
     let sum = 0;
-    for (const card of side === "r" ? state.cards.values() : []) {
-      if (card.kind === "cover") sum -= Math.max(0, card.installments.reduce((total, inst) => total + inst.amount, 0) - (card.consumedFrom || []).reduce((total, { take }) => total + take, 0));
-    }
     for (const item of state.items) {
       if (item.side !== side) continue;
       if (isNote(item)) for (const c of item.closures) sum += c.reverse && c.payer?.due && c.payer.kind !== "pseudo" ? c.amount : 0;

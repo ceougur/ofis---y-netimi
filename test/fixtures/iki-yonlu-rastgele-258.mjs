@@ -72,12 +72,28 @@ export function model(hepsi) {
     }
   }
   const acik = new Map();
-  for (const yon of ["r", "p"]) {
-    const son = taraf(kayitlar, yon, { geri, giden });
-    for (const b of son.borclar) acik.set(b.borc, (acik.get(b.borc) || 0) + b.kalan);
-    for (const p of son.paralar) if (p.k.tur === "iade") acik.set(p.k, p.kalan);
-  }
+  for (const x of faturaDurumu(kayitlar, { geri, giden })) if (x.borc || x.k?.tur === "iade") acik.set(x.borc || x.k, (acik.get(x.borc || x.k) || 0) + x.kalan);
   return { acik, net: tekSira(kayitlar, { geri, giden }) };
+}
+
+/** Belgelerin kalanı: her taraf kendi parası ve iadesiyle; boşta kalan bağsız para karşı tarafın boşta kalan bağsız parasıyla aynı sıraya girer (S98 = A: avans da kalemdir, vadesi ödeme günüdür). */
+function faturaDurumu(kayitlar, { geri, giden }) {
+  const hepsi = ["r", "p"].flatMap(yon => {
+    const t = taraf(kayitlar, yon, { geri, giden, yalnizBagli: true });
+    return [...t.borclar, ...t.paralar.map(p => ({ ...p, vade: p.gun }))].map(x => ({ ...x, yon }));
+  }).sort(sirala);
+  const gelen = [];
+  const cariden = x => x.k && x.k.tur !== "iade" && !x.k.karttan; // karttan alınan paranın artanı avans sayılmaz, kartın borcunda kalır
+  const kapanir = (x, y) => (x.yon === y.yon ? Boolean(x.borc) !== Boolean(y.borc) : cariden(x) && cariden(y));
+  for (const x of hepsi) {
+    for (const y of gelen.filter(o => o.kalan > 0 && kapanir(x, o)).sort(vadeSirasi)) {
+      const pay = Math.min(x.kalan, y.kalan);
+      x.kalan -= pay;
+      y.kalan -= pay;
+    }
+    gelen.push(x);
+  }
+  return hepsi;
 }
 
 /** Takvim, kart ve Gecikmiş Borç: iki tarafın kalemleri tek sırada — borç, alış ve boşta kalan para; en eski vade önce. Borç borçla netleşmişse sonradan gelen para netleşmeyi geri alır, kendi tarafını kapatır. */
@@ -116,6 +132,7 @@ function tekSira(kayitlar, { geri, giden }) {
 }
 
 // ---- İşlemler: her biri programın isteği + modelin kaydı ----
+const GUN = n => tarih(n)[0];
 const tarih = n => {
   const d = new Date(Date.UTC(2026, 8, 1) + n * 86_400_000).toISOString().slice(0, 10);
   return [d, `${d.slice(8)}.${d.slice(5, 7)}`];
@@ -162,7 +179,7 @@ const ISLEM = {
     const k = d.sec(d.kayitlar().filter(b => b.kart || b.ikiKart?.length), x);
     if (!k) return;
     const r = await d.dene("karttan", d.p.api.post(d.p.w(`plans/${k.kart || k.ikiKart[x.sira % k.ikiKart.length]}/entries`), { kind: "in", amount: String(x.tutar), method: "cash", date: d.gun, similarOk: true, cashForce: true }));
-    if (r) d.yaz({ yon: "r", tur: "bagli", tutar: x.tutar, hedef: k });
+    if (r) d.yaz({ yon: "r", tur: "bagli", tutar: x.tutar, hedef: k, karttan: true });
   },
   borcSil: async (x, d) => {
     const k = d.sec(d.kayitlar().filter(b => b.entry && b.tur === "borc" && !b.eskiYil), x);
@@ -198,12 +215,12 @@ function surucu(p, o, x, gun) {
       o.yanit.push(`${ad} ${r.status === 200 ? "oldu" : `${r.status} ${r.code || r.data?.code || r.error || r.data?.error || ""}`}`);
       return r.status === 200 ? r.data : null;
     },
-    belge: async (yon, kind, { tutar }, payment = { rest: "open" }) => {
+    belge: async (yon, kind, { tutar, vadeGun }, payment = { rest: "open", ...(vadeGun ? { dueDate: GUN(vadeGun) } : {}) }) => {
       const r = await d.dene(kind, p.api.post(p.w("invoices"), { kind, accountId: o.C, issueDate: gun, ...(kind === "purchase" ? { number: `AL-${o.ad.slice(5)}-${o.defter.length}` } : {}), lines: [{ name: "Hizmet", qty: tutar / 10, unitPrice: 10, discountRate: 0, vatRate: 0 }], payment: { ...bos, ...payment }, force: true, cashForce: true }));
       if (!r) return null;
       const f = await p.ok("fatura", p.api.get(p.w(`invoices/${r.id}`)));
       if (f.planId) o.kartlar.push(f.planId);
-      return d.yaz({ yon, tur: "borc", tutar, fatura: r.id, satir: f.lines[0].id, belgeNo: f.number, kart: f.planId || "" });
+      return d.yaz({ yon, tur: "borc", tutar, fatura: r.id, satir: f.lines[0].id, ...(vadeGun ? { vade: GUN(vadeGun) } : {}), belgeNo: f.number, kart: f.planId || "" });
     },
     iade: async (yon, { tutar, sira }) => {
       const k = d.sec(d.kayitlar().filter(b => b.yon === yon && b.fatura && !b.iadeBelgesi), { sira });
@@ -269,12 +286,12 @@ const KARISIM = {
   hepsi: ["satisIade", "satisIade", "alisIade", "alisIade", "tahsilat", "odeme", "faturayaTahsilat", "faturayaTahsilat", "faturayaOdeme", "faturayaOdeme", "alinanCek", "verilenCek", "karttan", "stoktanSatisIade", "stoktanAlisIade", "satis", "alis", "borcYaz", "alacakYaz", "borcSil", "paraSil", "geriYukle", "iadeIptal"],
 };
 /** Bir tohumun dizileri — yalnız tohumdan çıkar (programa bakmaz). */
-export function diziler(tohum, adet, { karisim = "bagsiz", boy = 8, yeniYil = 3 } = {}) {
+export function diziler(tohum, adet, { karisim = "bagsiz", boy = 8, yeniYil = 3, vadeli = false } = {}) {
   const R = rng(tohum * 7919 + 13);
   return Array.from({ length: adet }, () => {
     const adim = [];
     let gunNo = 1;
-    const ekle = ad => adim.push({ ad, gunNo, tutar: R.int(1, 12) * 50, sira: R.int(0, 97) });
+    const ekle = ad => adim.push({ ad, gunNo, tutar: R.int(1, 12) * 50, sira: R.int(0, 97), ...(vadeli && (ad === "satis" || ad === "alis") ? { vadeGun: gunNo + R.int(0, 80) } : {}) });
     const ilk = karisim === "bagsiz" ? "satis" : R.pick(["satis", "taksitliSatis", "ikiKartliSatis"]);
     for (const ad of [ilk, "alis"]) { ekle(ad); adim.at(-1).tutar = R.int(8, 24) * 50; gunNo += R.int(1, 3); }
     for (let i = 0; i < boy; i++) { ekle(R.pick(KARISIM[karisim])); gunNo += R.int(1, Math.max(1, Math.floor((KESIM - 12) / boy))); }
