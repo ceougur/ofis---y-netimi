@@ -1,5 +1,6 @@
 // 2.5.8 (S-258-77 = A) — yanlış girilen ödeme (tahsilat, Alacak Yaz, karttan tahsilat, çek), mahsup, borç ya da fatura geri alınınca ondan SONRA yazılmış mal iadeleri taksitlere yeniden paylaştırılır: geri
 // alınan kayıt hiç yazılmamış gibi olur (silinen iadeyle aynı kural, S-258-68 = A). Beklenen sayılar ELLE; her hücre ayrıca o kaydın hiç yazılmadığı ikiziyle karşılaştırılır (devirli ve devirsiz).
+// Karttaki borcun kendisi silinince, azalınca ya da taşınınca da iade önce geri alınır, kart borcun payı kadar küçülür, iade yeniden kesilir: önce iade sonra silme = önce silme sonra iade.
 // DERS 59: önceki kod ilk hücrede taksitleri 230 · 130 · 250, 10 Kasım Gecikmiş'i 230 yazar; iadeyi BUGÜNKÜ deftere göre kesen kod "arada 60 alınır" hücresinde 70 yerine 130 / 170, çeki geri yüklenirken
 // satırı o ana yazan kod "silinen çek geri yüklenir" hücresinde 1 Aralık yerine 3 Kasım taksitini keser.
 import assert from "node:assert/strict";
@@ -44,6 +45,13 @@ const mahsupKaldir = gun => geriAlinan(elle(gun, async (p, o) => {
   await p.ok("mahsubu kaldır", p.api.del(p.w(`invoices/${o.f[0].id}/offsets/${offsets[0].id}`)));
 }));
 const iptal = gun => geriAlinan(elle(gun, (p, o) => p.iptal(o.f.at(-1).id)));
+// Karttaki iki borçtan (ya da faturadan) ilki.
+const ilkBorc = (p, o) => p.w(`accounts/${o.C}/entries/${o.t[0]}`);
+const ilkiniSil = gun => elle(gun, (p, o) => p.ok("borç sil", p.api.del(ilkBorc(p, o))));
+const ilkiniDuzelt = (gun, tutar) => elle(gun, (p, o) => p.ok("borç düzelt", p.api.put(ilkBorc(p, o), { amount: String(tutar), similarOk: true })));
+const ilkiniTasi = gun => elle(gun, async (p, o) => p.ok("borcu başka müşteriye taşı", p.api.put(ilkBorc(p, o), { amount: "300", accountId: await p.cari(`Başkası ${o.ad}`), similarOk: true })));
+const ilkFaturayiIptal = gun => elle(gun, (p, o) => p.iptal(o.f[0].id));
+const ilkFaturayiDuzelt = (gun, tutar) => elle(gun, (p, o) => p.ok("fatura düzelt", p.api.post(p.w(`invoices/${o.f[0].id}/edit`), { kind: "sale", accountId: o.C, issueDate: g("01.09"), lines: [{ name: "Hizmet", qty: tutar / 10, unitPrice: 10, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true })));
 const cop = (p, url = "") => p.w("x").replace("/api/workspace/x", `/api/admin/trash${url}`);
 const geriYukle = (gun, kim) => geriAlinan(elle(gun, async (p, o) => {
   const { id } = (await p.ok("Silinenler", p.api.get(cop(p)))).find(row => row.ref === kim(o) || row.id.endsWith(`:${kim(o)}`));
@@ -59,6 +67,12 @@ const IADE = stoktan("09.09", 100);
 const HIC = [[130, 360, 610], 610, [610, 610, [130, 230, 250]]];
 const DURUYOR = [[0, 130, 380], 380, [610, 380, [0, 130, 250]]];
 const OTUZ = [[100, 330, 580], 580, [610, 580, [100, 230, 250]]];
+// İki borcu (300 + 600) birden taşıyan kart.
+const BOL = [["03.11", 300], ["01.12", 300], ["07.01", 300]];
+const IKI = [borc("01.09", 300), borc("02.09", 600), kart("03.09", 900, BOL)];
+const IKIF = [parcaliFatura("01.09", 300), parcaliFatura("02.09", 600), kart("03.09", 900, BOL)];
+// Birinci borç 120 kalır, 100'lük faturasız iade karttan 20 + 80 düşer (S162 / S166 = B; 2.5.7'nin sırayla yapılan işlemdeki sonucu).
+const YUZYIRMI = [[100, 320, 620], 620, [620, 620, [100, 220, 300]]];
 
 // bekle: [[10.11, 10.12, 20.01 Gecikmiş], bakiye], sonra her kart [Toplam, Kalan, taksitlerin kalanı]. ikiz: geri alınan kaydın hiç yazılmadığı dizi (verilmezse işaretli adımlar çıkarılır).
 const H = {
@@ -95,6 +109,15 @@ const H = {
   "silinen karttan tahsilat geri yüklenir": { adim: [...IS, karttan("05.09", 230), IADE, karttanSil("12.09"), geriYukle("13.09", o => o.t[1])], bekle: DURUYOR },
   "silinen çek geri yüklenir": { adim: [...IS, cek("05.09", 230, "05.10"), IADE, cekSil("12.09"), geriYukle("13.09", o => o.c[0])], bekle: DURUYOR },
   "silinen borç geri yüklenir": { adim: [...IS, borc("03.09", 300), IADE, sil("12.09"), geriYukle("13.09", o => o.t[1])], bekle: [[430, 660, 910], 910, [710, 710, [230, 230, 250]]] },
+  // Karttaki borcun kendisi geri alınır: kart önce borcun payı kadar küçülür (iade hiç yazılmamış gibi), iade sonra kesilir. Önce iade sonra silme = önce silme sonra iade.
+  "karttaki iki borçtan biri silinir": { adim: [...IKI, IADE, ilkiniSil("12.09")], ikiz: [...IKI, ilkiniSil("09.09"), IADE], bekle: [[0, 200, 500], 500, [500, 500, [200, 300]]] },
+  "karttaki borç 300 → 120": { adim: [...IKI, IADE, ilkiniDuzelt("12.09", 120)], ikiz: [...IKI, ilkiniDuzelt("09.09", 120), IADE], bekle: YUZYIRMI },
+  "karttaki borç başka müşteriye taşınır": { adim: [...IKI, IADE, ilkiniTasi("12.09")], ikiz: [...IKI, ilkiniTasi("09.09"), IADE], bekle: [[0, 200, 500], 500, [500, 500, [200, 300]]] },
+  // İçine aldığı fatura iptal edilen kart kapanır, kalan borç faturanın kendi vadesindedir (S206 / S210 = A).
+  "karttaki iki faturadan biri iptal edilir": { adim: [...IKIF, iade("09.09", 1, 100), ilkFaturayiIptal("12.09")], ikiz: [...IKIF, ilkFaturayiIptal("09.09"), iade("09.09", 1, 100)], bekle: [[500, 500, 500], 500, [0, 0, []]] },
+  "karttaki fatura 300 → 120": { adim: [...IKIF, IADE, ilkFaturayiDuzelt("12.09", 120)], ikiz: [...IKIF, ilkFaturayiDuzelt("09.09", 120), IADE], bekle: YUZYIRMI },
+  "karttaki borç silinir, iki iadenin arasında 60 alınmış": { adim: [...IKI, IADE, tahsilat("10.09", 60), stoktan("11.09", 40), ilkiniSil("12.09")], ikiz: [...IKI, ilkiniSil("09.09"), IADE, tahsilat("10.09", 60), stoktan("11.09", 40)], bekle: [[0, 100, 400], 400, [460, 400, [100, 300]]] },
+  "karttaki borç silinip geri yüklenir": { adim: [...IKI, IADE, geriAlinan(ilkiniSil("12.09")), geriYukle("13.09", o => o.t[0])], bekle: [[200, 500, 800], 800, [800, 800, [200, 300, 300]]] },
   // Kullanıcının elle yeniden böldüğü karta (610 = 2 × 305) dokunulmaz.
   "kart arada yeniden dağıtılır": { adim: [...IS, YANLIS, IADE, dagit("10.09", 0, 2, "01.12"), sil("12.09")], ikizsiz: true, bekle: [[0, 305, 610], 610, [610, 610, [305, 305]]] },
   // Ödeme de iade de yeni yılda yazılmış; kart geçen yıldan.
