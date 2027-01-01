@@ -860,13 +860,16 @@ const trimless = prepaid => {
 // yalnız freeClosures okunuyordu: alış faturasının kilitli dönemdeki bağsız kapanışı 0 ölçülüyor, kilitten sonraki bağlı Ödeme kilitli kapanışı kaydırıyordu (fatura durumu doğruydu).
 // Ters kayıtta yalnız ÖDEME kapanışı sayılır: iki yükümlülük kaleminin NET görünümdeki netleşmesi (karar (5) — alış faturası satış borcuna) ödeme değildir; Mahsup Et onu geçersiz kılar
 // (karar (5) "karşı yönlü iki fatura birbirini yalnız Mahsup Et ile kapatır"; S-T2-1 = B — devir-d3-mahsup-borc B4: kilitli dönemde satışla netleşmiş alışa K sonrası Mahsup Et).
-const freeClosedBy = (target, lock) => (target ? target.closures.filter(c => (c.mode === "auto" || c.mode === "locked") && c.date <= lock && (!c.reverse || !c.payer?.due)).reduce((sum, c) => sum + c.amount, 0) : 0);
+const freeClosedBy = (target, lock) => (target ? target.closures.filter(c => (c.mode === "auto" || c.mode === "locked") && c.date <= lock && (!c.reverse || !c.payer?.due)).reduce((sum, c) => sum + c.amount, 0) + undoneBy(target, row => row.date <= lock && row.by.born > lock) : 0);
+// S-258-122: iadenin artanı kendi tarafının borcunu kapatırken o borcun karşı tarafla (alış, Alacak Yaz) netleşmesini çözer (payOwn). Ölçüm geçişinde iadenin tamamı artan gibi gelir; iadeden ÖNCE
+// netleşmiş tutar bu yüzden ayrıca sayılır.
+const undoneBy = (target, counts) => (target.undone || []).reduce((sum, row) => (row.by.kind === "note" && counts(row) ? sum + row.amount : sum), 0);
 // 2.5.2 KİLİT TUR 4b-2 — S-KS35-6 = A: Mahsup Et'in kilitli tarafının kilit anındaki kapanışı NET görünümde netleşmeyi de sayar (kararın örneği: alış satışla netleşmişti — "bağsız S1'in
 // 150'sini kapatır"). Yalnız Mahsup Et'in tek taraflı kilit sınırında (lockLinks `netting`); öbür bağlarda ölçü AYNEN (yukarıdaki).
 const lockClosedBy = (target, link) => (link.netting ? (target ? target.closures.filter(c => (c.mode === "auto" || c.mode === "locked") && c.date <= link.lock).reduce((sum, c) => sum + c.amount, 0) : 0) : freeClosedBy(target, link.lock) + paidBefore(target, link));
 // S-258-114 = A: kilitten sonra, ama iade yazılmadan ÖNCE kaydedilmiş bağsız kapanış (para, Alacak Yaz, stoktan iade, başka iadenin artanı) taksiti o an kapatmıştır; iade işin Mevcut Borç kartlarında onu açıp öbür işe kaydırmaz (açık yılda iade kartı o anki
 // açıktan keser — routes/plans.mjs cutOwnCover). Ölçü kayıt anıdır, tarih değil. before: iadenin kaydı, yalnız o kartların taksitlerinde (ownReturnLinks); faturanın kendi kartında ölçü kilit günüdür.
-const paidBefore = (target, { lock, before = "" }) => (before && target ? target.closures.reduce((sum, { mode, reverse, date, payer, amount }) => ((mode === "auto" || mode === "locked") && !reverse && date > lock && payer?.recorded && payer.recorded < before ? sum + amount : sum), 0) : 0);
+const paidBefore = (target, { lock, before = "" }) => (before && target ? target.closures.reduce((sum, { mode, reverse, date, payer, amount }) => ((mode === "auto" || mode === "locked") && !reverse && date > lock && payer?.recorded && payer.recorded < before ? sum + amount : sum), 0) + undoneBy(target, row => row.date > lock && row.payer.recorded && row.payer.recorded < before && row.by.recorded >= before) : 0);
 
 // Bağsız para: cari kartının Tahsilat / Ödeme satırı, çek ya da senet.
 const isFreeMoney = item => !item.due && !item.linkedOnly && item.kind === "payment" && (item.line?.origin === "account" || item.line?.origin === "cheque");
@@ -2035,6 +2038,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
           if (!(take > 0)) break;
           undone -= take;
           unpair(row, take);
+          (row.debit.undone ||= []).push({ date: row.date, payer: row.credit, amount: take, by: item });
           reopen(row[other], take);
           freed.add(row[other]);
         }
