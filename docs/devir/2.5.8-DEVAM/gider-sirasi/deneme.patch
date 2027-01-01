@@ -94,7 +94,24 @@
  }
 --- a/server/routes/accounts.mjs
 +++ b/server/routes/accounts.mjs
-@@ -1798,6 +1798,10 @@
+@@ -1689,6 +1689,8 @@
+         k7.capture();
+         const cardRefund = corporateOf(input, body) && input.kind === "in";
+         const extra = {};
++        const wide = process.env.GS_TET === "genis" && expense;
++        const sharesWere = wide ? expenses.orderedShares(account.id, input.date) : null;
+         if (expense) {
+           // Gider Ödemesi (S-PG-3): önce ödeme gününün sonundaki açık borç kapanır (A), kalanı gider karşılığı olur (K). Karşılık önce yazılır; Kasa / banka / kilit reddi ikisini de geri alır.
+           const payMinor = Math.round(input.amount * 100);
+@@ -1699,6 +1701,7 @@
+         }
+         saveExpenseDefault(user, body, account, expense);
+         const entry = addEntry(user, account.id, { ...input, ...(reason ? { glReason: reason } : {}), ...extra, finRef, pos: finRef && !corporateOf(input, body) ? posMetaOf(body) : null });
++        if (wide) expenses.resplit(user, account.id, input.date, sharesWere);
+         normalAfter?.(entry.id); // Ç5-A tur 3c: bağlı tahsilatın 120 payı yazımdan sonra (aşarsa 409, işlem geri alınır)
+         if (input.kind === "credit") assertCreditOverWriteOff(account.id, body);
+         audit(user, `account.entry.${input.kind}`, entry.id, { accountId: account.id, accountName: account.name, ...input, finRef, receiptNo: entry.receiptNo, ...(cardRefund ? { cardRefund: true } : {}), ...(reason ? { reason } : {}), ...(expense ? { expense: expense.code, expenseOpen: extra.expenseOpenMinor } : {}) });
+@@ -1798,6 +1801,10 @@
        write: () => {
          const { previous, input, finRef, k7, normalAfter, party, expense, reason, normalWas } = step;
          k7.capture();
@@ -105,7 +122,7 @@
          // 2.5.1 M2 tur 4 — S-DKM2T3-1 = A (28.11 04:49 UTC — KULLANICI KARARIYLA ÖNERİ UYGULANDI, 20:26 yetkisi; AYNEN: "Borç Yaz silme / düzeltmesi de aynı kuralla reddedilsin — bakiye 423,55
          // kalır, ileti aynı dört alanlı düzende"): Değersiz Alacak satırı olan caride Borç Yaz satırının düzeltmesi (tutar düşürme, Alacak'a çevirme, başka cariye taşıma) cariyi eksiye götürüyorsa
          // fatura iptaliyle AYNI denetim (lib/bank/doubtful.mjs writeOffBalanceGuard; işlem bakiyeyi DÜŞÜRDÜ ve sonuç EKSİ). Denetlenen eski cari (taşımada borç onun kartından çıkar).
-@@ -1834,6 +1838,7 @@
+@@ -1834,6 +1841,7 @@
              step.expenseWritten = { amount: roundMoney(kMinor / 100), open: roundMoney((payMinor - kMinor) / 100) };
            }
          }
@@ -113,7 +130,40 @@
          saveExpenseDefault(user, body, party, expense);
          let dropped = false;
          try {
-@@ -3107,5 +3112,5 @@
+@@ -1908,12 +1916,15 @@
+         // 2.5.1 M2 tur 5 — SK-64 = A (AYNEN yukarıda, PUT): Ödeme satırının (POS İadesi dahil) SİLİNMESİ de aynı ret (örnek: bakiye −76,45 iken 500'lük Ödeme silinirse −576,45 → ret, −76,45 kalır).
+         const writeOffGuard = writeOffGuardFor(account.id, previous, "delete");
+         // 2.5.5 (S-PG-1): Gider Ödemesi karşılığıyla birlikte silinir; Silinenler'de tek öğe — karşılık yükte (geri alınca aynı kimlik, tutar ve yazım anıyla döner).
++        const wide = process.env.GS_TET === "genis" && Number(previous.expenseOpen) >= 0;
++        const sharesWere = wide ? expenses.orderedShares(account.id, previous.date) : null;
+         const pair = expenses.removePair(user, { ...previous, accountId: account.id });
+         const coversNow = () => plans()?.debtCovers?.(account.id, previous.id, user);
+         const covers = previous.kind === "debt" ? coversNow() : null;
+         const coversPast = covers ? returnRecut()?.withoutLater(user, { accountId: account.id, since: previous.createdAt }, coversNow) : null;
+         const discounts = previous.kind === "debt" ? plans()?.discountGuard?.(account.id, user, { debtIds: [previous.id] }) : null;
+         store.run("DELETE FROM account_entries WHERE id = ?", previous.id);
++        if (wide) expenses.resplit(user, account.id, previous.date, sharesWere);
+         writeOffGuard?.check();
+         if (previous.kind === "credit") plans()?.respreadDiscount?.(user, account.id, previous.id, { removed: true });
+         let shrunk = null;
+@@ -3030,6 +3041,8 @@
+           if (payload.kind === "credit") plans()?.assertDiscountBack?.(user, account.id, item.ref, { amount, date: payload.date, cardLeft: payload.cardLeft });
+           const isOpening = restoredOpening(payload, account.id);
+           const [glReason, expenseOpenMinor] = restoredReason(payload);
++          const wide = process.env.GS_TET === "genis" && expenseOpenMinor >= 0;
++          const sharesWere = wide ? expenses.orderedShares(account.id, payload.date) : null;
+           // 2.5.5: karşılık ödemesinden önce, silinmeden önceki kimliği, tutarı ve yazım anıyla.
+           if (expenseOpenMinor >= 0 && payload.expense?.id && Number(payload.expense.amount) > 0) {
+             addEntry({ id: payload.expense.createdBy || user.id }, account.id, { id: payload.expense.id, kind: "credit", amount: roundMoney(Number(payload.expense.amount)), date: payload.date, note: payload.note || "", source: "expense", sourceId: item.ref, glReason, createdAt: payload.expense.createdAt });
+@@ -3051,6 +3064,7 @@
+             refundOf,
+             glReason, expenseOpenMinor,
+           );
++          if (wide) expenses.resplit(user, account.id, payload.date, sharesWere);
+           // 2.5.8: tahsilat silinmişken alınan kayıtla birlikte normal borca sığmıyorsa aynı gün kuralı bu tahsilattan kalkar (şüpheliden düşer; geri yükleme reddedilmez).
+           const room = doubtfulSkip === SKIP_LATER ? doubtful().headroom(account.id) : null;
+           dropped = room?.openMinor > 0 && room.roomMinor < 0;
+@@ -3107,5 +3121,5 @@
      audit(user, "account.entry.credit", entry.id, { accountId: account.id, accountName: account.name, kind: "credit", amount, date: today(), note, planId, ...(reason ? { reason } : {}) });
      return entry;
    };

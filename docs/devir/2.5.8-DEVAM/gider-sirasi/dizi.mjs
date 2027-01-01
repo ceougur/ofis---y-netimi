@@ -192,6 +192,10 @@ for (let i = Number(firstText); i < Number(firstText) + Number(countText); i += 
         if (o) { const m = c.meta.get(o).marked; if (await c.put(o, { expense: !m }) && await c.put(o, { expense: m })) row[`ikiz${yol}`].push(once === await ayni()); }
         const ara = await ayni();
         if (b) { const d = c.meta.get(b).date; if (await c.put(b, { date: "2026-12-10" }) && await c.put(b, { date: d })) row[`ikiz${yol}`].push(ara === await ayni()); }
+        // Geriye tarihli işaretli ödeme yazılıp silinir.
+        const son = await ayni();
+        await c.run({ op: "out", key: "ikiz", date: "2026-09-25", amount: 5000, marked: true });
+        if (c.ids.has("ikiz")) { await c.run({ op: "del", key: "ikiz" }); c.meta.delete("ikiz"); c.trash.pop(); row[`ikiz${yol}`].push(son === await ayni()); }
       }
       if (!yol) { v = c; row.ret = c.ret; } else if (JSON.stringify(c.ret) !== JSON.stringify(row.ret)) row.retFark = c.ret;
     }
