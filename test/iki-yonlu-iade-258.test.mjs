@@ -14,7 +14,7 @@ import { buildObligations } from "../server/lib/obligation-queue.mjs";
 import { hucreKurus } from "./fixtures/para-254-ortak.mjs";
 
 const satis = (tutar = 1000, vade = "") => parcaliFatura("02.11", tutar, vade);
-const alim = (tutar = 800, vade = "") => elle("03.11", async (p, o) => { o.f.push(await p.fatura(o.C, g("03.11"), tutar / 10, { rest: "open" }, { kind: "purchase", fiyat: 10, vade: vade ? g(vade) : "" })); });
+const alim = (tutar = 800, vade = "", gun = "03.11") => elle(gun, async (p, o) => { o.f.push(await p.fatura(o.C, g(gun), tutar / 10, { rest: "open" }, { kind: "purchase", fiyat: 10, vade: vade ? g(vade) : "" })); });
 const S = (gun, tutar) => iade(gun, 0, tutar);
 const A = (gun, tutar) => iade(gun, 1, tutar);
 const odendi = [tahsilat("05.11", 1000), odeme("06.11", 800)];
@@ -54,7 +54,7 @@ const H = {
   // Karttan 1.000, cariden 200 alındı; 300 iade. Cariden alınan 200 iadesiz de fazlaydı (iadenin boşa çıkardığı para karttan alınandır): alış iadesini geri öder, alış 800 − 500 = 300.
   "kartı bitmiş satışta ayrıca fazla para": { adim: [satis(), alim(), borcKarti("02.11", "02.11", 1000, 2, "20.01"), karttan("05.11", 0, 1000), tahsilat("05.11", 200), odeme("06.11", 500), S("10.11", 300), A("11.11", 200)], bekle: [null, 300, -600, 0, 0], ayni: true },
   // 550 satış iki kartta; 450 satışa bağlı, 250 karttan alındı, 300 iade: satış fazlasıyla ödenmiş, kartlarda borç kalmaz. Ona fazla ödenen 50 ayrı alacaktır.
-  "iki kartı da bitmiş satış": { adim: [satis(550), alim(400), borcKarti("02.11", "02.11", 270, 2, "20.01"), borcKarti("02.11", "02.11", 280, 2, "20.02"), odeme("03.11", 450), satisaTahsilat("04.11", 450), odeme("05.11", 150), A("06.11", 300), karttan("07.11", 0, 250), S("10.11", 300)], bekle: [null, 0, 50, 50, 0], ayni: true },
+  "iki kartı da bitmiş satış": { adim: [parcaliFatura("02.09", 550), borcKarti("02.09", "02.09", 275, 2, "02.10"), borcKarti("02.09", "02.09", 275, 2, "01.11"), alim(400, "", "05.09"), odeme("06.09", 450), satisaTahsilat("13.09", 450), odeme("15.09", 150), A("21.09", 300), karttan("26.09", 0, 250), S("04.10", 300)], bekle: [null, 0, 50, 50, 0], ayni: true },
   "çekle": { adim: [satis(), alim(), cek("05.11", 1000, "20.12"), cek("06.11", 800, "20.12", { direction: "out" }), S("10.11", 300), A("11.11", 200)], bekle: [0, 0, -100, 0] },
   "stoktan iade": { adim: [satis(), alim(), ...odendi, stoktan("10.11", "S", 300), stoktan("11.11", "A", 200)], bekle: [0, 0, -100, 0] },
   "Borç Yaz silinip geri yüklenir": { adim: [satis(), alim(), borc("04.11", 150), tahsilat("05.11", 1150), odeme("06.11", 800), S("10.11", 300), A("11.11", 200), borcSil("12.11"), geriYukle("13.11")], bekle: [0, 0, -100, 0] },
@@ -77,11 +77,12 @@ async function oku(p, o) {
 }
 
 // Yazma yolları (kartın hedefi, iadenin kestiği kart) kapama defterini okur: aynı kural orada da (lib/invoice-settle.mjs). Aynı sayılar iki defterde, ekran olmadan.
-const satirlar = ({ tahsil = 1000, odenen = 800, bagli = false } = {}) => ({
+const satirlar = ({ tahsil = 1000, odenen = 800, bagli = false, kartli = false } = {}) => ({
   invoices: [["S", "sale", 1000, ""], ["A", "purchase", 800, ""], ["SI", "sale_return", 300, "S"], ["AI", "purchase_return", 200, "A"]].map(([id, kind, payable, originalId], i) => ({ id, kind, payable, originalId, status: "issued", dueDate: `2026-11-0${i + 1}`, issuedAt: `2026-11-0${i + 1}T10:00:00` })),
   lines: [
     { id: "lS", origin: "invoice", kind: "debt", sourceId: "S", date: "2026-11-01", debit: 1000, credit: 0 },
     { id: "lA", origin: "invoice", kind: "credit", sourceId: "A", date: "2026-11-02", debit: 0, credit: 800 },
+    ...(kartli ? [{ id: "lK", origin: "plan", planId: "K", kind: "plan", covers: true, coverTotal: 1000, coverGross: 1000, coverSale: "", date: "2026-11-02", at: "2026-11-02T11:00:00", debit: 0, credit: 0 }, { id: "lKi", origin: "plan", planId: "K", kind: "plan-in", date: "2026-11-02", at: "2026-11-02T12:00:00", debit: 0, credit: 1000 }] : []),
     { id: "lIn", origin: "account", kind: "in", date: "2026-11-03", debit: 0, credit: tahsil },
     { id: "lOut", origin: "account", kind: "out", date: "2026-11-04", debit: odenen, credit: 0 },
     { id: "lSI", origin: "invoice", kind: "credit", sourceId: "SI", date: "2026-11-05", debit: 0, credit: 300 },
@@ -90,14 +91,16 @@ const satirlar = ({ tahsil = 1000, odenen = 800, bagli = false } = {}) => ({
   links: new Map(bagli ? [["lIn", "S"]] : []), today: "2026-11-20",
 });
 describe("2.5.8 ET-63 — kapama defteri kuyrukla aynı", () => {
-  for (const [ad, girdi, bekle] of [
+  for (const [ad, girdi, bekle, yalniz] of [
     ["sorudaki örnek", {}, [0, 0]],
     ["1.300 tahsilat, 500 ödeme: 300 fazla, alıştan 300 açık", { tahsil: 1300, odenen: 500 }, [0, 300]],
     ["1.050 tahsilat, 500 ödeme: 50 fazla, alıştan 150 açık", { tahsil: 1050, odenen: 500 }, [0, 150]],
     // Satışa bağlı 1.000'i iade geri almaz: 300 iade açık kalır ve bağsız ödemeden karşılanır (25.10.2026 kararı K-b): 800 ödemenin 600'ü alışa, 200'ü iadeye.
     ["tahsilat satışa bağlı", { bagli: true }, [0, 0]],
+    // Satış kartından ödendi (kuyrukta aynı hücre aşağıda, ekrandan): iadenin boşa çıkardığı para karttan alınandır, cariden alınan 200 iadesiz de fazladır.
+    ["kartı bitmiş satış, cariden 200 fazla", { kartli: true, tahsil: 200, odenen: 500 }, [0, 300], ["kapama defteri"]],
   ]) it(ad, () => {
-    for (const [defter, sonuc] of [["kapama defteri", settleLedger(satirlar(girdi))], ["kuyruk", buildObligations(satirlar(girdi))]]) assert.deepEqual(["S", "A"].map(id => sonuc.invoices.get(id).open), bekle, defter);
+    for (const [defter, hesap] of [["kapama defteri", settleLedger], ["kuyruk", buildObligations]].filter(([x]) => !yalniz || yalniz.includes(x))) { const sonuc = hesap(satirlar(girdi)); assert.deepEqual(["S", "A"].map(id => sonuc.invoices.get(id).open), bekle, defter); }
   });
 });
 
