@@ -1,0 +1,32 @@
+{
+  "ad": "e2e-senaryo-whatsapp-ayar-248",
+  "komut": "npm run test:senaryo-whatsapp-ayar-248",
+  "commit": "7bf465014168bba138a501bcbd95cffc8cd46cb1",
+  "dal": "ajan-258-whatsapp",
+  "kirli": 5,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v5796 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-31T07:58:14.439Z",
+  "sure_sn": 81.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 175,
+    "gecen": 175,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-31/e2e-senaryo-whatsapp-ayar-248.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5d9a173e7383acfa",
+  "ham_cikti_sha256": "6f42bad042f05d38da88e95bbc134d46b153796dc007748f0cd8ae8b9f52ec6a",
+  "ham_cikti_bayt": 15895
+}

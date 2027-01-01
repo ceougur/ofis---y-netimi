@@ -560,10 +560,11 @@ describe("Ç5-B kapanış — S129 = A: kartın gösterilen Tahsil Edilen / Kala
     const p = await h.plan(plan.id);
     assert.deepEqual([p.totals.total, p.totals.paid, p.totals.remaining, p.items.map(item => [item.paid, item.remaining]), p.totals.ownRemaining], [1000, 200, 800, [[0, 300], [0, 300]], 1000]);
     assert.equal((await h.card(acc)).totals.balance, 800);
-    // Karta 700 tahsilat (taksitler 600 + bölünmemiş kısma 100): Tahsil Edilen 900 · Kalan 100 = bakiye; kartın kendi hesabı (tahsilat sınırı) 700 / 300.
+    // Karta 700 tahsilat: Tahsil Edilen 900 · Kalan 100 = bakiye; kartın kendi hesabı (tahsilat sınırı) 700 / 300.
+    // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.8 S-258-64 = A): önce vadesi gelen kısma — bölünmemiş 200 (vadesi 30 gün önce), ilk taksit 300, ikinci taksite 200 (önceden taksitler 600 + bölünmemiş kısma 100).
     await h.must("kart tahsilatı", h.api.post(`/api/workspace/plans/${plan.id}/entries`, { kind: "in", amount: "700", method: "cash", date: day(-3), cashForce: true, similarOk: true }));
     const q = await h.plan(plan.id);
-    assert.deepEqual([q.totals.paid, q.totals.remaining, q.totals.ownPaid, q.totals.ownRemaining, q.items.map(item => [item.paid, item.remaining])], [900, 100, 700, 300, [[300, 0], [300, 0]]]);
+    assert.deepEqual([q.totals.paid, q.totals.remaining, q.totals.ownPaid, q.totals.ownRemaining, q.items.map(item => [item.paid, item.remaining])], [900, 100, 700, 300, [[300, 0], [200, 100]]]);
   });
 
   it("elle Alacak'la NETLEŞME tahsilat değildir, kartın Kalan'ından kendi adıyla düşer (S-254-KART-KALAN = B; kâhin d19 N4): Açılış 900 → Mevcut Borç kartı 900 (3 × 300) → Alacak 200 ⇒ Tahsil Edilen 0 · Alacak Yaz ile Kapanan 200 · Kalan 700, satırların Ödenen'i 0", async () => {

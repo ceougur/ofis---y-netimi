@@ -104,7 +104,7 @@ describe("KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni y�
     });
     out.A = r;
     assert.deepEqual(r.devirsiz.etiket, "fatura");
-    assert.deepEqual(r.devirli.etiket, "Borç Yaz");
+    assert.match(r.devirli.etiket, /^Satış Faturası FIS2026\d{9}$/); // 2.5.8 ET-47 (S-258-13 = A): önceden "Borç Yaz"
     for (const [ad, v] of Object.entries(r)) {
       assert.deepEqual(v.kayit, [200, ""], `${ad} kayıt`);
       assert.equal(v.alis.acik, 0, `${ad}: alış faturası kapanmalı (açık) — ${JSON.stringify(v.alis)}`);
@@ -165,7 +165,7 @@ describe("KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni y�
       return { kayit: [m.status, m.code], etiket: m.etiket, satis: await durum(s, sy), p0: (await karsi(s, sy, ids.P0))?.kalan, bakiye: await bakiye(s, ids.Y) };
     });
     out.D = r;
-    assert.equal(r.devirli.etiket, "Alacak Yaz");
+    assert.match(r.devirli.etiket, /^Alış Faturası \S+$/); // 2.5.8 ET-47 (S-258-13 = A): önceden "Alacak Yaz"
     for (const [ad, v] of Object.entries(r)) {
       assert.deepEqual(v.kayit, [200, ""], `${ad} kayıt`);
       assert.deepEqual([v.satis.acik, v.satis.odenen, v.p0], [0, 360, 600], `${ad}: ${JSON.stringify(v)}`);

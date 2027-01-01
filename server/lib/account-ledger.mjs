@@ -1,6 +1,6 @@
 // Büyük Defter'in hesabı (2.5.5 tablo-b): tek hesabın (ana ya da alt) dönem hareketleri ve yürüyen bakiyesi, Ana Defter'in karma yevmiyesinden (kilitli dönem donmuş defterden). İş
 // parçacığında ve yerinde aynı kodla çalışır; hiçbir şey yazmaz.
-// Tutarlar kuruş tamsayı; bakiyede borç artı. Satır: { id, tarih, islem, aciklama, account, sub, party, borcMinor, alacakMinor, bakiyeMinor }.
+// Tutarlar kuruş tamsayı; bakiyede borç artı. Satır: { id, tarih, islem, aciklama, account, sub, party, maddeParty?, borcMinor, alacakMinor, bakiyeMinor }.
 
 /** Defter satırı bu hesabın mı: ana hesap ("102") bütün alt hesaplarını kapsar, alt hesap ("102.01") yalnız kendini. */
 export const hesapEslesir = hesap => (hesap.includes(".") ? line => line.sub === hesap : line => line.account === hesap);
@@ -39,13 +39,15 @@ export function accountLedgerOf({ store, ledger, hesap, cari = "", from = "", to
   for (const entry of ledger.book({ from: okumaBasi, to })) {
     if ((to && entry.date > to) || entry.date < okumaBasi) continue;
     const once = from && entry.date < from;
+    // 2.5.8 a3 (S-258-16 = A): carisi olmayan satırda (Kasa, Banka) paranın kimden geldiği ya da kime gittiği — yalnız maddede tek cari varsa. Süzgeç ve bakiye satırın kendi carisinden.
+    const kisiler = once ? [] : [...new Set(entry.lines.map(line => line.party).filter(Boolean))];
     for (const line of entry.lines) {
       if (!hesapta(line) || (partySet && !partySet.has(line.party))) continue;
       if (once) {
         devredenMinor += line.debit - line.credit;
         continue;
       }
-      satirlar.push({ id: entry.id, tarih: entry.date, islem: entry.source, aciklama: entry.text || "", account: line.account, sub: line.sub || "", party: line.party || "", borcMinor: line.debit, alacakMinor: line.credit, bakiyeMinor: 0 });
+      satirlar.push({ id: entry.id, tarih: entry.date, islem: entry.source, aciklama: entry.text || "", account: line.account, sub: line.sub || "", party: line.party || "", ...(!line.party && kisiler.length === 1 ? { maddeParty: kisiler[0] } : {}), borcMinor: line.debit, alacakMinor: line.credit, bakiyeMinor: 0 });
       donem.borcMinor += line.debit;
       donem.alacakMinor += line.credit;
     }

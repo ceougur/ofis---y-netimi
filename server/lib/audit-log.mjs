@@ -4,6 +4,7 @@ import { AUDIT_GROUPS, AUDIT_LABELS, CLOSED_PLAN_SQL, DELETIONS_FILTER, DELETION
 import { bookTypeLabel } from "./book-type.mjs";
 import { parseJson } from "./http.mjs";
 import { DIRECTIONS, INSTRUMENTS } from "./cheques.mjs";
+import { DOUBTFUL_REASONS } from "./doubtful-gl.mjs";
 import { INVOICE_KINDS } from "./invoice-math.mjs";
 import { canUser } from "./permissions.mjs";
 
@@ -46,12 +47,19 @@ export function globOf(term) {
   }
   return `${out}*`;
 }
-const foldText = value => String(value ?? "").toLocaleLowerCase("tr-TR").replace(/[ıi̇]/g, "i").replace(/ç/g, "c").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ö/g, "o");
+export const foldText = value => String(value ?? "").toLocaleLowerCase("tr-TR").replace(/[ıi̇]/g, "i").replace(/ç/g, "c").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ö/g, "o");
 /** "1.250,50" · "1250,5" · "1250.5" → 1250.5; tutar değilse null. */
 export function amountOf(term) {
   const raw = term.replace(/(₺|tl)$/i, "").replace(/^₺/, "");
   if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(raw) || /^\d+(,\d{1,2})?$/.test(raw)) return Number(raw.replace(/\./g, "").replace(",", "."));
   return /^\d+\.\d{1,2}$/.test(raw) ? Number(raw) : null;
+}
+// 2.5.8 S-258-57: silinen kaydın yanında kullanıcının yazdığı neden olduğu gibi, kaydın iç kodu Türkçe adıyla yazar. Stok hareketindeki kod silme nedeni değil, hareketin türüdür.
+const STOCK_RETURNS = { return: "Satıştan İade", preturn: "Alıştan İade" };
+function reasonText(type, reason) {
+  if (type === "stock.move.deleted") return STOCK_RETURNS[reason] || "";
+  if (type === "doubtful.deleted") return `Neden: ${DOUBTFUL_REASONS[reason] || reason}`;
+  return `Neden: ${type === "plan.deleted" && reason === "invoice-cancelled" ? "Fatura iptal edildi" : reason}`;
 }
 /** "26.12.2026" · "26.12" değil · "2026-12-26" → "2026-12-26"; gün değilse "". */
 export function dayOf(term) {
@@ -60,7 +68,7 @@ export function dayOf(term) {
   return iso && !Number.isNaN(Date.parse(`${iso}T00:00:00Z`)) ? iso : "";
 }
 // "1.250,50 ₺", "₺ 1.250,50" ve "1.250,50 TL" tek parçadır (para birimi ayrı sözcük sayılsa tutar bulunmaz).
-const termsOf = q => String(q || "").slice(0, NEEDLE_MAX).replace(/\p{Cc}+/gu, " ").replace(/(\d)\s+(₺|tl)(?=\s|$)/giu, "$1$2").replace(/₺\s+(?=\d)/g, "₺").split(/\s+/).filter(Boolean).slice(0, 8);
+export const termsOf = q => String(q || "").slice(0, NEEDLE_MAX).replace(/\p{Cc}+/gu, " ").replace(/(\d)\s+(₺|tl)(?=\s|$)/giu, "$1$2").replace(/₺\s+(?=\d)/g, "₺").split(/\s+/).filter(Boolean).slice(0, 8);
 /** Yerel günün başlangıç anı (ISO); after: ertesi günün başlangıcı. */
 const dayStart = (iso, after = 0) => {
   const [y, m, d] = iso.split("-").map(Number);
@@ -383,12 +391,15 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
     if (type === "company.reset") parts.push(payload.mode === "all" ? "Tümünü Sıfırla" : "Tüm Hareketleri Sil");
     if (type.startsWith("dataset.missing.")) parts.push(`${payload.rows} kayıt`);
     if (payload.title && !type.startsWith("case.")) parts.push(payload.title);
+    // 2.5.8 ET-19: şüpheliye alınırken aynı gün önce girilmiş tahsilata program işaret koyar (lib/bank/doubtful.mjs take).
+    if (type === "doubtful.take" && payload.normalEntries?.length) parts.push(`Aynı gün önce girilen tahsilat (${payload.normalEntries.map(row => moneyText(row.amount)).join(", ")}) Normal Cari Hesaba İşlendi`);
+    if (type === "account.entry.updated" && typeof payload.normalAuto === "boolean") parts.push(payload.normalAuto ? "Normal Cari Hesaba İşlendi" : "Şüpheli alacaktan düşüldü");
     if (payload.recipient) parts.push(`Alıcı: ${payload.recipient}`);
     if (payload.key && type.startsWith("settings.")) parts.push(payload.key);
     if (type.startsWith("system.backup") && !String(event.entityId).startsWith("backup")) parts.push(String(event.entityId || ""));
     if (type === "accounting.book_type.updated") parts.push(`${bookTypeLabel(payload.from)} → ${bookTypeLabel(payload.to)}`);
     if (/^ledger\.period\./.test(type)) parts.push(payload.lockedUntil ? `${dayText(payload.lockedUntil)} ve öncesi` : payload.previous ? `önceki kilit ${dayText(payload.previous)}` : "");
-    if (money && payload.reason && typeof payload.reason === "string" && isDeletion(type, payload)) parts.push(`Neden: ${payload.reason}`);
+    if (money && payload.reason && typeof payload.reason === "string" && isDeletion(type, payload)) parts.push(reasonText(type, payload.reason));
     if (payload.ip) parts.push(payload.ip === "uzak" ? "uzaktan bağlanan cihaz" : `IP ${payload.ip}`);
     if (type.startsWith("staff.") && Array.isArray(payload.fields) && payload.fields.length) parts.push(`Alanlar: ${payload.fields.join(", ")}`);
     return [...new Set(parts.map(part => String(part ?? "").trim()).filter(Boolean))].join(" · ");

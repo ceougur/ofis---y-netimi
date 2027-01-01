@@ -26,10 +26,10 @@ const CRASH = /TypeError|ReferenceError|SyntaxError|Maximum call stack/;
 const MUTASYONLAR = [
   [1, "128 ↔ 120 dağılımı eski sabite: bağlı tahsilat her zaman 120 (iki yükleyicide)", [
     [GL, "export const doubtfulKeepOf = ({ kind, source = \"\", doubtfulSkip = 0 } = {}) =>\n  kind === \"in\" && (doubtfulSkip === true || Number(doubtfulSkip) === 1 || source === \"invoice\");", "export const doubtfulKeepOf = ({ kind, source = \"\", invoiceId = \"\", doubtfulSkip = 0 } = {}) =>\n  kind === \"in\" && (doubtfulSkip === true || Number(doubtfulSkip) === 1 || source === \"invoice\" || Boolean(invoiceId));"],
-    [BD, "WHERE (e.kind = 'in' AND e.doubtful_skip = 0 AND e.source <> 'invoice') OR", "WHERE (e.kind = 'in' AND e.doubtful_skip = 0 AND e.source <> 'invoice' AND e.invoice_id = '') OR"],
+    [BD, "WHERE ((e.kind = 'in' AND e.doubtful_skip <> 1 AND e.source <> 'invoice') OR", "WHERE ((e.kind = 'in' AND e.doubtful_skip <> 1 AND e.source <> 'invoice' AND e.invoice_id = '') OR"],
   ]],
   [2, "128 ↔ 120 dağılımı eski sabite: bağlı evrak en eski kayıttan (kuyruk payı okunmaz — geri çağrı yok)", [[GL, "        const shares = linked && !credit.openedOn", "        const shares = false && linked && !credit.openedOn"]]],
-  [3, "ikinci yükleyici (doubtfulState) eski kuralda kalır", [[BD, "  const { state, allocations } = allocateDoubtful({ records, provisions, credits, linked: rows.linked || null });", "  const { state, allocations } = allocateDoubtful({ records, provisions, credits, linked: null });"]]],
+  [3, "ikinci yükleyici (doubtfulState) eski kuralda kalır", [[BD, "  const { state, allocations, kept } = allocateDoubtful({ records, provisions, credits, linked: rows.linked || null });", "  const { state, allocations, kept } = allocateDoubtful({ records, provisions, credits, linked: null });"]]],
   // Tek aday düzeltme turu: B1 aynı satıra writeOrder'ı ekledi (desen "… : null });" artık yoktu — M4 koşmuyor, tarama M4'te duruyordu); anlam aynı (linked verilmez).
   [4, "yevmiye yükleyicisi (doubtfulRows) eski kuralda kalır", [[GL, "credits, linked: typeof doubtful?.linked === \"function\" ? doubtful.linked : null, writeOrder:", "credits, linked: null, writeOrder:"]]],
   // M5: önce "if (line.id === lineId) return false;" satırı silinerek denendi — EŞDEĞER mutant (satırın kendisi anahtar eşitliğiyle zaten dışarıda: "< 0"); yerine eşitliği içeren karşılaştırma.
@@ -49,7 +49,7 @@ const MUTASYONLAR = [
   // 2.5.0 tek aday düzeltme turu B1 (ders 31): aynı gün aynı sınıftaki alacaklar yeniden kimlik (UUID) sırasıyla — iki yükleyicide birden (ayırıcının ortak karşılaştırıcısı).
   [16, "B1 gerilemesi: aynı gün alacak sırası yazım sırası yerine kimlik (anahtar) sırası", [[GL, "  if (a.write && b.write) {", "  if (false && a.write && b.write) {"]]],
   [18, "S212 gerilemesi: kesit satırı kuyruğa girmez (bağ hedefini kapatmaz, bağsız ödeme serbest kalmaz)", [[OQ, "    if (line.id === lineId) return true;", "    if (line.id === lineId) return false;"]]],
-  [17, "B1 gerilemesi (yalnız SQL yükleyicisi): alacak satırının yazım sırası okunmaz", [[BD, "openedOn: row.openedOn || \"\", at: row.at || \"\", seq: Number(row.seq) }));", "openedOn: row.openedOn || \"\" }));"]]],
+  [17, "B1 gerilemesi (yalnız SQL yükleyicisi): alacak satırının yazım sırası okunmaz", [[BD, "openedOn: row.openedOn || \"\", at: row.at || \"\", seq: Number(row.seq), ...(row.early ? { early: true } : {}) }));", "openedOn: row.openedOn || \"\", ...(row.early ? { early: true } : {}) }));"]]],
 ];
 
 const run = args => {

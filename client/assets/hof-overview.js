@@ -114,16 +114,18 @@
     const out = [];
     if (HOF.can("invoices.view")) {
       const label = HOF.uiLabel?.("side.invoices", "Fatura") || "Fatura";
-      const t = extra.open?.totals;
+      // Geçen yıldan devreden açık faturanın listede satırı yoktur (belge arşivde); sayısı ve tutarı ayrı gelir.
+      const carried = extra.open?.carried || { count: 0, open: 0, overdue: 0 };
+      const t = extra.open?.totals && { open: extra.open.totals.open + carried.open, overdue: extra.open.totals.overdue + carried.overdue, count: extra.open.total + carried.count };
       out.push(
         t
           ? {
               id: "invoices",
               label,
-              badge: extra.invoices?.total,
+              badge: extra.invoices && extra.invoices.total + (extra.invoices.carried?.count || 0),
               value: moneyHtml(t.open, { compact: true }),
-              sub: `${extra.open.total ? "Açık satış faturası" : "Açık satış faturası yok"}${t.overdue > 0.005 ? `<br>${flag(`${shortMoney(t.overdue)} vadesi geçmiş`, true)}` : ""}`,
-              title: `Ödenmemiş ${count(extra.open.total)} satış faturasının kalanı ${money(t.open)}; vadesi geçmiş ${money(t.overdue)}. ${label} penceresindeki Açık Bakiye ve Vadesi Geçmiş ile aynıdır (taksitli faturalar dahil).`,
+              sub: `${t.count ? "Açık satış faturası" : "Açık satış faturası yok"}${t.overdue > 0.005 ? `<br>${flag(`${shortMoney(t.overdue)} vadesi geçmiş`, true)}` : ""}`,
+              title: `Ödenmemiş ${count(t.count)} satış faturasının kalanı ${money(t.open)}; vadesi geçmiş ${money(t.overdue)}. ${label} penceresindeki Açık Bakiye ve Vadesi Geçmiş ile aynıdır (taksitli${carried.count ? " ve geçen yıldan devreden" : ""} faturalar dahil).`,
             }
           : waiting("invoices", label, extra.open),
       );
@@ -889,7 +891,8 @@
         { label: "Ödenecek (verilen)", html: moneyHtml(sum.out.open.amount), help: `${sum.out.open.count} evrak`, tone: "is-out" },
         { label: "Vadesi Geçmiş", html: moneyHtml(sum.in.overdue.amount + sum.out.overdue.amount), help: `${sum.in.overdue.count + sum.out.overdue.count} evrak`, tone: sum.in.overdue.count + sum.out.overdue.count ? "is-bad" : "" },
         { label: "7 Gün İçinde", html: moneyHtml(sum.in.today.amount + sum.in.soon.amount + sum.out.today.amount + sum.out.soon.amount), help: "bugün dahil" },
-        { label: "Listelenen", html: moneyHtml(d.listed.amount), help: `${d.listed.count} evrak` },
+        // Alınanla verilen birbirine eklenmez (S-258-16).
+        d.listed.in && d.listed.out ? { label: "Listelenen", html: `${d.listed.count} evrak`, help: `alınan ${money(d.listed.in)} · verilen ${money(d.listed.out)}` } : { label: "Listelenen", html: moneyHtml(d.listed.amount), help: `${d.listed.count} evrak` },
       ])}
       <div class="hof-rep-table"><table class="hof-table"><thead><tr><th>Vade</th><th>Evrak</th><th>No / Banka</th><th>Kimden / Kime</th><th>Durum</th><th class="num">Tutar</th></tr></thead><tbody>${rows || '<tr><td colspan="6" class="hof-empty">Bu süzgeçte evrak yok.</td></tr>'}</tbody></table></div>
       ${d.hasMore ? `<p class="hof-rep-note">Ekranda ilk ${d.cheques.length.toLocaleString("tr-TR")} evrak; tamamı PDF ve Excel'de.</p>` : ""}`;
