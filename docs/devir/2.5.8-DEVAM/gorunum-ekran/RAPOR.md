@@ -1,7 +1,7 @@
 # 2.5.8 gorunum-ekran — görünüm turunun kalanı
 
 ## 1. Sonuç
-Taban 71aa37856. SON COMMIT ve sayılar: aşağıda 5. bölüm. Her satır önce tabanın ayrı kopyasında gerçek tarayıcıda (ya da gerçek sunucuda) üretildi. Para hesabı değişmedi; veri düzeni, yeni düğme ya da pencere yok.
+Bitti. Taban 71aa37856, son kod commit'i 2d22fd45c (sonrası yalnız rapor). On görüntü işinden altısı, beş davranış satırı (T1-22, T1-27, T1-63, T1-66, T2-41) ile T2-62 Vazgeç ve T2-80 devirli kart düzeldi; kalanlar tabloda nedeniyle. Her satır önce tabanın ayrı kopyasında gerçek tarayıcıda (ya da gerçek sunucuda) üretildi. Para hesabı değişmedi; veri düzeni, yeni düğme ya da pencere yok.
 Görüntü klasörü: `/tmp/claude-0/s/464153500745/scratchpad/kod258/gorunum-ekran/` (G = bu klasör; `once/` taban, `sonra/` bu dal).
 
 ## 2. Satır satır
@@ -41,12 +41,21 @@ Görüntü klasörü: `/tmp/claude-0/s/464153500745/scratchpad/kod258/gorunum-ek
 `senaryo-dokunmadan-fatura`, "stoğu zaten eksi olan ürün": eski "soru BİR KEZ çıkar (bilinen)", yeni "soru çıkmaz". Karar: S-258-38 = A, satır T1-22.
 
 ## 5. Kanıt
-KANIT_YERI
+Eski kod = 71aa37856'nın ayrı kopyası, sınama dosyaları yeni.
+| Sınama | Eski kod | Yeni kod |
+|---|---|---|
+| `gorunum-kalan-258` | 4 sınamanın 4'ü kırmızı (409 stock-negative; stok satırı en sonda; "silindiği için"; iade 0 ≠ 300) | 4 / 4, UTC ve Europe/Istanbul |
+| `senaryo-yerlesim-258` | 19 kırmızı (ölçüler, Vazgeç, toplam, Sayfalar sayısı) | 44 / 44, `tools/kanit.mjs kos` GEÇTİ |
+| `senaryo-dokunmadan-fatura` | 4 kırmızı (iki kez Stok Eksiye Düşecek; taksit 1 ≠ 3; "Kapanan POS pasif…") | 585 / 585 GEÇTİ |
+- On komşu ekran senaryosu daha, hepsi GEÇTİ, atlanan 0: dokunmadan-para 1.312, dokunmadan-genel 366, kucuk-258 132, form-258 120, ana-ekran-256 433, 211 61, 215 73, ekran-254 116, siparis-fatura-258 73, silinenler-258 128 (`e2e-ozet.txt`).
+- Komşu sınamalar: 115 dosya, 1.748 sınama, 1.747 geçti, 1 kırmızı, iptal ve atlanan 0 (`komsu-sonuc.txt`; mutabakat, devir, iade, kaynak tarayıcılar içinde). Yedisi ayrıca Europe/Istanbul'da yeşil.
+- KIRMIZI BENDEN DEĞİL, ANA OTURUMA: `banka-210-post-statik` "izinli listede olmayan para tablosu yazımı: server/lib/bank/doubtful.mjs:1305 UPDATE fin_events (followRelease)". Tabanda da aynı ad, aynı nedenle kırmızı; o dosyaya ve sınamaya dokunmadım.
+- İki iş akışı dosyası YAML olarak ayrıştı; `ci-kapi-listesi` yeşil.
 
 ## 6. Denenen / denenmeyen / bilinen sınırlar
 - DENENEN: 360, 390, 500, 641, 683, 768, 1024, 1100, 1200, 1280, 1366, 1499, 1500, 1536 × 864 (1920'nin %125'i), 1600, 1920 genişlikleri; eksi stokta aynı / artan / azalan miktar ve yeni ürün; arka arkaya üç düzenleme; devredilmiş ↔ devredilmemiş ikiz kart.
-- DENENMEYEN: gerçek Windows; açık "Hangi Taksite" listesi; gerçek telefon; D-4; tam `npm test` (ana oturumda).
-- BİLİNEN SINIR: 1100–1499 genişlikte çok sayfalı tabloda tarih özetinin sonu yine kısalır (tamamı ipucunda ve tıklayınca açılan ayrıntıda).
+- DENENMEYEN: gerçek Windows; `gorunum-kalan-258` ve yerleşim senaryosu CI'de; açık "Hangi Taksite" listesi; gerçek telefon; D-4; tam `npm test` (ana oturumda).
+- BİLİNEN SINIR: 1500 ve altı genişlikte çok sayfalı tabloda tarih özetinin sonu yine kısalır (tamamı ipucunda ve tıklayınca açılan ayrıntıda).
 
 ## 7. Yeni bulgular ve sorular (düzeltilmedi)
 - A (T3-65; uç durum): tarayıcı penceresi 1366 × 650 iken Boş Sayfa'da sayfanın tamamı 52 piksel kayıyor; tam ekranda (1366 × 768) kaymıyor. A) Uç durum, böyle kalsın (ÖNERİ). B) Kısa ekranda yardım cümlesi kapalı gelsin. C) Tablo alanı küçülsün, en az 3 satır görünsün.
