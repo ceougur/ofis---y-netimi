@@ -1,0 +1,10 @@
+# S-258-81'in eksik yolu: kart, açıldığı borcun kartı olarak kalsın (kart-uclari 1)
+
+S-258-81 = A: kartın tutarı açık borçlardan yalnız birine eşitse kart o borcun kartıdır. EKSİK: eşitlik BUGÜNKÜ tutarlarla aranıyor (`server/lib/cover-scope.mjs:58-73` `chooseCover`, `same`); kart açıldıktan sonra fatura / Borç Yaz büyüyünce, karttan önceki ödeme silinince ya da kart küçülünce eşitlik bozuluyor, kart yine en eski borcu içine alıyor.
+Bulgu: `kart-uclari 1` (betik `/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar5/kart-uclari/b1b.mjs`).
+ANA OTURUMUN TASARIMI (denetleyin, çürütmeye çalışın): yeni kolon `plans.cover_debt`: NULL = bilinmiyor (eski kart → bugünkü eşitlik), '' = tek borcu yok, `inv:<fatura>` / `line:<satır>` = kartın borcu. (1) kart açılınca aynı işlemde yazılır; (2) eski kartlar program açılışında bir kez doldurulur (örnek yer `server/app.mjs` `repairOnOpen`); (3) kart satırına taşınır
+(`server/lib/accounts.mjs:166`, `account-lines.mjs`, `routes/plans.mjs` ~2695, `obligation-queue.mjs` 462, 1064, `coverOf` ~1684, `invoice-settle.mjs` 315, `invoice-advance.mjs` 49); (4) `chooseCover`: borç biliniyorsa önce o, kart ondan büyükse artanı bugünkü S120 sırasıyla; borç artık yoksa bugünkü kural; (5) kartın carisi değişince yeniden belirlenir.
+Göç numarası: 72'yi Değersiz paketi alıyor, bu 73 olur.
+
+İSTENEN: kartın hangi borcu taşıdığını OKUYAN bütün yerler ve kart satırını okuyan bütün sorgular (kolon eklenince hangisi unutulursa yanlış çalışır); kolonu YAZMASI gereken bütün yollar (kart açma, satışla kart, toplu taksit, geri yükleme, cari birleştirme / değiştirme, devir, Devri Yenile, eski yedeği geri yükleme, yedekten yeni şirket, silineni yedekten kurtarma);
+devirde borcun kimliği değişiyor mu (`devirKey`, fatura / satır kimliği yeni yılda aynı mı); açılışta doldurma yerine göçte doldurmanın mümkün olup olmadığı; kolon eklemenin komşuları (şema kapısı, şema testleri, yedek, devir kolon listeleri: kolon ekleyince kırılan sabit listeler); daha basit bir yol var mı. Denenecek hücreler ve beklenen sayılar.

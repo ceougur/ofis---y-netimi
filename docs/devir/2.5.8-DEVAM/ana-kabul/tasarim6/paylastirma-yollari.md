@@ -1,0 +1,8 @@
+# S-258-77 = A'nın eksik yolları: bir kayıt silinince / değişince sonraki iadeler yeniden paylaştırılsın (iade-sirasi 4, 5, 6)
+
+S-258-77 = A: silinen, düzeltilen, geri alınan ya da geri yüklenen kayıt hiç yazılmamış (ya da baştan bu hâliyle yazılmış) gibidir; ondan SONRA yazılmış iadeler taksitlere yeniden paylaştırılır. Mekanizma `server/lib/return-recut.mjs` `settleAfter(user, accountId, since, note, entryId, change)`; çağıranlar `accounts.mjs`, `invoices.mjs`, `trash.mjs`, `plans.mjs`, `cheques.mjs`, `stock.mjs`.
+Kontrolün bulduğu üç eksik: POS İşlemleri › İptal Et (`accounts.mjs` ~2737 `posEntry.remove`), Yeni Borç kartının silinmesi / tutarının düzeltilmesi (`plans.mjs` ~1611, ~1699), Değersiz Alacak satırının silinmesi / geri yüklenmesi (`server/lib/bank/doubtful.mjs` ~1557).
+
+İSTENEN: carinin borcunu, alacağını ya da kartlarını geriye dönük değiştiren BÜTÜN yolların listesi (`account_entries`, `plan_entries`, `plans`, `plan_items`, `invoices`, `invoice_offsets`, `cheques`, `cheque_moves`, `stock_moves`, `bank_*`, `pos_*`, `doubtful*`, `staff*`, gider / maaş / kredi; silme, düzeltme, iptal, geri alma, geri yükleme, toplu işlem, Son Aktarımlar › Geri Al,
+Kartı Düzelt, cari birleştirme, dönem kilidi) ve her biri için: `settleAfter` çağrılıyor mu, çağrılmalı mı (borcu / parayı geriye dönük değiştiriyor mu), `since` ne olmalı, çağrılmazsa hangi sayı yanlış çıkar (somut örnek). Yeni para YAZMA yolları (bugünkü tarihle eklenen kayıt) kapsam dışıdır; yalnız geçmişi değiştirenler. Çağrının iki kez yapıldığı yer varsa yazın.
+Her eksik için eklenecek satır. Hangi yolun seyrek, hangisinin günlük iş olduğunu belirtin.
