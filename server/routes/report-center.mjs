@@ -3377,7 +3377,9 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           ...shown.args, range.from, range.from, range.to, range.to, MAX_ROWS,
         );
         const lines = list.map(row => ({ ...row, payload: parseJson(row.payload) || {} }));
-        return { subtitle: rangeText(range), headers: ["Zaman", "Kişi", "İşlem", "Nesne", "Ayrıntı"], types: ["", "", "", "", ""], rows: lines.map(row => [stamp(row.createdAt), row.actorName, auditLabel(row.type, row.payload), log.subjectOf(row).kind, log.detailOf(row)]), summary: [["Kayıt", String(list.length)]] };
+        // Toplu silme ve iptal, Değişiklik Geçmişi'nin Excel'indeki gibi: belge başına satır, yanında işlemin bütünündeki belge sayısı.
+        const together = log.togetherNotes(lines);
+        return { subtitle: rangeText(range), headers: ["Zaman", "Kişi", "İşlem", "Nesne", "Ayrıntı"], types: ["", "", "", "", ""], rows: lines.map(row => [stamp(row.createdAt), row.actorName, auditLabel(row.type, row.payload), log.subjectOf(row).kind, [log.detailOf(row), together(row)].filter(Boolean).join(" · ")]), summary: [["Kayıt", String(list.length)]] };
       },
     },
   ];
