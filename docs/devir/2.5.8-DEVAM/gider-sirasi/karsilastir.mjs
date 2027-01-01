@@ -1,0 +1,25 @@
+// dizi.mjs çıktılarının düzelen / bozulan sayımı. Kullanım: node karsilastir.mjs <yol 1|2> <çıktı.json> [...]
+import { readFileSync } from "node:fs";
+const [yol, ...files] = process.argv.slice(2);
+const rows = files.flatMap(f => JSON.parse(readFileSync(f)).map(r => ({ ...r, f: f.split("/").pop() })));
+const iyi = rows.filter(r => !r.hata);
+const ayni = (x, y, full) => x.bakiye === y.bakiye && (!full || (x.gecikmis === y.gecikmis && Object.keys(y.gider).every(k => x.gider[k] === y.gider[k])));
+const T = {}, ornek = {};
+for (const ref of ["r1", "r2"]) for (const full of [false, true]) {
+  const ad = `${ref} ${full ? "tam" : "bakiye"}`;
+  const s = { dizi: 0, eskiDogru: 0, yeniDogru: 0, duzelen: 0, bozulan: 0, yaklasan: 0, uzaklasan: 0 };
+  for (const r of iyi) {
+    const y = r[`v${yol}`], e = r.v, o = r[ref];
+    const ed = ayni(e, o, full), yd = ayni(y, o, full);
+    s.dizi += 1; s.eskiDogru += ed; s.yeniDogru += yd;
+    if (!ed && yd) s.duzelen += 1;
+    const not = ad => (ornek[ad] ||= []).push(`${r.f}#${r.i}`);
+    if (ed && !yd) { s.bozulan += 1; not(`${ad} bozulan`); }
+    if (!ed && !yd) { const d = Math.abs(y.bakiye - o.bakiye) - Math.abs(e.bakiye - o.bakiye); if (d < 0) s.yaklasan += 1; if (d > 0) { s.uzaklasan += 1; not(`${ad} uzaklaşan`); } }
+  }
+  T[ad] = s;
+}
+for (const [ad, s] of Object.entries(T)) console.log(ad.padEnd(10), JSON.stringify(s));
+const degisen = iyi.filter(r => JSON.stringify(r.v) !== JSON.stringify(r[`v${yol}`]));
+console.log(`yol ${yol}: toplam ${rows.length}, koşulamayan ${rows.length - iyi.length}, sonucu değişen ${degisen.length}, reddi değişen ${iyi.filter(r => r.retFark).length}, nedenler ${JSON.stringify([...new Set(rows.filter(r => r.hata).map(r => r.hata.slice(0, 120)))].slice(0, 4))}`);
+for (const [ad, l] of Object.entries(ornek)) console.log(ad, l.length, l.slice(0, 10).join(" "));
