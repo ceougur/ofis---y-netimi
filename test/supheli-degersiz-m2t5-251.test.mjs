@@ -302,7 +302,7 @@ describe("2.5.1 M2 tur 5 — ORTA-A: Otomatik Dağıt kartın toplamını düş�
       server.close();
     }
   });
-  it("dönem kilidi Kayıt Tarihi'ni kapsıyorsa kilit iletisi Değersiz iletisinden ÖNCE gelir", async () => {
+  it("dönem kilidi Borç Tarihi'ni kapsıyorsa kilit iletisi Değersiz iletisinden ÖNCE gelir", async () => {
     const { server, api } = await boot();
     try {
       const b = await base(api, "M2T5 Dağıt Kilit", { debtCard: true });
@@ -310,7 +310,7 @@ describe("2.5.1 M2 tur 5 — ORTA-A: Otomatik Dağıt kartın toplamını düş�
       const r = await api.post(`${PLANS}/${b.debt}/distribute`, { total: "100", count: 1, firstDue: "2026-11-01" });
       assert.equal(r.status, 409, r.error);
       assert.notEqual(r.code, "doubtful-writeoff-balance", r.error);
-      assert.match(r.error, /Kayıt Tarihi/, r.error);
+      assert.match(r.error, /Borç Tarihi/, r.error); // S-258-8 = A: yeni borç kartında kutunun adı
     } finally {
       server.close();
     }
@@ -371,7 +371,8 @@ describe("2.5.1 M2 tur 5 — ORTA-B: Silinenler taraması Silinenler'deki fatura
       for (let c = 0; c < 4; c += 1) {
         const a = await must("cari", api.post(ACC, { name: `M2T5 Tarama ${c}`, type: "customer", registeredOn: "2026-09-01", phone: nextPhone("473") }));
         const inv = await must("fatura", api.post(INV, saleBody(a.id, 2900)));
-        const other = await must("öbür fatura", api.post(INV, saleBody(a.id, 700)));
+        // 2.5.8 S-258-27 = A: faturadan değersiz yazılmış tutarın altına inen iade / iptal / tutar düşürme başka borç varken de durur (test/degersiz-iade-258). Öbür faturanın vadesi sonda: Değersiz ona düşmez, silinebilir.
+        const other = await must("öbür fatura", api.post(INV, { ...saleBody(a.id, 700), payment: { ...saleBody(a.id, 700).payment, dueDate: "2026-12-31" } }));
         await must("borç", api.post(`${ACC}/${a.id}/entries`, { kind: "debt", amount: "6400", date: "2026-09-12", note: "Borç" }));
         await must("bağlı", api.post(`${ACC}/${a.id}/entries`, pay("2876,45", "2026-09-17", inv.id)));
         const s = (await must("şüpheli", api.post(`${ACC}/${a.id}/doubtful`, { amount: "3000", date: "2026-09-17", reason: "lawsuit" }))).record.id;
@@ -453,7 +454,7 @@ describe("2.5.1 M2 tur 5 — ORTA-B: tek geçişte başka carinin silinen fatura
 // vakası + ikinci satırı da tarama gerektiren hâle getiren bağsız 10 (15.10; ikinci Değersiz'den ÖNCE yazıldı). Elle: Fatura 2.900 + Borç 6.400; 17.09 bağlı 2.876,45; S1 3.000 @17.09;
 // Değersiz 1.000 @17.09 (W1) → 5.423,55; S2 1.000 @01.10; fatura SİLİNİR → 2.523,55 (bağlı 2.876,45 artık bağsız — W1'in dünyasından "sonradan değişmiş" diye çıkar); bağsız 10 @15.10 →
 // 2.513,55; Değersiz 100 @15.10 (S2, W2) → 2.413,55. İhlal YOK (W1'in odası 3.000 ≥ 1.000). Daraltma W2'nin anından yapılsaydı silme görülmez, 2.876,45 W1'in dünyasında kalır → oda 123,55 <
-// 1.000 → YANLIŞ kırmızı.
+// 1.000 → YANLIŞ kırmızı. (2.5.8 S-258-59 = A: bağlı tahsilat Şüpheliye Al'dan SONRA yazılır; önce yazılan aynı günkü tahsilat şüpheliden düşmediği için fatura silinemezdi.)
 describe("2.5.1 M2 tur 5 — ORTA-B: daraltma taramayı gerektiren EN ESKİ satırdan", () => {
   it("iki satır da taramayı gerektiriyor, fatura aralarında silindi → ihlal yok, tam taramayla aynı, Mutabakat tamam", async () => {
     const { server, api, store } = await boot();
@@ -461,14 +462,15 @@ describe("2.5.1 M2 tur 5 — ORTA-B: daraltma taramayı gerektiren EN ESKİ sat�
       const a = await must("cari", api.post(ACC, { name: "M2T5 Ara Silme", type: "customer", registeredOn: "2026-09-01", phone: nextPhone("477") }));
       const inv = await must("fatura", api.post(INV, saleBody(a.id, 2900)));
       await must("borç", api.post(`${ACC}/${a.id}/entries`, { kind: "debt", amount: "6400", date: "2026-09-12", note: "Borç" }));
-      await must("bağlı", api.post(`${ACC}/${a.id}/entries`, pay("2876,45", "2026-09-17", inv.id)));
       const s = (await must("şüpheli", api.post(`${ACC}/${a.id}/doubtful`, { amount: "3000", date: "2026-09-17", reason: "lawsuit" }))).record.id;
+      // 2.5.8 S-258-27 = A: faturadan değersiz yazılmış tutarın altına inen iade / iptal / tutar düşürme başka borç varken de durur (test/degersiz-iade-258). Bağlı 2.900: fatura kapalı, silinebilir.
+      await must("bağlı", api.post(`${ACC}/${a.id}/entries`, pay("2900", "2026-09-17", inv.id)));
       await must("Değersiz 1.000", api.post(`${ACC}/${a.id}/doubtful/${s}/write-off`, { amount: "1000", date: "2026-09-17" }));
       const s2 = (await must("S2", api.post(`${ACC}/${a.id}/doubtful`, { amount: "1000", date: "2026-10-01", reason: "lawsuit" }))).record.id;
       await must("faturayı sil", api.del(`${INV}/${inv.id}`));
       await must("bağsız 10 @15.10", api.post(`${ACC}/${a.id}/entries`, pay("10", TODAY)));
       await must("Değersiz 100", api.post(`${ACC}/${a.id}/doubtful/${s2}/write-off`, { amount: "100", date: TODAY }));
-      assert.equal(await balanceOf(api, a.id), 2413.55);
+      assert.equal(await balanceOf(api, a.id), 2390);
       const fast = D.writeOffInvariantProblems(store, { parties: [a.id] });
       assert.deepEqual(fast, []);
       D.WRITE_OFF_TEST.fullTrash = true;

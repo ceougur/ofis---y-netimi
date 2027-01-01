@@ -247,11 +247,11 @@ const fileSize = bytes => {
   if (value >= 1024 ** 3) return `${MONEY.format(value / 1024 ** 3)} GB`;
   return `${MONEY.format(value / 1024 ** 2)} MB`;
 };
-// Devrin, Geri Al'ın ve Yenile'nin ZORUNLU yedeği alınamadı: adım, yedeği yazanın nedenine göre (devir-backups.mjs writeFailure); neden bilinmiyorsa iki sık neden birlikte.
+// Devrin, Geri Al'ın ve Yenile'nin ZORUNLU yedeği alınamadı: adım, yedeği yazanın nedenine göre (devir-backups.mjs writeFailure); neden bilinmiyorsa sık nedenler birlikte.
 const zorunluYedekAdimi = why => {
   if (/yer kalmadı/.test(why)) return "Yedeklerin bulunduğu diskte yer açın";
   if (/çok uzun/.test(why)) return "Şirketin adı çok uzunsa Yönetim › Şirketler'den kısaltın; programın yedek klasörüne yazabildiğini denetleyin";
-  return "Yedeklerin bulunduğu diskte yer açın ve dosyaları kullanan başka program (virüs tarayıcısı, eşitleme) varsa kapatın";
+  return "Yedeklerin bulunduğu diskte yer açın, yedek klasörünün salt okunur olmadığını denetleyin ve dosyaları kullanan başka program (virüs tarayıcısı, eşitleme) varsa kapatın";
 };
 const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
   "on-izleme-gerekli": () => ({
@@ -311,7 +311,8 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
   // alt hesap / cari, beklenen ve bulunan (en çok ilk 3 fark); (2) Ne Yapmalı — canlı dosyada da Mutabakat kırmızıysa o maddeyi düzeltme + Mutabakat Testi'ni çalıştırma; canlı yeşilse bunun
   // bir program hatası olduğu açıkça (destek tek çıkış, nedeniyle); ölçülemediyse Mutabakat adımı kalır (ders 4). Değişmezlerin hesabı DEĞİŞMEZ — yalnız ileti.
   // secenek (2.5.7 A37): Sadece Bakiyeyi Aktar seçiliyken veride düzeltilecek kayıt görünmüyorsa öbür seçim önerilir; açılış iki seçimde ayrı kurulur, açık kalemler ikisinde de geçer.
-  degismez: ({ adlar = [], farklar = [], canliKirmizi = null, secenek = "" } = {}) => {
+  // bagliPara (2.5.8 ET-55, S-258-41 = B; devir-worker.mjs bagliParalar): canlı yeşilken farkı doğuran seçili Kapatılacak Fatura'lar — neden ve çare onlarla yazılır (program hatası denmez).
+  degismez: ({ adlar = [], farklar = [], canliKirmizi = null, secenek = "", bagliPara = [] } = {}) => {
     const shown = farklar.slice(0, 3);
     const live = Array.isArray(canliKirmizi);
     const liveRed = live && canliKirmizi.length > 0;
@@ -322,6 +323,33 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
     const liveList = liveRed ? listText(canliKirmizi.length > 3 ? [...liveNames, `${countText(canliKirmizi.length - 3)} madde daha`] : liveNames) : "";
     const obur = secenek === "sadece-bakiye" ? ["Seçenekler adımında Cari Bakiye Tipi'ni “Borç ve Alacakları Aktar” yapıp devri yeniden deneyin (açık faturalar, taksitler ve borçlar iki seçimde de yeni yıla geçer)"] : [];
     const base = "Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı";
+    if (live && !liveRed && bagliPara.length) {
+      const ilk = bagliPara.slice(0, 5);
+      const tek = bagliPara.length === 1;
+      const kayit = row => `“${row.cari}” carisinin ${dayText(row.tarih)} tarihli ${tlText(row.tutarMinor)} tutarındaki ${{ cheque: "çeki", note: "senedi" }[row.tur] || "tahsilatı"}${row.no ? ` (${row.tur === "in" ? "Makbuz" : "Evrak No"} ${row.no}${row.faturaNo ? `, Fatura ${row.faturaNo}` : ""})` : row.faturaNo ? ` (Fatura ${row.faturaNo})` : ""}`;
+      // Bağı bu hâliyle değişmeyen evrak (Çek / Senet formu ve sunucu reddeder): çare önce geri almadır.
+      const engelli = (tur, yaz) => {
+        const evrak = bagliPara.filter(row => row.engel === tur);
+        const nolar = evrak.map(row => row.no).filter(Boolean).slice(0, 5);
+        return evrak.length ? [yaz(nolar.length ? ` (Evrak No ${nolar.join(", ")}${evrak.length > nolar.length ? " …" : ""})` : "")] : [];
+      };
+      const liste = listText([...ilk.map(kayit), ...(bagliPara.length > ilk.length ? [`${countText(bagliPara.length - ilk.length)} kayıt daha`] : [])]);
+      return {
+        baslik: "Devir Denetimi Tutmadı",
+        neOldu: `Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi${what}${diffs}`,
+        neden: `${base}. Şüpheli alacağı olan caride ${liste} geçen yılın bir faturasına bağlı. Fatura taksit kartına alındığı ya da kapandığı için ${tek ? "bu para" : "bu paralar"} bugün şüpheli alacaktan düşmüyor; devirden sonra fatura arşivde kalır ve ${tek ? "para" : "paralar"} şüpheli alacaktan düşerdi`,
+        neYapmali: [
+          `${tek ? "Bu kaydı" : "Bu kayıtları sırayla"} Düzenle ile açın (tahsilat cari kartında, çek ve senet Çek / Senet penceresinde), Kapatılacak Fatura'yı “Otomatik” yapıp kaydedin; ${tek ? "para" : "paralar"} o zaman carinin şüpheli alacağından düşer`,
+          ...engelli("islem", nolar => `Tahsil ya da ciro edilmiş evrakta${nolar} bu kutu açılmaz: önce evrakın kartında son işlemi geri alın, Kapatılacak Fatura'yı “Otomatik” yapın, sonra işlemi aynı günle yeniden girin`),
+          ...engelli("banka", nolar => `Bankaya tahsile verilmiş evrakta${nolar} bu kutu açılmaz: önce “Bankadan Geri Al”a basın, Kapatılacak Fatura'yı “Otomatik” yapın, sonra evrakı yeniden bankaya verin`),
+          "Ön Denetim adımında Yeniden Denetle'ye basıp devri yeniden deneyin",
+          ...obur,
+          "Yine durursa Devir Raporu'nu (PDF) indirip destek ekibine iletin",
+        ],
+        nereye: DEVIR_TARGETS.cari,
+        guvence: KOPYA_GUVENCE,
+      };
+    }
     return {
       baslik: "Devir Denetimi Tutmadı",
       neOldu: `Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi${what}${diffs}`,
@@ -1136,11 +1164,11 @@ const DEVIR_YENILE_NEDENLERI = Object.freeze({
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: YENILE_GUVENCE,
   }),
-  // 2.5.5 para-1: oturum açılırken yeni yılda iptal edilmiş iade kopyada da iptal edilir (routes/devir.mjs cancelLateReturns); program kopyada iptali kabul etmezse nedeni kendi cümlesiyle.
-  "iade-iptali": ({ no = "", tarih = "", cari = "", neden = "" } = {}) => ({
-    baslik: "Yeni Yılda İptal Edilen İade",
-    neOldu: `Yeni yılda iptal ettiğiniz ${no ? `${no} numaralı ` : ""}${dayText(tarih) ? `${dayText(tarih)} tarihli ` : ""}iade faturası${cari ? ` (cari “${cari}”)` : ""} geçen yılın kopyasında iptal edilemedi, düzeltme oturumu açılmadı`,
-    neden: `Kopyada iptal edilmeden açılan oturum yeni yıldaki iptalle çelişirdi. Programın yanıtı: ${String(neden || "").replace(/[.\s]+$/, "") || "yok"}`,
+  // 2.5.5 para-1: oturum açılırken yeni yılda iptal edilmiş (2.5.8: ya da silinmiş) iade kopyada da iptal edilir (routes/devir.mjs cancelLateReturns); program kopyada iptali kabul etmezse nedeni kendi cümlesiyle.
+  "iade-iptali": ({ no = "", tarih = "", cari = "", neden = "", silinmis = false } = {}) => ({
+    baslik: `Yeni Yılda ${silinmis ? "Silinen" : "İptal Edilen"} İade`,
+    neOldu: `Yeni yılda ${silinmis ? "sildiğiniz" : "iptal ettiğiniz"} ${no ? `${no} numaralı ` : ""}${dayText(tarih) ? `${dayText(tarih)} tarihli ` : ""}iade faturası${cari ? ` (cari “${cari}”)` : ""} geçen yılın kopyasında iptal edilemedi, düzeltme oturumu açılmadı`,
+    neden: `Kopyada iptal edilmeden açılan oturum yeni yıldaki ${silinmis ? "silme işlemiyle" : "iptalle"} çelişirdi. Programın yanıtı: ${String(neden || "").replace(/[.\s]+$/, "") || "yok"}`,
     neYapmali: ["Programın yanıtında yazan durumu yeni yılda düzeltip Devri Yenile'yi yeniden deneyin", "Sorun sürerse bu iletiyi destek ekibine iletin"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Verileriniz değişmedi",

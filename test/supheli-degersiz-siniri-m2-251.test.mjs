@@ -10,13 +10,15 @@
 //   BAŞ MİMAR (kâhin Y30-6): ekranın önerdiği tutar her zaman kabul edilir → öneri = sınır ile S155'in izin verdiğinin küçüğü.
 // BEKLENEN SAYILAR (ders 5): sınıf A1–A28 kâhinin elle tablosundan (test/bagimsiz/cari/senaryolar/d62-c5-m2-degersiz-siniri.json elleBeklenen — kodu görmeyen el, kâhin koşulmadan
 // yazıldı); m.9 / m.10 / m.11 karar girdisi §3'ten (m.10 sayıları girdide: 3.300 / 423,55 × 3 / −200 / 2.300) ve kurallardan elle (aşağıda her satırda). Programdan türetilmedi.
-// A19 (SK-55 = C): kâhin SUS; beklenen = DEĞİŞİKLİK ÖNCESİ programın (t251-m2-taban) ölçülen sonucu (bugünkü davranış korunur).
+// 2.5.8 S-258-11 ve S-258-59 = A (kullanıcı): şüpheliye almadan ÖNCE yazılmış aynı günkü ödeme (bağlı ya da bağsız) o kayıttan düşmez → kaydın kalanı ve her tarihin sınırı 3.000. S-M2-1 = B kayıttan
+//   SONRA yazılmış bağlı tahsilatta sürer (B sınıfları; beklenen sayılar A sınıflarının 2.5.7'deki elle sayıları). Değişen A beklentileri (A6, A7, A10, A19, A21, A25, A26) elle: borç 6.300, ödeme
+//   2.876,45 → bakiye 3.423,55; yazılan Değersiz'ler düşülür. Bağımsız dayanak: v2.4.9'un gerçek kodu bu sınıflarda aynı sonucu verir (supheli-degersiz-siniri-m2-v249-251).
 // Sahte saat 15.10.2026 (kâhinin 'bugün'ü; ders 13), akan saat (yazım sırası created_at → rowid; ders 31).
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { ADMIN_PASSWORD, loginAdmin, startTestServer } from "./helpers.mjs";
 import { apiOf, integrityOf, must } from "./banka-210-ortak.mjs";
-import { M2_NOW, M2_TODAY, m2Base, m2Classes, m2Deg, runM2Classes } from "./fixtures/m2-degersiz-senaryo.mjs";
+import { M2_NOW, M2_TODAY, m2Base, m2Classes, m2ClassesAfter, m2Deg, runM2Classes } from "./fixtures/m2-degersiz-senaryo.mjs";
 import * as doubtfulLib from "../server/lib/bank/doubtful.mjs";
 
 // Ad alanıyla içe aktarım: eski kodda (taban) olmayan yardımcı yalnız onu kullanan testi kırar, dosyanın yüklenmesini değil (ders 38 — kırmızının nedeni okunur).
@@ -37,16 +39,19 @@ const STEPS = {
   a3d1: OK, a3d2: OK, a3d3: OK, a3d4: CLOSED,
   a4d1: OK,
   a5d1: EXCEEDS, a5d2: OK, a5d3: CLOSED,
-  a6d1: EXCEEDS, a6d2: OK, a6d3: CLOSED,
-  a7d1: OK, a7d2: EXCEEDS, a7d3: OK, a7d4: CLOSED,
+  a6d1: OK, a6d2: OK, a6d3: OK,
+  a7d1: OK, a7d2: OK, a7d3: OK, a7d4: OK,
   a8d1: OK, a8d2: EXCEEDS, a8d3: OK,
   a9d1: EXCEEDS, a9d2: EXCEEDS, a9d3: OK,
-  a10d1: CLOSED, a10d2: CLOSED,
+  a10d1: OK, a10d2: OK,
   ...Object.fromEntries(["a11", "a12", "a13", "a14", "a15", "a16", "a17", "a18"].flatMap(p => [[`${p}d1`, OK], [`${p}d2`, CLOSED]])),
+  // 2.5.8 S-258-11 = A (kullanıcı): şüpheliye almadan ÖNCE yazılmış aynı günkü bağsız 50 şüpheliden düşmez → 2.950'den sonra kalan 50 de yazılır (önceden CLOSED; kâhin d62 eski kuralla).
+  a12d2: OK, a15d2: OK, a16d2: OK,
   a20d1: OK,
-  a21d1: EXCEEDS, a21d2: OK, a21d3: CLOSED,
-  a25d1: EXCEEDS, a25d2: OK,
-  a26d1: RET, a26d2: RET, a26d3: OK,
+  a21d1: OK, a21d2: OK, a21d3: OK,
+  a25d1: OK, a25d2: OK,
+  // Şüpheli dışı borç 3.423,55 − 3.000 = 423,55: ikinci kayıt (500) alınamaz, bu yüzden 3.000'in tamamı Değersiz yazılır.
+  "s:A26-S2": [400, "doubtful-exceeds-balance"], a26d1: OK, a26d2: CLOSED, a26d3: CLOSED,
   a27d1: EXCEEDS, a27d2: OK,
   a28d1: EXCEEDS, a28d2: OK,
   // Kilitli güne yazım (m.12): dönem kilidi (period-locked) — sınırdan önce.
@@ -60,15 +65,14 @@ const STEPS = {
   m11ad1: OK, m11ax: OK, m11ay: OK,
   m11bd1: OK, m11bx: OK, m11by: [409, "doubtful-writeoff-exceeds"], m11bd2: EXCEEDS, m11bd3: OK,
   m11cd1: OK, m11cn: OK,
-  // SK-55 = C: bugünkü davranış (t251-m2-taban ölçümü: 400 doubtful-writeoff-exceeds, sınır 73,55).
-  a19d1: EXCEEDS,
+  a19d1: OK,
 };
 const BALANCES = {
-  A1: 423.55, A2: 423.55, A3: 423.55, A4: 400, A5: 0, A6: 3300, A7: 3300, A8: 3300, A9: 423.55, A10: 2423.55,
-  A11: 423.55, A12: 423.55, A13: 423.55, A14: 423.55, A15: 423.55, A16: 423.55, A17: 423.55, A18: 423.55,
-  A20: 1923.55, A21: 3300, A25: 3300, A26: 500, A27: 423.55, A28: 3300,
+  A1: 423.55, A2: 423.55, A3: 423.55, A4: 400, A5: 0, A6: 3176.43, A7: 3276.43, A8: 3300, A9: 423.55, A10: 2423.53,
+  A11: 423.55, A12: 373.55, A13: 423.55, A14: 423.55, A15: 373.55, A16: 373.55, A17: 423.55, A18: 423.55,
+  A20: 1923.55, A21: 3176.43, A25: 3176.44, A26: 423.55, A27: 423.55, A28: 3300,
   M9: 1923.55, M10A: 3300, M10B: 423.55, M10C: 423.55, M10D: 423.55, M10E: -200, M10F: 2300, M11A: 423.55, M11B: 423.55, M11C: -576.45,
-  A19: 3373.55,
+  A19: 3273.55,
 };
 
 const bootM2 = async () => {
@@ -109,19 +113,52 @@ describe("M2 — sınıflar (kâhin d62 elle beklenenleri; girdi §3 m.1–m.12)
     assert.deepEqual(doubtfulProblems(ctx.store).map(item => item.key), []);
   });
   it("ret iletileri gerçek sınırı ve nedeni söyler (dk-ud3 DÜŞÜK-1, dk-ud4 'breaks')", () => {
-    assert.match(res.steps.a7d2.message, /en çok tutarı \(23,55 TL\) aşıyor/);
-    assert.match(res.steps.a7d2.message, /sonraki bir Değersiz Alacak satırını/);
     assert.match(res.steps.a9d1.message, /\(2\.000,00 TL\) aşıyor/);
-    assert.match(res.steps.a1d1.message, /\(3\.000,00 TL\) aşıyor.*faturaya bağlı tahsilatı Değersiz.den sonra sayılır/);
+    assert.match(res.steps.a1d1.message, /\(3\.000,00 TL\) aşıyor/);
     assert.match(res.steps.a5d1.message, /\(400,00 TL\) aşıyor; sınır: carinin borç bakiyesi/);
-    assert.match(res.steps.a10d1.message, /01\.10\.2026 tarihiyle değersiz alacak yazılamaz; yazılabilecek tutar kalmadı.* 17\.09\.2026 tarihiyle en çok 2\.000,00 TL yazılabilir\./);
-    assert.match(res.steps.a6d1.message, /18\.09\.2026 tarihiyle yazılabilecek en çok tutarı \(123,55 TL\)/);
     assert.match(res.steps.m11by.message, /geri yüklenemez.*\(2\.000,00 TL\) aşıyor/);
-    for (const id of ["a7d2", "a9d1", "a1d1"]) assert.doesNotMatch(res.steps[id].message, /kalan şüpheli tutarı \(/, `${id}: eski yanıltıcı ileti`);
+    for (const id of ["a9d1", "a1d1"]) assert.doesNotMatch(res.steps[id].message, /kalan şüpheli tutarı \(/, `${id}: eski yanıltıcı ileti`);
   });
   it("kayıtların durumu: kısmi zincir (A2 / A3) ve bağlı = şüpheli (A4) Değersiz Yazıldı, kalan 0", () => {
     for (const name of ["A2-S", "A3-S", "A4-S", "A1-S"]) assert.deepEqual(res.records[name], { writtenOffMinor: 300000, remainingMinor: 0, stateKey: "writtenOff" }, name);
     assert.equal(res.records["A9-S"].writtenOffMinor, 200000);
+  });
+});
+
+describe("M2 — kayıttan SONRA yazılmış aynı günkü bağlı tahsilat (S-M2-1 = B, S264): sınır tarihe göre", () => {
+  let ctx;
+  let res;
+  before(async () => {
+    ctx = await bootM2();
+    res = await runM2Classes(ctx.client, m2ClassesAfter());
+  });
+  after(() => ctx.server.close());
+
+  it("adımlar, bakiyeler ve Mutabakat Testi", async () => {
+    const want = {
+      b6d1: EXCEEDS, b6d2: OK, b6d3: CLOSED,
+      b7d1: OK, b7d2: EXCEEDS, b7d3: OK, b7d4: CLOSED,
+      b10d1: CLOSED, b10d2: CLOSED,
+      b21d1: EXCEEDS, b21d2: OK, b21d3: CLOSED,
+      b26d1: RET, b26d2: RET, b26d3: OK,
+      b25d0: [409, "period-locked"], b25d1: EXCEEDS, b25d2: OK,
+    };
+    const wrong = [];
+    for (const [id, item] of Object.entries(want)) {
+      const got = res.steps[id];
+      if (item === OK ? got.status !== 200 : item === RET ? got.status === 200 : got.status !== item[0] || got.code !== item[1]) wrong.push(`${id}: beklenen ${JSON.stringify(item)}, program ${got.status} ${got.code} ${got.message}`);
+    }
+    assert.deepEqual(wrong, []);
+    assert.deepEqual(res.balances, { B6: 3300, B7: 3300, B10: 2423.55, B21: 3300, B26: 500, B25: 3300 });
+    const integrity = await integrityOf(ctx.api);
+    assert.equal(integrity.ok, true, JSON.stringify(integrity.failures).slice(0, 900));
+  });
+  it("ret iletileri gerçek sınırı ve nedeni söyler", () => {
+    assert.match(res.steps.b7d2.message, /en çok tutarı \(23,55 TL\) aşıyor/);
+    assert.match(res.steps.b7d2.message, /sonraki bir Değersiz Alacak satırını/);
+    assert.match(res.steps.b10d1.message, /01\.10\.2026 tarihiyle değersiz alacak yazılamaz; yazılabilecek tutar kalmadı.* 17\.09\.2026 tarihiyle en çok 2\.000,00 TL yazılabilir\./);
+    assert.match(res.steps.b6d1.message, /18\.09\.2026 tarihiyle yazılabilecek en çok tutarı \(123,55 TL\)/);
+    assert.doesNotMatch(res.steps.b7d2.message, /kalan şüpheli tutarı \(/, "eski yanıltıcı ileti");
   });
 });
 
@@ -133,11 +170,14 @@ describe("M2 — liste 'writeOff' alanı, formun sınır ucu ve bildirim (S268 /
   const rec = async (cari, kayit) => (await must("liste", ctx.api.get(`/api/workspace/accounts/${ids.cari[cari]}/doubtful`))).records.find(item => item.id === ids.record[kayit]);
   before(async () => {
     ctx = await bootM2();
+    // Tahsilat kayıttan SONRA yazılmış (S-M2-1 = B: tarihe göre iki sınır); Q0: önce yazılmış (S-258-59 = A: tek sınır).
+    const once = { sira: "once" };
     const classes = [
-      { ad: "Q2", adimlar: [...m2Base("Q2"), m2Deg("q2d1", "Q2-S", "1000", "2026-09-17")] },
-      { ad: "Q6", adimlar: m2Base("Q6") },
-      { ad: "Q9", adimlar: [...m2Base("Q9"), { op: "tahsilat", cari: "Q9", ad: "Q9-N", tutar: "1000", tarih: "2026-10-01" }] },
-      { ad: "Q26", adimlar: [...m2Base("Q26"), { op: "al", cari: "Q26", ad: "Q26-S2", tutar: 500, tarih: "2026-09-25" }] },
+      { ad: "Q0", adimlar: m2Base("Q0") },
+      { ad: "Q2", adimlar: [...m2Base("Q2", once), m2Deg("q2d1", "Q2-S", "1000", "2026-09-17")] },
+      { ad: "Q6", adimlar: m2Base("Q6", once) },
+      { ad: "Q9", adimlar: [...m2Base("Q9", once), { op: "tahsilat", cari: "Q9", ad: "Q9-N", tutar: "1000", tarih: "2026-10-01" }] },
+      { ad: "Q26", adimlar: [...m2Base("Q26", once), { op: "al", cari: "Q26", ad: "Q26-S2", tutar: 500, tarih: "2026-09-25" }] },
       // Değersiz'den SONRA Şüpheliden Çıkar (komşu banka-230-supheli-bozma R'nin sırası): değişmez çıkarmayı reddetmez.
       { ad: "QR", adimlar: [...m2Base("QR"), m2Deg("qrd1", "QR-S", "100", "2026-09-17"), { op: "cikar", id: "qrx", kayit: "QR-S", tarih: "2026-09-18" }] },
     ];
@@ -147,6 +187,14 @@ describe("M2 — liste 'writeOff' alanı, formun sınır ucu ve bildirim (S268 /
   });
   after(() => ctx.server.close());
 
+  it("ödeme şüpheliye almadan önce yazılmışsa her tarihte aynı sınır: 17.09, 18.09 ve bugün 3.000; ipucunda neden yok", async () => {
+    for (const day of ["2026-09-17", "2026-09-18", M2_TODAY]) {
+      const at = await q("Q0", "Q0-S", day);
+      assert.deepEqual([at.limitMinor, at.offerMinor, at.why], [300000, 300000, "remaining"], day);
+    }
+    const r = await rec("Q0", "Q0-S");
+    assert.deepEqual([r.remainingMinor, r.stateKey, r.writeOff.today.limitMinor], [300000, "open", 300000]);
+  });
   it("S269: kısmi Değersiz'den sonra kayıt 'Değersiz Yazıldı' (kalan 0) görünür ama yazılabilir — liste alanı 17.09 tarihiyle 2.000, bugün 0", async () => {
     const r = await rec("Q2", "Q2-S");
     assert.equal(r.stateKey, "writtenOff");

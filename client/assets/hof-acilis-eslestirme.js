@@ -190,6 +190,8 @@
         return;
       }
       if (event.target.closest("[data-match-save]") && !saveReason(state) && !state.busy) {
+        const wrongDate = HOF.dateProblem(root);
+        if (wrongDate) return HOF.toast(wrongDate.message, { type: "error" });
         state.busy = true;
         const save = root.querySelector("[data-match-save]");
         save.disabled = true;

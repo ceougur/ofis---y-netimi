@@ -1142,7 +1142,7 @@
     }
   }
   async function removeAccount(account) {
-    const go = await HOF.confirm({ title: "Banka Hesabını Sil", message: `${accountLabel(account)} (${account.code}) silinsin mi?${account.opening?.amountMinor ? " Açılış bakiyesi ters kaydedilir." : ""} Aynı adla yeniden açabilirsiniz; alt hesap kodu (${account.glSub}) yeniden verilmez.`, confirmLabel: "Sil", danger: true });
+    const go = await HOF.confirm({ title: "Banka Hesabını Sil", message: `${accountLabel(account)} (${account.code}) silinsin mi?${account.opening?.amountMinor ? " Açılış bakiyesi ters kaydedilir." : ""} Aynı adla yeniden açabilirsiniz; alt hesap kodu (${account.glSub}) yeniden verilmez. ${HOF.trashHint()}`, confirmLabel: "Sil", danger: true });
     if (!go) return;
     try {
       await api(`/accounts/${encodeURIComponent(account.id)}`, { method: "DELETE" });
@@ -1386,9 +1386,16 @@
     error.textContent = "";
     const data = formData(form);
     if (next && pristine(data) && state.saved.length) return goWizard(state, state.legacy ? "legacy" : "done");
+    const wrongDate = HOF.dateProblem(form);
+    if (wrongDate) {
+      error.textContent = wrongDate.message;
+      wrongDate.input.focus();
+      return;
+    }
     const missing = [...form.querySelectorAll("[required]")].find(input => !String(input.value || "").trim());
     if (missing) {
       error.textContent = `"${missing.closest(".hof-field")?.querySelector("span")?.textContent.replace(/\s*\*\s*$/, "").trim()}" alanı boş bırakılamaz.`;
+      HOF.clearWhenFilled(missing, error);
       missing.focus();
       return;
     }
@@ -1645,7 +1652,7 @@
           ${td("Hesap", `${esc(plan.accountLabel || "—")}${plan.toAccountLabel ? `<small>${esc(plan.toAccountLabel)}</small>` : ""}`)}
           ${td("Tekrar", esc(plan.repeatLabel))}
           ${td("Açıklama", esc(plan.description || "—"))}
-          ${td("Tutar", `<b>${esc(signed(amount))}</b>${planExtraMinor(plan) ? `<small data-plan-extra>+ ${esc(PLAN_EXTRA[plan.kind].short)} ${esc(fmt(planExtraMinor(plan)))}</small>` : ""}`, "num")}
+          ${td("Tutar", `<b>${esc(signed(amount))}</b>${plan.extra?.minor ? `<small data-plan-extra>${plan.extra.minor < 0 ? "−" : "+"} ${esc(plan.extra.name)} ${esc(fmt(Math.abs(plan.extra.minor)))}</small>` : ""}`, "num")}
           ${td("Durum", plan.due ? '<span class="hof-plan-badge is-soon">Vadesi Geldi</span>' : '<span class="hof-plan-badge is-info">Planlı</span>')}
           <td class="hof-bank-actions-cell">${actions}</td>
         </tr>`;
@@ -2011,7 +2018,7 @@
       { name: "reference", label: "Referans", value: form0.reference || "", maxlength: 100, placeholder: "Dekont ya da talimat no" },
     ].filter(Boolean);
     const hiddenType = types.length === 1 && mode !== "correct" ? `<input type="hidden" name="type" value="${esc(initialType)}">` : "";
-    const extraHtml = `${hiddenType}<details class="hof-bank-adv" data-adv><summary>Gelişmiş Seçenekler</summary><div class="hof-bank-adv-body"><p class="hof-rep-note" data-gl-note></p></div></details><p class="hof-bank-preview-line" data-voucher-preview aria-live="polite"></p>`;
+    const extraHtml = `${hiddenType}<details class="hof-bank-adv" data-adv><summary>Gelişmiş Seçenekler</summary><div class="hof-bank-adv-body"><p class="hof-rep-note" data-gl-note></p></div></details><p class="hof-bank-preview-line" data-voucher-preview aria-live="polite"></p><p class="hof-bank-card-over" data-card-over aria-live="polite" hidden></p>`;
     let formNode = null;
     let picker = null;
     const rateTouched = { value: Boolean(form0.taxRate) };
@@ -2062,6 +2069,7 @@
         if (kind === "transfer") {
           Object.assign(body, { toAccountId: data.toAccountId, channel: data.channel || "" });
           if (mode !== "plan" && String(data.valueDate || "").trim()) body.valueDate = data.valueDate;
+          else if (mode === "correct") body.valueDate = data.date; // boşaltılan valör = işlem tarihi
           const fee = String(data.feeAmount || "").trim();
           body.feeAmount = fee || "0";
           if (fee) Object.assign(body, { feeTax: data.feeTax, feeType: data.feeType, ...(data.feeTax !== "none" && String(data.feeRate || "").trim() ? { feeRate: data.feeRate } : {}) });
@@ -2280,7 +2288,18 @@
         syncBalanceLines();
       });
     }
+    // 2.5.8 S-258-15 (ET-K4): borçtan fazla kart ödemesinde yazı çıkar, kayıt durmaz (kart harcamalarını programa girmeyen ofis her ay sorguya çekilmesin). Yalnız yeni işlemde.
+    const cardOver = () => {
+      const node = form.querySelector("[data-card-over]");
+      if (!node) return;
+      const amount = mode === "create" && typeNow() === "card_payment" ? previewMinor(field("amount")?.value) : null;
+      const card = accounts.find(account => account.id === field("cardAccountId")?.value);
+      const left = amount && Number.isFinite(card?.balanceMinor) ? card.balanceMinor + amount : 0; // kart bakiyesi borçta eksidir
+      node.hidden = left <= 0;
+      node.textContent = left > 0 ? `${accountOption(card).label} kartının borcu ${fmt(Math.max(0, -card.balanceMinor))}. Ödeme kaydedilirse ${fmt(left)} kartta alacak olarak kalır. Karttan yapılan harcamalar girilmemiş olabilir.` : "";
+    };
     const preview = () => {
+      cardOver();
       const node = form.querySelector("[data-voucher-preview]");
       if (!node) return;
       effect = {};
@@ -2357,11 +2376,22 @@
     // v2.2.0 (İz 2.3): Kart Borcu Ödemesi'nde ödeyen hesap kartın bağlı olduğu banka hesabıyla dolu gelir (kullanıcı hesabı kendisi
     // değiştirmediyse; Düzelt'te asıl işlemin hesabı korunur). Bağlı banka pasif ya da seçilemiyorsa önceki varsayılan kalır.
     let payerTouched = mode === "correct";
+    // 2.5.8 S-258-16: kredi işleminde de kredinin bankasındaki hesap (Vadesiz varsa o) gelir; o bankada hesap yoksa önceki varsayılan kalır.
     const syncPayer = () => {
-      if (typeNow() !== "card_payment" || payerTouched) return;
-      const card = accounts.find(account => account.id === field("cardAccountId")?.value);
+      const kind = typeNow();
       const select = field("accountId");
-      if (card?.parentId && select && [...select.options].some(option => option.value === card.parentId)) select.value = card.parentId;
+      if (payerTouched || !select) return;
+      const options = [...select.options].map(option => accounts.find(account => account.id === option.value)).filter(Boolean);
+      let pick = null;
+      if (kind === "card_payment") pick = options.find(account => account.id === accounts.find(card => card.id === field("cardAccountId")?.value)?.parentId);
+      else if (LOAN_KINDS.has(kind)) {
+        const bankName = accounts.find(account => account.id === field("loanAccountId")?.value)?.bankName;
+        const same = options.filter(account => account.bankName === bankName);
+        pick = same.find(account => account.id === select.value) || same.find(account => account.kind === "demand") || same[0];
+      }
+      if (!pick || pick.id === select.value) return;
+      select.value = pick.id;
+      syncBalanceLines();
     };
     form.addEventListener("change", event => {
       if (event.target.matches?.('[name="accountId"]')) payerTouched = true;
@@ -2372,7 +2402,7 @@
         lastVat = vatNow;
       }
       sync();
-      if (event.target.matches?.('[name="cardAccountId"], [name="type"]')) syncPayer();
+      if (event.target.matches?.('[name="cardAccountId"], [name="loanAccountId"], [name="type"]')) syncPayer();
     });
     form.addEventListener("input", event => {
       if (event.target.matches?.('[name="taxRate"]')) rateTouched.value = true;
@@ -2448,10 +2478,10 @@
   // bankanın çektiği toplamı yazıyor, faiz ikinci kez düşüyordu.
   const PLAN_EXTRA = { loan_repay: { name: "interestAmount", label: "Faiz Tutarı", short: "Faiz" }, interest_out: { name: "taxAmount", label: "BSMV / KKDF Tutarı", short: "BSMV / KKDF" } };
   const planExtraMinor = plan => (PLAN_EXTRA[plan.kind] ? previewMinor(plan.spec?.[PLAN_EXTRA[plan.kind].name]) || 0 : 0);
-  /** Plan penceresinde kutusu olmayan ek kesinti: transferin ücreti, gelen faizin stopajı. */
+  /** Plan penceresinde kutusu olmayan ek kesinti: transferin ücreti ve masrafın BSMV'si (sunucunun hesapladığı tutar), gelen faizin stopajı. */
   const planExtraNote = plan => {
-    const fee = plan.kind === "transfer" ? previewMinor(plan.spec?.feeAmount) || 0 : 0;
-    if (fee) return ` Transfer ücreti (${fmt(fee)}) ayrıca çıkar.`;
+    const added = ["transfer", "fee"].includes(plan.kind) ? plan.extra?.minor || 0 : 0;
+    if (added > 0) return ` ${plan.kind === "fee" ? "BSMV" : "Transfer ücreti"} (${fmt(added)}) ayrıca çıkar.`;
     const rate = plan.kind === "interest_in" ? previewPpm(plan.spec?.stoppageRate) || 0 : 0;
     return rate ? ` Stopaj (%${plan.spec.stoppageRate}) bu tutardan ayrıca kesilir.` : "";
   };

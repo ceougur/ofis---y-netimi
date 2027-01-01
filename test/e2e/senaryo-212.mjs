@@ -1,3 +1,4 @@
+// 2.5.8 (S-258-8 = A): Yeni Borç kartının tarihi BUGÜNDÜR ve adı Borç Tarihi (2.0.12'nin "carinin tarihi" kuralı yalnız Mevcut Borç kartında sürer); carilerin kayıt tarihi hiçbir adımda değişmez.
 // Gerçek kullanıcı senaryosu (v2.0.12): taksit kartının Kayıt Tarihi carinin kayıt tarihidir. Müşterinin şikâyeti
 // ("tahsilat girince kayıt tarihi değişiyor"): kart formu ve toplu taksitlendirme bugünü yazıyordu. Beş yol arayüzden:
 // tek kart (cari seçimi, ad önerisi, elle tarih), cari kartından "+ Taksit Planı", toplu taksitlendirme, tablodaki
@@ -88,7 +89,8 @@ const closeTop = async page => {
 const admin = await newPage();
 let exitCode = 0;
 const dayOf = () => admin.$eval(`${top} input[name="registeredOn"]`, node => node.value);
-const cardDay = () => admin.evaluate(() => { const dt = [...document.querySelectorAll(".hof-modal-backdrop.is-visible dt")].find(node => node.textContent.trim() === "Kayıt Tarihi"); return dt?.nextElementSibling?.textContent.trim() || ""; });
+const bugun = () => today().split("-").reverse().join(".");
+const cardDay = () => admin.evaluate(() => { const dt = [...document.querySelectorAll(".hof-modal-backdrop.is-visible dt")].find(node => node.textContent.trim() === "Borç Tarihi"); return dt?.nextElementSibling?.textContent.trim() || ""; });
 const openNewCard = async () => {
   await admin.click('#hof-sidecard [data-action="plans"]');
   await admin.waitForSelector('.hof-plans [data-act="new"]');
@@ -106,7 +108,7 @@ const saveCard = async (total = "12000") => {
   await admin.fill(`${top} input[name="count"]`, "4");
   await admin.fill(`${top} input[name="firstDue"]`, isoAhead(10));
   await admin.click(`${top} button[type="submit"]`);
-  await admin.waitForFunction(() => [...document.querySelectorAll(".hof-modal-backdrop.is-visible dt")].some(node => node.textContent.trim() === "Kayıt Tarihi"), null, { timeout: 8000 });
+  await admin.waitForFunction(() => [...document.querySelectorAll(".hof-modal-backdrop.is-visible dt")].some(node => node.textContent.trim() === "Borç Tarihi"), null, { timeout: 8000 });
 };
 const closeAll = async () => { for (let i = 0; i < 5 && (await admin.$(modal)); i += 1) await closeTop(admin); };
 try {
@@ -127,29 +129,29 @@ try {
     }
   });
 
-  await step("1. Taksitler → + Yeni Kart → cari seçilir: Kayıt Tarihi ve Grup cariden gelir; İlk Vade, Taksit Sayısı'nın yanında", async () => {
+  await step("1. Taksitler → + Yeni Kart → cari seçilir: Borç Tarihi bugün, Grup cariden gelir; İlk Vade, Taksit Sayısı'nın yanında", async () => {
     await openNewCard();
     ok((await dayOf()) === today(), "cari seçilmeden: bugün");
     const help = await admin.$eval(`${top} input[name="registeredOn"]`, node => node.closest(".hof-field")?.innerText || "");
-    ok(/cari seçilince carinin tarihi gelir/.test(help), `yardım metni: ${help.replace(/\s+/g, " ").slice(0, 120)}`);
+    ok(/Borç Tarihi/.test(help) && /Borç carinin hesabına bu tarihte yazılır/.test(help), `yardım metni: ${help.replace(/\s+/g, " ").slice(0, 120)}`);
     const row = await admin.evaluate(() => { const box = name => document.querySelector(`.hof-modal-backdrop.is-visible:last-of-type [name="${name}"]`)?.getBoundingClientRect(); const c = box("count"); const f = box("firstDue"); const t = box("total"); const g = box("groupId"); return { same: Math.abs(c.y - f.y) < 4, aboveGroup: f.y < g.y, afterTotal: c.y > t.y }; });
     ok(row.same && row.aboveGroup && row.afterTotal, "İlk Vade, Taksit Sayısı ile aynı satırda; tutarın hemen altında, grubun üstünde");
     await pickCari("Yasemin Taşkıran");
-    ok((await dayOf()) === "2026-03-05", `cari seçilince Kayıt Tarihi carinin tarihi: ${await dayOf()}`);
+    ok((await dayOf()) === today(), `cari seçilince Borç Tarihi bugün: ${await dayOf()}`);
     const group = await admin.$eval(`${top} select[name="groupId"]`, node => node.options[node.selectedIndex]?.textContent || "");
     ok(/34 SRV 202/.test(group), `grup cariden: ${group}`);
     await shot(admin, "yeni-kart-cari-secildi");
     await saveCard();
-    ok((await cardDay()) === "05.03.2026", `kaydedilen kartta Kayıt Tarihi: ${await cardDay()}`);
+    ok((await cardDay()) === bugun(), `kaydedilen kartta Borç Tarihi: ${await cardDay()}`);
     await shot(admin, "kart-kayit-tarihi");
     await closeAll();
   });
 
-  await step("2. Ad yazılınca aynı adlı cari önerilir: tarih yine cariden; elle değiştirilen tarih korunur", async () => {
+  await step("2. Ad yazılınca aynı adlı cari önerilir: tarih yine bugün; elle değiştirilen tarih korunur", async () => {
     await openNewCard();
     await admin.fill(`${top} input[name="name"]`, "Deniz Ak");
-    await admin.waitForFunction(() => document.querySelector('.hof-modal-backdrop.is-visible:last-of-type input[name="registeredOn"]')?.value === "2026-05-15", null, { timeout: 5000 });
-    ok(true, "ad yazıldı → cari önerildi → Kayıt Tarihi 15.05.2026");
+    await admin.waitForTimeout(1200);
+    ok((await dayOf()) === today(), "ad yazıldı → cari önerildi → Borç Tarihi bugün");
     await closeAll();
     await openNewCard();
     await admin.fill(`${top} input[name="registeredOn"]`, "2026-01-20");
@@ -159,20 +161,20 @@ try {
     await closeAll();
   });
 
-  await step("3. Cari kartından \"+ Taksit Planı\": tarih carinin tarihi", async () => {
+  await step("3. Cari kartından \"+ Taksit Planı\": borç bugüne", async () => {
     await admin.click('#hof-sidecard [data-action="accounts"]');
     await admin.locator(`${top} tr`, { hasText: "Deniz Ak" }).first().click();
     await admin.waitForSelector(`${top} [data-act="newPlan"]`);
     await admin.click(`${top} [data-act="newPlan"]`);
     await admin.waitForSelector(`${top} input[name="registeredOn"]`);
     await admin.waitForTimeout(400);
-    ok((await dayOf()) === "2026-05-15", `cari kartından açılan formda: ${await dayOf()}`);
+    ok((await dayOf()) === today(), `cari kartından açılan formda: ${await dayOf()}`);
     await saveCard("6000");
-    ok((await cardDay()) === "15.05.2026", "kart 15.05.2026 ile açıldı");
+    ok((await cardDay()) === bugun(), "kart bugünün tarihiyle açıldı");
     await closeAll();
   });
 
-  await step("4. Toplu taksitlendirme (Cari Seç): her kart kendi carisinin tarihini alır", async () => {
+  await step("4. Toplu taksitlendirme (Cari Seç): herkese aynı tutar yeni borçtur, bugüne yazılır", async () => {
     await admin.click('#hof-sidecard [data-action="plans"]');
     await admin.waitForSelector('.hof-plans-filters [data-act="pick"]');
     await admin.click('.hof-plans-filters [data-act="pick"]');
@@ -191,11 +193,11 @@ try {
     await closeAll();
     const plans = (await call(admin, "/api/workspace/plans?status=all")).data.plans;
     const dayOfPlan = name => plans.find(plan => plan.name === name)?.registeredOn;
-    ok(dayOfPlan("Kerem Aydın") === "2026-02-10" && dayOfPlan("Selin Yurt") === "2026-06-21", `toplu kartlar: Kerem ${dayOfPlan("Kerem Aydın")}, Selin ${dayOfPlan("Selin Yurt")}`);
+    ok(dayOfPlan("Kerem Aydın") === today() && dayOfPlan("Selin Yurt") === today(), `toplu kartlar: Kerem ${dayOfPlan("Kerem Aydın")}, Selin ${dayOfPlan("Selin Yurt")}`);
     await admin.click('#hof-sidecard [data-action="plans"]');
     await admin.waitForTimeout(1200);
     const list = await admin.$eval(".hof-plans", node => node.innerText);
-    ok(/kayıt 10\.02\.2026/.test(list) && /kayıt 21\.06\.2026/.test(list) && /kayıt 05\.03\.2026/.test(list), "Taksitler listesinde her kişinin kendi kayıt tarihi");
+    ok(list.split(`· borç ${bugun()}`).length === 5 && !/kayıt \d/.test(list), "Taksitler listesinde dört kartın borç tarihi bugün");
     await shot(admin, "taksitler-listesi");
     await closeAll();
     const accounts = (await call(admin, "/api/workspace/accounts")).data.accounts;
@@ -204,8 +206,8 @@ try {
 
   // 2.4.4 (E8; kullanıcı 21.10.2026 "orta tablodaki Excel'deki kayıttan taksit olmasın, cariye kaydedip oradan yapsın"): kayıttan Tahsilat ve "Taksit planı
   // oluşturun" kısa yolu kalktı. Tablodaki kişiye tahsilat (zil / Tahsilat Takvimi) carisi yoksa önce cari açtırır; Kayıt Tarihi tablodan gelir, kart cari
-  // kartından "+ Taksit Planı" ile açılır ve carinin tarihini alır (kişi bir kez girilir).
-  await step("5. Tablodaki kayıttan: önce cari (Kayıt Tarihi tablodaki kolondan) → cari kartından \"+ Taksit Planı\": kart aynı tarihle", async () => {
+  // kartından "+ Taksit Planı" ile açılır (kişi bir kez girilir); borç bugüne yazılır.
+  await step("5. Tablodaki kayıttan: önce cari (Kayıt Tarihi tablodaki kolondan) → cari kartından \"+ Taksit Planı\": borç bugüne", async () => {
     const key = await admin.evaluate(() => (window.HOF.data?.rows || []).find(row => Object.values(row).includes("Mert Çelik"))?.__hofKey || "");
     ok(Boolean(key), `Mert Çelik kaydı tabloda (${key})`);
     await admin.evaluate(k => window.HOF.workspace.payment({ key: k, title: "Mert Çelik" }), key);
@@ -223,10 +225,10 @@ try {
     await admin.click(`${modal} [data-act="newPlan"]`);
     await admin.waitForSelector(`${top} input[name="registeredOn"]`);
     await admin.waitForTimeout(500);
-    ok((await dayOf()) === "2026-01-14", `cariden açılan kart formunda carinin tarihi: ${await dayOf()}`);
+    ok((await dayOf()) === today(), `cariden açılan kart formunda Borç Tarihi: ${await dayOf()}`);
     await shot(admin, "kayittan-cari-taksit-plani");
     await saveCard("18000");
-    ok((await cardDay()) === "14.01.2026", "kart 14.01.2026 ile açıldı");
+    ok((await cardDay()) === bugun(), "kart bugünün tarihiyle açıldı");
     await closeAll();
   });
 
