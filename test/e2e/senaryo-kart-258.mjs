@@ -228,6 +228,21 @@ try {
     ok(metin.includes("Ödendi") && !/Vadesi Geçti|Taksitte/.test(metin), "pencerede Ödendi");
     await shot("10-fatura-odendi");
   });
+  await adim("11 Taksitleri yazılmamış kartta İndirim pencere açmaz, ne yapılacağını söyler (S-258-91)", async () => {
+    const can = await o.cari("Can Uz", "customer");
+    await must("borç", api.post(`${W}/accounts/${can}/entries`, { kind: "debt", amount: "1200", date: "2026-10-01" }));
+    const T = (await must("kart", api.post(`${W}/plans`, { name: "Can Uz", accountId: can, registeredOn: BUGUN, total: "1200", mode: "manual", coversBalance: true }))).id;
+    await ac(T);
+    await page.click(`${UST} [data-act="discount"]`);
+    await page.waitForFunction(() => document.body.innerText.includes("Önce Otomatik Dağıt ya da + Taksit ile bölün, sonra indirimi yazın."));
+    esit(await page.locator(`${UST} form [name="spread"]`).count(), 0, "indirim penceresi açılmadı");
+    await shot("11-bolunmemis");
+    await must("dağıt", api.post(`${W}/plans/${T}/distribute`, { count: 2, firstDue: "2026-12-05", everyMonths: 1 }));
+    await ac(T);
+    await act("discount");
+    esit(await baslik(), "Taksit İndirimi", "bölününce pencere açılır");
+    await o.kapat();
+  });
 } finally {
   await o.bitir();
 }
