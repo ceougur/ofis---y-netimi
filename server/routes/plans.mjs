@@ -349,15 +349,18 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const discount = frozen ? 0 : roundMoney(Math.min(shown.nettedNote, [...(map?.values() || [])].reduce((sum, row) => sum + discountOf(row), 0)));
     if (!frozen && all.get(plan.accountId)?.avansSplit?.has(plan.id)) shown = splitShown(ledger.totals, remaining, shown);
     // 2.5.7 (A32; S129 = A: "Kalan 0 · Tamamlandı"): Mevcut Borç kartı, bölünmemiş kısmı da kapanınca (gösterilen Kalan 0) biter; o kısmı hâlâ açık olan bitmez. Taksitsiz Yeni Borç / fatura kartı bugünkü gibi.
+    // 2.5.8: faturanın kartında o kısım (düşen avans) kuyruk kalanının içindedir; Kalan 0 ise kart biter.
     const ownLeft = roundMoney(ledger.totals?.remaining ?? 0);
+    const unsplit = unsplitRow(plan, all.get(plan.accountId));
+    const advance = frozen ? 0 : closedOf(unsplit);
     const unplanned = plan.coversBalance ? roundMoney(Math.max(0, (ledger.totals?.total ?? 0) - (ledger.totals?.planned ?? 0))) : 0;
-    const settled = (ledger.totals?.total ?? 0) > 0.005 && remaining <= 0.005 && items.every(item => item.state === "paid") && (ownLeft <= 0.005 || (items.length > 0 && unplanned <= 0.005) || (all.get(plan.accountId)?.coverage?.has(plan.id) && shown.remaining <= 0.005));
+    const settled = (ledger.totals?.total ?? 0) > 0.005 && remaining <= 0.005 && items.every(item => item.state === "paid") && (ownLeft <= 0.005 || unsplit || (items.length > 0 && unplanned <= 0.005) || (all.get(plan.accountId)?.coverage?.has(plan.id) && shown.remaining <= 0.005));
     if (!closed) state = settled || (ledger.returnedAll && remaining <= 0.005) ? "done" : overdue.length || lateExtras.length ? "overdue" : "active";
     return {
       ...ledger,
       items,
       // ownOverdue: kartın kendi hesabıyla gecikmiş (taksit − kart tahsilatı; eski anlam) — onarım / göç karşılaştırmaları için.
-      totals: { ...ledger.totals, paid: shown.paid, remaining: shown.remaining, returned: shown.returned, nettedNote: shown.nettedNote, nettedBuy: shown.nettedBuy, ...(discount ? { discount } : {}), queueRemaining: remaining, accountPaid, overdue: roundMoney(overdue.reduce((sum, item) => sum + item.remaining, 0) + lateExtras.reduce((sum, item) => sum + item.remaining, 0)), overdueCount: overdue.length, overdueRest: roundMoney(lateExtras.reduce((sum, item) => sum + item.remaining, 0)), overdueExtras, ownOverdue: ledger.totals.overdue ?? 0 },
+      totals: { ...ledger.totals, paid: shown.paid, remaining: shown.remaining, returned: shown.returned, nettedNote: shown.nettedNote, nettedBuy: shown.nettedBuy, ...(discount ? { discount } : {}), ...(advance ? { advance } : {}), queueRemaining: remaining, accountPaid, overdue: roundMoney(overdue.reduce((sum, item) => sum + item.remaining, 0) + lateExtras.reduce((sum, item) => sum + item.remaining, 0)), overdueCount: overdue.length, overdueRest: roundMoney(lateExtras.reduce((sum, item) => sum + item.remaining, 0)), overdueExtras, ownOverdue: ledger.totals.overdue ?? 0 },
       next: next ? { id: next.id, seq: next.seq, dueDate: next.dueDate, remaining: next.remaining, days: next.days, state: next.state } : null,
       // S118 = B: kartın KENDİ hesabıyla sıradaki taksit (formun önerdiği tutar; ledger.next = allocate).
       ownNext: ledger.next || null,
@@ -488,6 +491,9 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // OLMAYANLAR — kartın taksitlere bölünmemiş kalanı (vade = kartın açılış günü) ve Taksit İadesi (iadeler tahsilatı aşınca; vade = son iade günü) — takvim / zil / Vade Takip /
   // nakit akışı kalemidir. Önceden gecikmişte sayılıyor, bu listelerde görünmüyordu (dar kontrol DK-C5B O-3). Kapatılmış kartta yok (kalan Kartı Kapat ile kapanır).
   const QUEUE_EXTRAS = [["rest", "Taksitlendirilmemiş Kalan"], ["back", "Taksit İadesi"]];
+  /** 2.5.8 (S-258-44 = A): faturanın kartında taksitlere bölünmemiş kısım — düşen avansın karşılığı. Mevcut Borç kartında o kısım alttaki borçtadır (null). */
+  const unsplitRow = (plan, tyk) => (plan.coversBalance && tyk && !tyk.coverage?.has(plan.id) ? tyk.installments?.get(plan.id)?.get("rest") || null : null);
+  const closedOf = row => (row ? roundMoney(Math.max(0, row.amount - row.remaining)) : 0);
   function queueExtras(plan, all, day) {
     // 2.5.0 Ç7b tur 3b: Borçta Kalsın ile kapatılmış kartın kalemleri de (kalan borçta); kalanı düşülmüş eski kapalı kartta yok.
     const map = plan.accountId && all && !waivesRemaining(plan) ? all.get(plan.accountId)?.installments.get(plan.id) : null;
@@ -1706,12 +1712,15 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         discounts = discountGuard(plan.accountId, user);
         store.run(`UPDATE plans SET ${FREEZE_CLOSE}, total = ?, updated_by = ?, updated_at = ? WHERE id = ?`, total, user.id, now(), plan.id);
       }
-      const items = distributionInput(body, total, plan.registeredOn);
+      // 2.5.8: avansla kapanan kısım bölünmez (kapora sonraki taksitlere kaymaz).
+      const advance = plan.coversBalance && plan.accountId ? closedOf(unsplitRow(plan, queueByLedger(plan.accountId, accounts()?.detail?.(plan.accountId, user, { withRemaining: false })?.ledger))) : 0;
+      if (advance > 0.005 && !(total - advance > 0.005)) throw new HttpError(409, "Kartın tamamı avansla ödendi; taksitlere bölünecek tutar yok.", { code: "plan-advance-covers" });
+      const items = distributionInput(body, roundMoney(total - advance), plan.registeredOn);
       replaceItems(plan.id, items);
       writeOffGuard?.check();
       discounts?.check("Otomatik Dağıt kaydedilemez");
       respreadPlan(user, plan.id);
-      audit(user, "plan.distributed", plan.id, { total, count: items.length, firstDue: items[0].dueDate });
+      audit(user, "plan.distributed", plan.id, { total, count: items.length, firstDue: items[0].dueDate, ...(advance > 0.005 ? { advance } : {}) });
       return detail(plan.id, user);
     });
     changed(user, { planId: plan.id });

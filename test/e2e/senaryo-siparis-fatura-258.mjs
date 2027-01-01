@@ -173,6 +173,16 @@ try {
     kalani = f.id;
     esit([await taksitler(f), await kalan(s1), (await siparis(s1)).stateLabel, await o.bakiye(veli)], [[2000, 2000, 2000, 2000, 2000], [0], "Tamamlandı", 10000], "kart ekrandaki tutar");
     await shot("4-kart");
+    // Taksit kartı: avansla ödenen kısım uyarı değil bilgi; Otomatik Dağıt onu bölmez.
+    await page.evaluate(id => void window.HOF.plans.open(id), f.planId);
+    await yazi(`${MODAL} [data-plan-advance]`, "avansla ödendi; taksitler kalan", "kart avansı söyler");
+    const kart = await o.metin(`${MODAL} .hof-plans-modal`);
+    ok(/Kartın \S*5\.000,00\S*.* kısmı avansla ödendi; taksitler kalan .*10\.000,00/.test(kart) && !/Taksitlerin toplamı/.test(kart), `yanlış uyarı yok: ${kart.slice(0, 400)}`);
+    await shot("4-taksit-karti");
+    await page.click(`${MODAL} [data-act="distribute"]`);
+    await yazi(`${UST} .hof-modal-text`, "düşülür; kalan", "Otomatik Dağıt avansı düşer");
+    await shot("4-otomatik-dagit");
+    await o.kapat();
   });
 
   await adim("5. Dokunmadan kaydet: siparişe bağlı fatura ve taslak", async () => {
