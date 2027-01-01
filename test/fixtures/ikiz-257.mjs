@@ -275,7 +275,9 @@ async function taraf({ now, company = "" }) {
   };
   // Kaydedilmiş belgenin silinmesi (S-258-31 = A).
   for (const tur of ["fatura", "pesin-taksitli", "alis", "siparis-fatura", "iade", "nakit-iade"]) adimlar[`${tur}-siler`] = async (o, x) => {
-    const { id } = (tur.endsWith("iade") ? o.iade : o.belge).filter(b => b.a === tur)[x.f];
+    const hedef = ((tur.endsWith("iade") ? o.iade : o.belge) || []).filter(b => b.a === tur)[x.f];
+    if (!hedef) throw Object.assign(new Error("silinecek belge kurulamadı"), { ret: 409, kod: "belge-yok" });
+    const { id } = hedef;
     await ok(`${tur} sil`, api.del(w(`invoices/${id}?cashForce=1&force=1`)));
     return silinen(id);
   };
