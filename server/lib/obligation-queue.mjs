@@ -602,18 +602,12 @@ function implicitRefunds(input) {
   const noteKeyOf = item => (item.kind === "note" ? item.line.sourceId : item.line?.origin === "stock" ? item.line.sourceId || "" : "");
   const isNote = item => Boolean(noteKeyOf(item)) && !item.due;
   const openNotes = first.items.filter(item => isNote(item) && item.left > 0);
-  // Bir tarafın iadelerinin geri ödeme dışında kapattığı − iadeye gidemeyen paranın (bağlı, karttan) boşta kalanı: bağsız paranın iade yüzünden boşta kalan kısmı en çok budur. Borcu başka parayla
-  // kapanmış Mevcut Borç kartının taksitleri (tüketilen borcu aşar) yalnız o kartın tahsilatını taşır; böyle caride kural 2.5.7'deki gibi kalır: kartta olmayan borç Kalan'da görünmesin.
+  // Bir tarafın iadelerinin geri ödeme dışında kapattığı: bağsız paranın iade yüzünden boşta kalan kısmı en çok budur. Borcu başka parayla kapanmış Mevcut Borç kartının taksitleri (tükettiği borcu
+  // aşar) yalnız o kartın tahsilatını taşır; böyle caride kural 2.5.7'deki gibi kalır (0), yoksa ödenmiş satışın kartında Kalan görünür.
   const ownReturned = (state, side) => {
     const sumOf = (rows, field) => (rows || []).reduce((total, row) => total + row[field], 0);
     for (const card of state.cards.values()) if (card.kind === "cover" && sumOf(card.installments, "amount") > sumOf(card.consumedFrom, "take")) return 0;
-    let sum = 0;
-    for (const item of state.items) {
-      if (item.side !== side) continue;
-      if (isNote(item)) for (const c of item.closures) sum += c.reverse && c.payer?.due && c.payer.kind !== "pseudo" ? c.amount : 0;
-      else if (!item.due && !isMoney(item)) sum -= item.left;
-    }
-    return Math.max(0, sum);
+    return sumOf(state.items.filter(item => item.side === side && isNote(item)).flatMap(item => item.closures.filter(c => c.reverse && c.payer?.due && c.payer.kind !== "pseudo")), "amount");
   };
   const hasMoney = sideName => first.items.some(item => isMoney(item) && item.side === sideName);
   const pseudo = openNotes.filter(note => hasMoney(note.side === "r" ? "p" : "r")).map(note => ({ noteKey: noteKeyOf(note), side: note.side === "r" ? "p" : "r", amount: note.left, date: note.date, at: note.at, rank: note.rank }));
@@ -624,7 +618,7 @@ function implicitRefunds(input) {
     const notes = second.items.filter(item => isNote(item) && item.side === otherSide).map(item => ({ key: noteKeyOf(item), item, cap: item.closures.filter(c => c.reverse && c.payer?.due && !c.payer.ownCard && c.payer.kind !== "pseudo").reduce((sum, c) => sum + c.amount, 0) })).filter(note => note.cap > 0).sort((a, b) => eventOrder(a.item, b.item));
     if (!notes.length) continue;
     // 2.5.8 ET-63 (S-258-37 = A): bu tarafın KENDİ iadesi borcu kapattığı için boşta kalan para artan değildir — iade edilen malın bedelidir, karşı tarafın iadesinin geri ödemesi sayılmaz. Yalnız onu
-    // aşan para sayılır (lib/invoice-settle.mjs passes ile aynı kural). Bağlı ya da karttan alınmış paranın boşta kalanı iadenin payından önce düşer.
+    // aşan para sayılır (lib/invoice-settle.mjs passes ile aynı kural).
     let returned = ownReturned(second, sideName);
     // 2.5.5: ölçüm satırı (line.measure — arrive) iadeyi yalnız karşı tarafın o güne kadar alınmış ve boşta kalmış parası kadar geri öder: iadeden SONRA alınan para o satışın değildir. Fazlası
     // iadenin kapattığı borcu yeniden açardı, o borç "açık" değildir.
