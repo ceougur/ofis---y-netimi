@@ -375,7 +375,8 @@ try {
     await admin.selectOption("#adm-trash-kind", "invoice");
     await admin.waitForTimeout(500);
     const rows = await admin.$$eval("#adm-trash tr[data-id]", nodes => nodes.map(node => node.textContent.replace(/\s+/g, " ")));
-    ok(rows.length >= 4 && rows.every(row => /Fatura/.test(row)), `Yönetim → Silinenler → Faturalar: ${rows.length} satır`);
+    // 2.5.8 (S-258-32 = A): birlikte silinen 3 belge tek satırdadır.
+    ok(rows.length >= 2 && rows.every(row => /Fatura/.test(row)) && rows.some(row => /3 belge birlikte silindi/i.test(row)), `Yönetim → Silinenler → Faturalar: ${rows.length} satır (${rows.map(row => row.slice(0, 60)).join(" | ")})`);
     await shot(admin, "yonetim-silinenler-faturalar");
     await admin.goto(`${BASE}/`, { waitUntil: "load" });
     await admin.waitForSelector("#hof-sidecard [data-action=invoices]", { timeout: 20000 });

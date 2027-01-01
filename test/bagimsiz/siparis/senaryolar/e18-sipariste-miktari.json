@@ -1,0 +1,16 @@
+{"ad": "e18-sipariste-miktari",
+ "aciklama": "Siparişte = kapatılmamış ve silinmemiş siparişlerin kalan toplamı; bir siparişin fazlası öbürünün kalanından düşmez; ürünsüz satır sayılmaz",
+ "kural": ["K4.7", "K3.2"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M2"},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S1", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}, {"satir": "2", "urun": null, "miktar": "3", "birimFiyat": "120"}]},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S2", "cari": "M2", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "50", "birimFiyat": "120"}, {"satir": "2", "urun": "A", "miktar": "5", "birimFiyat": "120"}, {"satir": "3", "urun": "B", "miktar": "1", "birimFiyat": "120"}], "bekle": {"sipariste": {"A": "155", "B": "1"}}},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S3", "cari": "M2", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "10", "birimFiyat": "120"}], "bekle": {"sipariste": {"A": "165"}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "60"}], "toplam": "7200.00", "bekle": {"sipariste": {"A": "105"}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F2", "siparis": "S3", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "12"}], "toplam": "1440.00", "onay": true, "bekle": {"sipariste": {"A": "95"}}},
+  {"olay": "kalani_kapat", "bugun": "2026-10-03", "siparis": "S2", "bekle": {"sipariste": {"A": "40", "B": "0"}}},
+  {"olay": "yeniden_ac", "bugun": "2026-10-03", "siparis": "S2", "bekle": {"sipariste": {"A": "95", "B": "1"}}},
+  {"olay": "siparis_sil", "bugun": "2026-10-03", "siparis": "S2", "bekle": {"sipariste": {"A": "40", "B": "0"}}},
+  {"olay": "siparis_geri_yukle", "bugun": "2026-10-03", "siparis": "S2", "bekle": {"sipariste": {"A": "95"}}}
+ ]}

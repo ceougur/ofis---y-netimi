@@ -20,6 +20,12 @@ describe("ikiz karşılaştırması: geri alınan işlem hiç yapılmamış gibi
     assert.deepEqual([rapor.ayni, rapor.istisna, rapor.retler], [KISA_YOLLAR.length * 3, 0, {}]);
     for (const ad of KISA_YOLLAR) assert.equal(rapor.yol[ad].ayni, 3, ad);
   });
+  // S-258-77 = A: araya faturasız mal iadesi giren diziler; önceki kodda 44 dizinin dördünde iade, geri alınan kaydın yerine göre kesilmiş kalıyordu.
+  it("araya mal iadesi giren rastgele diziler de ikiziyle aynı", { timeout: 120_000 }, async () => {
+    const rapor = await ikizKos({ tohum: 1, adet: KISA_YOLLAR.length * 2, yollar: KISA_YOLLAR, iadeli: 0.35 });
+    assert.equal(rapor.fark, 0, farklar(rapor));
+    assert.deepEqual([rapor.ayni, rapor.istisna, rapor.retler], [KISA_YOLLAR.length * 2, 0, {}]);
+  });
   it("elle diziler: silinen kart (ödemesiz, karttan tahsilatlı) geri yüklenir; iadenin küçülttüğü kart iade iptalinde geri büyür; faturayı içine almış kart iptalde kapanır ve istisna SAYILIR", { timeout: 60_000 }, async () => {
     const kart = adim("kart", 60000, 60, { n: 3, ilk: 45 });
     const kartSil = adim("kart-sil", 0, 20, { p: 0 });

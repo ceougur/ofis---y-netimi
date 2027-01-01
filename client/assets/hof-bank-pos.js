@@ -414,7 +414,7 @@
     }
   }
   async function removePos(pos) {
-    const go = await HOF.confirm({ title: "POS'u Sil", message: `${pos.name} silinsin mi? Yalnız hiç kullanılmamış POS silinir.`, confirmLabel: "Sil", danger: true });
+    const go = await HOF.confirm({ title: "POS'u Sil", message: `${pos.name} silinsin mi? Yalnız hiç kullanılmamış POS silinir. ${HOF.trashHint()}`, confirmLabel: "Sil", danger: true });
     if (!go) return;
     try {
       await api(`/pos/${encodeURIComponent(pos.id)}`, { method: "DELETE" });

@@ -13,7 +13,7 @@ const sayi = value => {
   return Number(raw);
 };
 const REASONS = {
-  devir: "Bu ödeme devredilen yılın kaydı: karşılığını o yıla yazmak için Yönetim › Yıl Sonu Devri'nde Devri Yenile'yi kullanın; bu yılın gideriyse Alacak Yaz ile girin.", customer: "Müşteri carisi", cheque: "Çek / senetle yapılan ödemenin karşılığı buradan yazılmaz; Alacak Yaz ile borcu girin.",
+  devir: "Bu ödeme devredilen yılın kaydı: karşılığını o yıla yazmak için Yönetim › Yıl Sonu Devri'nde Devri Yenile'yi kullanın; bu yılın gideriyse Alacak Yaz ile girin.", customer: "Müşteri carisi: gider karşılığı yalnız Tedarikçi ve Diğer türlü caride yazılır.", cheque: "Çek / senetle yapılan ödemenin karşılığı buradan yazılmaz; Alacak Yaz ile borcu girin.",
   linked: "Bu ödeme bir faturaya bağlı; fazlası giderse Kapatılacak Fatura'yı Otomatik yapıp yeniden deneyin.", pos: "POS İadesi gider ödemesi değildir.", closed: "Bu ödemenin karşılığı girilmiş ya da ödeme kapanmış.",
 };
 

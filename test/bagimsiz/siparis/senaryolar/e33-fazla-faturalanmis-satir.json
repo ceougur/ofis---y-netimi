@@ -1,0 +1,14 @@
+{"ad": "e33-fazla-faturalanmis-satir",
+ "aciklama": "100'lük satırdan onayla 120 faturalandı: 100 kalır, 110 olur, 90 ve sonra 109 olmaz",
+ "kural": ["N6"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S1", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}, {"satir": "2", "urun": "B", "miktar": "10", "birimFiyat": "120"}]},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "120"}], "toplam": "14400.00", "onay": true, "bekle": {"siparis": {"S1": {"durum": "Kısmen Faturalandı", "1": ["100", "120", "0", "0"]}}}},
+  {"olay": "siparis_duzenle", "bugun": "2026-10-03", "siparis": "S1", "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}, {"satir": "2", "urun": "B", "miktar": "15", "birimFiyat": "120"}], "bekle": {"siparis": {"S1": {"1": ["100", "120", "0", "0"], "2": ["15", "0", "0", "15"]}}}},
+  {"olay": "siparis_duzenle", "bugun": "2026-10-03", "siparis": "S1", "satirlar": [{"satir": "1", "urun": "A", "miktar": "90", "birimFiyat": "120"}, {"satir": "2", "urun": "B", "miktar": "15", "birimFiyat": "120"}], "bekle": {"sonuc": "red", "neden": "faturalananin_altinda"}},
+  {"olay": "siparis_duzenle", "bugun": "2026-10-03", "siparis": "S1", "satirlar": [{"satir": "1", "urun": "A", "miktar": "110", "birimFiyat": "120"}, {"satir": "2", "urun": "B", "miktar": "15", "birimFiyat": "120"}], "bekle": {"siparis": {"S1": {"1": ["110", "120", "0", "0"]}}}},
+  {"olay": "siparis_duzenle", "bugun": "2026-10-03", "siparis": "S1", "satirlar": [{"satir": "1", "urun": "A", "miktar": "109", "birimFiyat": "120"}, {"satir": "2", "urun": "B", "miktar": "15", "birimFiyat": "120"}], "bekle": {"sonuc": "red", "neden": "faturalananin_altinda"}},
+  {"olay": "siparis_duzenle", "bugun": "2026-10-03", "siparis": "S1", "satirlar": [{"satir": "1", "urun": "A", "miktar": "130", "birimFiyat": "120"}, {"satir": "2", "urun": "B", "miktar": "15", "birimFiyat": "120"}], "bekle": {"siparis": {"S1": {"1": ["130", "120", "0", "10"]}}}},
+  {"olay": "siparis_duzenle", "bugun": "2026-10-03", "siparis": "S1", "satirlar": [{"satir": "1", "urun": "A", "miktar": "120", "birimFiyat": "120"}, {"satir": "2", "urun": "B", "miktar": "15", "birimFiyat": "120"}], "bekle": {"siparis": {"S1": {"1": ["120", "120", "0", "0"]}}}}
+ ]}

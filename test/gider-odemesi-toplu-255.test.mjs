@@ -12,7 +12,7 @@ import { ACC, AVANS, TODAY, bootGO, esit, must, red } from "./gider-odemesi-255-
 import { createUser } from "./helpers.mjs";
 
 const NEDEN = {
-  customer: "Müşteri carisi",
+  customer: "Müşteri carisi: gider karşılığı yalnız Tedarikçi ve Diğer türlü caride yazılır.", // S-258-38 = A
   cheque: "Çek / senetle yapılan ödemenin karşılığı buradan yazılmaz; Alacak Yaz ile borcu girin.",
   linked: "Bu ödeme bir faturaya bağlı; fazlası giderse Kapatılacak Fatura'yı Otomatik yapıp yeniden deneyin.",
   pos: "POS İadesi gider ödemesi değildir.",

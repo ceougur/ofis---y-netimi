@@ -51,7 +51,7 @@
     }
   })();
   // Arşivde yalnız okuma yetkileri kalır (yazma düğmeleri hof-can-* sınıflarıyla gizlenir; sunucu yine her yazmayı 403 ile reddeder). Liste server/lib/permissions.mjs'in okuma yetkileri.
-  HOF.ARCHIVE_READ_PERMISSIONS = Object.freeze(["accounts.view", "audit.view", "bank.view", "bank.reports", "bank.statement", "cash.view", "cheques.view", "invoices.view", "maliyet.view", "overview.view", "overview.card", "plans.view", "records.export", "reports.view", "staff.view", "stock.view"]);
+  HOF.ARCHIVE_READ_PERMISSIONS = Object.freeze(["accounts.view", "audit.view", "bank.view", "bank.reports", "bank.statement", "cash.view", "cheques.view", "invoices.view", "maliyet.view", "offers.view", "overview.view", "overview.card", "plans.view", "records.export", "reports.view", "staff.view", "stock.view"]);
   // Düzeltme oturumunda okuma yetkilerine ek olarak oturumun yazabildiği modüllerin yazma yetkileri kalır (sunucu: server/lib/devir/renew.mjs RENEW_WRITE_ALLOWED — fatura, cari, kasa,
   // stok, çek / senet, taksit, banka, KDV mahsubu; ayar yazmaları ve e-Belge gönderimi yok). Sunucu her yazmayı yine kendisi süzer (izinsiz yazma 403 devir-renew-read-only).
   HOF.RENEW_WRITE_PERMISSIONS = Object.freeze(["accounts.collect", "accounts.doubtful", "accounts.manage", "bank.accounts", "bank.cancel", "bank.commission", "bank.move", "bank.pos", "bank.reconcile", "bank.transfer", "cash.manage", "cheques.manage", "invoices.manage", "payments.create", "plans.collect", "plans.manage", "stock.manage", "stock.move", "stock.sell", "tax.manage"]);
@@ -331,6 +331,15 @@
   // yerine oturduktan sonra) beklemeden — yalnız kutu o arada değiştiyse. Dönen nesnenin owns(öğe) işlevi ekranın kendi "change" işleyicisinde bu kutuları atlamak içindir.
   // Uygula pencereyi yeniden çizecekse odaktaki kutunun satırı korunmalıdır (HOF.swapKeeping) — yoksa Enter / zaman aşımı yine kutuyu yeniden kurar.
   HOF.fullDate = value => /^(19|2\d)\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(String(value ?? ""));
+  // 2.5.8 (S-258-57): takvimde olmayan gün (31.11) ya da yarım yazım kutuda görünür ama değeri BOŞ okunur; form bunu "yazılmamış" sanıp vadesiz ya da başka günle kaydediyordu. Kaydet'ten önce
+  // sorulur; { input, message } ya da null. Hiç dokunulmamış eski değer (ör. 0026 yılı) ve ekranda olmayan kutu sayılmaz.
+  HOF.dateProblem = root => {
+    const wrong = node => node.validity?.badInput || (node.value && !HOF.fullDate(node.value) && node.value !== node.defaultValue);
+    const input = [...(root?.querySelectorAll('input[type="date"]') || [])].find(node => !node.disabled && wrong(node) && (node.closest("details:not([open])") || node.getClientRects().length));
+    if (!input) return null;
+    const label = input.closest("label")?.querySelector("span")?.firstChild?.textContent.trim();
+    return { input, message: `${label || "Tarih"} geçerli bir tarih değil. Takvimden seçin.` };
+  };
   HOF.dateEntry = (root, selector, apply, { wait = 700 } = {}) => {
     const pick = event => {
       const node = event.target;
@@ -515,18 +524,19 @@
   HOF.ApiError = ApiError;
   // v2.0.13: Kasa'yı eksiye düşürecek çıkışta sunucu "cash-negative" döner; burada sorulur, onaylanırsa aynı istek
   // "cashForce" ile yeniden gönderilir (her form ayrı ayrı ele almasın). Vazgeçilirse form açık kalır.
+  // asksItself: soruyu çağıran kendi sözleriyle sorar (Silinenler: "Yine de Geri Yükle").
   HOF.api = async (path, options = {}) => {
     try {
       return await rawApi(path, options);
     } catch (error) {
       const body = options.body;
       const removing = String(options.method || "").toUpperCase() === "DELETE";
-      if (error?.status !== 409 || error.data?.code !== "cash-negative" || (!removing && (!body || typeof body !== "object"))) throw error;
+      if (error?.status !== 409 || error.data?.code !== "cash-negative" || options.asksItself === true || (!removing && (!body || typeof body !== "object"))) throw error;
       // Hakem K5 (plan §7): banka hesabının eksi bakiye reddi de cash-negative'dir ama accountId taşır; onu formun kendi sorusu sorar
       // (HOF.bank.withConfirms: hesabın adı ve bakiyesiyle, işlemin adıyla "Yine de İptal Et / Sil / Geri Yükle"). Burada yalnız Kasa sorulur.
       if (error.data?.accountId) throw error;
       // Yola göre başlık ve öneri (Nakit Kasa, Banka, Kredi Kartı). "Engelle" ayarında sunucu cash-blocked döner, sorulmaz.
-      const where = { cash: ["Kasa Eksiye Düşecek", "Ödeme bankadan ya da başka bir kasadan yapıldıysa yolu değiştirin."], bank: ["Banka Bakiyesi Eksiye Düşecek", "Hesapta kredili mevduat varsa ya da tahsilat henüz girilmediyse kaydedebilirsiniz."], card: ["Kredi Kartı Bakiyesi Eksiye Düşecek", "İade tutarını ve ödeme yolunu kontrol edin."] }[error.data?.method] || ["Bakiye Eksiye Düşecek", ""];
+      const where = { cash: ["Kasa Eksiye Düşecek", "Ödeme bankadan ya da kredi kartıyla yapıldıysa ödeme yolunu değiştirin."], bank: ["Banka Bakiyesi Eksiye Düşecek", "Hesapta kredili mevduat varsa ya da tahsilat henüz girilmediyse kaydedebilirsiniz."], card: ["Kredi Kartı Bakiyesi Eksiye Düşecek", "İade tutarını ve ödeme yolunu kontrol edin."] }[error.data?.method] || ["Bakiye Eksiye Düşecek", ""];
       // v2.0.26 (G7): silmede sunucu nedeni söyler ("… silinince Nakit Kasa'dan … düşer"); yol değiştirme önerisi silmeye uymaz.
       // 2. gözden geçirme İ5: düzeltmede de sunucu nedeni söyler (explained: "… düzeltilince …"); öneri eklenmez.
       const explained = removing || error.data?.explained === true;
@@ -748,8 +758,11 @@
     [/^\/api\/workspace\/(plans|plan-transfer)\b/, ["plans", "cash", "accounts", "invoices"]],
     [/^\/api\/workspace\/stock\b/, ["stock", "cash", "accounts"]],
     [/^\/api\/workspace\/invoices\b/, ["invoices", "stock", "cash", "accounts", "cheques", "plans"]],
+    // 2.5.8: teklif / sipariş para ve stok yazmaz; kabulde yeni cari açılabilir, siparişin kalanı stok listesindeki "Siparişte"yi değiştirir (hof-stock.js "offers"ı da dinler).
+    [/^\/api\/workspace\/offers\/[^/]+\/accept$/, ["offers", "accounts"]],
+    [/^\/api\/workspace\/offers\b/, ["offers"]],
     [/^\/api\/workspace\/(payments\b|cases\/[^/]+\/(payments|plans|account)\b)/, ["cash", "plans", "accounts", "invoices"]],
-    [/^\/api\/(admin\/)?trash\b/, ["cash", "plans", "accounts", "stock", "cheques", "invoices"]],
+    [/^\/api\/(admin\/)?trash\b/, ["cash", "plans", "accounts", "stock", "cheques", "invoices", "offers"]],
     // v2.1.0: banka yazımları (hesap, açılış, sihirbaz; sonraki aşamalarda hareket, transfer) Banka penceresini ve para gösteren her
     // pencereyi yeniler.
     [/^\/api\/workspace\/bank\b/, ["bank", "cash", "accounts", "invoices", "plans", "cheques"]],
@@ -760,7 +773,7 @@
   // 2.4.3 H2 (fatura yükte hız testi): yalnız hesaplayan / ön izleyen POST istekleri (fatura toplamı, e-Belge görünüm ön izlemesi, Excel
   // ön izlemeleri) hiçbir şey yazmaz. Önceden faturada her Tab / miktar değişikliğinde (POST /invoices/calc) "bu ekranda para/stok değişti"
   // sayılıyor; kritik stok rozeti ve açık para pencereleri beklemeden yeniden isteniyordu (5 pencerede 10 dk'da 1.402 hesap → 1.619 rozet isteği).
-  const READ_ONLY_POSTS = [/^\/api\/workspace\/invoices\/(calc|view-preview|gross-from-net)$/, /^\/api\/workspace\/[a-z-]+\/import\/preview$/];
+  const READ_ONLY_POSTS = [/^\/api\/workspace\/offers\/calc$/, /^\/api\/workspace\/invoices\/(calc|view-preview|gross-from-net)$/, /^\/api\/workspace\/[a-z-]+\/import\/preview$/];
   function noteLedgerChange(path) {
     const clean = String(path || "").split("?")[0];
     if (READ_ONLY_POSTS.some(pattern => pattern.test(clean))) return;
@@ -1443,8 +1456,9 @@
     document.addEventListener("keydown", onKey, true);
     if (dismissible) {
       node.querySelector(".hof-modal-close").onclick = () => userClose();
+      // Açan düğmeye çift tıklamanın ikinci basışı pencerenin dışına denk gelir; kapatma sayılmaz.
       node.addEventListener("mousedown", event => {
-        if (event.target === node) userClose();
+        if (event.target === node && !(event.detail > 1)) userClose();
       });
     }
     document.body.appendChild(node);
@@ -1613,6 +1627,62 @@
       });
     });
 
+  // ---------- E-Posta (S-258-74 = A; fatura, teklif ve sipariş) ----------
+  // İlk basışta bir kez sorulur, seçim bu bilgisayarda kalır (sunucuya yazılmaz); bildirimdeki "Değiştir" yeniden sorar. PDF iner, kullanıcı elle ekler.
+  const MAIL_KEY = "hof-mail-app";
+  let mailApp = "";
+  const readMailApp = () => {
+    try {
+      mailApp = window.localStorage.getItem(MAIL_KEY) || mailApp;
+    } catch {
+      /* depo kapalı: seçim yalnız bu sayfada kalır */
+    }
+    return ["program", "gmail"].includes(mailApp) ? mailApp : "";
+  };
+  const askMailApp = () =>
+    new Promise(resolve => {
+      let chosen = "";
+      const modal = HOF.modal({
+        title: "E-Posta Nereden Gönderilsin?",
+        eyebrow: "E-POSTA",
+        size: "small",
+        body: '<p class="hof-modal-text">Seçiminiz bu bilgisayarda hatırlanır; sonradan bildirimdeki Değiştir ile değiştirilir.</p><div class="hof-actions"><button type="button" class="hof-button" data-mail-app="program" autofocus>Bilgisayardaki E-Posta Programı</button><button type="button" class="hof-button" data-mail-app="gmail">Gmail</button></div>',
+        onClose: () => {
+          if (!chosen) resolve("");
+        },
+      });
+      modal.dialog.addEventListener("click", event => {
+        chosen = event.target.closest("[data-mail-app]")?.dataset.mailApp || "";
+        if (!chosen) return;
+        mailApp = chosen;
+        try {
+          window.localStorage.setItem(MAIL_KEY, chosen);
+        } catch {
+          /* depo kapalı */
+        }
+        // Yeni sekme tıklamanın içinde açılmalı (açılır pencere engeli): önce yanıt, sonra kapanış.
+        resolve(chosen);
+        modal.close();
+      });
+    });
+  /** download: PDF'i indiren işlev; Değiştir'le yeniden açılırken ikinci kez inmez. */
+  HOF.sendMail = async ({ to, subject, body, download = null }) => {
+    const open = async app => {
+      if (!app) return;
+      download?.();
+      download = null;
+      const enc = encodeURIComponent;
+      if (app === "gmail") window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${enc(to)}&su=${enc(subject)}&body=${enc(body)}`, "_blank", "noopener");
+      else window.location.href = `mailto:${enc(to)}?subject=${enc(subject)}&body=${enc(body)}`;
+      HOF.toast(app === "gmail" ? "PDF indirildi; açılan Gmail iletisine ekleyip gönderin." : "PDF indirildi; açılan e-posta penceresine ekleyip gönderin.", {
+        type: "info",
+        timeout: 12000,
+        action: { label: "Değiştir", onClick: async () => open(await askMailApp()) },
+      });
+    };
+    return open(readMailApp() || (await askMailApp()));
+  };
+
   // ---------- Tarayıcının "kaydet" önerileri (2.4.2, kullanıcı 17.10.2026: "adres, numara, şifre doldururken Google 'kaydet' diyor, kafa
   // karıştırıyor") ----------
   // Giriş ve kendi parolanı değiştirme formları ([data-autofill-keep]) dışında: alanlarda otomatik doldurma kapalı (autocomplete="off");
@@ -1705,6 +1775,16 @@
     return input;
   };
 
+  // 2.5.8 S-258-16: "… alanı boş bırakılamaz" yazısı o kutu dolunca kalkar; yerine yazılan başka neden (sunucununki) sonraki Kaydet'e dek durur.
+  HOF.clearWhenFilled = (input, node) => {
+    const written = node.textContent;
+    const check = () => {
+      if (!String(input.value || "").trim()) return;
+      input.removeEventListener("input", check);
+      if (node.textContent === written) node.textContent = "";
+    };
+    input.addEventListener("input", check);
+  };
   HOF.formModal = ({ title, eyebrow, intro = "", introHtml = "", fields = [], submitLabel = "Kaydet", size = "", onSubmit, extraHtml = "", onClose, onOpen: afterOpen = null }) =>
     HOF.modal({
       title,
@@ -1731,10 +1811,18 @@
         form.addEventListener("submit", async event => {
           event.preventDefault();
           error.textContent = "";
+          const wrongDate = HOF.dateProblem(form);
+          if (wrongDate) {
+            error.textContent = wrongDate.message;
+            wrongDate.input.closest(".hof-field")?.scrollIntoView({ block: "center" });
+            wrongDate.input.focus();
+            return;
+          }
           const missing = [...form.querySelectorAll("[required]")].find(input => !String(input.value || "").trim());
           if (missing) {
             const label = missing.closest(".hof-field")?.querySelector("span")?.textContent.replace(/\s*\*\s*$/, "").trim();
             error.textContent = label ? `"${label}" alanı boş bırakılamaz.` : "Lütfen zorunlu alanları doldurun.";
+            HOF.clearWhenFilled(missing, error);
             missing.closest(".hof-field")?.scrollIntoView({ block: "center" });
             missing.focus();
             return;
