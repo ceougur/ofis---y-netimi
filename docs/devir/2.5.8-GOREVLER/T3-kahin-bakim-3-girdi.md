@@ -226,5 +226,27 @@ Karar metni (AYNEN, S-258-122 A): "Üçü de düzelsin. Ödenmiş fatura ya da t
 3. Kaporalı taksit (S109'un örneği; 10.11.2026'daki C yanıtı bununla DEĞİŞTİ). 1 Eylül alış 6.000, 5 Eylül tahsilat 3.000, 10 Eylül üç taksitle satış 9.000 (ilk taksit 10 Ekim), 20 Ekim ödeme 6.000. Sonuç: ilk taksit kaporayla ödenmiş; kalan 6.000, Gecikmiş 0.
 Sonucu: modelin S109 sınıfındaki ve faturadan iadeli iki yönlü caride net görünümdeki suskunluğu kalkar; S106, S107, S108 = C değişmez. S-258-123 = C: iade alacağı dururken gelen ikinci iadede model BİLİNEN SINIR yazar ve susar (örnek SORULAR-12'de). Gider Ödemesi'nin borca giden kısmı da bu sıraya göre ölçülür; yazılmış kayıtlar değişmez.
 
+### 9l. Yıl kapandıktan sonra gelen iade, iki faturası tek taksit kartında — S-258-125 = A (8b ve 9e'nin eki)
+AYNEN: "Düzelsin, tek tur."
+250 ve 350'lik iki fatura tek kartta (25 Ocak'ta 600). Ayrı bir iş 600: 15 Aralık 300, 6 Şubat 300. Yıl kilitli (ya da devredilmiş). 9 Ocak'ta 350'lik faturadan 200'lük mal iadesi: 20 Ocak'ta Gecikmiş 300; kartlar 400 ve 600.
+BAŞ MİMAR YORUMU: iade bu kartın taksitlerinden en çok, o faturanın taksitlere bölünmüş payı kadar düşer; artanı sıradaki borca gider. Kartın hangi borçlar için açıldığı belli değilse kural uygulanmaz.
+KURULMAZ: yıl açıkken, iki faturası bir kartta olan müşterinin iadeden önce cariden ödeme yapması · iki faturalı kartta faturası kısmen önceden ödenmiş iade · yıl kilitliyken önce stoktan, sonra faturadan iade (S-258-100 = A).
+
+### 9m. Taksit kartından sonra gelen eski tarihli borç — S-258-126 = A (9d'nin eki)
+AYNEN: "Düzelsin (tek satırlık)."
+500 (vade 20 Ekim) ve 600 (15 Aralık) iki fatura tek kartta: 5 Kasım 550, 5 Ocak 550. Karttan önce silinmiş 300'lük borç (vade 20 Ekim) karttan SONRA geri geldi: 26 Ekim'de Gecikmiş 300.
+BAŞ MİMAR YORUMU: kart açılırken carinin olmayan borç karta girmez; kendi vadesiyle durur.
+
+### 9n. Değersiz yazmada üç hâl — S-258-128 = A (9c ve 9f'nin eki)
+AYNEN: "Üçü de düzelsin, tek tur."
+(1) Kasım'daki 720 ve 600'lük iki fatura 20 Kasım tarihiyle şüpheliye alındı, kayıt programa 15 Aralık'ta girildi; 10 Aralık'ta tam 1.320'lik yeni fatura kesilmişti. Kayıt Değersiz yazıldı: Gecikmiş 0, KDV payı 220. (9c'nin yorumu "kayıttan SONRA kesilen" derken ölçü kaydın TARİHİDİR, girildiği gün değil.)
+(2) 1.200 ve 1.100'lük iki fatura. 1.100 şüpheliye alındı, 600'ü Değersiz yazıldı, kalan 500 çıkarıldı; 500 yeniden şüpheliye alınıp Değersiz yazıldı: Gecikmiş 1.200.
+(3) Yarısı ödenmiş, yarısı Değersiz yazılmış 1.200'lük satışın malının yarısı stok kartından geri alınmak istendi; müşterinin vadesi daha önce gelen 5.000 borcu var: kabul edilmez, borç 5.000.
+KURULMAZ: (3)'te malın art arda iki kısmi stok iadesiyle dönmesi.
+
+### 9o. İadeden sonra büyüyen borç (kural değişmedi; açıklama)
+500'lük fatura taksitli, 150'lik iade yapılmış; fatura yanlışlıkla 750 yapılıp 600'e düzeltildi: 26 Ekim'de Gecikmiş 100.
+BAŞ MİMAR YORUMU: geri alınan kayıttan sonraki iade yeniden paylaştırılırken (8c) iadeden sonra büyümüş borç, iadenin yazıldığı andaki tutarıyla sayılır; azalmışsa bugünkü tutarıyla.
+
 ### 9k. Gider Ödemesi'nin sırası — S-258-35 = A
 AYNEN: "İkinci adımda düzelsin: hangi sırayla işaretlerseniz işaretleyin aynı sonuç çıksın. Çözümünü yazmadan önce size gösteririm." Çözüm kullanıcıya gösterilip onaylandıktan sonra burası yazılır.
