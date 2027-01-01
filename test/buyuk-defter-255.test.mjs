@@ -275,7 +275,7 @@ describe("2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yü
     assert.deepEqual(await bag("127", row => row[4] === "Carisiz Kart"), { tur: "taksit", id: carisiz.id });
     assert.deepEqual(await bag("120", row => row[2].includes("Kaynak Borcu"), api, { account: side.ids.deniz }), { tur: "cari", id: side.ids.deniz });
     assert.deepEqual(await bag("101", row => row[0] === "21.11.2026"), { tur: "cek", id: cek.id });
-    assert.deepEqual(await bag("101", row => row[0] === "08.11.2026"), { tur: "cari", id: side.ids.deniz }, "çekin alış satırı carinin satırıdır");
+    assert.deepEqual(await bag("101", row => row[0] === "08.11.2026"), { tur: "cek", id: cek.id }, "çekin alış satırı da evrakı açar (S-258-38 = A)");
     const olay = side.store.get("SELECT id FROM fin_events WHERE type = 'interest_out'").id;
     assert.deepEqual(await bag("780", row => row[0] === "15.05.2026"), { tur: "banka", id: olay });
     assert.deepEqual(await bag("770", row => row[2] === "Maaş"), { tur: "kasa", gun: "2026-04-30" });
@@ -312,7 +312,7 @@ describe("2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yü
     }
   });
 
-  it("B18: silinen Borç Yaz satırı kalkar, Silinenler'den gelince bakiye ilk hâli; geri yüklenen kesilmiş fatura Etkisiz döner, satır gelmez", async () => {
+  it("B18: silinen Borç Yaz satırı kalkar, Silinenler'den gelince bakiye ilk hâli; geri yüklenen kesilmiş fatura etkisiyle döner, satırı bir kez gelir", async () => {
     const cari = await yeniCari("Silinen Müşterisi");
     await borcYaz(cari, 50, "2026-12-02");
     const entry = await borcYaz(cari, 300, "2026-12-05");
@@ -332,8 +332,8 @@ describe("2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yü
     await must("fatura sil", api.del(`/api/workspace/invoices/${fatura.id}`));
     assert.deepEqual(await oku(), [2, 350]);
     await geri(row => row.ref === fatura.id);
-    assert.equal(side.store.get("SELECT status FROM invoices WHERE id = ?", fatura.id).status, "cancelled");
-    assert.deepEqual(await oku(), [2, 350], "satırı geri getiren 1.000 fazla gösterir");
+    assert.equal(side.store.get("SELECT status FROM invoices WHERE id = ?", fatura.id).status, "issued"); // 2.5.8 (S-258-31 = A): "İptal Edildi" değil, hiç silinmemiş gibi
+    assert.deepEqual(await oku(), [3, 1350], "iki satır getiren 1.000 fazla gösterir");
     await integrityOk(api, "B18 sonrası");
   });
 

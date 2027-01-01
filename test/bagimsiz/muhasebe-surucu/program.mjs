@@ -873,9 +873,13 @@ async function uygula(o, no) {
         if (r.ok) delete mahsupKimligi[v.kaynak];
         return sonuc(o, r, { yol: "fatura kartı › Mahsuplar › Sil" });
       }
+      const kaynak = s.olaylar.find(x => x.id === v.kaynak);
+      // SÜRÜCÜ BAKIMI 15 (2.5.8, kâhin bakımı 27 — s241): şüpheli kaydı cari kartı › Şüpheli Alacak penceresinden silinir (Silinenler'e düşer; geri yükleme aşağıda).
+      if (kaynak && kaynak.tur === "supheliye_al" && ids.supheli[v.kaynak]) {
+        return sonuc(o, await api("DELETE", `/api/workspace/accounts/${ids.cari[kaynak.cari]}/doubtful/${ids.supheli[v.kaynak]}`), { yol: "Şüpheli Alacak › Sil" });
+      }
       const fid = ids.olay[v.kaynak];
       if (!fid) return apiYok("silinecek kayıt programda yok");
-      const kaynak = s.olaylar.find(x => x.id === v.kaynak);
       // Cari kartından girilen tahsilat / ödeme (kâhin T-xx) cari kartındaki satırdan, taksit tahsilatı kartın satırından silinir; faturalar ve taslak Faturalar'dan.
       if (kaynak && (kaynak.tur === "tahsilat" || kaynak.tur === "odeme" || kaynak.tur === "pos_iade") && ids.satir[v.kaynak]) {   // SÜRÜCÜ BAKIMI 8: POS iadesinin satırı da
         const [tablo, eid] = ids.satir[v.kaynak].split(":");
@@ -904,7 +908,7 @@ async function uygula(o, no) {
       return sonuc(o, r, { yol: `taslak satış faturası (${c}, 100,00 + KDV)` });
     }
     case "geri_yukle": {
-      const fid = ids.olay[v.kaynak];
+      const fid = ids.olay[v.kaynak] || ids.supheli[v.kaynak];   // SÜRÜCÜ BAKIMI 15: şüpheli kaydı da
       if (!fid) return apiYok("geri yüklenecek kayıt programda yok");
       const cop = await api("GET", "/api/admin/trash");
       const item = (Array.isArray(cop.data) ? cop.data : cop.data?.items || []).find(x => x.ref === fid || x.id === `trash:${fid}`);

@@ -22,7 +22,7 @@ try {
 }
 const bekleyenler = createBekleyenler(storage);
 
-/** app.js bağlar: { state, path, safe, money, toast, detail, loggedOut, serverState }. */
+/** app.js bağlar: { state, path, safe, money, toast, detail, refreshRows, loggedOut, serverState }. */
 export function initYazma(context) {
   ctx = context;
   renderPending();
@@ -157,27 +157,6 @@ async function openForm(action, target) {
   form.elements.expense?.addEventListener("change", syncNote);
   sheet.querySelectorAll('[data-yz="close"]').forEach(el => el.addEventListener("click", close));
   form.querySelector("input")?.focus();
-  // Hesap / POS seçicileri: masaüstü formlarının seçicisi (tek hesapta sunucu kendisi seçer; seçiciyi göremeyen kullanıcıda da sunucu seçer ya da sorar).
-  if (!stock) {
-    const ch = await choices();
-    const fill = (kind, list) => {
-      const box = form.querySelector(`[data-yz-pick="${kind}"]`);
-      box.dataset.count = String(list.length);
-      box.querySelector("select").innerHTML = list.map(item => `<option value="${safe(item.id)}">${safe(item.label || item.name || item.id)}</option>`).join("");
-    };
-    if (ch) {
-      fill("bank", optionsOf(ch.accounts || [], ch.forms?.bank?.ids));
-      fill("card", optionsOf(ch.accounts || [], ch.forms?.card?.ids));
-      fill("pos", optionsOf(ch.pos || [], ch.forms?.pos?.ids));
-    }
-    const sync = () => {
-      const method = form.elements.method.value;
-      const want = method === "bank" ? "bank" : method === "card" ? (pay ? "card" : "pos") : "";
-      for (const box of form.querySelectorAll("[data-yz-pick]")) box.classList.toggle("hidden", box.dataset.yzPick !== want || Number(box.dataset.count || 0) < 2);
-    };
-    form.elements.method.addEventListener("change", sync);
-    sync();
-  }
   const show = (text, kind = "error") => {
     const box = form.querySelector("[data-yz-message]");
     box.className = `yz-message ${kind}`;
@@ -210,7 +189,7 @@ async function openForm(action, target) {
     }
     const planId = !stock && !pay && where !== TARGET_ACCOUNT ? where : "";
     const url = stock ? `/stock/${encodeURIComponent(target.id)}/giris` : planId ? `/plans/${encodeURIComponent(planId)}/tahsilat` : `/accounts/${encodeURIComponent(target.id)}/${pay ? "odeme" : "tahsilat"}`;
-    const record = { requestId, formAt, company, url, body: { ...body, ...flags }, label: `${title} · ${target.name} · ${stock ? value : value + " TL"}`, noun: stock ? "Stok girişi" : pay ? "Ödeme" : "Tahsilat", accountId: target.id, kind: stock ? "stock" : "accounts" };
+    const record = { requestId, formAt, company, userId: ctx.state.user?.id || "", userName: ctx.state.user?.name || ctx.state.user?.username || "", url, body: { ...body, ...flags }, label: `${title} · ${target.name} · ${stock ? value : value + " TL"}`, noun: stock ? "Stok girişi" : pay ? "Ödeme" : "Tahsilat", accountId: target.id, kind: stock ? "stock" : "accounts" };
     submitButton.disabled = true;
     const result = await transmit(record);
     submitButton.disabled = false;
@@ -220,12 +199,37 @@ async function openForm(action, target) {
     event.preventDefault();
     send();
   });
+  // Hesap / POS seçicileri: masaüstü formlarının seçicisi (tek hesapta sunucu kendisi seçer; seçiciyi göremeyen kullanıcıda da sunucu seçer ya da sorar).
+  // 2.5.8 (S-258-67, bulgu 33): Kaydet yukarıda, liste beklenmeden bağlanır. Önceden yavaş internette erken basınca tarayıcı sayfayı yeniliyor, kayıt gitmiyordu.
+  if (!stock) {
+    const ch = await choices();
+    const fill = (kind, list) => {
+      const box = form.querySelector(`[data-yz-pick="${kind}"]`);
+      box.dataset.count = String(list.length);
+      box.querySelector("select").innerHTML = list.map(item => `<option value="${safe(item.id)}">${safe(item.label || item.name || item.id)}</option>`).join("");
+    };
+    if (ch) {
+      fill("bank", optionsOf(ch.accounts || [], ch.forms?.bank?.ids));
+      fill("card", optionsOf(ch.accounts || [], ch.forms?.card?.ids));
+      fill("pos", optionsOf(ch.pos || [], ch.forms?.pos?.ids));
+    }
+    const sync = () => {
+      const method = form.elements.method.value;
+      const want = method === "bank" ? "bank" : method === "card" ? (pay ? "card" : "pos") : "";
+      for (const box of form.querySelectorAll("[data-yz-pick]")) box.classList.toggle("hidden", box.dataset.yzPick !== want || Number(box.dataset.count || 0) < 2);
+    };
+    form.elements.method.addEventListener("change", sync);
+    sync();
+  }
 }
 
 // ---------- Gönderim, sonuç, sorular ----------
+// 2.5.8 iş 18/3: listedeki satırın bakiyesi / miktarı eskidi (gönderirken de: yanıt hiç gelmeyebilir). Kartı yeniden okununca app.js işareti kaldırır.
+const touch = record => ctx.state.touched?.set(record.accountId, {});
 /** İsteği gönderir. Dönüş: { kind: ok | question | error | uncertain | session, … }. Belirsiz istek gönderimden ÖNCE bekleyenlere yazılır. */
 async function transmit(record) {
   bekleyenler.add(record);
+  touch(record);
   let res;
   try {
     res = await fetch(`${API}${record.url}${record.url.includes("?") ? "&" : "?"}company=${encodeURIComponent(record.company)}`, {
@@ -266,6 +270,9 @@ async function transmit(record) {
 }
 function handle(result, record, ui) {
   const { safe, toast } = ctx;
+  if (result.kind === "ok" || result.kind === "uncertain") touch(record);
+  // Ret ve soruda da: kayıt yazılmadı ama gönderirken konan işaret duruyor.
+  if (result.kind !== "session") ctx.refreshRows?.();
   if (result.kind === "ok") {
     const d = result.data || {};
     ui.close?.();
@@ -298,6 +305,8 @@ function handle(result, record, ui) {
 }
 
 // ---------- Bekleyen (sonucu belirsiz) işlemler ----------
+// Ortak telefonda (S-258-85): sunucu istek kimliğini isteği giren kişiyle hatırlar; başkası yeniden gönderirse ikinci kayıt açılırdı.
+const benim = item => !item.userId || item.userId === ctx.state.user?.id;
 export function renderPending() {
   if (!ctx) return;
   let bar = document.getElementById("yz-pending");
@@ -315,13 +324,13 @@ export function renderPending() {
   bar.innerHTML = `<strong>Sonucu Belirsiz İşlemler (${list.length})</strong>${list
     .map(item => {
       const fresh = yenidenGonderilebilir(item, now);
-      return `<div class="yz-pending-row" data-request="${safe(item.requestId)}"><span>${safe(item.label)}</span>${fresh ? `<button type="button" class="btn primary" data-yz-resend="${safe(item.requestId)}">Yeniden Gönder</button>` : `<small>${RESEND_HOURS} saati geçti; yeniden gönderilmez. Cari hareketlerinden denetleyin, gerekirse yeni kayıt girin.</small>`}<button type="button" class="btn" data-yz-drop="${safe(item.requestId)}">Listeden Kaldır</button></div>`;
+      return `<div class="yz-pending-row" data-request="${safe(item.requestId)}"><span>${safe(item.label)}</span>${fresh && !benim(item) ? `<small>Bu işlemi ${safe(item.userName || "başka bir kullanıcı")} girdi; yeniden göndermek için kendisi giriş yapmalı.</small>` : fresh ? `<button type="button" class="btn primary" data-yz-resend="${safe(item.requestId)}">Yeniden Gönder</button>` : `<small>${RESEND_HOURS} saati geçti; yeniden gönderilmez. Cari hareketlerinden denetleyin, gerekirse yeni kayıt girin.</small>`}<button type="button" class="btn" data-yz-drop="${safe(item.requestId)}">Listeden Kaldır</button></div>`;
     })
     .join("")}`;
   bar.querySelectorAll("[data-yz-resend]").forEach(el =>
     el.addEventListener("click", async () => {
       const item = bekleyenler.get(el.dataset.yzResend);
-      if (!item || !yenidenGonderilebilir(item, Date.now())) return renderPending();
+      if (!item || !benim(item) || !yenidenGonderilebilir(item, Date.now())) return renderPending();
       el.disabled = true;
       const result = await transmit(item);
       handle(result, item, {});

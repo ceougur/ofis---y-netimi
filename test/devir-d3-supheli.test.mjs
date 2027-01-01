@@ -91,10 +91,11 @@ describe("D3 tur 2 — şüpheli cari (K sonrası bağlı tahsilat), K sonrası 
     assert.deepEqual([rowOf("d2").kBakiyeMinor, rowOf("d2").acikKalemSayisi, rowOf("d3").kBakiyeMinor, rowOf("d3").acikKalemSayisi], [0, 0, 0, 0]);
   });
 
-  it("BM-1 (SABİT — kâhin sonucu beklenir; davranış değişmez): D1 Borç Toplamı 600,00 · Alacak Toplamı 600,00 · açık kalem S1 400,00 (vade 01.11); CH K bakiyesi 400,00", () => {
+  // 2.5.8 ET-03 (S-258-13 = A; önceden BM-1: 600 / 600 satırları): şüpheliye alma ekstrede hareket değildir, özet satırlara girmez.
+  it("BM-1 → S-258-13 = A: D1'in özet satırı yok, yalnız açık kalem S1 400,00 (vade 01.11); CH K bakiyesi 400,00", () => {
     assert.ok(planModule, "D3 devir planı modülü yok (eski kod)");
     assert.equal(rowOf("d1").kBakiyeMinor, 40000);
-    assert.deepEqual(rows("d1"), [["borc-toplami", "debt", 60000, ""], ["alacak-toplami", "credit", 60000, ""], ["acik-kalem", "debt", 40000, "2026-11-01"]]);
+    assert.deepEqual(rows("d1"), [["acik-kalem", "debt", 40000, "2026-11-01"]]);
   });
 
   it("(f) K'den SONRA Borçta Kalsın: kart K'de AÇIK, ödenen 300 / kalan 900; taksitler 2–4 300'er; kartın taşıdığı kalem açık kalem DEĞİL; ≤K Borçta Kalsın kartı KAPALI, kalanı açık kalem 2 × 300 (vade 15.11 / 15.12)", () => {

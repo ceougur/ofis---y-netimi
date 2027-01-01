@@ -2,7 +2,7 @@
  "dil": "destekofis-cari/3",
  "ad": "d73-c5c-m2t2-degersiz-eksi-degisiklik",
  "bugun": "2026-10-15",
- "aciklama": "2.5.1 bakım 34 (KARARLAR.md §46 Y34-1 / Y34-2 / Y34-3 / Y34-8 (a)): Değersiz Alacak satırı olan caride bakiyeyi düşürüp eksiye götüren iptal / iade (S-M2T2-1 = A — 'Değersiz yüzünden' koşulu yok), Düzenle ile tutar düşürme (S-M2T2-2 = A), Borç Yaz silme / azaltma ve kendi borcunu taşıyan kartın silinmesi (S-DKM2T3-1 = A) RET (neden S-DKM2-2); artış ve eksiye götürmeyen azalış kabul; Ödeme silme / Alacak artırma SK-64 SUS; carinin İKİNCİ şüpheli kaydının silinmesi (Y33-3 SUS). Elle tablo kc34-arac/uret-elle.py — kâhin koşulmadan.",
+ "aciklama": "2.5.1 bakım 34 (KARARLAR.md §46 Y34-1 / Y34-2 / Y34-3 / Y34-8 (a)): Değersiz Alacak satırı olan caride bakiyeyi düşürüp eksiye götüren iptal / iade (S-M2T2-1 = A — 'Değersiz yüzünden' koşulu yok), Düzenle ile tutar düşürme (S-M2T2-2 = A), Borç Yaz silme / azaltma ve kendi borcunu taşıyan kartın silinmesi (S-DKM2T3-1 = A) RET (neden S-DKM2-2); artış ve eksiye götürmeyen azalış kabul; Ödeme silme / Alacak artırma SK-64 SUS; carinin İKİNCİ şüpheli kaydının silinmesi (Y33-3 SUS). Elle tablo kc34-arac/uret-elle.py — kâhin koşulmadan. [Bakım 54, §66 Y54-5: E13'ün ikinci şüpheli kaydının silinmesi artık değerle (eskiden SUS Y33-3); bakiye 3.300 aynı.]",
  "dayanak": "KARARLAR.md §46; kc34-kararlar.md §1.1–§1.3, §2",
  "adimlar": [
   {
@@ -851,14 +851,14 @@
   "adim:e11i:durum": "ret",
   "adim:e11i:neden": "S-DKM2-2",
   "k1:cari:E11:bakiye": -57645,
-  "k1:cari:E13:bakiye": 330000
+  "k1:cari:E13:bakiye": 330000,
+  "adim:e13s:durum": "ok"
  },
  "elleYok": [
   "adim:e8s:durum",
   "k1:cari:E8:bakiye",
   "adim:e9e:durum",
   "k1:cari:E9:bakiye",
-  "adim:e13s:durum",
   "adim:e2be:neden",
   "adim:e2ce:neden",
   "adim:e5e:neden",
@@ -873,11 +873,6 @@
   [
    "cari E9",
    "SK-64"
-  ],
-  [
-   "cari E13",
-   "Y33-3",
-   "kâhinin sınırı"
   ]
  ]
 }

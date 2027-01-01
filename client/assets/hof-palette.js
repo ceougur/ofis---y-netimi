@@ -3,12 +3,15 @@
  * sekmeleri ve işlemleri (her modül HOF.search.register ile kendi tanımından ekler) ve Rapor Merkezi'nin listesi (sunucudan; yetkiye
  * göre süzülmüş gelir). Eşleşme: her sözcük bir sözcük BAŞINA eşleşir ("alış f" → Alış Faturaları, Yeni Alış Faturası…), Türkçe harf
  * duyarsız (ı/i, İ/I, ş/s, ğ/g, ü/u, ö/o, ç/c). Yalnız yetkisi olan sonuçlar (HOF.can). Gruplu liste: Sayfa / İşlem / Rapor / Ayar.
- * Ok tuşları + Enter açar, Esc kapatır. Cari/kayıt adı araması bu kutuya girmez (tablonun kendi arama kutusu; Ctrl+Shift+F). */
+ * Ok tuşları + Enter açar, Esc kapatır. 2.5.8 (T4-31): kişi adı da bulunur, hep en altta: açık tablodaki kayıtlar (ekrandaki satırlar) ve cariler (Cari Görüntüleme
+ * yetkisiyle, Cari seçicisinin aramasından). Hücre araması tablonun kendi kutusundadır (Ctrl+Shift+F). */
 (() => {
   "use strict";
   const HOF = window.HOF;
   const esc = HOF.esc;
-  const GROUPS = ["Sayfa", "İşlem", "Rapor", "Ayar"];
+  const GROUPS = ["Sayfa", "İşlem", "Rapor", "Ayar", "Kişi"];
+  const PEOPLE_MAX = 8; // kaynak başına
+  const PEOPLE_WAIT_MS = 200; // cari araması sunucuya gider: yazarken her harfte istek atılmaz
   const providers = [];
   let reportCache = { at: 0, promise: null };
   let box = null;
@@ -68,6 +71,36 @@
     return reportCache.promise;
   }
 
+  // Açık tablodaki kayıtlar: ekrana gelmiş satırların adı (sunucu gizli sekmeyi ve silinen kaydı göndermez). Serbest sayfanın satırı kişi değildir.
+  let records = { at: -1, list: [] };
+  function recordHits(tokens) {
+    if (records.at !== HOF.data.at) {
+      const seen = new Set();
+      records = { at: HOF.data.at, list: [] };
+      for (const row of HOF.data.rows) {
+        const tab = String(row.__sheet || "").trim();
+        const label = row.__hofKey && !HOF.data.freeTabs?.has(tab) ? HOF.plans?.recordLabel?.(row) : "";
+        const key = `${row.__hofKey}|${tab}|${label}`;
+        if (!label || seen.has(key)) continue;
+        seen.add(key);
+        records.list.push({ label, tab, key: row.__hofKey, words: words(label) });
+      }
+    }
+    const out = [];
+    for (const item of records.list) {
+      if (!tokens.every(token => item.words.some(word => word.startsWith(token)))) continue;
+      out.push({ group: "Kişi", label: item.label, path: item.tab || "Tablo", run: () => HOF.revealRecord?.(item.key, { tab: item.tab, names: [item.label] }) });
+      if (out.length === PEOPLE_MAX) break;
+    }
+    return out;
+  }
+  async function accountHits(query) {
+    if (!HOF.can("accounts.view")) return [];
+    const found = await HOF.api(`/api/workspace/accounts/search?q=${encodeURIComponent(query.trim())}`, { background: true }).catch(() => []);
+    return found.slice(0, PEOPLE_MAX).map(item => ({ group: "Kişi", label: item.name, path: [HOF.uiLabel?.("side.accounts", "Cari") || "Cari", item.refNo ? `No ${item.refNo}` : ""].filter(Boolean).join(" · "), run: () => HOF.accounts?.open(item.id) }));
+  }
+  const personQuery = query => fold(query).replace(/[^a-z0-9]/g, "").length >= 2; // tek harf yarım ofisi listelerdi
+
   function score(item, tokens) {
     let total = 0;
     const labelWords = words(item.label);
@@ -96,7 +129,8 @@
       })
       .map(item => ({ ...item, score: score(item, tokens) }))
       .sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || b.score - a.score || a.label.localeCompare(b.label, "tr"))
-      .slice(0, 60);
+      .slice(0, 60)
+      .concat(personQuery(query) ? recordHits(tokens) : []);
   }
 
   /** Eşleşen sözcük başlarını vurgular (katlanmış karşılaştırma, özgün metin). */
@@ -136,7 +170,7 @@
       return;
     }
     if (!results.length) {
-      panel.innerHTML = `<p class="hof-search-empty">“${esc(query)}” için sonuç yok. Sayfa, işlem ya da rapor adı yazın (ör. “alış f”, “cari h”, “çek”).</p>`;
+      panel.innerHTML = `<p class="hof-search-empty">“${esc(query)}” için sonuç yok. Sayfa, işlem, rapor ya da kişi adı yazın (ör. “alış f”, “cari h”, “çek”).</p>`;
     } else {
       let index = -1;
       const groups = GROUPS.filter(group => results.some(item => item.group === group));
@@ -168,9 +202,17 @@
     if (request !== pending || lastQuery !== query) return;
     active = results.length ? 0 : -1;
     render(query);
+    if (!personQuery(query)) return;
+    await new Promise(resolve => setTimeout(resolve, PEOPLE_WAIT_MS));
+    const people = request === pending ? await accountHits(query) : [];
+    if (request !== pending || !people.length) return;
+    results = [...results, ...people]; // en alta eklenir: seçili satır yerinde kalır
+    if (active < 0) active = 0;
+    render(query);
   }
 
   function close({ clear = false } = {}) {
+    pending += 1; // yoldaki arama kapanan listeyi yeniden açmasın
     if (panel) {
       panel.hidden = true;
       panel.innerHTML = "";
@@ -261,7 +303,7 @@
     fold,
     creates: () => creates().map(item => ({ label: item.label, path: item.path })),
     // Testler ve ekran dışı kullanım: sorguya göre sonuç listesi (etiket, grup, yol).
-    query: async query => (await search(query)).map(item => ({ group: item.group, label: item.label, path: item.path })),
+    query: async query => [...(await search(query)), ...(personQuery(query) ? await accountHits(query) : [])].map(item => ({ group: item.group, label: item.label, path: item.path })),
     open: () => {
       if (!input) mount();
       input?.focus();

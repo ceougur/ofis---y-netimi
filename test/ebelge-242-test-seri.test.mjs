@@ -174,9 +174,11 @@ describe("Gözden geçirme 2.4.2: sıfırlama, eski tarihli Hata belgesi, geri a
     const day = new Date(Date.now() - 10 * 86_400_000);
     const old = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
     const next = (await ctx.api.get(SETTINGS)).data.testNumbers.earsiv.number;
-    edm.state.usedIds.add(next);
     const doc = (await ctx.api.post("/api/workspace/invoices", { scenario: "service_sale", accountId: ids.personId, issueDate: old, lines: [{ name: "D", qty: 1, unitPrice: 100, vatRate: 20 }], payment: { rest: "open" } })).data;
-    assert.equal(doc.number, next);
+    // Ocak'ın ilk günlerinde 10 gün öncesi geçen yılın serisidir; ayar ekranı bu yılınkini gösterir.
+    if (day.getFullYear() === year()) assert.equal(doc.number, next);
+    assert.match(doc.number, new RegExp(`^TEA${day.getFullYear()}`));
+    edm.state.usedIds.add(doc.number);
     assert.notEqual((await ctx.api.post(`/api/workspace/invoices/${doc.id}/send`, {})).status, 200);
     const cancelled = await ctx.api.post(`/api/workspace/invoices/${doc.id}/cancel`, { reason: "Numara çakıştı" });
     assert.equal(cancelled.status, 200, JSON.stringify(cancelled.data));

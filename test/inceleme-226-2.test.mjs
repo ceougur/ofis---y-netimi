@@ -255,7 +255,7 @@ describe("İ3 — çek formu: giriş metni doğru yolu söyler; kilitli evrakta 
     const c = await detail(ids.invoiceCheque);
     assert.equal(c.canEditCore, false);
     assert.match(c.coreNote || "", new RegExp(ids.invoiceNumber));
-    assert.match(c.coreNote || "", /faturayı iptal edin/);
+    assert.match(c.coreNote || "", /faturayı açıp Düzenle'yi kullanın/); // S-258-16 = A (eski cümle: "faturayı iptal edin")
     assert.doesNotMatch(c.coreNote || "", /son işlemi geri alın|dönem kilidini/);
   });
   it("nasıl bozarım: kilitli dönemde alınmış, işlem görmemiş çek → Sil sunulmaz (canDelete false), nedeni kartta yazılı; DELETE yine 409", async () => {
