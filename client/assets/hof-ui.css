@@ -382,7 +382,7 @@ html.hof-auth-required #root {
   padding: 28px;
   border: 1px solid var(--do-border);
   border-radius: 22px;
-  background: linear-gradient(160deg, #fff 60%, #f5faf6);
+  background: linear-gradient(160deg, #fff 60%, #f5faf6) #fff; /* alttaki düz renk: Windows Yüksek Karşıtlık geçişli zemini kaldırır, pencerenin arkası görünmesin (S-258-110) */
   box-shadow: var(--do-shadow-strong);
   color: var(--do-ink);
   transform: translateY(8px) scale(0.99);
