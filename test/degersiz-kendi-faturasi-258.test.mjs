@@ -62,8 +62,9 @@ const hucreler = {
   // Şüphesiz Eski Borç: hiç şüpheliye alınmamış 700'lük faturaya da dokunulmaz. Borcu Belli Olmayan: 500 hiçbir faturaya uymaz; yine de çıkarılan 1.200'den değil, açık kalanların vadesi ilk geleninden düşer.
   "Şüphesiz Eski Borç": { adim: [...ikiFatura("15.04"), fatura("02.12", 700, "05.12"), cikar("15.12", 1200), yaz("20.12", 1100, 1100)], ocak: ["1900", [1200, 700]], subat: ["1900", [1200, 700]] },
   "Sonradan Kartlanan": { adim: [...ikiFatura("15.04"), borcKarti("05.12", "05.12", 1100, 2, "15.04"), fatura("06.12", 700, "07.12"), cikar("15.12", 1200), yaz("20.12", 1100, 1100)], ocak: ["1900 · 0,0", [1200, 700]], subat: ["1900 · 0,0", [1200, 700]] },
-  // Kayıt alınırken borç kartın taksitlerindeydi; kart silinince kartın bölüştürdüğü faturaya döner.
-  "Kartı Önce Silinen": { adim: [...kartliFatura, kartSil("05.12"), fatura("06.12", 700, "07.12"), cikar("15.12", 1200), yaz("20.12", 1100, 1100)], ocak: ["1900", [1200, 700]], subat: ["1900", [1200, 700]] },
+  // Kayıt alınırken borç kartın taksitlerindeydi; kart silinince kartın bölüştürdüğü faturaya döner (yarısı iade edildiği için tutardan bulunamaz). Kayıtta açık kalan 550 M13 ile en eski
+  // borçta durur: 1.900 − 550.
+  "Kartı Önce Silinen": { adim: [...kartliFatura, kartSil("05.12"), iade("06.12", 1, 550), fatura("06.12", 700, "07.12"), cikar("15.12", 1200), yaz("20.12", 1100, 550)], ocak: ["1350", [1200, 700]], subat: ["1350", [1200, 700]] },
   "Borcu Belli Olmayan": { adim: [fatura("10.11", 1200, "15.11"), fatura("10.11", 1100, "15.04"), fatura("10.11", 900, "15.05"), supheli("01.12", 1200), supheli("01.12", 500), cikar("15.12", 1200), yaz("20.12", 500, 500)], ocak: ["1200", [1200, 900, 600]], subat: ["1200", [1200, 900, 600]] },
   "Aynı Tutarlı": { adim: [fatura("10.11", 1000, "15.11"), fatura("10.11", 1000, "15.12"), fatura("10.11", 1000, "15.04"), supheli("16.12", 1000), elle("16.12", (p, o) => p.supheli(o.C, 1000, g("16.12"))), cikar("18.12", 1000), yaz("20.12", 1000, 1000)], ocak: ["1000", [1000, 1000]], subat: ["1000", [1000, 1000]] },
   "Üç Adım": { adim: [...ikiFatura("15.04"), yaz("10.12", 1100, 1100), cikar("15.12", 1200), sil("20.12"), iade("20.12", 1, 550), yaz("21.12", 1100, 550)], ocak: ["1200", [1200]], subat: ["1200", [1200]] },
