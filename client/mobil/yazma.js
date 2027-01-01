@@ -189,7 +189,7 @@ async function openForm(action, target) {
     }
     const planId = !stock && !pay && where !== TARGET_ACCOUNT ? where : "";
     const url = stock ? `/stock/${encodeURIComponent(target.id)}/giris` : planId ? `/plans/${encodeURIComponent(planId)}/tahsilat` : `/accounts/${encodeURIComponent(target.id)}/${pay ? "odeme" : "tahsilat"}`;
-    const record = { requestId, formAt, company, url, body: { ...body, ...flags }, label: `${title} · ${target.name} · ${stock ? value : value + " TL"}`, noun: stock ? "Stok girişi" : pay ? "Ödeme" : "Tahsilat", accountId: target.id, kind: stock ? "stock" : "accounts" };
+    const record = { requestId, formAt, company, userId: ctx.state.user?.id || "", userName: ctx.state.user?.name || ctx.state.user?.username || "", url, body: { ...body, ...flags }, label: `${title} · ${target.name} · ${stock ? value : value + " TL"}`, noun: stock ? "Stok girişi" : pay ? "Ödeme" : "Tahsilat", accountId: target.id, kind: stock ? "stock" : "accounts" };
     submitButton.disabled = true;
     const result = await transmit(record);
     submitButton.disabled = false;
@@ -305,6 +305,8 @@ function handle(result, record, ui) {
 }
 
 // ---------- Bekleyen (sonucu belirsiz) işlemler ----------
+// Ortak telefonda (S-258-85): sunucu istek kimliğini isteği giren kişiyle hatırlar; başkası yeniden gönderirse ikinci kayıt açılırdı.
+const benim = item => !item.userId || item.userId === ctx.state.user?.id;
 export function renderPending() {
   if (!ctx) return;
   let bar = document.getElementById("yz-pending");
@@ -322,13 +324,13 @@ export function renderPending() {
   bar.innerHTML = `<strong>Sonucu Belirsiz İşlemler (${list.length})</strong>${list
     .map(item => {
       const fresh = yenidenGonderilebilir(item, now);
-      return `<div class="yz-pending-row" data-request="${safe(item.requestId)}"><span>${safe(item.label)}</span>${fresh ? `<button type="button" class="btn primary" data-yz-resend="${safe(item.requestId)}">Yeniden Gönder</button>` : `<small>${RESEND_HOURS} saati geçti; yeniden gönderilmez. Cari hareketlerinden denetleyin, gerekirse yeni kayıt girin.</small>`}<button type="button" class="btn" data-yz-drop="${safe(item.requestId)}">Listeden Kaldır</button></div>`;
+      return `<div class="yz-pending-row" data-request="${safe(item.requestId)}"><span>${safe(item.label)}</span>${fresh && !benim(item) ? `<small>Bu işlemi ${safe(item.userName || "başka bir kullanıcı")} girdi; yeniden göndermek için kendisi giriş yapmalı.</small>` : fresh ? `<button type="button" class="btn primary" data-yz-resend="${safe(item.requestId)}">Yeniden Gönder</button>` : `<small>${RESEND_HOURS} saati geçti; yeniden gönderilmez. Cari hareketlerinden denetleyin, gerekirse yeni kayıt girin.</small>`}<button type="button" class="btn" data-yz-drop="${safe(item.requestId)}">Listeden Kaldır</button></div>`;
     })
     .join("")}`;
   bar.querySelectorAll("[data-yz-resend]").forEach(el =>
     el.addEventListener("click", async () => {
       const item = bekleyenler.get(el.dataset.yzResend);
-      if (!item || !yenidenGonderilebilir(item, Date.now())) return renderPending();
+      if (!item || !benim(item) || !yenidenGonderilebilir(item, Date.now())) return renderPending();
       el.disabled = true;
       const result = await transmit(item);
       handle(result, item, {});

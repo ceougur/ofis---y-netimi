@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { after, afterEach, before, describe, it } from "node:test";
 import { createClock } from "../server/lib/clock.mjs";
 import { boot, must } from "./banka-210-ortak.mjs";
-import { ADMIN_PASSWORD } from "./helpers.mjs";
+import { ADMIN_PASSWORD, createUser } from "./helpers.mjs";
 import { bekle, telefonAc } from "./fixtures/mobil-sahte-telefon.mjs";
 
 const W = "/api/workspace";
@@ -141,6 +141,40 @@ describe("2.5.8 — telefonda erken Kaydet ve son özette olmayan şirket", () =
     assert.deepEqual(await dugmeler(), [], "↻'den sonra");
     await tel.ofisAcilir();
     assert.deepEqual(await dugmeler(), canli, "ofis açıldı");
+  });
+
+  // S-258-85/2 = A. Hangi yanlış kod geçerdi?: düğmeyi herkesten gizleyen kod; son adım (işlemi giren geri gelince gönderir, tek kayıt) onu düşürür.
+  it("ortak telefon: yanıtı kopan tahsilatı başka kullanıcı yeniden gönderemez, \"Bu işlemi … girdi\" yazar; giren kişi gönderince ikinci kayıt açılmaz", async () => {
+    await createUser(side.server, api.client, { username: "ali", role: "admin" });
+    const gir = async (username, password) => {
+      tel.dokun('[data-action="logout"]');
+      await bekle("giriş ekranı", () => !tel.$("login").classList.contains("hidden"));
+      const cikista = Boolean(tel.belge.querySelector("[data-yz-resend]"));
+      tel.$("username").value = username;
+      tel.$("password").value = password;
+      tel.$("login-form").olay("submit");
+      await bekle("Genel Bakış", () => tel.belge.querySelector(".summary-grid") && !tel.$("app").classList.contains("hidden"));
+      return cikista;
+    };
+    const serit = () => tel.belge.querySelector("#yz-pending")?.textContent || "";
+    const kacKayit = () => hareketler(ayse).filter(o => o.kind === "in" && o.amount === 333).length;
+    await tel.git("accounts");
+    await tel.kart(ayse);
+    tel.ag.sonra = yol => { if (yol.includes("/tahsilat")) throw Error("koptu"); };
+    await tel.kaydet("Tahsilat Gir", { amount: "333" });
+    await bekle("sonucu belirsiz", () => serit().includes("Sonucu Belirsiz"));
+    tel.ag.sonra = null;
+    tel.belge.querySelector(".yz-backdrop")?.remove();
+    assert.equal(kacKayit(), 1, "ön koşul: kayıt ofise ulaştı, yanıtı koptu");
+    const ad = tel.$("side-username").textContent;
+    assert.ok(tel.belge.querySelector("[data-yz-resend]"), "giren kişide düğme var");
+    assert.equal(await gir("ali", "Personel-2026!"), false, "çıkışta düğme kalmaz");
+    assert.ok(!tel.belge.querySelector("[data-yz-resend]") && serit().includes(`Bu işlemi ${ad} girdi`), serit());
+    await gir("admin", ADMIN_PASSWORD);
+    tel.dokun("[data-yz-resend]");
+    await bekle("işlem bekleyenlerden çıktı", () => !serit());
+    assert.match(tel.ileti().join(" "), /zaten kaydedilmişti/);
+    assert.equal(kacKayit(), 1, "tek kayıt");
   });
 
   it("açık şirket son özette yok: karta dokununca ya da sayfa açılırken ofis kapanırsa özetteki şirketin sayfası açılır, \"Kayıt açılıyor…\" yazısında kalmaz", async () => {
