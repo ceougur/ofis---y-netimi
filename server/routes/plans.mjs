@@ -1916,6 +1916,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const plan = store.get("SELECT id, name, total, deleted_at AS deletedAt FROM plans WHERE id = ?", row.plan_id);
     if (!plan) throw new HttpError(409, "Taksit geri yüklenmedi: taksit kartı artık yok.", { code: "plan-item-restore" });
     if (plan.deletedAt) throw new HttpError(409, `Taksit geri yüklenmedi: “${plan.name}” taksit kartı silinmiş. Önce kartı geri yükleyin.`, { code: "plan-item-restore" });
+    // İadesi silinince ya da iptal edilince kart, silinen taksitle birlikte kendiliğinden eski taksitlerine büyümüş olabilir.
+    if (store.get("SELECT 1 AS found FROM plan_items WHERE id = ?", row.id)) throw new HttpError(409, `Taksit geri yüklenmedi: “${plan.name}” kartında zaten duruyor (iade geri alınınca kartın taksitleri yeniden kuruldu).`, { code: "plan-item-restore" });
     const left = store.get("SELECT COALESCE(SUM(amount), 0) AS amount, COUNT(*) AS n FROM plan_items WHERE plan_id = ?", plan.id);
     // Taksitleri kart tutarını zaten aşan (elle yazılmış) kart, silmeden önceki toplamına kadar döner.
     if (roundMoney(left.amount + row.amount) > Math.max(roundMoney(plan.total), sum) + 0.004 || left.n >= MAX_ITEMS)
