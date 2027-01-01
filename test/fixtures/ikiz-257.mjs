@@ -251,7 +251,10 @@ async function taraf({ now, company = "" }) {
       const { offsetId } = await ok("mahsup", api.post(w(`invoices/${f}/offsets`), { counterType: "invoice", counterId: g, amount: tl(tutar), date: gun(Number(x.k) ? Math.min(x.k, 15) : x.k) }));
       (o.mahsup ||= []).push({ id: offsetId, f });
     },
-    "mahsup-kaldir": async (o, x) => (await ok("mahsup kaldır", api.del(w(`invoices/${o.mahsup[x.f].f}/offsets/${o.mahsup[x.f].id}`))), silinen(o.mahsup[x.f].id)),
+    "mahsup-kaldir": async (o, x) => {
+      if (!o.mahsup?.[x.f]) throw Object.assign(new Error("kaldırılacak mahsup kurulamadı"), { ret: 409, kod: "mahsup-yok" });
+      return (await ok("mahsup kaldır", api.del(w(`invoices/${o.mahsup[x.f].f}/offsets/${o.mahsup[x.f].id}`))), silinen(o.mahsup[x.f].id));
+    },
     "tek-taksit-siler": async (o, x) => {
       let kart = o.kart[x.p];
       const oku = async () => (await ok("kart oku", api.get(w(`plans/${kart}`)))).items;
