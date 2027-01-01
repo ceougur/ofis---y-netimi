@@ -1,0 +1,45 @@
+{
+  "ad": "258-ortak-agac-9/npm-test-p3",
+  "komut": "node tools/test-parca.mjs 3/4",
+  "commit": "be60a8e70e8ac57b700ff12ab022c26d0f3b836d",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v5796 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2027-01-01T12:59:21.469Z",
+  "sure_sn": 3198.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 3013,
+    "gecen": 3012,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "parca": {
+    "no": 3,
+    "toplam": 4,
+    "dosya": 279,
+    "depo": 1115,
+    "ozet": "0c8744bf797e161543d3d8e004e0f270e4202aca1f4a7bbe0ce7469d847c5ecb"
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "K6 statik: para tablosuna yazan her yer bank.post içinde ya da izinli listede › gerçek kod: liste dışında ham yazım yeri yok; listede eskimiş girdi yok",
+      "konum": "test/banka-210-post-statik.test.mjs:88:3",
+      "hata": "bank.post dışında, izinli listede olmayan para tablosu yazımı · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "docs/kanit/2027-01-01/258-ortak-agac-9/npm-test-p3.log.gz",
+  "klasor": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/y8",
+  "ham_cikti_sha256": "cbe94a1fcd59eee47113f483fe448fec81c227c4f6be7224fc3730c66aa9e4fc",
+  "ham_cikti_bayt": 1133443
+}
