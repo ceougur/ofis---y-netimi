@@ -236,6 +236,44 @@ describe("ET-30: aynı Dosya No iki sayfada", { concurrency: false }, () => {
     } finally { await kapat(); }
   });
 
+  it("raporlar programda düzeltilmiş adı yazar, düzeltme yalnız kendi sayfasında (S-258-106); eklenen 'Baba Adı' sütunu kişinin adı sayılmaz", async () => {
+    try {
+      const [H, TEL] = [["Dosya No", "Müvekkil", "Telefon"], "05001112233"];
+      const kasim = await yukle("Kasım", [["K", [H, ["2026/61", "Ayşe Yılmz", TEL], ["2026/62", "Lale Uz", TEL], ["2026/63", "Can Ak", TEL], ["2026/64", "", TEL], ["2026/65", "Ece Koç", TEL]]]]);
+      const aralik = await yukle("Aralık", [["A", [H, ["2026/61", "Mehmet Başka", "05001112234"], ["2026/63", "Can Ak", TEL]]]]);
+      const [adli, adli2] = [await yukle("Adlı", [["B", [["Dosya No", "ADI", "Telefon"], ["2026/71", "Ali Kaya", TEL]]]]), await yukle("Adlı 2", [["C", [["Dosya No", "ADI", "Telefon"], ["2026/71", "Ali Kaya", TEL]]]])];
+      const sayfada = (page, yol, body) => must(yol, api.post(ek(`${W}/${yol}`, `hofPage=${encodeURIComponent(page)}`), body));
+      const duzelt = (page, caseKey, value, field = "Müvekkil") => sayfada(page, "overrides", { caseKey, field, value });
+      const yaz = async (page, no, ad = no) => { await notYaz(page, no, ad); await sayfada(page, "tasks", { title: ad, caseKey: no }); };
+      await sayfada(kasim, "records", { sourceName: "K", values: { __sheet: "K", "Dosya No": "2026/90", "Müvekkil": "Yeni Kisi" } });
+      for (const no of ["2026/61", "2026/62", "2026/64", "2026/65", "2026/90"]) await yaz(kasim, no);
+      await yaz(aralik, "2026/61", "Aralık 61");
+      await notYaz(kasim, "2026/63", "2026/63");
+      side.db.prepare("UPDATE audit_events SET payload_json = json_remove(payload_json, '$.caseSource') WHERE entity_id IN (SELECT id FROM notes WHERE note = '2026/63') AND type = 'case.note.created'").run();
+      await yaz(adli, "2026/71");
+      await sayfada(adli, "columns/add", { tab: "B", name: "Baba Adı", after: "ADI" });
+      await duzelt(adli, "2026/71", "Veli Kaya", "Baba Adı");
+      await duzelt(kasim, "2026/61", "Ayşe Yılmaz");
+      await duzelt(kasim, "2026/62", "");
+      await duzelt(aralik, "2026/63", "Mehmet Başka");
+      await duzelt(kasim, "2026/64", "Boşken Yazılan");
+      await duzelt(kasim, "2026/65", "Ece Koçak");
+      await duzelt(kasim, "2026/90", "Yeni Kişi");
+      await sayfada(kasim, "deleted", { caseKey: "2026/65" });
+      const rapor = async id => (await must(id, api.get(`${W}/report-center/${id}?preset=all`))).rows;
+      const AD = { "2026/61": "2026/61 · Ayşe Yılmaz", "Aralık 61": "2026/61 · Mehmet Başka", "2026/62": `2026/62 · ${TEL}`, "2026/64": "2026/64 · Boşken Yazılan", "2026/65": "2026/65 · Ece Koçak", "2026/71": "2026/71 · Ali Kaya", "2026/90": "2026/90 · Yeni Kişi" };
+      const notlar = async () => { const { "Eski notu": e, "Nil notu": n, "Mehmet notu": m, ...kalan } = Object.fromEntries((await rapor("notlar")).map(row => [row[2], row[1]])); return kalan; };
+      // Sayfası yazılmamış notta numara iki sayfada; biri programda başka kişiye çevrilmiş.
+      const NOTLAR = { ...AD, "2026/63": "2026/63 · kime ait olduğu belli değil" };
+      assert.deepEqual(await notlar(), NOTLAR);
+      assert.deepEqual(Object.fromEntries((await rapor("gorevler")).map(row => [row[0], row[1]])), AD);
+      await sayfada(kasim, "deleted/restore", { caseKey: "2026/65" });
+      assert.deepEqual(await notlar(), NOTLAR, "silinen kayıt geri yüklenince");
+      // Not iki sayfadaki aynı kişide, görev yalnız kendi sayfasında (gorev-sayfasi-257).
+      assert.deepEqual([await d.gecmis(adli, "2026/71"), await d.gecmis(adli2, "2026/71")], [["2026/71", "2026/71"], ["2026/71"]]);
+    } finally { await kapat(); }
+  });
+
   it("çok sekmeli ve tek satırlık sayfa: alacaklısı aynı banka olan iki borçlu ayrı kişidir; borçlu ile kefilin satır sırası değişse de kişi aynıdır", async () => {
     try {
       const H = ["Dosya No", "Alacaklı", "Borçlu", "Tutar"];
@@ -270,9 +308,14 @@ describe("ET-30: aynı Dosya No iki sayfada", { concurrency: false }, () => {
     try {
       const okunan = [];
       const { ownCaseRows } = await import("../server/lib/case-page.mjs");
-      const all = (sql, ...args) => { okunan.push([sql, args]); return side.db.prepare(sql).all(...args); };
+      const { store, dataset } = side.app.context;
+      const { all } = store;
       await must("yeni kayıt", api.post(ek(`${W}/records`, `hofPage=${encodeURIComponent(rehber)}`), { caseKey: "2026/40", values: { "Dosya No": "2026/40", "Müvekkil": "Derya Dal" } }));
-      for (const key of [NO, "2026/40"]) ownCaseRows({ all }, { key, page: ilk })([{ id: nil.note }]);
+      store.all = (sql, ...args) => { okunan.push([sql, args]); return all(sql, ...args); };
+      try {
+        for (const key of [NO, "2026/40"]) ownCaseRows(store, dataset, { key, page: ilk })([{ id: nil.note }]);
+      } finally { store.all = all; }
+      assert.ok(okunan.some(([sql]) => sql.includes("FROM overrides")), "hücre düzeltmeleri de okundu");
       const adimlar = okunan.flatMap(([sql, args]) => side.db.prepare(`EXPLAIN QUERY PLAN ${sql}`).all(...args).map(row => row.detail));
       assert.deepEqual(adimlar.filter(adim => /^SCAN (dataset_rows|records|overrides|r|d|a|deleted_records|audit_events)\b(?!.*INDEX)/.test(adim)), [], adimlar.join("\n"));
       assert.ok(adimlar.some(adim => /SEARCH r (?:EXISTS )?USING .*INDEX .*\(dataset_key=\? AND case_key=\?\)/.test(adim)), adimlar.join("\n"));

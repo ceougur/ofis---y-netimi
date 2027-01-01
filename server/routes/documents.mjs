@@ -76,7 +76,7 @@ export function registerDocumentRoutes(router, { store, auth, audit, events, con
   const currentPage = () => (dataset?.currentKey ? dataset.currentKey() : "");
   // Açık sayfadaki kişinin belgeleri, eskiden yeniye (yeni eklenen listenin sonunda). Başka sayfada aynı Dosya No'lu kişiye yüklenen belge çıkmaz; kime ait olduğu bilinmeyen kalır, "unsure" ile
   // (S-258-82 = notlardaki kural, S-258-21).
-  const documentsOf = key => ownCaseRows(store, { key, page: currentPage() })(store.all(`${SELECT} WHERE d.case_key = ? AND d.deleted_at IS NULL ORDER BY d.created_at, d.rowid`, key));
+  const documentsOf = key => ownCaseRows(store, dataset, { key, page: currentPage() })(store.all(`${SELECT} WHERE d.case_key = ? AND d.deleted_at IS NULL ORDER BY d.created_at, d.rowid`, key));
 
   router.get("/api/workspace/cases/:key/documents", async ({ req, res, params }) => {
     const user = auth.requireUser(req);

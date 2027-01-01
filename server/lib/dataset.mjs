@@ -520,6 +520,24 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
       return String(written.get(`${item.datasetKey}\u0000${item.key}\u0000${field}`) ?? item.values?.[field] ?? "").replace(/\s+/g, " ").trim();
     });
   }
+  /** Kayıtların ekranda görünen değerleri: programda yapılan hücre düzeltmeleriyle (rapor ve aynı numaralı kişilerin ayırt edilmesi). list: recordNames'inki; dönüş: değerler, aynı sırada. */
+  function shownValues(list) {
+    const patches = new Map();
+    const layouts = new Map();
+    for (const page of new Set(list.map(item => item.datasetKey))) {
+      const keys = JSON.stringify([...new Set(list.filter(item => item.datasetKey === page).map(item => item.key))]);
+      for (const row of store.all("SELECT case_key AS k, field, value FROM overrides WHERE source_name = ? AND case_key IN (SELECT value FROM json_each(?))", page, keys)) {
+        if (row.field.startsWith("__")) continue;
+        const id = `${page}\u0000${row.k}`;
+        patches.set(id, { ...patches.get(id), [row.field]: row.value });
+      }
+      layouts.set(page, withKey(page, readLayout));
+    }
+    return list.map(({ datasetKey, key, tab, values }) => {
+      const patch = patches.get(`${datasetKey}\u0000${key}`);
+      return patch ? patchedValues(values, patch, { entry: layouts.get(datasetKey)[String(tab || values.__sheet || "").trim()] || LAYOUT_ENTRY(), field: NAME_COLUMN }) : values;
+    });
+  }
   // ---- Yükleme ve eşitleme (2.5.4 madde 6, 10): çağıranın işleminde ----
   const saveLayout = (layout, by) => {
     const next = JSON.stringify(layout);
@@ -2011,6 +2029,6 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
     sessions, selectSession, renameSession, deleteSession, currentKey: activeKey, settingKey: name => sk(name), withKey, setFreeProvider, dataTabs, baseValue, unflag, hasRecord, liveKey,
     renameTab, hideTab, unhideTab, hiddenTabs, originalTab, placeOf,
     addColumn, hideColumn, unhideColumn, hiddenColumns, layoutTab, columnLayout: readLayout,
-    setColumnOrder, nameField, recordNames,
+    setColumnOrder, nameField, recordNames, shownValues,
   };
 }

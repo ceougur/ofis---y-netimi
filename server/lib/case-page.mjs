@@ -1,5 +1,4 @@
 import { personsOf, samePerson } from "./dataset-bonds.mjs";
-import { applyPatch } from "./sources.mjs";
 
 // Not, telefon, haciz (S-258-21) ve belgenin (S-258-82) yazıldığı veri sayfası: aynı Dosya No ofisin iki sayfasında iki ayrı kişinin olabilir. Tablolarda sayfa kolonu yok; sayfa, satırın
 // "eklendi" denetim kaydında durur (caseSource). Kimlik düzeltmede, silip geri yüklemede ve devirde aynı kalır. 2.5.8'den önce yazılan satırda sayfa yoktur.
@@ -13,29 +12,31 @@ const PAGES = `${pagesWith("dataset_rows", "dataset_key")} UNION SELECT page FRO
 const read = json => { try { return JSON.parse(json) || {}; } catch { return {}; } };
 /**
  * Numaranın o sayfadaki satırları (borçlu ile kefil ayrı satırda olabilir), ofisin programda yaptığı hücre düzeltmeleriyle: ekranda görünen ad. sample: kişi kolonunu tanımaya
- * yarayan komşu satırlar, kaydın kendi sekmesinden (başka sekmenin kolonları başka olabilir) ve programda eklenmiş kayıtlardan.
+ * yarayan satırlar, tablodaki hâliyle (ofisin eklediği "Baba Adı" sütunu kişi kolonu sayılmasın): kaydın kendisi, kendi sekmesinden komşuları (başka sekmenin kolonları başka
+ * olabilir) ve programda eklenmiş kayıtlar.
  */
-function recordAt(store, page, key) {
-  const patch = Object.fromEntries(store.all("SELECT field, value FROM overrides WHERE source_name = ? AND case_key = ?", page, key).filter(row => !row.field.startsWith("__")).map(row => [row.field, row.value]));
+function recordAt(store, dataset, page, key) {
   const rows = store.all("SELECT tab, position, values_json AS v FROM dataset_rows WHERE dataset_key = ? AND case_key = ? ORDER BY position LIMIT 20", page, key);
   const added = store.all("SELECT values_json AS v FROM records WHERE source_name = ? AND case_key = ?", page, key);
   const near = [...new Map(rows.map(row => [row.tab, row.position]))].flatMap(([tab, at]) => store.all("SELECT values_json AS v FROM dataset_rows WHERE dataset_key = ? AND position >= ? AND tab = ? ORDER BY position LIMIT 50", page, at - 25, tab));
   const others = added.length ? store.all("SELECT * FROM (SELECT values_json AS v FROM records WHERE source_name = ?1 LIMIT 50) UNION ALL SELECT * FROM (SELECT values_json FROM dataset_rows WHERE dataset_key = ?1 ORDER BY position LIMIT 50)", page) : [];
-  return { rows: [...rows, ...added].map(row => applyPatch(read(row.v), patch)), sample: [...near, ...others].map(row => read(row.v)) };
+  const own = [...rows, ...added].map(row => ({ datasetKey: page, key, tab: row.tab, values: read(row.v) }));
+  return { rows: dataset.shownValues(own), sample: [...own.map(row => row.values), ...[...near, ...others].map(row => read(row.v))] };
 }
 // İki sayfadaki kayıt: 2 = aynı kişi (adı aynı; telefonu, kimlik numarası çelişmiyor) · 1 = belli değil (adı ya da kimlik numarası aynı, ötekiler çelişiyor) · 0 = ayrı kişi ya da adı
-// okunamıyor. Kişi kolonu iki sayfada birlikte tanınır (tek satırlık sayfada "Alacaklı" ile "Borçlu" ayırt edilemez); ortak kolonları yoksa her sayfanın kendi kolonundan okunur.
+// okunamıyor. Kişi kolonu iki sayfada birlikte tanınır (tek satırlık sayfada "Alacaklı" ile "Borçlu" ayırt edilemez); ortak kolonları yoksa ya da ad yalnız programda yazılmışsa her
+// sayfanın kendi kolonundan okunur.
 function relation(a, b) {
   const pairs = (left, right) => left.flatMap(p => right.map(q => [p, q]));
-  const all = personsOf([...a.rows, ...b.rows], [...a.rows, ...a.sample, ...b.rows, ...b.sample]);
+  const all = personsOf([...a.rows, ...b.rows], [...a.sample, ...b.sample]);
   let list = pairs(all.slice(0, a.rows.length), all.slice(a.rows.length));
   if (!list.some(([p, q]) => (p.name && q.name) || (p.tax && q.tax))) list = pairs(...[a, b].map(item => personsOf(item.rows, [...item.rows, ...item.sample])));
   return Math.max(0, ...list.map(([p, q]) => (samePerson(p, q) ? 2 : (p.name && p.name === q.name) || (p.tax && p.tax === q.tax) ? 1 : 0)));
 }
 
 /** Numaranın bu sayfalardaki kaydı hep aynı kişinin mi (satırın yazıldığı sayfa bilinmiyorsa; Kayıt Notları ve Görevler raporu, S-258-88). */
-export function onePerson(store, key, pages) {
-  const [first, ...rest] = pages.map(page => recordAt(store, page, key));
+export function onePerson(store, dataset, key, pages) {
+  const [first, ...rest] = pages.map(page => recordAt(store, dataset, page, key));
   return rest.every(item => relation(first, item) === 2);
 }
 
@@ -43,13 +44,13 @@ export function onePerson(store, key, pages) {
  * Kayıt geçmişinin satırlarını açık sayfanın (page) kişisine göre süzen işlev: başka sayfadaki kişinin satırı çıkar. Kime ait olduğu bilinmeyen satır kalır, "unsure" ile: sayfası
  * yazılmamış ve numara başkasının da olduğu bir sayfada, ya da yazıldığı sayfa (veya o sayfadaki numara) bugün yok ya da oradaki kayıt silinmiş, ya da oradaki kişinin aynı kişi olduğu belli değil.
  */
-export function ownCaseRows(store, { key, page }) {
+export function ownCaseRows(store, dataset, { key, page }) {
   // İki sayfadaki kaydın adı aynıysa aynı kişidir (aylık listeyi yeni sayfa olarak yükleyen ofis). Sayfalar bir kez okunur; numara tek sayfadaysa kişilere bakılmaz.
   let near = null;
   const load = () => {
     const pages = store.all(PAGES, key).map(row => row.page);
-    const mine = pages.length > 1 ? recordAt(store, page, key) : null;
-    return new Map(pages.map(item => [item, item === page ? 2 : mine ? relation(mine, recordAt(store, item, key)) : 0]));
+    const mine = pages.length > 1 ? recordAt(store, dataset, page, key) : null;
+    return new Map(pages.map(item => [item, item === page ? 2 : mine ? relation(mine, recordAt(store, dataset, item, key)) : 0]));
   };
   return rows => {
     if (!rows.length) return rows;

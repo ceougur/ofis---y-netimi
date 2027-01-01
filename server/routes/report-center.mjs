@@ -332,9 +332,11 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       rows.forEach((row, at) => {
         if (names[at]) put(row, names[at]);
       });
-      for (const row of rows) {
+      // Programda düzeltilmiş hücre düzeltilmiş hâliyle okunur (S-258-106 = A).
+      const shown = dataset?.shownValues ? dataset.shownValues(rows) : rows.map(row => row.values);
+      for (const [at, row] of rows.entries()) {
         if (pages.get(row.key)?.has(row.datasetKey)) continue;
-        const { values } = row;
+        const values = shown[at];
         const parts = [];
         for (const [column, value] of Object.entries(values)) {
           if (column.startsWith("__") || SEQUENCE.test(column.trim())) continue;
@@ -351,7 +353,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       if (!shared.has(key)) {
         const live = [...own].filter(([page]) => !gone.has(`${page}\n${key}`));
         const list = live.length ? live : [...own];
-        shared.set(key, new Set(list.map(([, name]) => name)).size === 1 || onePerson(store, key, list.map(([page]) => page)) ? list[0][1] : "");
+        shared.set(key, new Set(list.map(([, name]) => name)).size === 1 || onePerson(store, dataset, key, list.map(([page]) => page)) ? list[0][1] : "");
       }
       return shared.get(key);
     };
