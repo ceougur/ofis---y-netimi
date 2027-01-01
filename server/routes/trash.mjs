@@ -530,7 +530,10 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
         // K8 (2.3.0, plan §3.10/3 restore): geri gelen tahsilat için kartın kalanı işlemin içinde yeniden okunur (plan-paid / plan-overpay /
         // installment-paid); "Fazlasını Avans Yaz" (overpay:true) yalnız plans.manage. Açılış (devir) satırı ve iade kural dışı.
         prepare: () => {
-          if (payload.kind === "in" && !payload.opening && !store.get("SELECT 1 AS found FROM plan_entries WHERE id = ?", item.ref)) plans?.assertRoom?.(user, plan.id, money(payload.amount), { itemId, overpay: body.overpay === true, op: "restore" });
+          if (payload.kind !== "in" || payload.opening || store.get("SELECT 1 AS found FROM plan_entries WHERE id = ?", item.ref)) return;
+          const room = () => plans?.assertRoom?.(user, plan.id, money(payload.amount), { itemId, overpay: body.overpay === true, op: "restore" });
+          // S-258-100 = A: tahsilattan sonra yazılmış iade kartı onsuz kesti; sığıp sığmadığına o iadeler yokken bakılır (sonra yeniden paylaştırılır).
+          if (!returnRecut?.withoutLater(user, { accountId: plan.accountId, since: payload.createdAt, past: true }, room)) room();
         },
         write: () => {
           k7.capture();

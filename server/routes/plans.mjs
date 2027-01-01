@@ -1468,6 +1468,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // açık borcu varsa ödenmiş kısımdan da düşer: o para karşılıksız kalmıştır, öbür borca sayılır (freed; trace: belgesi olmayan azalmada kartın izine yazılır). Kart birden çok borcu taşıyorsa, borcun kart dışında kısmı varsa (KS38-3 = A) ya da müşterinin başka
   // borcu yokken kartta sıra farkı doğmuyorsa null: çağıran bugünkü yolu izler. Kart açılmadan önce alınmış peşinat kart dışında açık kısım değildir. key: azalan borcun sıradaki anahtarı; dry: kart yazılmaz, yalnız kesilecekler döner. Dönüş: [{ id, cut, items, freed }].
   function cutOwnCover(user, accountId, before, { key, amount, note = "", trace = false, dry = false }) {
+    let alone = false;
     const holders = amount > 0.005 ? [...(before?.view?.coverage || [])].filter(([, row]) => row.debts.includes(key)) : [];
     if (!holders.length || holders.some(([, cover]) => cover.sole?.key !== key)) return null;
     // Borcun hiçbir karta alınmamış kısmı: en son açılan kartın dışarıda bıraktığı.
@@ -1493,7 +1494,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const open = roundMoney(parts.reduce((sum, part) => sum + part.open, 0));
     // Müşterinin bu kartların dışındaki açık borcu.
     const others = roundMoney(before.balance - open);
-    if (!(others > 0.005) && !(unsplit > 0.005 && amount < open - 0.005)) return null;
+    alone = !(others > 0.005) && !trace && holders.length > 1;
+    if (!(others > 0.005) && !alone && !(unsplit > 0.005 && amount < open - 0.005)) return null;
     let rest = Math.min(amount, roundMoney(parts.reduce((sum, part) => sum + part.amount, 0)));
     const takeUpTo = limit => {
       for (const part of parts) {
@@ -1517,7 +1519,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       if (!dry) cutPlan({ id, name: row.name, total: Number(row.total) || 0 }, cut, user, { accountId, reason: note || "İade", targets, freed: trace ? freed : 0 });
       cuts.push({ id, cut, items, freed });
     }
-    return cuts.length ? cuts : null;
+    return cuts.length ? Object.assign(cuts, { alone }) : null;
   }
   // Kartın iadeden önceki Kalan'ı.
   const leftBefore = (before, planId) => Number(shownTotalsOf(before.cards.find(plan => plan.id === planId), before.view)?.remaining) || 0;

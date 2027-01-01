@@ -1356,7 +1356,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   let ownCoverRest = false; // iadenin kestiği kartlardan birinin bölünmemiş kısmı var (runQueue)
   const ownReturnLinks = (link, own, lock) => {
     const ordered = own.flatMap(card => card.installments).sort(s2);
-    if (own.some(card => card.kind === "cover" && card.coverGross > card.coverTotal)) ownCoverRest = true;
+    if (own.some(card => card.kind === "cover")) ownCoverRest = true;
     if (!lockCaps && !link.ownLockPushed) for (const inst of ordered) lockLinks.push({ id: `${link.id}:${inst.key}`, targetKey: inst.key, lock });
     // 2.5.3 P1: kayıtlı iadenin kaydındaki taksiti kartta artık YOKSA (Otomatik Dağıt / taksit silme yeni taksitler yazdı) o kısım kaydı olmayan iade gibi en eski açıktan (heldMissing).
     let cap = link.heldDone ? link.heldMissing || 0 : Infinity;
