@@ -14,6 +14,8 @@
 //    (geriye tarihli yazım, geri yükleme) satır başka borca kayar → borçlar karışıksa pay hesaplanmaz, nedeni yazılır (shiftedBy).
 //    2.5.8: satır düştüğü borçları kendisi saklar (account_entries.debt_detail; kutusu işaretsiz satır da). Tamamı değersiz yazılmış ve bütün satırları dökümlü öbür kaydın borçları yerinde
 //    durur, sırayı kaydırmaz. Dökümü boş satır (2.5.7 ve öncesi, ya da borcu ayrılamayan satır) bugünkü gibi sıradan okunur; döküm sonradan doldurulmaz.
+//    S-258-112 = A: kayıt alındıktan sonra carinin başka bir kaydı şüpheliden çıkarıldıysa çıkarılan borç artık şüpheli değildir, açık kalan kayıt onu tutamaz. Kaydın kendi borcu alınırken saklanır
+//    (doubtful_receivables.held_debts); ancak tutarı hangi borç olduğunu belli ediyorsa (ownDebts). Çıkarma yoksa dağıtım sıradandır (M13).
 // 7. Pay BİRİKİMLİ yuvarlanır: yuvarla(o faturadan bugüne kadar yazılan tutar × K ÷ T) − önceki paylar. Kutusu işaretsiz satırlar birikime girmez (vat_detail boş).
 import { bookTypeOf } from "../book-type.mjs";
 import { archiveYearsOf, closedArchives, withArchiveDb } from "../devir/archive-invoices.mjs";
@@ -71,6 +73,48 @@ export function writeOffPieces({ pieces = [], written = [], minor }) {
   return { taken, outsideMinor: rest };
 }
 
+/**
+ * Şüpheli kayıtların kendi borçları (saf; S-258-112 = A). pieces: carinin bütün açık borçları, sırayla [{ key, invoice, plan, minor }]; records: kayıtlar, sırayla [{ id, minor, debts: bilinen borçları }].
+ * Borcu bilinmeyen kayıtta borç ancak tutar onu belli ediyorsa bulunur: öbür kayıtların tutmadığı en eski borçların toplamı ya da tek faturanın (kartın) açığı kuruşu kuruşuna o tutarsa, ya da açık tek borç
+ * varsa. Dönüş: Map(kayıt → [{ key, invoice, plan, minor }]); belli olmayan kayıt haritada yoktur.
+ */
+export function ownDebts({ pieces = [], records = [] }) {
+  const left = pieces.map(piece => piece.minor);
+  const places = pieces.map((_, index) => index);
+  const sum = list => list.reduce((total, index) => total + left[index], 0);
+  const take = (list, minor) => {
+    const debts = [];
+    let rest = minor;
+    for (const index of list) {
+      const part = Math.min(left[index], rest);
+      if (!(part > 0)) continue;
+      left[index] -= part;
+      rest -= part;
+      debts.push({ key: pieces[index].key, invoice: pieces[index].invoice || "", plan: pieces[index].plan || "", minor: part });
+    }
+    return { debts, rest };
+  };
+  const out = new Map();
+  for (const { id, debts = [] } of records) {
+    if (!debts.length) continue;
+    out.set(id, debts);
+    for (const debt of debts) take(places.filter(index => sameDebtHome(debt, pieces[index])), take(places.filter(index => pieces[index].key === debt.key), debt.minor).rest);
+  }
+  for (const { id, minor } of records) {
+    if (out.has(id) || !(minor > 0)) continue;
+    const open = places.filter(index => left[index] > 0);
+    const homes = new Map();
+    for (const index of open) {
+      const home = pieces[index].invoice || pieces[index].plan || pieces[index].key;
+      homes.set(home, [...(homes.get(home) || []), index]);
+    }
+    const eldest = open.filter((_, place) => sum(open.slice(0, place + 1)) <= minor);
+    const list = eldest.length && sum(eldest) === minor ? eldest : [...homes.values()].find(home => sum(home) === minor) || (homes.size === 1 ? open : null);
+    if (list) out.set(id, take(list, minor).debts);
+  }
+  return out;
+}
+
 /** Tek faturanın payı (saf; kuruş, tamsayı aritmetiği, yarım yukarı). prior: aynı faturaya önceden yazılmış { tutar, pay } toplamı. Sonuç [0, vat − prior.pay] aralığındadır. */
 export function vatShareMinor({ minor, vat, total, prior = { tutar: 0, pay: 0 } }) {
   if (!(vat > 0) || !(total > 0) || !(minor > 0)) return 0;
@@ -93,6 +137,7 @@ const INVOICE_COLUMNS = "id, kind, number, try_vat AS vat, try_withheld AS withh
 const RETURN_KIND = "kind = 'sale_return' AND status = 'issued'";
 const ids = set => JSON.stringify([...set]);
 const IN_LIST = "IN (SELECT value FROM json_each(?))";
+const EVERY_DEBT = Object.freeze([{ id: "", date: "9999-12-31", remainingMinor: Number.MAX_SAFE_INTEGER }]); // bütün borçları tutan kayıt
 
 export const VAT_SHARE_WHY = Object.freeze({
   professional: "Defter Türü Serbest Meslek Kazanç Defteri olduğu için değersiz alacakta KDV payı indirilmez.",
@@ -116,6 +161,7 @@ const NOTE_REASON = { none: "faturadan doğmadığı", unknown: "faturası bulun
 /** holdingsOf(cari, kayıtlar, yerinde duran borçlar): şüpheli kayıtların tuttuğu borçlar (routes/invoices.mjs doubtfulHoldingsOf). companies, companyId: arşiv yılları için. */
 export function createDoubtfulVat({ store, companies = null, companyId = "", holdingsOf = () => new Map() }) {
   const hasTable = (db, name) => Boolean(db.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", name));
+  const columnOf = (db, table, name) => (db.get("SELECT 1 AS found FROM pragma_table_info(?) WHERE name = ?", table, name) ? name : "''"); // arşiv eski düzende olabilir
 
   // Dosyadaki (canlı ya da arşiv) satıştan iadeler: fatura kimliği → iadeler. Devirden sonra yazılan iadenin asıl faturası devir kaleminin kimliğindedir (son parçası fatura); kalemi
   // olmayan faturada (taksitli satış, kapanmış fatura) bağ arşiv başvurusundadır (archive_refs).
@@ -184,14 +230,23 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
 
   // Dosyadaki (canlı ya da arşiv) Değersiz satırları ve şüpheli kayıtlar; kayıtlar kapama sırasıyla.
   function rowsOf(party, db = store) {
-    const column = name => (db.get("SELECT 1 AS found FROM pragma_table_info('account_entries') WHERE name = ?", name) ? name : "''"); // arşiv eski düzende olabilir
+    const column = name => columnOf(db, "account_entries", name);
     return db.all(`SELECT id, source_id AS recordId, date, created_at AS at, CAST(ROUND(amount * 100) AS INTEGER) AS minor, ${column("vat_detail")} AS detail, ${column("debt_detail")} AS debts FROM account_entries WHERE account_id = ? AND source = 'doubtful' ORDER BY rowid`, party)
       .map(row => ({ ...row, detail: detailOf(row.detail), debts: detailOf(row.debts) }));
   }
-  // left: listeden çıktığı an (çıkarılıp sonra silinen kayıtta çıkarma anı; updated_at silinme anına kayar).
+  // left: listeden çıktığı an (çıkarılıp sonra silinen kayıtta çıkarma anı; updated_at silinme anına kayar); closedMinor: çıkarılan tutar; debts: kaydın saklı kendi borcu.
   const recordsIn = (party, db = store) => db.all(
-    `SELECT id, date, status, created_at AS at, CASE WHEN status IN ('released', 'cancelled') THEN COALESCE((SELECT e.created_at FROM fin_events e WHERE e.id = d.close_event_id AND d.close_event_id <> ''), updated_at) ELSE '' END AS "left"
-       FROM doubtful_receivables d WHERE account_id = ? ORDER BY date, rowid`, party);
+    `SELECT id, date, status, created_at AS at, ${columnOf(db, "doubtful_receivables", "held_debts")} AS debts, COALESCE((SELECT e.amount_minor FROM fin_events e WHERE e.id = d.close_event_id AND d.close_event_id <> ''), 0) AS closedMinor,
+            CASE WHEN status IN ('released', 'cancelled') THEN COALESCE((SELECT e.created_at FROM fin_events e WHERE e.id = d.close_event_id AND d.close_event_id <> ''), updated_at) ELSE '' END AS "left"
+       FROM doubtful_receivables d WHERE account_id = ? ORDER BY date, rowid`, party).map(row => ({ ...row, debts: detailOf(row.debts) }));
+  // Çıkarılmış kayıtlar; devir onları yeni yıla taşımaz, devirle gelmiş açık kaydı olan caride arşivden de okunur (okunamayan arşivdeki bilinmez).
+  function releasedIn(party) {
+    const released = list => list.filter(record => record.status === "released");
+    const out = new Map(released(recordsIn(party)).map(record => [record.id, record]));
+    if (store.get("SELECT 1 AS found FROM doubtful_receivables WHERE account_id = ? AND status = 'open' AND devir_run <> '' LIMIT 1", party))
+      for (const year of closedArchives(companies, companyId, devirBaseOf(store.setting(DEVIR_YEARS_KEY, "")))) for (const record of withArchiveDb(year.file, db => released(recordsIn(party, db))) || []) if (!out.has(record.id)) out.set(record.id, record);
+    return [...out.values()];
+  }
 
   /**
    * Devredilmiş yıllarda yazılmış Değersiz satırları: { rows, records, unread, missing, unknown, lost }. rows: devrin geçmişinde duran satırlar (dökümleri arşivden); records: o yılların kayıtları, eskiden
@@ -233,9 +288,10 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
   /**
    * Yazıldıktan sonra borcu kaymış olabilecek Değersiz satırları [{ row, why }]: sırada hem kendisinden hem sorulan kayıttan önce duran bir kayıt sonradan listeden çıkmış (released) ya da listeye
    * girmişse (inserted; sorulan kaydın kendisi de olabilir), ya da böyle bir kaydın veya satırın kendi kaydının borçlarının arasına sonradan borç yazılmışsa. Daha önceki kaydın borçları değişmez.
-   * holdings: kayıtların bugün tuttuğu borçlar. Geçmişi olmayan yılda (2.5.4) borcun yazıldığı an bilinmez: devrin satırı sayılmaz, carriedUnclear bakar.
+   * holdings: kayıtların bugün tuttuğu borçlar. Geçmişi olmayan yılda (2.5.4) borcun yazıldığı an bilinmez: devrin satırı sayılmaz, carriedUnclear bakar. freed: borcu belli, çıkarılmış kayıtlar — dökümlü
+   * satırı kaydırmazlar (çıkarılan borç tutulamaz).
    */
-  function shiftedBy(party, past, rows, recordId, holdings) {
+  function shiftedBy(party, past, rows, recordId, holdings, freed = new Set()) {
     if (!rows.length) return [];
     const order = [...new Map([...past.records, ...recordsIn(party)].map(row => [row.id, row])).values()].sort((a, b) => (a.date === b.date ? 0 : a.date < b.date ? -1 : 1));
     const place = id => order.findIndex(record => record.id === id);
@@ -246,7 +302,7 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
     const lateDebt = (record, at) => (holdings.get(record.id) || []).some(debt => debt.at > at && !String(debt.lineId).startsWith("devir-"));
     return rows.flatMap(row => {
       const own = place(row.recordId);
-      if (upTo.some((record, index) => index < own && record.left > row.at)) return [{ row, why: "released" }];
+      if (upTo.some((record, index) => index < own && record.left > row.at && !(row.debts.length && freed.has(record.id)))) return [{ row, why: "released" }];
       return upTo.some((record, index) => (index < own && enteredAfter(record, row.at)) || (index <= own && lateDebt(record, row.at))) ? [{ row, why: "inserted" }] : [];
     });
   }
@@ -258,7 +314,7 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
   }
   // Kayan satır payı değiştirir mi: carinin borçları birden çok faturadaysa (ya da bir kısmı faturasızsa) ve oranları farklıysa "rate"; oranlar aynı ama satırın payı alınmışsa "taken".
   function shiftEffect(party, records, shifted) {
-    const { refs, facts } = sourcesOf(party, [...holdingsOf(party, [...records, { id: "", date: "9999-12-31", remainingMinor: Number.MAX_SAFE_INTEGER }]).values()].flat());
+    const { refs, facts } = sourcesOf(party, [...holdingsOf(party, [...records, ...EVERY_DEBT]).values()].flat());
     const homes = new Set(refs.map(ref => ref.invoice || ""));
     const rates = new Set([...homes].map(id => (facts.get(id)?.totalMinor > 0 ? `${facts.get(id).kind} ${Math.round((facts.get(id).vatMinor / facts.get(id).totalMinor) * 1e3)}` : "")));
     return homes.size < 2 ? "" : rates.size > 1 ? "rate" : shifted.some(({ row }) => row.detail.length) ? "taken" : "";
@@ -277,6 +333,36 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
       fixed.add(record.id);
     }
     return fixed;
+  }
+
+  /** Carinin kayıtlarının kendi borçları: saklı olanlar, yoksa bütünü dökümlü Değersiz satırlarınınki, yoksa bugünkü açık borçlardan belli olanlar. records: writeOffVatShare'in kayıtları; Map(kayıt → borçlar). */
+  function ownDebtsOf(party, records, rows = rowsOf(party), released = releasedIn(party)) {
+    const stored = new Map([...released, ...recordsIn(party)].map(record => [record.id, record.debts]));
+    const held = new Map(records.map(record => [record.id, record.remainingMinor]));
+    const all = [...new Map([...released, ...records].map(record => [record.id, record])).values()].sort((a, b) => (a.date === b.date ? 0 : a.date < b.date ? -1 : 1))
+      .map(({ id, closedMinor = 0 }) => ({ id, minor: (held.get(id) || 0) + closedMinor, debts: stored.get(id) || [] }))
+      .map(record => {
+        const own = rows.filter(row => row.recordId === record.id);
+        return record.debts.length || !own.length || !own.every(row => row.debts.length) || own.reduce((sum, row) => sum + row.minor, 0) < record.minor ? record : { ...record, debts: own.flatMap(row => row.debts) };
+      });
+    const open = [...holdingsOf(party, EVERY_DEBT).values()].flat();
+    const { refs } = sourcesOf(party, open);
+    return ownDebts({ pieces: open.map((debt, index) => ({ key: debt.key, invoice: refs[index].invoice || "", plan: debt.planId, minor: debt.minor })), records: all });
+  }
+  /**
+   * S-258-112 = A — kayıt alındıktan SONRA carinin başka bir kaydı şüpheliden çıkarıldıysa: of(kayıt) kaydın kendi borçları (önce onları tutar; öyle bir çıkarma yoksa ya da borcu belli değilse boş),
+   * freedAfter(kayıt) o çıkarılanların borçları (tutulamaz), freed borcu belli çıkarılmış kayıtlar. Çıkarılmış kaydı olmayan caride borç sırası hiç kurulmaz.
+   */
+  function afterRelease(party, records, rows) {
+    const released = releasedIn(party);
+    const takenAt = new Map(recordsIn(party).map(record => [record.id, record.at]));
+    const later = recordId => released.filter(record => record.left > (takenAt.get(recordId) ?? "\uffff"));
+    const own = records.some(record => later(record.id).length) ? ownDebtsOf(party, records, rows, released) : new Map();
+    return {
+      of: recordId => (later(recordId).length && own.get(recordId)) || [],
+      freedAfter: recordId => later(recordId).flatMap(record => own.get(record.id) || []),
+      freed: new Set(released.map(record => record.id).filter(id => own.has(id))),
+    };
   }
 
   const carriedRecord = recordId => Boolean(store.get("SELECT 1 AS found FROM doubtful_receivables WHERE id = ? AND devir_run <> ''", recordId));
@@ -328,8 +414,9 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
     const rows = [...past.rows, ...rowsOf(party)];
     const ledger = withPast(records, past);
     const fixed = fixedRecords(ledger, rows, recordId);
-    const all = ledger.map(row => (fixed.has(row.id) ? { ...row, remainingMinor: 0 } : row));
-    const holdings = holdingsOf(party, all, rows.filter(row => fixed.has(row.recordId)).flatMap(row => row.debts));
+    const own = afterRelease(party, ledger, rows);
+    const all = ledger.map(row => (fixed.has(row.id) ? { ...row, remainingMinor: 0 } : { ...row, debts: own.of(row.id) }));
+    const holdings = holdingsOf(party, all, [...rows.filter(row => fixed.has(row.recordId)).flatMap(row => row.debts), ...own.freedAfter(recordId)]);
     const debts = holdings.get(recordId) || [];
     const { refs, facts, missing } = sourcesOf(party, debts);
     // Payı hesaplanmayan borcun nedeni; faturalıysa boş.
@@ -342,17 +429,21 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
     };
     const apart = refs.map(apartOf);
     if (carried && carriedUnclear(party, past.unknown, debts, refs, facts)) return closed(professional ? "professional" : "devir");
-    const shifted = shiftedBy(party, past, [...past.lost, ...rows.filter(row => !fixed.has(row.recordId))], recordId, holdings);
-    const shift = shifted.length ? shiftEffect(party, all, shifted) : "";
-    if (shift === "rate") return closed(professional ? "professional" : shifted[0].why);
-    if (lateDebtIn(party, recordId, past, debts) && shiftEffect(party, all, []) === "rate") return closed(professional ? "professional" : "late");
     const { taken, outsideMinor } = writeOffPieces({
       pieces: debts.map((debt, index) => ({ invoice: ["", "archive"].includes(apart[index]) ? refs[index].invoice || refs[index].plan : "", key: debt.key, plan: debt.planId, minor: debt.minor })),
       written: rows.filter(row => row.recordId === recordId),
       minor,
     });
+    const storedOf = list => list.map(({ index, minor: part }) => ({ key: debts[index].key, invoice: refs[index].invoice || "", plan: debts[index].planId, minor: part }));
+    // Kaydın kendi borcundan düşen kısım, payı aşağıdaki nedenlerle hesaplanamasa da bellidir.
+    debtsTaken = storedOf(taken.filter(({ index }) => debts[index].own));
+    const shifted = shiftedBy(party, past, [...past.lost, ...rows.filter(row => !fixed.has(row.recordId) && !(row.debts.length && own.of(row.recordId).length))], recordId, holdings, own.freed);
+    const shift = shifted.length ? shiftEffect(party, all, shifted) : "";
+    if (shift === "rate") return closed(professional ? "professional" : shifted[0].why);
+    const unsure = own.of(recordId).length ? taken.map(({ index }) => debts[index]).filter(debt => !debt.own) : debts;
+    if (lateDebtIn(party, recordId, past, unsure) && shiftEffect(party, all, []) === "rate") return closed(professional ? "professional" : "late");
     // Geçen yılın satırları okunamadıysa borcun hangisinden düştüğü de bilinmez: döküm boş kalır.
-    if (!past.unread) debtsTaken = taken.map(({ index, minor: part }) => ({ key: debts[index].key, invoice: refs[index].invoice || "", plan: debts[index].planId, minor: part }));
+    if (!past.unread) debtsTaken = storedOf(taken);
     if (professional) return closed("professional");
     if (taken.some(({ index }) => apart[index] === "archive")) return closed("archive");
     const other = { none: outsideMinor, unknown: 0, smm: 0, card: 0 };
@@ -398,7 +489,7 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
       const minorOn = row => (row.debts.length ? row.debts.filter(isOn).map(debt => debt.minor) : row.detail.filter(part => names.has(part.fatura)).map(part => part.tutar)).reduce((sum, minor) => sum + minor, 0);
       const rows = written.map(row => ({ date: row.date, recordId: row.recordId, past: row.past, minor: minorOn(row) })).filter(row => row.minor > 0);
       if (!rows.length || store.get(`SELECT 1 AS found FROM invoices WHERE id ${IN_LIST} AND account_id <> ?`, ids(names), party)) return { rows, total: 0, left: 0 };
-      open ||= [...holdingsOf(party, [{ id: "", date: "9999-12-31", remainingMinor: Number.MAX_SAFE_INTEGER }]).values()].flat();
+      open ||= [...holdingsOf(party, EVERY_DEBT).values()].flat();
       const { refs } = sourcesOf(party, open);
       const plain = store.get(
         `SELECT amount FROM account_entries WHERE id ${IN_LIST} AND account_id = ? AND kind IN ('debt', 'out') UNION ALL SELECT total FROM plans WHERE id ${IN_LIST} AND account_id = ? AND covers_balance = 0 AND deleted_at IS NULL`,
@@ -479,5 +570,10 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
     return null;
   }
 
-  return { writeOffVatShare, shareStillFree, writtenOn, returnedOn, goneDebt };
+  /** Saklanacak kendi borçlar (S-258-112 = A): carinin borcu belli olup saklanmamış açık kayıtları, [{ id, debts }]. */
+  const ownDebtsToKeep = (party, records) => {
+    const open = new Set(recordsIn(party).filter(record => record.status === "open" && !record.debts.length).map(record => record.id));
+    return open.size ? [...ownDebtsOf(party, records)].filter(([id]) => open.has(id)).map(([id, debts]) => ({ id, debts })) : [];
+  };
+  return { writeOffVatShare, shareStillFree, writtenOn, returnedOn, goneDebt, ownDebtsToKeep };
 }

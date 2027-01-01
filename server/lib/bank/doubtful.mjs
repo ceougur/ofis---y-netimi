@@ -1404,6 +1404,7 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
     );
     bank.assertWrittenNonMoney("doubtful_receivables", id);
     for (const row of earlier) markEarlier(ctx, row.id, user);
+    keepOwnDebts(account.id);
     const record = recordRow(id);
     const { state, allocations, kept } = stateOf(record);
     const normalEntries = earlier.filter(row => kept.get(`account:${row.id}`) > 0).map(row => ({ id: row.id, amount: fromMinor(kept.get(`account:${row.id}`)) }));
@@ -1425,6 +1426,7 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
     const date = period.movementDate(body, { label: "Tarih" });
     dateAfterRecord(date, record, "Çıkarma tarihi");
     const note = limited(body.note ?? "", 300, "Açıklama");
+    keepOwnDebts(record.party);
     const event = openEvent(ctx, { type: "doubtful_release", date, srcTable: "doubtful_receivables", srcId: record.id, partyId: record.party, minor: state.remaining, chequeId: record.chequeId, description: describe(record, `Şüpheliden çıkarıldı${note ? ` · ${note}` : ""}`), user });
     store.run("UPDATE doubtful_receivables SET status = 'released', closed_date = ?, close_event_id = ?, updated_by = ?, updated_at = ? WHERE id = ? AND status = 'open'", date, event.id, byId(user), stamp(), record.id);
     bank.assertWrittenNonMoney("doubtful_receivables", record.id);
@@ -1524,12 +1526,20 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
     const share = vatShareOf(record, Math.min(minorOr(amount, quote.offerMinor), quote.limitMinor), ctx);
     return { vatShareMinor: share.minor, vatShareWhy: share.why, vatShareNote: share.note, recordId: record.id, ...quoteOut(quote), blocked, blockedText, today: quoteOut(days.today), best: quoteOut(days.best), anyMinor: days.anyMinor || 0, balanceMinor };
   }
-  /** Kaydın kalanından `minor` kadarının KDV payı (lib/bank/doubtful-vat.mjs): { minor, detail, why, note, debts }. ctx: çağıranın kurduğu bağlam (yoksa kurulur). */
-  function vatShareOf(record, minor, ctx = null) {
-    const { records, state } = ctx ? { records: ctx.rows.records, state: ctx.full.state } : doubtfulState(store, { parties: [record.party] });
-    // Geçen yılın Değersiz'i çıkarılır (2.5.8 ET-01): onu pay hesabı arşivdeki satırlarıyla kendisi ekler (doubtful-vat.mjs withPast).
+  // Carinin kayıtları, Değersiz satırları yazılmamış sayılarak. Geçen yılın Değersiz'i çıkarılır (2.5.8 ET-01): onu pay hesabı arşivdeki satırlarıyla kendisi ekler (doubtful-vat.mjs withPast).
+  function unwrittenRecords(party, ctx = null) {
+    const { records, state } = ctx ? { records: ctx.rows.records, state: ctx.full.state } : doubtfulState(store, { parties: [party] });
     const heldBy = row => (state.get(row.id)?.remaining || 0) + (state.get(row.id)?.writtenOff || 0) - (row.devirWrittenOffMinor || 0);
-    return vatShare.writeOffVatShare({ party: record.party, recordId: record.id, minor, records: records.map(row => ({ id: row.id, date: row.date, remainingMinor: heldBy(row) })) });
+    return records.map(row => ({ id: row.id, date: row.date, remainingMinor: heldBy(row) }));
+  }
+  /** Kaydın kalanından `minor` kadarının KDV payı (lib/bank/doubtful-vat.mjs): { minor, detail, why, note, debts }. ctx: çağıranın kurduğu bağlam (yoksa kurulur). */
+  const vatShareOf = (record, minor, ctx = null) => vatShare.writeOffVatShare({ party: record.party, recordId: record.id, minor, records: unwrittenRecords(record.party, ctx) });
+  // S-258-112 = A: kaydın kendi borcu (tutarı hangi borç olduğunu belli ediyorsa) alınırken saklanır; 2.5.8'den önce alınmış kayıtta başka bir kayıt alınırken ya da çıkarılırken.
+  function keepOwnDebts(party) {
+    for (const { id, debts } of vatShare?.ownDebtsToKeep(party, unwrittenRecords(party)) || []) {
+      store.run("UPDATE doubtful_receivables SET held_debts = ? WHERE id = ?", JSON.stringify(debts), id);
+      bank.assertWrittenNonMoney("doubtful_receivables", id);
+    }
   }
   /**
    * Carinin Değersiz sınırı bağlamı + yazılacak satırın düşeceği borçlar (S-258-50 = A: varsayımsal satır, yazılınca düşeceği borçlardan düşer). Borçlar kaydın kalanı için bir kez okunur;

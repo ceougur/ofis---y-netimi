@@ -1089,11 +1089,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   }
   /**
    * Carinin şüpheli kayıtlarının tuttuğu borçlar, Değersiz satırları yazılmamış sayılarak (Değersiz Alacak'ın KDV payı okur — lib/bank/doubtful-vat.mjs; yazılmış satırın hangi faturadan
-   * düştüğü kendi dökümündedir). records: [{ id, date, remainingMinor: kalan + yazılmış Değersiz }]; pins: yerinde duran saklı borçlar. Dönüş: Map(kayıt → borçlar) — lib/obligation-queue.mjs doubtfulHoldings.
+   * düştüğü kendi dökümündedir). records: [{ id, date, remainingMinor: kalan + yazılmış Değersiz, debts: kaydın kendi borçları }]; pins: yerinde duran saklı borçlar. Dönüş: Map(kayıt → borçlar) — lib/obligation-queue.mjs doubtfulHoldings.
    * Satırlar geçmişle birleşimden (withExtras) SONRA süzülür: devredilmiş yılın Değersiz satırı da yazılmamış sayılır.
    */
   function doubtfulHoldingsOf(accountId, records, pins = []) {
-    const input = withExtras(accountSettleInput(accountId, ledgerFor(accountId), today()), obligationExtras(accountId, new Map([[accountId, records]])), accountId);
+    const own = records.map(record => (record.debts?.length ? { ...record, debts: withCoverDebts(record.debts) } : record));
+    const input = withExtras(accountSettleInput(accountId, ledgerFor(accountId), today()), obligationExtras(accountId, new Map([[accountId, own]])), accountId);
     return doubtfulHoldings({ ...input, lines: input.lines.filter(line => line.origin !== "doubtful") }, withCoverDebts(pins));
   }
   // Değersiz satırı olan caride borç küçülürken iki ölçü: carinin bakiyesi (S-DKM2-2) ve borcun kendi kalanı (2.5.8 S-258-27, 99 = A: fatura, Borç Yaz, stok satışı, Yeni Borç kartı). Değersiz satırı yoksa null, hiçbir şey okunmaz.

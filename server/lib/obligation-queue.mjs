@@ -2237,23 +2237,34 @@ const DEBT_HOMES = [
 // 2.5.4 (S-254-IKI-SUPHELI = A): devreden kalem kayda KENDİ belge günüyle girer (`holdDay`; yalnız carinin bütün günleri kesinse — withDevir), devrin günüyle değil. Yoksa iki şüpheli kaydı olan caride
 // ilk kayıt, kendisinden sonra kesilmiş ve vadesi önce gelen faturayı da tutuyordu: Gecikmiş 1.500 yerine 0. Devirsiz dosyada `holdDay` yoktur, davranış aynıdır.
 // pins (2.5.8; yalnız doubtfulHoldings): tamamı değersiz yazılmış kayıtların saklı borçları — yerinde durur, başka kayıt onu tutamaz. Borç artık yoksa (ödenmiş, iade edilmiş) yok sayılır.
+// record.debts (S-258-112 = A; yalnız doubtfulHoldings): kaydın kendi borçları — kayıt önce onları tutar, artanı sıradan.
 function holdDoubtful(net, doubtfulRecords = [], pins = []) {
   const held = new Map();
-  for (const pin of pins) {
-    let rest = pin.minor;
+  const holdOwn = (debt, most, each = () => {}) => {
+    let rest = Math.min(debt.minor, most);
     for (const fits of DEBT_HOMES) for (const item of net.items) {
-      if (!(rest > 0) || item.sign < 0 || !fits(item, pin)) continue;
+      if (!(rest > 0) || item.sign < 0 || !fits(item, debt)) continue;
       const take = Math.min(rest, item.left - (held.get(item.key) || 0));
       if (!(take > 0)) continue;
       held.set(item.key, (held.get(item.key) || 0) + take);
       rest -= take;
+      each(item, take);
     }
-  }
+  };
+  for (const pin of pins) holdOwn(pin, pin.minor);
   const byRecord = new Map();
   let amount = 0;
   const openDebit = net.items.filter(item => item.sign > 0 && item.left > 0).sort(s2);
-  for (const record of [...doubtfulRecords].sort((a, b) => (a.date === b.date ? 0 : a.date < b.date ? -1 : 1))) {
-    let rest = Math.max(0, Math.round(Number(record.remainingMinor) || 0));
+  const records = [...doubtfulRecords].sort((a, b) => (a.date === b.date ? 0 : a.date < b.date ? -1 : 1));
+  const restOf = new Map(records.map(record => [record, Math.max(0, Math.round(Number(record.remainingMinor) || 0))]));
+  for (const record of records) for (const debt of record.debts || []) holdOwn(debt, restOf.get(record), (item, take) => {
+    restOf.set(record, restOf.get(record) - take);
+    amount += take;
+    if (!byRecord.has(item.key)) byRecord.set(item.key, []);
+    byRecord.get(item.key).push({ recordId: record.id ?? "", minor: take, own: true });
+  });
+  for (const record of records) {
+    let rest = restOf.get(record);
     for (const pass of [true, false]) {
       for (const item of openDebit) {
         if (!(rest > 0)) break;
@@ -2267,7 +2278,7 @@ function holdDoubtful(net, doubtfulRecords = [], pins = []) {
         if (!byRecord.has(item.key)) byRecord.set(item.key, []);
         const list = byRecord.get(item.key);
         const last = list[list.length - 1];
-        if (last && last.recordId === (record.id ?? "")) last.minor += take;
+        if (last && last.recordId === (record.id ?? "") && !last.own) last.minor += take;
         else list.push({ recordId: record.id ?? "", minor: take });
       }
     }
@@ -2277,7 +2288,7 @@ function holdDoubtful(net, doubtfulRecords = [], pins = []) {
 
 /**
  * 2.5.5 (S-MMI-5 = A): carinin şüpheli kayıtlarının tuttuğu borçlar, kayıt kayıt — holdDoubtful'un dökümü (net görünüm; buildObligations ile aynı ön geçişler). Değersiz Alacak'ın KDV payı
- * okur (lib/bank/doubtful-vat.mjs). Dönüş: Map(kayıt kimliği → [{ key, lineId, invoiceId, planId, at: yazıldığı an, minor }]), borçlar kapama sırasıyla (S2).
+ * okur (lib/bank/doubtful-vat.mjs). Dönüş: Map(kayıt kimliği → [{ key, lineId, invoiceId, planId, at: yazıldığı an, minor, own }]), borçlar kapama sırasıyla (S2); kaydın kendi borçları (own) önce.
  */
 export function doubtfulHoldings(given, pins = []) {
   const input = withDevir(withPosRefunds(withEditCuts(given)));
@@ -2285,11 +2296,12 @@ export function doubtfulHoldings(given, pins = []) {
   const { byRecord } = holdDoubtful(net, input.doubtfulRecords || [], pins);
   const out = new Map();
   for (const { key, lineId = "", invoiceId = "", planId = "", at = "" } of net.items.filter(item => byRecord.has(item.key)).sort(s2)) {
-    for (const { recordId, minor } of byRecord.get(key)) {
+    for (const { recordId, minor, own = false } of byRecord.get(key)) {
       if (!out.has(recordId)) out.set(recordId, []);
-      out.get(recordId).push({ key, lineId, invoiceId, planId, at, minor });
+      out.get(recordId).push({ key, lineId, invoiceId, planId, at, minor, own });
     }
   }
+  for (const debts of out.values()) debts.sort((a, b) => b.own - a.own);
   return out;
 }
 

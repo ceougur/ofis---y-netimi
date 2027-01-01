@@ -67,7 +67,8 @@ const DEVIR_TOUCHED = Object.freeze({ bank_accounts: ["opening_date"], plans: ["
 
 // 2.5.4 yenile (S4): yalnız damgası değişen satır DEĞİŞMİŞ sayılmaz — geri alınan düzeltme satırı eski hâline getirir ama damgası yenidir; önceden 'geri alın, Bitir'e basın' diyen durak geri alınca
 // da duruyordu. İade iptali silinen taksiti aynı kimlik / vade / tutarla yeniden açar (routes/plans.mjs growForInvoice): onda açılış damgası da yenidir.
-const STAMPS = Object.freeze(["updated_at", "updated_by"]);
+// 2.5.8 (S-258-112): şüpheli kaydın kendi borcu (held_debts) da programın notudur.
+const STAMPS = Object.freeze(["updated_at", "updated_by", "held_debts"]);
 const contentCols = (table, cols) => cols.filter(col => !STAMPS.includes(col) && !(table === "plan_items" && col === "created_at"));
 
 // 2.5.4 yenile (S3): oturumda girilip SİLİNEN Ocak kaydının ölü izi (tabanda yok; işlem başlığı iptal, POS satışı geçersiz, evrak silinmiş) 'kesim gününden sonra' sayılmaz. Arşive girmez (K'de

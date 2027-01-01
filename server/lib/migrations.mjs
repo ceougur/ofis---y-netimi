@@ -2146,11 +2146,13 @@ export const MIGRATIONS = [
   },
   {
     version: 72,
-    name: "v2.5.8 Değersiz Alacak satırının düştüğü borçlar (account_entries.debt_detail; yalnız ekleyici)",
+    name: "v2.5.8 Değersiz Alacak satırının düştüğü borçlar (account_entries.debt_detail) ve şüpheli kaydın kendi borcu (doubtful_receivables.held_debts); yalnız ekleyici",
     up(store) {
       // Hiçbir satır doldurulmaz: boş = bilinmiyor, satır 2.5.7'deki gibi okunur. Eşgüçlü.
       store.raw("migration.v72", () => {
-        if (store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'account_entries'")) addColumn(store, "account_entries", "debt_detail", "TEXT NOT NULL DEFAULT ''");
+        for (const [table, column] of [["account_entries", "debt_detail"], ["doubtful_receivables", "held_debts"]]) {
+          if (store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", table)) addColumn(store, table, column, "TEXT NOT NULL DEFAULT ''");
+        }
       });
     },
   },
