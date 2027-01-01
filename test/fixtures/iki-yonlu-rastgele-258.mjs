@@ -11,7 +11,7 @@ const vadeSirasi = (a, b) => (a.vade !== b.vade ? (a.vade < b.vade ? -1 : 1) : s
 const DIGER = { r: "p", p: "r" };
 
 /** Bir tarafın borçlarını kapatır. acikIade: öbür tarafın açık iadeleri (yalnız bağsız para kapatır); geri: iade → geri ödenen; giden: bağsız para → iadeye giden; iadesiz: bu tarafın iadeleri yokmuş gibi. */
-function taraf(kayitlar, yon, { acikIade = [], geri = new Map(), giden = new Map(), iadesiz = false } = {}) {
+function taraf(kayitlar, yon, { acikIade = [], geri = new Map(), giden = new Map(), iadesiz = false, yalnizBagli = false } = {}) {
   const buTaraf = kayitlar.filter(k => k.yon === yon);
   const borclar = [...buTaraf.filter(k => k.tur === "borc").flatMap(k => (k.taksitler || [[k.vade || k.gun, k.tutar]]).map(([vade, tutar]) => ({ borc: k, gun: k.gun, sinif: 0, no: k.no, vade, kalan: tutar }))),
     ...acikIade.map(({ iade, tutar }) => ({ iade, gun: iade.gun, sinif: 0, no: iade.no, vade: iade.gun, kalan: tutar, odeyen: [] }))];
@@ -32,7 +32,7 @@ function taraf(kayitlar, yon, { acikIade = [], geri = new Map(), giden = new Map
   for (const p of paralar.filter(x => x.k.hedef).sort((a, b) => onde(a) - onde(b) || sirala(a, b))) for (const b of borclar.filter(x => x.borc === p.k.hedef).sort(vadeSirasi)) kapat(b, p);
   const gelenBorc = [];
   const gelenPara = [];
-  for (const x of [...borclar, ...paralar].sort(sirala)) {
+  for (const x of yalnizBagli ? [] : [...borclar, ...paralar].sort(sirala)) {
     if (x.sinif) {
       gelenPara.push(x);
       for (const b of gelenBorc.sort(vadeSirasi)) kapat(b, x);
@@ -44,7 +44,7 @@ function taraf(kayitlar, yon, { acikIade = [], geri = new Map(), giden = new Map
   return { borclar, paralar: paralar.sort(sirala) };
 }
 
-/** Kayıtlardan her borcun açık kalanı (Map kayıt → TL) ve iadelerin açığı. */
+/** Dönüş: { acik: her belgenin ve iadenin kalanı (Map kayıt → TL; fatura durumu), net: tek sıradaki açık kalemler }. */
 export function model(hepsi) {
   const kayitlar = hepsi.filter(k => !k.yok);
   const ilk = { r: taraf(kayitlar, "r"), p: taraf(kayitlar, "p") };
@@ -77,7 +77,42 @@ export function model(hepsi) {
     for (const b of son.borclar) acik.set(b.borc, (acik.get(b.borc) || 0) + b.kalan);
     for (const p of son.paralar) if (p.k.tur === "iade") acik.set(p.k, p.kalan);
   }
-  return acik;
+  return { acik, net: tekSira(kayitlar, { geri, giden }) };
+}
+
+/** Takvim, kart ve Gecikmiş Borç: iki tarafın kalemleri tek sırada — borç, alış ve boşta kalan para; en eski vade önce. Borç borçla netleşmişse sonradan gelen para netleşmeyi geri alır, kendi tarafını kapatır. */
+function tekSira(kayitlar, { geri, giden }) {
+  const isaret = { r: 1, p: -1 };
+  const kalemler = [];
+  for (const yon of ["r", "p"]) {
+    const t = taraf(kayitlar, yon, { geri, giden, yalnizBagli: true });
+    for (const b of t.borclar) kalemler.push({ ...b, isaret: isaret[yon], borcMu: true });
+    for (const p of t.paralar) kalemler.push({ ...p, vade: p.gun, isaret: -isaret[yon], borcMu: false });
+  }
+  const gelen = [];
+  const netlesen = [];
+  const gel = x => {
+    for (const o of gelen.filter(y => y.isaret !== x.isaret && y.kalan > 0).sort(vadeSirasi)) {
+      const pay = Math.min(x.kalan, o.kalan);
+      if (!(pay > 0)) break;
+      x.kalan -= pay;
+      o.kalan -= pay;
+      if (x.borcMu && o.borcMu) netlesen.push({ [x.isaret]: x, [o.isaret]: o, pay });
+    }
+    for (const n of x.borcMu ? [] : netlesen) {
+      const pay = Math.min(x.kalan, n.pay);
+      if (!(pay > 0)) continue;
+      n.pay -= pay;
+      x.kalan -= pay;
+      const acilan = n[x.isaret];
+      acilan.kalan += pay;
+      if (gelen.includes(acilan)) gelen.splice(gelen.indexOf(acilan), 1);
+      gel(acilan);
+    }
+    if (!gelen.includes(x)) gelen.push(x);
+  };
+  for (const x of kalemler.sort(sirala)) if (x.kalan > 0) gel(x);
+  return gelen.filter(x => x.kalan > 0);
 }
 
 // ---- İşlemler: her biri programın isteği + modelin kaydı ----
@@ -200,7 +235,7 @@ function surucu(p, o, x, gun) {
 
 /** Bir müşterinin ekranda gördüğü: her belgenin kalanı (Açık Faturalar + Fatura listesi), kartların Kalan'ı, bakiye, Gecikmiş, takvim; yanında modelin beklediği. */
 async function oku(p, o, ad) {
-  const beklenen = model(o.defter);
+  const { acik: beklenen, net } = model(o.defter);
   const { headers, rows } = await p.rapor("acik-faturalar", `account=${o.C}`);
   const kalan = new Map(rows.map(row => [row[headers.indexOf("Fatura No")], Number(String(row[headers.indexOf("Kalan")]).replace(/\./g, "").replace(",", ".").replace(/[^\d.-]/g, ""))]));
   const liste = new Map((await p.ok("fatura listesi", p.api.get(p.w(`invoices?tab=all&limit=200&account=${o.C}`)))).invoices.map(row => [row.id, Number(row.open)]));
@@ -221,7 +256,10 @@ async function oku(p, o, ad) {
   const takvim = (await p.ok("takvim", p.api.get(p.w("dues")))).items.filter(i => i.person === o.ad).map(i => `${i.label.replace(/ [A-Z].*$/, "")} ${i.amount}`).join(", ");
   const canli = o.defter.filter(k => !k.yok);
   const bakiye = canli.reduce((q, k) => q + (k.yon === "r" ? 1 : -1) * (k.tur === "borc" ? 1 : -1) * k.tutar, 0);
-  o.okuma.push({ ad, belgeler, kartlar, bakiye: Number(totals.balance), modelBakiye: bakiye, gecikmis: Number(totals.overdueDebt), takvim, ikiYon: ["r", "p"].every(yon => canli.some(k => k.tur === "iade" && k.yon === yon)), dokum: canli.map(k => `${k.gun.slice(5)} ${k.yon}:${k.tur} ${k.tutar}${k.hedef ? `→${k.hedef.no}` : ""}${k.kart ? " (taksitli)" : ""}${k.ikiKart ? " (iki kart)" : ""} #${k.no}`).join(" · ") });
+  const bugun = ad.slice(-10);
+  const modelGecikmis = net.filter(x => x.isaret > 0 && x.vade < bugun).reduce((q, x) => q + x.kalan, 0);
+  const modelKart = net.filter(x => x.borc?.kart || x.borc?.ikiKart).reduce((q, x) => q + x.kalan, 0);
+  o.okuma.push({ ad, belgeler, kartlar, modelGecikmis, modelKart, bakiye: Number(totals.balance), modelBakiye: bakiye, gecikmis: Number(totals.overdueDebt), takvim, ikiYon: ["r", "p"].every(yon => canli.some(k => k.tur === "iade" && k.yon === yon)), dokum: canli.map(k => `${k.gun.slice(5)} ${k.yon}:${k.tur} ${k.tutar}${k.hedef ? `→${k.hedef.no}` : ""}${k.kart ? " (taksitli)" : ""}${k.ikiKart ? " (iki kart)" : ""} #${k.no}`).join(" · ") });
 }
 
 const KARISIM = {
