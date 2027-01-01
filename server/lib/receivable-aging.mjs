@@ -83,7 +83,8 @@ function withoutWriteOffs(store, queueOf, withHistory) {
     const past = withHistory.has(accountId) ? readHistory(store, accountId, { tolerant: true })?.writeOffs.keys() : null;
     const lines = new Set([...(own.get(accountId) || []), ...(past || [])]);
     if (!lines.size) return moves;
-    const { closuresOf } = queueOf(accountId);
+    // Satır ya da borcu eski yıldaysa kapanışı geçmişiyle kurulan sıradadır (devredilmemiş dosyadaki gibi); kısa sırada yalnız devreden açık kalem vardır.
+    const { closuresOf } = queueOf(accountId, { history: past ? "all" : "needed" });
     const written = move => closuresOf(`line:${move.id}`).reduce((sum, closure) => sum + (lines.has(closure.lineId) ? closure.minor : 0), 0);
     return moves.map(move => ({ ...move, amount: (cents(move.amount) - written(move)) / 100 })).filter(move => move.amount > 0);
   };
@@ -117,7 +118,7 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
   const skipped = withHistory.size && skip ? new Set([...skip].map(sourceOf)) : null;
   // Carinin tek borç sırası: yalnız mahsubu ya da geçmişinde alıştan iadesi olan ve faturasız kalanı bulunan caride kurulur.
   let input = null;
-  const queueOf = accountId => buildObligations((input ||= createObligationInput({ store })).accountInput(accountId, day));
+  const queueOf = (accountId, options) => buildObligations((input ||= createObligationInput({ store })).accountInput(accountId, day, null, options));
   const cutsOf = offsetCutsOf(store, queueOf, withHistory, skip);
   const stillOpen = withoutWriteOffs(store, queueOf, withHistory);
   const returnsOf = accountId => new Map([...(devirSideOf(queueOf(accountId)) || [])].filter(([, state]) => state.side === "receivable").map(([id, state]) => [sourceOf(id), state.remaining]));
