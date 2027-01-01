@@ -1178,9 +1178,9 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     }
   }
   // 0: Mahsup Et — iki belgeyi birlikte kapatır.
-  for (const offset of offsets) {
+  const applyOffset = offset => {
     const amount = cents(offset.amount);
-    if (!(amount > 0)) continue;
+    if (!(amount > 0)) return;
     const a = itemByKey.get(`inv:${offset.invoiceId}`);
     // 2.5.2 KTA-HAZIR — İş 9 (BM-D4C4-9 = A; d4c4-rapor §16 / §27): Mahsup Et satırı karşı belgeyi `counter_type = 'entry'` ile saklar (Mahsup penceresi devir kalemini
     // Borç Yaz / Alacak Yaz satırı olarak sunar); fatura sınıfı devir kalemi ise kuyrukta `inv:<satır kimliği>` anahtarıyla kurulur (withDevir (3), BM-T2-1 = (b)) — `line:` araması
@@ -1206,9 +1206,9 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
         const side = free.side === "r" ? "p" : "r";
         add({ key: `offset-cut:${offset.id}`, kind: "payment", lineId: `offset-cut:${offset.id}`, line: { id: `offset-cut:${offset.id}`, date: offset.date, label: offset.label || "Mahsup", note: offset.note || "", method: "", origin: "offset" }, sign: free.sign, side, due: false, role: { recvDue: false, recvPay: side === "r", payDue: false, payPay: side !== "r" }, amount: cut, date: offset.date, vade: offset.date, at: String(offset.createdAt || offset.date || ""), rank: sorted.length, cls: 2, born: offset.date, lockFreed: true, lockDay: lock, offsetCut: true });
       }
-      continue;
+      return;
     }
-    if (!a || !b) continue;
+    if (!a || !b) return;
     // 2.5.2 KİLİT TUR 4b-2 — S-K3-1 = A (kullanıcı 03.12.2026 03:57 UTC, AYNEN: "sorularına önerini uygula" — "kilitten sonraki Mahsup Et alış faturasını kapatır, satış tarafının kesilen kısmı
     // bağsız tahsilat gibi en eski açık alacağa") + S-KS35-6 = A (kullanıcı 03.12.2026 14:12 UTC, AYNEN: "ÖNERİLERİNİ UYGULA" — "S-K3-1 = A alış yönünde de simetrik"): mahsubun YALNIZ BİR
     // tarafı kilitli dönemdeyse (tarihi ≤ L — bondLockOf, mahsubun günü) o taraf yalnız KİLİT ANINDAKİ açığını alır; kilitsiz taraf mahsubun tamamını alır; kesilen kısım kilitli tarafın
@@ -1236,17 +1236,18 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
         const receivable = locked.side === "r";
         add({ key: `offset-cut:${offset.id}`, kind: "payment", lineId: `offset-cut:${offset.id}`, line: { id: `offset-cut:${offset.id}`, date: offset.date, label: offset.label || "Mahsup", note: offset.note || "", method: "", origin: "offset" }, sign: locked.sign > 0 ? -1 : 1, side: locked.side, due: false, role: { recvDue: false, recvPay: receivable, payDue: false, payPay: !receivable }, amount: cut, date: offset.date, vade: offset.date, at: String(offset.createdAt || offset.date || ""), rank: sorted.length, cls: 2, born: offset.date, lockFreed: true, lockDay: lock, offsetCut: true });
       }
-      continue;
+      return;
     }
     let take = Math.min(amount, a.left, b.left);
     if (lock && a.date <= lock && lockCaps?.has(`off:${offset.id}`)) take = Math.min(take, linkCap({ id: `off:${offset.id}` }, a));
     else if (lock && a.date <= lock && !lockCaps) lockLinks.push({ id: `off:${offset.id}`, targetKey: a.key, lock });
     if (take > 0) {
+      for (const doc of [a, b]) markOnCard(doc, take);
       close(a, payer, take, "offset");
       close(b, payer, take, "offset");
       lockTook(`off:${offset.id}`, a, take);
     }
-  }
+  };
   // 1: faturaya bağlı ödemeler; 1c kart tahsilatı (taksitli faturanın kart tahsilatı da faturaya bağlı ödemedir); en son iadelerin asıl faturaya mahsubu (K1: "iadeler bağlı
   // ödemelerden SONRA").
   // §19.2 (P-2 / BULGU-1): iadenin asıl faturaya mahsubu (sıra 4) faturanın Mevcut Borç kartlarınca TUTULAN kısmına dokunmaz — tutulan = kartın ön geçişteki kapsamı (forced; kartın açıldığı
@@ -1258,6 +1259,14 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   // faturanın Tahsilat Ekle'si, faturaya bağlı çek / senet / ciro) faturanın Mevcut Borç kartlarınca TUTULAN kısmına dokunmaz — tutulan = yukarıdaki ile AYNI ölçü (kartın ön geçişte tükettiği − o
   // faturanın iadelerinin o karttan kestiği, kapasiteyle sınırlı), kesinti olsun olmasın. Ön geçiş yoksa (bağ karttan önce yazılmış) boş: davranış AYNEN.
   const linkHolds = new Map();
+  // S-258-9 = A, S-258-62 = A: Mahsup Et'in kart dışındaki açığı aşan payı faturanın kartındaki taksitleri kapatmıştır; o pay artık kartça tutulan kısım değildir. Sayılınca sonraki iadenin payı açıkta
+  // kalıyor, müşterinin başka kartını kapatıyordu.
+  const offsetOn = new Map();
+  const markOnCard = (doc, take) => {
+    const cut = cutList.reduce((sum, row) => (row.original === doc.invoiceId ? sum + [...row.cuts.values()].reduce((a, b) => a + b, 0) : sum), 0);
+    const share = Math.min(linkHolds.get(doc.key) || 0, take - Math.max(0, doc.left - (linkHolds.get(doc.key) || 0) - cut));
+    if (share > 0) offsetOn.set(doc.key, (offsetOn.get(doc.key) || 0) + share);
+  };
   if (forced) {
     const cutBy = new Map();
     for (const row of cutList) for (const [planId, value] of row.cuts) cutBy.set(`${planId}|${row.original}`, (cutBy.get(`${planId}|${row.original}`) || 0) + value);
@@ -1290,6 +1299,10 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     }
   }
   const deferred = link => link.order === 3 && firstReturn.has(link.targetKey) && bornAt(link.from.line) > firstReturn.get(link.targetKey);
+  // S-258-9 = A: aynı sıra Mahsup Et'te de. İadeden sonra yazılmış mahsup iadeden sonra ayrılır: iade kart dışındaki açığı kapatmıştır, mahsup faturanın kendi kartından düşer. Önce ayrılınca iadenin payı
+  // açıkta kalıyor, müşterinin başka kartını kapatıyordu.
+  const lateOffset = offset => [offset.invoiceId, offset.counterType === "invoice" ? offset.counterId : ""].some(id => firstReturn.has(`inv:${id}`) && String(offset.createdAt || offset.date || "") > firstReturn.get(`inv:${id}`));
+  for (const offset of offsets) if (!lateOffset(offset)) applyOffset(offset);
   const capped = new Set();
   // S-258-62 = A: Mevcut Borç kartı açıldıktan sonra yazılmış, asıl faturası hiçbir kartta olmayan iade. Para, ödendiği gün sayıldığı borçta kalır; iadenin karşılıksız bıraktığı kısım iade günü serbest
   // kalır ve o gün açık olan, vadesi önce gelen borca geçer (returnLate). Karttaki faturanın iadesi yukarıdaki kesim kayıtlarıyla.
@@ -1358,7 +1371,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
         continue;
       }
       // §19.2 (sıra 4) / §22 (sıra 3): kartça tutulan kısım. Sıra 3 bağı tutulan yüzünden kesildiyse aynı faturada sıra 4 de onu korur (iade kartın kısmını kapatmasın — kart para dışı kırpılırdı).
-      const held = order === 4 ? Math.max(holds.get(target.key) || 0, capped.has(target.key) ? linkHolds.get(target.key) || 0 : 0) : order === 3 ? linkHolds.get(target.key) || 0 : 0;
+      const held = order === 4 ? Math.max(0, Math.max(holds.get(target.key) || 0, capped.has(target.key) ? linkHolds.get(target.key) || 0 : 0) - (offsetOn.get(target.key) || 0)) : order === 3 ? linkHolds.get(target.key) || 0 : 0;
       const avail = Math.max(0, Math.min(target.left - held, link.from.left));
       // Tutulan kısım yüzünden mahsup edilemeyen pay faturayı AŞAN ödeme değildir (iadenin kendi açığı — carinin avansı; bağlı ödemede kuyrukta bağsız dağılan pay).
       const blocked = Math.min(target.left, link.from.left) - avail;
@@ -1582,7 +1595,8 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     }
   }
   invoiceLinks(4);
-  // §22: kartça tutulan faturada iadeden SONRA yazılmış bağlı ödemeler.
+  // §22: kartça tutulan faturada iadeden SONRA yazılmış mahsuplar ve bağlı ödemeler.
+  for (const offset of firstReturn.size ? offsets : []) if (lateOffset(offset)) applyOffset(offset);
   if (firstReturn.size) invoiceLinks(3, { late: true });
   // 1p: POS komisyonu yalnız bağlandığı komisyon faturasına.
   for (const link of linkList) {
@@ -2028,8 +2042,11 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   // karşılanıyorsa o kadarı avansla ödenmiş sayılır; önce bu geçişte zaten yazılmış ön ödeme (preA) kendi payını ayırır (aynı para iki kartta sayılmasın).
   const measured = [...cards.values()].filter(row => row.kind === "cover" && row.measure).sort((a, b) => (a.at === b.at ? a.rank - b.rank : a.at < b.at ? -1 : 1));
   for (const card of measured) {
-    const { preA, overhang, preDebt, set } = card.measure;
-    let claim = preA + card.leftover;
+    const { preA, overhang, preDebt, short, set } = card.measure;
+    // S-258-9 = A: kartın kendi borcundan Mahsup Et'in düştüğü pay avansla ödenmiş değildir: müşterinin başka borcuna alınmış parayla karşılanmaz.
+    const netted = [...(short || [])].reduce((sum, [key, amount]) => sum + Math.min(amount, (itemByKey.get(key)?.closures || []).reduce((part, c) => (c.mode === "offset" && !c.reverse && c.payer.at > String(card.at || "") ? part + c.amount : part), 0)), 0);
+    const owed = Math.max(0, card.leftover - netted);
+    let claim = preA + owed;
     if (!(claim > 0) && !card.wholeShort) continue;
     for (const target of set) {
       if (!(claim > 0)) break;
@@ -2038,7 +2055,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       target.advClaimed = (target.advClaimed || 0) + take;
       claim -= take;
     }
-    let advance = Math.max(0, card.leftover - claim);
+    let advance = Math.max(0, owed - claim);
     if (card.wholeShort) {
       const { debt, amount, money } = card.wholeShort;
       const spare = Math.min(amount, Math.max(0, money - (debt.advClaimed || 0)));

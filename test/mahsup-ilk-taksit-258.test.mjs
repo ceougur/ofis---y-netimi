@@ -3,7 +3,7 @@
 // "NASIL BOZULUR?": mahsuptan önce / sonra karttan, seçilen taksite, cariden para alınmış · kart kısmen bölünmüş (kalanın vadesi taksitlerin önünde, arasında) · iki mahsup, biri kaldırılır · mahsuptan önce / sonra
 //   iade · kart açılmadan önce avans · Borç Yaz'ın kartı · iki faturanın iki kartı · hangi borcun olduğu belli olmayan kartlar · şüpheli · Borçta Kalsın · yıl kilidi · devirden önce Ocak'ta mahsup · v2.5.7'nin dosyası.
 // DERS 59 — HANGİ YANLIŞ KOD GEÇERDİ? Sondan düşen (eski) → dört yol; ödenmiş taksitin yerini de sayan → "önce karttan 200"ün dökümü; yalnız ilk mahsubun gününe bakan → "mahsup, karttan, mahsup, karttan"; seçilen taksiti kaydıran → "3. taksite 400"; bölünmemiş kısmı hep önce sayan → KISMİ;
-//   hep sonra sayan → VADESİZ KISIM; iadenin küçülttüğünü ikinci kez düşen → İADE SONRA (KISMİ); avansı mahsuba ekleyen → AVANS; öbür faturanın kartından düşen → İKİ FATURA.
+//   hep sonra sayan → VADESİZ KISIM; iadenin küçülttüğünü ikinci kez düşen → İADE SONRA (KISMİ); avansı mahsuba ekleyen → AVANS; öbür faturanın kartından düşen → İKİ FATURA; mahsuplu işin iadesini öbür işin kartına yazan → İKİ İŞ.
 import assert from "node:assert/strict";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -49,6 +49,9 @@ const TAM = [["01.12", 200], ["01.01", 300], ["01.02", 400]];
 const S = [parcaliFatura("01.11", 900, "01.12"), elleKart("02.11", 900, TAM)];
 // Taksitlere bölünmüş 500, bölünmemiş 400 (faturanın vadesiyle).
 const KISMI = vade => [parcaliFatura("01.11", 900, vade), elleKart("02.11", 900, [["01.12", 200], ["01.02", 300]])];
+// İki iş: 900'ün taksitleri 10 Aralık, 10 Ocak, 1 Şubat (adet = 2: son 300 bölünmemiş); 500'ün 1 Aralık ve 2 Şubat.
+const IKI_IS = (adet = 3) => [parcaliFatura("01.11", 900, "01.02"), elleKart("02.11", 900, [["10.12", 300], ["10.01", 300], ["01.02", 300]].slice(0, adet)), parcaliFatura("03.11", 500, "02.02"), elleKart("04.11", 500, [["01.12", 250], ["02.02", 250]])];
+const IKI = { gec: [250, 250, 850], ocak20: 300, bak: 850 };
 // gec: 5 Aralık, 5 Ocak, 5 Şubat Gecikmiş; bak: bakiye; kart: taksitlerin kalanı (kart kart); dokum: ilk kartın taksitleri [Alınan, Mahsup / alış]. Hepsi ELLE.
 const DORT = { gec: [0, 250, 650], bak: 650, kart: [[0, 250, 400]] };
 const H = {
@@ -96,6 +99,19 @@ const H = {
   "iki faturanın iki kartı": { adim: [parcaliFatura("01.11", 600, "01.12"), elleKart("02.11", 600, [["10.12", 150], ["10.01", 450]]), parcaliFatura("03.11", 900, "01.12"), elleKart("04.11", 900, TAM), mahsup("05.11", 250, 1)], gec: [0, 400, 1250], bak: 1250, kart: [[150, 450], [0, 250, 400]] },
   // İki fatura önce, kartlar sonra: hangisi hangisinin belli değil. 70, ikinci kartın 20 Aralık taksitinden (160 → 90).
   "borcu belli olmayan iki kart": { adim: [parcaliFatura("01.11", 170, "01.03"), parcaliFatura("02.11", 410, "20.02"), elleKart("03.11", 170, [["01.12", 50], ["10.01", 50]]), elleKart("04.11", 410, [["20.12", 160]]), mahsup("08.12", 70, 1)], gec: [50, 140, 190], bak: 510, kart: [[50, 50], [90]] },
+  // İKİ İŞ: birinci işe mahsup ve iade birlikte; ikinci işin 1 Aralık taksiti öndedir, pay yanlış karta kayarsa görünür. Hepsinde birinci iş 900 − 300 − 250 = 350, ikinci iş 500.
+  "iki iş: mahsup 250, iade 300": { adim: [...IKI_IS(), mahsup("08.11", 250), iade("10.11", 0, 300)], ...IKI, kart: [[0, 50, 300], [250, 250]], ust: [0, 250], ust2: [0, 0] },
+  "iki iş: iade 300, mahsup 250": { adim: [...IKI_IS(), iade("08.11", 0, 300), mahsup("10.11", 250)], ...IKI, kart: [[50, 300], [250, 250]], ust: [0, 250], ust2: [0, 0] },
+  "iki iş: iade 200, mahsup 250, iade 100": { adim: [...IKI_IS(), iade("06.11", 0, 200), mahsup("08.11", 250), iade("10.11", 0, 100)], ...IKI, kart: [[0, 50, 300], [250, 250]], ust: [0, 250], ust2: [0, 0] },
+  "iki iş: mahsup 150, iade 300, mahsup 100": { adim: [...IKI_IS(), mahsup("06.11", 150), iade("08.11", 0, 300), mahsup("10.11", 100)], ...IKI, kart: [[0, 50, 300], [250, 250]], ust: [0, 250], ust2: [0, 0] },
+  "iki iş, kısmen bölünmüş: mahsup 250, iade 300": { adim: [...IKI_IS(2), mahsup("08.11", 250), iade("10.11", 0, 300)], ...IKI, kart: [[0, 50], [250, 250]], ust: [0, 250], ust2: [0, 0] },
+  "iki iş, kısmen bölünmüş: iade 300, mahsup 250": { adim: [...IKI_IS(2), iade("08.11", 0, 300), mahsup("10.11", 250)], ...IKI, kart: [[50], [250, 250]], ust: [0, 250], ust2: [0, 0] },
+  // Birinci işte karşılığı kalmayan 50 (250 + 700 − 900) ikinci işin ilk taksitinden düşer.
+  "iki iş: mahsup 250, iade 700": { adim: [...IKI_IS(), mahsup("08.11", 250), iade("10.11", 0, 700)], gec: [200, 200, 450], bak: 450, kart: [[0], [200, 250]] },
+  // Mahsup Et'le tamamı kapanmış birinci fatura iptal edilir: onun kartı kapanır, 500'lük alış ikinci işin borcundan düşer (600 → 100).
+  "iki iş: birinciye 500 mahsup, birinci fatura iptal": { adim: [parcaliFatura("01.11", 500, "01.12"), elleKart("02.11", 500, [["01.12", 500]]), parcaliFatura("03.11", 600, "01.02"), elleKart("04.11", 600, [["10.12", 300], ["01.02", 300]]), mahsup("08.11", 500), elle("10.11", (p, o) => p.iptal(o.f[0].id))], gec: [0, 0, 100], bak: 100, kart: [[], [0, 100]], ust: [0, 0], ust2: [0, 500] },
+  // Birinci işe ödenen 110 yalnız birinci kartta Tahsil Edilen'dir; ikinci işin 300'lük mahsubu ikinci kartta Alış'tır.
+  "iki iş, kısmen bölünmüş: birinciye tahsilat 110, ikinciye mahsup 300": { adim: [borcYaz("01.11", 300, "10.01"), elleKart("02.11", 300, [["20.12", 100]]), tahsilat("03.11", 110), parcaliFatura("04.11", 400, "20.12"), elleKart("05.11", 400, [["01.12", 250]]), mahsup("08.11", 300)], gec: [0, 100, 290], bak: 290, kart: [[0], [0]], ust: [110, 0], ust2: [0, 300] },
   // Şüpheli 300 açık borcun önce vadesi geleninden ayrılır: Ocak 250 + Şubat 50.
   "şüpheli 300 sonra": { adim: [...S, mahsup("05.11", 250), supheli("10.11", 300)], gec: [0, 0, 350], bak: 650, kart: [[0, 250, 400]] },
   "Kartı Kapat, Borçta Kalsın": { adim: [...S, mahsup("05.11", 250), kartiKapat("10.12", 0)], gec: [0, 650, 650], bak: 650, kart: [[0, 250, 400]] },
@@ -117,6 +133,7 @@ describe("2.5.8 ET-17 — Mahsup Et kartın ilk açık taksitinden düşer (devi
     assert.deepEqual(kartlar.map(kart => kart.items.map(item => Number(item.remaining))), h.kart, "taksitlerin kalanı");
     assert.equal(kartlar.reduce((sum, kart) => sum + Number(kart.totals.remaining), 0), h.kalan ?? h.bak, "kartların Kalan'ı = borç (S-255-9 = A)");
     if (h.ust) assert.deepEqual([Number(kartlar[0].totals.paid), Number(kartlar[0].totals.nettedBuy)], h.ust, "kartın üstünde Tahsil Edilen, Alış");
+    if (h.ust2) assert.deepEqual([Number(kartlar[1].totals.paid), Number(kartlar[1].totals.nettedBuy)], h.ust2, "ikinci kartın üstünde Tahsil Edilen, Alış");
     if (h.dokum) assert.deepEqual(kartlar[0].items.map(item => [Number(item.paid), Number(item.nettedBuy)]), h.dokum, "taksitlerin [Alınan, Mahsup / alış] payı");
   });
   it("dört yol bütün ekranlarda aynı (kart, cari, liste, Kalan)", () => {

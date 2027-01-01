@@ -2678,6 +2678,15 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   }
   // 2.5.5 (S-KD3-3 = a: devirli = devirsiz): asıl faturası arşivde olan iadenin kapsam durumu — aynı kapama defteri, devrin geçmişiyle birleşik girdiden (lib/devir/history.mjs mergeHistory). Geçmişi
   // olmayan (2.5.4 ve öncesiyle devredilmiş) dosyada null: iade bugünkü gibi yazılır.
+  // İptal edilecek faturayı içine almış Mevcut Borç kartları: [kart kimliği, pay]. İptalle faturanın Mahsup Et fişleri de kalkar; kartlar o fişler yokmuş gibi okunur (tamamı mahsupla kapanmış faturanın
+  // kartı borç sırasında borçsuz görünür, yine de o işin kartıdır).
+  function coversAtCancel(row, user) {
+    const own = offset => offset.invoiceId === row.id || (offset.counterType === "invoice" && offset.counterId === row.id);
+    const input = accountSettleInput(row.accountId, ledgerFor(row.accountId), today(), { withDue: true });
+    if (!(input.offsets || []).some(own)) return plans().invoiceCovers(row.accountId, row.id, coverState(row.id)?.coveredBy, user);
+    const bare = { ...input, offsets: input.offsets.filter(offset => !own(offset)) };
+    return plans().invoiceCovers(row.accountId, row.id, settle(bare).get(row.id)?.coveredBy, user, buildObligations(withExtras(bare, obligationExtras(row.accountId), row.accountId))?.coverage);
+  }
   function pastCoverState(accountId, archiveId) {
     if (legacyClosing || !plans()?.shrinkPlan) return null;
     const { devir, lines, invoices, links, chequeEvents, reversals, offsets, dueDates, today: day } = withExtras(accountSettleInput(accountId, ledgerFor(accountId), today()), obligationExtras(accountId, null, { history: "all" }), accountId);
@@ -4428,7 +4437,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // 2.5.0 Ç7b tur 3 — S206 / S210 / S211 = A: faturayı içine almış Mevcut Borç kartları iptalden ÖNCE kart / bağ defterinden okunur (coverState — iadedeki okumanın aynısı);
       // carinin açık Mevcut Borç kartı yoksa okunmaz (ders 47).
       const saleKind = invoice.kind === "sale" || invoice.kind === "smm";
-      const coverIds = saleKind && plans()?.hasOpenCover?.(invoice.accountId) && mayBeCovered(invoice) ? plans().invoiceCovers(invoice.accountId, invoice.id, coverState(invoice.id)?.coveredBy, user).map(([planId]) => planId) : [];
+      const coverIds = saleKind && plans()?.hasOpenCover?.(invoice.accountId) && mayBeCovered(invoice) ? coversAtCancel(invoice, user).map(([planId]) => planId) : [];
       const cardPrices = stock()?.invoiceStock?.pricesOf(invoice.id) || [];
       const returnAt = invoice.kind === "sale_return" ? store.get("SELECT MIN(created_at) AS at FROM account_entries WHERE source = 'invoice' AND source_id = ?", invoice.id)?.at || "" : "";
       reverseEffects(user, invoice, touched, { force, paidCard });
@@ -5454,7 +5463,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // Carinin açık Mevcut Borç kartı yoksa okunmaz (ders 47).
   function coverCancelText(row, user) {
     if (!(row.kind === "sale" || row.kind === "smm") || !plans()?.hasOpenCover?.(row.accountId) || !mayBeCovered(row)) return "";
-    const shares = plans().invoiceCovers(row.accountId, row.id, coverState(row.id)?.coveredBy, user);
+    const shares = coversAtCancel(row, user);
     return shares
       .map(([planId, share]) => {
         const plan = store.get("SELECT name, total, (SELECT COALESCE(SUM(CASE WHEN e.kind = 'in' THEN e.amount ELSE -e.amount END), 0) FROM plan_entries e WHERE e.plan_id = p.id) AS paid FROM plans p WHERE p.id = ? AND p.deleted_at IS NULL AND p.status = 'active' AND p.covers_balance = 1 AND p.invoice_id = ''", planId);

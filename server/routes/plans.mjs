@@ -2798,9 +2798,12 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   }
   // Faturayı içine almış Mevcut Borç kartları (fatura iptali, S206 = A): shares = taksitlerin faturadaki payı (kart / bağ defteri). Taksitleri faturadan artık pay taşımayan ama bölünmemiş kısmı hâlâ
   // faturada duran kart da: [kart kimliği, pay].
-  function invoiceCovers(accountId, invoiceId, shares, user) {
-    const out = new Map(Object.entries(shares || {}).filter(([, value]) => Number(value) > 0.005));
-    for (const [planId, row] of coverageNow(accountId, user) || []) if (row.wholeOn?.[`inv:${invoiceId}`] > 0.005) out.set(planId, roundMoney((Number(out.get(planId)) || 0) + row.wholeOn[`inv:${invoiceId}`]));
+  function invoiceCovers(accountId, invoiceId, shares, user, view = coverageNow(accountId, user)) {
+    const key = `inv:${invoiceId}`;
+    // Kartın hangi borcu taşıdığı borç sırasından okunur: önce açılmış kartın taksitleri daha yazılmamışsa kapama defteri o kartın faturasını sonraki işin kartında görür; o kart iptalle kapanmaz.
+    const other = planId => view?.get(planId)?.debts?.length > 0 && !view.get(planId).debts.includes(key);
+    const out = new Map(Object.entries(shares || {}).filter(([planId, value]) => Number(value) > 0.005 && !other(planId)));
+    for (const [planId, row] of view || []) if (row.wholeOn?.[key] > 0.005) out.set(planId, roundMoney((Number(out.get(planId)) || 0) + row.wholeOn[key]));
     return [...out];
   }
   // Düzenlenecek faturanın kartlardaki payı (kart → shareOf); yalnız bölünmemiş kısımda duran payı varsa.
