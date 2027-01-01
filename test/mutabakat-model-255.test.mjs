@@ -12,7 +12,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { allocateDoubtful } from "../server/lib/doubtful-gl.mjs";
 import { loginAdmin, startTestServer } from "./helpers.mjs";
-import { addDays, coverCuts, coverGapWithin, coverMoney, coverSettled, debtCutSettled, doubtfulModelOf, motorNow, returnMovedMoney, rng } from "./mutabakat/motor.mjs";
+import { addDays, coverCuts, coverGapWithin, coverMoney, coverSettled, debtCutCeiling, debtCutSettled, doubtfulModelOf, motorNow, returnMovedMoney, rng } from "./mutabakat/motor.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const P = [{ id: "p" }];
@@ -212,6 +212,22 @@ describe("2.5.7 mutabakat modeli — ölçülemeyen küçülmenin sınırları",
     assert.equal(debtCutSettled([{ was: 90000, model: 60000, now: 50000, paid: 0, held: true }], { decrease: 30000, balance: 60000, left: 50000, later: 90000 }), false, "azalan borçtan çok kesen");
     assert.equal(debtCutSettled([{ was: 90000, model: 60000, now: 60000, paid: 70000, held: true }], { decrease: 30000, balance: 60000, left: 60000, later: 0 }), false, "kendi tahsilatının altına inen");
   });
+  it("debtCutCeiling (S101 = A): kart açıldığı gündeki borcu ancak öbür borca kayan, önceden alınmış para kadar aşar; para yoksa hiç aşmaz", () => {
+    const tavan = ek => debtCutCeiling({ paid: 0, open: 0, decrease: 100000, debts: 100000, money: 0, covered: 0, ...ek });
+    // Borç 1.000 + 1.000, tahsilat 1.000, kart 1.000; ilk borç silindi: kart 1.000, tamamı ödenmiş kalır (programın gerçek sonucu). Kart kapanmış değilse ya da para yoksa aynı kart fazladır.
+    assert.equal(tavan({ money: 100000, covered: 100000 }), 100000);
+    assert.equal(tavan({ money: 100000, covered: 0 }), 0, "kartta ödenmiş görünmeyen para kaymamıştır");
+    assert.equal(tavan({ money: 0, covered: 100000 }), 0, "karttan önce para alınmamışsa kayacak para yoktur");
+    // Kısmen: para 400 → bakiye 600'e 400 eklenir; fazlası (1 kuruş bile) yakalanır. Kart, yazılı borçların toplamını aşamaz.
+    assert.equal(tavan({ open: 60000, money: 40000, covered: 40000 }), 100000);
+    assert.equal(tavan({ open: 60000, money: 40000, covered: 39999 }), 99999);
+    assert.equal(tavan({ open: 60000, money: 90000, covered: 90000, debts: 80000 }), 80000);
+    assert.equal(tavan({ open: 60000, decrease: 10000, money: 40000, covered: 40000 }), 70000, "azalan borçtan çok para kaymaz");
+    // Para yokken eski ölçü aynen: açıldığı gündeki borç ya da kapanmış kısmı.
+    assert.equal(tavan({ open: 419503 }), 419503);
+    assert.equal(tavan({ open: -5000, paid: 22058 }), 22058);
+  });
+
   it("coverGapWithin (E1): kart seçmeden alınmış para yoksa birebir; varsa her fark o paraya, toplam 0 ile o para arasına", () => {
     const f = (...farklar) => farklar.map(fark => ({ model: 50000, now: 50000 + fark }));
     assert.equal(coverGapWithin(f(0, 0), 0), true);

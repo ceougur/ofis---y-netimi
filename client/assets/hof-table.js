@@ -232,7 +232,7 @@
       onSubmit: async (data, modal, opened) => {
         // Değişmeyen değer düzeltme sayılmaz: yazılsaydı Excel / Sheets'ten sonra gelen yeni değer bu kayıtta görünmezdi.
         if (data.value === opened.value) return;
-        const body = { sourceName: HOF.sourceName(), caseKey: info.key, field: info.field, value: data.value, expectedVersion: current ? current.version : 0, previous: current ? current.value : info.value };
+        const body = { sourceName: HOF.sourceName(), caseKey: info.key, field: info.field, value: data.value, expectedVersion: current ? current.version : 0, ...(computed(formula) && !current ? {} : { previous: current ? current.value : info.value }) };
         try {
           await HOF.api("/api/workspace/overrides", { method: "POST", body });
         } catch (error) {

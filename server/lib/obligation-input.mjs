@@ -9,10 +9,12 @@ import { lockAtOf, lockHistory } from "./obligation-queue.mjs";
 import { doubtfulState } from "./bank/doubtful.mjs";
 import { dayText } from "./plans.mjs";
 import { createAccountLines } from "./account-lines.mjs";
+import { viewingPast, writtenBy } from "./as-of.mjs";
 import { keptDueSql } from "./accounts.mjs";
 import { archiveReturnLinksOf } from "./devir/archive-invoices.mjs";
 import { withoutExpensePairs } from "./expense-pairs.mjs";
 import { historyNeeds, mergeHistory, readHistories, readHistory } from "./devir/history.mjs";
+import { pastCounterName } from "./devir/open-items.mjs";
 
 /**
  * 2.5.2 KİLİT PAKETİ TUR 3 (rapor §1 satır 1 — G1, ders 10): Dönem Kilidi'nin tek borç sırasına giren durumu — denetim izi (sayı / son satır) + ayarın kendisi (güncel kilit; iz kaybında da).
@@ -40,12 +42,15 @@ export function createObligationInput({ store }) {
   // kuyruk kayıtlı iadeyi kartın tahsilatlarından ÖNCE kaydın taksitlerine dağıtır (lib/obligation-queue.mjs). Öbür belgelerde NULL.
   // 2.5.7 (1.7): iadenin taksitli faturanın KENDİ kartından kestiği taksitler (payment_json.ownCutItems — routes/invoices.mjs retarget); kuyruk kartın o iadeden önceki büyüklüğünü bununla kurar
   // (lib/obligation-queue.mjs invoicesAt). Öbür belgelerde NULL.
-  const COVER_CUTS = "CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%coverCuts%' THEN json_extract(payment_json, '$.coverCuts') END AS coverCuts, CASE WHEN kind IN ('sale', 'smm') AND status = 'issued' AND payment_json LIKE '%editCuts%' THEN json_extract(payment_json, '$.editCuts') END AS editCuts, CASE WHEN kind IN ('sale_return', 'purchase_return') AND payment_json LIKE '%lockAwareReturn%' THEN json_extract(payment_json, '$.lockAwareReturn') END AS lockMark, CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%heldCutItems%' THEN json_extract(payment_json, '$.heldCutItems') END AS heldCuts, CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%keptCovers%' THEN json_extract(payment_json, '$.keptCovers') END AS keptCovers, CASE WHEN kind = 'sale_return' AND payment_json LIKE '%keptSplits%' THEN json_extract(payment_json, '$.keptSplits') END AS keptSplits, CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%ownCutItems%' THEN json_extract(payment_json, '$.ownCutItems') END AS ownCuts";
+  // S-258-62 = A: iadenin karttan ödenmiş kısımdan kestiği pay (payment_json.coverFreed = { [kart]: TL }): o para öbür borca geçti, kartın Tahsil Edilen'inde ikinci kez görünmez (coverage.freed).
+  const COVER_CUTS = "CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%coverCuts%' THEN json_extract(payment_json, '$.coverCuts') END AS coverCuts, CASE WHEN kind IN ('sale', 'smm') AND status = 'issued' AND payment_json LIKE '%editCuts%' THEN json_extract(payment_json, '$.editCuts') END AS editCuts, CASE WHEN kind IN ('sale_return', 'purchase_return') AND payment_json LIKE '%lockAwareReturn%' THEN json_extract(payment_json, '$.lockAwareReturn') END AS lockMark, CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%heldCutItems%' THEN json_extract(payment_json, '$.heldCutItems') END AS heldCuts, CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%keptCovers%' THEN json_extract(payment_json, '$.keptCovers') END AS keptCovers, CASE WHEN kind = 'sale_return' AND payment_json LIKE '%keptSplits%' THEN json_extract(payment_json, '$.keptSplits') END AS keptSplits, CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%ownCutItems%' THEN json_extract(payment_json, '$.ownCutItems') END AS ownCuts, CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%coverFreed%' THEN json_extract(payment_json, '$.coverFreed') END AS coverFreed";
   // 2.5.3 P1c — KS42-2 = A / KS43-2 = A (KULLANICI KARARLARI 12.12.2026 10:43 / 15:54 UTC): kapsayan Mevcut Borç kartının kilitli iadeli sınıfında 'Fazlasını Avans Yaz'lı Taksit
   // Tahsilatının YAZILDIĞI ANDAKİ bölünmesi (payment_json.keptSplits = { [taksit hareketi]: karta bağlanan TL } — routes/invoices.mjs keepSplit; sınıfın iade belgesinde). İade sonradan İPTAL
   // edilse de bölünme değişmez (KS43-2 = A) → durum süzgeci YOK (iptal edilmiş iade belgesinden de okunur). Öbür belgelerde NULL.
   // v2.0.17: mahsup fişinin karşı belgesinin adı ("Mahsup · ALS2026…" / "Mahsup · Alacak Yaz 15.09.2026").
   function offsetLabel(offset) {
+    const past = !offset.counterId || offset.counterId.startsWith("devir-") ? pastCounterName(store, offset.id, offset.field) : "";
+    if (past) return `Mahsup · ${past}`;
     if (offset.counterType === "invoice") {
       const counter = store.get("SELECT number, kind FROM invoices WHERE id = ?", offset.counterId);
       return counter ? `Mahsup · ${INVOICE_KINDS[counter.kind]?.short || "Fatura"} ${counter.number}` : "Mahsup · fatura";
@@ -184,7 +189,7 @@ export function createObligationInput({ store }) {
       const { records, state } = doubtfulState(store, parties ? { parties } : {});
       for (const record of records) {
         const s = state.get(record.id);
-        if (s && s.remaining > 0) groupInto(out, record.party, { date: record.date, remainingMinor: s.remaining });
+        if (s && s.remaining > 0 && writtenBy(store, record.createdAt)) groupInto(out, record.party, { id: record.id, date: record.date, remainingMinor: s.remaining });
       }
     } catch {
       return out; // şüpheli tabloları yoksa (göç öncesi veri)
@@ -371,13 +376,26 @@ export function createObligationInput({ store }) {
   const withExtras = (input, extras, accountId) => withStockCuts(baseExtras(input, extras, accountId));
   // 2.5.7 (S-256-10 = A): stoktan iadenin (açık hesaba) Mevcut Borç kartından düştüğü tutar — iadenin izinden (routes/stock.mjs trimReturn 'stock.return.cuts'; son kayıt geçerli). Kuyruk kartın
   // gösterilen paylarını bununla adlandırır (lib/obligation-queue.mjs coverShares): iade kartı küçülttüyse aynı tutar ayrıca İade ile Kapanan'da sayılmaz. Yalnız kartı ve stok iadesi olan caride okunur.
-  function withStockCuts(input) {
+  function withStockCuts(plain) {
+    const input = withDiscounts(plain);
     if (!input.lines?.some(line => line.origin === "plan" && line.covers)) return input;
     const moves = input.lines.filter(line => line.origin === "stock" && line.stockReason === "return" && line.sourceId).map(line => String(line.sourceId));
     if (!moves.length) return input;
     const cuts = new Map();
     for (const row of store.all("SELECT a.entity_id AS id, a.payload_json AS payload FROM json_each(?) j CROSS JOIN audit_events a ON a.entity_id = j.value WHERE a.type = 'stock.return.cuts' ORDER BY a.rowid", JSON.stringify(moves))) cuts.set(row.id, parseJson(row.payload, {})?.cuts || {});
     return cuts.size ? { ...input, stockCuts: cuts } : input;
+  }
+  // S-258-7 = A: taksit kartında yapılan indirim (Alacak Yaz satırı) hangi karttan, hangi taksitlerden düşecek — satırın izinden (routes/accounts.mjs 'account.discount.spread'; son kayıt geçerli).
+  function withDiscounts(input) {
+    if (!input.lines?.some(line => line.origin === "plan")) return input;
+    const credits = input.lines.filter(line => line.origin === "account" && line.kind === "credit").map(line => String(line.id));
+    if (!credits.length) return input;
+    const discounts = new Map();
+    for (const row of store.all("SELECT a.entity_id AS id, a.payload_json AS payload FROM json_each(?) j CROSS JOIN audit_events a ON a.entity_id = j.value WHERE a.type = 'account.discount.spread' ORDER BY a.rowid", JSON.stringify(credits))) {
+      const { planId = "", items = {} } = parseJson(row.payload, {}) || {};
+      discounts.set(row.id, { planId, items });
+    }
+    return discounts.size ? { ...input, discounts } : input;
   }
   const baseExtras = (input, extras, accountId) => {
     const history = !extras.needs?.needed.has(accountId) ? null : extras.tolerant ? (extras.histories ||= readHistories(store, extras.needs.needed)).get(accountId) : readHistory(store, accountId);
@@ -393,9 +411,15 @@ export function createObligationInput({ store }) {
   // Bir carinin kapama girdisi (tek carili yol): carinin defteri + faturaları + bağlar (paymentStates ve entryStates aynı kuralla).
   // withDue (2.5.0 İzleyen tur 2, §20.2): kapama defterinin kapsam seçimi (lib/cover-scope.mjs) elle borcun Vade Tarihi'ni de okur — kuyruk girdisi dueDates'i ekten (withExtras) alır;
   // kapama defteri tek başına kurulurken (routes/invoices.mjs settledFor) carinin vadeli elle satırları burada okunur (obligationExtras'ın tek cari sorgusunun vade kısmı).
+  // lib/as-of.mjs: geçmişteki bir anın defterinde yalnız satırı (ya da taksit kartı) o defterde olan faturalar vardır.
+  function shownIn(ledger) {
+    if (!viewingPast(store)) return () => true;
+    const refs = new Set(ledger.flatMap(line => [line.sourceId, line.planId]).filter(Boolean));
+    return invoice => refs.has(invoice.id) || refs.has(invoice.planId);
+  }
   function accountSettleInput(accountId, ledger, day, { withDue = false } = {}) {
     // Bu carinin bütün faturaları (listede olmayanlar da kapamada yer tutar).
-    const all = store.all(`SELECT id, kind, status, try_payable AS payable, original_id AS originalId, due_date AS dueDate, plan_id AS planId, COALESCE(NULLIF(issued_at, ''), created_at) AS issuedAt, ${COVER_CUTS} FROM invoices WHERE account_id = ?`, accountId);
+    const all = store.all(`SELECT id, kind, status, try_payable AS payable, original_id AS originalId, due_date AS dueDate, plan_id AS planId, COALESCE(NULLIF(issued_at, ''), created_at) AS issuedAt, ${COVER_CUTS} FROM invoices WHERE account_id = ?`, accountId).filter(shownIn(ledger));
     const links = new Map();
     // 2.5.0 TEK ADAY HIZ (t3hiz): `+source` (yukarıdaki datedSql notu — idx_account_entries_source bütün fatura peşinlerini dolaşıyordu, ~40 ms); küme aynı, sıra eski planınki.
     for (const entry of store.all("SELECT id, source_id AS invoiceId FROM account_entries WHERE account_id = ? AND +source = 'invoice' AND kind IN ('in', 'out') ORDER BY source_id, rowid", accountId)) links.set(entry.id, entry.invoiceId);
@@ -413,7 +437,7 @@ export function createObligationInput({ store }) {
       WHERE ev.rowid IN (SELECT x.rowid FROM cheques y CROSS JOIN cheque_events x ON x.cheque_id = y.id WHERE y.account_id = ?1
         UNION SELECT x.rowid FROM cheques y CROSS JOIN cheque_events x ON x.cheque_id = y.id WHERE y.endorse_account_id = ?1
         UNION SELECT rowid FROM cheque_events WHERE account_id = ?1) ORDER BY ev.rowid`, accountId), planned, links, chequeEvents, reversals);
-    const offsets = store.all("SELECT id, invoice_id AS invoiceId, counter_type AS counterType, counter_id AS counterId, amount, date, note, created_at AS createdAt FROM invoice_offsets WHERE account_id = ? ORDER BY date, created_at", accountId).map(offset => ({ ...offset, label: offsetLabel(offset) }));
+    const offsets = store.all("SELECT id, invoice_id AS invoiceId, counter_type AS counterType, counter_id AS counterId, amount, date, note, created_at AS createdAt FROM invoice_offsets WHERE account_id = ? ORDER BY date, created_at", accountId).filter(offset => writtenBy(store, offset.createdAt)).map(offset => ({ ...offset, label: offsetLabel(offset) }));
     const plansById = new Map();
     for (const invoice of all.filter(item => item.planId)) {
       const plan = store.get("SELECT total FROM plans WHERE id = ? AND deleted_at IS NULL", invoice.planId);

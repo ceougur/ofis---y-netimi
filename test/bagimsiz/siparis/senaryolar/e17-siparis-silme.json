@@ -1,0 +1,19 @@
+{"ad": "e17-siparis-silme",
+ "aciklama": "Yaşayan faturası ya da taslağı olan sipariş silinmez; siparişi silinmiş fatura önce sipariş geri yüklenmeden dönmez",
+ "kural": ["K4.6"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S1", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}]},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "60"}], "toplam": "7200.00"},
+  {"olay": "siparis_sil", "bugun": "2026-10-02", "siparis": "S1", "bekle": {"sonuc": "red", "neden": "yasayan_fatura"}},
+  {"olay": "fatura_sil", "bugun": "2026-10-02", "fatura": "F1"},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "D1", "tur": "taslak", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "10"}], "toplam": "1200.00"},
+  {"olay": "siparis_sil", "bugun": "2026-10-02", "siparis": "S1", "bekle": {"sonuc": "red", "neden": "yasayan_fatura"}},
+  {"olay": "fatura_sil", "bugun": "2026-10-02", "fatura": "D1"},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F2", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "5"}], "toplam": "600.00"},
+  {"olay": "fatura_iptal", "bugun": "2026-10-02", "fatura": "F2"},
+  {"olay": "siparis_sil", "bugun": "2026-10-03", "siparis": "S1", "bekle": {"siparis": {"S1": {"durum": "Silindi"}}, "sipariste": {"A": "0"}}},
+  {"olay": "fatura_geri_yukle", "bugun": "2026-10-03", "fatura": "F1", "bekle": {"sonuc": "red", "neden": "siparis_silinmis", "cari": {"M1": "0"}}},
+  {"olay": "siparis_geri_yukle", "bugun": "2026-10-04", "siparis": "S1", "bekle": {"siparis": {"S1": {"durum": "Açık"}}, "sipariste": {"A": "100"}, "no": {"S1": "2026/1"}}},
+  {"olay": "fatura_geri_yukle", "bugun": "2026-10-04", "fatura": "F1", "bekle": {"siparis": {"S1": {"1": ["100", "60", "0", "40"]}}, "cari": {"M1": "7200"}}}
+ ]}

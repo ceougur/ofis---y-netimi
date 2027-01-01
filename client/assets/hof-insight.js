@@ -508,9 +508,38 @@
     }
     return check();
   }
-  // tab: kaydın bulunduğu sekme biliniyorsa (listelerden gelirken); aynı kimlik farklı sekmelerde geçebilir.
-  HOF.revealRecord = async (target, { keepSearch = false, tab = "" } = {}) => {
+  // S-258-48: bağın yazıldığı kişi (title: kartta saklı kayıt adı, "2026/40 · Can Ak") bu satırdaki mi? Satırın adının önüne sonradan Kayıt Adı ya da Dosya No gelmiş olabilir: birinin
+  // bütün parçaları öbüründe varsa aynı kişi. Numaradan başka parçası olmayan ad kimseyi göstermez.
+  const nameParts = (text, key) => String(text || "").split(" · ").map(part => part.replace(/\s+/g, " ").trim().toLocaleLowerCase("tr-TR")).filter(part => part && part !== String(key).trim().toLocaleLowerCase("tr-TR"));
+  const samePerson = (row, title, key) => {
+    const [here, wanted] = [nameParts(HOF.plans?.recordLabel?.(row), key), nameParts(title, key)];
+    return here.length > 0 && wanted.length > 0 && (wanted.every(part => here.includes(part)) || here.every(part => wanted.includes(part)));
+  };
+  /** Bağın kişisinin satırı: önce kartta saklı kayıt adıyla, yoksa carinin / kartın bugünkü adıyla — tabloda düzeltilen ad başka kişi sayılmaz. */
+  const personRow = (rows, titles, key) => titles.reduce((found, title) => found || rows.find(row => samePerson(row, title, key)), null);
+  const tabOf = row => String(row.__sheet || "").trim();
+  /** Numara artık bağın kişisinde değil: hangi kayıt açılacaksa adıyla sorulur. from: görevin verildiği, kaydın bugün durmadığı sekme. */
+  const askOther = (row, key, { title, from }) => {
+    const inner = /^(?:satir:|case-|serbest:)/.test(key); // Dosya No'suz kaydın iç kodu yazılmaz
+    const was = from ? `Bu görev “${from}” sekmesindeki ${inner ? "bir" : key} kaydına verilmişti; o sekmede artık yok.` : `Bu kart “${title}” kaydına bağlanmıştı; tabloda bu adla yok.`;
+    const now = `${inner ? "Bağlı kayıt" : "Bu numara"} şimdi ${tabOf(row) ? `“${tabOf(row)}” sekmesinde ` : ""}“${HOF.plans?.recordLabel?.(row) || key}” olarak duruyor. Açılsın mı?`;
+    return HOF.confirm({ title: "Kayıt Başka Kişinin Olabilir", message: `${was} ${now}`, confirmLabel: "Yine de Aç", cancelLabel: "Vazgeç" });
+  };
+  // tab: kaydın bulunduğu sekme biliniyorsa (listelerden gelirken); aynı kimlik farklı sekmelerde geçebilir. title / from: askOther; names: carinin ve kartın bugünkü adı.
+  HOF.revealRecord = async (target, { keepSearch = false, tab = "", title = "", names = [], from = "" } = {}) => {
     const key = resolveKey(target);
+    const named = nameParts(title, key).length > 0;
+    if (named || from) {
+      const rows = (HOF.data?.rows || []).filter(row => row.__hofKey === key && (!tab || tabOf(row) === tab));
+      const own = named ? personRow(rows, [title, ...names], key) : null;
+      const row = own || (key === target ? rows[0] : null); // numara tabloda hiç yoksa hücresinde geçtiği başka kayıt önerilmez
+      if (!row) {
+        HOF.toast("Kayıt tabloda bulunamadı; silinmiş ya da filtrelenmiş olabilir.", { type: "error" });
+        return false;
+      }
+      if (!own && !(await askOther(row, key, { title, from }))) return false;
+      tab = tabOf(row);
+    }
     const wanted = tab || (HOF.tabOfKey ? HOF.tabOfKey(key) : null);
     let row = null;
     const settle = () => waitFor(() => Boolean(rowFor(key)) || inWindow(key));
