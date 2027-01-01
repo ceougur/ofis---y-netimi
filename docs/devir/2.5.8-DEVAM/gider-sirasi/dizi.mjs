@@ -205,6 +205,15 @@ for (let i = Number(firstText); i < Number(firstText) + Number(countText); i += 
     for (const op of p.ops) if (op.op !== "lock") await r1.run(op, { marks: false });
     await r1.markAll(isaretli);
     row.r1 = await r1.sonuc();
+    // Yeni kodun kendi "eskiden yeniye" sonucu: sıra bağımsızlığının ölçüsü.
+    for (const yol of (process.env.YOLLAR || "").split(",").filter(Boolean)) {
+      [process.env.GS_YOL, process.env.GS_TET = ""] = yol.split(":");
+      const n = new Cari(); await n.open(p.opening);
+      for (const op of p.ops) if (op.op !== "lock") await n.run(op, { marks: false });
+      await n.markAll(isaretli);
+      row[`n${yol}`] = await n.sonuc();
+    }
+    process.env.GS_YOL = "";
     const r2 = new Cari(); await r2.open(p.opening);
     const live = [...v.meta].filter(([, m]) => m.alive).sort(([, a], [, b]) => (a.date === b.date ? a.n - b.n : a.date < b.date ? -1 : 1));
     for (const [k, m] of live) await r2.run({ op: m.kind, key: k, amount: m.amount, date: m.date, marked: isaretli.has(k), link: m.link, of: m.of, share: m.share });

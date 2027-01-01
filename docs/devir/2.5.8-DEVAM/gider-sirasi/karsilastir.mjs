@@ -19,6 +19,8 @@ for (const ref of ["r1", "r2"]) for (const full of [false, true]) {
   }
   T[ad] = s;
 }
+for (const r of iyi) r.n = r[`n${yol}`];
+if (iyi[0]?.n) console.log(`sıra: yeni kodda karışık sıra = eskiden yeniye ${iyi.filter(r => ayni(r[`v${yol}`], r.n, true)).length} / ${iyi.length} (bugünkü kodda ${iyi.filter(r => ayni(r.v, r.r1, true)).length}); eskiden yeniye işaretlemenin sonucu değişen ${iyi.filter(r => !ayni(r.n, r.r1, true)).length}, bunlardan bugün baştan işaretliyle aynı olup bozulan ${iyi.filter(r => ayni(r.r1, r.r2, true) && !ayni(r.n, r.r2, true)).length}, düzelen ${iyi.filter(r => !ayni(r.r1, r.r2, true) && ayni(r.n, r.r2, true)).length}`);
 for (const [ad, s] of Object.entries(T)) console.log(ad.padEnd(10), JSON.stringify(s));
 const degisen = iyi.filter(r => JSON.stringify(r.v) !== JSON.stringify(r[`v${yol}`]));
 console.log(`yol ${yol}: toplam ${rows.length}, koşulamayan ${rows.length - iyi.length}, sonucu değişen ${degisen.length}, reddi değişen ${iyi.filter(r => r.retFark).length}, nedenler ${JSON.stringify([...new Set(rows.filter(r => r.hata).map(r => r.hata.slice(0, 120)))].slice(0, 4))}`);
