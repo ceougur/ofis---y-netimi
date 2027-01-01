@@ -1,0 +1,48 @@
+3000 dizi, 122382 olay, sayısı / hükmü ayrılan dizi 66
+
+== durum:faturalar.dusenAvans taslagi_kaydet ×65
+    {"olay": "cari_ac", "bugun": "2026-11-25", "cari": "M1"}
+    {"olay": "siparis_yaz", "bugun": "2026-12-03", "ad": "S1", "cari": "M1", "tarih": "2026-11-29", "satirlar": [{"satir": "1", "urun": "B", "miktar": "5", "birimFiyat": "120"}, {"satir": "2", "urun": "B", "miktar": "5", "birimFiyat": "120"}]}
+    {"olay": "fatura_yaz", "bugun": "2026-12-08", "ad": "F1", "siparis": "S1", "tarih": "2026-12-08", "satirlar": [{"satir": "1", "miktar": "2.5"}, {"satir": "2", "miktar": "2.5"}], "toplam": "600.00", "tur": "taslak", "taksit": {"adet": 4, "ilkVade": "2026-12-05", "aralik": 2}}
+    {"olay": "tahsilat", "bugun": "2026-12-10", "ad": "P1", "cari": "M1", "tarih": "2026-12-06", "tutar": "700.00"}
+    {"olay": "taslagi_kaydet", "bugun": "2026-12-10", "fatura": "F1", "onay": true}
+
+== durum:digerBorclar.kalan taslagi_kaydet ×1
+    {"olay": "cari_ac", "bugun": "2026-11-25", "cari": "M1"}
+    {"olay": "cari_ac", "bugun": "2026-11-25", "cari": "M2"}
+    {"olay": "siparis_yaz", "bugun": "2026-12-11", "ad": "S2", "cari": "M2", "tarih": "2026-12-07", "satirlar": [{"satir": "1", "urun": null, "miktar": "5", "birimFiyat": "120"}]}
+    {"olay": "siparis_duzenle", "bugun": "2026-12-13", "siparis": "S2", "cari": "M1"}
+    {"olay": "borc", "bugun": "2026-12-13", "ad": "B1", "cari": "M1", "tarih": "2026-12-09", "vade": "2026-12-18", "tutar": "200.00"}
+    {"olay": "tahsilat", "bugun": "2026-12-28", "ad": "P1", "cari": "M1", "tarih": "2026-12-28", "tutar": "300.00"}
+    {"olay": "fatura_yaz", "bugun": "2027-01-02", "ad": "F4", "siparis": "S2", "tarih": "2026-12-29", "satirlar": [{"satir": "1", "miktar": "2.5"}], "toplam": "300.00", "tur": "taslak", "taksit": {"adet": 2, "ilkVade": "2026-12-28", "aralik": 1}, "onay": true}
+    {"olay": "fatura_yaz", "bugun": "2027-01-08", "ad": "F6", "siparis": "S2", "tarih": "2027-01-08", "satirlar": [{"satir": "1", "miktar": "5"}], "toplam": "600.00", "taksit": {"adet": 2, "ilkVade": "2027-01-08", "aralik": 2}}
+    {"olay": "borc", "bugun": "2027-01-08", "ad": "B2", "cari": "M1", "tarih": "2027-01-08", "vade": "2027-01-13", "tutar": "200.00"}
+    {"olay": "fatura_duzenle", "bugun": "2027-01-22", "fatura": "F6", "onceAvansiDus": false, "taksit": null}
+    {"olay": "tahsilat", "bugun": "2027-01-28", "ad": "P3", "cari": "M1", "tarih": "2027-01-27", "tutar": "700.00"}
+    {"olay": "fatura_sil", "bugun": "2027-01-31", "fatura": "F4"}
+    {"olay": "fatura_geri_yukle", "bugun": "2027-02-04", "fatura": "F4", "onay": true}
+    {"olay": "taslagi_kaydet", "bugun": "2027-02-22", "fatura": "F4", "onay": true}
+
+kurulan hâl (dizi): fatura: ilk vade fatura gününde / öncesinde 2287, sipariş silme (red) 1893, taslak: ilk vade fatura gününde / öncesinde 1739, kabul 1666, iptalin kopyası 1532, sipariş silme 1498, kabul (red) 1480, fatura: ilk vade fatura gününde / öncesinde (red) 1471, fatura tarihi değişir 1467, plan / seçim değişir 1459, peşin değişir 1452, birimi değişen satır 1443, toplam ve tarih birlikte değişir 1296, taslağın kaydı, taksitli 1260, geçerlilik / tarih düzenleme 1260, sipariş tarihi 1230, fatura carisi (red) 1137, sipariş para birimi 1019, taslak: ilk vade fatura gününde / öncesinde (red) 1012, sipariş carisi 977, geriye dönük taksitli 915, fatura geri yükleme 889, geçerlilik / tarih düzenleme (red) 851, sipariş geri yükleme 778, yeni cari açılır 725, sipariş carisi (red) 714, sipariş para birimi (red) 696, fatura carisi 623, yeni cari açılır (red) 613, karışık sipariş (red) 568, taslağın kaydı 522, geriye dönük taksitli (red) 461, sipariş tarihi (red) 398, fatura geri yükleme (red) 287, peşin değişir (red) 228, fatura tarihi değişir (red) 210, plan / seçim değişir (red) 208, toplam ve tarih birlikte değişir (red) 196, taslağın kaydı, taksitli (red) 153, belge yılı başka 146, kabul son gün 139, sipariş geri yükleme (red) 126, birimi değişen satır (red) 111, siparişi silinmiş fatura (red) 76, iptalin kopyası (red) 65, taslağın kaydı (red) 55, siparişi silinmiş fatura 14, kabul son gün (red) 10
+
+neden listesi farkı: 
+  205 fatura_duzenle: ilk ['cari_degistirilemez'] ikinci ['cari_degistirilemez', 'fazla_onayi'] 
+  199 fatura_yaz: ilk ['siparis_kapali'] ikinci ['siparis_kapali', 'fazla_onayi'] 
+  118 siparis_duzenle: ilk ['siparis_kapali'] ikinci ['para_birimi_degistirilemez', 'siparis_kapali'] 
+  114 siparis_duzenle: ilk ['siparis_kapali'] ikinci ['cari_degistirilemez', 'siparis_kapali']
+
+ilk modelin sustuğu / durduğu: 
+  3548 tamamlanmış siparişi düzenleme (SORU 4) 
+  622 taslağı iptal etme (SORU 7) 
+  570 kapatılmış siparişin taslağını düzenleme (SORU 8) 
+  283 siparişi silinmiş teklifte düzenleme (SORU 1) 
+  165 siparişi silinmiş, süresi geçmiş teklifin onaysız yeniden kabulü (SORU 1) 
+  122 silinmiş taslağın geri yüklenmesinde fazla sorusu (SORU 8) 
+  102 kapatılmış siparişin taslağını silme (SORU 8) 
+  76 siparişi silinmiş, iptal edilmiş faturanın kopyası (SORU 7) 
+  62 zaten fazla faturalanmış satırın miktarı faturalananın altında bırakılıyor (SORU 6) 
+  38 kapatılmış siparişin silinmiş taslağını geri yükleme (SORU 8) 
+  19 iptalden sonra carisi değişmiş siparişin faturasının kopyası (SORU 7) 
+  15 SENARYO BOZUK: peşin / toplam
+
+null / susulan: {'karşılaştırılan değer': 5418875, 'null ilk model': 457627, 'susulan bölüm: peşini olan faturanın iptali / silinmesi: peşin paranın yeri (SORU 14)': 23514, "susulan bölüm: ayın 29–31'inde vade (SORU 9)": 1571, 'susulan bölüm: aynı gün ve aynı vadeli iki borcun kendi arasındaki sırası (SORU 9)': 2827, 'susulan bölüm: yalnız tarihi / carisi değişen faturada düşen avans (SORU 13)': 4539, 'susulan bölüm: taksit payının yuvarlanması (SORU 9)': 1642, 'susulan bölüm: geri yüklenen faturada düşen avans (SORU 13)': 418, 'null ikinci model': 357, 'olay': 1771, 'sonuc kabul': 1562, 'sonuc red': 209}

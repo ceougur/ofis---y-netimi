@@ -1,0 +1,1735 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k55-06-c5c-s-258-62-ilgisiz-eski-borc-uc-is-avans-15-07",
+ "bugun": "2026-07-15",
+ "aciklama": "2.5.8 bakım 55 (KARARLAR §67 Y55-7 … Y55-10): RI / RS 1 … 8 kararın ikinci satırı ve sekiz düzeni (RI eski faturanın malı geri gelir, RS eski borç silinir; 1–4 kartın 300'ü, 5–8 tamamı taksitli; vade 2026 / 2027; 200 karttan önce / sonra): serbest 200 vadesi önce gelen kısma geçer (1, 2: bölünmemiş 100 kalır, taksit 300 durur). XA / XS: serbest 200 sonradan doğan ama vadesi önce gelen işe (KB) geçer. YA / YB (6): üç iş; 350 = 300 + 50; ortadaki iş iade (YB'de karttan 300 da alınmış); birinci iş silinir (k2), geri yüklenir (k3 = k1). ZA / ZB / ZC (7): avans 400 iş 1'de; iş 1 iade / iş 2 iade / iş 1 silinir. Beklenenler ELLE; tablolar §67. DERS 59: XA / XS'te parayı ödendiği güne götüren yol KA 400 / KB 500 verir.",
+ "dayanak": "KARARLAR §67 Y55-7 … Y55-10; S-258-62 = A (ikinci satır), S-258-14 = A, S-258-37 = A",
+ "adimlar": [
+  {
+   "id": "c-RI1",
+   "islem": "cari_ac",
+   "ad": "RI1",
+   "isim": "Kb55 RI1",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-RS1",
+   "islem": "cari_ac",
+   "ad": "RS1",
+   "isim": "Kb55 RS1",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-RI2",
+   "islem": "cari_ac",
+   "ad": "RI2",
+   "isim": "Kb55 RI2",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-RS2",
+   "islem": "cari_ac",
+   "ad": "RS2",
+   "isim": "Kb55 RS2",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-RI3",
+   "islem": "cari_ac",
+   "ad": "RI3",
+   "isim": "Kb55 RI3",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-RS3",
+   "islem": "cari_ac",
+   "ad": "RS3",
+   "isim": "Kb55 RS3",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-RI4",
+   "islem": "cari_ac",
+   "ad": "RI4",
+   "isim": "Kb55 RI4",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-RS4",
+   "islem": "cari_ac",
+   "ad": "RS4",
+   "isim": "Kb55 RS4",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-RI5",
+   "islem": "cari_ac",
+   "ad": "RI5",
+   "isim": "Kb55 RI5",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-RS5",
+   "islem": "cari_ac",
+   "ad": "RS5",
+   "isim": "Kb55 RS5",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-RI6",
+   "islem": "cari_ac",
+   "ad": "RI6",
+   "isim": "Kb55 RI6",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-RS6",
+   "islem": "cari_ac",
+   "ad": "RS6",
+   "isim": "Kb55 RS6",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-RI7",
+   "islem": "cari_ac",
+   "ad": "RI7",
+   "isim": "Kb55 RI7",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-RS7",
+   "islem": "cari_ac",
+   "ad": "RS7",
+   "isim": "Kb55 RS7",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-RI8",
+   "islem": "cari_ac",
+   "ad": "RI8",
+   "isim": "Kb55 RI8",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-RS8",
+   "islem": "cari_ac",
+   "ad": "RS8",
+   "isim": "Kb55 RS8",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-XA",
+   "islem": "cari_ac",
+   "ad": "XA",
+   "isim": "Kb55 XA",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-XS",
+   "islem": "cari_ac",
+   "ad": "XS",
+   "isim": "Kb55 XS",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-YA",
+   "islem": "cari_ac",
+   "ad": "YA",
+   "isim": "Kb55 YA",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-YB",
+   "islem": "cari_ac",
+   "ad": "YB",
+   "isim": "Kb55 YB",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-ZA",
+   "islem": "cari_ac",
+   "ad": "ZA",
+   "isim": "Kb55 ZA",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-ZB",
+   "islem": "cari_ac",
+   "ad": "ZB",
+   "isim": "Kb55 ZB",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-ZC",
+   "islem": "cari_ac",
+   "ad": "ZC",
+   "isim": "Kb55 ZC",
+   "tarih": "2026-01-02"
+  },
+  {
+   "islem": "fatura",
+   "ad": "ERI1",
+   "tutar": "300",
+   "cari": "RI1",
+   "tarih": "2026-02-01",
+   "adet": 3,
+   "id": "ri11"
+  },
+  {
+   "islem": "borc",
+   "cari": "RS1",
+   "tutar": "300",
+   "tarih": "2026-02-01",
+   "id": "rs11"
+  },
+  {
+   "islem": "fatura",
+   "ad": "ERI2",
+   "tutar": "300",
+   "cari": "RI2",
+   "tarih": "2026-02-01",
+   "adet": 3,
+   "id": "ri21"
+  },
+  {
+   "islem": "borc",
+   "cari": "RS2",
+   "tutar": "300",
+   "tarih": "2026-02-01",
+   "id": "rs21"
+  },
+  {
+   "islem": "fatura",
+   "ad": "ERI3",
+   "tutar": "300",
+   "cari": "RI3",
+   "tarih": "2026-02-01",
+   "adet": 3,
+   "id": "ri31"
+  },
+  {
+   "islem": "borc",
+   "cari": "RS3",
+   "tutar": "300",
+   "tarih": "2026-02-01",
+   "id": "rs31"
+  },
+  {
+   "islem": "fatura",
+   "ad": "ERI4",
+   "tutar": "300",
+   "cari": "RI4",
+   "tarih": "2026-02-01",
+   "adet": 3,
+   "id": "ri41"
+  },
+  {
+   "islem": "borc",
+   "cari": "RS4",
+   "tutar": "300",
+   "tarih": "2026-02-01",
+   "id": "rs41"
+  },
+  {
+   "islem": "fatura",
+   "ad": "ERI5",
+   "tutar": "300",
+   "cari": "RI5",
+   "tarih": "2026-02-01",
+   "adet": 3,
+   "id": "ri51"
+  },
+  {
+   "islem": "borc",
+   "cari": "RS5",
+   "tutar": "300",
+   "tarih": "2026-02-01",
+   "id": "rs51"
+  },
+  {
+   "islem": "fatura",
+   "ad": "ERI6",
+   "tutar": "300",
+   "cari": "RI6",
+   "tarih": "2026-02-01",
+   "adet": 3,
+   "id": "ri61"
+  },
+  {
+   "islem": "borc",
+   "cari": "RS6",
+   "tutar": "300",
+   "tarih": "2026-02-01",
+   "id": "rs61"
+  },
+  {
+   "islem": "fatura",
+   "ad": "ERI7",
+   "tutar": "300",
+   "cari": "RI7",
+   "tarih": "2026-02-01",
+   "adet": 3,
+   "id": "ri71"
+  },
+  {
+   "islem": "borc",
+   "cari": "RS7",
+   "tutar": "300",
+   "tarih": "2026-02-01",
+   "id": "rs71"
+  },
+  {
+   "islem": "fatura",
+   "ad": "ERI8",
+   "tutar": "300",
+   "cari": "RI8",
+   "tarih": "2026-02-01",
+   "adet": 3,
+   "id": "ri81"
+  },
+  {
+   "islem": "borc",
+   "cari": "RS8",
+   "tutar": "300",
+   "tarih": "2026-02-01",
+   "id": "rs81"
+  },
+  {
+   "islem": "fatura",
+   "ad": "EXA",
+   "tutar": "300",
+   "cari": "XA",
+   "tarih": "2026-02-01",
+   "adet": 3,
+   "id": "xa1"
+  },
+  {
+   "islem": "borc",
+   "cari": "XS",
+   "tutar": "300",
+   "tarih": "2026-02-01",
+   "id": "xs1"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "ZA",
+   "tutar": "400",
+   "tarih": "2026-02-10",
+   "id": "za1"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "ZB",
+   "tutar": "400",
+   "tarih": "2026-02-10",
+   "id": "zb1"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "ZC",
+   "tutar": "400",
+   "tarih": "2026-02-10",
+   "id": "zc1"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "RI1",
+   "tutar": "200",
+   "tarih": "2026-02-20",
+   "id": "ri12"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "RS1",
+   "tutar": "200",
+   "tarih": "2026-02-20",
+   "id": "rs12"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "RI3",
+   "tutar": "200",
+   "tarih": "2026-02-20",
+   "id": "ri32"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "RS3",
+   "tutar": "200",
+   "tarih": "2026-02-20",
+   "id": "rs32"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "RI5",
+   "tutar": "200",
+   "tarih": "2026-02-20",
+   "id": "ri52"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "RS5",
+   "tutar": "200",
+   "tarih": "2026-02-20",
+   "id": "rs52"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "RI7",
+   "tutar": "200",
+   "tarih": "2026-02-20",
+   "id": "ri72"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "RS7",
+   "tutar": "200",
+   "tarih": "2026-02-20",
+   "id": "rs72"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "XA",
+   "tutar": "200",
+   "tarih": "2026-02-20",
+   "id": "xa2"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "XS",
+   "tutar": "200",
+   "tarih": "2026-02-20",
+   "id": "xs2"
+  },
+  {
+   "islem": "borc",
+   "cari": "RI1",
+   "tutar": "600",
+   "tarih": "2026-03-01",
+   "vade": "2026-06-01",
+   "id": "ri13"
+  },
+  {
+   "islem": "borc",
+   "cari": "RS1",
+   "tutar": "600",
+   "tarih": "2026-03-01",
+   "vade": "2026-06-01",
+   "id": "rs13"
+  },
+  {
+   "islem": "borc",
+   "cari": "RI2",
+   "tutar": "600",
+   "tarih": "2026-03-01",
+   "vade": "2026-06-01",
+   "id": "ri22"
+  },
+  {
+   "islem": "borc",
+   "cari": "RS2",
+   "tutar": "600",
+   "tarih": "2026-03-01",
+   "vade": "2026-06-01",
+   "id": "rs22"
+  },
+  {
+   "islem": "borc",
+   "cari": "RI3",
+   "tutar": "600",
+   "tarih": "2026-03-01",
+   "vade": "2027-06-01",
+   "id": "ri33"
+  },
+  {
+   "islem": "borc",
+   "cari": "RS3",
+   "tutar": "600",
+   "tarih": "2026-03-01",
+   "vade": "2027-06-01",
+   "id": "rs33"
+  },
+  {
+   "islem": "borc",
+   "cari": "RI4",
+   "tutar": "600",
+   "tarih": "2026-03-01",
+   "vade": "2027-06-01",
+   "id": "ri42"
+  },
+  {
+   "islem": "borc",
+   "cari": "RS4",
+   "tutar": "600",
+   "tarih": "2026-03-01",
+   "vade": "2027-06-01",
+   "id": "rs42"
+  },
+  {
+   "islem": "borc",
+   "cari": "RI5",
+   "tutar": "600",
+   "tarih": "2026-03-01",
+   "vade": "2026-06-01",
+   "id": "ri53"
+  },
+  {
+   "islem": "borc",
+   "cari": "RS5",
+   "tutar": "600",
+   "tarih": "2026-03-01",
+   "vade": "2026-06-01",
+   "id": "rs53"
+  },
+  {
+   "islem": "borc",
+   "cari": "RI6",
+   "tutar": "600",
+   "tarih": "2026-03-01",
+   "vade": "2026-06-01",
+   "id": "ri62"
+  },
+  {
+   "islem": "borc",
+   "cari": "RS6",
+   "tutar": "600",
+   "tarih": "2026-03-01",
+   "vade": "2026-06-01",
+   "id": "rs62"
+  },
+  {
+   "islem": "borc",
+   "cari": "RI7",
+   "tutar": "600",
+   "tarih": "2026-03-01",
+   "vade": "2027-06-01",
+   "id": "ri73"
+  },
+  {
+   "islem": "borc",
+   "cari": "RS7",
+   "tutar": "600",
+   "tarih": "2026-03-01",
+   "vade": "2027-06-01",
+   "id": "rs73"
+  },
+  {
+   "islem": "borc",
+   "cari": "RI8",
+   "tutar": "600",
+   "tarih": "2026-03-01",
+   "vade": "2027-06-01",
+   "id": "ri82"
+  },
+  {
+   "islem": "borc",
+   "cari": "RS8",
+   "tutar": "600",
+   "tarih": "2026-03-01",
+   "vade": "2027-06-01",
+   "id": "rs82"
+  },
+  {
+   "islem": "borc",
+   "cari": "XA",
+   "tutar": "600",
+   "tarih": "2026-03-01",
+   "id": "xa3"
+  },
+  {
+   "islem": "borc",
+   "cari": "XS",
+   "tutar": "600",
+   "tarih": "2026-03-01",
+   "id": "xs3"
+  },
+  {
+   "islem": "borc",
+   "cari": "YA",
+   "tutar": "600",
+   "tarih": "2026-03-01",
+   "vade": "2026-05-10",
+   "id": "ya1"
+  },
+  {
+   "islem": "borc",
+   "cari": "YB",
+   "tutar": "600",
+   "tarih": "2026-03-01",
+   "vade": "2026-05-10",
+   "id": "yb1"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F1ZA",
+   "tutar": "600",
+   "cari": "ZA",
+   "tarih": "2026-03-01",
+   "adet": 6,
+   "id": "za2"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F1ZB",
+   "tutar": "600",
+   "cari": "ZB",
+   "tarih": "2026-03-01",
+   "adet": 6,
+   "id": "zb2"
+  },
+  {
+   "islem": "borc",
+   "cari": "ZC",
+   "tutar": "600",
+   "tarih": "2026-03-01",
+   "id": "zc2"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KRI1",
+   "cari": "RI1",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "300"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "taksitli": "300",
+   "id": "ri14"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KRS1",
+   "cari": "RS1",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "300"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "taksitli": "300",
+   "id": "rs14"
+  },
+  {
+   "islem": "hareket_sil",
+   "hareket": "rs11",
+   "id": "rs15"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KRI2",
+   "cari": "RI2",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "300"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "taksitli": "300",
+   "id": "ri23"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KRS2",
+   "cari": "RS2",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "300"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "taksitli": "300",
+   "id": "rs23"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KRI3",
+   "cari": "RI3",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "300"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "taksitli": "300",
+   "id": "ri34"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KRS3",
+   "cari": "RS3",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "300"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "taksitli": "300",
+   "id": "rs34"
+  },
+  {
+   "islem": "hareket_sil",
+   "hareket": "rs31",
+   "id": "rs35"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KRI4",
+   "cari": "RI4",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "300"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "taksitli": "300",
+   "id": "ri43"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KRS4",
+   "cari": "RS4",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "300"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "taksitli": "300",
+   "id": "rs43"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KRI5",
+   "cari": "RI5",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "600"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "id": "ri54"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KRS5",
+   "cari": "RS5",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "600"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "id": "rs54"
+  },
+  {
+   "islem": "hareket_sil",
+   "hareket": "rs51",
+   "id": "rs55"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KRI6",
+   "cari": "RI6",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "600"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "id": "ri63"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KRS6",
+   "cari": "RS6",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "600"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "id": "rs63"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KRI7",
+   "cari": "RI7",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "600"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "id": "ri74"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KRS7",
+   "cari": "RS7",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "600"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "id": "rs74"
+  },
+  {
+   "islem": "hareket_sil",
+   "hareket": "rs71",
+   "id": "rs75"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KRI8",
+   "cari": "RI8",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "600"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "id": "ri83"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KRS8",
+   "cari": "RS8",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "600"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "id": "rs83"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KAXA",
+   "cari": "XA",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "300"
+    ],
+    [
+     "2027-03-01",
+     "300"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "id": "xa4"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KAXS",
+   "cari": "XS",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "300"
+    ],
+    [
+     "2027-03-01",
+     "300"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "id": "xs4"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K1YA",
+   "cari": "YA",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-08-05",
+     "150"
+    ],
+    [
+     "2026-10-05",
+     "150"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "taksitli": "300",
+   "id": "ya2"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K1YB",
+   "cari": "YB",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-08-05",
+     "150"
+    ],
+    [
+     "2026-10-05",
+     "150"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "taksitli": "300",
+   "id": "yb2"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K1ZA",
+   "cari": "ZA",
+   "tutar": "200",
+   "taksitler": [
+    [
+     "2026-08-05",
+     "100"
+    ],
+    [
+     "2026-10-05",
+     "100"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "id": "za3"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K1ZB",
+   "cari": "ZB",
+   "tutar": "200",
+   "taksitler": [
+    [
+     "2026-08-05",
+     "100"
+    ],
+    [
+     "2026-10-05",
+     "100"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "id": "zb3"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K1ZC",
+   "cari": "ZC",
+   "tutar": "200",
+   "taksitler": [
+    [
+     "2026-08-05",
+     "100"
+    ],
+    [
+     "2026-10-05",
+     "100"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-02",
+   "id": "zc3"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2YA",
+   "tutar": "500",
+   "cari": "YA",
+   "tarih": "2026-03-03",
+   "adet": 5,
+   "id": "ya3"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2YB",
+   "tutar": "500",
+   "cari": "YB",
+   "tarih": "2026-03-03",
+   "adet": 5,
+   "id": "yb3"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2ZA",
+   "tutar": "500",
+   "cari": "ZA",
+   "tarih": "2026-03-03",
+   "adet": 5,
+   "id": "za4"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2ZB",
+   "tutar": "500",
+   "cari": "ZB",
+   "tarih": "2026-03-03",
+   "adet": 5,
+   "id": "zb4"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2ZC",
+   "tutar": "500",
+   "cari": "ZC",
+   "tarih": "2026-03-03",
+   "adet": 5,
+   "id": "zc4"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K2YA",
+   "cari": "YA",
+   "tutar": "500",
+   "taksitler": [
+    [
+     "2026-06-05",
+     "300"
+    ],
+    [
+     "2026-12-05",
+     "200"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-04",
+   "id": "ya4"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K2YB",
+   "cari": "YB",
+   "tutar": "500",
+   "taksitler": [
+    [
+     "2026-06-05",
+     "300"
+    ],
+    [
+     "2026-12-05",
+     "200"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-04",
+   "id": "yb4"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K2ZA",
+   "cari": "ZA",
+   "tutar": "500",
+   "taksitler": [
+    [
+     "2026-06-05",
+     "300"
+    ],
+    [
+     "2026-12-05",
+     "200"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-04",
+   "id": "za5"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K2ZB",
+   "cari": "ZB",
+   "tutar": "500",
+   "taksitler": [
+    [
+     "2026-06-05",
+     "300"
+    ],
+    [
+     "2026-12-05",
+     "200"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-04",
+   "id": "zb5"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K2ZC",
+   "cari": "ZC",
+   "tutar": "500",
+   "taksitler": [
+    [
+     "2026-06-05",
+     "300"
+    ],
+    [
+     "2026-12-05",
+     "200"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-04",
+   "id": "zc5"
+  },
+  {
+   "islem": "hareket_sil",
+   "hareket": "zc2",
+   "id": "zc6"
+  },
+  {
+   "islem": "borc",
+   "cari": "YA",
+   "tutar": "400",
+   "tarih": "2026-03-05",
+   "id": "ya5"
+  },
+  {
+   "islem": "borc",
+   "cari": "YB",
+   "tutar": "400",
+   "tarih": "2026-03-05",
+   "id": "yb5"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K3YA",
+   "cari": "YA",
+   "tutar": "400",
+   "taksitler": [
+    [
+     "2026-07-01",
+     "200"
+    ],
+    [
+     "2027-01-10",
+     "200"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-06",
+   "id": "ya6"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K3YB",
+   "cari": "YB",
+   "tutar": "400",
+   "taksitler": [
+    [
+     "2026-07-01",
+     "200"
+    ],
+    [
+     "2027-01-10",
+     "200"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-06",
+   "id": "yb6"
+  },
+  {
+   "islem": "borc",
+   "cari": "XA",
+   "tutar": "500",
+   "tarih": "2026-03-10",
+   "id": "xa5"
+  },
+  {
+   "islem": "borc",
+   "cari": "XS",
+   "tutar": "500",
+   "tarih": "2026-03-10",
+   "id": "xs5"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "YA",
+   "tutar": "350",
+   "tarih": "2026-03-10",
+   "id": "ya7"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "YB",
+   "tutar": "350",
+   "tarih": "2026-03-10",
+   "id": "yb7"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KBXA",
+   "cari": "XA",
+   "tutar": "500",
+   "taksitler": [
+    [
+     "2026-06-10",
+     "250"
+    ],
+    [
+     "2026-09-10",
+     "250"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-11",
+   "id": "xa6"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KBXS",
+   "cari": "XS",
+   "tutar": "500",
+   "taksitler": [
+    [
+     "2026-06-10",
+     "250"
+    ],
+    [
+     "2026-09-10",
+     "250"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-03-11",
+   "id": "xs6"
+  },
+  {
+   "islem": "hareket_sil",
+   "hareket": "xs1",
+   "id": "xs7"
+  },
+  {
+   "islem": "kart_tahsilat",
+   "kayit": "K2YB",
+   "tutar": "300",
+   "tarih": "2026-03-12",
+   "id": "yb8"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "RI2",
+   "tutar": "200",
+   "tarih": "2026-03-20",
+   "id": "ri24"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "RS2",
+   "tutar": "200",
+   "tarih": "2026-03-20",
+   "id": "rs24"
+  },
+  {
+   "islem": "hareket_sil",
+   "hareket": "rs21",
+   "id": "rs25"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "RI4",
+   "tutar": "200",
+   "tarih": "2026-03-20",
+   "id": "ri44"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "RS4",
+   "tutar": "200",
+   "tarih": "2026-03-20",
+   "id": "rs44"
+  },
+  {
+   "islem": "hareket_sil",
+   "hareket": "rs41",
+   "id": "rs45"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "RI6",
+   "tutar": "200",
+   "tarih": "2026-03-20",
+   "id": "ri64"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "RS6",
+   "tutar": "200",
+   "tarih": "2026-03-20",
+   "id": "rs64"
+  },
+  {
+   "islem": "hareket_sil",
+   "hareket": "rs61",
+   "id": "rs65"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "RI8",
+   "tutar": "200",
+   "tarih": "2026-03-20",
+   "id": "ri84"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "RS8",
+   "tutar": "200",
+   "tarih": "2026-03-20",
+   "id": "rs84"
+  },
+  {
+   "islem": "hareket_sil",
+   "hareket": "rs81",
+   "id": "rs85"
+  },
+  {
+   "islem": "iade",
+   "ad": "IYA",
+   "fatura": "F2YA",
+   "adet": 4,
+   "tarih": "2026-03-20",
+   "id": "ya8"
+  },
+  {
+   "islem": "iade",
+   "ad": "IYB",
+   "fatura": "F2YB",
+   "adet": 5,
+   "tarih": "2026-03-20",
+   "id": "yb9"
+  },
+  {
+   "islem": "iade",
+   "ad": "IZA",
+   "fatura": "F1ZA",
+   "adet": 6,
+   "tarih": "2026-03-20",
+   "id": "za6"
+  },
+  {
+   "islem": "iade",
+   "ad": "IZB",
+   "fatura": "F2ZB",
+   "adet": 5,
+   "tarih": "2026-03-20",
+   "id": "zb6"
+  },
+  {
+   "islem": "iade",
+   "ad": "IRI1",
+   "fatura": "ERI1",
+   "adet": 3,
+   "tarih": "2026-04-01",
+   "id": "ri15"
+  },
+  {
+   "islem": "iade",
+   "ad": "IRI2",
+   "fatura": "ERI2",
+   "adet": 3,
+   "tarih": "2026-04-01",
+   "id": "ri25"
+  },
+  {
+   "islem": "iade",
+   "ad": "IRI3",
+   "fatura": "ERI3",
+   "adet": 3,
+   "tarih": "2026-04-01",
+   "id": "ri35"
+  },
+  {
+   "islem": "iade",
+   "ad": "IRI4",
+   "fatura": "ERI4",
+   "adet": 3,
+   "tarih": "2026-04-01",
+   "id": "ri45"
+  },
+  {
+   "islem": "iade",
+   "ad": "IRI5",
+   "fatura": "ERI5",
+   "adet": 3,
+   "tarih": "2026-04-01",
+   "id": "ri55"
+  },
+  {
+   "islem": "iade",
+   "ad": "IRI6",
+   "fatura": "ERI6",
+   "adet": 3,
+   "tarih": "2026-04-01",
+   "id": "ri65"
+  },
+  {
+   "islem": "iade",
+   "ad": "IRI7",
+   "fatura": "ERI7",
+   "adet": 3,
+   "tarih": "2026-04-01",
+   "id": "ri75"
+  },
+  {
+   "islem": "iade",
+   "ad": "IRI8",
+   "fatura": "ERI8",
+   "adet": 3,
+   "tarih": "2026-04-01",
+   "id": "ri85"
+  },
+  {
+   "islem": "iade",
+   "ad": "IXA",
+   "fatura": "EXA",
+   "adet": 3,
+   "tarih": "2026-04-01",
+   "id": "xa7"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "islem": "hareket_sil",
+   "hareket": "ya1",
+   "id": "ya9"
+  },
+  {
+   "islem": "hareket_sil",
+   "hareket": "yb1",
+   "id": "yb10"
+  },
+  {
+   "id": "k2",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "islem": "hareket_geri_yukle",
+   "hareket": "ya1",
+   "id": "ya10"
+  },
+  {
+   "islem": "hareket_geri_yukle",
+   "hareket": "yb1",
+   "id": "yb11"
+  },
+  {
+   "id": "k3",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "k1:cari:RI1:bakiye": 40000,
+  "k1:cari:RI1:gecikmis": 10000,
+  "k1:kart:KRI1:toplam": 60000,
+  "k1:kart:KRI1:odenen": 20000,
+  "k1:kart:KRI1:kalan": 40000,
+  "k1:kart:KRI1:taksit1:odenen": 0,
+  "k1:kart:KRI1:bolunmemis:odenen": 20000,
+  "k1:cari:RI1:kartKalanToplam": 40000,
+  "k1:cari:RS1:bakiye": 40000,
+  "k1:cari:RS1:gecikmis": 10000,
+  "k1:kart:KRS1:toplam": 60000,
+  "k1:kart:KRS1:odenen": 20000,
+  "k1:kart:KRS1:kalan": 40000,
+  "k1:kart:KRS1:taksit1:odenen": 0,
+  "k1:kart:KRS1:bolunmemis:odenen": 20000,
+  "k1:cari:RS1:kartKalanToplam": 40000,
+  "k1:cari:RI2:bakiye": 40000,
+  "k1:cari:RI2:gecikmis": 10000,
+  "k1:kart:KRI2:toplam": 60000,
+  "k1:kart:KRI2:odenen": 20000,
+  "k1:kart:KRI2:kalan": 40000,
+  "k1:kart:KRI2:taksit1:odenen": 0,
+  "k1:kart:KRI2:bolunmemis:odenen": 20000,
+  "k1:cari:RI2:kartKalanToplam": 40000,
+  "k1:cari:RS2:bakiye": 40000,
+  "k1:cari:RS2:gecikmis": 10000,
+  "k1:kart:KRS2:toplam": 60000,
+  "k1:kart:KRS2:odenen": 20000,
+  "k1:kart:KRS2:kalan": 40000,
+  "k1:kart:KRS2:taksit1:odenen": 0,
+  "k1:kart:KRS2:bolunmemis:odenen": 20000,
+  "k1:cari:RS2:kartKalanToplam": 40000,
+  "k1:cari:RI3:bakiye": 40000,
+  "k1:cari:RI3:gecikmis": 0,
+  "k1:kart:KRI3:toplam": 60000,
+  "k1:kart:KRI3:odenen": 20000,
+  "k1:kart:KRI3:kalan": 40000,
+  "k1:kart:KRI3:taksit1:odenen": 20000,
+  "k1:kart:KRI3:bolunmemis:odenen": 0,
+  "k1:cari:RI3:kartKalanToplam": 40000,
+  "k1:cari:RS3:bakiye": 40000,
+  "k1:cari:RS3:gecikmis": 0,
+  "k1:kart:KRS3:toplam": 60000,
+  "k1:kart:KRS3:odenen": 20000,
+  "k1:kart:KRS3:kalan": 40000,
+  "k1:kart:KRS3:taksit1:odenen": 20000,
+  "k1:kart:KRS3:bolunmemis:odenen": 0,
+  "k1:cari:RS3:kartKalanToplam": 40000,
+  "k1:cari:RI4:bakiye": 40000,
+  "k1:cari:RI4:gecikmis": 0,
+  "k1:kart:KRI4:toplam": 60000,
+  "k1:kart:KRI4:odenen": 20000,
+  "k1:kart:KRI4:kalan": 40000,
+  "k1:kart:KRI4:taksit1:odenen": 20000,
+  "k1:kart:KRI4:bolunmemis:odenen": 0,
+  "k1:cari:RI4:kartKalanToplam": 40000,
+  "k1:cari:RS4:bakiye": 40000,
+  "k1:cari:RS4:gecikmis": 0,
+  "k1:kart:KRS4:toplam": 60000,
+  "k1:kart:KRS4:odenen": 20000,
+  "k1:kart:KRS4:kalan": 40000,
+  "k1:kart:KRS4:taksit1:odenen": 20000,
+  "k1:kart:KRS4:bolunmemis:odenen": 0,
+  "k1:cari:RS4:kartKalanToplam": 40000,
+  "k1:cari:RI5:bakiye": 40000,
+  "k1:cari:RI5:gecikmis": 0,
+  "k1:kart:KRI5:toplam": 60000,
+  "k1:kart:KRI5:odenen": 20000,
+  "k1:kart:KRI5:kalan": 40000,
+  "k1:kart:KRI5:taksit1:odenen": 20000,
+  "k1:cari:RS5:bakiye": 40000,
+  "k1:cari:RS5:gecikmis": 0,
+  "k1:kart:KRS5:toplam": 60000,
+  "k1:kart:KRS5:odenen": 20000,
+  "k1:kart:KRS5:kalan": 40000,
+  "k1:kart:KRS5:taksit1:odenen": 20000,
+  "k1:cari:RI6:bakiye": 40000,
+  "k1:cari:RI6:gecikmis": 0,
+  "k1:kart:KRI6:toplam": 60000,
+  "k1:kart:KRI6:odenen": 20000,
+  "k1:kart:KRI6:kalan": 40000,
+  "k1:kart:KRI6:taksit1:odenen": 20000,
+  "k1:cari:RS6:bakiye": 40000,
+  "k1:cari:RS6:gecikmis": 0,
+  "k1:kart:KRS6:toplam": 60000,
+  "k1:kart:KRS6:odenen": 20000,
+  "k1:kart:KRS6:kalan": 40000,
+  "k1:kart:KRS6:taksit1:odenen": 20000,
+  "k1:cari:RI7:bakiye": 40000,
+  "k1:cari:RI7:gecikmis": 0,
+  "k1:kart:KRI7:toplam": 60000,
+  "k1:kart:KRI7:odenen": 20000,
+  "k1:kart:KRI7:kalan": 40000,
+  "k1:kart:KRI7:taksit1:odenen": 20000,
+  "k1:cari:RS7:bakiye": 40000,
+  "k1:cari:RS7:gecikmis": 0,
+  "k1:kart:KRS7:toplam": 60000,
+  "k1:kart:KRS7:odenen": 20000,
+  "k1:kart:KRS7:kalan": 40000,
+  "k1:kart:KRS7:taksit1:odenen": 20000,
+  "k1:cari:RI8:bakiye": 40000,
+  "k1:cari:RI8:gecikmis": 0,
+  "k1:kart:KRI8:toplam": 60000,
+  "k1:kart:KRI8:odenen": 20000,
+  "k1:kart:KRI8:kalan": 40000,
+  "k1:kart:KRI8:taksit1:odenen": 20000,
+  "k1:cari:RS8:bakiye": 40000,
+  "k1:cari:RS8:gecikmis": 0,
+  "k1:kart:KRS8:toplam": 60000,
+  "k1:kart:KRS8:odenen": 20000,
+  "k1:kart:KRS8:kalan": 40000,
+  "k1:kart:KRS8:taksit1:odenen": 20000,
+  "k1:cari:XA:bakiye": 90000,
+  "k1:cari:XA:gecikmis": 5000,
+  "k1:kart:KAXA:toplam": 60000,
+  "k1:kart:KAXA:odenen": 0,
+  "k1:kart:KAXA:kalan": 60000,
+  "k1:kart:KAXA:taksit1:odenen": 0,
+  "k1:kart:KAXA:taksit2:odenen": 0,
+  "k1:kart:KBXA:toplam": 50000,
+  "k1:kart:KBXA:odenen": 20000,
+  "k1:kart:KBXA:kalan": 30000,
+  "k1:kart:KBXA:taksit1:odenen": 20000,
+  "k1:kart:KBXA:taksit2:odenen": 0,
+  "k1:cari:XS:bakiye": 90000,
+  "k1:cari:XS:gecikmis": 5000,
+  "k1:kart:KAXS:toplam": 60000,
+  "k1:kart:KAXS:odenen": 0,
+  "k1:kart:KAXS:kalan": 60000,
+  "k1:kart:KAXS:taksit1:odenen": 0,
+  "k1:kart:KAXS:taksit2:odenen": 0,
+  "k1:kart:KBXS:toplam": 50000,
+  "k1:kart:KBXS:odenen": 20000,
+  "k1:kart:KBXS:kalan": 30000,
+  "k1:kart:KBXS:taksit1:odenen": 20000,
+  "k1:kart:KBXS:taksit2:odenen": 0,
+  "k1:cari:ZA:bakiye": 10000,
+  "k1:cari:ZA:gecikmis": 0,
+  "k1:kart:K1ZA:kalan": 0,
+  "k1:kart:K2ZA:toplam": 50000,
+  "k1:kart:K2ZA:odenen": 40000,
+  "k1:kart:K2ZA:kalan": 10000,
+  "k1:cari:ZB:bakiye": 20000,
+  "k1:cari:ZB:gecikmis": 0,
+  "k1:kart:K1ZB:toplam": 20000,
+  "k1:kart:K1ZB:odenen": 0,
+  "k1:kart:K1ZB:kalan": 20000,
+  "k1:kart:K1ZB:taksit1:odenen": 0,
+  "k1:kart:K1ZB:taksit2:odenen": 0,
+  "k1:kart:K2ZB:toplam": 0,
+  "k1:kart:K2ZB:odenen": 0,
+  "k1:kart:K2ZB:kalan": 0,
+  "k1:cari:ZC:bakiye": 10000,
+  "k1:cari:ZC:gecikmis": 0,
+  "k1:kart:K1ZC:kalan": 0,
+  "k1:kart:K2ZC:toplam": 50000,
+  "k1:kart:K2ZC:odenen": 40000,
+  "k1:kart:K2ZC:kalan": 10000,
+  "k1:cari:YA:bakiye": 75000,
+  "k1:cari:YA:gecikmis": 20000,
+  "k1:kart:K1YA:toplam": 60000,
+  "k1:kart:K1YA:odenen": 30000,
+  "k1:kart:K1YA:kalan": 30000,
+  "k1:kart:K1YA:taksit1:odenen": 0,
+  "k1:kart:K1YA:taksit2:odenen": 0,
+  "k1:kart:K1YA:bolunmemis:odenen": 30000,
+  "k1:kart:K2YA:toplam": 10000,
+  "k1:kart:K2YA:odenen": 5000,
+  "k1:kart:K2YA:kalan": 5000,
+  "k1:kart:K2YA:taksit1:odenen": 5000,
+  "k1:kart:K2YA:taksit2:odenen": 0,
+  "k1:kart:K3YA:toplam": 40000,
+  "k1:kart:K3YA:odenen": 0,
+  "k1:kart:K3YA:kalan": 40000,
+  "k1:kart:K3YA:taksit1:odenen": 0,
+  "k1:kart:K3YA:taksit2:odenen": 0,
+  "k1:cari:YB:bakiye": 35000,
+  "k1:cari:YB:gecikmis": 0,
+  "k1:kart:K1YB:toplam": 60000,
+  "k1:kart:K1YB:odenen": 45000,
+  "k1:kart:K1YB:kalan": 15000,
+  "k1:kart:K1YB:taksit1:odenen": 15000,
+  "k1:kart:K1YB:taksit2:odenen": 0,
+  "k1:kart:K1YB:bolunmemis:odenen": 30000,
+  "k1:kart:K2YB:toplam": 0,
+  "k1:kart:K2YB:odenen": 0,
+  "k1:kart:K2YB:kalan": 0,
+  "k1:kart:K3YB:toplam": 40000,
+  "k1:kart:K3YB:odenen": 20000,
+  "k1:kart:K3YB:kalan": 20000,
+  "k1:kart:K3YB:taksit1:odenen": 20000,
+  "k1:kart:K3YB:taksit2:odenen": 0,
+  "k3:cari:YA:bakiye": 75000,
+  "k3:cari:YA:gecikmis": 20000,
+  "k3:kart:K1YA:toplam": 60000,
+  "k3:kart:K1YA:odenen": 30000,
+  "k3:kart:K1YA:kalan": 30000,
+  "k3:kart:K1YA:taksit1:odenen": 0,
+  "k3:kart:K1YA:taksit2:odenen": 0,
+  "k3:kart:K1YA:bolunmemis:odenen": 30000,
+  "k3:kart:K2YA:toplam": 10000,
+  "k3:kart:K2YA:odenen": 5000,
+  "k3:kart:K2YA:kalan": 5000,
+  "k3:kart:K2YA:taksit1:odenen": 5000,
+  "k3:kart:K2YA:taksit2:odenen": 0,
+  "k3:kart:K3YA:toplam": 40000,
+  "k3:kart:K3YA:odenen": 0,
+  "k3:kart:K3YA:kalan": 40000,
+  "k3:kart:K3YA:taksit1:odenen": 0,
+  "k3:kart:K3YA:taksit2:odenen": 0,
+  "k3:cari:YB:bakiye": 35000,
+  "k3:cari:YB:gecikmis": 0,
+  "k3:kart:K1YB:toplam": 60000,
+  "k3:kart:K1YB:odenen": 45000,
+  "k3:kart:K1YB:kalan": 15000,
+  "k3:kart:K1YB:taksit1:odenen": 15000,
+  "k3:kart:K1YB:taksit2:odenen": 0,
+  "k3:kart:K1YB:bolunmemis:odenen": 30000,
+  "k3:kart:K2YB:toplam": 0,
+  "k3:kart:K2YB:odenen": 0,
+  "k3:kart:K2YB:kalan": 0,
+  "k3:kart:K3YB:toplam": 40000,
+  "k3:kart:K3YB:odenen": 20000,
+  "k3:kart:K3YB:kalan": 20000,
+  "k3:kart:K3YB:taksit1:odenen": 20000,
+  "k3:kart:K3YB:taksit2:odenen": 0,
+  "k2:cari:YA:bakiye": 15000,
+  "k2:cari:YA:gecikmis": 0,
+  "k2:kart:K1YA:kalan": 0,
+  "k2:kart:K2YA:toplam": 10000,
+  "k2:kart:K2YA:odenen": 10000,
+  "k2:kart:K2YA:kalan": 0,
+  "k2:kart:K2YA:taksit1:odenen": 5000,
+  "k2:kart:K2YA:taksit2:odenen": 5000,
+  "k2:kart:K3YA:toplam": 40000,
+  "k2:kart:K3YA:odenen": 25000,
+  "k2:kart:K3YA:kalan": 15000,
+  "k2:kart:K3YA:taksit1:odenen": 20000,
+  "k2:kart:K3YA:taksit2:odenen": 5000,
+  "k2:cari:YB:bakiye": -25000,
+  "k2:cari:YB:gecikmis": 0,
+  "k2:kart:K1YB:kalan": 0,
+  "k2:kart:K2YB:toplam": 0,
+  "k2:kart:K2YB:odenen": 0,
+  "k2:kart:K2YB:kalan": 0,
+  "k2:kart:K3YB:toplam": 40000,
+  "k2:kart:K3YB:odenen": 40000,
+  "k2:kart:K3YB:kalan": 0,
+  "k2:kart:K3YB:taksit1:odenen": 20000,
+  "k2:kart:K3YB:taksit2:odenen": 20000
+ },
+ "elleYok": [],
+ "elleBelirsiz": []
+}

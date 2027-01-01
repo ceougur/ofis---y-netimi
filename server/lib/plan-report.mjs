@@ -65,7 +65,7 @@ const card = (page, doc, left, top, width, label, value, color = ink) => {
  * Kartın para dışı kapanan tutarları, kendi adıyla: iade / Değersiz Alacak (S151 = B, S158 = A), Alacak Yaz ve alış (S-254-KART-KALAN = B, S-255-9 = A). Tahsilat sayılmaz;
  * Toplam = Tahsil edilen + Kalan + bu tutarlar.
  */
-const closedOtherwise = totals => [["İade / Değersiz ile Kapanan", totals.returned], ["Alacak Yaz ile Kapanan", totals.nettedNote], ["Alış ile Kapanan", totals.nettedBuy]].filter(([, value]) => Number(value) > 0.005);
+const closedOtherwise = totals => [["İade / Değersiz ile Kapanan", totals.returned], ["İndirim", totals.discount], ["Alacak Yaz ile Kapanan", (totals.nettedNote || 0) - (totals.discount || 0)], ["Alış ile Kapanan", totals.nettedBuy]].filter(([, value]) => Number(value) > 0.005);
 export function planStatementPdf(plan, { officeName = "", officeLines = null, userName = "", now = new Date() } = {}) {
   const doc = new PdfDocument({ fonts: loadFonts(), title: `Taksit Ekstresi · ${plan.name}`, author: officeName, subject: "Taksit Ekstresi" });
   const M = 40;

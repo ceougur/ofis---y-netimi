@@ -17,7 +17,7 @@ import { methodLabel } from "../lib/pay-method.mjs";
 import { HttpError, limited, ok, parseJson, readJson, sendBuffer, text } from "../lib/http.mjs";
 import { roundMoney } from "../lib/money.mjs";
 import { shownColumns, shownRow } from "../lib/dataset.mjs";
-import { canUser } from "../lib/permissions.mjs";
+import { canUser, seesPlans } from "../lib/permissions.mjs";
 import { allocate, dayText, isoDay } from "../lib/plans.mjs";
 import { itemNumbers, itemText, planItemNumbers } from "../lib/plan-item-no.mjs";
 import { tl } from "../lib/report-pdf.mjs";
@@ -30,13 +30,15 @@ import { waysFor } from "../lib/bank/money-lines.mjs";
 import { coverBounds, isCovered } from "../lib/bank/opening-cover.mjs";
 import { TRANSFER_CHANNELS } from "../lib/bank/vouchers.mjs";
 import { TAX_LABELS, taxChoiceOf } from "../lib/bank/pos-math.mjs";
-import { CHART, stockOpeningValue } from "../lib/general-ledger.mjs";
+import { CHART, JOURNAL_CLASS, entryClass, localDayOf as localDay, stockOpeningValue } from "../lib/general-ledger.mjs";
+import { incomeLineOf } from "../lib/financial-statements.mjs";
 import { EXPENSES, INVOICE_KINDS } from "../lib/invoice-math.mjs";
 import { DETAIL_HEADERS, detailedStatement, projectColumns } from "../lib/statement-detail.mjs";
 import { reconcileReceivables } from "../lib/receivable-aging.mjs";
+import { trimmedCards } from "../lib/trimmed-cards.mjs";
 import { archiveYearsOf } from "../lib/devir/archive-invoices.mjs";
 import { devirOpenInvoiceItems, unlistedDoubtful, withOriginalPayables } from "../lib/devir/open-items.mjs";
-import { fromYear } from "../lib/text-case.mjs";
+import { fromYear, titleCase } from "../lib/text-case.mjs";
 import { DOUBTFUL_REASONS, DOUBTFUL_STATUS_LABELS } from "../lib/doubtful-gl.mjs";
 import { NO_GROUP, accountGroupIndex, groupChoice, groupTreeOf, matchesGroup } from "../lib/account-groups.mjs";
 import { COLLECTION_LABELS, COLLECTION_WAYS } from "../lib/account-collections.mjs";
@@ -235,6 +237,13 @@ function chequeMoveTotals({ headers, types, rows, directions }) {
   return out;
 }
 
+// 2.5.8 ET-10 (S-258-14 = A): Gider Raporu'nun faturasız öbür giderleri, defterin gider satırlarından (Gelir Tablosu ile aynı kaynak ve aynı hesap sınıfı). Fatura (iptali dahil) ve Gider
+// Ödemesi raporda türüyle yazılıdır, kapanış maddeleri gider değildir: üçü de atlanır.
+const EXPENSE_ITEMS = new Set(["E", "G", "H", "J"]);
+const EXPENSE_NAMES = Object.freeze({ "Cari (alacak yaz)": "Alacak Yaz", "Taksit kartı kapatıldı": "Kapatılan Taksit Kartı", "Vergi Ödemesi": "Vergi Gecikme Zammı", tax_payment: "Vergi Gecikme Zammı" });
+// Faturalısının gider türü olan işlemler o türün satırına eklenir: banka masrafı (masraf türü komisyonsa 653), POS komisyonu, faiz.
+const EXPENSE_CODES = Object.freeze({ fee: "bank", transfer: "bank", pos_settlement: "commission", "POS Komisyonu": "commission", "POS Komisyon İadesi": "commission", interest_out: "finance", loan_repay: "finance" });
+
 export function registerReportCenter(router, { store, auth, audit, dataset, tax = () => null, company = () => null, cash = () => null, accounts = () => null, plans = () => null, stock = () => null, cheques = () => null, invoices = () => null, overview = () => null, ledger = () => null, integrity = () => null, doubtful = () => null, money: moneyApi = null, bankAccounts = null, now: clock = systemClock, offload = null, sharedStore = null, companies = null, companyId = "", financialStatements = () => null }) {
   const today = () => isoDay(clock());
   // 2.4.7 (müşteri isteği 6a; kullanıcı 28.10.2026 "hatırlansın"): Ayrıntılı Cari Ekstre'de gizlenen kolonlar KİŞİ BAŞINA, sunucuda hatırlanır — aynı kullanıcı
@@ -301,9 +310,14 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       return {};
     }
   };
-  // Kayıt anahtarı → okunur ad (tablodaki satırın ilk iki anlamlı değeri; tahsilat/taksit kaydındaki ad önce).
+  // Kayıt anahtarı ve yazıldığı sayfa → okunur ad (tablodaki satırın ilk iki anlamlı değeri; tahsilat/taksit kaydındaki ad önce). Aynı Dosya No iki sayfada iki ayrı kişinin olabilir
+  // (S-258-88 = A; karttaki kural lib/case-page.mjs): ad, yazıldığı sayfadaki kişininkidir; sayfası bilinmeyen satırda adlar ayrıysa numara ve "kime ait olduğu belli değil".
   function caseTitles(keys) {
-    const out = new Map();
+    const pages = new Map();
+    const put = (row, name) => {
+      if (!pages.has(row.key)) pages.set(row.key, new Map());
+      if (!pages.get(row.key).has(row.datasetKey)) pages.get(row.key).set(row.datasetKey, name);
+    };
     const wanted = [...new Set(keys.filter(Boolean))];
     for (let index = 0; index < wanted.length; index += 400) {
       const chunk = wanted.slice(index, index + 400);
@@ -312,10 +326,10 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       // Kullanıcının yazdığı Kayıt Adı (2.5.4) önce gelir.
       const names = dataset?.recordNames ? dataset.recordNames(rows) : [];
       rows.forEach((row, at) => {
-        if (names[at] && !out.has(row.key)) out.set(row.key, names[at]);
+        if (names[at]) put(row, names[at]);
       });
       for (const row of rows) {
-        if (out.has(row.key)) continue;
+        if (pages.get(row.key)?.has(row.datasetKey)) continue;
         const { values } = row;
         const parts = [];
         for (const [column, value] of Object.entries(values)) {
@@ -325,11 +339,23 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           parts.push(textValue.length > 40 ? `${textValue.slice(0, 38)}…` : textValue);
           if (parts.length === 2) break;
         }
-        if (parts.length) out.set(row.key, parts.join(" · "));
+        if (parts.length) put(row, parts.join(" · "));
       }
     }
-    return key => out.get(key) || (String(key || "").startsWith("satir:") ? "" : String(key || ""));
+    return (key, page = "") => {
+      const number = String(key || "").startsWith("satir:") ? "" : String(key || "");
+      const own = pages.get(key);
+      if (!own) return number;
+      if (own.has(page)) return own.get(page);
+      const names = new Set(own.values());
+      return names.size === 1 && !page ? [...names][0] : [number, "kime ait olduğu belli değil"].filter(Boolean).join(" · ");
+    };
   }
+  // Finans Raporları kart adını taşır; yalnız Banka Raporları yetkisi olan kişi Taksit Kartlarını Görme yetkisi yoksa adı görmez.
+  const shapeFor = user => {
+    const lines = moneyLines();
+    return seesPlans(user) || canUser(user, "overview.view") ? lines.shape : line => ({ ...lines.shape(line), planName: "" });
+  };
   const cashLabel = entry => {
     if (entry.source === "payment") return [entry.caseTitle, entry.description].filter(Boolean).join(" · ") || "Tahsilat";
     if (entry.source === "plan") return [entry.planName, entry.description].filter(Boolean).join(" · ");
@@ -1020,7 +1046,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       permission: "bank.reports",
       standalone: true,
       worker: true,
-      build(query) {
+      build(query, user) {
+        const shape = shapeFor(user);
         const range = rangeOf(query, "thisYear");
         const move = query.bankMove || "";
         if (move && !Object.hasOwn(BANK_MOVES, move)) throw new HttpError(400, "Hareket süzgeci Dış Hareketler ya da Transfer olmalı.", { code: "bank-filter", field: "bankMove" });
@@ -1041,7 +1068,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           const key = keyOf(choice, line);
           // 2.5.0 Ç7a tur 2b: açılışta sayılmış satır listede kalır (tutar / bakiye hücreleri boş), anahtarın devrini ve yürüyen bakiyesini açmaz.
           if (line.counted) {
-            if (!move) body.push([dayText(line.date), line.event_no || "", keyLabel(choice, key), lineType(line), countedLabel(line, cashLabel(moneyLines().shape(line)) || ""), "", "", "", "", ""]);
+            if (!move) body.push([dayText(line.date), line.event_no || "", keyLabel(choice, key), lineType(line), countedLabel(line, cashLabel(shape(line)) || ""), "", "", "", "", ""]);
             continue;
           }
           if (!balance.has(key)) {
@@ -1064,7 +1091,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           if (line.kind === "in") totals.allIn += Number(line.cents);
           else totals.allOut += Number(line.cents);
           if (line.adjust ? Boolean(move) : move === "external" ? !(line.ext_in || line.ext_out) : move === "internal" ? !(line.tr_in || line.tr_out) : false) continue;
-          const entry = moneyLines().shape(line);
+          const entry = shape(line);
           let label = cashLabel(entry) || entry.description || "";
           if (line.adjust) label = `${label} (Açılış ve Devir Düzeltmesi: ${line.adjust > 0 ? "+" : "−"}${cents(Math.abs(line.adjust))})`;
           const cell = value => (value ? cents(value) : "");
@@ -1671,7 +1698,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       permission: "bank.reports",
       standalone: true,
       worker: true,
-      build(query) {
+      build(query, user) {
+        const shape = shapeFor(user);
         const range = rangeOf(query, "thisYear");
         const choice = anyAccountChoice(query.anyAccount);
         const names = partyNames();
@@ -1679,7 +1707,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const poses = posRows();
         const totals = { in: 0, out: 0, plans: new Set() };
         const rows = scopedLines(choice, range).filter(line => Number(line.src) === 6).map(line => {
-          const entry = moneyLines().shape(line);
+          const entry = shape(line);
           const amount = line.counted ? 0 : Number(line.cents) || 0;
           totals[line.kind === "in" ? "in" : "out"] += amount;
           totals.plans.add(entry.planId);
@@ -2323,10 +2351,11 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
               return { positions, startMinor, payableMinor, carryOutMinor, pending, mismatches, staleBefore, deferred, chain: view.mode === "chain" };
             })()
           : null;
+        // 2.5.8 a4 (S-258-16 = A): iptal satırının belge sayısı eksi — iptal edilen fatura TOPLAM'da belge sayılmaz (tutarları zaten eksi).
         const docRows = list.map(row =>
           row.kind === "bad-debt"
             ? [monthLabel(row.month), KIND[row.kind], "", String(row.count), "", money(roundMoney(row.minor / 100)), ""]
-            : [monthLabel(row.month), KIND[row.kind] || row.kind, `%${row.rate}`, String(row.count), money(roundMoney(row.net)), money(roundMoney(row.vat)), money(roundMoney(row.withheld))],
+            : [monthLabel(row.month), KIND[row.kind] || row.kind, `%${row.rate}`, String(row.kind.startsWith("x-") ? -row.count : row.count), money(roundMoney(row.net)), money(roundMoney(row.vat)), money(roundMoney(row.withheld))],
         );
         const lira = minor => money(roundMoney(minor / 100));
         const vatLine = (month, label, minor) => [month, label, "", "", "", lira(minor), ""];
@@ -2623,14 +2652,14 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       id: "gider-raporu",
       group: "Fatura",
       title: "Gider Raporu (Türüne Göre)",
-      description: "Hizmet ve gider alış faturalarının ve gider ödemelerinin gider türüne (kira, elektrik, internet, danışmanlık, demirbaş…) ve aya göre KDV hariç toplamı.",
+      description: "Gider faturalarının, gider ödemelerinin ve faturasız öbür giderlerin (Kasa çıkışı, banka masrafı, Alacak Yaz…) türüne ve aya göre KDV hariç toplamı.",
       params: ["range"],
       preset: "thisYear",
       build(query) {
         const range = rangeOf(query, "thisYear");
         // Adlar tek listeden (fatura türleri + Gider Ödemesi'nin Maaş ve Personel'i). Türü yazılmamış kalem 770.90'dadır: "Diğer Giderler" seçilmiş türüyle karışmaz (S-MMI-4 = A).
         const labels = new Map([...Object.entries(EXPENSES).map(([code, item]) => [code, item.label]), ...EXPENSE_CHOICES.map(item => [item.code, item.label])]);
-        const labelOf = row => labels.get(row.code) || (!row.code && row.account === "770.90" ? "Sınıflandırılmamış" : labels.get("other"));
+        const labelOf = row => row.name || labels.get(row.code) || (!row.code && row.account === "770.90" ? "Sınıflandırılmamış" : labels.get("other"));
         // v2.1.0 (R2): gruplama l.expense_code ile ("GROUP BY code" takma ad yerine invoice_lines.code kolonunu alıyor, bütün türler tek satırda
         // birleşiyordu); KDV'li banka masrafı ve komisyon faturasının türleri adıyla.
         const list = store.all(
@@ -2658,14 +2687,22 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           target.net = roundMoney(target.net + row.minor / 100);
           target.payments = (target.payments || 0) + row.payments;
         }
+        for (const row of otherExpenses(ledger().book({ from: range.from, to: range.to }), range)) {
+          const target = row.name ? null : byKey.get(keyOf(row));
+          if (target) target.net = roundMoney(target.net + row.net);
+          else list.push(row);
+        }
         list.sort((a, b) => (a.month === b.month ? b.net - a.net : a.month < b.month ? -1 : 1));
         const total = roundMoney(list.reduce((sum, row) => sum + row.net, 0));
+        // Toplamın Gelir Tablosu'nun giderlerinden ayrılabildiği iki durum: demirbaş satırı, iptal edilmiş gider faturası.
+        const apart = list.some(row => row.code === "asset") || Boolean(store.get("SELECT 1 AS found FROM invoices i JOIN invoice_lines l ON l.invoice_id = i.id AND l.goods = 0 WHERE i.status = 'cancelled' AND i.kind IN ('purchase', 'purchase_return') LIMIT 1"));
         return {
           subtitle: rangeText(range),
           headers: ["Ay", "Gider Türü", "Hesap", "Belge", "Gider Ödemesi", "Tutar (KDV Hariç)", "KDV", "Pay"],
           types: ["", "", "", "number", "number", "money", "money", ""],
           rows: list.map(row => [monthLabel(row.month), labelOf(row), row.account, String(row.count), String(row.payments || 0), money(roundMoney(row.net)), money(roundMoney(row.vat)), percent(row.net, total)]),
           summary: [["Toplam Gider", money(total)]],
+          notes: apart ? ["Demirbaş, Gelir Tablosu'nda gider değildir; iptal edilen faturayı Gelir Tablosu iptal gününde ters yazar."] : [],
         };
       },
     },
@@ -2780,12 +2817,41 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const status = ["active", "closed", "all"].includes(query.planStatus) ? query.planStatus : "active";
         const data = plans().list(admin, { status, sort: "no" });
         const stateText = { active: "Açık", done: "Bitti", overdue: "Gecikmiş", closed: "Kapatıldı" };
+        // 2.5.8 ET-44 (S-258-14 = A): tahsilat dışında kapanan tutarlar, kartın Taksit Ekstresi'ndeki adlarıyla; sütun yalnız böyle bir tutar varsa gelir. Toplam = Ödenen + bunlar + Kalan.
+        // Taksit indirimi (S-258-7 = A) Alacak Yaz satırıdır, kendi adıyla ayrı sütunda.
+        const others = [["İade / Değersiz ile Kapanan", totals => totals.returned], ["İndirim", totals => totals.discount], ["Alacak Yaz ile Kapanan", totals => (totals.nettedNote || 0) - (totals.discount || 0)], ["Alış ile Kapanan", totals => totals.nettedBuy]]
+          .map(([name, of]) => ({ name, of: plan => roundMoney(of(plan.totals) || 0) }))
+          .map(item => ({ ...item, total: roundMoney(data.plans.reduce((sum, plan) => sum + item.of(plan), 0)) }))
+          .filter(item => item.total > 0.005);
         return {
           subtitle: { active: "Açık kartlar", closed: "Kapatılan kartlar", all: "Tüm kartlar" }[status],
-          headers: ["No", "Ad", "Cari", "Grup", "Kayıt", "Toplam", "Ödenen", "Kalan", "Geciken", "Sıradaki Vade", "Durum"],
-          types: ["", "", "", "", "", "money", "money", "money", "money", "", ""],
-          rows: data.plans.map(plan => [plan.refNo, plan.name, plan.accountName, [plan.groupName, plan.subgroupName].filter(Boolean).join(" › "), dayText(plan.registeredOn), money(plan.totals.total), money(plan.totals.paid), money(plan.totals.remaining), plan.totals.overdue ? money(plan.totals.overdue) : "", plan.next ? `${dayText(plan.next.dueDate)} · ${tl(plan.next.remaining)}` : "", (plan.returnedAll && plan.state === "done" ? "İade Edildi" : stateText[plan.state]) || plan.state]),
-          summary: [["Kart", String(data.totals.count)], ["Toplam", money(data.totals.total)], ["Ödenen", money(data.totals.paid)], ["Kalan", money(data.totals.remaining)], ["Geciken", money(data.totals.overdue)]],
+          headers: ["No", "Ad", "Cari", "Grup", "Kayıt / Borç Tarihi", "Toplam", "Ödenen", ...others.map(item => item.name), "Kalan", "Geciken", "Sıradaki Vade", "Durum"],
+          types: ["", "", "", "", "", "money", "money", ...others.map(() => "money"), "money", "money", "", ""],
+          rows: data.plans.map(plan => [plan.refNo, plan.name, plan.accountName, [plan.groupName, plan.subgroupName].filter(Boolean).join(" › "), dayText(plan.registeredOn), money(plan.totals.total), money(plan.totals.paid), ...others.map(item => (item.of(plan) > 0.005 ? money(item.of(plan)) : "")), money(plan.totals.remaining), plan.totals.overdue ? money(plan.totals.overdue) : "", plan.next ? `${dayText(plan.next.dueDate)} · ${tl(plan.next.remaining)}` : "", (plan.returnedAll && plan.state === "done" ? "İade Edildi" : stateText[plan.state]) || plan.state]),
+          summary: [["Kart", String(data.totals.count)], ["Toplam", money(data.totals.total)], ["Ödenen", money(data.totals.paid)], ...others.map(item => [item.name, money(item.total)]), ["Kalan", money(data.totals.remaining)], ["Geciken", money(data.totals.overdue)]],
+        };
+      },
+    },
+    // S-258-30 = A (ET-15): eski sürümün fazla küçülttüğü olabilecek açık ve günü geçmiş kartlar; yalnız liste (lib/trimmed-cards.mjs).
+    {
+      id: "kontrol-edilecek-taksit-kartlari",
+      group: "Taksit",
+      title: "Kontrol Edilecek Taksit Kartları",
+      description: "2.5.7'den önceki sürümün iade, iptal ya da silme sonrası küçülttüğü, bugün gecikmiş görünen açık kartlar. Bakiye doğrudur; taksitlerin günü yanlış olabilir.",
+      params: [],
+      build() {
+        const cuts = trimmedCards(store);
+        const cards = cuts.size ? plans().list(admin, { status: "active", sort: "no" }).plans.filter(plan => cuts.has(plan.id) && plan.totals.overdue > 0.005) : [];
+        return {
+          subtitle: cards.length ? "Müşterinin borcu doğrudur; program hiçbir rakamı değiştirmedi. Kartı açın, taksitlerin tutar ve vadesini müşteriyle konuştuğunuz plana göre ✎ ile düzeltin. Düzenlenen kart listeden düşer." : "Kontrol edilecek kart yok.",
+          headers: ["No", "Kart", "Cari", "Küçüldüğü Tarih", "Neden", "Eski Toplam", "Yeni Toplam", "Kalan", "Geciken"],
+          types: ["", "", "", "", "", "money", "money", "money", "money"],
+          rows: cards.map(plan => {
+            const cut = cuts.get(plan.id);
+            return [plan.refNo, plan.name, plan.accountName, dayText(localDay(cut.at)), cut.reason, money(cut.from), money(cut.to), money(plan.totals.remaining), money(plan.totals.overdue)];
+          }),
+          summary: [["Kart", String(cards.length)]],
+          rowLinks: n => cards.slice(0, n).map(plan => ({ tur: "taksit", id: plan.id })),
         };
       },
     },
@@ -2929,7 +2995,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           headers: ["Vade", "Yön", "Tür", "No", "Banka", "Kimden / Kime", "Durum", "Tutar"],
           types: ["", "", "", "", "", "", "", "money"],
           rows: data.cheques.map(row => [dayText(row.dueDate), row.directionLabel, row.instrumentLabel, row.serialNo, row.bank, row.status === "endorsed" ? `${row.party} → ${row.endorseAccountName}` : row.party, row.statusLabel, money(row.amount)]),
-          summary: [["Listelenen", `${data.listed.count} · ${tl(data.listed.amount)}`], ["Portföyde (alınan)", tl(data.summary.in.open.amount)], ["Bankada Tahsilde", tl(deposited.amount)], ["Ödenecek (verilen)", tl(data.summary.out.open.amount)], ["Vadesi Geçmiş Alınan", tl(data.summary.in.overdue.amount)]],
+          summary: [["Listelenen", `${data.listed.count} · ${data.listed.in && data.listed.out ? `alınan ${tl(data.listed.in)} · verilen ${tl(data.listed.out)}` : tl(data.listed.amount)}`], ["Portföyde (alınan)", tl(data.summary.in.open.amount)], ["Bankada Tahsilde", tl(deposited.amount)], ["Ödenecek (verilen)", tl(data.summary.out.open.amount)], ["Vadesi Geçmiş Alınan", tl(data.summary.in.overdue.amount)]],
           // Alınan ve verilen evrak birbirine eklenmez: karışık listede her yönün kendi TOPLAM satırı (Net yok); Yön süzülünce tek TOPLAM.
           footerGroups: { column: "Yön", groups: ["in", "out"].map(key => ({ label: `TOPLAM ${DIRECTIONS[key]}`, values: [DIRECTIONS[key]] })) },
         };
@@ -3169,10 +3235,10 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const range = rangeOf(query, "thisYear");
         // KTA-POS2 (S-KTAPOS-2 = A; göç 67): devrin bekleyen POS izi (kayıt tahsilatı, devir_role 'pos') yeni yılın tahsilatı değil — ≤K kayıt tahsilatları gibi raporda yok.
         const list = store.all(
-          `SELECT p.date, p.amount, p.note, p.case_key AS caseKey, p.case_title AS caseTitle, COALESCE(u.display_name, '') AS actorName, p.created_at AS createdAt, '' AS refNo FROM payments p LEFT JOIN users u ON u.id = p.created_by
+          `SELECT p.date, p.amount, p.note, p.case_key AS caseKey, p.case_title AS caseTitle, COALESCE(u.display_name, '') AS actorName, p.created_at AS createdAt, '' AS refNo, '' AS page FROM payments p LEFT JOIN users u ON u.id = p.created_by
            WHERE (? = '' OR p.date >= ?) AND (? = '' OR p.date <= ?)${store.all("PRAGMA table_info(payments)").some(column => column.name === "devir_role") ? " AND p.devir_role = ''" : ""}
            UNION ALL
-           SELECT e.date, e.amount, e.note, a.case_key AS caseKey, a.case_title AS caseTitle, COALESCE(u.display_name, '') AS actorName, e.created_at AS createdAt, CASE WHEN a.ref_no <> '' THEN a.ref_no ELSE '—' END AS refNo
+           SELECT e.date, e.amount, e.note, a.case_key AS caseKey, a.case_title AS caseTitle, COALESCE(u.display_name, '') AS actorName, e.created_at AS createdAt, CASE WHEN a.ref_no <> '' THEN a.ref_no ELSE '—' END AS refNo, a.case_source AS page
            FROM account_entries e JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL AND a.case_key <> '' LEFT JOIN users u ON u.id = e.created_by
            WHERE e.kind = 'in' AND (? = '' OR e.date >= ?) AND (? = '' OR e.date <= ?)
            ORDER BY 1, 7`,
@@ -3184,7 +3250,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           subtitle: rangeText(range),
           headers: ["Tarih", "Kayıt", "Tutar", "Açıklama", "Giren"],
           types: ["", "", "money", "", ""],
-          rows: list.map(row => [dayText(row.date), `${row.caseTitle || title(row.caseKey)}${row.refNo ? ` · Cari No ${row.refNo}` : ""}`, money(row.amount), row.note, row.actorName]),
+          rows: list.map(row => [dayText(row.date), `${row.caseTitle || title(row.caseKey, row.page)}${row.refNo ? ` · Cari No ${row.refNo}` : ""}`, money(row.amount), row.note, row.actorName]),
           summary: [["Tahsilat", String(list.length)], ["Toplam", money(total)]],
         };
       },
@@ -3199,12 +3265,13 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       build(query) {
         const range = rangeOf(query, "thisYear");
         const list = store.all(
-          `SELECT n.note, n.case_key AS caseKey, n.created_at AS createdAt, COALESCE(u.display_name, '') AS actorName FROM notes n LEFT JOIN users u ON u.id = n.created_by
+          `SELECT n.note, n.case_key AS caseKey, n.created_at AS createdAt, COALESCE(u.display_name, '') AS actorName,
+             (SELECT json_extract(a.payload_json, '$.caseSource') FROM audit_events a WHERE a.entity_id = n.id AND a.type = 'case.note.created') AS page FROM notes n LEFT JOIN users u ON u.id = n.created_by
            WHERE (? = '' OR substr(n.created_at, 1, 10) >= ?) AND (? = '' OR substr(n.created_at, 1, 10) <= ?) ORDER BY n.created_at`,
           range.from, range.from, range.to, range.to,
         );
         const title = caseTitles(list.map(row => row.caseKey));
-        return { subtitle: rangeText(range), headers: ["Zaman", "Kayıt", "Not", "Yazan"], types: ["", "", "", ""], rows: list.map(row => [stamp(row.createdAt), title(row.caseKey), row.note, row.actorName]), summary: [["Not", String(list.length)]] };
+        return { subtitle: rangeText(range), headers: ["Zaman", "Kayıt", "Not", "Yazan"], types: ["", "", "", ""], rows: list.map(row => [stamp(row.createdAt), title(row.caseKey, row.page || ""), row.note, row.actorName]), summary: [["Not", String(list.length)]] };
       },
     },
     {
@@ -3216,7 +3283,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       build(query) {
         const status = ["open", "done", "all"].includes(query.taskStatus) ? query.taskStatus : "all";
         const list = store.all(
-          `SELECT t.title, t.case_key AS caseKey, t.assignee, t.due_date AS dueDate, t.priority, t.status, t.created_at AS createdAt, t.completed_at AS completedAt, COALESCE(u.display_name, '') AS actorName
+          `SELECT t.title, t.case_key AS caseKey, t.case_source AS page, t.assignee, t.due_date AS dueDate, t.priority, t.status, t.created_at AS createdAt, t.completed_at AS completedAt, COALESCE(u.display_name, '') AS actorName
            FROM tasks t LEFT JOIN users u ON u.id = t.created_by ORDER BY (t.status = 'open') DESC, t.due_date, t.created_at`,
         ).filter(row => status === "all" || (status === "open" ? row.status === "open" : row.status !== "open"));
         const title = caseTitles(list.map(row => row.caseKey));
@@ -3224,7 +3291,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           subtitle: { all: "Tüm görevler", open: "Açık görevler", done: "Tamamlananlar" }[status],
           headers: ["Görev", "Kayıt", "Atanan", "Son Tarih", "Öncelik", "Durum", "Oluşturan", "Oluşturma", "Tamamlanma"],
           types: ["", "", "", "", "", "", "", "", ""],
-          rows: list.map(row => [row.title, title(row.caseKey), row.assignee, dayText(String(row.dueDate || "").slice(0, 10)), PRIORITY[row.priority] || row.priority, TASK_STATUS[row.status] || row.status, row.actorName, stamp(row.createdAt), stamp(row.completedAt)]),
+          rows: list.map(row => [row.title, title(row.caseKey, row.page), row.assignee, dayText(String(row.dueDate || "").slice(0, 10)), PRIORITY[row.priority] || row.priority, TASK_STATUS[row.status] || row.status, row.actorName, stamp(row.createdAt), stamp(row.completedAt)]),
           summary: [["Görev", String(list.length)], ["Açık", String(list.filter(row => row.status === "open").length)]],
         };
       },
@@ -3441,6 +3508,43 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     }
     out.sort((a, b) => (lateFirst ? a.item.days - b.item.days : 0) || (a.item.dueDate < b.item.dueDate ? -1 : a.item.dueDate > b.item.dueDate ? 1 : 0) || collator.compare(a.plan.name, b.plan.name));
     return out;
+  }
+
+  /** Defter maddeleri → faturasız giderlerin satırları (gider türü ya da işlemin adı; ay + ad + hesap başına bir satır). Toplamı 0 olan satır (ters kaydedilmiş işlem) yazılmaz. */
+  function otherExpenses(entries, range) {
+    const found = [];
+    for (const entry of entries) {
+      if ((range.from && entry.date < range.from) || (range.to && entry.date > range.to)) continue;
+      if (/^invoice(-cancel)?:/.test(entry.id) || entry.source === "Cari (gider karşılığı)" || entryClass(entry) === JOURNAL_CLASS["voucher-close"]) continue;
+      const lines = entry.lines.filter(line => EXPENSE_ITEMS.has(incomeLineOf(line.account)?.kalem));
+      if (lines.length) found.push({ entry, lines });
+    }
+    // Banka Fişi işlem türüyle; ters kayıt, tersine çevirdiği işlemin türüyle (aynı satırda birbirini götürür).
+    const eventIds = found.filter(item => item.entry.id.startsWith("bank:")).map(item => item.entry.id.slice(5));
+    const types = new Map(eventIds.length ? store.all("SELECT e.id, COALESCE(o.type, e.type) AS type FROM fin_events e LEFT JOIN fin_events o ON o.id = e.reversal_of WHERE e.id IN (SELECT value FROM json_each(?))", JSON.stringify(eventIds)).map(row => [row.id, row.type]) : []);
+    const kindOf = entry => {
+      const type = entry.id.startsWith("bank:") ? types.get(entry.id.slice(5)) : "";
+      const key = type || entry.source;
+      if (EXPENSE_CODES[key]) return { code: EXPENSE_CODES[key], name: "" };
+      if (key !== "Kasa") return { code: "", name: EXPENSE_NAMES[key] || (type ? typeLabel(type) : titleCase(entry.source)) };
+      // Eski sürümde Kasa'dan bankayla ya da kartla da ödenebiliyordu.
+      const way = entry.lines.find(line => ["102", "108", "309"].includes(line.account))?.account;
+      return { code: "", name: !way ? "Kasa Çıkışı" : way === "102" ? "Banka ile Ödeme" : "Kredi Kartı ile Ödeme" };
+    };
+    const rows = new Map();
+    for (const { entry, lines } of found) {
+      const kind = kindOf(entry);
+      for (const line of lines) {
+        const code = kind.code === "bank" && line.account === "653" ? "commission" : kind.code;
+        const month = entry.date.slice(0, 7);
+        const account = line.sub || line.account;
+        const key = [month, code, kind.name, account].join("|");
+        const row = rows.get(key) || { month, code, name: kind.name, account, minor: 0 };
+        rows.set(key, row);
+        row.minor += (Number(line.debit) || 0) - (Number(line.credit) || 0);
+      }
+    }
+    return [...rows.values()].filter(row => row.minor).map(({ minor, ...row }) => ({ ...row, net: minor / 100, vat: 0, count: 0 }));
   }
 
   // ---------- Uçlar ----------

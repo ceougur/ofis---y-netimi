@@ -26,7 +26,7 @@ export async function kurulum({ farkMs = 0, dateYok = false, licenseId = "LIS-GG
   const lisans = lisansAnahtari();
   const belirtec = () => lisans.belirtec({ at: gercek.ms(), machine: MACHINE, licenseId });
   const kapi = await startKapi({ now: () => gercek.ms(), trustedKeys: lisans.trusted, lisansFetch: async () => ({ json: async () => ({ ok: true, token: belirtec() }) }) });
-  const server = await startTestServer({
+  const secenek = {
     now: ofisSaati,
     remoteNow: ofisSaati,
     mobileKapiUrl: kapi.base,
@@ -41,7 +41,8 @@ export async function kurulum({ farkMs = 0, dateYok = false, licenseId = "LIS-GG
       firstCheckDelayMs: 3_600_000,
       autoTrial: false,
     },
-  });
+  };
+  const server = await startTestServer(secenek);
   await server.app.license.activateKey("DO-ABCDE-FGHJK-MNPQR-STVWX");
   const sync = server.app.mobileSync;
   const ofis = await sync.ofis();
@@ -73,8 +74,17 @@ export async function kurulum({ farkMs = 0, dateYok = false, licenseId = "LIS-GG
       const login = await phone.login(username, password);
       return { phone, pair, login };
     },
+    /** Program kapanır, aynı klasörle yeniden açılır (kapıcı ve telefonlar durur). Dönüş: yeni açılan programın eşitleyicisi. */
+    async yenidenAc() {
+      await ctx.server.app.close();
+      ctx.server = await startTestServer({ ...secenek, dataDir: server.dataDir, backupDir: server.backupDir });
+      ctx.sync = ctx.server.app.mobileSync;
+      await ctx.sync.ofis();
+      return ctx.sync;
+    },
     async close() {
-      await server.close().catch(() => {});
+      await ctx.server.close().catch(() => {});
+      if (ctx.server !== server) await server.close().catch(() => {}); // klasörü ilk açılışın
       await kapi.close();
     },
   };

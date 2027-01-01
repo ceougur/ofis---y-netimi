@@ -28,7 +28,7 @@ function secilenCari(store, hesap, id) {
 
 /** Satırlardaki cari kimliği → "Ad · Cari No" (numarasızda yalnız ad); "plan:<kart>" → kartın adı. Tablo başına tek sorgu; silinmişin adı da gelir (geçmiş maddesi durur). */
 function cariAdlari(store, satirlar) {
-  const idler = [...new Set(satirlar.map(satir => satir.party).filter(Boolean))];
+  const idler = [...new Set(satirlar.map(satir => satir.party || satir.maddeParty).filter(Boolean))];
   const kartlar = idler.filter(id => id.startsWith(PLAN_PARTY)).map(id => id.slice(PLAN_PARTY.length));
   const cariler = idler.filter(id => !id.startsWith(PLAN_PARTY));
   const adlar = new Map();
@@ -117,7 +117,7 @@ export function defterReports(ctx) {
         const rows = bos ? [] : [[ctx.openingDay(from), "Devreden", "", "", "", "", "", tutar(Math.abs(devredenMinor)), yon(devredenMinor)]];
         for (const satir of satirlar) {
           rows.push([
-            ctx.dayText(satir.tarih), satir.islem, satir.aciklama, hesapHucresi(satir, { id: satir.id }, baglam), adlar.get(satir.party) || "",
+            ctx.dayText(satir.tarih), satir.islem, satir.aciklama, hesapHucresi(satir, { id: satir.id }, baglam), adlar.get(satir.party || satir.maddeParty) || "",
             satir.borcMinor ? tutar(satir.borcMinor) : "", satir.alacakMinor ? tutar(satir.alacakMinor) : "", tutar(Math.abs(satir.bakiyeMinor)), yon(satir.bakiyeMinor),
           ]);
         }

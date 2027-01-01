@@ -336,4 +336,6 @@ export const canUser = (user, permission) => {
   if (user.perms instanceof Set) return user.perms.has(permission);
   return resolvePermissions(user).includes(permission);
 };
+// 2.5.8 (S-258-19 = A): Taksit Kartlarını Görme yetkisi olmayana kartın adı, tutarı ve sıradaki taksidi hiçbir yanıtta gitmez (dışarı giden yanıttan çıkarılır; iç hesap aynen).
+export const seesPlans = user => canUser(user, "plans.view");
 export const permissionsForUser = user => (user?.perms instanceof Set ? ordered([...user.perms]) : resolvePermissions(user));

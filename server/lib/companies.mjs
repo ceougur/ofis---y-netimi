@@ -419,19 +419,17 @@ export function createCompanyRegistry({ dataDir, backupDir, hubStore, log = { in
   function accessOf(user) {
     if (!user) return [];
     if (user.role === "admin") return list().map(item => item.id);
-    const raw = hubStore.setting(accessKey(user.id), "");
-    let ids = [];
+    let ids = null;
     try {
-      ids = raw ? JSON.parse(raw) : [];
+      ids = JSON.parse(hubStore.setting(accessKey(user.id), "") || "null");
     } catch {
-      ids = [];
+      ids = null;
     }
-    if (!Array.isArray(ids)) ids = [];
+    // Kutularına hiç dokunulmamış (yetki kaydı olmayan ya da okunamayan) kullanıcı 001'dedir. 2.5.5 E12 (S-255-SIRKET-YETKI) ve S-258-20: yetkili olduğu
+    // şirketlerin hepsi silinmiş ya da bütün kutuları kaldırılmış kullanıcı 001'e DÜŞMEZ (001'in kayıtlarını görür ve oraya yazardı).
+    if (!Array.isArray(ids)) return [ROOT_COMPANY_ID];
     const known = new Set(list().map(item => item.id));
-    const allowed = ids.filter(id => known.has(id));
-    // 2.5.5 E12 (S-255-SIRKET-YETKI): yetkili olduğu şirketlerin hepsi silinmiş kullanıcı 001'e DÜŞMEZ (001'in kayıtlarını görür ve oraya yazardı).
-    // Yetki kaydı hiç olmayan, okunamayan ya da boş (bütün kutuları elle kaldırılmış) kullanıcı eskisi gibi 001'dedir.
-    return allowed.length || ids.length ? allowed : [ROOT_COMPANY_ID];
+    return ids.filter(id => known.has(id));
   }
   const canAccess = (user, id) => accessOf(user).includes(id);
   // Yetkili olduğu şirket kalmayan kullanıcıda "" (app.mjs dispatchApp 403 company-none verir).
