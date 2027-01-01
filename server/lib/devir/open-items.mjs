@@ -368,6 +368,8 @@ export function carriedInvoices(store, day, { entryStates, obligationsOf, sideOf
   return out;
 }
 const faceKey = (line, source) => `${line ? 1 : 0}|${source}`;
+// ETTN rastgele harf ve rakamdır: kısa bir sayı ("93") ilgisiz faturada da geçer. İlk öbeği (8 hane) ya da fazlası yazılınca aranır.
+export const searchableEttn = (ettn, needle) => (String(needle).length < 8 ? "" : ettn || "");
 /**
  * Devreden belgelerin arşivdeki yüzü: { get(belge) → { payable, profile, text, hit } ya da null (belgenin arşivi açılamadı) }. needle: kalem adında / kodunda aranan (küçük harf). Belge her arşivde
  * toplu aranır: ikinci devirde geçmişten okunan kalemin kimliği belgenin değil, son devrin yılını taşır.
@@ -394,7 +396,7 @@ export function archivedFaces(items, archives, needle = "") {
         } catch {
           // alıcı bilgisi okunamadı
         }
-        out.set(faceKey(line, row.id), { payable: Number(row.payable) || 0, profile: row.profile || "", text: [party, row.taxNo, row.note, row.orderNo, row.despatchNo, row.paperNo, row.ettn].join(" "), hit: row.hit === 1 });
+        out.set(faceKey(line, row.id), { payable: Number(row.payable) || 0, profile: row.profile || "", text: [party, row.taxNo, row.note, row.orderNo, row.despatchNo, row.paperNo, searchableEttn(row.ettn, needle)].join(" "), hit: row.hit === 1 });
       }
     }
   }
