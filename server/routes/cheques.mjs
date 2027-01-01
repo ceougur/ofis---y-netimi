@@ -1255,6 +1255,21 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       }
       return touched;
     },
+    // 2.5.8 (S-258-31 = A): silinen faturanın evrakı geri dönebilir mi; dönemezse nedeni. own: faturayla açılmış evrak (yoksa faturayla ciro edilmiş müşteri evrakı).
+    restoreBlock(chequeId, { own = false } = {}) {
+      const row = store.get("SELECT * FROM cheques WHERE id = ?", chequeId);
+      if (!row) return "belgenin çeki / senedi artık yok. Faturayı yeniden girin.";
+      const name = `${INSTRUMENTS[row.instrument]}${row.serial_no ? ` No ${row.serial_no}` : ""}`;
+      if (own) {
+        const twin = row.serial_no && twinOf({ serialNo: row.serial_no, direction: row.direction, instrument: row.instrument, bank: row.bank, bankAccountId: row.bank_account_id }, row.id);
+        return twin ? `${name} bu arada yeniden girilmiş. Yeniden girilen evrakı Çek/Senet'ten silin, sonra faturayı geri yükleyin.` : "";
+      }
+      const last = eventsOf(row.id).at(-1);
+      const pending = collections.pendingMap().has(row.id);
+      if (row.deleted_at) return `faturayla ciro edilen ${name} bu arada silinmiş. Önce evrakı geri yükleyin.`;
+      if (row.status === "portfolio" && !pending) return "";
+      return `faturayla ciro edilen ${name} bu arada işlem gördü (${pending ? "bankaya tahsile verildi" : EVENT_LABELS[last?.kind]?.toLocaleLowerCase("tr-TR") || "durumu değişti"}). Önce o işlemi Çek/Senet'ten geri alın.`;
+    },
     forInvoice: invoiceId => store.all(`${CHEQUE_SQL} WHERE c.deleted_at IS NULL AND (c.invoice_id = ? OR c.id IN (SELECT cheque_id FROM cheque_events WHERE invoice_id = ? AND kind = 'endorse'))`, invoiceId, invoiceId).map(row => shapeRow(row)),
     // Faturayla kaydedilen evrakın bugünkü hâli, yazılış sırasıyla (Düzenle formu): vade, no, banka, keşideci, açıklama ve hesap evrakın kendi kartından düzeltilebilir.
     ownFor: invoiceId => store.all(`${CHEQUE_SQL} WHERE c.deleted_at IS NULL AND c.invoice_id = ? ORDER BY c.rowid`, invoiceId),

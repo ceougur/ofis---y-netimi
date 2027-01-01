@@ -92,7 +92,7 @@ const TABLE_PERMISSIONS = {
 };
 const AREAS = { "invoices.view": "Fatura", "offers.view": "Teklif ve Sipariş", "accounts.view": "Cari", "plans.view": "Taksit", "cheques.view": "Çek / Senet", "cash.view": "Kasa", "stock.view": "Stok", "bank.view": "Banka", "users.manage": "Kullanıcılar" };
 // Silinenler'deki öğenin türü → bölümü (listede olmayan tür: kayda bağlı not, telefon, haciz ve serbest sayfa; kaydı gören herkes görür).
-const TRASH_TABLES = { invoice: "invoices", cheque: "cheques", cash: "cash_entries", payment: "payments", "account-entry": "account_entries", doubtful: "account_entries", "doubtful-provision": "account_entries", "doubtful-writeoff": "account_entries", "plan-entry": "plan_entries", "stock-move": "stock_moves" };
+const TRASH_TABLES = { invoice: "invoices", cheque: "cheques", cash: "cash_entries", payment: "payments", "account-entry": "account_entries", doubtful: "account_entries", "doubtful-provision": "account_entries", "doubtful-writeoff": "account_entries", "plan-entry": "plan_entries", "stock-move": "stock_moves", "plan-item": "plan_items", "plan-group": "plans", "invoice-offset": "invoices" };
 /** Kullanıcı bu tablonun kaydını görebilir mi (createAuditLog can). */
 export const auditSight = user => table => !TABLE_PERMISSIONS[table] || canUser(user, TABLE_PERMISSIONS[table]);
 
@@ -641,7 +641,7 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
     // Serbest sayfanın sayfa, satır ve sütun izleri aynı (sayfa) kimliğindedir: tür de aynı olmalı.
     const kind = type.startsWith("free.") || type === "source.row.deleted" ? type.replace(/\.deleted$/, ".restored") : "%.restored";
     const restored = store.all(`SELECT ${COLUMNS} FROM audit_events WHERE entity_id = ? AND type LIKE ? AND rowid > ? ORDER BY rowid LIMIT 50`, type === "source.row.deleted" ? String(p.caseKey || "") : entityId, kind, seq).map(rowOf);
-    const keys = { "source.row.deleted": ["sourceName"], "source.column.hidden": ["tab"], "free.row.deleted": ["row"], "free.column.deleted": ["column"] }[type] || [];
+    const keys = { "source.row.deleted": ["sourceName"], "source.column.hidden": ["tab"], "invoice.offset.removed": ["offsetId"], "free.row.deleted": ["row"], "free.column.deleted": ["column"] }[type] || [];
     return restored.find(({ payload }) => keys.every(key => payload[key] === p[key])) || null;
   }
   /** Bulunamayan kaydı açıklayan son sıfırlama / yedekten geri yükleme (geçmişin kendisi de o anda silinmiş ya da yedektekine dönmüştür). Başka şirketin izi (001'in dosyasında durur) sayılmaz. */

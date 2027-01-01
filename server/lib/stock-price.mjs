@@ -230,13 +230,15 @@ const trashedLines = row => {
 };
 const CANCELLED_LINES = `SELECT i.id, l.item_id AS itemId, l.net, l.qty, i.rate, i.issued_at AS at FROM invoice_lines l JOIN invoices i ON i.id = l.invoice_id
   WHERE i.status = 'cancelled' AND i.kind = 'purchase' AND l.goods = 1 AND l.item_id <> '' AND l.qty > 0 AND l.net > 0`;
+// 2.5.8: Silinenler'den bütün etkileriyle dönen fatura düşmüş belge değildir.
+const standing = (store, id) => Boolean(id && store.get("SELECT 1 AS found FROM invoices WHERE id = ? AND status = 'issued'", id));
 const cancelledLine = line => ({ id: line.id, itemId: line.itemId, at: line.at || "", price: linePrice(line.net, line.rate, line.qty) });
 
 // Ürünün iptal edilen / silinen belgeleri.
 function fallenOfItem(store, itemId) {
   const out = all(store, `${CANCELLED_LINES} AND l.item_id = ?`, itemId).map(cancelledLine);
   if (has(store, "trash")) for (const row of all(store, "SELECT kind, payload_json AS payload FROM trash WHERE kind IN ('invoice', 'stock-move') AND instr(payload_json, ?) > 0", itemId)) {
-    if (row.kind === "invoice") out.push(...trashedLines(row).filter(line => line.itemId === itemId));
+    if (row.kind === "invoice") out.push(...trashedLines(row).filter(line => line.itemId === itemId && !standing(store, line.id)));
     else {
       const move = parse(row.payload);
       if (move.itemId === itemId && move.kind === "in" && !move.reason) out.push({ id: move.id, itemId, at: move.createdAt || "", price: price4(move.unitPrice) });
@@ -255,6 +257,7 @@ export function fallenOf(store) {
   if (has(store, "invoices")) for (const line of all(store, CANCELLED_LINES)) add(cancelledLine(line));
   for (const row of all(store, "SELECT entity_id AS id, type, payload_json AS payload FROM audit_events WHERE type IN ('stock.move.deleted', 'stock.move.updated', 'invoice.deleted', 'invoice.edited')")) {
     const payload = parse(row.payload);
+    if (row.type === "invoice.deleted" && standing(store, row.id)) continue;
     if (row.type.startsWith("invoice.")) for (const line of payload.stockPrices?.fallen || []) add({ ...line, id: row.id });
     else {
       const before = row.type === "stock.move.deleted" ? payload : payload.previous || {};
@@ -263,7 +266,7 @@ export function fallenOf(store) {
     }
   }
   // 2.5.7'den önce silinen faturanın kalemleri yalnız Silinenler'dedir.
-  if (has(store, "trash")) for (const row of all(store, "SELECT payload_json AS payload FROM trash WHERE kind = 'invoice'")) trashedLines(row).forEach(add);
+  if (has(store, "trash")) for (const row of all(store, "SELECT payload_json AS payload FROM trash WHERE kind = 'invoice'")) trashedLines(row).filter(line => !standing(store, line.id)).forEach(add);
   return out;
 }
 

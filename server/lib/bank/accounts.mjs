@@ -32,6 +32,7 @@ import { assertLines, carryLines, openingLines, reclassLines } from "./voucher.m
 import { bankPassiveError, negativeConfirmed } from "./module-ref.mjs";
 import { CHEQUE_SUB_NAMES, assertNoPendingCollections, chequeSubTrial } from "./collections.mjs";
 import { mainOfSub } from "../cheque-gl.mjs";
+import { canUser } from "../permissions.mjs";
 
 // limit: hesabın limit alanı (plan §3.5 "KMH Limiti alanı" yalnız Vadesiz; §3.9 "KMH ya da kart limiti"; Kredi Hesabı'nda ekranın "Kredi Limiti" bilgi
 // alanı — eksi bakiye denetimine girmez). Limit alanı olmayan türde 0'dan büyük limit 400 bank-limit (hakem K7).
@@ -696,6 +697,58 @@ export function createBankAccounts({ store, bank, period, money, ledger, now = s
       audit: { type: "bank.account.deleted", entityId: row.id, payload: { code: row.code, label: labelOf(row) } },
     });
     return { deleted: true, reversed };
+  }
+
+  // ---------- Silinenler (2.5.8, S-258-34 = A): hesabın satırı yerinde durur, açılışı silmede ters kaydedilmiştir ----------
+  const deletedList = () =>
+    store.all("SELECT b.id, b.code, b.bank_name, b.name, b.deleted_at AS deletedAt, COALESCE(b.deleted_by, '') AS actorId, COALESCE(u.display_name, '') AS actorName FROM bank_accounts b LEFT JOIN users u ON u.id = b.deleted_by WHERE b.deleted_at IS NOT NULL").map(row => ({
+      id: `bank-account:${row.id}`,
+      kind: "bank-account",
+      title: labelOf(row),
+      detail: `Hesap Kodu ${row.code}`,
+      deletedAt: row.deletedAt,
+      actorId: row.actorId,
+      actorName: row.actorName,
+      restorable: true,
+      note: "Banka hesaplarına geri döner; açılış bakiyesi aynı gün ve tutarla yeniden yazılır.",
+    }));
+  /** Hesap silinirken ters kaydedilen (sıfırsa iptal edilen) açılış: { date, lines } ya da null (hesap açılışsız silinmişti). */
+  function deletedOpening(row) {
+    const event = store.get(
+      `SELECT o.id, o.date, o.status, o.updated_at AS at, COALESCE(r.description, '') AS why FROM fin_events o LEFT JOIN fin_events r ON r.id = o.reversed_by
+       WHERE o.bank_ref = ? AND o.type = 'opening' ORDER BY o.created_at DESC, o.rowid DESC LIMIT 1`,
+      row.id,
+    );
+    if (!event) return null;
+    if (event.status === "reversed") return event.why.startsWith("Hesap Silindi") ? { date: event.date, lines: store.all("SELECT * FROM bank_lines WHERE event_id = ? ORDER BY seq", event.id) } : null;
+    // Sıfır açılış ters kaydedilmez, silme işleminin içinde iptal edilir.
+    return event.status === "cancelled" && Math.abs(Date.parse(event.at) - Date.parse(row.deleted_at)) < 60_000 ? { date: event.date, lines: [] } : null;
+  }
+  function restoreDeleted(user, id) {
+    const row = rowOf(id, { deleted: true });
+    if (!row?.deleted_at) throw new HttpError(404, "Bu banka hesabı zaten geri yüklenmiş.");
+    const name = labelOf(row);
+    const refuse = (why, code) => new HttpError(409, `${name} geri yüklenmedi: ${why}`, { code });
+    const opening = deletedOpening(row);
+    if (opening?.lines.length && !canUser(user, "bank.cancel")) throw new HttpError(403, "Açılış bakiyesi olan hesabı geri yüklemek için “Banka Hareketi Silme, İptal ve Ters Kayıt” yetkisi gerekir.", { code: "module-permission" });
+    const iban = row.iban && store.get("SELECT bank_name, name FROM bank_accounts WHERE iban = ? AND deleted_at IS NULL", row.iban);
+    if (iban) throw refuse(`IBAN'ı bu arada açılan ${labelOf(iban)} hesabında kayıtlı. O hesabın IBAN'ını düzeltip yeniden deneyin.`, "bank-iban-exists");
+    if (codeTaken(row.code)) throw refuse(`${row.code} hesap kodu bu arada başka bir hesaba verilmiş. O hesabın kodunu değiştirip yeniden deneyin.`, "bank-code-exists");
+    if (row.parent_id && !rowOf(row.parent_id)) throw refuse("bağlı olduğu banka hesabı silinmiş. Önce o hesabı geri yükleyin.", "bank-parent-missing");
+    if (opening) period?.assertOpen(opening.date, "Bu hesabın açılışı");
+    bank.post({
+      user, module: "bank", op: "restore", prev: { id: row.id, code: row.code },
+      write: () => {
+        store.run("UPDATE bank_accounts SET deleted_at = NULL, deleted_by = NULL, updated_by = ?, updated_at = ? WHERE id = ?", user.id, stamp(), row.id);
+        if (opening) {
+          const lines = opening.lines.map(line => ({ role: line.role, gl: line.gl, sub: line.sub, ref: line.ref, side: line.side, tryMinor: line.try_minor, currency: line.currency, fxMinor: line.fx_minor, rateE6: line.rate_e6, rateSource: line.rate_source, memo: line.memo }));
+          bank.voucher({ type: "opening", date: opening.date, bankRef: row.id, currency: row.currency, description: `Açılış Bakiyesi · ${name}` }, lines);
+        }
+        return { id: row.id };
+      },
+      audit: { type: "bank.account.restored", entityId: row.id, payload: { code: row.code, label: name } },
+    });
+    return opening ? `${name} hesabı geri geldi; açılış bakiyesi ${opening.date.split("-").reverse().join(".")} tarihiyle yeniden yazıldı.` : `${name} hesabı geri geldi. Açılış bakiyesi yoktu; gerekiyorsa hesabın kartından girin.`;
   }
 
   /** Açılış Bakiyesi Gir (açılışsız hesap) / Açılışı Düzelt (ters kayıt + yeni; bank.cancel gerekir — rota denetler). */
@@ -1469,5 +1522,5 @@ export function createBankAccounts({ store, bank, period, money, ledger, now = s
     return { rows, mains, from, to };
   }
 
-  return { create, update, setStatus, remove, setOpening, list, summary, choices, selectorBalances, cardsOf, legacy, assign, setup, runs, undo, reclass, useNegative, usePos, subTrialData, settings, view, recent, setupDismissed, dismissSetup, rowOf, openingOf, movementInfo, movementInfoPlain, newCount, badgeCount, carryBoundary };
+  return { create, update, setStatus, remove, deletedList, restoreDeleted, setOpening, list, summary, choices, selectorBalances, cardsOf, legacy, assign, setup, runs, undo, reclass, useNegative, usePos, subTrialData, settings, view, recent, setupDismissed, dismissSetup, rowOf, openingOf, movementInfo, movementInfoPlain, newCount, badgeCount, carryBoundary };
 }

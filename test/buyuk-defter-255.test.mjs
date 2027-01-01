@@ -312,7 +312,7 @@ describe("2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yü
     }
   });
 
-  it("B18: silinen Borç Yaz satırı kalkar, Silinenler'den gelince bakiye ilk hâli; geri yüklenen kesilmiş fatura Etkisiz döner, satır gelmez", async () => {
+  it("B18: silinen Borç Yaz satırı kalkar, Silinenler'den gelince bakiye ilk hâli; geri yüklenen kesilmiş fatura etkisiyle döner, satırı bir kez gelir", async () => {
     const cari = await yeniCari("Silinen Müşterisi");
     await borcYaz(cari, 50, "2026-12-02");
     const entry = await borcYaz(cari, 300, "2026-12-05");
@@ -332,8 +332,8 @@ describe("2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yü
     await must("fatura sil", api.del(`/api/workspace/invoices/${fatura.id}`));
     assert.deepEqual(await oku(), [2, 350]);
     await geri(row => row.ref === fatura.id);
-    assert.equal(side.store.get("SELECT status FROM invoices WHERE id = ?", fatura.id).status, "cancelled");
-    assert.deepEqual(await oku(), [2, 350], "satırı geri getiren 1.000 fazla gösterir");
+    assert.equal(side.store.get("SELECT status FROM invoices WHERE id = ?", fatura.id).status, "issued"); // 2.5.8 (S-258-31 = A): "İptal Edildi" değil, hiç silinmemiş gibi
+    assert.deepEqual(await oku(), [3, 1350], "iki satır getiren 1.000 fazla gösterir");
     await integrityOk(api, "B18 sonrası");
   });
 

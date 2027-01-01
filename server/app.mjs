@@ -811,7 +811,7 @@ function buildApp(overrides, opening) {
   registerDueRoutes(router, { ...context, calendar: () => context.tableReports?.calendar });
   const documents = registerDocumentRoutes(router, context);
   undo.push(() => documents.stop());
-  registerTrashRoutes(router, { ...context, documents, invoices: context.invoices, bankModule: () => context.bankAccounts?.module, doubtful: () => context.doubtful });
+  registerTrashRoutes(router, { ...context, staff: () => context.staff, banks: () => context.bankAccounts, documents, invoices: context.invoices, bankModule: () => context.bankAccounts?.module, doubtful: () => context.doubtful });
   registerFreeRoutes(router, { ...context, readGoogleSheet });
   registerChatRoutes(router, context);
   registerDatasetRoutes(router, context);
@@ -820,7 +820,7 @@ function buildApp(overrides, opening) {
   // Sektöre uygun taslak Excel (v2.0.9): açılış ekranından indirilir.
   registerTemplateRoutes(router, context);
   // Personel Özlük (2.4.4): Personel Raporu → Çalışanlar / Ayrılanlar; şirket kapsamlı (her şirketin kendi veri dosyası), para dışı.
-  registerStaffRoutes(router, context);
+  context.staff = registerStaffRoutes(router, context);
   // Maliyet Hesap Kartı (2.4.6): yalnız sektörü Duşakabin Üretimi olan şirkette; şirket kapsamlı, para dışı, hiçbir modüle bağlı değil.
   registerMaliyetRoutes(router, context);
   registerLicenseRoutes(router, context);
@@ -1476,10 +1476,21 @@ function buildApp(overrides, opening) {
   undo.push(() => alertScheduler.stop());
   if (overrides.alertScheduler !== false) alertScheduler.start();
   auth.purgeExpiredSessions();
+  // 2.5.8 (S-258-34 = A): silineli 30 günü geçen personel kartı gerçekten silinir (açılışta ve saatte bir; lib/trash.mjs).
+  const purgeStaff = () => {
+    try {
+      trash.purgeStaff();
+    } catch (error) {
+      log.warn?.(`Silinmiş personel kartlarının temizliği yapılamadı: ${error.message}`);
+      errorLog.recordJob("Silinmiş personel kartı temizliği", error);
+    }
+  };
+  if (canWriteInBackground()) purgeStaff();
   const sessionTimer = setInterval(() => {
     // İş P1: kilitli dosyada oturum temizliği o tur atlanır (saatte bir yeniden).
     if (!canWriteInBackground()) return;
     auth.purgeExpiredSessions();
+    purgeStaff();
     if (!hub) {
       try {
         context.mobileRemote.purge();
@@ -1609,7 +1620,9 @@ function buildApp(overrides, opening) {
       for (const table of tables) {
         if (!has(table)) continue;
         counts[table] = store.get(`SELECT COUNT(*) AS n FROM ${table}`).n;
-        store.run(`DELETE FROM ${table}`);
+        // Personel kartı hareket değildir: silinmiş kart kendi 30 gününü doldurur (2.5.8, S-258-34 = A).
+        if (table === "trash" && mode !== "all") store.run("DELETE FROM trash WHERE kind <> 'staff'");
+        else store.run(`DELETE FROM ${table}`);
       }
       // 2.5.0 Ç2 (plan §9 madde 5): saklanan fiş defteri iki kipte de silinir — tetikleyiciler (değiştirilemez / silinemez) aynı işlemde kaldırılıp yeniden kurulur
       // (lib/ledger-vouchers.mjs clearVouchers). Fiş numarası o yılın en büyük sırasından sürdüğü için sıfırlamadan sonra 1'den başlar.

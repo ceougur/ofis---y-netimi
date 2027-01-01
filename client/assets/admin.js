@@ -748,11 +748,11 @@
   let trashPage = 1;
   let trashTurn = 0; // geç gelen eski yanıt yeni süzgecin üstüne yazılmaz
   const trashFilter = () => ({ q: $("#adm-trash-q").value.trim(), type: $("#adm-trash-kind").value, user: $("#adm-trash-user").value, from: $("#adm-trash-from").value, to: $("#adm-trash-to").value });
-  const trashRow = item =>
-    `<tr data-id="${esc(item.id)}"><td>${esc(HOF.formatDateTime(item.deletedAt))}</td><td>${esc(item.actorName || "—")}</td><td><span class="adm-kind">${esc(item.kindLabel)}</span></td><td class="adm-detail"><b>${esc(item.title || "—")}</b>${item.detail ? `<small>${esc(item.detail)}</small>` : ""}<small class="adm-trash-note${item.restorable ? "" : " is-blocked"}">${esc(item.note || "")}</small></td><td class="adm-right">${item.restorable ? '<button type="button" class="hof-button hof-button-small" data-restore>Geri Yükle</button>' : ""}</td></tr>`;
+  const trashRow = (item, member = false) =>
+    `<tr data-id="${esc(item.id)}"${member ? ' class="adm-trash-member" hidden' : item.members ? ' class="adm-trash-batch"' : ""}><td>${esc(HOF.formatDateTime(item.deletedAt))}</td><td>${esc(item.actorName || "—")}</td><td><span class="adm-kind">${esc(item.kindLabel)}</span></td><td class="adm-detail"><b>${esc(item.title || "—")}</b>${item.detail ? `<small>${esc(item.detail)}</small>` : ""}<small class="adm-trash-note${item.restorable ? "" : " is-blocked"}">${esc(item.note || "")}</small></td><td class="adm-right">${item.members ? '<button type="button" class="hof-button hof-button-small" data-batch-toggle aria-expanded="false">Belgeleri Göster</button> <button type="button" class="hof-button hof-button-small" data-batch-restore>Hepsini Geri Yükle</button>' : item.restorable ? '<button type="button" class="hof-button hof-button-small" data-restore>Geri Yükle</button>' : ""}</td></tr>${(item.members || []).map(one => trashRow(one, true)).join("")}`;
   function renderTrash(data, filter) {
     const filtered = Object.values(filter).some(Boolean);
-    $("#adm-trash").innerHTML = data.rows.length ? data.rows.map(trashRow).join("") : `<tr><td colspan="5">${filtered ? "Bu süzgece uyan silinen yok." : "Silinen bir şey yok."}</td></tr>`;
+    $("#adm-trash").innerHTML = data.rows.length ? data.rows.map(item => trashRow(item)).join("") : `<tr><td colspan="5">${filtered ? "Bu süzgece uyan silinen yok." : "Silinen bir şey yok."}</td></tr>`;
     $("#adm-trash-pager").innerHTML = HOF.gecmis.pagerHtml(data);
     // Seçili kişinin son silineni geri yüklendiyse kişi listeden düşer: süzgeç sessizce "Herkes"e dönmesin, seçim ekranda kalsın.
     const select = $("#adm-trash-user");
@@ -792,33 +792,92 @@
     trashPage = Number(button.dataset.page);
     loadTrash();
   });
+  // Geri yüklemenin soruları (her biri en çok bir kez, art arda da çıkabilir): siparişte kalandan fazla (2.5.8 kural 6), stok eksiye, Kasa eksiye (2.5.8, S-258-31 = A) ve banka hesabı eksiye
+  // (Yargıç K2, plan §3.9 K7; Hakem K5: cash-negative + accountId). Engelle (cash-blocked), pasif hesap ve yetki engeli sorulmaz; nedeni bildirilir.
+  const RESTORE_ASKS = [
+    { flag: "orderForce", title: "Siparişten Fazla", why: "siparişte kalandan fazlasını yazıyor", when: data => data.code === "order-exceeds" },
+    { flag: "stockForce", title: "Eksi Stok", why: "stok eksiye düşecekti", when: data => data.code === "stock-negative" },
+    { flag: "cashForce", title: "Eksi Bakiye", why: "bakiye eksiye düşecekti", when: data => data.code === "cash-negative" && !data.accountId },
+    { flag: "negativeOk", title: "Eksi Bakiye", why: "işlem banka hesabının bakiyesini eksiye düşürüyor", when: data => data.code === "cash-negative" && data.accountId },
+  ];
+  async function askedRestore(send) {
+    const flags = {};
+    for (;;) {
+      try {
+        // cashForce yalnız Kasa'nın onayıdır: banka hesabı ayrıca sorulur.
+        return await send({ ...flags, ...(flags.cashForce && !flags.negativeOk ? { negativeOk: false } : {}) });
+      } catch (error) {
+        const ask = error?.status === 409 && RESTORE_ASKS.find(item => !flags[item.flag] && item.when(error.data || {}));
+        if (!ask) throw error;
+        const go = await HOF.confirm({ title: ask.title, message: `${String(error.message || "").replace(/\s*Yine de kaydedilsin mi\?\s*$/, "")} Yine de geri yüklensin mi?`, confirmLabel: "Yine de Geri Yükle", cancelLabel: "Vazgeç", danger: true });
+        if (!go) throw new HOF.ApiError(`Geri yüklenmedi: ${ask.why}.`, 409, { code: "bank-negative-cancelled" });
+        flags[ask.flag] = true;
+      }
+    }
+  }
+  // 2.5.8 (S-258-32 = A): birlikte silinenler. Dönebilen döner; soru isteyenler tek pencerede bir kez sorulur, onaylanırsa yalnız kalanlar yeniden denenir.
+  const batchDocs = list => `<ul class="adm-trash-results">${list.map(item => `<li class="${item.ok ? "" : "is-failed"}"><b>${esc(item.title)}</b>${item.detail ? ` <span>${esc(item.detail)}</span>` : ""}<small>${esc(item.message)}</small></li>`).join("")}</ul>`;
+  async function restoreBatch(id) {
+    const flags = {};
+    const done = [];
+    for (;;) {
+      const result = await HOF.api("/api/admin/trash/restore-batch", { method: "POST", body: { id, ...flags, ...(flags.cashForce && !flags.negativeOk ? { negativeOk: false } : {}) } });
+      done.push(...result.results.filter(item => item.ok));
+      const failed = result.results.filter(item => !item.ok);
+      const askOf = item => RESTORE_ASKS.find(ask => !flags[ask.flag] && ask.when(item));
+      const asked = failed.filter(askOf);
+      const go =
+        asked.length &&
+        (await HOF.confirm({
+          title: [...new Set(asked.map(item => askOf(item).title))].join(" ve "),
+          message: `${asked.length} belge onay bekliyor: ${asked.slice(0, 5).map(item => `${item.title}: ${item.message.replace(/\s*Yine de kaydedilsin mi\?\s*$/, "")}`).join(" ")}${asked.length > 5 ? ` … ve ${asked.length - 5} belge daha.` : ""} Yine de geri yüklensin mi?`,
+          confirmLabel: "Yine de Geri Yükle",
+          cancelLabel: "Bunları Bırak",
+          danger: true,
+        }));
+      if (!go) return { done, failed };
+      for (const item of asked) flags[askOf(item)?.flag || RESTORE_ASKS.find(ask => ask.when(item)).flag] = true;
+    }
+  }
+  function showBatchResult({ done, failed }) {
+    loadTrash();
+    const summary = `${done.length} belge döndü${failed.length ? `, ${failed.length} belge dönemedi` : ""}.`;
+    // Kurulamayan bağ gibi ek bilgisi olan belge de gösterilir.
+    const noted = done.filter(item => !/hiç silinmemiş gibi\.$/.test(item.message));
+    if (!failed.length && !noted.length) return HOF.toast(summary, { type: "success" });
+    HOF.modal({
+      title: "Geri Yükleme Sonucu",
+      size: "wide",
+      body: `<p class="hof-modal-text">${esc(summary)}${failed.length ? " Dönemeyenler Silinenler'de duruyor." : ""}</p>${failed.length ? `<h3>Dönemeyenler</h3>${batchDocs(failed)}` : ""}${noted.length ? `<h3>Dönenlerden Notu Olanlar</h3>${batchDocs(noted)}` : ""}`,
+    });
+  }
   $("#adm-trash").addEventListener("click", async event => {
+    const toggle = event.target.closest("[data-batch-toggle]");
+    if (toggle) {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "Belgeleri Gizle" : "Belgeleri Göster";
+      for (let row = toggle.closest("tr").nextElementSibling; row?.classList.contains("adm-trash-member"); row = row.nextElementSibling) row.hidden = !open;
+      return;
+    }
+    const all = event.target.closest("[data-batch-restore]");
+    if (all) {
+      all.disabled = true;
+      all.textContent = "Geri Yükleniyor…";
+      try {
+        showBatchResult(await restoreBatch(all.closest("tr").dataset.id));
+      } catch (error) {
+        HOF.toastError(error);
+        loadTrash();
+      }
+      return;
+    }
     const button = event.target.closest("[data-restore]");
     if (!button) return;
     const id = button.closest("tr").dataset.id;
     button.disabled = true;
     try {
-      const send = (extra = {}) => HOF.api("/api/admin/trash/restore", { method: "POST", body: { id, ...extra } });
-      let result;
-      try {
-        result = await send();
-      } catch (error) {
-        // Yargıç K2 (plan §3.8, §3.9 K7): banka hesabını eksiye düşüren geri yükleme Uyar'daki hesapta sorulur ("Yine de Geri Yükle" →
-        // negativeOk). Engelle (cash-blocked), pasif hesap ve yetki engeli sorulmaz; nedeni bildirilir. Hakem K5: banka hesabının reddi
-        // cash-negative + accountId (plan §7).
-        // 2.5.8: siparişte kalandan fazlasını yazan fatura / taslak geri yüklenirken de sorulur.
-        if (error?.data?.code === "order-exceeds") {
-          const more = await HOF.confirm({ title: "Siparişten Fazla", message: `${error.message} Yine de geri yüklensin mi?`, confirmLabel: "Yine de Geri Yükle", cancelLabel: "Vazgeç", danger: true });
-          if (!more) throw new HOF.ApiError("Geri yüklenmedi: siparişte kalandan fazlasını yazıyor.", 409, { code: "bank-negative-cancelled" });
-          result = await send({ orderForce: true });
-          HOF.toast(result.message || "Geri yüklendi.", { type: "success" });
-          return loadTrash();
-        }
-        if (error?.data?.code !== "cash-negative" || !error.data.accountId) throw error;
-        const go = await HOF.confirm({ title: "Eksi Bakiye", message: String(error.message || "").replace(/Yine de kaydedilsin mi\?\s*$/, "Yine de geri yüklensin mi?"), confirmLabel: "Yine de Geri Yükle", cancelLabel: "Vazgeç", danger: true });
-        if (!go) throw new HOF.ApiError("Geri yüklenmedi: işlem banka hesabının bakiyesini eksiye düşürüyor.", 409, { code: "bank-negative-cancelled" });
-        result = await send({ negativeOk: true });
-      }
+      const result = await askedRestore(flags => HOF.api("/api/admin/trash/restore", { method: "POST", asksItself: true, body: { id, ...flags } }));
       HOF.toast(result.message || "Geri yüklendi.", { type: "success" });
       loadTrash();
     } catch (error) {

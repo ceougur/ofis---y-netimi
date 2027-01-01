@@ -2,7 +2,7 @@
 // Kurulum her hücrede: 1.200'lük fatura (KDV 200) + vadesi sonra gelen 5.000 borç. Sayılar elle: bakiye 6.200 − değersiz − iade − tahsilat.
 //
 // NASIL BOZULUR: tutarın tamamı / bir kısmı değersiz · kutusuz satır · ödenmiş kısmı olan fatura · değersizden sonra bağsız tahsilat · iadeyi Düzenle ile büyütme / küçültme · iptal, silme · Düzenle ile tutar
-//   düşürme, cari değiştirme · taksitli satış · iki değersiz satırı · iki kişi aynı anda iade · devir, ikinci devir · öbür faturaya iade ve yalnız şüpheli alacak (durmamalı).
+//   düşürme, cari değiştirme · taksitli satış · silinmiş iadenin geri yüklenmesi · iki değersiz satırı · iki kişi aynı anda iade · devir, ikinci devir · öbür faturaya iade ve yalnız şüpheli alacak (durmamalı).
 // DERS 59 (hangi yanlış kod geçerdi?): yalnız carinin bakiyesine bakan (2.5.7) → bütün ret hücreleri · yalnız faturanın tutarına bakan → "Ödenmiş" ve "Sonra Ödenen" · yalnız açık kalana bakan → "Kapanmış" ·
 //   her iadeyi durduran → "Yarısı", "Yarısı Tam", "Öbür Fatura", "Şüpheli" · KDV dökümünü okuyup borç dökümünü okumayan → "Kutusuz" · iptal edilmiş / taşınmış faturayı eski tutarıyla sayan → "İptal", "Cari".
 import assert from "node:assert/strict";
@@ -38,6 +38,13 @@ describe("2.5.8 iş 6 — değersiz yazılmış tutarın altına inen iade, ipta
   const duzenle = (o, degisen) => { const b = D.bodies.get(o.f); return D.dene(`invoices/${o.f}/edit`, { ...b, ...degisen }); };
   const fiyat = (o, unitPrice) => duzenle(o, { lines: [{ ...D.bodies.get(o.f).lines[0], unitPrice }] });
   const yaz = (o, tutar, kutu = true) => D.degersiz(o.C, o.did, tutar, "2026-09-01", kutu ? { vatShare: true } : {});
+  // Silinenler'den geri yükleme (S-258-31 = A): iade yeniden girilmiş gibidir, aynı koruma.
+  const silinmisIade = async o => { o.i = (await D.ok("iade", D.api.post(D.w("invoices"), iadeGovde(o, 600, "2026-06-01")))).id; assert.equal((await D.sil(o.i)).status, 200); };
+  const geriYukle = async ref => {
+    const { id } = (await D.ok("Silinenler", D.api.get("/api/admin/trash"))).find(item => item.kind === "invoice" && item.ref === ref);
+    const { status, data } = await D.api.post("/api/admin/trash/restore", { id });
+    return { status, code: data.code, error: data.error };
+  };
 
   // ad: [değersiz yazılan, işlem, beklenen, işlemden sonra bakiye, { kutu, once (değersizden önce), sonra (değersizden sonra, işlemden önce) }]
   const hucreler = {
@@ -61,6 +68,8 @@ describe("2.5.8 iş 6 — değersiz yazılmış tutarın altına inen iade, ipta
     Taksitli: [1200, o => iade(o, 600), RET, 5000, { taksitli: true }],
     "Öbür Fatura": [1200, o => D.dene("invoices", { ...iadeGovde(o, 600, "2026-10-05", o.f2), lines: [{ ...iadeGovde(o, 600, "2026-10-05").lines[0], originLineId: o.line2 }] }), KABUL, 5600, { once: async o => { o.f2 = await D.fatura(o.C, "2026-06-01", { net: 1000, kdv: 20, qty: 10, vade: "2027-06-01" }); o.line2 = (await D.oku(`invoices/${o.f2}`)).lines[0].id; } }],
     Şüpheli: [0, o => iade(o, 600), KABUL, 5600],
+    "Silinmiş İade": [1200, o => geriYukle(o.i), RET, 5000, { once: silinmisIade }],
+    "Silinmiş İade Yarısı": [600, o => geriYukle(o.i), KABUL, 5000, { once: silinmisIade }],
   };
   it("carinin başka borcu varken de durur; değersiz yazılmamış kısmın iadesi serbesttir", { timeout: 120_000 }, async () => {
     const o = {};

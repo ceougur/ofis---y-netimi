@@ -131,6 +131,24 @@ describe("2.5.8 15/4 — her tür kendi süzgecinde", () => {
     await must("değersiz", admin.post(`${D}/${d}/write-off`, { amount: "50", date: "2026-12-07" }));
     await sil("doubtful", "Geciken Müşteri", admin.del(`${D}/${d}/write-offs/${son("account_entries", "account_id = ? AND amount = 50", g)}`));
     await sil("doubtful", "Geciken Müşteri", admin.del(`${D}/${d}`));
+    // 2.5.8 (15/2, 15/3): tek taksit, taksit grubu, mahsup, birlikte silinen faturalar, banka hesabı, POS tanımı, personel kartı.
+    const tk = (await must("taksitli", admin.post(`${W}/plans`, { name: "Taksitli Kart", total: "300", registeredOn: "2026-12-01", mode: "auto", count: "3", firstDue: "2026-12-15", everyMonths: 1 }))).id;
+    await sil("money", "Taksitli Kart", admin.del(`${W}/plans/${tk}/items/${son("plan_items", "plan_id = ?", tk)}`));
+    const grup = (await must("grup", admin.post(`${W}/plans/groups`, { name: "Boş Grup" }))).id;
+    await sil("money", "Boş Grup", admin.del(`${W}/plans/groups/${grup}`));
+    const belge2 = (kind, unitPrice, ek = {}) => must("fatura", admin.post(`${W}/invoices`, { kind, accountId: c, issueDate: "2026-12-20", lines: [{ name: "Hizmet", qty: 1, unitPrice, vatRate: 0 }], payment: { rest: "open" }, force: true, ...ek }));
+    const [s1, a1] = [await belge2("sale", 500), await belge2("purchase", 200, { number: "AL-1" })];
+    const m = await must("mahsup", admin.post(`${W}/invoices/${s1.id}/offsets`, { counterType: "invoice", counterId: a1.id, amount: "200", date: "2026-12-21" }));
+    const mahsup = server.app.store.get("SELECT id FROM invoice_offsets WHERE id = ?", m.offsetId);
+    await must("mahsup kaldır", admin.del(`${W}/invoices/${s1.id}/offsets/${mahsup.id}`));
+    beklenen.invoice.push((await must("düz", admin.get(TRASH))).find(row => row.kind === "invoice-offset").title);
+    await sil("invoice", "2 belge birlikte silindi", admin.post(`${W}/invoices/bulk-delete`, { ids: [s1.id, a1.id], force: true }));
+    await must("hesap", admin.post(`${W}/bank/accounts`, { bankName: "Örnek", name: "Kapanan", kind: "demand", currency: "TRY", usePos: true }));
+    const pos = (await must("POS", admin.post(`${W}/bank/pos`, { name: "Eski POS", bankAccountId: son("bank_accounts", "1"), kind: "physical", providerKind: "bank", tax: "bsmv_incl", valorRule: "business", valorDays: 2, installmentPayout: "monthly" }))).pos;
+    await sil("bank", "Eski POS", admin.del(`${W}/bank/pos/${pos.id}`));
+    await sil("bank", "Örnek · Kapanan", admin.del(`${W}/bank/accounts/${son("bank_accounts", "1")}`));
+    const p = await must("personel", admin.post(`${W}/staff`, { fullName: "Zehra Çalışkan" }));
+    await sil("staff", "Zehra Çalışkan", admin.del(`${W}/staff/${p.id}`));
     // Tablo, belge, serbest sayfa, işlem geçmişi.
     await sil("row", "2026/1 · Ali Veli", admin.post(`${W}/deleted`, { caseKey: "2026/1" }));
     await sil("row", "Eski", admin.post(`${W}/tabs/hide`, { tab: "Eski" }));
@@ -162,7 +180,8 @@ describe("2.5.8 15/4 — her tür kendi süzgecinde", () => {
   it("her tür kendi süzgecinde ve 'Tümü'nde; toplam = satırlar; cari hareketi iki süzgeçte", async () => {
     const duz = await must("düz liste", admin.get(TRASH));
     const tum = await hepsi(admin);
-    assert.deepEqual(tum.rows, duz, "sayfalar = düz liste, aynı sırada");
+    // Birlikte silinenler sayfada tek satırdır, belgeleri içindedir (15/2).
+    assert.deepEqual(tum.rows.flatMap(row => row.members || [row]), duz, "sayfalar = düz liste, aynı sırada");
     assert.equal(tum.total, Object.values(beklenen).flat().length);
     assert.deepEqual([tum.people.length, (await hepsi(admin, { user: tum.people[0].id })).total], [1, tum.total], "Kişi süzgeci her türde çalışır");
     beklenen.money.push("Işıl Çiçekçilik");
@@ -172,13 +191,13 @@ describe("2.5.8 15/4 — her tür kendi süzgecinde", () => {
       else assert.deepEqual(rows.map(row => row.title).sort(), [...titles].sort(), type);
       assert.ok(rows.every(row => TRASH_GROUPS[type].includes(row.kind)), type);
     }
-    assert.deepEqual([...new Set(duz.map(row => row.kind))].sort(), [...new Set(Object.values(TRASH_GROUPS).flat())].sort(), "süzgeçteki her tür denendi, listedeki her türün süzgeci var");
+    assert.deepEqual([...new Set([...duz, ...tum.rows].map(row => row.kind))].sort(), [...new Set(Object.values(TRASH_GROUPS).flat())].sort(), "süzgeçteki her tür denendi, listedeki her türün süzgeci var");
   });
 
   it("ekrandaki Tür seçenekleri sunucunun süzgeçleridir; programın her türü bir süzgeçte", () => {
     const html = readFileSync(new URL("../client/admin.html", import.meta.url), "utf8");
     const select = /<select id="adm-trash-kind">(.*?)<\/select>/s.exec(html)[1];
-    assert.deepEqual([...select.matchAll(/<option value="([^"]+)">/g)].map(found => found[1]).sort(), Object.keys(TRASH_GROUPS).sort());
+    assert.deepEqual([...select.matchAll(/<option value="([^"]+)"/g)].map(found => found[1]).sort(), Object.keys(TRASH_GROUPS).sort());
     const source = readFileSync(new URL("../server/routes/trash.mjs", import.meta.url), "utf8");
     const kinds = [.../const KIND_LABELS = \{(.*?)\n\};/s.exec(source)[1].matchAll(/^ {2}"?([a-z-]+)"?: "/gm)].map(found => found[1]);
     assert.ok(kinds.length > 20, String(kinds.length));
@@ -226,7 +245,8 @@ describe("2.5.8 15/4 — her tür kendi süzgecinde", () => {
     }
     const duz = await must("düz", selin.get(TRASH));
     const sayfali = await hepsi(selin);
-    assert.deepEqual(sayfali.rows, duz);
+    assert.deepEqual(sayfali.rows.flatMap(row => row.members || [row]), duz);
+    assert.ok(!JSON.stringify([duz, sayfali]).includes("Zehra"), "personel yetkisi olmayan silinmiş personel kartını görmez (15/3)");
     assert.deepEqual(sayfali.people.map(person => person.name).sort(), [...new Set(duz.map(row => row.actorName))].sort(), "kişi listesi satırlarda yazan silenlerdir");
     assert.ok(!JSON.stringify(duz).includes("Gizli Kalem") && JSON.stringify(server.app.store.all("SELECT payload_json FROM trash")).includes("Gizli Kalem"));
     assert.equal((await hepsi(selin, { q: "gizli kalem" })).total, 0, "satırda yazmayan bilgi (faturanın kalemi) aranınca bulunmaz");

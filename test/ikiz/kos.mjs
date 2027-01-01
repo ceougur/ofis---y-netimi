@@ -18,7 +18,7 @@ if (bilinmeyen.length || !(adet > 0) || !Number.isInteger(tohum)) {
   process.exit(2);
 }
 const basla = performance.now();
-const rapor = await ikizKos({ tohum, adet, yollar, boz: arg("boz", ""), iadeli: Number(arg("iadeli", 0)), log: satir => console.log(satir) });
+const rapor = await ikizKos({ tohum, adet, yollar, boz: arg("boz", ""), iadeli: Number(arg("iadeli", 0)), karisik: Number(arg("karisik", 0)), arada: Number(arg("arada", 0)), log: satir => console.log(satir) });
 const { ornek, yol, retler, ...toplam } = rapor;
 console.log(`\nİkiz karşılaştırması · tohum ${tohum} · kapsam ${kapsam} · ${((performance.now() - basla) / 1000).toFixed(0)} sn`);
 for (const [ad, s] of Object.entries(yol)) console.log(`  ${s.fark || s.ret ? "✗" : "✓"} ${ad}: ${s.dizi} dizi, aynı ${s.ayni}, farklı ${s.fark}, karar istisnası ${s.istisna}, reddedilen ${s.ret}${YOLLAR[ad].acik ? ` · AÇIK: ${YOLLAR[ad].acik}` : ""}`);

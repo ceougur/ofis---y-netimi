@@ -966,6 +966,15 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     // 2.5.7 (S-255-18 = A): belgenin karta yazdığı fiyatlar etkisi geri alınmadan ÖNCE okunur, kart SONRA yenilenir. removeFor'a konmaz: Düzenle de onu çağırır, belge yeniden yazılmadan kart okunamaz.
     pricesOf: invoiceId => invoicePricesOf(store, invoiceId),
     // traced: belgenin izi yazıldıktan sonra çağrılıyor (Düzenle).
+    restorePrice: (itemId, invoiceId) => restoreCardPrice(store, itemId, invoiceId, lastTraceAt(store)),
+    // 2.5.8 (S-258-31 = A): geri yüklenen faturanın ürünleri — stok geri yüklemeyle azalıp eksiye düşüyorsa sorulur (bütün ürünler tek soruda).
+    levels: itemIds => new Map(itemIds.map(itemId => [itemId, stockLevel(store.get(`${ITEM_SQL} WHERE i.id = ?`, itemId), movesOf(itemId)).qty])),
+    assertLevels(itemIds, before, force = false) {
+      if (force) return;
+      const after = this.levels(itemIds);
+      const short = itemIds.filter(itemId => after.get(itemId) < -1e-9 && after.get(itemId) < before.get(itemId) - 1e-9).map(itemId => ({ ...store.get("SELECT name, unit, kind FROM stock_items WHERE id = ?", itemId), before: before.get(itemId), after: after.get(itemId) })).filter(item => item.kind !== "service");
+      if (short.length) throw new HttpError(409, `Belge geri gelince stok eksiye düşer: ${short.map(item => `“${item.name}” ${qtyText(item.before)} ${item.unit} iken ${qtyText(item.after)} ${item.unit} olur`).join("; ")}.`, { code: "stock-negative", available: short[0].before, after: short[0].after });
+    },
     refreshPrices: (prices, { traced = false } = {}) => refreshCardPrices(store, prices, traced ? lastTraceAt(store) : now()),
     publish: (user, itemIds) => itemIds.forEach(itemId => changed(user, { itemId })),
   };
@@ -1016,7 +1025,12 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     // v2.0.26 (A7, B7): kapanmış dönemdeki hareket geri yüklenmez; tutar kuruşa yuvarlanır; yol katı okunur (tanınmayan yol
     // 400 — önceden sessizce nakit sayılıyordu).
     period?.restoreDate(payload.date, "Bu stok hareketi");
-    const pay = payload.pay === "account" && !accounts()?.exists(payload.accountId) ? "none" : PAY.has(payload.pay) ? payload.pay : "none";
+    // 2.5.8 (S-258-33 = A): cariye yazılmış hareket yarım dönmez (önceden cari silinmişse yalnız miktar dönüyor, borç ya da alacak kayboluyordu).
+    if (payload.pay === "account" && !accounts()?.exists(payload.accountId)) {
+      const name = payload.accountName || store.get("SELECT name FROM accounts WHERE id = ?", payload.accountId)?.name || "";
+      throw new HttpError(409, name ? `“${name}” carisi silinmiş. Önce cariyi geri yükleyin.` : "Hareketin carisi silinmiş. Önce cariyi geri yükleyin.", { code: "stock-restore-account" });
+    }
+    const pay = PAY.has(payload.pay) ? payload.pay : "none";
     const move = { kind: payload.kind, qty: Number(payload.qty) || 0, unitPrice: Number(payload.unitPrice) || 0, amount: roundMoney(Number(payload.amount) || 0), date: payload.date, note: payload.note || "", pay, reason: payload.reason === "return" && payload.kind === "in" ? "return" : payload.reason === "preturn" && payload.kind === "out" ? "preturn" : "", method: pay === "cash" ? methodInput(payload.method) : "cash", accountId: pay === "account" ? payload.accountId : "", isOpening: Number(payload.isOpening) === 1 };
     // GG2 (K13/7): peşin satış/alışın banka hesabı bağı da döner (hesap silinmişse bağsız; söylenir).
     const kept = pay === "cash" ? bank.keepRef(payload.finRef, { method: move.method, date: move.date }) : { ref: "", dropped: "" };
@@ -1061,7 +1075,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       publishAccounts(user, [move.accountId]);
       publishCards(user, cards);
     }
-    return `Stok hareketi geri eklendi${pay !== payload.pay ? " (carisi silindiği için yalnız miktar olarak)" : ""}.${kept.dropped ? ` ${bank.droppedText(kept.dropped)}` : ""}`;
+    return `Stok hareketi geri eklendi.${kept.dropped ? ` ${bank.droppedText(kept.dropped)}` : ""}`;
   }
   const fingerprint = () => {
     const row = store.get("SELECT (SELECT COUNT(*) || '/' || COALESCE(MAX(COALESCE(updated_at, created_at)), '') FROM stock_moves) AS m, (SELECT COUNT(*) || '/' || COALESCE(MAX(updated_at), '') FROM stock_items) AS i");

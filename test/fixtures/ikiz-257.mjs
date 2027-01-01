@@ -45,6 +45,16 @@ export const YOLLAR = {
   "kart-sil-geri": { hazir: "kart", hedef: "kart-sil", geri: "geri-yukle" },
   "tahsilat-sil-geri": { hazir: "in", hedef: "in-sil", geri: "geri-yukle" },
   "cek-sil-geri": { hazir: "cek", hedef: "cek-sil", geri: "geri-yukle" },
+  // 2.5.8 (S-258-31 = A): silinen kaydedilmiş belge bütün etkileriyle döner.
+  "fatura-sil-geri": { hazir: "fatura", hedef: "fatura-siler", geri: "geri-yukle" },
+  "pesin-taksitli-sil-geri": { hazir: "pesin-taksitli", hedef: "pesin-taksitli-siler", geri: "geri-yukle" },
+  "alis-sil-geri": { hazir: "alis", hedef: "alis-siler", geri: "geri-yukle" },
+  "iade-sil-geri": { hazir: "iade", hedef: "iade-siler", geri: "geri-yukle" },
+  "nakit-iade-sil-geri": { hazir: "nakit-iade", hedef: "nakit-iade-siler", geri: "geri-yukle" },
+  "siparis-fatura-sil-geri": { hazir: "siparis-fatura", hedef: "siparis-fatura-siler", geri: "geri-yukle" },
+  // 2.5.8 (S-258-34 = A): silinen tek taksit ve kaldırılan mahsup.
+  "tek-taksit-sil-geri": { hazir: "kart", hedef: "tek-taksit-siler", geri: "geri-yukle", ayrinti: "taksit" },
+  "mahsup-kaldir-geri": { hazir: "mahsup", hedef: "mahsup-kaldir", geri: "geri-yukle", ayrinti: "mahsup" },
   // 2.5.8 Siparişten fatura: açık hesap ya da "Önce Avansı Düş" ile taksitli; geri alınınca siparişin kalanı da ikiziyle aynıdır (iade kalanı hiç değiştirmez).
   "siparis-fatura-iptal": { hazir: "siparis", hedef: "siparis-fatura", geri: "fatura-iptal" },
   "siparis-fatura-sil": { hazir: "siparis", hedef: "siparis-fatura", geri: "fatura-sil" },
@@ -60,8 +70,9 @@ const ASIL = { iade: "fatura", "nakit-iade": "pesin-taksitli", "alis-iade": "ali
 /** Siparişten kesilen belgeler. */
 const SIPARISTEN = ["siparis-fatura", "siparis-taslak"];
 
+// iadeli: araya stoktan iade girme olasılığı. karisik: faturadan iade, iade iptali, stok iadesinin ve faturanın silinmesi de araya girer. arada: kayıt Silinenler'deyken başka iş yapılma olasılığı.
 /** Rastgele dizi: { adim, hedef: hedefin sırası, geri: geri almadan önce yürüyen son adımın sırası }. Tutarlar kuruş (stokta miktar 0,01 adımlı); k: kaç gün önce. */
-export function diziUret(R, yol, { iadeli = 0 } = {}) {
+export function diziUret(R, yol, { iadeli = 0, karisik = 0, arada = 0 } = {}) {
   const { hazir, hedef: tur, geri: geriAdi } = YOLLAR[yol];
   const enCokKart = R.chance(0.6) ? 1 : 3;
   const tutar = () => R.int(5, 150) * 1000 + (R.chance(0.6) ? R.int(0, 99) * 10 : 0);
@@ -71,6 +82,7 @@ export function diziUret(R, yol, { iadeli = 0 } = {}) {
   let hedefVar = false;
   const ekle = a => {
     if (SIPARISTEN.includes(a) && !say("siparis")) ekle("siparis");
+    if (a === "mahsup") for (const b of ["fatura", "alis"]) if (!say(b)) ekle(b);
     k = Math.max(1, k - R.int(0, 6));
     // Belge günü sabit: numara ve tarih sırası bütün dosyada uyuşmalıdır (satış, alış ve satışla aynı seriden numara alan alıştan iade 20, satıştan
     // iade 10 gün önce).
@@ -94,6 +106,12 @@ export function diziUret(R, yol, { iadeli = 0 } = {}) {
       x.t = Math.max(10, Math.floor((asil.t * R.int(1, 10)) / 100) * 10);
       if (a === "nakit-iade") x.nakit = R.chance(0.6) ? x.t : Math.max(1, Math.floor((x.t * R.int(2, 8)) / 10));
     }
+    if (a === "tek-taksit-siler") Object.assign(x, { p: R.int(0, say("kart") - 1), i: R.int(0, 5) });
+    else if (a.endsWith("-siler")) x.f = R.int(0, say(a.slice(0, -6)) - 1);
+    if (a === "mahsup") Object.assign(x, { f: R.int(0, say("fatura") - 1), g: R.int(0, say("alis") - 1) });
+    if (a === "mahsup-kaldir") x.f = R.int(0, say("mahsup") - 1);
+    if (a === "iade-iptal-et") x.f = R.int(0, say("iade") - 1);
+    if (a === "stok-iade-siler") x.f = R.int(0, say("stok-iade") - 1);
     if (a.startsWith("cek-")) x.c = R.int(0, say("cek") - 1);
     if (a === "in-sil") x.h = R.int(0, say("in") - 1);
     adim.push(x);
@@ -101,6 +119,10 @@ export function diziUret(R, yol, { iadeli = 0 } = {}) {
   };
   const rastgele = () => {
     if (iadeli && say("kart") && R.chance(iadeli)) return ekle("stok-iade");
+    if (karisik && R.chance(karisik)) {
+      const olan = [["fatura", "iade"], ["fatura", "iade"], ["fatura", "fatura-siler"], ["iade", "iade-iptal-et"], ["stok-iade", "stok-iade-siler"], ["in", "in-sil"], ["cek", "cek-tahsil"]].filter(([once]) => say(once)).map(([, a]) => a);
+      if (olan.length) return ekle(olan[R.int(0, olan.length - 1)]);
+    }
     if (yol.startsWith("siparis") && R.chance(0.35)) return ekle(R.chance(0.3) ? "siparis" : R.chance(0.8) ? "siparis-fatura" : "siparis-taslak");
     const z = R.int(1, 100);
     if ((z <= 40 && say("kart") < enCokKart) || !say("kart")) return ekle("kart");
@@ -113,12 +135,15 @@ export function diziUret(R, yol, { iadeli = 0 } = {}) {
     return ekle(R.chance(0.4) ? "in" : R.chance(0.85) ? "credit" : "debt");
   };
   for (let i = R.int(2, 5); i > 0; i--) rastgele();
+  if (ASIL[hazir] && !say(ASIL[hazir])) ekle(ASIL[hazir]);
   if (hazir && !say(hazir)) ekle(hazir);
+  // İadenin taksitlerini tükettiği kartın silinecek taksiti yoktur: hedeften hemen önce taksitleri duran bir kart daha.
+  if (tur === "tek-taksit-siler") ekle("kart");
   const x = ekle(tur);
   const hedef = adim.indexOf(x);
   hedefVar = true;
-  // Geri alma dizinin ortasında ya da sonunda. Silinen kayıt geri gelene kadar araya iş girmez: kart Silinenler'deyken yazılan taksitli satış ya da taksit tahsilatı başka bir iştir.
-  const ara = geriAdi === "geri-yukle" ? 0 : R.int(0, 3);
+  // Geri alma dizinin ortasında ya da sonunda. Silinen kayıt geri gelene kadar araya iş girmez (arada istenmedikçe): kart Silinenler'deyken yazılan taksitli satış ya da taksit tahsilatı başka bir iştir.
+  const ara = geriAdi === "geri-yukle" ? (arada && R.chance(arada) ? R.int(1, 3) : 0) : R.int(0, 3);
   for (let i = ara; i > 0; i--) rastgele();
   const geri = adim.length - 1;
   if (R.chance(0.4)) for (let i = R.int(1, 2); i > 0; i--) rastgele();
@@ -160,17 +185,25 @@ async function taraf({ now, company = "" }) {
   };
   const iade = async (o, x, gun, kind, cash = []) => {
     const asil = o.belge.filter(b => b.a === ASIL[x.a])[x.f];
-    return (await ok(x.a, api.post(w("invoices"), { kind, originalId: asil.id, accountId: o.C, issueDate: gun(x.k), lines: [{ originLineId: asil.line, qty: x.t / 1000 }], payment: { ...bos, cash }, force: true, cashForce: true }))).id;
+    const { id } = (await ok(x.a, api.post(w("invoices"), { kind, originalId: asil.id, accountId: o.C, issueDate: gun(x.k), lines: [{ originLineId: asil.line, qty: x.t / 1000 }], payment: { ...bos, cash }, force: true, cashForce: true })));
+    (o.iade ||= []).push({ a: x.a, id });
+    return id;
   };
   const cekIslemi = (o, x, gun, action) => ok(x.a, api.post(w(`cheques/${o.cek[x.c]}/actions`), { action, date: gun(x.k), method: "cash", cashForce: true }));
   const silinen = async id => {
     const row = (await ok("Silinenler", api.get(adres("/api/admin/trash")))).find(item => item.ref === id || item.id.endsWith(`:${id}`));
-    if (!row) throw new Error(`Silinenler'de yok: ${id}`);
+    if (!row) throw Object.assign(new Error(`Silinenler'de yok: ${id}`), { ret: 404 });
     return row.id;
   };
   const adimlar = {
     satis,
-    "stok-iade": async (o, x, gun) => (await satis(o, x, gun, { kind: "in", reason: "return" })).moveId,
+    "stok-iade": async (o, x, gun) => {
+      const { moveId } = await satis(o, x, gun, { kind: "in", reason: "return" });
+      (o.stokIade ||= []).push(moveId);
+      return moveId;
+    },
+    "stok-iade-siler": (o, x) => ok("stok iadesi sil", api.del(w(`stock/${T.item}/moves/${o.stokIade[x.f]}?cashForce=1&force=1`))),
+    "iade-iptal-et": (o, x) => ok("iade iptal", api.post(w(`invoices/${o.iade.filter(r => r.a === "iade")[x.f].id}/cancel`), { reason: "İkiz", force: true, cashForce: true })),
     kart: async (o, x, gun) => {
       await satis(o, x, gun, { installments: { count: x.n, firstDue: gun(x.ilk) } });
       const { plans } = await ok("cari oku", api.get(w(`accounts/${o.C}`)));
@@ -204,6 +237,33 @@ async function taraf({ now, company = "" }) {
       await ok("taslak sil", api.del(w(`invoices/${id}`)));
       return silinen(id);
     },
+    // Mahsup: satış ile alış; tutar iki belgenin o anki açığını aşmaz.
+    mahsup: async (o, x, gun) => {
+      const g = o.belge.filter(b => b.a === "alis")[x.g].id;
+      let f = o.belge.filter(b => b.a === "fatura")[x.f].id;
+      let tutar = 0;
+      // Fatura elle kaydedilmiş tahsilatlarla kapanmışsa açığı kalana kadar yeni fatura yazılır.
+      for (let i = 0; i < 8 && !tutar; i += 1) {
+        if (i) f = await belge(o, { ...x, a: "fatura", k: Number(x.k) ? 20 : x.k, t: 150000 }, gun, { kind: "sale" });
+        const { open, invoices } = await ok("mahsup oku", api.get(w(`invoices/${f}/offsets`)));
+        tutar = Math.min(x.t, kurus(open), kurus(invoices.find(item => item.id === g)?.open || 0));
+      }
+      const { offsetId } = await ok("mahsup", api.post(w(`invoices/${f}/offsets`), { counterType: "invoice", counterId: g, amount: tl(tutar), date: gun(Number(x.k) ? Math.min(x.k, 15) : x.k) }));
+      (o.mahsup ||= []).push({ id: offsetId, f });
+    },
+    "mahsup-kaldir": async (o, x) => {
+      if (!o.mahsup?.[x.f]) throw Object.assign(new Error("kaldırılacak mahsup kurulamadı"), { ret: 409, kod: "mahsup-yok" });
+      return (await ok("mahsup kaldır", api.del(w(`invoices/${o.mahsup[x.f].f}/offsets/${o.mahsup[x.f].id}`))), silinen(o.mahsup[x.f].id));
+    },
+    "tek-taksit-siler": async (o, x) => {
+      let kart = o.kart[x.p];
+      const oku = async () => (await ok("kart oku", api.get(w(`plans/${kart}`)))).items;
+      let items = await oku();
+      if (!items.length) [kart, items] = [(kart = o.kart.at(-1)), await oku()];
+      const { id } = items[x.i % items.length];
+      await ok("taksit sil", api.del(w(`plans/${kart}/items/${id}`)));
+      return silinen(id);
+    },
     "kart-sil": async (o, x) => (await ok("kart sil", api.del(w(`plans/${o.kart[x.p]}?cashForce=1`))), silinen(o.kart[x.p])),
     "cek-sil": async (o, x) => (await ok("çek sil", api.del(w(`cheques/${o.cek[x.c]}?cashForce=1`))), silinen(o.cek[x.c])),
     "in-sil": async (o, x) => (await ok("tahsilat sil", api.del(w(`accounts/${o.C}/entries/${o.tahsilat[x.h]}?cashForce=1`))), silinen(o.tahsilat[x.h])),
@@ -213,6 +273,14 @@ async function taraf({ now, company = "" }) {
     if (kind === "in") o.tahsilat.push(entryId);
     return entryId;
   };
+  // Kaydedilmiş belgenin silinmesi (S-258-31 = A).
+  for (const tur of ["fatura", "pesin-taksitli", "alis", "siparis-fatura", "iade", "nakit-iade"]) adimlar[`${tur}-siler`] = async (o, x) => {
+    const hedef = ((tur.endsWith("iade") ? o.iade : o.belge) || []).filter(b => b.a === tur)[x.f];
+    if (!hedef) throw Object.assign(new Error("silinecek belge kurulamadı"), { ret: 409, kod: "belge-yok" });
+    const { id } = hedef;
+    await ok(`${tur} sil`, api.del(w(`invoices/${id}?cashForce=1&force=1`)));
+    return silinen(id);
+  };
   const geriler = {
     "fatura-iptal": id => ok("iptal", api.post(w(`invoices/${id}/cancel`), { reason: "İkiz", force: true, cashForce: true, stockForce: true })),
     "fatura-sil": id => ok("fatura sil", api.del(w(`invoices/${id}?cashForce=1&force=1&reason=%C4%B0kiz`))),
@@ -221,11 +289,12 @@ async function taraf({ now, company = "" }) {
     "taksit-sil": ({ plan, id }) => ok("taksit sil", api.del(w(`plans/${plan}/entries/${id}?cashForce=1`))),
     "cek-sil": id => ok("çek sil", api.del(w(`cheques/${id}?cashForce=1`))),
     "cek-geri": id => ok("çek geri al", api.post(w(`cheques/${id}/undo`), { cashForce: true, negativeOk: true })),
-    "geri-yukle": id => ok("geri yükle", api.post(adres("/api/admin/trash/restore"), { id, cashForce: true, orderForce: true })),
+    "geri-yukle": id => ok("geri yükle", api.post(adres("/api/admin/trash/restore"), { id, cashForce: true, orderForce: true, stockForce: true })),
   };
   T.yap = (o, x, gun) => adimlar[x.a](o, x, gun);
   T.geriAl = (ad, id, o) => geriler[ad](id, o);
-  T.oku = async (o, geriAlinan = "") => {
+  // ayrinti: bakiyeyi ve kartın dört sayısını değiştirmeyen geri almada bakılan yer — "taksit" kartların taksitleri, "mahsup" faturaların ödenme durumu.
+  T.oku = async (o, geriAlinan = "", ayrinti = "") => {
     const d = await ok("cari oku", api.get(w(`accounts/${o.C}`)));
     // Taksitli faturanın kendi kartı da okunur; geri alınan faturanınki ikizde hiç yoktur, okunmaz.
     const kart = [...o.kart, ...o.belge.filter(b => b.kart && b.id !== geriAlinan).map(b => b.kart)].map(id => {
@@ -234,7 +303,10 @@ async function taraf({ now, company = "" }) {
     });
     const siparis = [];
     for (const { id } of o.siparis) siparis.push((await ok("sipariş oku", api.get(w(`offers/${id}`)))).lines.map(l => `kalan ${l.remaining} taslak ${l.draft} fazla ${l.over}`).join());
-    return { bakiye: kurus(d.totals.balance), gecikmis: kurus(d.totals.overdueDebt), kart, ...(siparis.length ? { siparis } : {}) };
+    const ek = [];
+    if (ayrinti === "taksit") for (const id of o.kart) ek.push((await ok("kart oku", api.get(w(`plans/${id}`)))).items.map(t => [t.dueDate, kurus(t.amount), kurus(t.paid)].join("/")).join());
+    if (ayrinti === "mahsup") ek.push(...(await ok("faturalar", api.get(w(`invoices?account=${o.C}`)))).invoices.map(f => [f.kind, kurus(f.tryPayable), kurus(f.paid), kurus(f.open), f.payState].join("/")).sort());
+    return { bakiye: kurus(d.totals.balance), ...(ek.length ? { ayrinti: ek } : {}), gecikmis: kurus(d.totals.overdueDebt), kart, ...(siparis.length ? { siparis } : {}) };
   };
   /** Bütün dosya: { "kasa cash": kuruş, "stok": miktar, "defter 120": kuruş … }. */
   T.dosya = async () => {
@@ -266,7 +338,7 @@ const tohumOf = (tohum, no) => (Math.imul(tohum, 1_000_003) + no * 7919) >>> 0;
  * yapılmaz) · uretilen: hazır dizi (en küçük örneği yeniden koşmak için).
  * Dönüş: { dizi, ayni, fark, istisna, istisnaOteki, ret, retler, yol: { ad: { dizi, ayni, fark, istisna, ret } }, ornek: [{ no, yol, fark, adim, a, b }] }.
  */
-export async function ikizKos({ tohum = 1, adet = 40, yollar = Object.keys(YOLLAR), boz = "", uretilen = null, iadeli = 0, log = () => {} } = {}) {
+export async function ikizKos({ tohum = 1, adet = 40, yollar = Object.keys(YOLLAR), boz = "", uretilen = null, iadeli = 0, karisik = 0, arada = 0, log = () => {} } = {}) {
   const say = () => ({ dizi: 0, ayni: 0, fark: 0, istisna: 0, ret: 0 });
   const rapor = { tohum, ...say(), istisnaOteki: 0, retler: {}, yol: {}, ornek: [] };
   let A = null;
@@ -292,7 +364,7 @@ export async function ikizKos({ tohum = 1, adet = 40, yollar = Object.keys(YOLLA
       }
       const R = rng(tohumOf(tohum, no));
       R.next();
-      const dizi = uretilen?.[no] || diziUret(R, yollar[no % yollar.length], { iadeli });
+      const dizi = uretilen?.[no] || diziUret(R, yollar[no % yollar.length], { iadeli, karisik, arada });
       const y = (rapor.yol[dizi.yol] ||= say());
       const art = ad => { rapor[ad] += 1; y[ad] += 1; };
       art("dizi");
@@ -307,7 +379,7 @@ export async function ikizKos({ tohum = 1, adet = 40, yollar = Object.keys(YOLLA
           await is();
           return "";
         } catch (error) {
-          if (![400, 409].includes(error.ret)) throw new Error(`dizi ${no + 1} (${dizi.yol}): ${error.message}\n  ${yaz(dizi).join("\n  ")}`, { cause: error });
+          if (![400, 404, 409].includes(error.ret)) throw new Error(`dizi ${no + 1} (${dizi.yol}): ${error.message}\n  ${yaz(dizi).join("\n  ")}`, { cause: error });
           return error.kod || String(error.ret);
         }
       };
@@ -338,11 +410,11 @@ export async function ikizKos({ tohum = 1, adet = 40, yollar = Object.keys(YOLLA
         rapor.retler[`${dizi.yol} ${ret}`] = (rapor.retler[`${dizi.yol} ${ret}`] || 0) + 1;
         continue;
       }
-      const [oa, ob] = [await A.oku(a, a.kimlik[dizi.hedef]), await B.oku(b)];
+      const [oa, ob] = [await A.oku(a, a.kimlik[dizi.hedef], YOLLAR[dizi.yol].ayrinti), await B.oku(b, "", YOLLAR[dizi.yol].ayrinti)];
       const kapanan = a.kart.map((id, i) => icinde.includes(id) && oa.kart[i].endsWith("/closed"));
       const kararli = kapanan.some(Boolean); // S206 / S210 / S211 = A
       const kartFarki = oa.kart.join() !== ob.kart.join();
-      const fark = tekYanli ? (kararli ? [] : [tekYanli]) : [oa.bakiye !== ob.bakiye && "bakiye", !kararli && oa.gecikmis !== ob.gecikmis && "Gecikmiş Borç", !kararli && kartFarki && "kart", String(oa.siparis) !== String(ob.siparis) && "kalan", ...Object.keys(dosya)].filter(Boolean);
+      const fark = tekYanli ? (kararli ? [] : [tekYanli]) : [oa.bakiye !== ob.bakiye && "bakiye", !kararli && oa.gecikmis !== ob.gecikmis && "Gecikmiş Borç", !kararli && kartFarki && "kart", String(oa.siparis) !== String(ob.siparis) && "kalan", String(oa.ayrinti) !== String(ob.ayrinti) && "taksit ya da ödenme durumu", ...Object.keys(dosya)].filter(Boolean);
       if (fark.length) {
         art("fark");
         const satir = { no: no + 1, yol: dizi.yol, fark, dosya, adim: yaz(dizi), a: oa, b: ob, dizi };
@@ -399,13 +471,15 @@ export async function ikizDevir({ yollar }) {
       const { hazir, hedef, geri } = YOLLAR[yol];
       // Devirden gelen kart ve çek silinmez (devir açılış satırı, 409 devir-row): silinip geri yüklenen kayıt yeni yılda açılır; taksit tahsilatı ve çekin işlemleri devirden gelenle sınanır.
       if (yol.startsWith("siparis") && hazir !== "siparis") await herkes(T => T.yap(T.O[yol], { a: "siparis", t: 30000, k: "2027-01-12" }, gun));
+      // Yeni yılda silinip geri yüklenen iadenin aslı, mahsubun iki faturası.
+      if (geri === "geri-yukle") for (const a of hazir === "mahsup" ? ["fatura", "alis"] : ASIL[hazir] ? [ASIL[hazir]] : []) await herkes(T => T.yap(T.O[yol], { a, t: 40000, k: "2027-01-12", n: 2, ilk: "2027-01-15", pesin: 5000 }, gun));
       const yeni = geri === "geri-yukle" || hazir === "siparis" || Object.values(ASIL).includes(hazir) ? hazir : "";
-      if (yeni) await herkes(T => T.yap(T.O[yol], { a: yeni, t: 20000, k: "2027-01-12", s: 0, avans: true, n: 2, ilk: "2027-01-15", pesin: 5000, vade: "2027-02-15" }, gun));
+      if (yeni) await herkes(T => T.yap(T.O[yol], { a: yeni, t: 20000, k: "2027-01-12", f: 0, g: 0, nakit: 9000, s: 0, avans: true, n: 2, ilk: "2027-01-15", pesin: 5000, vade: "2027-02-15" }, gun));
       const son = liste => A.O[yol][liste].length - 1;
-      const x = { a: hedef, t: 7350, k: "2027-01-12", p: hedef === "kart-sil" ? son("kart") : 0, c: hedef === "cek-sil" ? son("cek") : 0, f: 0, s: 0, avans: true, h: son("tahsilat"), n: 2, ilk: "2027-01-15", pesin: 2000, nakit: 7350, vade: "2027-02-15" };
+      const x = { a: hedef, t: 7350, k: "2027-01-12", p: ["kart-sil", "tek-taksit-siler"].includes(hedef) ? son("kart") : 0, i: 1, c: hedef === "cek-sil" ? son("cek") : 0, f: 0, s: 0, avans: true, h: son("tahsilat"), n: 2, ilk: "2027-01-15", pesin: 2000, nakit: 7350, vade: "2027-02-15" };
       const id = await A.yap(A.O[yol], x, gun);
       await A.geriAl(geri, id, A.O[yol]);
-      sonuc.push({ yol, a: await A.oku(A.O[yol], id), b: await B.oku(B.O[yol]) });
+      sonuc.push({ yol, a: await A.oku(A.O[yol], id, YOLLAR[yol].ayrinti), b: await B.oku(B.O[yol], "", YOLLAR[yol].ayrinti) });
     }
     return { sonuc, once, dosya: farkOf(await A.dosya(), await B.dosya()) };
   } finally {

@@ -960,6 +960,7 @@ export function writeOffBalanceGuard(store, party, { action = "cancel", kind = "
       const words = {
         cancel: { what: "Fatura iptal edilemez", act: "iptalden", by: "bu fatura olmasaydı", then: "faturayı iptal edin", op: "iptal" },
         return: { what: "İade faturası kaydedilemez", act: "iadeden", by: "bu iadeyle", then: "iadeyi kaydedin", op: "iade" },
+        "return-restore": { what: "İade faturası geri yüklenemez", act: "geri yüklemeden", by: "bu iadeyle", then: "iadeyi geri yükleyin", op: "iade" },
         edit: { what: "Fatura düzenlenemez", act: "düzenlemeden", by: "bu düzenlemeyle", then: "faturayı düzenleyin", op: "düzenleme" },
         // 2.5.1 M2 tur 4 — S-DKM2T3-1 = A (Borç Yaz satırı) ve aynı sınıftaki taksit kartı (ölçüm: kartın silinmesi / tutarının düşürülmesi Borç Yaz'la aynı sayıları verir).
         "entry-delete": { what: "Borç hareketi silinemez", act: "silmeden", by: "bu silmeyle", then: "borç hareketini silin", op: "borç hareketinin silinmesi" },
@@ -1068,6 +1069,7 @@ export function writeOffDebtGuard(store, party, debtIds, { action = "cancel", wr
       const { what, then, names: [whose, from, Whose] } = {
         cancel: { what: "Fatura iptal edilemez", then: "faturayı iptal edin", names: fatura },
         return: { what: "İade faturası kaydedilemez", then: "iadeyi kaydedin", names: fatura },
+        "return-restore": { what: "İade faturası geri yüklenemez", then: "iadeyi geri yükleyin", names: fatura },
         edit: { what: "Fatura düzenlenemez", then: "faturayı düzenleyin", names: fatura },
         "entry-delete": { what: "Borç hareketi silinemez", then: "borç hareketini silin", names: borc },
         "entry-edit": { what: "Borç hareketi düzeltilemez", then: "borç hareketini düzeltin", names: borc },
