@@ -1,4 +1,4 @@
-<!-- TASLAK. Son adayda docs/2.5.8-DEGISIKLIKLER.md olur. [?] işaretli satırlar S-258-122 / 123'ün, gider sırasının ve altıncı incelemenin sonucuna bağlıdır. -->
+<!-- TASLAK. Son adayda docs/2.5.8-DEGISIKLIKLER.md olur. Gider Ödemesi'nin sırası (S-258-35) kararından sonra 2. ve 3. bölüme birer satır eklenir. 4. bölüm yedinci incelemeden sonra gözden geçirilir. -->
 # DestekOfis 2.5.8 — Değişiklikler
 
 Sürüm notu (CHANGELOG / GitHub) kısadır; ayrıntı bu belgede, kullanıcının göreceği diliyle. Nasıl yapılır bilgisi Kullanım Kılavuzu'nda.
@@ -19,10 +19,10 @@ Güncellemeden sonra yapmanız gereken bir şey yoktur. Hiçbir carinin bakiyesi
 ## 2. Düzeltilenler
 
 - **Taksit kartı:** aynı işin iki kartı tek kart gibi çalışır (önce vadesi gelen taksitten düşer); iade, Mahsup Et ve indirim kendi işinin taksitinden düşer; yanlış girilen ödeme silinince sonraki iade taksitlere yeniden paylaştırılır; borç sonradan büyürse artan kısım kendi vadesiyle durur.
-- **Fatura:** Kalanın Tamamını Tahsil Et müşterinin avansını ve alacağını yeniden istemez; düzeltilen müşteri adı faturaya geçer; değişmeyen faturada stok sorusu çıkmaz; her ay düzenlenen faturanın tekrarı yıl sonu devrinden sonra da sürer.
+- **Fatura:** Kalanın Tamamını Tahsil Et müşterinin avansını ve alacağını yeniden istemez; düzeltilen müşteri adı faturaya geçer; değişmeyen faturada stok sorusu çıkmaz; alışla Mahsup Et yapılmış fatura Düzenle'de mahsup düşülmüş kalanı yazar; her ay düzenlenen faturanın tekrarı yıl sonu devrinden sonra da sürer, aynı işi yeni yılda yeniden kurduysanız ikinci taslak gelmez.
 - **Dar pencere:** fatura ve teklif kalemleri kesilmeden alt alta görünür; telefonda ve küçük pencerede müşteri kutusunun yanındaki düğmeler alta iner.
 - **Şüpheli ve Değersiz Alacak:** değersiz yazılan tutar ve KDV payı kendi faturasından düşer. Değersiz yazılmış borca iade (stok kartından da), iptal ya da silme girerken program durur ve ne yapacağınızı yazar.
-- **Hem alıp hem sattığınız müşteri:** iki tarafta iade varken ödenmiş faturalar "Ödendi" kalır. [?] Ödenmiş fatura ya da taksit gecikmiş görünmez.
+- **Hem alıp hem sattığınız müşteri:** iki tarafta iade varken ödenmiş faturalar "Ödendi" kalır; ödenmiş fatura ya da taksit kartta, takvimde, Vade Takip'te ve hatırlatmada yeniden gecikmiş görünmez.
 - **Yıl sonu devri:** Mahsup Et'te ve Kapatılacak Fatura'da geçen yılın faturası kendi numarası ve tarihiyle çıkar; yeni yılda gelen iade kendi işinin kartından düşer; kapora, indirim, teklif ve siparişler yeni yıla doğru geçer.
 - **Raporlar:** Gider Raporu kasa, banka ve kart giderlerini de gösterir; Taksit Kartları'nda iade, alış ya da Alacak Yaz ile kapanan tutar kendi sütunundadır; belgelerde ve raporlarda kişi ekranda görünen adıyla yazar; Mizan'dan Büyük Defter açılır.
 - **Kayda Git** doğru kişiyi açar; kişi tabloda yoksa program sorar.
@@ -36,8 +36,22 @@ Güncellemeden sonra yapmanız gereken bir şey yoktur. Hiçbir carinin bakiyesi
 - Taksitlendirdiğiniz borca Mahsup Et yaptıysanız tutar artık ilk açık taksitten düşer.
 - Yıl kapandıktan sonra mal iadesi girdiyseniz iade artık kendi işinin taksitinden düşer.
 - Değersiz Alacak'ta yeni kural yalnız güncellemeden sonra yazdıklarınızda geçerlidir; eskiler değişmez.
-- [?] Hem alıp hem sattığınız müşteride ödenmiş satış gecikmiş görünüyorsa düzelir.
+- Hem alıp hem sattığınız müşteride ödenmiş satış ya da taksit gecikmiş görünüyorsa düzelir; sayı Fatura Listesi'yle aynı olur.
+- İki faturası tek taksit kartında olan müşteriden yeni yılda mal iadesi aldıysanız iade artık o karttan düşer, öbür işin taksidi açık kalır.
 
 ## 4. Bilinen Sınırlar
 
-(son adayda iş listesinin BİLİNEN SINIRLAR'ından günlük işte karşılaşılabilecek olanlar yazılır; uç durumlar tek satırda)
+Günlük işte karşılaşabileceğiniz:
+
+- Süren taksidi olan müşteri yeni işin kaporasını faturayla aynı gün verirse Kalanın Tamamını Tahsil Et kaporayı düşmez; alınacak tutarı siz yazın. Kapora bir gün önce girildiyse düşer.
+- Şüpheliye alınan borç orada beklerken Gecikmiş Borç eskisi gibi en eski borçtan düşülür; değersiz yazınca kendi faturasından düşer.
+- Türü "Diğer" olan carinin alacağı Kalanın Tamamını Tahsil Et'te düşülmez; faturadan sonra Mahsup Et ile kapatın.
+- Google Sheets'te TELEFON sütununun başlığını değiştirirseniz sütun tablonun sonuna gider.
+
+Seyrek durumlar (bakiye her birinde doğrudur):
+
+- İndirim yapılmış taksitli satıştan malın bir kısmı geri gelirse sonraki faturanız indirim kadar açık görünebilir.
+- İki faturası tek taksit kartında olan müşteri iadeden önce cariden ödeme yaptıysa Gecikmiş Borç eksik çıkabilir.
+- Hem alıp hem sattığınız müşteride iadeden doğan alacak dururken ikinci bir iade gelirse faturalardan biri açık görünebilir.
+- Aynı gün iki taksitli satış yapıp ikisine ayrı kapora aldıysanız ve kaporalardan birini sildiyseniz kartları yeniden taksitlendirdikten sonra tutarları gözden geçirin.
+- Listeden sıra numarasıyla yapıştırılmış telefon ("5- 0532 …") yanlış numara sayılabilir; baştaki sayıyı silin.
