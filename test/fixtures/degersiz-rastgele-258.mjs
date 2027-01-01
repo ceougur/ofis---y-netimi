@@ -68,11 +68,26 @@ export function modelKalan(o) {
   return { kalan: Object.fromEntries(borc.map(b => [b.key, b.left])), borc };
 }
 
+/** İş 6'nın kuralı (S-258-27 = A) modelden: yeni: işlemden sonraki olaylar. Faturanın kalanı (iadeler, işlem açığı düşürdüyse tahsilat da düşülmüş) ondan değersiz yazılanın altına iniyorsa ret. */
+export function retBeklenir(o, no, yeni) {
+  const yazilan = o.olan.reduce((t, x) => t + (x.dokum || []).reduce((n, [b, , minor]) => n + (b === no ? minor : 0), 0), 0);
+  const f = o.olan.find(x => x.no === no && x.tur === "borc");
+  const oku = olan => {
+    const borc = olan.find(x => x === f);
+    if (!borc) return [0, 0];
+    const tutar = borc.parca.reduce((t, [, n]) => t + n, 0) - olan.reduce((t, x) => t + (x.iade && x.bag === f.ev ? x.t : 0), 0);
+    const { borc: kalemler } = modelKalan({ olan: olan.filter(x => !x.dokum) });
+    return [tutar, kalemler.reduce((t, b) => t + (b.no === no ? b.left : 0), 0)];
+  };
+  const [[tutar0, acik0], [tutar1, acik1]] = [oku(o.olan), oku(yeni)];
+  return yazilan > 0 && tutar1 < tutar0 && yazilan > (acik1 < acik0 ? Math.min(tutar1, acik1) : tutar1);
+}
+
 /** dokumler: başka ağaçta okunmuş saklı dökümler ("müşteri-adım" → döküm; eski kodun modele karşı ölçümü için). Dönüş: sayılar + okunur farklar. */
 export async function degersizRastgele({ tohum, adet, boy = 14, degersizsiz = false, dokumler = null }) {
   const D = degersiz(await dosyaAc(gun(0)));
   const R = rng(tohum);
-  const sonuc = { adim: 0, kabul: 0, ret: {}, ikiz: 0, pencerede: 0, retFarkli: 0, ikizFark: [], pencereFark: 0, model: 0, modelDisi: 0, dokumEtkili: 0, modelFark: [], dokumler: {} };
+  const sonuc = { adim: 0, kabul: 0, ret: {}, ikiz: 0, pencerede: 0, retFarkli: 0, ikizFark: [], pencereFark: 0, model: 0, modelDisi: 0, dokumEtkili: 0, kural: 0, kuralRet: 0, kuralFark: [], modelFark: [], dokumler: {} };
   try {
     D.tik();
     const urun = (await D.yaz("ürün", "stock", { name: "Mal", unit: "Adet", unitPrice: "10", openingQty: "100000", openingCash: false, openingDate: gun(0) })).id;
@@ -94,8 +109,17 @@ export async function degersizRastgele({ tohum, adet, boy = 14, degersizsiz = fa
         if (r.status === 200) { sonuc.kabul += 1; return r.data; }
         const ad = `${x.a} ${r.status} ${r.code}`;
         sonuc.ret[ad] = (sonuc.ret[ad] || 0) + 1;
+        o.sonKod = r.code;
         o.ret.push(`${x.cift ? "çift " : ""}${ad}`);
         return null;
+      };
+      // Faturayı küçülten işlemin kabulü / reddi kurala uyuyor mu (bakiyeyi eksiye götüren işlem ayrı kuralın işidir: bakılmaz).
+      const kural = (no, yeni, r, code) => {
+        if (o.disi || !(r || code === "doubtful-writeoff-invoice")) return;
+        const beklenen = retBeklenir(o, no, yeni);
+        sonuc.kural += 1;
+        if (!r) sonuc.kuralRet += 1;
+        if (beklenen === Boolean(r)) sonuc.kuralFark.push(`#${o.n}${o.kim} ${x.no}:${x.a} ${r ? "kabul edildi" : "durdu"} · ${o.adim.map(yaz).join(" · ")}`);
       };
       const ekle = kayit => o.olan.push({ no: x.no, k: x.k, ...kayit });
       const cikar = no => { o.olan = o.olan.filter(y => y.no !== no); };
@@ -155,13 +179,20 @@ export async function degersizRastgele({ tohum, adet, boy = 14, degersizsiz = fa
           const f = o.id[x.h];
           if (!f?.id) return;
           const r = await dene("invoices", { kind: "sale_return", accountId: o.C, originalId: f.id, issueDate: date, lines: [satir(x.t, { originLineId: f.satir })], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true, cashForce: true });
+          if (!f.plan) kural(x.h, [...o.olan, { no: x.no, k: x.k, tur: "odeme", t: K(x.t), bag: f.id, iade: true }], r, o.sonKod);
           if (!r) return;
           o.id[x.no] = r.id;
-          ekle({ tur: "odeme", t: K(x.t), bag: f.id });
+          ekle({ tur: "odeme", t: K(x.t), bag: f.id, iade: true });
           if (f.plan) o.disi = "taksitli faturanın iadesi kartı küçültür";
         },
         iadeiptal: async () => { if (o.id[x.h] && await dene(`invoices/${o.id[x.h]}/cancel`, { reason: "x", force: true, cashForce: true, stockForce: true })) cikar(x.h); },
-        iptal: async () => { const f = o.id[x.h]; if (f?.id && !f.iptal && await dene(`invoices/${f.id}/cancel`, { reason: "x", force: true, cashForce: true, stockForce: true })) { f.iptal = true; cikar(x.h); } },
+        iptal: async () => {
+          const f = o.id[x.h];
+          if (!f?.id || f.iptal) return;
+          const r = await dene(`invoices/${f.id}/cancel`, { reason: "x", force: true, cashForce: true, stockForce: true });
+          kural(x.h, o.olan.filter(y => y.no !== x.h), r, o.sonKod);
+          if (r) { f.iptal = true; cikar(x.h); }
+        },
       };
       await islem[x.a]();
     };

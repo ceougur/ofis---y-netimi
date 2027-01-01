@@ -184,7 +184,7 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
   // Dosyadaki (canlı ya da arşiv) Değersiz satırları ve şüpheli kayıtlar; kayıtlar kapama sırasıyla.
   function rowsOf(party, db = store) {
     const column = name => (db.get("SELECT 1 AS found FROM pragma_table_info('account_entries') WHERE name = ?", name) ? name : "''"); // arşiv eski düzende olabilir
-    return db.all(`SELECT id, source_id AS recordId, created_at AS at, CAST(ROUND(amount * 100) AS INTEGER) AS minor, ${column("vat_detail")} AS detail, ${column("debt_detail")} AS debts FROM account_entries WHERE account_id = ? AND source = 'doubtful' ORDER BY rowid`, party)
+    return db.all(`SELECT id, source_id AS recordId, date, created_at AS at, CAST(ROUND(amount * 100) AS INTEGER) AS minor, ${column("vat_detail")} AS detail, ${column("debt_detail")} AS debts FROM account_entries WHERE account_id = ? AND source = 'doubtful' ORDER BY rowid`, party)
       .map(row => ({ ...row, detail: detailOf(row.detail), debts: detailOf(row.debts) }));
   }
   // left: listeden çıktığı an (çıkarılıp sonra silinen kayıtta çıkarma anı; updated_at silinme anına kayar).
@@ -358,5 +358,27 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
     const note = Object.entries(other).filter(([, value]) => value > 0).map(([why, value]) => `Tutarın ${minorText(value)}'si ${NOTE_REASON[why]} için o kısma KDV payı hesaplanmadı.`).join(" ");
     return { minor: total, detail, why: "", note, debts: debtsTaken };
   }
-  return { writeOffVatShare, shareStillFree };
+  /**
+   * 2.5.8 iş 6 (S-258-27 = A) — faturadan değersiz yazılmış tutar: { rows: [{ date, recordId, past, minor }], total, left } (kuruş). rows: dökümü faturayı gösteren satırlar (geçen yılın satırı past;
+   * 2.5.8'den önce kutusuz yazılmış satırın faturası bilinmez, sayılmaz); total: faturanın iadeler düşülmüş tutarı (iptal edilmiş ya da başka cariye geçmiş faturada 0); left: Değersiz satırları
+   * yazılmamış sayılınca faturanın açık kalanı (tahsilat da düşülmüş).
+   */
+  function writtenOn(party, invoiceId) {
+    const invoice = lastPart(invoiceId);
+    const own = rowsOf(party);
+    const minorOn = row => (row.debts.length ? row.debts.map(debt => [debt.invoice, debt.minor]) : row.detail.map(part => [part.fatura, part.tutar])).reduce((sum, [id, minor]) => (id === invoice ? sum + minor : sum), 0);
+    const rows = [...pastOf(party, true).rows.map(row => ({ ...row, past: true })), ...own.map(row => ({ ...row, past: false }))]
+      .map(row => ({ date: row.date, recordId: row.recordId, past: row.past, minor: minorOn(row) })).filter(row => row.minor > 0);
+    const moved = store.get("SELECT 1 AS found FROM invoices WHERE id = ? AND account_id <> ?", invoice, party);
+    if (!rows.length || moved) return { rows, total: 0, left: 0 };
+    const debts = [...holdingsOf(party, [{ id: "", date: "9999-12-31", remainingMinor: Number.MAX_SAFE_INTEGER }]).values()].flat();
+    const { refs } = sourcesOf(party, debts);
+    return {
+      rows,
+      total: sourcesOf(party, [{ invoiceId: invoice }]).facts.get(invoice)?.totalMinor || 0,
+      left: debts.reduce((sum, debt, index) => (refs[index].invoice === invoice ? sum + debt.minor : sum), 0),
+    };
+  }
+
+  return { writeOffVatShare, shareStillFree, writtenOn };
 }

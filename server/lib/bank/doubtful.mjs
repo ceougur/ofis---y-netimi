@@ -986,11 +986,7 @@ export function writeOffBalanceGuard(store, party, { action = "cancel", kind = "
         const { year, renewable, lastYear } = archiveOfLine(store, last.date);
         // Son devirden önceki yıl yenilenemez (yenile:son-devir-degil): yol, düzeltme kaydıdır. Borç Yaz ile Değersiz'i aşan kısım carinin gerçek alacağıdır; Alacak Yaz ile geri verilir.
         const extra = -after - total;
-        // Tamamı değersiz yazılmış kayıt yeni yıla taşınmamıştır: yalnız satır silinirse kayıt yeniden açılır ve yenileme bitmez (yenile:tasinan-kalem). Yeni yılda duran kayıt silinirse de bitmez.
-        const carried = lines.map(line => Boolean(store.get("SELECT 1 AS found FROM doubtful_receivables WHERE id = ?", line.recordId || "")));
-        const drop = carried.every(Boolean)
-          ? `Değersiz Alacak satırını silsin (${WRITEOFF_FIX_WHERE})`
-          : `Değersiz Alacak satırını (${WRITEOFF_FIX_WHERE}), ardından ${carried.some(Boolean) ? "yeni yılda görünmeyen (tamamı değersiz yazılmış)" : "aynı"} şüpheli alacak kaydını silsin (kaydın satırındaki × düğmesi)`;
+        const { carried, drop } = pastDropOf(store, lines);
         const fix = renewable
           ? `yönetici Yönetim › Yıl Sonu Devri'nde Devri Yenile ile ${year} yılını açıp ${drop} ve yenilemeyi bitirsin, sonra ${words.then}${carried.every(Boolean) ? "" : "; kalan alacak hâlâ şüpheliyse yeniden Şüpheliye Alın"}`
           : `${year} yılının devri artık yenilenemez (son devir ${lastYear} yılına ait), düzeltme kaydı girin: önce cari kartında Borç Yaz ile ${tl(-after)} yazın, sonra ${words.then}` +
@@ -1034,6 +1030,56 @@ function archiveOfLine(store, date) {
   const year = years.find(row => row.cutoff >= date)?.year || date.slice(0, 4);
   const lastYear = store.renewYear || years.at(-1)?.year || year;
   return { year, lastYear, renewable: year === lastYear };
+}
+// Devredilmiş yılın Değersiz satırlarını Devri Yenile'de silme yolu. Tamamı değersiz yazılmış kayıt yeni yıla taşınmamıştır: yalnız satır silinirse kayıt yeniden açılır ve yenileme bitmez
+// (yenile:tasinan-kalem). Yeni yılda duran kayıt silinirse de bitmez.
+function pastDropOf(store, lines) {
+  const carried = lines.map(line => Boolean(store.get("SELECT 1 AS found FROM doubtful_receivables WHERE id = ?", line.recordId || "")));
+  const drop = carried.every(Boolean)
+    ? `Değersiz Alacak satırını silsin (${WRITEOFF_FIX_WHERE})`
+    : `Değersiz Alacak satırını (${WRITEOFF_FIX_WHERE}), ardından ${carried.some(Boolean) ? "yeni yılda görünmeyen (tamamı değersiz yazılmış)" : "aynı"} şüpheli alacak kaydını silsin (kaydın satırındaki × düğmesi)`;
+  return { carried, drop };
+}
+/**
+ * 2.5.8 iş 6 — S-258-27 = A (kullanıcı 31.12.2026): "Başka borcu olsa da dursun ve yolu yazsın: Değersiz satırını silin, iadeyi girin, kalan 600 için yeniden yazın. Fatura iptali ve tutarın
+ * düşürülmesi de aynı." Kural: işlem faturayı küçültüyorsa kalanı, ondan değersiz yazılmış tutarın altına inemez. Kalan iki ölçünün küçüğüdür: fatura − iadeler; işlem açık kalanı da düşürdüyse
+ * tahsilat da düşülmüş açık. Çağrı writeOffBalanceGuard gibidir (önce kurulur, yazımlardan sonra check). writtenOn: lib/bank/doubtful-vat.mjs. Son devirden ESKİ yılın satırı silinemez
+ * (Devri Yenile yalnız son yılı açar): çıkmaz olmasın diye sayılmaz, işlem eskisi gibi kabul edilir.
+ */
+export function writeOffInvoiceGuard(store, party, invoiceId, { action = "cancel", writtenOn }) {
+  const read = () => {
+    const { rows, total, left } = writtenOn(party, invoiceId);
+    const lines = rows.filter(row => !row.past || archiveOfLine(store, row.date).renewable);
+    return { lines, total, left, written: lines.reduce((sum, row) => sum + row.minor, 0) };
+  };
+  const before = read();
+  if (!before.written) return null;
+  return {
+    check() {
+      const { lines, total, left, written } = read();
+      const room = left < before.left ? Math.min(total, left) : total;
+      if (total >= before.total || written <= room) return;
+      const words = {
+        cancel: { what: "Fatura iptal edilemez", then: "faturayı iptal edin" },
+        return: { what: "İade faturası kaydedilemez", then: "iadeyi kaydedin" },
+        edit: { what: "Fatura düzenlenemez", then: "faturayı düzenleyin" },
+      }[action];
+      const last = lines.at(-1);
+      const many = lines.length > 1 ? `${lines.length} Değersiz Alacak satırıyla` : `${dayText(last.date)} tarihinde`;
+      const again = room > 0 ? `, kalan ${tl(room)} için Değersiz Alacak'ı yeniden yazın` : "";
+      const past = lines.filter(row => row.past);
+      const year = past.length ? archiveOfLine(store, past[0].date).year : "";
+      const fix = past.length
+        ? `yönetici Yönetim › Yıl Sonu Devri'nde Devri Yenile ile ${year} yılını açıp ${pastDropOf(store, past).drop} ve yenilemeyi bitirsin, sonra ${words.then}${again}`
+        : `önce Değersiz Alacak ${lines.length > 1 ? "satırlarını" : "satırını"} silin (${WRITEOFF_FIX_WHERE}), sonra ${words.then}${again}`;
+      throw new HttpError(
+        409,
+        `${words.what}: bu faturanın ${tl(written)} tutarı ${many} değersiz alacak yazılmış; işlemden sonra ${room > 0 ? `faturadan ${tl(room)} kalırdı` : "faturadan bir şey kalmazdı"}. ` +
+          `Faturanın kalanı, değersiz yazılmış tutarın altına inemez; inseydi fark carinin başka borcundan düşerdi. Ne yapmalı: ${fix}. Hiçbir şey kaydedilmedi.`,
+        { code: "doubtful-writeoff-invoice", writeOffMinor: written, limitMinor: room, date: last.date, ...(year ? { year } : {}) },
+      );
+    },
+  };
 }
 const WRITEOFF_FIX_WHERE = "cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi";
 /**
