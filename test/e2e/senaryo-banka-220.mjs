@@ -610,15 +610,19 @@ try {
   const inv = `${modal} .hof-invoices-modal`;
   await step("2.8 alış faturası 1.000: düğmeler yola göre, satır başlığı yolun adı (yol kutusu yok); Havale 600 Garanti (bakiye satırı) + Kalanın Tamamını Öde → Kredi Kartı 400 World; çek satırında Çek Hesabı", async () => {
     await closeAll();
+    const other = await must("avanssız tedarikçi", api.post("/api/workspace/accounts", { name: "Tedarikçi B", type: "supplier", registeredOn: "2026-09-01" }));
+    const pick = async account => {
+      await page.fill(`${inv} [data-acc-query]`, account.name);
+      await page.waitForSelector(`${inv} .hof-acc-picker li[data-id="${account.id}"]`, { timeout: 8000 });
+      await (await page.$(`${inv} .hof-acc-picker li[data-id="${account.id}"]`)).dispatchEvent("mousedown");
+    };
     await page.click("#hof-sidecard [data-action=invoices]");
     await page.waitForSelector(`${inv} [data-act="new"]`, { timeout: 15000 });
     await page.click(`${inv} [data-act="new"]`);
     await page.click(`${inv} [data-scenario="expense_purchase"]`);
     await page.waitForSelector(`${inv} [data-lines]`, { timeout: 10000 });
     await page.fill(`${inv} [data-f="number"]`, "AL-220-1");
-    await page.fill(`${inv} [data-acc-query]`, "Tedarikçi A");
-    await page.waitForSelector(`${inv} .hof-acc-picker li[data-id="${ctx.supplier.id}"]`, { timeout: 8000 });
-    await (await page.$(`${inv} .hof-acc-picker li[data-id="${ctx.supplier.id}"]`)).dispatchEvent("mousedown");
+    await pick({ ...ctx.supplier, name: "Tedarikçi A" });
     await page.click(`${inv} [data-l="0"][data-f="name"]`);
     await page.keyboard.type("Ofis Kirası", { delay: 35 });
     await page.click(`${inv} [data-l="0"][data-f="unitPrice"]`);
@@ -639,6 +643,12 @@ try {
     await typeInto(`${inv} [data-pay="cash"][data-i="0"][data-f="amount"]`, "600");
     const fine = await lineOf(`${inv} [data-inv-balance="0"]`);
     ok(!fine.negative && /İşlemden Sonra: ₺6\.900,00/.test(fine.text), `600 → “${fine.text}”`);
+    // Tedarikçi A'ya önceden ödenen para kalan 400'ü karşılar: yol sorulmaz, nedeni söylenir (S-258-92).
+    await page.click(`${inv} [data-act="pay-rest"]`);
+    const told = await page.waitForFunction(() => document.body.innerText.includes("Kalan tutar yok: 400,00 TL avans düşüldü."), null, { timeout: 8000 }).catch(() => null);
+    ok(Boolean(told) && !(await page.isVisible(`${inv} [data-pay-choose]`)), "avanslı tedarikçide yol sorulmaz, nedeni yazar");
+    await pick(other);
+    await page.waitForFunction(sel => !document.querySelector(sel), `${inv} [data-advance]`, { timeout: 8000 });
     // Kalanın Tamamını Öde: yol sorulur (satırlar yeniden çizilmez); Kredi Kartı → kalan 400 yeni Kredi Kartı satırına, kart seçimi gerekir.
     await page.click(`${inv} [data-act="pay-rest"]`);
     await page.waitForSelector(`${inv} [data-pay-choose]:not([hidden])`, { timeout: 5000 });

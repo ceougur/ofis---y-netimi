@@ -387,6 +387,12 @@ try {
     esit([await taksitler(f), await kalan(s.id)], [[5000, 5000, 5000, 5000, 5000], [0]], "banka yetkisi olmayan satışçının faturası: 5 × 5.000");
   });
 
+  const sormaz = async (soz, ad) => {
+    await page.click(`${F} [data-act="pay-rest"]`);
+    ok(await icinde("body", soz), ad);
+    ok(!(await page.isVisible(`${F} [data-pay-choose]`)), "yol sorusu kapalı");
+  };
+
   await adim("15. Kalanın Tamamını Tahsil Et avansı yeniden istemez (S-258-92)", async () => {
     const yol = async (soru, method = "cash") => {
       await page.click(`${F} [data-act="pay-rest"]`);
@@ -411,9 +417,7 @@ try {
     esit(await yol("Kalan ₺25.000,00 (5.000,00 TL avans düşüldü) hangi yolla tahsil edilsin?"), "25000", "siparişten gelen faturada Nakit satırı 25.000");
     await yazi(`${F} [data-advance]`, "Bu carinin 5.000,00 TL avansı var; fatura kaydedilince kendiliğinden düşer, Peşin'e yeniden yazmayın.", "avans cümlesi durur");
     await shot("15-kalan-avans");
-    await page.click(`${F} [data-act="pay-rest"]`);
-    await page.click(`${F} [data-act="pay-rest-method"][data-method="cash"]`);
-    ok(await icinde("body", "Kalan tutar yok; carinin avansı karşılıyor."), "ikinci basış yazmaz, nedenini söyler");
+    await sormaz("Kalan tutar yok: 5.000,00 TL avans düşüldü.", "ikinci basış yazmaz, nedenini söyler");
     await kaydet();
     await kartaDus();
     esit(await o.bakiye(a), 0, "müşterinin borcu 0");
@@ -467,18 +471,15 @@ try {
     await yazi(`${F} [data-owed]`, "5.000,00 TL alacağı düşüldü; faturayı kapatmak için Mahsup Et.", "yazı kalanın altında durur");
     await page.$eval(`${F} [data-owed]`, node => node.scrollIntoView({ block: "center" }));
     await shot("16-alacak");
-    await page.click(`${F} [data-act="pay-rest"]`);
-    await page.click(`${F} [data-act="pay-rest-method"][data-method="cash"]`);
-    ok(await icinde("body", "Kalan tutar yok; carinin alacağı karşılıyor."), "ikinci basış yazmaz, nedenini söyler");
+    await sormaz("Kalan tutar yok: 5.000,00 TL alacağı düşüldü; faturayı kapatmak için Mahsup Et.", "ikinci basış yazmaz, nedenini söyler");
     await kaydet();
     await kartaDus();
     esit(await o.bakiye(a), 0, "müşterinin borcu 0");
 
     const b = await o.cari("Alacağı Büyük Müşteri", "customer");
     await o.hareket(b, { kind: "credit", amount: 90000, date: "2026-11-03" });
-    await ac(b, "service_sale", 1000);
-    await bas("Kalan ₺0,00");
-    ok(await icinde("body", "Kalan tutar yok; carinin alacağı karşılıyor."), "alacak bütün tutarı karşılarsa satır açılmaz");
+    const hepsi = await ac(b, "service_sale", 1000);
+    await sormaz(`Kalan tutar yok: ${hepsi.toLocaleString("tr-TR", { minimumFractionDigits: 2 })} TL alacağı düşüldü; faturayı kapatmak için Mahsup Et.`, "alacak bütün tutarı karşılarsa yol sorulmaz");
     ok(!(await page.$(tutarKutusu)), "ödeme satırı yok");
 
     const c = await o.cari("Borçlu Tedarikçi", "supplier");

@@ -182,9 +182,9 @@ try {
 
   console.log("\n■ D. Sayfa şeridinden Sayfayı Sil");
   await sayfaKutusunuAc(page); // 2.5.6 K2: sayfalar açılır kutuda
-  const del = await page.$("#hof-pages .hof-page.is-current [data-remove-page]");
-  if (ok(Boolean(del), "açık sayfanın pilinde “Sayfayı Sil” düğmesi")) {
-    await del.click();
+  const SIL = "#hof-pages .hof-page.is-current [data-remove-page]";
+  if (ok(Boolean(await page.$(SIL)), "açık sayfanın pilinde “Sayfayı Sil” düğmesi")) {
+    await page.click(SIL); // silinen sekmenin sayısı birkaç saniye sonra bir kez daha yenilenir, açık kutudaki düğme yeniden çizilir: düğme seçiciyle bulunur
     await page.waitForSelector(`${modal} [data-answer="yes"]`);
     const confirmText = await page.$eval(modal, node => node.textContent);
     ok(/Müşteriler Yeni/.test(confirmText) && /65 kayıt/.test(confirmText), "onayda sayfa adı ve (gizli sekme dahil) 65 kayıt");

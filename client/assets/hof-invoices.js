@@ -1645,10 +1645,10 @@
     const how = form.calc?.owed?.toOffset > 0.004 && form.pay.rest !== "installments" ? `; ${form.kind === "smm" ? "makbuzu" : "faturayı"} kapatmak için Mahsup Et` : "";
     return owed > 0.004 ? `${tlText(owed)} ${form.side === "purchase" ? "borcu" : "alacağı"} düşüldü${how}` : "";
   };
-  const creditNote = form => {
-    const notes = [form.calc?.credit > 0 && restOf(form) > 0.004 ? `${tlText(Math.min(form.calc.credit, restOf(form)))} avans düşüldü` : "", owedNote(form)].filter(Boolean);
-    return notes.length ? ` (${notes.join(", ")})` : "";
-  };
+  const creditNotes = form => [form.calc?.credit > 0 && restOf(form) > 0.004 ? `${tlText(Math.min(form.calc.credit, restOf(form)))} avans düşüldü` : "", owedNote(form)].filter(Boolean).join(", ");
+  const creditNote = form => (creditNotes(form) ? ` (${creditNotes(form)})` : "");
+  // Avans ya da alacak kalanın tamamını karşılıyorsa yol sorulmaz, nedeni söylenir.
+  const coveredNote = form => (restOf(form) > 0.004 && !(restDue(form) > 0.004) ? `Kalan tutar yok: ${creditNotes(form)}.` : "");
   const restVerb = form => (["sale", "smm", "purchase_return"].includes(form.kind) ? "Kalanın Tamamını Tahsil Et" : "Kalanın Tamamını Öde");
   function renderPay() {
     const form = view.form;
@@ -2070,9 +2070,12 @@
     if (amount) amount.textContent = money(restDue(form));
     const credit = body()?.querySelector("[data-pay] [data-pay-choose-credit]");
     if (credit) credit.textContent = creditNote(form);
-    if (!(rest > 0.004)) {
-      const choose = body()?.querySelector("[data-pay] [data-pay-choose]");
-      if (choose) choose.hidden = true;
+    const choose = body()?.querySelector("[data-pay] [data-pay-choose]");
+    if (choose && !choose.hidden && !(restDue(form) > 0.004)) {
+      const inside = choose.contains(document.activeElement);
+      choose.hidden = true;
+      if (inside) button?.focus();
+      if (coveredNote(form) && !form.payPending) HOF.toast(coveredNote(form), { type: "info" });
     }
     const html = restHtml(form);
     if (box.hofHtml === html) return;
@@ -2809,6 +2812,7 @@
       // 2.8: yol sorulur (satırlar yeniden çizilmez); seçilince kalan o yolla yazılır.
       const choose = body()?.querySelector("[data-pay] [data-pay-choose]");
       if (!choose) return;
+      if (choose.hidden && coveredNote(form)) return HOF.toast(coveredNote(form), { type: "info" });
       choose.hidden = !choose.hidden;
       if (choose.hidden) return;
       choose.querySelector('[data-act="pay-rest-method"]')?.focus();
@@ -2833,7 +2837,7 @@
         const rest = restDue(form);
         if (!(rest > 0.004)) {
           renderPay();
-          HOF.toast(restOf(form) > 0.004 ? `Kalan tutar yok; carinin ${form.calc?.credit > 0 ? "avansı" : form.side === "purchase" ? "borcu" : "alacağı"} karşılıyor.` : "Kalan tutar yok; ödeme tamam.", { type: "info" });
+          HOF.toast(coveredNote(form) || "Kalan tutar yok; ödeme tamam.", { type: "info" });
           return;
         }
         index = form.pay.cash.findIndex(item => item.method === method && !(amountNum(item.amount) > 0));
