@@ -1,0 +1,21 @@
+==== BOZULAN
+t38#18 10. alinanCek 450 2026-10-16 bakiye 600
+  09-02 r:borc 1200 (iki kart) #0 · 09-03 p:borc 1000 #1 · 09-04 p:iade 250→1 #2 · 09-12 p:para 300 #4 · 09-18 p:iade 50→1 #5 · 09-28 r:iade 350→0 #6 · 10-11 p:para 600 #7 · 10-16 r:para 450 #8
+  yeni #0:550 #1:0 kart 150,400 gec 50 tak [Tahsil 50]
+  eski #0:600 #1:0 kart 200,400 gec 50 tak []
+  model #0:600 #1:0
+
+t38#18 11. borcSil 350 2026-10-24 bakiye 600
+  09-02 r:borc 1200 (iki kart) #0 · 09-03 p:borc 1000 #1 · 09-04 p:iade 250→1 #2 · 09-12 p:para 300 #4 · 09-18 p:iade 50→1 #5 · 09-28 r:iade 350→0 #6 · 10-11 p:para 600 #7 · 10-16 r:para 450 #8
+  yeni #0:550 #1:0 kart 150,400 gec 50 tak [Tahsil 50]
+  eski #0:600 #1:0 kart 200,400 gec 50 tak []
+  model #0:600 #1:0
+
+t38#18 12. alisIade 150 2026-10-28 bakiye 750
+  09-02 r:borc 1200 (iki kart) #0 · 09-03 p:borc 1000 #1 · 09-04 p:iade 250→1 #2 · 09-12 p:para 300 #4 · 09-18 p:iade 50→1 #5 · 09-28 r:iade 350→0 #6 · 10-11 p:para 600 #7 · 10-16 r:para 450 #8 · 10-28 p:iade 150→1 #9
+  yeni #0:550 #1:0 kart 150,400 gec 200 tak [Tahsil 200]
+  eski #0:750 #1:0 kart 350,400 gec 200 tak []
+  model #0:750 #1:0
+==== belirsiz
+
+==== ayniModelDegil

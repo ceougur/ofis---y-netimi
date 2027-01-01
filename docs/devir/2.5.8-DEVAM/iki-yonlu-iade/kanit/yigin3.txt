@@ -1,0 +1,90 @@
+s-supheli çıkış 0
+supheli kilit 81,82,83 25 10  {"dizi":75,"okuma":1125,"belge":3071,"ikiYonOkuma":366,"ayniDogru":2249,"ayniModelDegil":0,"düzelen":53,"BOZULAN":0,"belirsizYaklasan":0,"belirsizUZAKLASAN":0,"kartUstuYalnizYeni":0,"tekYonDegisen":0,"bakiyeFark":0,"modelBakiyeFark":0,"kartDegisen":0,"kartUstuYeni":0,"kartUstuEski":0,"kartOlculen":0,"gecikmisDegisen":16,"takvimDegisen":65,"s98siz":[0,0,0],"modelsizIkiYon":[256,49],"modelsizTekYon":[464,0],"yanitFark":0,"karsilastirilmayan":0,"raporListeFark":0,"ayniIkiYonFazla":0,"gecikmisUstuYeni":0,"gecikmisUstuEski":0,"gec":[949,160,14,0,2],"kartNet":[0,0,0,0,0]}
+==== BOZULAN
+
+==== belirsiz
+
+==== ayniModelDegil
+s-h6 çıkış 0
+hepsi yok 1,6 20 10  {"dizi":40,"okuma":600,"belge":1525,"ikiYonOkuma":218,"ayniDogru":1446,"ayniModelDegil":28,"düzelen":51,"BOZULAN":0,"belirsizYaklasan":0,"belirsizUZAKLASAN":0,"kartUstuYalnizYeni":0,"tekYonDegisen":0,"bakiyeFark":0,"modelBakiyeFark":0,"kartDegisen":0,"kartUstuYeni":10,"kartUstuEski":10,"kartOlculen":375,"gecikmisDegisen":5,"takvimDegisen":33,"s98siz":[0,0,0],"modelsizIkiYon":[0,0],"modelsizTekYon":[0,0],"yanitFark":0,"karsilastirilmayan":0,"raporListeFark":0,"ayniIkiYonFazla":1,"gecikmisUstuYeni":0,"gecikmisUstuEski":0,"gec":[580,15,5,0,0],"kartNet":[351,24,0,0,0]}
+==== BOZULAN
+
+==== belirsiz
+
+==== ayniModelDegil
+s-hepsi-yok çıkış 0
+hepsi yok 51,52,53,54 25 12  {"dizi":100,"okuma":1700,"belge":4437,"ikiYonOkuma":573,"ayniDogru":4197,"ayniModelDegil":82,"düzelen":151,"BOZULAN":0,"belirsizYaklasan":7,"belirsizUZAKLASAN":0,"kartUstuYalnizYeni":3,"tekYonDegisen":0,"bakiyeFark":0,"modelBakiyeFark":0,"kartDegisen":14,"kartUstuYeni":69,"kartUstuEski":67,"kartOlculen":1037,"gecikmisDegisen":10,"takvimDegisen":119,"s98siz":[0,0,0],"modelsizIkiYon":[0,0],"modelsizTekYon":[0,0],"yanitFark":0,"karsilastirilmayan":0,"raporListeFark":0,"ayniIkiYonFazla":29,"gecikmisUstuYeni":0,"gecikmisUstuEski":0,"gec":[1645,45,10,0,0],"kartNet":[976,48,10,3,0]}
+==== BOZULAN
+
+==== belirsiz
+
+==== ayniModelDegil
+s-hepsi-devir çıkış 0
+hepsi devir 21,22,23,24 25 10  {"dizi":100,"okuma":1500,"belge":3478,"ikiYonOkuma":485,"ayniDogru":3351,"ayniModelDegil":55,"düzelen":68,"BOZULAN":0,"belirsizYaklasan":1,"belirsizUZAKLASAN":0,"kartUstuYalnizYeni":0,"tekYonDegisen":0,"bakiyeFark":0,"modelBakiyeFark":0,"kartDegisen":7,"kartUstuYeni":42,"kartUstuEski":47,"kartOlculen":990,"gecikmisDegisen":10,"takvimDegisen":76,"s98siz":[3,0,0],"modelsizIkiYon":[0,0],"modelsizTekYon":[0,0],"yanitFark":0,"karsilastirilmayan":198,"raporListeFark":0,"ayniIkiYonFazla":30,"gecikmisUstuYeni":0,"gecikmisUstuEski":0,"gec":[1405,85,3,1,6],"kartNet":[909,74,3,0,4]}
+==== BOZULAN
+
+==== belirsiz
+
+==== ayniModelDegil
+s-kartli-kilit çıkış 0
+kartli kilit 31,32,33,34 25 10 aylik {"dizi":100,"okuma":1496,"belge":3356,"ikiYonOkuma":510,"ayniDogru":3145,"ayniModelDegil":19,"düzelen":191,"BOZULAN":0,"belirsizYaklasan":0,"belirsizUZAKLASAN":0,"kartUstuYalnizYeni":0,"tekYonDegisen":0,"bakiyeFark":0,"modelBakiyeFark":0,"kartDegisen":22,"kartUstuYeni":22,"kartUstuEski":35,"kartOlculen":1031,"gecikmisDegisen":32,"takvimDegisen":149,"s98siz":[0,1,0],"modelsizIkiYon":[0,0],"modelsizTekYon":[0,0],"yanitFark":1,"karsilastirilmayan":4,"raporListeFark":0,"ayniIkiYonFazla":15,"gecikmisUstuYeni":0,"gecikmisUstuEski":0,"gec":[1408,56,24,3,5],"kartNet":[981,28,16,1,5]}
+==== BOZULAN
+
+==== belirsiz
+
+==== ayniModelDegil
+s-kartli-devir çıkış 0
+kartli devir 35,36,37,38 25 10  {"dizi":100,"okuma":1500,"belge":3221,"ikiYonOkuma":499,"ayniDogru":3020,"ayniModelDegil":18,"düzelen":177,"BOZULAN":3,"belirsizYaklasan":0,"belirsizUZAKLASAN":0,"kartUstuYalnizYeni":0,"tekYonDegisen":0,"bakiyeFark":0,"modelBakiyeFark":0,"kartDegisen":19,"kartUstuYeni":13,"kartUstuEski":25,"kartOlculen":1080,"gecikmisDegisen":22,"takvimDegisen":145,"s98siz":[1,2,0],"modelsizIkiYon":[0,0],"modelsizTekYon":[0,0],"yanitFark":0,"karsilastirilmayan":216,"raporListeFark":0,"ayniIkiYonFazla":16,"gecikmisUstuYeni":0,"gecikmisUstuEski":0,"gec":[1439,39,15,3,4],"kartNet":[1050,11,11,6,2]}
+==== BOZULAN
+t38#18 10. alinanCek 450 2026-10-16 bakiye 600
+  09-02 r:borc 1200 (iki kart) #0 · 09-03 p:borc 1000 #1 · 09-04 p:iade 250→1 #2 · 09-12 p:para 300 #4 · 09-18 p:iade 50→1 #5 · 09-28 r:iade 350→0 #6 · 10-11 p:para 600 #7 · 10-16 r:para 450 #8
+  yeni #0:550 #1:0 kart 150,400 gec 50 tak [Tahsil 50]
+  eski #0:600 #1:0 kart 200,400 gec 50 tak []
+  model #0:600 #1:0
+
+t38#18 11. borcSil 350 2026-10-24 bakiye 600
+  09-02 r:borc 1200 (iki kart) #0 · 09-03 p:borc 1000 #1 · 09-04 p:iade 250→1 #2 · 09-12 p:para 300 #4 · 09-18 p:iade 50→1 #5 · 09-28 r:iade 350→0 #6 · 10-11 p:para 600 #7 · 10-16 r:para 450 #8
+  yeni #0:550 #1:0 kart 150,400 gec 50 tak [Tahsil 50]
+  eski #0:600 #1:0 kart 200,400 gec 50 tak []
+  model #0:600 #1:0
+
+t38#18 12. alisIade 150 2026-10-28 bakiye 750
+  09-02 r:borc 1200 (iki kart) #0 · 09-03 p:borc 1000 #1 · 09-04 p:iade 250→1 #2 · 09-12 p:para 300 #4 · 09-18 p:iade 50→1 #5 · 09-28 r:iade 350→0 #6 · 10-11 p:para 600 #7 · 10-16 r:para 450 #8 · 10-28 p:iade 150→1 #9
+  yeni #0:550 #1:0 kart 150,400 gec 200 tak [Tahsil 200]
+  eski #0:750 #1:0 kart 350,400 gec 200 tak []
+  model #0:750 #1:0
+s-bagsiz-devir çıkış 0
+bagsiz devir 41,42,43,44 25 10  {"dizi":100,"okuma":1500,"belge":3852,"ikiYonOkuma":417,"ayniDogru":3675,"ayniModelDegil":3,"düzelen":166,"BOZULAN":0,"belirsizYaklasan":0,"belirsizUZAKLASAN":0,"kartUstuYalnizYeni":0,"tekYonDegisen":0,"bakiyeFark":0,"modelBakiyeFark":0,"kartDegisen":0,"kartUstuYeni":0,"kartUstuEski":0,"kartOlculen":0,"gecikmisDegisen":28,"takvimDegisen":116,"s98siz":[4,2,0],"modelsizIkiYon":[0,0],"modelsizTekYon":[0,0],"yanitFark":0,"karsilastirilmayan":0,"raporListeFark":0,"ayniIkiYonFazla":0,"gecikmisUstuYeni":0,"gecikmisUstuEski":0,"gec":[1441,31,25,3,0],"kartNet":[0,0,0,0,0],"ikiOkuma":2}
+==== BOZULAN
+
+==== belirsiz
+
+==== ayniModelDegil
+s-hepsi-vadeli çıkış 0
+hepsi devir 61,62,63,64 25 10  {"dizi":100,"okuma":1500,"belge":3489,"ikiYonOkuma":457,"ayniDogru":3346,"ayniModelDegil":30,"düzelen":111,"BOZULAN":0,"belirsizYaklasan":0,"belirsizUZAKLASAN":0,"kartUstuYalnizYeni":0,"tekYonDegisen":0,"bakiyeFark":0,"modelBakiyeFark":0,"kartDegisen":4,"kartUstuYeni":43,"kartUstuEski":46,"kartOlculen":915,"gecikmisDegisen":9,"takvimDegisen":92,"s98siz":[2,0,0],"modelsizIkiYon":[0,0],"modelsizTekYon":[0,0],"yanitFark":0,"karsilastirilmayan":183,"raporListeFark":0,"ayniIkiYonFazla":9,"gecikmisUstuYeni":0,"gecikmisUstuEski":0,"gec":[1451,40,9,0,0],"kartNet":[868,43,2,0,2]}
+==== BOZULAN
+
+==== belirsiz
+
+==== ayniModelDegil
+s-bagsiz-aylik çıkış 0
+bagsiz kilit 91,92,93,94 25 12 aylik {"dizi":100,"okuma":1700,"belge":4470,"ikiYonOkuma":544,"ayniDogru":4227,"ayniModelDegil":0,"düzelen":240,"BOZULAN":2,"belirsizYaklasan":0,"belirsizUZAKLASAN":1,"kartUstuYalnizYeni":0,"tekYonDegisen":0,"bakiyeFark":0,"modelBakiyeFark":0,"kartDegisen":0,"kartUstuYeni":0,"kartUstuEski":0,"kartOlculen":0,"gecikmisDegisen":20,"takvimDegisen":204,"s98siz":[0,0,0],"modelsizIkiYon":[0,0],"modelsizTekYon":[0,0],"yanitFark":0,"karsilastirilmayan":0,"raporListeFark":0,"ayniIkiYonFazla":0,"gecikmisUstuYeni":0,"gecikmisUstuEski":0,"gec":[1670,10,14,2,4],"kartNet":[0,0,0,0,0]}
+==== BOZULAN
+t94#6 16. satis 600 2027-01-07 bakiye 800
+  09-02 r:borc 850 #0 · 09-03 p:borc 500 #1 · 09-06 p:borc 400 #2 · 09-14 p:iade 100→1 #3 · 09-18 r:iade 250 #4 · 09-23 r:para 250 #5 · 09-29 r:para 100 #6 · 10-06 p:para 150 #7 · 10-08 p:para 500 #8 · 10-10 r:para 400 #9 · 10-24 p:iade 350→2 #10 · 10-26 p:iade 50→2 #11 · 11-04 r:borc 600 #12 · 01-06 r:iade 500→0 #13 · 01-07 r:borc 600 #14
+  yeni #0:0 #1:0 #2:0 #12:100 #14:600 kart  gec 200 tak [Tahsil 200, Tahsil 600]
+  eski #0:0 #1:0 #2:0 #12:200 #14:600 kart  gec 200 tak [Tahsil 200, Tahsil 600]
+  model #0:0 #1:0 #2:0 #12:200 #14:600
+
+t94#6 17. alisIade 200 2027-01-11 bakiye 800
+  09-02 r:borc 850 #0 · 09-03 p:borc 500 #1 · 09-06 p:borc 400 #2 · 09-14 p:iade 100→1 #3 · 09-18 r:iade 250 #4 · 09-23 r:para 250 #5 · 09-29 r:para 100 #6 · 10-06 p:para 150 #7 · 10-08 p:para 500 #8 · 10-10 r:para 400 #9 · 10-24 p:iade 350→2 #10 · 10-26 p:iade 50→2 #11 · 11-04 r:borc 600 #12 · 01-06 r:iade 500→0 #13 · 01-07 r:borc 600 #14
+  yeni #0:0 #1:0 #2:0 #12:100 #14:600 kart  gec 800 tak [Tahsil 200, Tahsil 600]
+  eski #0:0 #1:0 #2:0 #12:200 #14:600 kart  gec 800 tak [Tahsil 200, Tahsil 600]
+  model #0:0 #1:0 #2:0 #12:200 #14:600
+==== belirsiz
+t94#6 15. satisIade 500 2027-01-06 bakiye 200
+  09-02 r:borc 850 #0 · 09-03 p:borc 500 #1 · 09-06 p:borc 400 #2 · 09-14 p:iade 100→1 #3 · 09-18 r:iade 250 #4 · 09-23 r:para 250 #5 · 09-29 r:para 100 #6 · 10-06 p:para 150 #7 · 10-08 p:para 500 #8 · 10-10 r:para 400 #9 · 10-24 p:iade 350→2 #10 · 10-26 p:iade 50→2 #11 · 11-04 r:borc 600 #12 · 01-06 r:iade 500→0 #13
+  yeni #0:0 #1:0 #2:0 #12:100 kart  gec 200 tak [Tahsil 200]
+  eski #0:0 #1:50 #2:0 #12:250 kart  gec 200 tak [Tahsil 200]
+  model #0:0 #1:0 #2:0 #12:200
+BITTI
