@@ -84,7 +84,10 @@ const miktar = (sira, yeni) => async (p, o) => {
   govde.lines[0].qty = yeni;
   await p.ok(`Aralık faturası ${yeni} adet`, p.api.post(p.w(`invoices/${o.f[sira].id}/edit`), { ...govde, ...TAMAM }));
 };
-const arIptal = sira => (p, o) => p.iptal(o.f[sira].id);
+const arIptal = sira => async (p, o) => {
+  await p.iptal(o.f[sira].id);
+  o.k = []; // faturanın kartı da gider
+};
 const YENILE = {
   Y1: { ad: "Aralık faturası iptal edilir", adim: [siparis("01.12"), kes("20.12", 60), kes("08.01", 10)], duzelt: arIptal(0), once: "Kısmen Faturalandı | 70/0/30", sip: "Kısmen Faturalandı | 10/0/90", bakiye: 300 },
   Y2: { ad: "Aralık faturası 60'tan 20'ye düşer", adim: [siparis("02.12"), kes("20.12", 60), kes("08.01", 30)], duzelt: miktar(0, 20), once: "Kısmen Faturalandı | 90/0/10", sip: "Kısmen Faturalandı | 50/0/50", bakiye: 1500 },
