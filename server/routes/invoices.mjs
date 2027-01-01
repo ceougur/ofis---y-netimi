@@ -1451,6 +1451,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // anı (issued_at) kullanılmaz: önceki sürümde düzenlenip sırası kaymış fatura kendiliğinden yer değiştirmesin. Cari değiştiyse cari satırları yeni caride sona yazılır, stok yerinde kalır.
       const oldEndorsed = new Set(store.all("SELECT cheque_id AS id FROM cheque_events WHERE invoice_id = ? AND kind = 'endorse'", existing.id).map(item => item.id));
       const firstMove = store.get("SELECT created_at AS at, created_by AS by FROM account_entries WHERE source = 'invoice' AND source_id = ? ORDER BY created_at, rowid LIMIT 1", existing.id) || null;
+      // Cari önceki düzenlemede değiştiyse cari satırı sondadır; stok satırı kendi yerinden okunur (2.5.8 T2-41).
+      const firstStock = store.get("SELECT created_at AS at, created_by AS by FROM stock_moves WHERE invoice_id = ? ORDER BY created_at, rowid LIMIT 1", existing.id) || firstMove;
       // S-258-77: faturadan sonra iade yazılmışsa azalışın karttaki payı o iadeler yokken ölçülür; kart önce azalış kadar, sonra iadelerle küçülür.
       const coversPast = covers ? returnRecut()?.withoutLater(user, { accountId: existing.accountId, since: firstMove?.at || "" }, coversNow) : null;
       const first = doc.account.id === existing.accountId ? firstMove : null;
@@ -1469,7 +1471,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const recut = existing.kind === "sale_return" && (existing.originalId || doc.original?.archived) && !sameReturn;
       if (recut) undoReturnCuts(user, existing, touched, `İade düzenlendi ${existing.number}`, { ownWithoutRecord: false });
       const pre = recut ? originalStateOf(doc.original, existing.accountId) : null;
-      const written = writeIssued(user, doc, payment, { id: existing.id, force, edit: { ...existing, rebought }, pre, keepEvents, keepers, keepPlan, oldCard, keepCheques, sameReturn, first, firstMove, oldEndorsed });
+      const written = writeIssued(user, doc, payment, { id: existing.id, force, edit: { ...existing, rebought, stockBefore }, pre, keepEvents, keepers, keepPlan, oldCard, keepCheques, sameReturn, first, firstStock, oldEndorsed });
       // S-258-68 = A: düzeltilen iade baştan bu hâliyle yazılmış gibidir; ondan sonraki iadeler kartı yeniden keser.
       if (recut && firstMove) for (const planId of returnRecut()?.recutLater(user, { accountId: existing.accountId, since: firstMove.at, include: first ? existing.id : "", note: `İade düzenlendi ${existing.number}`, grown: touched.grown }).cards || []) touched.plans.add(planId);
       // 2.5.0 İzleyen tur 2 — S241 = A (tasarım §20.1): Düzenle azalışlarının kaydı (payment_json.editCuts; kuyruk ve kapama defteri her kaydı faturaya gelen iade gibi okur — lib/cover-scope.mjs
@@ -4032,7 +4034,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   }
   // MM1: yazılan referans 16 karakter ama harf/rakam dışı (ör. "/") ise ayrıca söylenir.
   const returnRefShape = doc => (doc.returnRef && doc.returnRef.length === 16 && !RETURN_REF.test(doc.returnRef) ? ["İade Edilen Belge No (e-Belge Referansı) yalnız harf (A–Z) ve rakam içermeli."] : []);
-  function writeIssued(user, doc, payment, { id = null, force = {}, defer = false, edit = null, pre = undefined, keepEvents = null, keepers = null, keepPlan = null, oldCard = null, keepCheques = null, sameReturn = false, first = null, firstMove = null, oldEndorsed = null } = {}) {
+  function writeIssued(user, doc, payment, { id = null, force = {}, defer = false, edit = null, pre = undefined, keepEvents = null, keepers = null, keepPlan = null, oldCard = null, keepCheques = null, sameReturn = false, first = null, firstStock = null, oldEndorsed = null } = {}) {
     const s = doc.settings;
     const meta = doc.meta;
     // "Kes, Sonra Gönder" (e-Belge): bütün etkiler şimdi işlenir; resmî numara entegratöre gönderilirken verilir.
@@ -4213,9 +4215,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
             note: noteFor(input),
             reason: stockReason(doc.kind),
             invoiceId,
-            force: force.stock === true,
+            // 2.5.8 T1-22: Düzenle'de faturanın eski ürünü burada sorulmaz; son durum denetimi yalnız stok düzenlemeden öncekinden de eksiye düşerse sorar. Yeni eklenen ürün burada sorulur.
+            force: force.stock === true || edit?.stockBefore.has(input.itemId) === true,
             unitCost: doc.kind !== "purchase" || index !== lastLineOf.get(input.itemId) ? 0 : edit ? editedCardPrice(edit, input.itemId, linePrices[index], recorded.get(input.itemId)) : linePrices[index],
-            first: firstMove && { ...firstMove, by: keepers?.goods({ itemId: input.itemId, kind: stockKind(doc.kind), qty: line.qty })?.createdBy || user.id },
+            first: firstStock && { ...firstStock, by: keepers?.goods({ itemId: input.itemId, kind: stockKind(doc.kind), qty: line.qty })?.createdBy || user.id },
           });
           touched.items.add(input.itemId);
         } else if (input.itemId && doc.kind === "sale") unitCost = saleCostOf(input.itemId, recorded);

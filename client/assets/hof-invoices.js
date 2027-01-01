@@ -759,7 +759,7 @@
       const pos = method === "card" && !corporate;
       return {
         amount: amountText(item.amount), method, lineKey: /^[A-Za-z0-9_-]{1,40}$/.test(String(item.lineKey || "")) ? item.lineKey : `i${index}`, bankAccountId: pos ? "" : item.bankAccountId || "", bound: issued && !pos && item.bankAccountId ? method : "", legacy, legacyMethod: legacy ? method : "",
-        ...(pos ? { posId: item.posId || item.bankAccountId || "", recordedPosId: issued ? item.posId || item.bankAccountId || "" : "", posInstallments: String(item.posInstallments || item.installments || 1), authCode: item.authCode || "", cardLast4: item.cardLast4 || "", posRefundOf: item.posSourceless ? SOURCELESS : item.posRefundOf || "" } : {}),
+        ...(pos ? { posId: item.posId || item.bankAccountId || "", recordedPosId: issued ? item.posId || item.bankAccountId || "" : "", posInstallments: String(item.posInstallments || item.installments || 1), recordedPosInstallments: issued ? String(item.posInstallments || item.installments || 1) : "", authCode: item.authCode || "", cardLast4: item.cardLast4 || "", posRefundOf: item.posSourceless ? SOURCELESS : item.posRefundOf || "" } : {}),
       };
     }),
     // recorded: kaydedilmiş evrakın kendi hesabı — pasife alınmışsa ya da hiç yazılmamışsa Düzenle onu değiştirmez (chequeBankCell; sunucu evrakı kimliğiyle tanır).
@@ -2580,7 +2580,11 @@
         syncNoneNote(target);
       }
       // 2.2.0 (İz 3.2): POS değişince yalnız POS hücresi çizilir (taksit seçenekleri POS'un oranları); taksit değişince önizleme.
-      if (item && target.dataset.pay === "cash" && target.dataset.f === "posId") redrawPosCells({ only: Number(target.dataset.i) });
+      if (item && target.dataset.pay === "cash" && target.dataset.f === "posId") {
+        // Kaydın POS'una dönülünce kaydın taksiti geri gelir (2.5.8 T1-27).
+        if (item.recordedPosInstallments && item.posId === item.recordedPosId) item.posInstallments = item.recordedPosInstallments;
+        redrawPosCells({ only: Number(target.dataset.i) });
+      }
       else if (item && target.dataset.pay === "cash" && posRow(item) && ["posInstallments", "amount"].includes(target.dataset.f)) syncPosCell(Number(target.dataset.i));
       if (target.dataset.pay === "cash") syncInvoiceBalances();
       return refreshRest();
@@ -2881,7 +2885,9 @@
       const dirty = usedLines(form).length && !form.id;
       if (dirty && !(await HOF.confirm({ title: "Form Kapatılsın mı?", message: "Girdiğiniz bilgiler kaydedilmedi. Taslak olarak saklamak için Taslak Olarak Kaydet'i kullanın.", confirmLabel: "Kaydetmeden Kapat", danger: true }))) return;
       view.form = null;
-      return form.id ? loadDoc(form.id) : showList();
+      // Düzenle'den vazgeçen, açtığı belgenin kartına döner (taslaktaki gibi; 2.5.8 T2-62).
+      const cardId = form.id || form.modifyId;
+      return cardId ? loadDoc(cardId) : showList();
     }
     if (act === "save-draft") return submitForm("draft");
     if (act === "issue") return submitForm("issue");

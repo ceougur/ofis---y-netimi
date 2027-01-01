@@ -1431,6 +1431,12 @@ html:not(.hof-can-audit-view) [data-requires="audit.view"] {
 body.hof-chat-open .hof-toasts {
   right: calc(min(420px, 100vw) + 18px);
 }
+/* 2.5.8 T3-51: Mesajlar açıkken bildirim soldan taşmaz. Yanında yer varsa daralır; yoksa (≤ 767) telefondaki gibi Mesajlar'ın üstünde, yazı kutusunun yukarısında durur. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  body.hof-chat-open:where(:not(:has(.hof-modal-backdrop.is-visible))) .hof-toasts {
+    width: min(380px, calc(100vw - 420px - 36px));
+  }
+}
 .hof-chat-head {
   display: flex;
   align-items: center;
@@ -1774,6 +1780,8 @@ body.hof-chat-open .hof-toasts {
   .hof-chat {
     width: 100vw;
   }
+}
+@media (max-width: 767px) {
   body.hof-chat-open .hof-toasts {
     right: 18px;
     bottom: 96px;
@@ -5155,6 +5163,11 @@ body.hof-notice-open .hof-toasts { bottom: calc(18px + var(--hof-notice-space, 1
   .hof-notices { right: 10px; bottom: 10px; width: calc(100vw - 20px); }
   body.hof-notice-open .hof-toasts { bottom: calc(10px + var(--hof-notice-space, 172px)); }
 }
+/* 2.5.8 T3-51: dar ekranda Mesajlar açıkken vade uyarısı da soldan taşmaz; Mesajlar'ın üstünde, yazı kutusunun yukarısında durur, kısa bildirim onun üstünde kalır. */
+@media (max-width: 767px) {
+  body.hof-chat-open .hof-notices { right: 18px; bottom: 96px; width: min(312px, calc(100vw - 36px)); }
+  body.hof-chat-open.hof-notice-open .hof-toasts { bottom: calc(96px + var(--hof-notice-space, 172px)); }
+}
 /* "Gerçekleştirildi" (v2.0.2) */
 .hof-notice-actions button.is-done { border-color: #9cc5ad; background: var(--do-accent-soft); color: var(--do-accent-hover); }
 .hof-notice-actions button.is-done:first-child { border-color: var(--do-accent); background: var(--do-accent); color: #fff; }
@@ -7071,6 +7084,11 @@ body.hof-dense .dynamic-table th {
 .hof-plan-note .hof-empty {
   padding: 0;
   text-align: left;
+}
+/* 2.5.8 T2-50 / T3-36: telefonda "Tümü" düğmesi pencerenin dışına taşıyordu; sığmayan düğme alt satıra iner. */
+@media (max-width: 640px) {
+  .hof-plans-modal .hof-cash-bar .hof-tabs { flex-wrap: wrap; }
+  .hof-plans-modal .hof-cash-bar .hof-tabs button { white-space: nowrap; }
 }
 .hof-plans-modal .hof-plan-section {
   display: flex;
@@ -10692,6 +10710,12 @@ input[type="search"]::-webkit-search-cancel-button {
 .hof-inv-more-head { margin: 4px 0 10px; }
 .hof-inv-more-head summary { cursor: pointer; color: var(--do-accent); font: 700 12.5px var(--do-font); }
 .hof-inv-nextno { display: grid; justify-items: end; gap: 2px; }
+/* 2.5.8 T2-62 (S-258-80 = A): uzun başlık belge no'yu sağdan dışarı itiyordu. Başlık daralır, numara yerinde kalır; telefonda numara başlığın altında, solda (Teklif penceresindeki gibi). */
+.hof-plan-head:has(> .hof-inv-nextno) { grid-template-columns: minmax(0, 1fr) auto; }
+@media (max-width: 640px) {
+  .hof-plan-head:has(> .hof-inv-nextno) { grid-template-columns: minmax(0, 1fr); }
+  .hof-plan-head > .hof-inv-nextno { justify-items: start; }
+}
 .hof-inv-nextno span { color: var(--do-muted); font: 700 11px var(--do-font); }
 .hof-inv-nextno b { font: 800 16px/1 var(--do-display); color: var(--do-ink); letter-spacing: 0.02em; }
 .hof-inv-lines-wrap .hof-plan-section { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
@@ -12092,6 +12116,9 @@ input[type="search"]::-webkit-search-cancel-button {
 /* 2.4.3 MM3: Vergi Ödemesi ve KDV Mahsup Fişi (hof-tax.js) */
 .hof-tax-warn { margin: 6px 0; color: var(--do-warn); font-weight: 700; }
 .hof-tax-h3 { margin: 18px 0 6px; font: 700 13px var(--do-font); }
+/* 2.5.8 T1-32 (S-258-80 = A): bu pencerede açıklama satırları kutudan, tablodan ve düğmeden SONRA gelir; genel sınıfların eksi üst boşluğu onları öndekinin altına sokuyordu. */
+[data-vat-root] > .hof-modal-text { margin-top: 10px; }
+[data-vat-root] > .hof-edit-meta { margin-top: 8px; }
 /* 2.5.1 aday UI turu (UI-3): "Mahsup Edilen Aylar" tablosu 820 px'lik pencereye sığmıyordu — "Mahsuptan Sonra Değişti" rozeti tek satırda tabloyu taşırıyor,
    en yeni mahsubun "Geri Al" düğmesi yalnız yana kaydırınca görünüyordu. Bu tabloda tutar başlıkları ve Durum rozeti satıra kırılır; tutarlar tek satırda kalır. */
 [data-vat-root] .hof-tax-h3 + .hof-rep-table th.num {
