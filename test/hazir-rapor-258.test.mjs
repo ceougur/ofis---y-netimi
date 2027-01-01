@@ -2,7 +2,7 @@
 // "Hazır" süreyle değil HESAP SAYISIYLA ölçülür (raporun kendi kaynağı kaç kez okundu). Her yeni yanıt BAŞTAN HESAPLA bayt bayt aynıdır: baştan hesap, sayaçlar kapatılarak (anahtar yok → saklama yok)
 // aynı uçtan alınır.
 // DERS 59 — "hangi yanlış kod geçerdi?": yalnız cari hareketine bakan sayaç → banka, stok, çek, mahsup ve kilit hücreleri · yalnız bu bağlantının sayacı → "başka bağlantı" · yalnız data_version → bütün API
-//   yazımları · anahtarda gün yok → gün dönümü · süzgeç yok → iki dönem · yetkisi dar olanın maskeli yanıtını saklayan → iki yetki · anahtarı hesaptan sonra alan → "hesap sürerken yazma" ·
+//   yazımları · anahtarda gün yok → gün dönümü, kilit yok → kilit hücresi · süzgeç yok → iki dönem · yetkisi dar olanın maskeli yanıtını saklayan → iki yetki · anahtarı hesaptan sonra alan → "hesap sürerken yazma" ·
 //   işlem içindeki sonucu saklayan → "geri alınan işlem" · sonucu paylaşıp değiştiren → dosyalardan sonra ekran aynı mı · sınırsız saklayan → dokuz dönem.
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync } from "node:fs";
@@ -67,6 +67,20 @@ function olcer(side) {
     }
   };
   return { ac, bastan, kanca };
+}
+
+/** İş boyunca açık bütün dosyaların değişiklik sayaçları aynı sayıyı verir: dosyaları ayıran yalnız saklama yerinin kendisidir. */
+async function esitSayaclarla(is) {
+  const asil = StatementSync.prototype.get;
+  StatementSync.prototype.get = function (...args) {
+    if (this.sourceSQL === "SELECT total_changes() AS n") return { n: 7 };
+    return this.sourceSQL === "PRAGMA data_version" ? { data_version: 7 } : asil.apply(this, args);
+  };
+  try {
+    return await is();
+  } finally {
+    StatementSync.prototype.get = asil;
+  }
 }
 
 /** Değişiklikten sonra: ilk açılış yeniden hesaplar ve baştan hesapla bayt bayt aynıdır; ikinci açılış hesaplamaz ve aynı baytları verir. */
@@ -164,7 +178,7 @@ for (const bugun of ["2026-12-31", "2027-01-02"]) {
 
 describe("süzgeç, yetki, dosyalar, sınır", () => {
   const DONEM = ["from=2026-01-01&to=2026-12-31", "from=2026-11-01&to=2026-11-30"];
-  let side, p, o, musteri, dar, personel;
+  let side, p, o, musteri, dar, yetkisiz;
   before(async () => {
     side = await boot({ now: { time: "2026-12-26T12:00:00+03:00", fixed: true } });
     p = islemler(side.api, ROOT);
@@ -175,7 +189,8 @@ describe("süzgeç, yetki, dosyalar, sınır", () => {
     await p.kayit(musteri, "in", 50, "2026-11-20");
     const rol = await must("rol", side.api.post("/api/admin/roles", { name: "Yalnız Finans", permissions: ["overview.view"] }));
     dar = await createUser(side.server, side.api.client, { username: "dar", role: (rol.role || rol).id });
-    personel = await createUser(side.server, side.api.client, { username: "per", role: "personel" });
+    const bankaci = await must("rol 2", side.api.post("/api/admin/roles", { name: "Yalnız Banka", permissions: ["bank.view", "bank.reports"] }));
+    yetkisiz = await createUser(side.server, side.api.client, { username: "ban", role: (bankaci.role || bankaci).id }); // rapor penceresi açık, bu üç rapor kapalı
     o = olcer(side);
   });
   after(() => side.server.close());
@@ -197,16 +212,16 @@ describe("süzgeç, yetki, dosyalar, sınır", () => {
       const ilk = await o.ac(YASLANDIRMA, "", sira[0]);
       const ikinci = await o.ac(YASLANDIRMA, "", sira[1]);
       assert.equal(ilk.hesap, 1);
-      const [yonetici, yetkisiz] = sira[0] === dar ? [ikinci, ilk] : [ilk, ikinci];
+      const [yonetici, maskeli] = sira[0] === dar ? [ikinci, ilk] : [ilk, ikinci];
       assert.match(yonetici.metin, /Ziraat/);
-      assert.doesNotMatch(yetkisiz.metin, /Ziraat/);
+      assert.doesNotMatch(maskeli.metin, /Ziraat/);
       assert.equal(yonetici.metin, await o.bastan(YASLANDIRMA));
-      assert.equal(yetkisiz.metin, await o.bastan(YASLANDIRMA, "", dar));
+      assert.equal(maskeli.metin, await o.bastan(YASLANDIRMA, "", dar));
       assert.equal((await o.ac(YASLANDIRMA, "", sira[0])).metin, ilk.metin);
     }
     for (const id of [MIZAN, MUTABAKAT, YASLANDIRMA]) {
       await o.ac(id);
-      assert.equal((await personel.raw("GET", `${W}/report-center/${id}`)).status, 403, id);
+      assert.equal((await yetkisiz.raw("GET", `${W}/report-center/${id}`)).status, 403, id);
     }
   });
   it("ekran, PDF ve Excel tek hesaptan; dosyalardan sonra ekranın yanıtı bozulmaz", async () => {
@@ -265,6 +280,13 @@ describe("süzgeç, yetki, dosyalar, sınır", () => {
       assert.equal(sonra.metin, await o.bastan(id), `${ad} · ${id}`);
     }
   });
+  it("kilit sayaçtan ayrıca da anahtardadır", async () => {
+    await esitSayaclarla(async () => {
+      for (const id of [MIZAN, MUTABAKAT, YASLANDIRMA]) assert.deepEqual([(await o.ac(id)).hesap, (await o.ac(id)).hesap], [1, 0], id);
+      await must("kilit", side.api.put("/api/admin/period-lock", { lockedUntil: "2026-01-31", force: true }));
+      for (const id of [MIZAN, MUTABAKAT, YASLANDIRMA]) assert.equal((await o.ac(id)).hesap, 1, id);
+    });
+  });
   it("geri alınan işlem: işlemin içinde okunan rakam saklanmaz", async () => {
     const { compute } = side.app.context.financialStatements;
     const ad = () => side.store.get("SELECT name FROM accounts WHERE id = ?", musteri).name;
@@ -280,20 +302,6 @@ describe("süzgeç, yetki, dosyalar, sınır", () => {
     assert.deepEqual((await compute({ kind: "report", id: "deneme" }, is)).rows, [[gercek]], "geri alındıktan sonra gerçek ad");
   });
 });
-
-/** İş boyunca açık bütün dosyaların değişiklik sayaçları aynı sayıyı verir: dosyaları ayıran yalnız saklama yerinin kendisidir. */
-async function esitSayaclarla(is) {
-  const asil = StatementSync.prototype.get;
-  StatementSync.prototype.get = function (...args) {
-    if (this.sourceSQL === "SELECT total_changes() AS n") return { n: 7 };
-    return this.sourceSQL === "PRAGMA data_version" ? { data_version: 7 } : asil.apply(this, args);
-  };
-  try {
-    return await is();
-  } finally {
-    StatementSync.prototype.get = asil;
-  }
-}
 
 describe("iki şirket, yedekten geri yükleme, devir", () => {
   let side, p, root, iki, ayar;
