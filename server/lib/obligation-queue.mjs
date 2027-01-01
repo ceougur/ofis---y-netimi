@@ -855,7 +855,17 @@ function runQueue(input, mode, pieces) {
   const tagged = result => Object.assign(result, { prepaid, prepaidPasses: passes, prepaidStable: stable });
   // karar (3): kilit duyarlı bağlar varsa önce o bağlar SERBEST sayılarak oynatılır; hedefin kilit gününe kadar bağsız kapanmış kısmı ölçülür, ikinci geçişte bağ yalnız kalanı ayırır.
   if (state.lockLinks.length) {
-    const probe = queueOnce(input, mode, new Map(state.lockLinks.map(link => [link.id, null])), { pieces, forced, prepaid });
+    const shut = new Map(state.lockLinks.map(link => [link.id, null]));
+    // S-258-76 = A: kartın bir kısmı taksitlere bölünmemişse kartın ön ödemesi kilit anındaki gibi, iade daha yokken ölçülür. İade serbestken bölünmemiş kısmı kapatıyor, o kısma sayılacak para taksitlere kayıyordu.
+    if (state.ownCoverRest) {
+      prepaid = null;
+      for (let round = 0; round < limit; round += 1) {
+        const next = prepaidOf(queueOnce(input, mode, shut, { pieces, forced, prepaid }), prepaid);
+        if (samePrepaid(next, prepaid)) break;
+        prepaid = next;
+      }
+    }
+    const probe = queueOnce(input, mode, shut, { pieces, forced, prepaid });
     const caps = new Map();
     const fixedBy = new Map();
     for (const link of state.lockLinks) {
@@ -1343,8 +1353,10 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     if (closedByL === null) return 0; // ölçüm geçişi: bağ serbest
     return Math.max(0, inst.amount - closedByL - (inst.lockTaken || 0));
   };
+  let ownCoverRest = false; // iadenin kestiği kartlardan birinin bölünmemiş kısmı var (runQueue)
   const ownReturnLinks = (link, own, lock) => {
     const ordered = own.flatMap(card => card.installments).sort(s2);
+    if (own.some(card => card.kind === "cover" && card.coverGross > card.coverTotal)) ownCoverRest = true;
     if (!lockCaps && !link.ownLockPushed) for (const inst of ordered) lockLinks.push({ id: `${link.id}:${inst.key}`, targetKey: inst.key, lock });
     // 2.5.3 P1: kayıtlı iadenin kaydındaki taksiti kartta artık YOKSA (Otomatik Dağıt / taksit silme yeni taksitler yazdı) o kısım kaydı olmayan iade gibi en eski açıktan (heldMissing).
     let cap = link.heldDone ? link.heldMissing || 0 : Infinity;
@@ -2135,7 +2147,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     const cut = front.reduce((sum, [, amount]) => sum + amount, 0);
     card.wanted = { advance, trim: overhang + Math.max(natural, cut), front, extra: Math.max(0, cut - natural) };
   }
-  return { mode, items, itemByKey, cards, lockLinks };
+  return { mode, items, itemByKey, cards, lockLinks, ownCoverRest };
 }
 
 // M13 (S3): açık şüpheli kayıtların kalanı, kayıt gününe kadar doğmuş açık borç kalemlerinden S2 sırasıyla şüpheli kuyruğuna (yetmezse sonrakilerden). assemble ve doubtfulBefore'un TEK kuralı.
@@ -2704,18 +2716,20 @@ function assemble(input, side, net) {
       if (cut > 0) cutRows.set(inst.itemId || "rest", cut);
       // 2.5.3 P1: taksiti kapatan satış iadelerinin payı (iade kimliği → TL) — iadenin YAZILDIĞI ANDAKİ kesim kaydı bundan okunur (routes/invoices.mjs captureHeld; yalnız iade varsa alan var).
       let byNote = null;
+      let ownNote = null; // içinden: iadenin kendi işinin kartı olduğu için kapattığı (ownReturnLinks); kalanı bağsız dağılmıştır
       for (const c of inst.closures) {
         if (c.reverse || c.payer?.kind !== "note" || c.payer.line?.origin !== "invoice" || !(c.amount > 0)) continue;
         const id = String(c.payer.line.sourceId || "");
         (byNote ||= {})[id] = (byNote[id] || 0) + c.amount;
+        if (c.mode === "linked") (ownNote ||= {})[id] = (ownNote[id] || 0) + c.amount;
       }
-      if (byNote) for (const id of Object.keys(byNote)) byNote[id] = tl(byNote[id]);
+      for (const notes of [byNote, ownNote]) for (const id of Object.keys(notes || {})) notes[id] = tl(notes[id]);
       // S-258-7 = A: taksitten düşen indirimler (cari satırı → TL); nettedNote'un içindedir, ekranda kendi adıyla (İndirim).
       let discounts = null;
       for (const c of input.discounts ? inst.closures : []) if (!c.reverse && input.discounts.has(String(c.payer?.line?.id))) (discounts ||= {})[c.payer.line.id] = roundMoney((discounts[c.payer.line.id] || 0) + tl(c.amount));
       // S-258-51 = A: faturanın kartında bölünmemiş kısmın düşen avansla kapanan payı (fatura kutuluysa); sonradan alınan para avans değildir.
       const deducted = inst.itemId ? 0 : Math.min(inst.amount - inst.left, Math.round((Number(deductedBy.get(card.planId)) || 0) * 100));
-      map.set(inst.itemId || "rest", { ...(deducted > 0 ? { deducted: tl(deducted) } : {}), remaining: tl(inst.left), doubtful: tl(held.get(inst.key) || 0), paid: tl(inst.amount - inst.left), collected: tl(collected), returned: tl(returned), byAccount: tl(byAccount), amount: tl(inst.amount), vade: inst.vade, seq: inst.seq || 0, ...(byNote ? { byNote } : {}), ...(discounts ? { discounts } : {}), ...(nettedNote > 0 ? { nettedNote: tl(nettedNote) } : {}), ...(nettedBuy > 0 ? { nettedBuy: tl(nettedBuy) } : {}) });
+      map.set(inst.itemId || "rest", { ...(deducted > 0 ? { deducted: tl(deducted) } : {}), remaining: tl(inst.left), doubtful: tl(held.get(inst.key) || 0), paid: tl(inst.amount - inst.left), collected: tl(collected), returned: tl(returned), byAccount: tl(byAccount), amount: tl(inst.amount), vade: inst.vade, seq: inst.seq || 0, ...(byNote ? { byNote } : {}), ...(ownNote ? { ownNote } : {}), ...(discounts ? { discounts } : {}), ...(nettedNote > 0 ? { nettedNote: tl(nettedNote) } : {}), ...(nettedBuy > 0 ? { nettedBuy: tl(nettedBuy) } : {}) });
       if (inClass && inst.itemId) loose.push([map.get(inst.itemId), inst.closures.reduce((sum, c) => (!c.reverse && c.mode !== "linked" && typeOf(c.payer) === "tahsilat" ? sum + c.amount : sum), 0)]);
     }
     // Sınıftaki kartın (iade kilitli yılın satışına yazılmış; kart küçülmez) yalnız bölünmemiş kısmı burada okunur: taksitlerinin payı yukarıda, kapatan para aşağıda ayrılır.
@@ -2737,7 +2751,9 @@ function assemble(input, side, net) {
       let money = 0;
       for (const originalId of keptCoverOriginals.get(card.planId) || []) {
         const doc = net.itemByKey.get(`inv:${originalId}`);
-        for (const c of doc?.closures || []) if (!c.reverse && c.payer && !c.payer.due && c.payer.kind !== "note" && !isReturnPayer(c.payer)) money += c.amount - (closureUsed.get(c) || 0); // bölünmemiş kısmı kapatan para bir kez sayılır
+        let paid = 0;
+        for (const c of doc?.closures || []) if (!c.reverse && c.payer && !c.payer.due && c.payer.kind !== "note" && !isReturnPayer(c.payer)) paid += c.amount - (closureUsed.get(c) || 0); // bölünmemiş kısmı kapatan para bir kez sayılır
+        money += Math.max(0, paid - (doc?.advClaimed || 0)); // kartın ön ödemesi sayılan para taksitlerinin Ödenen'inde zaten var
       }
       let move = Math.round(money);
       for (const row of map.values()) {

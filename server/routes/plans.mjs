@@ -14,7 +14,7 @@ import { bankForm } from "../lib/bank/module-ref.mjs";
 import { posMetaOf } from "../lib/bank/pos.mjs";
 import { ledgerBalanceMinor, writeOffBalanceGuard } from "../lib/bank/doubtful.mjs";
 import { canUser, seesPlans } from "../lib/permissions.mjs";
-import { allocate, dayText, daysUntil, distribute, isoDay, mapHeaders, parseDay } from "../lib/plans.mjs";
+import { allocate, dayText, daysUntil, distribute, isoDay, mapHeaders, parseDay, unplannedCut } from "../lib/plans.mjs";
 import { createAccountLines } from "../lib/account-lines.mjs";
 import { oldRulePinnedPlans } from "../lib/ledger-opening.mjs";
 import { itemNumbers, itemText, numberedView, planItemNumbers, withNo } from "../lib/plan-item-no.mjs";
@@ -1199,14 +1199,15 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const plan = { id: row.id, name: row.name, total: Number(row.total) || 0 };
     const cut = roundMoney(Math.min(Number(amount) || 0, plan.total));
     if (!(cut > 0.005)) return 0;
-    if (!Array.isArray(list) || !list.length) {
+    if (!Array.isArray(list)) {
       cutPlan(plan, cut, user, { accountId: row.accountId, reason: note || "İade", order: "tail", log });
       return cut;
     }
     const items = itemsOf(planId);
     const left = new Map(items.map(item => [item.id, Number(item.amount) || 0]));
     const targets = [];
-    let rest = cut;
+    // Kaydın taksitlere yazılmayan kısmı iade yazılırken kartın taksitlere bölünmemiş kısmındaydı: oradan düşer (S-258-76 = A).
+    let rest = roundMoney(cut - Math.min(unplannedCut(cut, list), Math.max(0, unplannedOf(planId, items))));
     const take = (item, wanted) => {
       const amountTaken = roundMoney(Math.min(rest, wanted, left.get(item.id) || 0));
       if (!(amountTaken > 0.005)) return;
@@ -1476,6 +1477,10 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     }
     return cuts.length ? cuts : null;
   }
+  // Kartın iadeden önceki Kalan'ı.
+  const leftBefore = (before, planId) => Number(shownTotalsOf(before.cards.find(plan => plan.id === planId), before.view)?.remaining) || 0;
+  // Geçen yılın taksitli faturasının kendi kartı da değilse Mevcut Borç kartıdır.
+  const isCover = (planId, accountId) => Boolean(store.get("SELECT 1 AS found FROM plans WHERE id = ? AND covers_balance = 1 AND COALESCE(invoice_id, '') = '' AND deleted_at IS NULL", planId)) && !pastOwnCard(planId, accountId);
   const bankLinkedText = count => `Bu kartta banka hesabına bağlı ${count} tahsilat/iade var; kart silinmez. Önce o hareketleri karttan tek tek silin (banka hesabından düşer, eksi bakiye denetlenir), sonra kartı silin.`;
   const GROW_COVER = "Bu kart carinin açıldığı günkü borcunu taksitlendirir; tutarı büyütülemez (küçültülebilir). Sonradan doğan borç için cari kartında + Taksit Planı → Carinin Mevcut Borcu ile yeni kart açın.";
   function assertRestorable(planId) {
@@ -3037,5 +3042,5 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // ikinci kez saymaz; aktarma "kartı var" der.
   const linkedCases = source => new Set(store.all("SELECT case_key AS k FROM plans WHERE deleted_at IS NULL AND case_key <> '' AND case_source = ?", source || "").map(row => row.k));
 
-  return { coverBefore, cutOwnCover, respreadPlan, respreadDiscount, respreadAfter, respreadRestored, lastDiscountedCard, carryDiscounts, discountGuard, assertDiscountDay, assertDiscountEdit, assertDiscountHome, shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, invoiceCovers, invoiceShares, assertRestorable, assertRestoredFits, assertCloseOpen, bouncedOf, assertRoom, collectRoom: planId => roomOf(planId)?.left ?? null, closeDayOf, trimCovers, shrinkPlan, shrinkListed, shrinkTail, heldOwnRemaining, cutTargets, settleCoverOnCancel, debtCovers, shrinkForDebt, regrowForDebt, settleGrown, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
+  return { coverBefore, cutOwnCover, leftBefore, isCover, respreadPlan, respreadDiscount, respreadAfter, respreadRestored, lastDiscountedCard, carryDiscounts, discountGuard, assertDiscountDay, assertDiscountEdit, assertDiscountHome, shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, invoiceCovers, invoiceShares, assertRestorable, assertRestoredFits, assertCloseOpen, bouncedOf, assertRoom, collectRoom: planId => roomOf(planId)?.left ?? null, closeDayOf, trimCovers, shrinkPlan, shrinkListed, shrinkTail, heldOwnRemaining, cutTargets, settleCoverOnCancel, debtCovers, shrinkForDebt, regrowForDebt, settleGrown, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
 }
