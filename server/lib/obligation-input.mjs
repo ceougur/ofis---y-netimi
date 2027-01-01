@@ -144,7 +144,10 @@ export function createObligationInput({ store }) {
     if (!debtColumn) return [];
     return store.all(`SELECT id, account_id AS accountId, debt_detail AS debts FROM account_entries WHERE ${accountId ? "account_id = ? AND +source" : "source"} = 'doubtful' AND debt_detail <> ''`, ...(accountId ? [accountId] : []));
   }
-  const writeOffMap = rows => new Map((rows || []).map(row => [row.id, parseJson(row.debts, [])]).filter(([, debts]) => Array.isArray(debts) && debts.length));
+  const writeOffMap = rows => {
+    const writeOffs = new Map((rows || []).map(row => [row.id, parseJson(row.debts, [])]).filter(([, debts]) => Array.isArray(debts) && debts.length));
+    return writeOffs.size ? { writeOffs } : {}; // dolu satırı olmayan carinin girdisi değişmez
+  };
   function batchSettleInput(accountId, lines, tables, day) {
     const links = new Map(tables.baseLinks.get(accountId) || []);
     const chequeEvents = new Map();
@@ -152,7 +155,7 @@ export function createObligationInput({ store }) {
     chequeLinks(tables.eventsOf.get(accountId) || [], tables.planned, links, chequeEvents, reversals);
     const offsets = (tables.offsetsOf.get(accountId) || []).map(({ accountId: _, ...offset }) => ({ ...offset, label: offsetLabel(offset) }));
     const invoices = (tables.invoicesOf.get(accountId) || []).map(({ accountId: _, ...item }) => (item.planId ? { ...item, planTotal: tables.planTotals.get(item.planId) || 0, schedule: (tables.scheduleOf.get(item.planId) || []).map(({ planId: __, ...row }) => row) } : item));
-    return { lines: withoutExpensePairs(lines), invoices, links, chequeEvents, reversals, offsets, writeOffs: writeOffMap(tables.writeOffsOf.get(accountId)), today: day };
+    return { lines: withoutExpensePairs(lines), invoices, links, chequeEvents, reversals, offsets, ...writeOffMap(tables.writeOffsOf.get(accountId)), today: day };
   }
   // Veri tabanı işleminin içinde (yazmalar henüz kesinleşmemiş, geri alınabilir) önbellek ne okunur ne yazılır: geri
   // alınan işlemin durumu saklanıp sonra gösterilmesin (total_changes() geri alınca azalmaz).
@@ -455,7 +458,7 @@ export function createObligationInput({ store }) {
       plansById.set(invoice.id, { planTotal: Number(plan?.total) || 0, schedule });
     }
     const dueDates = withDue ? new Map(store.all("SELECT id, due_date AS dueDate FROM account_entries WHERE account_id = ? AND +source = '' AND kind IN ('debt', 'credit') AND due_date <> ''", accountId).map(row => [row.id, row.dueDate])) : null;
-    return { lines: withoutExpensePairs(ledger), invoices: all.map(item => ({ ...item, ...(plansById.get(item.id) || {}) })), links, chequeEvents, reversals, offsets, writeOffs: writeOffMap(ledger.some(line => line.origin === "doubtful") ? writeOffDebts(accountId) : []), today: day, ...(dueDates ? { dueDates } : {}) };
+    return { lines: withoutExpensePairs(ledger), invoices: all.map(item => ({ ...item, ...(plansById.get(item.id) || {}) })), links, chequeEvents, reversals, offsets, ...writeOffMap(ledger.some(line => line.origin === "doubtful") ? writeOffDebts(accountId) : []), today: day, ...(dueDates ? { dueDates } : {}) };
   }
   // 2.5.0 Ç5-A tur 3b (§18.11 (4)): carinin SATIRLARI da modülün kendisinden (lib/account-lines.mjs — routes/accounts.mjs allLedgers'ın satır kuralı, routes/plans.mjs'in kart haritası;
   // servis ağacı yok). Taşıma değil: yalnız taşınan parçaları bağlar. Eski "satırlar parametreyle" yolları (accountSettleInput / batchSettleInput) AYNEN kalır.
