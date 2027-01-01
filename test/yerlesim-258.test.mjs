@@ -68,6 +68,13 @@ describe("T1-36 — Kaydet ve Gönder, belge türü hesaplanmadan (meta ve hesap
     assert.deepEqual(await yuru({ efatura: true, earsiv: true, esmm: false }, "smm"), [KAYDET, KAYDET]);
     assert.deepEqual(await yuru({ efatura: false, earsiv: false, esmm: true }, "sale"), [KAYDET, KAYDET]);
   });
+  it("yalnız e-Fatura işaretli firmada düğme açılışta vardır (mükellef cariye gönderilebilir); gönderilebilecek belge hiçbir zaman baştan gizlenmez", async () => {
+    const { meta } = await oku({ efatura: true, earsiv: false, esmm: false });
+    for (const kind of ["sale", "purchase_return"]) assert.deepEqual(dugmeler(meta, { kind, calc: null, profile: "" }), GONDER, kind);
+    assert.deepEqual(dugmeler(meta, { kind: "sale", calc: { profile: "TICARIFATURA" }, profile: "" }), GONDER);
+    // SINIR: mükellef olmayan caride tür ancak hesapla belli olur (KAGIT); düğme o ana dek görünür.
+    assert.deepEqual(dugmeler(meta, { kind: "sale", calc: { profile: "KAGIT" }, profile: "" }), KAYDET);
+  });
   it("hesap hata verirse: kayıtlı e-Belge taslağında düğme kalır; karşı tarafın belgesinde hiç olmaz", async () => {
     const { meta } = await oku({ efatura: false, earsiv: false, esmm: false });
     assert.deepEqual(dugmeler(meta, { kind: "sale", calc: null, profile: "EARSIVFATURA" }), GONDER, "bilinen tür tahminden önce gelir");
@@ -138,7 +145,7 @@ describe("T1-37 — Hangi Taksite: seçilenin tam yazısı kapalı kutudan da ok
 
 describe("T3-50 / T4-31 — satırsız sayfadan dönünce kart alanları Belgeler'in üstünde kalır", () => {
   /** Kartın paneli: yalnız kardeş sırası. React'in işi aynen: alanları kaldırır, yeniden çizince yerine koyacağı kardeşi olmadığından SONA ekler. */
-  function kur() {
+  function kur({ isaretli = [] } = {}) {
     const tasinan = [];
     class Dugum {
       constructor(ad) { Object.assign(this, { ad, cocuk: [], parentNode: null, dataset: {}, hidden: false, innerHTML: "" }); }
@@ -153,8 +160,10 @@ describe("T3-50 / T4-31 — satırsız sayfadan dönünce kart alanları Belgele
       get previousElementSibling() { return this.parentNode?.cocuk[this.parentNode.cocuk.indexOf(this) - 1] || null; }
       get nextSibling() { return this.parentNode?.cocuk[this.parentNode.cocuk.indexOf(this) + 1] || null; }
       after(node) { node.kopar(); this.parentNode.cocuk.splice(this.parentNode.cocuk.indexOf(this) + 1, 0, node); node.parentNode = this.parentNode; }
+      before(node) { this.parentNode.insertBefore(node, this); }
+      remove() { this.kopar(); }
       compareDocumentPosition(node) { const liste = this.parentNode.cocuk; return liste.indexOf(node) > liste.indexOf(this) ? 4 : 2; }
-      querySelector(secici) { return this.cocuk.find(node => `.${node.ad}` === secici || `#${node.ad}` === secici) || null; }
+      querySelector(secici) { return this.cocuk.find(node => `.${node.ad}` === secici.replace(":scope ", "") || `#${node.ad}` === secici) || null; }
       addEventListener() {}
       setAttribute() {}
     }
@@ -162,17 +171,19 @@ describe("T3-50 / T4-31 — satırsız sayfadan dönünce kart alanları Belgele
     const react = adlar => { for (const ad of ["detail-header", "dynamic-detail-grid", "detail-actions", "empty-state"]) panel.querySelector(`.${ad}`)?.kopar(); for (const ad of adlar) panel.appendChild(new Dugum(ad)); };
     let anahtar = "";
     const HOF = {
-      detailPanel: () => panel, selectedCase: () => (panel.querySelector(".detail-header") ? { key: anahtar, panel } : null), el: (_, oz) => new Dugum(oz.id || oz.class), home: null, can: () => true, modules: {},
+      detailPanel: () => panel, selectedCase: () => (panel.querySelector(".detail-header") ? { key: anahtar, panel } : null), el: (_, oz) => { const dugum = new Dugum(oz.id || oz.class); if (oz["data-key"]) dugum.dataset.key = oz["data-key"]; return dugum; }, data: { rows: isaretli.map(key => ({ __hofKey: key, __hofFlag: "Tarih okunamadı" })) }, esc, home: null, can: () => true, modules: {},
       api: async () => ({ items: [] }),
     };
     const document = { getElementById: id => panel.querySelector(`#${id}`) };
     const ortam = { HOF, document, Node: { DOCUMENT_POSITION_FOLLOWING: 4 }, esc, caseUrl: String, onClick() {}, wireDrop() {}, labelWhatsApp() {} };
     const kart = calistir(`let activityKey = "", activityRequest = 0, activityExpanded = false, activityItems; const ACTIVITY_SHOWN = 3;\n${dilim("hof-workspace.js", "  async function renderActivity() {", "\n  }\n")}\n${dilim("hof-workspace.js", "  function installDetailActions() {", "\n  }\n")}`, "renderActivity, installDetailActions", ortam);
     const belgeler = calistir(dilim("hof-documents.js", "  function section() {", "\n  }\n"), "section", ortam);
+    const uyari = calistir(dilim("hof-chips.js", "  function flagBox(selected) {", "\n  }\n"), "flagBox", ortam);
     /** Ekran her değiştiğinde çalışan işler (HOF.onDom), sıra oturana dek; oturmazsa (birbirini taşıyan iki iş) test düşer. */
     const ciz = () => {
       for (let tur = 0; tur < 6; tur += 1) {
         const once = panel.cocuk.map(node => node.ad).join();
+        if (HOF.selectedCase()) uyari.flagBox(HOF.selectedCase());
         belgeler.section();
         kart.installDetailActions();
         kart.renderActivity();
@@ -181,7 +192,7 @@ describe("T3-50 / T4-31 — satırsız sayfadan dönünce kart alanları Belgele
       assert.fail("kartın bölümleri birbirini taşıyıp duruyor");
     };
     return {
-      tasinan, sira: () => panel.cocuk.map(node => node.ad),
+      tasinan, sira: () => panel.cocuk.map(node => node.ad), bul: ad => panel.querySelector(`.${ad}`),
       sec: key => { const ayni = Boolean(anahtar) && panel.querySelector(".detail-header"); anahtar = key; if (!ayni) react(["detail-header", "dynamic-detail-grid", "detail-actions"]); ciz(); },
       bosSayfa: () => { react(["empty-state"]); ciz(); },
     };
@@ -196,6 +207,20 @@ describe("T3-50 / T4-31 — satırsız sayfadan dönünce kart alanları Belgele
       e.sec(key);
       assert.deepEqual(e.sira(), DOGRU);
     }
+  });
+  it("içeri almada işaretlenen kayıtta sarı uyarı kutusu da yerine döner: başlığın altında, alanların hemen üstünde", () => {
+    const e = kur({ isaretli: ["2026/1"] });
+    e.sec("2026/1");
+    const ilk = e.sira();
+    assert.equal(ilk.indexOf("hof-flag-box") + 1, ilk.indexOf("dynamic-detail-grid"), "ön koşul: ilk açılış");
+    e.bosSayfa();
+    e.sec("2026/1");
+    assert.deepEqual(e.sira(), ilk);
+    const kutu = e.bul("hof-flag-box");
+    e.sec("2026/1");
+    assert.ok(e.bul("hof-flag-box") === kutu, "yerindeki kutu her çizimde yeniden kurulmaz (düğmesindeki odak düşer)");
+    e.sec("2026/2");
+    assert.deepEqual(e.sira(), DOGRU, "işaretsiz kayıtta kutu yok");
   });
   it("kayıttan kayda geçişte hiçbir bölüm yerinden oynamaz (taşınan bölüm odağı düşürür)", () => {
     const e = kur();
@@ -272,6 +297,20 @@ describe("T2-65 — telefon (client/mobil'in gerçek kodu, gerçek sunucu)", () 
     await bekle("kart yeni bakiyeyle", () => tel.kartTutari() === tl(900), 3000);
     assert.ok(tel.belge.querySelector(".yz-sheet") === form && form.elements.amount.value === "12,34", "yazılan tutar yerinde");
     tel.dokun('[data-yz="close"]');
+    // Bağlantı kopukken gelen haber okunmuş kartı silmez (kopma ve sunucu hatası); kart yoksa, yani silinmişse, durum yazılır.
+    const ekran = tel.icerik();
+    for (const yanit of [() => { throw new TypeError("fetch failed"); }, () => [500, { ok: false, error: "Beklenmeyen hata" }]]) {
+      tel.ag.yanit = yanit;
+      tel.istekler.length = 0;
+      haber(dusme);
+      await bekle("kart yeniden istendi", () => tel.istekler.length > 0, 3000);
+      await uyu(60);
+      assert.deepEqual([tel.kartTutari(), tel.icerik()], [tl(900), ekran]);
+    }
+    tel.ag.yanit = () => [404, { ok: false, error: "Cari bulunamadı" }];
+    haber(dusme);
+    await bekle("silinen kart", () => /Cari bulunamadı/.test(tel.icerik()), 3000);
+    tel.ag.yanit = null;
     await tel.git("accounts");
     await tel.kart(veli);
     await borc(ayse, "1");
@@ -289,18 +328,27 @@ describe("T2-65 — telefon (client/mobil'in gerçek kodu, gerçek sunucu)", () 
     haber(dusme);
     await bekle("toplamlar", () => tel.istekler.some(yol => /\/mobil\/cash/.test(yol)), 3000);
     await tel.bitti();
+    await tel.git("money");
+    await tel.bitti();
+    tel.istekler.length = 0;
+    haber(dusme);
+    await bekle("Kasa ve Banka", () => tel.istekler.length > 0, 3000);
+    await tel.bitti();
     await tel.git("reports");
     const ekran = tel.icerik();
     tel.istekler.length = 0;
     haber(dusme);
     await uyu(60);
     assert.deepEqual([tel.istekler, tel.icerik()], [[], ekran]);
+    yazilan.push(ekleme);
     tel.dokun('.topbar [data-action="logout"]');
     await bekle("giriş ekranı", () => !tel.$("login").classList.contains("hidden"));
     tel.istekler.length = 0;
+    assert.ok(tel.$("yz-pending"), "ön koşul: bekleyen kayıt çubuğu");
+    yazilan.push(dusme);
     haber(dusme);
     await uyu(60);
-    assert.deepEqual(tel.istekler, []);
+    assert.deepEqual([tel.istekler, Boolean(tel.$("yz-pending"))], [[], false], "istek yok; biten kaydın çubuğu kalkar");
   });
 
   it("boş kutu: şirketi kalmayan hesapta şirket seçimi görünmez, şirket verilince geri gelir", async () => {
