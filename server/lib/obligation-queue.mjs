@@ -2681,7 +2681,20 @@ function assemble(input, side, net) {
     return Object.keys(extra).length ? extra : null;
   };
   const installments = new Map();
+  // Kapora (S-258-51 ve 102 = A): faturanın kartında bölünmemiş kısmın düşen avansla kapanan payı, en çok faturada yazılı tutar (deductedBy) kadar. Kapora, kartın gününe kadar (o gün dahil) cariden
+  // alınmış paradır; bugün bölünmemiş kısmı, bir taksiti ya da karttan sonra doğmuş bir borcu kapatıyor olabilir (karttan tahsilat önce bölünmemiş kısmı kapatır). Kapora silindiyse o kısmı sonradan
+  // kapatan para kapora sayılmaz.
   const deductedBy = new Map(invoices.filter(invoice => invoice.planId && invoice.deducted > 0).map(invoice => [invoice.planId, invoice.deducted]));
+  const advanceMoneyOf = card => {
+    const reachable = item => item.planId === card.planId || item.date > card.date || (item.date === card.date && String(item.at || "") > String(card.at || ""));
+    let money = 0;
+    for (const item of net.items) {
+      if (item.sign > 0 || item.due || item.fromCard === card.planId || closureTypeOf(item) !== "tahsilat" || String(item.line?.date || "") > card.date) continue;
+      money += item.left;
+      for (const c of item.closures) if (c.reverse && c.payer.line?.kind !== "out" && reachable(c.payer)) money += c.amount;
+    }
+    return money;
+  };
   for (const card of net.cards.values()) {
     const map = new Map();
     const cutRows = new Map(); // taksitin kırpılmış, Alacak Yaz / alışın kapatmadığı payı (kuruş)
@@ -2727,9 +2740,9 @@ function assemble(input, side, net) {
       // S-258-7 = A: taksitten düşen indirimler (cari satırı → TL); nettedNote'un içindedir, ekranda kendi adıyla (İndirim).
       let discounts = null;
       for (const c of input.discounts ? inst.closures : []) if (!c.reverse && input.discounts.has(String(c.payer?.line?.id))) (discounts ||= {})[c.payer.line.id] = roundMoney((discounts[c.payer.line.id] || 0) + tl(c.amount));
-      // S-258-51 = A: faturanın kartında bölünmemiş kısmın düşen avansla kapanan payı (fatura kutuluysa); sonradan alınan para avans değildir.
-      const deducted = inst.itemId ? 0 : Math.min(inst.amount - inst.left, Math.round((Number(deductedBy.get(card.planId)) || 0) * 100));
-      map.set(inst.itemId || "rest", { ...(deducted > 0 ? { deducted: tl(deducted) } : {}), remaining: tl(inst.left), doubtful: tl(held.get(inst.key) || 0), paid: tl(inst.amount - inst.left), collected: tl(collected), returned: tl(returned), byAccount: tl(byAccount), amount: tl(inst.amount), vade: inst.vade, seq: inst.seq || 0, ...(byNote ? { byNote } : {}), ...(ownNote ? { ownNote } : {}), ...(discounts ? { discounts } : {}), ...(nettedNote > 0 ? { nettedNote: tl(nettedNote) } : {}), ...(nettedBuy > 0 ? { nettedBuy: tl(nettedBuy) } : {}) });
+      const reserved = inst.itemId ? 0 : Math.round((Number(deductedBy.get(card.planId)) || 0) * 100);
+      const deducted = reserved > 0 ? Math.min(reserved, inst.amount - inst.left, advanceMoneyOf(card)) : 0;
+      map.set(inst.itemId || "rest", { ...(reserved > 0 ? { reserved: tl(reserved) } : {}), ...(deducted > 0 ? { deducted: tl(deducted) } : {}), remaining: tl(inst.left), doubtful: tl(held.get(inst.key) || 0), paid: tl(inst.amount - inst.left), collected: tl(collected), returned: tl(returned), byAccount: tl(byAccount), amount: tl(inst.amount), vade: inst.vade, seq: inst.seq || 0, ...(byNote ? { byNote } : {}), ...(ownNote ? { ownNote } : {}), ...(discounts ? { discounts } : {}), ...(nettedNote > 0 ? { nettedNote: tl(nettedNote) } : {}), ...(nettedBuy > 0 ? { nettedBuy: tl(nettedBuy) } : {}) });
       if (inClass && inst.itemId) loose.push([map.get(inst.itemId), inst.closures.reduce((sum, c) => (!c.reverse && c.mode !== "linked" && typeOf(c.payer) === "tahsilat" ? sum + c.amount : sum), 0)]);
     }
     // Sınıftaki kartın (iade kilitli yılın satışına yazılmış; kart küçülmez) yalnız bölünmemiş kısmı burada okunur: taksitlerinin payı yukarıda, kapatan para aşağıda ayrılır.

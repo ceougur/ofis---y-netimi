@@ -39,13 +39,14 @@ const kes = async (cari, toplam, secim = {}) => {
   assert.equal(on?.split ?? 0, f.planId ? (await kart(f)).bolunen : 0);
   return f;
 };
-const duzelt = async (f, degis, toplam) => {
+/** elle: taksitleri elle değişmiş kart; formun söylediği bölünecek tutar taksitlerin toplamı olmak zorunda değildir. */
+const duzelt = async (f, degis, toplam, { elle = false } = {}) => {
   const doc = bekle(await k.admin.get(`${W}/invoices/${f.id}`));
   const eski = duzenleGovdesi(doc);
   const body = { ...eski, ...(toplam ? { lines: [{ ...eski.lines[0], unitPrice: toplam }] } : {}), ...degis, payment: { ...eski.payment, ...(degis.payment || {}) } };
   const on = await hesapla(body, f.id);
   const sonra = bekle(await k.admin.post(`${W}/invoices/${f.id}/edit`, body));
-  if (body.payment.rest === "installments") assert.equal(on?.split ?? 0, sonra.planId ? (await kart(sonra)).bolunen : 0);
+  if (body.payment.rest === "installments" && !elle) assert.equal(on?.split ?? 0, sonra.planId ? (await kart(sonra)).bolunen : 0);
   return sonra;
 };
 const kart = async f => {
@@ -267,6 +268,7 @@ describe("iade, kilit, dağıtım, biten kart", () => {
     bekle(await kilitle("2026-10-31"));
     assert.deepEqual(await Promise.all(ikisi.map(([{ f }]) => durum(f))), kilitli);
   });
+  // BEKLENTİ BİLEREK DEĞİŞTİ (S-258-102 = A): kapora silinince kartın hiçbir kısmı "avansla ödendi" sayılmaz (önceden 15.11'de alınan para 5.000'e kadar avans görünüyordu). Kalan ve borç aynı.
   it("bütün taksitler ödenince kart Tamamlandı (karttan ya da cariden); kapora silinirse son taksit yeniden açılır", async () => {
     const [karttan, cariden] = [await kaporali(), await kaporali()];
     saat("15.11");
@@ -278,7 +280,7 @@ describe("iade, kilit, dağıtım, biten kart", () => {
     assert.deepEqual([(await liste("done")).length, (await liste("active")).length], [2, 0]);
     const kapora = bekle(await k.admin.get(`${W}/accounts/${karttan.cari}`)).entries.find(entry => entry.kind === "in" && entry.amount === 5000);
     bekle(await k.admin.del(`${W}/accounts/${karttan.cari}/entries/${kapora.id}`));
-    assert.deepEqual([(await durum(karttan.f)).slice(0, 4), await borc(karttan.cari)], [["active", 30000, 5000, 5000], [5000, 0]]);
+    assert.deepEqual([(await durum(karttan.f)).slice(0, 4), await borc(karttan.cari)], [["active", 30000, 0, 5000], [5000, 0]]);
   });
   it("Otomatik Dağıt yalnız taksitlere düşen 25.000'i böler; kapora silinmişse 30.000'i, kapora kartın tamamıysa bölmez", async () => {
     const { cari, f } = await kaporali();
@@ -295,22 +297,24 @@ describe("iade, kilit, dağıtım, biten kart", () => {
   });
 });
 
+const kesilen = async (kapora, secim = { kutu: true }) => {
+  const cari = await musteri();
+  const girilen = kapora ? await kayit(cari, "in", kapora, "01.10") : null;
+  return { cari, girilen, f: await kes(cari, 30000, secim) };
+};
+const kartYazisi = async f => {
+  const data = bekle(await k.admin.get(`${W}/plans/${f.planId}`));
+  const { state, totals, items } = data.plan || data;
+  return [state, totals.total, totals.advance ?? 0, totals.remaining, items.map(item => `${item.amount}/${item.remaining}`).join(" ")];
+};
+const dagit = (f, count, firstDue) => k.admin.post(`${W}/plans/${f.planId}/distribute`, { count, firstDue: gun(firstDue), everyMonths: 1 });
+
 describe("iki iade, silinmiş taksit, dağıtımdan sonra Düzenle (S-258-97 = A)", () => {
-  const kesilen = async (kapora, secim = { kutu: true }) => {
-    const cari = await musteri();
-    const girilen = kapora ? await kayit(cari, "in", kapora, "01.10") : null;
-    return { cari, girilen, f: await kes(cari, 30000, secim) };
-  };
+  const durum = kartYazisi;
   const iade = async (f, tutar) => {
     const lineId = bekle(await k.admin.get(`${W}/invoices/${f.id}`)).lines[0].id;
     return bekle(await k.admin.post(`${W}/invoices`, { kind: "sale_return", profile: "KAGIT", originalId: f.id, issueDate: gun("05.10"), status: "issued", lines: [{ originLineId: lineId, qty: tutar / 30000 }], payment: { cash: [] } }));
   };
-  const durum = async f => {
-    const data = bekle(await k.admin.get(`${W}/plans/${f.planId}`));
-    const { state, totals, items } = data.plan || data;
-    return [state, totals.total, totals.advance ?? 0, totals.remaining, items.map(item => `${item.amount}/${item.remaining}`).join(" ")];
-  };
-  const dagit = (f, count, firstDue) => k.admin.post(`${W}/plans/${f.planId}/distribute`, { count, firstDue: gun(firstDue), everyMonths: 1 });
   // 15.000 kapora, 5 × 3.000. 15.000 iade taksitleri bitirir, 3.000 iade kaporadan keser; birincisi yanlıştı.
   for (const [ad, duzelt1, beklenen] of [
     ["iptal edilince", r => k.admin.post(`${W}/invoices/${r.id}/cancel`, { reason: "yanlış" }), ["active", 27000, 15000, 12000, "3000/3000 3000/3000 3000/3000 3000/3000"]],
@@ -363,6 +367,114 @@ describe("iki iade, silinmiş taksit, dağıtımdan sonra Düzenle (S-258-97 = A
     assert.deepEqual(await durum(f), ["active", 30000, 2000, 28000, "5600/5600 5600/5600 5600/5600 5600/5600 5600/5600"]);
     assert.deepEqual(await durum(await duzelt(f, {}, 31000)), ["active", 31000, 2000, 29000, "5600/5600 5600/5600 5600/5600 5600/5600 6600/6600"]);
   });
+});
+
+// S-258-102 = A: kapora silindiyse düşülmez, taksitlerin toplamı faturayı aşmaz. Kart 30.000: kapora 5.000, 5 × 5.000 (ilki 10.11).
+describe("kapora sonradan silinir, azalır, taşınır, karşılıksız çıkar (S-258-102 = A)", () => {
+  const satir = ({ cari, girilen }) => `${W}/accounts/${cari}/entries/${girilen.entryId}`;
+  const sil = async is => bekle(await k.admin.del(satir(is)));
+  const yaz = async (is, degis) => bekle(await k.admin.put(satir(is), { kind: "in", amount: 5000, method: "cash", date: gun("01.10"), similarOk: true, ...degis }));
+  const taksitEkle = async ({ f }, amount, ad) => bekle(await k.admin.post(`${W}/plans/${f.planId}/items`, { dueDate: ad, amount }));
+  const sonTaksit = async ({ f }, degis) => {
+    const data = bekle(await k.admin.get(`${W}/plans/${f.planId}`));
+    const { items } = data.plan || data;
+    const item = items.at(degis.sira ?? -1);
+    bekle(await k.admin.put(`${W}/plans/${f.planId}/items/${item.id}`, { dueDate: item.dueDate, amount: item.amount, ...degis }));
+  };
+  const alti = (ilk, sonuncu = "6000/6000") => [ilk, ...Array(3).fill("6000/6000"), sonuncu].join(" ");
+  const baska = async () => (await k.cari(`Başka ${(sira += 1)} Ltd`)).id;
+  // Hepsinde 10.11'de cariden 6.000 alınır, 20.11'de Otomatik Dağıt (5 taksit, ilki 10.12); 11.12'de okunur.
+  for (const [ad, degistir, odeme, beklenen, sonBorc] of [
+    ["silinir", sil, 6000, [0, 24000, alti("6000/0")], [24000, 0]],
+    ["2.000'e iner", is => yaz(is, { amount: 2000 }), 6000, [2000, 22000, "5600/0 5600/5200 5600/5600 5600/5600 5600/5600"], [22000, 0]],
+    ["günü faturadan sonraya (12.10) alınır", is => yaz(is, { date: gun("12.10") }), 0, [0, 25000, alti("6000/1000")], [25000, 1000]],
+    ["başka cariye taşınır", async is => yaz(is, { accountId: await baska() }), 6000, [0, 24000, alti("6000/0")], [24000, 0]],
+    ["durur", () => null, 6000, [5000, 19000, "5000/0 5000/4000 5000/5000 5000/5000 5000/5000"], [19000, 0]],
+  ])
+    it(`kapora ${ad}, sonra ödeme alınır ve yeniden dağıtılır`, async () => {
+      const is = await kesilen(5000);
+      saat("12.10");
+      await degistir(is);
+      saat("10.11");
+      if (odeme) await kayit(is.cari, "in", odeme, "10.11");
+      saat("20.11");
+      bekle(await dagit(is.f, 5, "10.12"));
+      saat("11.12");
+      assert.deepEqual([await kartYazisi(is.f), await borc(is.cari)], [[sonBorc[1] ? "overdue" : "active", 30000, ...beklenen], sonBorc]);
+    });
+  // Karttan tahsilat kartın bölünmemiş kısmını da kapatır; kapora duruyorsa yine kaporadır, silindiyse o para taksitlere sayılır.
+  for (const [ad, silinir, beklenen, sonBorc] of [
+    ["durur", false, [5000, 19000, "5000/0 5000/4000 5000/5000 5000/5000 5000/5000"], 19000],
+    ["silinir", true, [0, 24000, alti("6000/0")], 24000],
+  ])
+    it(`kapora ${ad}, 6.000 karttan alınır ve yeniden dağıtılır; araya giren açık faturada da aynı`, async () => {
+      for (const araya of [0, 5000]) {
+        const is = await kesilen(5000);
+        if (silinir) await sil(is);
+        if (araya) await kes(is.cari, araya, { adet: 0, tarih: "06.10" });
+        saat("10.11");
+        bekle(await k.admin.post(`${W}/plans/${is.f.planId}/entries`, { kind: "in", amount: 6000, method: "cash", date: gun("10.11"), similarOk: true }));
+        bekle(await dagit(is.f, 5, "10.12"));
+        const [durum, toplam, kapora, , taksitler] = await kartYazisi(is.f);
+        // Araya giren 5.000'lik açık fatura kaporayı alırsa kartın kalanı o kadar artar; bölünen tutar ve müşterinin borcu değişmez.
+        assert.deepEqual([durum, toplam, kapora, taksitler.split(" ").map(x => Number(x.split("/")[0])), (await borc(is.cari))[0]], ["active", 30000, beklenen[0], bes(silinir ? 6000 : 5000), sonBorc + araya], `${araya}`);
+        if (!araya) assert.deepEqual((await kartYazisi(is.f)).slice(2), beklenen);
+      }
+    });
+  it("kapora çekti, karşılıksız çıktı: sonradan alınan 6.000 ilk taksiti kapatır", async () => {
+    const cari = await musteri();
+    const cek = bekle(await k.admin.post(`${W}/cheques`, { direction: "in", instrument: "cheque", accountId: cari, serialNo: "KP-1", bank: "Akbank", drawer: "Keşideci", amount: 5000, issueDate: gun("01.10"), dueDate: gun("01.11") }));
+    const f = await kes(cari, 30000, { kutu: true });
+    assert.deepEqual((await kartYazisi(f)).slice(1, 4), [30000, 5000, 25000]);
+    saat("05.11");
+    bekle(await k.admin.post(`${W}/cheques/${cek.id}/actions`, { action: "bounce", date: gun("05.11"), method: "cash", cashForce: true }));
+    saat("10.11");
+    await kayit(cari, "in", 6000, "10.11");
+    bekle(await dagit(f, 5, "10.12"));
+    assert.deepEqual([await kartYazisi(f), await borc(cari)], [["active", 30000, 0, 24000, alti("6000/0")], [24000, 0]]);
+  });
+  it("fatura gününde alınan para kaporadır: silinip 05.10 tarihiyle yeniden yazılırsa 25.000 bölünür", async () => {
+    const is = await kesilen(5000);
+    await sil(is);
+    await kayit(is.cari, "in", 5000, "05.10");
+    bekle(await dagit(is.f, 5, "10.12"));
+    assert.deepEqual([await kartYazisi(is.f), await borc(is.cari)], [["active", 30000, 5000, 25000, Array(5).fill("5000/5000").join(" ")], [25000, 0]]);
+  });
+  it("tamamı sonradan ödenince kart biter (cariden ya da karttan); kapora yazısı kalmaz", async () => {
+    const [cariden, karttan] = [await kesilen(5000), await kesilen(5000)];
+    for (const is of [cariden, karttan]) await sil(is);
+    saat("15.11");
+    await kayit(cariden.cari, "in", 30000, "15.11");
+    bekle(await k.admin.post(`${W}/plans/${karttan.f.planId}/entries`, { kind: "in", amount: 30000, method: "cash", date: gun("15.11"), similarOk: true }));
+    for (const is of [cariden, karttan]) assert.deepEqual([await kartYazisi(is.f), await borc(is.cari)], [["done", 30000, 0, 0, Array(5).fill("5000/0").join(" ")], [0, 0]]);
+  });
+  it("taksit indirimi kapora sayılmaz: 26.000 alınıp 1.000 indirilince kalan 3.000", async () => {
+    const is = await kesilen(5000);
+    await sil(is);
+    saat("15.11");
+    bekle(await k.admin.post(`${W}/plans/${is.f.planId}/entries`, { kind: "in", amount: 26000, method: "cash", date: gun("15.11"), similarOk: true }));
+    bekle(await dagit(is.f, 5, "10.12"));
+    bekle(await k.admin.post(`${W}/plans/${is.f.planId}/discount`, { amount: "1000", spread: "equal" }));
+    assert.deepEqual([(await kartYazisi(is.f)).slice(1, 4), await borc(is.cari)], [[30000, 0, 3000], [3000, 0]]);
+  });
+  // Taksitler elle tamamlanmış kartta faturanın tutarı değişir: fark son taksite, toplam faturayı aşmaz.
+  for (const [ad, hazirla, adimlar] of [
+    ["silinir, elle 6. taksit 5.000", async is => (await sil(is), await taksitEkle(is, 5000, "2027-04-10")), [[36000, 0, [...bes(5000), 11000]], [24000, 0, [5000, 5000, 5000, 5000, 4000]], [36000, 0, [...bes(5000), 11000]]]],
+    ["silinir, son taksit elle 10.000", async is => (await sil(is), await sonTaksit(is, { amount: 10000 })), [[36000, 0, [5000, 5000, 5000, 5000, 16000]]]],
+    ["silinir, yalnız ilk vade elle 20.11", async is => (await sil(is), await sonTaksit(is, { sira: 0, dueDate: gun("20.11") })), [[36000, 0, [5000, 5000, 5000, 5000, 16000]]]],
+    ["2.000'e iner, elle 6. taksit 3.000", async is => (await yaz(is, { amount: 2000 }), await taksitEkle(is, 3000, "2027-04-10")), [[36000, 2000, [...bes(5000), 9000]]]],
+    ["durur, son taksit elle 10.000", async is => sonTaksit(is, { amount: 10000 }), [[36000, 5000, [5000, 5000, 5000, 5000, 16000]]]],
+  ])
+    it(`kapora ${ad}: tutar değişince`, async () => {
+      const is = await kesilen(5000);
+      await hazirla(is);
+      const once = await kartYazisi(is.f);
+      assert.deepEqual(await kartYazisi(await duzelt(is.f, {}, 0, { elle: true })), once, "dokunmadan kaydet değiştirmez");
+      for (const [tutar, kapora, taksitler] of adimlar) {
+        const c = await kart(await duzelt(is.f, {}, tutar, { elle: true }));
+        assert.deepEqual([c.toplam, c.taksit, await borc(is.cari)], [tutar, taksitler, [tutar - kapora, (await borc(is.cari))[1]]], `${tutar}`);
+      }
+    });
 });
 
 describe("sipariş, taslak, iptal", () => {

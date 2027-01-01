@@ -25,6 +25,12 @@ const oku = (gun, ad) => elle(gun, async (p, o) => {
   const { state, totals, items } = await p.ok("kart", p.api.get(p.w(`plans/${o.k[0]}`)));
   (o.okunan ||= {})[ad] = [state, totals.total, totals.remaining, items.map(item => `${item.dueDate.slice(5)} ${item.amount}/${item.remaining}`).join(" ")];
 });
+// S-258-102 = A: kapora 11.12'de silinir.
+const kaporaSil = elle("11.12", async (p, o) => {
+  const { entries } = await p.ok("cari", p.api.get(p.w(`accounts/${o.C}`)));
+  await p.ok("kapora sil", p.api.del(p.w(`accounts/${o.C}/entries/${entries.find(entry => entry.kind === "in" && entry.amount === 5000).id}?cashForce=1`)));
+});
+const KAPORASIZ = { dağıtıldı: ["active", 30000, 24000, "02-10 6000/0 03-10 6000/6000 04-10 6000/6000 05-10 6000/6000 06-10 6000/6000"] };
 const BES = ay => ["01-10", "02-10", "03-10", "04-10", "05-10"].map((gun, sira) => `${gun} 5000/${sira < ay ? 0 : 5000}`).join(" ");
 const HUCRELER = {
   "devirden önceki 30.000 iade Ocak'ta iptal": { adim: [...kaporali, once(iade("03.01", 0, 30000)), oku("08.01", "iadeli"), iptal("10.01"), oku("10.01", "iptal")], beklenen: { iadeli: ["done", 0, 0, ""], iptal: ["active", 30000, 25000, BES(0)] } },
@@ -33,6 +39,8 @@ const HUCRELER = {
   "taksitler karttan ödenince Tamamlandı": { adim: [...kaporali, karttan("15.01", 0, 20000), oku("15.01", "dört taksit"), karttan("16.01", 0, 5000), oku("16.01", "beş taksit")], beklenen: { "dört taksit": ["active", 30000, 5000, BES(4)], "beş taksit": ["done", 30000, 0, BES(5)] } },
   // Kutusuz fatura, son taksiti silinmiş (5 × 6.000'in dördü kalmış): Ocak'ta alınan 6.000 avans değildir, Otomatik Dağıt 30.000'i böler ve ilk taksit kapanır.
   "kutusuz fatura, Ocak'ta 6.000 ödenir, Otomatik Dağıt 30.000'i böler": { adim: [...kutusuz, tahsilat("10.01", 6000), dagit("15.01", 0, 5, "10.02"), oku("15.01", "dağıtıldı")], beklenen: { dağıtıldı: ["active", 30000, 24000, "02-10 6000/0 03-10 6000/6000 04-10 6000/6000 05-10 6000/6000 06-10 6000/6000"] } },
+  "kapora silinir, 20.12'de 6.000 ödenir, Ocak'ta Otomatik Dağıt 30.000'i böler": { adim: [...kaporali, kaporaSil, tahsilat("20.12", 6000), dagit("15.01", 0, 5, "10.02"), oku("15.01", "dağıtıldı")], beklenen: KAPORASIZ },
+  "kapora silinir, 08.01'de 6.000 ödenir, Otomatik Dağıt 30.000'i böler": { adim: [...kaporali, kaporaSil, tahsilat("08.01", 6000), dagit("15.01", 0, 5, "10.02"), oku("15.01", "dağıtıldı")], beklenen: KAPORASIZ },
   "Otomatik Dağıt 25.000'i böler": { adim: [...kaporali, dagit("15.01", 0, 2, "10.02"), oku("15.01", "dağıtıldı")], beklenen: { dağıtıldı: ["active", 30000, 25000, "02-10 12500/12500 03-10 12500/12500"] } },
 };
 

@@ -3846,8 +3846,11 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (Math.abs((Number(parseJson(edit.paymentJson, {}).rest) || 0) - keep.total) >= 0.005) return null;
     const items = handSetItems(keep);
     if (!items || items.some(item => item.dueDate < doc.date)) return null;
+    if (!(splitOf(payment) > 0.005)) return null;
     // 2.5.8: taksitlere bölünen tutarın farkı (düşen avansın farkı kartın bölünmemiş kısmına yazılır — moveCardTail).
-    return splitOf(payment) > 0.005 ? roundMoney(splitOf(payment) - (keep.total - keep.advance)) : null;
+    const delta = roundMoney(splitOf(payment) - (keep.total - keep.advance));
+    // S-258-102 = A: kapora sonradan silinmiş ya da azalmışsa taksitler elle tamamlanmış olabilir; fark, taksitlerin bugünkü toplamından ölçülenden büyük olmaz (toplam faturayı aşmaz).
+    return (Number(payment.advance) || 0) < keep.advance - 0.005 ? Math.min(delta, roundMoney(splitOf(payment) - items.reduce((sum, item) => sum + (Number(item.amount) || 0), 0))) : delta;
   }
   /**
    * 2.5.5 S-255-20 = A: tutarı küçültülen faturanın korunan kartından kesilen taksitler belgenin ödeme alanında durur (payment_json.tailCuts: { planId, cuts, left }); tutar geri büyütülünce önce onlar
@@ -4226,7 +4229,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         putTailCuts(invoiceId, planId, tailCutsOf(edit, planId));
       } else if (delta !== null) {
         planId = keepPlan.id;
-        const looser = roundMoney((Number(payment.advance) || 0) - keepPlan.advance);
+        const looser = roundMoney((Number(payment.rest) || 0) - keepPlan.total - delta);
         if (looser) store.run("UPDATE plans SET total = total + ?, updated_by = ?, updated_at = ? WHERE id = ?", looser, user.id, now(), planId);
         putTailCuts(invoiceId, planId, moveCardTail(user, planId, { delta, rest: payment.rest, cuts: tailCutsOf(edit, planId), note: `Fatura düzenlendi ${number}` }));
         if (delta) plans().respreadPlan?.(user, planId);
