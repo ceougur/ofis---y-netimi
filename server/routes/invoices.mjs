@@ -5461,7 +5461,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // S160 = A: bağı geri kurulacak tahsilat kilitli dönemdeyse defter sessizce değişmez.
     const lock = period?.lockedUntil?.() || "";
     const bonded = lock ? effects.rows.filter(item => item.set?.invoice_id?.[0] === row.id && ["account_entries", "cheque_events"].includes(item.table)).map(item => store.get(`SELECT date FROM ${item.table} WHERE id = ? AND invoice_id = ''`, item.id)?.date || "").filter(day => day && day <= lock).sort()[0] : "";
-    if (bonded) period.assertBondOpen(bonded, "Bu faturanın geri yüklenmesi");
+    if (bonded) period.assertBondOpen(bonded, "Bu faturanın geri yüklenmesi", "yeniden kurar");
   }
   function restoreReturnBlock(row, lines, refuse) {
     const waiting = row.original_id && !store.get("SELECT 1 AS found FROM invoices WHERE id = ?", row.original_id) && store.get("SELECT title FROM trash WHERE kind = 'invoice' AND ref = ? AND restored_at IS NULL", row.original_id);
