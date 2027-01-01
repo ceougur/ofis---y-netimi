@@ -561,8 +561,8 @@ export function buildObligations(given) {
   // 2.5.2 D4a TUR 3: devirli dosyanın ön geçişi (withDevir; devir izi yoksa girdi aynen).
   const input = withDevir(withPosRefunds(withEditCuts(given)));
   const pieces = implicitRefunds(input);
-  const net = runQueue(input, "net", pieces);
-  const side = liftDiscounts(process.env.IKI === "0" ? runQueue(input, "side", pieces) : timedMoney(input, pieces), input);
+  const net = timedQueue(input, "net", pieces);
+  const side = liftDiscounts(timedQueue(input, "side", pieces), input);
   const result = assemble(input, side, net);
   if (input.editCutIds) for (const id of input.editCutIds) result.invoices.delete(id);
   // 2.5.2 KİLİT TUR 4b-3 — BM 1 (S-K4B2-4 = A): Mahsup Et'in NET görünümde her kaleme yazdığı pay (mahsup kimliği → kalem anahtarı → kuruş). Devir planı okuyucusu (lib/devir/plan-reader.mjs
@@ -785,7 +785,7 @@ function invoicesAt(input, at) {
   return input.invoices.map(invoice => (invoice.planTotal !== undefined && cuts.has(invoice.planId) ? { ...invoice, planTotal: (cents(invoice.planTotal) + cuts.get(invoice.planId)) / 100 } : invoice));
 }
 function coverForcing(given, mode, pieces, late = null) {
-  // Kartın açıldığı an bugünkü kuralla ölçülür (timedMoney yalnız asıl geçişin eşleşmesidir).
+  // Kartın açıldığı an bugünkü kuralla ölçülür (timedQueue yalnız asıl geçişin eşleşmesidir).
   const input = given.timedReturns || given.moneyPairs ? { ...given, timedReturns: false, moneyPairs: null } : given;
   const { lines = [], offsets = [] } = input;
   const covers = coverLines(input);
@@ -870,16 +870,17 @@ const lockClosedBy = (target, link) => (link.netting ? (target ? target.closures
 // açıktan keser — routes/plans.mjs cutOwnCover). Ölçü kayıt anıdır, tarih değil. before: iadenin kaydı, yalnız o kartların taksitlerinde (ownReturnLinks); faturanın kendi kartında ölçü kilit günüdür.
 const paidBefore = (target, { lock, before = "" }) => (before && target ? target.closures.reduce((sum, { mode, reverse, date, payer, amount }) => ((mode === "auto" || mode === "locked") && !reverse && date > lock && payer?.recorded && payer.recorded < before ? sum + amount : sum), 0) : 0);
 
-// S-258-37 = A (ET-63), fatura durumu: iki tarafın boştaki parasının eşleşmesi (S98 = A, againstOf) iadelerin KENDİ günündeki sıradan ölçülür. İade asıl faturasını kesildiği günden küçülttüğü için o faturanın
-// parası baştan beri boşta görünüyor, karşı tarafa yapılan ödeme vadesi gelmemiş kendi faturasından önce onu kapatıyordu: ödenmiş alış faturası, müşteri mal iade edince yeniden "Vadesi Geçti" oluyordu. Ölçümde
-// iadenin kapattığı borç iade gününe dek açıktır, parası o gün boşa çıkar (returned); eşleşen tutarlar asıl geçişte önce yazılır, her tarafın kendi borçlarına dağılımı değişmez. Eşleşmesi değişmeyen caride fark yok.
-function timedMoney(input, pieces) {
-  const state = runQueue(input, "side", pieces);
+// S-258-37 = A (ET-63): iki tarafın boştaki parasının eşleşmesi (S98 = A: avans da kalemdir, vade sırasına girer) iadelerin KENDİ günündeki sıradan ölçülür. İade asıl faturasını kesildiği günden küçülttüğü için o
+// faturanın parası baştan beri boşta görünüyor, karşı tarafa yapılan ödeme vadesi gelmemiş kendi faturasından önce onu kapatıyordu: ödenmiş alış faturası, müşteri mal iade edince yeniden "Vadesi Geçti" oluyordu.
+// Ölçümde iadenin kapattığı borç iade gününe dek açıktır, parası o gün boşa çıkar (returned); eşleşen tutarlar asıl geçişte önce yazılır, her tarafın kendi borçlarına dağılımı değişmez. Eşleşmesi aynı kalan caride
+// sonuç aynıdır.
+function timedQueue(input, mode, pieces) {
+  const state = runQueue(input, mode, pieces);
   const pairs = moneyPairsOf(state);
-  if (!pairs.length || !(input.invoices || []).some(invoice => RETURNS.has(invoice.kind))) return state;
-  const timed = moneyPairsOf(runQueue({ ...input, timedReturns: true }, "side", pieces));
+  if (process.env.IKI === "0" || !pairs.length || !(input.invoices || []).some(invoice => RETURNS.has(invoice.kind))) return state;
+  const timed = moneyPairsOf(runQueue({ ...input, timedReturns: true }, mode, pieces));
   const text = rows => rows.map(row => `${row.keys.join()}=${row.amount}`).sort().join("|");
-  return text(timed) === text(pairs) ? state : runQueue({ ...input, moneyPairs: timed }, "side", pieces);
+  return text(timed) === text(pairs) ? state : runQueue({ ...input, moneyPairs: timed }, mode, pieces);
 }
 const isFreeMoney = item => !item.due && !item.linkedOnly && item.kind === "payment" && (item.line?.origin === "account" || item.line?.origin === "cheque");
 // İki tarafın birbirini kapatmış bağsız paraları: [{ keys: [kalem, kalem], amount (kuruş), date }].
@@ -1687,9 +1688,9 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   }
   // implicitRefunds 2. geçiş: karşı tarafın açık iadeleri bağsız paranın tarafında, kendi tarihleriyle yükümlülük gibi sıraya girer (yalnız bağsız para kapatır).
   if (pseudo) for (const row of pseudo) add({ key: `pseudo:${row.noteKey}`, kind: "pseudo", noteKey: row.noteKey, lineId: "", line: null, sign: row.side === "r" ? 1 : -1, side: row.side, due: true, role: {}, amount: row.amount, date: row.date, vade: row.date, at: row.at, rank: row.rank, cls: 0, born: row.date });
-  // timedMoney'nin ölçümü: iadenin kapattığı borç iade gününe dek açıktır (taksitli faturada kesilen taksitlerin vadesiyle).
+  // timedQueue'nun ölçümü: iadenin kapattığı borç iade gününe dek açıktır (taksitli faturada kesilen taksitlerin vadesiyle).
   const returned = [];
-  if (mode === "side" && pairMoney && input.timedReturns) {
+  if (pairMoney && input.timedReturns) {
     for (const [noteId, note] of noteItems) {
       for (const { payer: debt, amount } of note.closures.filter(c => c.reverse && c.mode === "linked" && c.payer?.due && c.payer.born < note.born)) {
         let rest = amount;
@@ -1993,7 +1994,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   const freeMoney = item => !item.due && !item.linkedOnly && item.kind === "payment" && (item.line?.origin === "account" || item.line?.origin === "cheque");
   const againstOf = item => {
     const own = listFor(item, false);
-    if (mode !== "side" || !pairMoney || input.moneyPairs || !freeMoney(item)) return [own];
+    if (mode !== "side" || !pairMoney || !freeMoney(item)) return [own];
     return [own, open[`${item.side === "r" ? "p" : "r"}Pay`]];
   };
   // 2.5.5 (S-PG-3 "önce açık borç kapanır", S-255-37 = A "alınan para borç olarak kalır"): Gider Ödemesi'nin satırı (debtFirst) cariden alınmış parayı, açık borçlar (netleşmesi geri alınanlar dahil)
@@ -2028,6 +2029,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   const release = (freed, day) => {
     for (const [money, amount] of freed) {
       money.closures = money.closures.filter(row => row.amount > 0);
+      money.freeClosures = money.freeClosures.filter(row => row.amount > 0);
       money.left += amount;
       const list = listFor(money, true);
       if (list.includes(money)) list.splice(list.indexOf(money), 1);
@@ -2038,8 +2040,9 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     }
   };
   const endReturned = (debt, day) => {
-    const freed = debt.closures.filter(row => !row.reverse).map(({ payer, amount }) => [payer, amount]);
+    const freed = debt.closures.map(({ payer, amount }) => [payer, amount]);
     for (const [money] of freed) for (const row of money.closures) if (row.payer === debt) row.amount = 0;
+    for (const row of nettings) if (row.debit === debt || row.credit === debt) row.amount = 0;
     const list = listFor(debt, true);
     if (list.includes(debt)) list.splice(list.indexOf(debt), 1);
     Object.assign(debt, { closures: [], freeClosures: [], left: 0 });
@@ -2137,6 +2140,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       for (const other of against) {
         if (!(item.left > 0)) break;
         if (mode === "side" && other.linkedOnly) continue;
+        if (input.moneyPairs && isFreeMoney(item) && isFreeMoney(other)) continue; // eşleşmesi ölçülmüş (timedQueue)
         // Açık iade kalemini (implicitRefunds) yalnız bağsız para kapatır.
         if ((item.kind === "pseudo" && !(other.kind === "payment" && (other.line?.origin === "account" || other.line?.origin === "cheque"))) || (other.kind === "pseudo" && !(item.kind === "payment" && (item.line?.origin === "account" || item.line?.origin === "cheque")))) continue;
         // Sıradaki taksit başka kartın olsa da: iade kendi küçülttüğü kartın borcunu kapatır, aynı pay öbür kartta ikinci kez düşmez.
@@ -2164,8 +2168,8 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       for (const list of lists) for (let i = list.length - 1; i >= 0; i -= 1) if (!(list[i].left > 0)) list.splice(i, 1);
     }
   }
-  // Ölçülmüş eşleşmeler (timedMoney) önce yazılır.
-  for (const { keys: [a, b], amount, date } of (mode === "side" && pairMoney && input.moneyPairs) || []) {
+  // Ölçülmüş eşleşmeler (timedQueue) önce yazılır.
+  for (const { keys: [a, b], amount, date } of (pairMoney && input.moneyPairs) || []) {
     const [target, payer] = [itemByKey.get(a), itemByKey.get(b)];
     if (target && payer) close(target, payer, Math.min(amount, target.left, payer.left), "auto", date);
   }
@@ -2383,7 +2387,7 @@ function holdDoubtful(net, doubtfulRecords = [], pins = []) {
  */
 export function doubtfulHoldings(given, pins = []) {
   const input = withDevir(withPosRefunds(withEditCuts(given)));
-  const net = runQueue(input, "net", implicitRefunds(input));
+  const net = timedQueue(input, "net", implicitRefunds(input));
   const { byRecord } = holdDoubtful(net, input.doubtfulRecords || [], pins);
   const out = new Map();
   for (const { key, lineId = "", invoiceId = "", planId = "", at = "" } of net.items.filter(item => byRecord.has(item.key)).sort(s2)) {
@@ -2438,7 +2442,7 @@ export function doubtfulBefore(given, { lineId, include = null } = {}) {
   });
   // 2.5.1 S-SUR-1 = B: kesitin kendi satırlarıyla (kesitten sonraki iade asıl tahsilatı azaltmaz).
   const part = withPosRefunds({ ...input, lines: kept });
-  const net = runQueue(part, "net", implicitRefunds(part));
+  const net = timedQueue(part, "net", implicitRefunds(part));
   // Satırın kapattığı tutarlar kalemlerin kalanına geri eklenir (yalnız şüpheli dağılımı için; kuyruğun çıktısı değişmez).
   const own = new Map();
   for (const item of net.items) {
