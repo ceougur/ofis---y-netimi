@@ -1,0 +1,456 @@
+{
+ "ozet": "KÖK NEDEN: settleAfter'ı her yol kendisi çağırıyor; cari satırını ya da borcu başka modülden değiştiren yollarda çağrı yok. Kontrolün üç bulgusu yeniden üretildi; aynı aileden üç eksik daha var: Otomatik Dağıt'ta Toplam değişmesi, Yeni Borç kartının başka cariye taşınması, çekle ödenmiş faturada Düzenle ile çekin çıkarılması ya da değişmesi.\nEN KÜÇÜK DEĞİŞİKLİK: yeni işlev yok. Aynı işlemde birer settleAfter: accounts.mjs posEntry.remove; plans.mjs kart silme, Kartı Düzelt, Otomatik Dağıt (yalnız Yeni Borç kartı); doubtful.mjs değersiz satırı silme ve geri yükleme (app.mjs'de returnRecut geçirilir). Çek için invoices.mjs moves() sorgusu faturanın çek satırlarını da okur.\nKANIT (koşuldu; öneri yalnız bellekte uygulandı, ağaç değişmedi): 122 rastgele ikiz dizide 33 fark 0'a indi, bozulan 0. Devirsiz ve kilitsiz; 5. tohum (no 2) iki tarafta da üretecin hatasıyla durdu, sayılmadı. Dört komşu test dosyası öneriyle 134/134 geçti. Tam test koşulmadı.\nKARAR İSTEYEN: silinen \"Mevcut Borç\" kartı da sonraki iadenin yerini bozuyor (Gecikmiş 200, hiç açılmamış olsa 100); o kart borç kaydı değil, öneriye katılmadı.\nÇift çağrı bulunmadı.",
+ "nedenler": [
+  {
+   "belirti": "POS İşlemleri › İptal Et sonrası taksitler 230·130·250, 10 Kasım gecikmiş 230; ikizde 130·230·250 ve 130 (koşuldu, hücre 1)",
+   "yer": "server/routes/accounts.mjs:2725-2746 (posEntry.remove; satır 2737'de siliniyor)",
+   "neden": "Cari satırı kendi yolundan siliniyor. Cari kartından silme (1915) settleAfter çağırıyor, burada çağrı yok."
+  },
+  {
+   "belirti": "Yeni Borç kartı silinince 20 Ekim gecikmiş 200, ikizde 300; kartlar 500/500, ikizde 600/400 (koşuldu, hücre 7)",
+   "yer": "server/routes/plans.mjs:1720-1730 (remove)",
+   "neden": "covers_balance = 0 kart bir borç kaydıdır; silinince borç kalkıyor, sonraki iade eski yerinde kalıyor."
+  },
+  {
+   "belirti": "Yeni Borç kartının tutarı 300'den 40'a inince gecikmiş 240, ikizde 300 (hücre 7c). Kart başka cariye taşınınca 200, ikizde 300 (hücre 32; yeni bulgu). İkisi de koşuldu.",
+   "yer": "server/routes/plans.mjs:1673-1690 (PUT)",
+   "neden": "moneyChange hesaplanıyor (1644) ama yalnız denetimlerde kullanılıyor; paylaştırma çağrılmıyor."
+  },
+  {
+   "belirti": "Otomatik Dağıt'ta Toplam 300'den 40'a inince gecikmiş 240, ikizde 300 (koşuldu, hücre 22; yeni bulgu, 2.5.7'de de böyle)",
+   "yer": "server/routes/plans.mjs:1746-1772 (distribute)",
+   "neden": "Bu uç kartın toplamını da değiştirebiliyor (1759). Kartı Düzelt'in ikizi, aynı eksik."
+  },
+  {
+   "belirti": "Değersiz Alacak satırı silinince gecikmiş 230, ikizde 130 (hücre 2). Şüpheli kayıt durup yalnız değersiz satırı silinirse 100, ikizde 0 (hücre 26). İkisi de koşuldu.",
+   "yer": "server/routes/doubtful.mjs:115-124 (silme) ve 127-138 (geri yükleme); server/lib/bank/doubtful.mjs:1557-1570, 1612-1625",
+   "neden": "Satır doubtfulEntry.remove / reinsert ile yazılıyor. Doubtful rotalarına returnRecut hiç verilmiyor (server/app.mjs:643)."
+  },
+  {
+   "belirti": "230'luk faturanın 230'luk çeki Düzenle'de çıkarılınca kart 610 ve 20 Ekim gecikmiş 230; ikizde 710 ve 130 (koşuldu, hücre 23; yeni bulgu, 2.5.7'de de böyle)",
+   "yer": "server/routes/invoices.mjs:1448 (moves) ve 1515",
+   "neden": "\"Hareket değişti mi\" ölçüsü yalnız source='invoice' satırlarına bakıyor. Faturanın çekleri source='cheque' ile yazıldığı için değişiklik görülmüyor ve settleAfter atlanıyor."
+  }
+ ],
+ "yollar": [
+  {
+   "yol": "Cari hareketi sil (Tahsilat, Ödeme, Borç Yaz, Alacak Yaz, Gider Ödemesi, POS İadesi)",
+   "yer": "server/routes/accounts.mjs:1915",
+   "bugun": "Çağrılıyor; since = previous.createdAt",
+   "gerekli": "Tamam",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Cari hareketi düzelt ya da başka cariye taşı",
+   "yer": "server/routes/accounts.mjs:1852",
+   "bugun": "Çağrılıyor (tutar, tür, tarih, bağlı fatura, cari değişince; iki cari için birer kez)",
+   "gerekli": "Tamam. Yalnız vade değişmesi çağırmıyor; hücre 34'te fark çıkmadı.",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Cari hareketi Silinenler'den geri yükle",
+   "yer": "server/routes/accounts.mjs:3048-3049",
+   "bugun": "Çağrılıyor; Borç Yaz'da recutLater, öbürlerinde settleAfter (biri ya da öbürü)",
+   "gerekli": "Tamam",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Banka › POS İşlemleri › İptal Et",
+   "yer": "server/routes/accounts.mjs:2725-2746; uç server/routes/bank-pos.mjs:81",
+   "bugun": "ÇAĞRILMIYOR",
+   "gerekli": "Çağrılmalı; since = previous.createdAt. Yoksa gecikmiş 230, doğrusu 130.",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "POS iptalinin Silinenler'den geri yüklenmesi",
+   "yer": "server/routes/accounts.mjs:3049",
+   "bugun": "Çağrılıyor (öğe türü account-entry)",
+   "gerekli": "Tamam; hücre 29 ikizle aynı",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Karttan tahsilat ya da iade: sil, düzelt, geri yükle",
+   "yer": "server/routes/plans.mjs:2181, 2142; server/routes/trash.mjs:549",
+   "bugun": "Çağrılıyor; since = hareketin yazım anı",
+   "gerekli": "Tamam",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Yeni Borç kartını sil",
+   "yer": "server/routes/plans.mjs:1720-1730",
+   "bugun": "ÇAĞRILMIYOR",
+   "gerekli": "Çağrılmalı; since = plan.createdAt. Yoksa gecikmiş 200, doğrusu 300.",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Mevcut Borç kartını sil",
+   "yer": "server/routes/plans.mjs:1720-1730",
+   "bugun": "Çağrılmıyor; gecikmiş 200, kart hiç açılmamış olsa 100 (hücre 30, 31)",
+   "gerekli": "Karar ister: kart borç kaydı değil, taksitlendirmedir. Öneriye katılmadı.",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Silinen kartı geri yükle",
+   "yer": "server/routes/trash.mjs:354",
+   "bugun": "recutLater çağrılıyor; since = silindiği an, away ile geriye gider",
+   "gerekli": "Tamam; silmeye çağrı eklendikten sonra da ikizle aynı (hücre 3b, 20, 21)",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Kartı Düzelt: Yeni Borç kartının tutarı, Kayıt Tarihi, carisi",
+   "yer": "server/routes/plans.mjs:1611-1691",
+   "bugun": "ÇAĞRILMIYOR",
+   "gerekli": "Çağrılmalı; since = previous.createdAt, cari değişince iki cari için. Yoksa 240 / 200, doğrusu 300. Yalnız tarih değişince fark çıkmadı (hücre 33).",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Otomatik Dağıt'ta Toplam'ın değişmesi (Yeni Borç kartı)",
+   "yer": "server/routes/plans.mjs:1746-1772",
+   "bugun": "ÇAĞRILMIYOR",
+   "gerekli": "Yalnız tutar değişince çağrılmalı; since = plan.createdAt. Yoksa 240, doğrusu 300.",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Taksit ekle, düzelt, sil; Otomatik Dağıt (tutar aynı); Mevcut Borç kartının tutarı",
+   "yer": "server/routes/plans.mjs:1831-1891, 1738, 1611",
+   "bugun": "Çağrılmıyor",
+   "gerekli": "Gerekmez: borç değişmez; elle değiştirilen kart bilerek olduğu gibi kalır (return-recut.mjs:4-5, 27-36)",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Kartı Kapat / Yeniden Aç",
+   "yer": "server/routes/plans.mjs:1680",
+   "bugun": "Çağrılmıyor",
+   "gerekli": "Gerekmez: bugünkü kuralda kalan borçta durur. Eski kurallı kart denenmedi.",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Kart indirimi: satırını sil, düzelt, geri yükle",
+   "yer": "server/routes/accounts.mjs:1908, 1915, 1850, 3042",
+   "bugun": "Çağrılıyor; indirimin kendisi respreadDiscount / respreadRestored ile dağılır",
+   "gerekli": "Tamam; respreadAfter indirim satırını atladığı için iki kez dağıtılmaz",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Fatura iptali, silme, toplu silme, toplu iptal, e-Belge iptali, Banka'dan masraf faturasını Ters Kaydet",
+   "yer": "server/routes/invoices.mjs:4554 (iade faturasında 4528); hepsi cancel()'dan geçer: 5370, 5727-5780; server/lib/bank/vouchers.mjs:562",
+   "bugun": "Çağrılıyor; since = faturanın ilk cari satırının anı",
+   "gerekli": "Tamam",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Fatura Düzenle: tutar, tarih, peşin, cari",
+   "yer": "server/routes/invoices.mjs:1515 (iadede 1465)",
+   "bugun": "Çağrılıyor; iki dal birbirini dışlar",
+   "gerekli": "Tamam. Yalnız vade değişince fark çıkmadı (hücre 35).",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Fatura Düzenle: yalnız çek / senet ödemesi değişince",
+   "yer": "server/routes/invoices.mjs:1448, 1515",
+   "bugun": "ATLANIYOR (moves çek satırlarını görmüyor)",
+   "gerekli": "moves() faturanın çeklerini de okumalı; since = firstMove.at. Yoksa kart 610 / gecikmiş 230, doğrusu 710 / 130.",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Silinen faturayı geri yükle",
+   "yer": "server/routes/invoices.mjs:5472",
+   "bugun": "Çağrılmıyor",
+   "gerekli": "Bugün gerekmez: belge iptal edilmiş, etkisiz döner. D3-kurtarma faturayı etkisiyle döndürürse orada çağrılmalı; since = ilk yazım anı.",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Mahsup Et'i kaldır",
+   "yer": "server/routes/invoices.mjs:5898",
+   "bugun": "Çağrılıyor; since = offset.createdAt",
+   "gerekli": "Tamam",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Çek / senet: sil, düzelt, son işlemi geri al, geri yükle",
+   "yer": "server/routes/cheques.mjs:871, 706, 842, 1184 (settled 428)",
+   "bugun": "Çağrılıyor; cariler tekilleştirilir",
+   "gerekli": "Tamam",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Çekin Kapatılacak Fatura'sını değiştir",
+   "yer": "server/routes/cheques.mjs:707-710",
+   "bugun": "Çağrılmıyor (cari tahsilatında aynı değişiklik çağırıyor)",
+   "gerekli": "Gerekli olduğu gösterilemedi: iki yönde de fark yok (hücre 36, 37)",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Çek tahsil, ciro, karşılıksız, ödeme",
+   "yer": "server/routes/cheques.mjs:732-810",
+   "bugun": "Çağrılmıyor",
+   "gerekli": "Gerekmez: yeni kayıttır; karşılıksız eski satırı silmez, ters kayıt yazar (379-393)",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Açık hesap stok hareketi: sil, düzelt, geri yükle",
+   "yer": "server/routes/stock.mjs:736, 689, 1026 (iadede 733, 684, 1024)",
+   "bugun": "Çağrılıyor",
+   "gerekli": "Tamam",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Ürünü sil / geri yükle",
+   "yer": "server/routes/stock.mjs:414, 983",
+   "bugun": "Çağrılmıyor",
+   "gerekli": "Gerekmez: cari satırları durur",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Değersiz Alacak satırını sil",
+   "yer": "server/routes/doubtful.mjs:115-124",
+   "bugun": "ÇAĞRILMIYOR",
+   "gerekli": "Çağrılmalı; since = satırın created_at'i. Yoksa 230, doğrusu 130.",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Değersiz Alacak satırını geri yükle",
+   "yer": "server/routes/doubtful.mjs:127-138",
+   "bugun": "ÇAĞRILMIYOR",
+   "gerekli": "Çağrılmalı; since = payload.entry.created_at. Hücre 38 ve 39'da çağrısız da fark çıkmadı; silme yeniden paylaştırınca geri yüklemenin de paylaştırması kuralın gereği.",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Şüpheli kayıt ya da karşılık: sil, geri yükle, Şüpheliden Çıkar",
+   "yer": "server/routes/doubtful.mjs:90-114",
+   "bugun": "Çağrılmıyor",
+   "gerekli": "Gerekmez: bakiye değişmez; kayıt silmede fark yok (hücre 24 ve 2)",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Son Aktarımlar › Geri Al (tablodan eski kart aktarımı)",
+   "yer": "server/routes/plan-transfer.mjs:627-730",
+   "bugun": "Çağrılmıyor; kartlar ve tahsilatları silinir, cari tahsilatları geri döner",
+   "gerekli": "Kurala göre borcu geriye dönük değiştirebilir; denenmedi. Aktarım kapandı, yalnız eski aktarımlar için açık.",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Gider ödemesi işaretleme ve geçmiş ödemelerin karşılığını toplu yazma",
+   "yer": "server/routes/accounts.mjs:1817-1829, 2105; server/lib/expense-payment.mjs:131-152",
+   "bugun": "Yalnız işaret değişirse çağrılmıyor; karşılık eski ana yazılır",
+   "gerekli": "Borcumuz olan carinin işi, müşteri iadesi olmaz; gerekmez (koddan)",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Banka fişi Ters Kaydet / Düzelt, kredi, transfer, POS komisyonu, hesap atama",
+   "yer": "server/routes/bank.mjs:147, 364, 371; server/lib/bank/pos.mjs:505-519",
+   "bugun": "Çağrılmıyor",
+   "gerekli": "Gerekmez: cari defteri bu fişleri okumaz; POS komisyonu yalnız sağlayıcı carisine yazılır",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Kasa hareketi, maaş / personel, vergi, kayıt tahsilatı",
+   "yer": "server/routes/cash.mjs:510, 586; server/routes/staff.mjs:259; server/routes/tax.mjs:483; server/routes/trash.mjs:409",
+   "bugun": "Çağrılmıyor",
+   "gerekli": "Gerekmez: cari satırı ya da kart yazmaz",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Cariyi sil / geri yükle; açılışın vadesi; Açılış Olabilir kararı",
+   "yer": "server/routes/accounts.mjs:1121, 1043; server/routes/opening-review.mjs:84",
+   "bugun": "Çağrılmıyor",
+   "gerekli": "Gerekmez: hareketli cari silinmez, öbürlerinde para değişmez. Cari birleştirme yolu programda bulunamadı.",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Dönem kilidini kaldırma (kilitliyken yazılmış iadenin payı)",
+   "yer": "server/routes/invoices.mjs:3964-3976 (lockAwareOf süzgeci)",
+   "bugun": "Kilit kuralına giren iade listeye bilerek alınmaz",
+   "gerekli": "Bu işin dışında: S-258-100'ün konusu",
+   "siklik": "seyrek"
+  }
+ ],
+ "oneri": {
+  "kural": "Carinin borcunu ya da parasını geriye dönük değiştiren her yol, kendi yazımından sonra AYNI işlemin içinde bir kez settleAfter çağırır; since = değişen kaydın ilk yazım anı. Yeni işlev ve yeni kural yok.",
+  "degisiklikler": [
+   {
+    "yer": "server/routes/accounts.mjs:2733-2744 (posEntry.remove)",
+    "kod": "let cards = [];   // bank.post'tan önce\n// write içinde, trash?.add'den sonra:\ncards = returnRecut()?.settleAfter(user, account.id, previous.createdAt, `${KIND_TEXT[previous.kind]} silindi`, previous.id) || [];\n// touched'dan önce:\nfor (const planId of cards) changed(user, { kind: \"plans\", planId });",
+    "aciklama": "Cari kartından silmeyle aynı çağrı. POS İptal Et yalnız satışta açık (bank-pos.mjs:84), borç satırı olamaz; change gerekmez. Denendi (haber satırı hariç)."
+   },
+   {
+    "yer": "server/routes/plans.mjs:1720-1735 (kart silme)",
+    "kod": "let cards = [];   // remove'dan önce\n// remove içinde, audit(\"plan.deleted\") satırından sonra:\nif (!plan.coversBalance) cards = returnRecut()?.settleAfter(user, plan.accountId, plan.createdAt, \"Taksit kartı silindi\") || [];\n// yanıttan önce:\nfor (const planId of cards) changed(user, { planId });",
+    "aciklama": "Yalnız Yeni Borç kartı. Geri yükleme (trash.mjs:354) değişmeden doğru çalıştı. Denemede koşul, tahsilatlı Mevcut Borç kartını da içeriyordu; rastgele dizilerde Mevcut Borç kartı silinmedi."
+   },
+   {
+    "yer": "server/routes/plans.mjs:1689-1695 (Kartı Düzelt)",
+    "kod": "let cards = [];   // store.tx'ten önce\n// audit(\"plan.updated\") satırından sonra:\nif (!previous.coversBalance && moneyChange) for (const id of new Set([previous.accountId, accountId].filter(Boolean))) cards.push(...(returnRecut()?.settleAfter(user, id, previous.createdAt, \"Taksit kartı düzeltildi\") || []));\n// if (wrote) içinde:\nfor (const planId of new Set(cards)) changed(user, { planId });",
+    "aciklama": "moneyChange zaten var: tutar, cari, Kayıt Tarihi. Yalnız ad, not, grup ya da durum değişince çalışmaz. Denendi (haber satırı hariç)."
+   },
+   {
+    "yer": "server/routes/plans.mjs:1771-1774 (Otomatik Dağıt)",
+    "kod": "let cards = [];   // store.tx'ten önce\n// audit(\"plan.distributed\") satırından sonra:\nif (!plan.coversBalance && roundMoney(total) !== roundMoney(Number(plan.total) || 0)) cards = returnRecut()?.settleAfter(user, plan.accountId, plan.createdAt, \"Taksit kartı düzeltildi\") || [];\n// changed satırının yanına:\nfor (const planId of cards) changed(user, { planId });",
+    "aciklama": "Yalnız Toplam değişince; taksit sayısı ve vade değişikliği etkilenmez. Denendi (haber satırı hariç)."
+   },
+   {
+    "yer": "server/app.mjs:643 ve server/routes/doubtful.mjs:21",
+    "kod": "// app.mjs: registerDoubtfulRoutes(router, { ...context, returnRecut: () => context.returnRecut, accounts: …\n// doubtful.mjs imzası: accounts = () => null, returnRecut = () => null, …",
+    "aciklama": "returnRecut 646. satırda kurulduğu için öbür rotalardaki gibi işlev olarak verilir. Denendi."
+   },
+   {
+    "yer": "server/routes/doubtful.mjs:118-119 (değersiz satırı silme)",
+    "kod": "returnRecut()?.settleAfter(user, params.id, done.writeOff.entry.created_at, \"Değersiz Alacak silindi\", params.entryId);",
+    "aciklama": "removeWriteOff'tan hemen sonra. Dönen kartlar için plans haberi de yayımlanmalı; bu dosyanın changed'i yalnız accounts haberi verir."
+   },
+   {
+    "yer": "server/routes/doubtful.mjs:131-133 (geri yükleme)",
+    "kod": "if (payload?.kind === \"writeoff\") returnRecut()?.settleAfter(user, done.accountId, payload.entry?.created_at, \"Değersiz Alacak geri yüklendi\", payload.id);",
+    "aciklama": "Yalnız değersiz satırında; şüpheli kayıt ve karşılık geri yüklemesi değişmez. Denendi."
+   },
+   {
+    "yer": "server/routes/invoices.mjs:1448 (moves)",
+    "kod": "… FROM account_entries WHERE (source = 'invoice' AND source_id = ?1) OR (source = 'cheque' AND source_id IN (SELECT id FROM cheques WHERE invoice_id = ?1 AND deleted_at IS NULL)) GROUP BY account_id, kind, date ORDER BY account_id, kind, date",
+    "aciklama": "Tek sorgu; 1515'teki çağrı değişmez. Çekler aynı kalırsa sonuç eşit çıkar, çağrı yine yapılmaz. Denendi."
+   }
+  ],
+  "riskler": [
+   "Sonraki iade varsa Yeni Borç kartını silen ya da düzelten kullanıcı, müşterinin öbür kartının taksitlerinin de değiştiğini görür (örnek: 500/500 yerine 600/400). Borç Yaz silince bugün de böyle.",
+   "Elle yeniden bölünmüş kartta yeniden paylaştırma yapılmaz, sayı bugünkü gibi kalır (S-258-77'nin yazılı sınırı).",
+   "Kart silme ve geri yükleme aynı milisaniyeye düşerse return-recut.mjs:69'daki \"created_at > ?\" silmenin paylaştırmasını görmeyebilir. Denemelerde olmadı; \"created_at >= ?\" bunu kapatır, istenirse eklenir (bütün hücrelerle denendi, rastgele dizilere katılmadı).",
+   "Para çekirdeğinin komşusu: mutabakat, güvenilirlik ve tam test koşulmadı; devirli ve kilitli dosyada yeni yollar denenmedi.",
+   "Hız ölçülmedi. Sonraki iadesi olmayan caride recutLater kısa yoldan döner (koddan)."
+  ]
+ },
+ "hucreler": [
+  {
+   "ad": "1 POS İptal Et",
+   "adimlar": "1 Eylül 710 borç, kart 230/230/250 (3 Kasım, 1 Aralık, 7 Ocak); 5 Eylül POS 230; 9 Eylül faturasız iade 100; 12 Eylül İptal Et",
+   "beklenen": "10 Kasım gecikmiş 130; taksitler 130·230·250",
+   "bugun": "230; 230·130·250. Öneriyle beklenenle aynı.",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "2 Değersiz ve şüpheli silinir",
+   "adimlar": "Aynı iş; 4 Eylül şüpheli 230, 5 Eylül değersiz 230; 9 Eylül iade 100; 12 Eylül ikisi de silinir",
+   "beklenen": "10 Kasım gecikmiş 130; 130·230·250",
+   "bugun": "230; 230·130·250. Öneriyle beklenenle aynı.",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "26 Değersiz silinir, şüpheli kalır",
+   "adimlar": "2 ile aynı, şüpheli kayıt durur",
+   "beklenen": "10 Kasım gecikmiş 0; 130·230·250",
+   "bugun": "100; 230·130·250 (2.5.7'de de). Öneriyle beklenenle aynı.",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "7 Yeni Borç kartı silinir",
+   "adimlar": "1. iş 600 (5 Ekim 300, 5 Ocak 300), 2. iş 500 (5 Kasım 250, 1 Aralık 250); 3 Eylül yanlış kart 300; 9 Eylül iade 100; 12 Eylül kart silinir",
+   "beklenen": "20 Ekim gecikmiş 300; kartlar 600 / 400",
+   "bugun": "200; kart Kalan'ları 500 / 500. Öneriyle beklenenle aynı.",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "7c Kartın tutarı 300'den 40'a (Kartı Düzelt)",
+   "adimlar": "7 ile aynı; 12 Eylül tutar 40 yapılır",
+   "beklenen": "20 Ekim gecikmiş 300; 600 / 440 / 40",
+   "bugun": "240. Öneriyle beklenenle aynı.",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "22 Otomatik Dağıt'ta Toplam 300'den 40'a",
+   "adimlar": "7 ile aynı; 12 Eylül Otomatik Dağıt, Toplam 40, 1 taksit",
+   "beklenen": "20 Ekim gecikmiş 300",
+   "bugun": "240 (2.5.7'de de). Öneriyle beklenenle aynı.",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "32 Yeni Borç kartı başka cariye taşınır",
+   "adimlar": "7 ile aynı; 12 Eylül kartın carisi değiştirilir",
+   "beklenen": "İlk caride 20 Ekim gecikmiş 300; 600 / 400",
+   "bugun": "200 (2.5.7'de de). Öneriyle beklenenle aynı.",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "23 Faturanın çeki Düzenle'de çıkarılır",
+   "adimlar": "1'deki iş; 5 Eylül 230'luk fatura, tamamı çekle; 9 Eylül iade 100; 12 Eylül Düzenle, çek çıkarılır",
+   "beklenen": "20 Ekim gecikmiş 130; kart 710",
+   "bugun": "230; kart 610 (2.5.7'de de). Öneriyle beklenenle aynı.",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "3b, 20, 21 Silinen kart geri yüklenir (21'de arada ikinci iade 50)",
+   "adimlar": "Yeni Borç kartı 300; iade 100; 12 Eylül silinir; 13 ya da 14 Eylül geri yüklenir",
+   "beklenen": "Hiç silinmemiş ikizle aynı",
+   "bugun": "20 ve 21 aynı; 3b bugün yeniden koşulmadı (kontrol \"aynı\" bulmuştu). Öneriyle üçü de aynı.",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "38, 39 Değersiz satırı geri yüklenir",
+   "adimlar": "Şüpheli 500, değersiz 230; satır silinip 13 Eylül'de geri yüklenir; iade silmeden önce (38) ya da silinmişken (39)",
+   "beklenen": "Hiç silinmemiş ikizle aynı (20 Ocak gecikmiş 210)",
+   "bugun": "İkisi de aynı; öneriyle de aynı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "30, 31 Mevcut Borç kartı silinir (31'de karttan 50 alınmış)",
+   "adimlar": "Borç 600; önce 200'lük kart (1 Ekim), sonra 400'lük kart (5 Kasım 200, 5 Ocak 200); iade 100; 200'lük kart silinir",
+   "beklenen": "Kart hiç açılmamış olsa 20 Ekim gecikmiş 100, kart 400",
+   "bugun": "200, kart 300 (30, 2.5.7'de de). settleAfter bütün kartlarda çağrılırsa 100 / 400. Karar ister.",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "24, 33-37 Fark çıkmayanlar",
+   "adimlar": "Yalnız şüpheli kayıt silme; kartın Kayıt Tarihi; Borç Yaz'ın vadesi; açık faturanın vadesi; çekin Kapatılacak Fatura'sı iki yönde",
+   "beklenen": "İkizle aynı",
+   "bugun": "Altısı da aynı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Rastgele ikiz dizileri",
+   "adimlar": "Tohum 1, 3, 4, 5 (24 + 30 + 34 + 34 = 122 dizi): POS iptali, kart sil / tutar / dağıt / geri yükle, değersiz sil, çekli fatura düzenle; bir ya da iki iş, iadeler, tahsilat. Devirsiz, kilitsiz.",
+   "beklenen": "Fark 0",
+   "bugun": "33 fark (3 + 12 + 12 + 6); öneriyle 0, bozulan 0. Tohum 2 iki tarafta da 409 ile durdu (üreteç değersizden sonra iadeyle cariyi alacaklıya düşürdü), sayılmadı.",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Son Aktarımlar › Geri Al",
+   "adimlar": "Eski tablodan aktarımla açılmış Yeni Borç kartı; sonra iade; aktarım geri alınır",
+   "beklenen": "Aktarım hiç yapılmamış gibi",
+   "bugun": "settleAfter çağrısı yok (plan-transfer.mjs:664-727)",
+   "nasilGoruldu": "denenmedi"
+  }
+ ],
+ "celisenSinamalar": [
+  {
+   "dosya": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/hazir/u76/test/odeme-silinince-iade-258.test.mjs",
+   "karar": "Çelişmiyor: öneriyle 67 / 67 geçti. S-258-77'nin sınama dosyası; yeni altı yolun hücreleri buraya eklenebilir.",
+   "nasil": "Öneri bellekte uygulanarak node --test, çıkış 0"
+  },
+  {
+   "dosya": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/hazir/u76/test/kart-geri-yukleme-258.test.mjs",
+   "karar": "Çelişmiyor: öneriyle 46 / 46 geçti",
+   "nasil": "Öneri bellekte uygulanarak node --test, çıkış 0"
+  },
+  {
+   "dosya": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/hazir/u76/test/supheli-degersiz-m2t5-251.test.mjs",
+   "karar": "Çelişmiyor: öneriyle 16 / 16 geçti",
+   "nasil": "Öneri bellekte uygulanarak node --test, çıkış 0"
+  },
+  {
+   "dosya": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/hazir/u76/test/birlesik-d-pos-iptal-252.test.mjs",
+   "karar": "Çelişmiyor: öneriyle 5 / 5 geçti",
+   "nasil": "Öneri bellekte uygulanarak node --test, çıkış 0"
+  },
+  {
+   "dosya": "Koşulmayan komşular: test/ikiz-geri-alma-257, kart-borc-iade-257, supheli-kart-bag-devir-258, banka-230-supheli-bozma, degersiz-bozuk-satir-257, banka-220-pos-bozma, taksit-yetkisi-258 (.test.mjs), mutabakat ve güvenilirlik testleri",
+   "karar": "Çelişki bilinmiyor; düzeltmeden sonra ana oturum koşmalı",
+   "nasil": "denenmedi"
+  }
+ ],
+ "eminOlunmayan": [
+  "Mevcut Borç kartı silinince de sonraki iade yeniden paylaştırılsın mı? Hücre 30: 20 Ekim gecikmiş 200, kart hiç açılmamış olsa 100. S-258-77'nin kapsam yazısı bu kartı saymıyor ve kartı silip yeniden açan kullanıcının öbür kartı da değişir; kullanıcı kararı gerekir.",
+  "Mevcut Borç kartı tahsilatıyla birlikte silinince para kaydı da kalkıyor (hücre 31). O satır ayrı silinseydi paylaştırma çalışırdı; kartla silinmesi yukarıdaki soruyla birlikte karara bağlanmalı.",
+  "Son Aktarımlar › Geri Al denenmedi. Tablodan aktarım kapalı olduğu için uç durum; \"böyle kalsın\" denebilir.",
+  "Yalnız vade ya da çekin Kapatılacak Fatura'sı değişince birer örnekte fark çıkmadı; her dizide çıkmayacağı kanıtlanmadı.",
+  "Eski kuralla (kalanı düşülerek) kapatılmış kartın yeniden açılması denenmedi.",
+  "Devri Yenile'nin düzeltme oturumunda yeni çağrıların nasıl davrandığı okunmadı ve denenmedi.",
+  "Yeni üç yolun bu hücrelerdeki farkı 2.5.7'nin gerçek kodunda da aynı çıktı (22, 23, 32). POS iptali, kart silme ve değersiz için 2.5.7 sayısı kontrolün raporundan alındı, yeniden koşulmadı."
+ ]
+}

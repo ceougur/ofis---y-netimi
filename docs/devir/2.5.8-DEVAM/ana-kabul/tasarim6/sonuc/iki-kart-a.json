@@ -1,0 +1,391 @@
+{
+ "ozet": "Altı satırın altısı da bugünkü kodda dört dosyada +80 / −38 satırla doğru sayıya geliyor. Öneriyi ağaca dokunmadan, modül yüklerken değiştirerek denedim.\nKÖK NEDENLER: (1) cutOwnCover, müşterinin başka borcu yoksa iki kartta da null dönüyor; iade kartların açılış sırasına göre kesiliyor. (2) Kilit kalkınca kart, yazım gününde donmuş kayıttan kesiliyor; kayıt iadeyi aşabiliyor ya da eskiyebiliyor. (3) Mahsup Et'in payı tek kartın içinde yerleştiriliyor, eksik son açılan kartta kalıyor. (4) Ön ödeme ölçümü yalnız iade edilen işin kartında bölünmemiş kısım varsa yineleniyor. (5) Geri yüklemede kalan denetimi, iade yeniden kesilmeden yapılıyor.\nEN KÜÇÜK DEĞİŞİKLİK: null dönüşü iki kartta kalkar; kilit iki yönde değişince bugünkü kayıt yolu çalışır, ardından var olan recutLater iadeleri yazıldıkları andaki defterle yeniden keser; mahsup aynı borcun kartlarına tek vade listesiyle düşer; ön ödeme her zaman ölçülür; geri yükleme denetimi withoutLater içinde yapılır.\nKANIT: üç kırmızı sınama yeşil. 57 komşu dosyanın 55'i temiz; 2 + 2 kırmızının ikisi kararla çelişen eski beklenti, ikisi bugün de kırmızı. Rastgele 67 müşteride iki kart ile tek kartın Gecikmiş'i ve kalan toplamı hep aynı. Ana oturumun (i) parçası gerekmedi.\nDENENMEYEN: tam test, e2e, hız.\nYama: /tmp/claude-0/s/464153500745/scratchpad/kabul258/tasarim/iki-kart-a/oneri.diff",
+ "nedenler": [
+  {
+   "belirti": "Satır 1: kilit kalkınca kartların Kalan toplamı 100 (doğrusu 300). Üç kırmızı sınama da buradan: kart 300 / Ödenen 0, beklenen 600 / 300",
+   "yer": "server/routes/invoices.mjs:3526-3537 (keptCovers) ve 3284-3348 (relockCovers → shrinkTail); null dönüş server/routes/plans.mjs:1454",
+   "neden": "cutOwnCover null dönünce (due yok) kayıt, kart kart iki ölçünün büyüğüyle yazılıyor: kapama defterinin payı 1. kartta 300; borç sırasının payı (ownNote) 1. kartta 100, 2. kartta 200. Toplam 500, iade 300. Kilit kalkınca bu kayıt kesiliyor. Kırmızı sınamalarda ise kilitsiz eşinde hiç kesilmeyen kart kayıttan 300 kesiliyor; deftere o an bakılsa kesilmezdi."
+  },
+  {
+   "belirti": "Satır 2: açık yılda 300 iade, 20 Şubat Gecikmiş 200 (doğrusu 0)",
+   "yer": "server/routes/plans.mjs:1454",
+   "neden": "Başka borç olmadığında (others ≤ 0) cutOwnCover null dönüyor. Eski yol (invoices.mjs:3507-3521 shrinkPlan) kapama defterinin payıyla, yani kartın açılış sırasıyla kesiyor: 400'lük Mart kartından 300 düşüyor. Kilitliyken borç sırası vadeye baktığı için 0 çıkıyor. Kartlar ters sırada açılırsa bugün de 0."
+  },
+  {
+   "belirti": "Satır 3: 250 Mahsup Et, 26 Ekim Gecikmiş 550 (doğrusu 350)",
+   "yer": "server/lib/obligation-queue.mjs:2090-2149 (S-258-9 ölçümü), 1746-1756 (short / missing), 1191 (applyOffset)",
+   "neden": "Mahsup önce faturanın açığını 500'den 250'ye indiriyor. İlk açılan kart 250 alıyor, ikinciye bir şey kalmıyor (koşuda ölçüldü: eksik 50 + 200). Mahsup yerleştirme döngüsü kart başına çalıştığı için 200'lük pay ikinci kartın (7 Kasım) içinde kalıyor; 5 Ekim taksitine geçemiyor."
+  },
+  {
+   "belirti": "Satır 4: silinen yanlış ödemeden sonra kilit kalkınca 20 Şubat 400 (doğrusu 300). Ödeme kilit kalktıktan sonra silinirse de aynı",
+   "yer": "server/routes/invoices.mjs:3284-3348 (relockCovers) ve 3973 (returnCuts.list süzgeci)",
+   "neden": "keptCoverItems iadenin yazıldığı andaki açık taksitleri tutuyor; o an yanlış 300, 5 Şubat taksitini kapatmıştı. Ödeme silinince kayıt yenilenmiyor. 77'nin yeniden paylaştırması da kilitli yazılmış iadeyi listeye almıyor."
+  },
+  {
+   "belirti": "Satır 5: silinen 100'lük kart tahsilatı 409 ile geri gelmiyor",
+   "yer": "server/routes/trash.mjs:532-534 → server/routes/plans.mjs:1968 assertRoom",
+   "neden": "Tahsilat silinince iade yeniden kesiliyor, 1. kart 0'a iniyor. Kalan denetimi (prepare), iadeyi tahsilat varken yeniden kesecek settleAfter'dan (write) önce koşuyor. Tek kartta da 600 / karttan 100 / 600 iadede aynı 409 var (koşuldu)."
+  },
+  {
+   "belirti": "Satır 6: kilitli yılda iki karttaki Ödenen toplamı 300 (alınan 150)",
+   "yer": "server/lib/obligation-queue.mjs:1359 (ownCoverRest) ve 858-866 (runQueue)",
+   "neden": "Ön ödeme, 'iade daha yokken' yalnız iade edilen işin kendi kartında bölünmemiş kısım varsa yeniden ölçülüyor. Burada bölünmemiş kısım 1. işin kartında. Ölçüm iade serbestken yapılıyor, 150 iki kartta da sayılıyor."
+  },
+  {
+   "belirti": "Kilit kalkınca kartın Toplam ve Ödenen'i açık yıldakinden büyük (iade-sirasi 8: 200 / 200, doğrusu 100 / 100)",
+   "yer": "server/routes/invoices.mjs:3526-3537",
+   "neden": "Kayıt yalnız kapanan payı taşıyor, açık yıldaki ikinci kırpmayı (trimCovers) taşımıyor. Yeniden paylaştırmayla kendiliğinden düzeliyor (a2, a4, a5, a6, a7 koşuldu)."
+  }
+ ],
+ "yollar": [
+  {
+   "yol": "İade faturası, kilitsiz, müşterinin başka borcu var",
+   "yer": "server/routes/invoices.mjs:3498 → plans.mjs:1428 cutOwnCover",
+   "bugun": "Kartların taksitleri tek liste gibi, önce vadesi gelen",
+   "gerekli": "Değişmez",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "İade faturası, kilitsiz, tek iş",
+   "yer": "server/routes/plans.mjs:1454",
+   "bugun": "Tek kartta eski yol (doğru). İki kartta açılış sırasına göre",
+   "gerekli": "İki kartta tek liste; açığı aşan kısmı tek karttaki gibi trimCovers alır",
+   "siklik": "uç"
+  },
+  {
+   "yol": "İade, kilit dururken",
+   "yer": "server/routes/invoices.mjs:3486-3546; obligation-queue.mjs:1335-1378",
+   "bugun": "Kart küçülmez (KS41-2 = B), yalnız kayıt yazılır; borç sırası vadeye göre kapatır. Ödenen iki kez sayılabiliyor",
+   "gerekli": "Toplam yine küçülmez; ön ödeme ölçümü her zaman yinelenir",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Kilit sonradan kalkar ya da geriye alınır",
+   "yer": "server/routes/invoices.mjs:3284 relockCovers, 3360; server/routes/ledger.mjs:731",
+   "bugun": "Yazım günündeki kayıttan keser",
+   "gerekli": "Kayıttan kestikten sonra recutLater ile yazım anındaki deftere göre baştan",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Kilit yeniden konur",
+   "yer": "server/routes/invoices.mjs:3299-3321",
+   "bugun": "keptCut kadar geri büyür (S-P1C-1 = B)",
+   "gerekli": "Aynı; ardından o kilitle baştan kesilir, sonuç kilidin geçmişine bağlı olmaz",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Kilit ileri alınır (31.12 → 31.01)",
+   "yer": "server/routes/invoices.mjs:3297",
+   "bugun": "Hâl değişmez",
+   "gerekli": "Değişmez (koşuldu)",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Devirli dosya, devirden sonra gelen iade",
+   "yer": "server/routes/invoices.mjs:3467-3470 (pre.past), 3622; obligation-queue.mjs:1387",
+   "bugun": "Kilitli yılla aynı kural, canlı hesap. Asıl fatura arşivde olduğu için relock ve recut listesine girmez",
+   "gerekli": "Yalnız ön ödeme ölçümü; iki kart = devredilmemiş (koşuldu)",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "İade iptali",
+   "yer": "server/routes/invoices.mjs:4525-4530 undoReturnCuts + recutLater",
+   "bugun": "Kestiği taksitlere geri büyür, sonraki iadeler yeniden kesilir; kilitli yazılmış sonraki iadeler listede yok",
+   "gerekli": "Listeye kilitli yazılmış iade de girer",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "İade düzenleme",
+   "yer": "server/routes/invoices.mjs:1460-1465, 4258",
+   "bugun": "Önce geri büyür, yeniden kesilir, sonrakiler de",
+   "gerekli": "Değişmez; kilitli yazılmış sonraki iade de paylaşır. İki kartta ayrıca denenmedi",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Tahsilat, Alacak Yaz, çek, stok satışı silme ya da düzeltme (S-258-77)",
+   "yer": "server/routes/plans.mjs:2142, 2181; accounts.mjs:1852, 1915; cheques.mjs:430; stock.mjs:736",
+   "bugun": "Kilitli yazılmış iadeyi atlar",
+   "gerekli": "returnCuts.list süzgecinden yalnız heldCutItems kalır",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Silinen kart tahsilatını geri yükleme",
+   "yer": "server/routes/trash.mjs:532",
+   "bugun": "Kalan denetimi iade kesilmiş kartla",
+   "gerekli": "Denetim withoutLater içinde, sonraki iadeler yokken",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Silinen cari satırı, stok hareketi, borç ve kartı geri yükleme",
+   "yer": "server/routes/accounts.mjs:3048; stock.mjs:1024-1026; trash.mjs:354",
+   "bugun": "recutLater / settleAfter; kart sınırı denetimi yok",
+   "gerekli": "Değişmez",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Satış faturası tutarını azaltma (Düzenle)",
+   "yer": "server/routes/invoices.mjs:3766 shrinkCoversByEdit",
+   "bugun": "Başka borç varsa tek liste; tek işte kartların açılış sırasına göre",
+   "gerekli": "cutOwnCover ortak olduğu için aynı kurala girer; tek işte kırpma da sürmeli",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Borç Yaz azaltma ya da silme",
+   "yer": "server/routes/plans.mjs:2872 shrinkForDebt",
+   "bugun": "Başka borç varsa tek liste, yoksa bugünkü pay",
+   "gerekli": "Dokunulmaz (trace: true ile dışarıda)",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Satış faturası iptali",
+   "yer": "server/routes/plans.mjs:2818 settleCoverOnCancel",
+   "bugun": "İşin bütün kartları kapanır",
+   "gerekli": "Değişmez",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Stoktan (faturasız) iade",
+   "yer": "server/routes/stock.mjs:479 trimReturn, 511",
+   "bugun": "Faturası belli değil: en yeni karttan (S162 = B, S166 = B)",
+   "gerekli": "Değişmez, kararın dışında",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Mahsup Et (satış ya da alış sayfasından)",
+   "yer": "server/routes/invoices.mjs addOffset (~5863); obligation-queue.mjs:1191, 2090",
+   "bugun": "Kart kesilmez, borç sırası canlı hesaplar; iki kartta pay son açılan kartta kalır",
+   "gerekli": "Aynı borcun kartları tek liste",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Mahsup Et, iadeden sonra yazılmış (lateOffset)",
+   "yer": "server/lib/obligation-queue.mjs:1314, 1620",
+   "bugun": "İadeden sonra ayrılır",
+   "gerekli": "Değişmez; yerleştirme aynı ortak listeden",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Mahsup Et'in kaldırılması",
+   "yer": "server/routes/invoices.mjs removeOffset (~5888), settleAfter",
+   "bugun": "Sonraki iadeler yeniden kesilir",
+   "gerekli": "Değişmez (iki kart = tek kart, koşuldu)",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Taksitli faturanın kendi kartı (kilitli iade)",
+   "yer": "server/routes/invoices.mjs:3349 relockOwnCards, heldCutItems",
+   "bugun": "Kayıt değişmez (S-FARK251-1 = B)",
+   "gerekli": "Dokunulmaz, listede dışarıda",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Tedarikçi yönü (alıştan iade)",
+   "yer": "server/routes/invoices.mjs:4258 (yalnız sale_return)",
+   "bugun": "Mevcut Borç kartı yalnız alacak yönünde; alıştan iade kart kesmez",
+   "gerekli": "Yok",
+   "siklik": "günlük"
+  }
+ ],
+ "oneri": {
+  "kural": "Bir borcu taşıyan Mevcut Borç kartlarının taksitleri, iade ve Mahsup Et için tek listedir: önce vadesi gelen. İade kartı her zaman yazıldığı andaki defterden, geri alınmış kayıtlar yokmuş gibi keser; kilit değişince aynı kesim o günkü kilitle baştan yapılır (kilit dururken kartın Toplam'ı küçülmez).",
+  "degisiklikler": [
+   {
+    "yer": "server/routes/plans.mjs cutOwnCover (1428, 1454, 1478)",
+    "kod": "alone = !(others > 0.005) && !trace && holders.length > 1;\nif (!(others > 0.005) && !alone && !(unsplit > 0.005 && amount < open - 0.005)) return null;\n…\nreturn cuts.length ? Object.assign(cuts, { alone }) : null;",
+    "aciklama": "Satır 2. Çıkarılınca satır 2 yeniden 200 oldu (koşuldu). trace: true olan Borç Yaz yolu dışarıda kalır. Aynı satır kilitliyken yazılan kaydı da iadeyle sınırlar; bu yüzden (i) parçası (payı iadeyle sınırlama) gerekmedi."
+   },
+   {
+    "yer": "server/routes/invoices.mjs retarget (3556) ve shrinkCoversByEdit (3766-3786)",
+    "kod": "if ((!ownUse || own?.alone) && plans()?.trimCovers) {\n// shrinkCoversByEdit: own varsa out'a yazılır; if (!own.alone) return out;\nlet room = roundMoney(limit - (own || []).reduce((sum, cut) => sum + cut.cut, 0));\nfor (const planId of own ? [] : Object.keys(pre.coveredBy)) {",
+    "aciklama": "Tek işte iade açığı aşarsa kart, tek karttaki gibi ödenmiş kısımdan da küçülür. Bu olmadan iki kartın Toplam ve Ödenen'i tek karttan ayrıldı (rastgele tohum 2, 10 müşteride 2); bununla fark 0."
+   },
+   {
+    "yer": "server/routes/invoices.mjs relockCovers (3284-3348)",
+    "kod": "// r.account_id AS accountId seçilir; kesilen pay 0 olsa da keptCut[planId] = { cut, items: log } yazılır\nif (!changed) continue;\nif (!freed.has(row.accountId)) freed.set(row.accountId, new Set());\nfreed.get(row.accountId).add(row.id);\n…\nfor (const [accountId, ids] of freed) {\n  const first = returnCuts.list(accountId).find(row => ids.has(row.id));\n  if (first) touched.push(...returnRecut().recutLater(actor, { accountId, since: first.at, include: first.id, note, fromFirst: true }).cards);\n}",
+    "aciklama": "Satır 1 ve 4, üç kırmızı sınama. Bugünkü kayıt yolu önce çalışır ve yedek olarak kalır: recutLater elle değişmiş ya da parası sığmayan kartta vazgeçerse sonuç kayıttandır. Yalnız hâli değişen iadede çalışır; açılışta boş koşu yapmaz. Çıkarılınca satır 4'ün 'kilitliyken silindi' hâli yeniden 400 oldu (koşuldu)."
+   },
+   {
+    "yer": "server/routes/invoices.mjs returnCuts.list (3973) ve returnCuts.cut (3981-3984)",
+    "kod": ".filter(row => !hasCuts(row.json, \"heldCutItems\"))\n…\nconst { [LOCK_AWARE]: lockMark = null, keptCovers, keptCoverItems, keptFreed } = paymentOf();\nasOf(store, { until: at, ref: id }, () => retarget(user, before, { plans: new Set() }, note, id, { lockMark }));\nif (!keptCovers || lockKeptReturns(originalId, id).size) return;\n// kilit kapsamıyorsa keptCovers / keptCoverItems / keptFreed geri yazılır; keptCut = bu kesim (coverCuts + coverCutItems)",
+    "aciklama": "Kilit kalktıktan SONRA silinen ödeme için şart: süzgeç eski hâliyle bırakılınca o hücre yeniden 400 oldu. lockMark taşınmazsa kilit dururken yeniden kesim kartı küçültür (KS41-2 = B bozulur). Kayıt ve keptCut geri yazıldığı için kilit yeniden konunca kart ilk kilitteki hâline döner (S-P1C-1 = B). Kilitli iade de listede olmalı: ilk denememde değildi, bir müşteride 'yeniden konan ≠ kilitli' çıktı; listeye girince kalmadı."
+   },
+   {
+    "yer": "server/lib/obligation-queue.mjs:1359",
+    "kod": "if (own.some(card => card.kind === \"cover\")) ownCoverRest = true;",
+    "aciklama": "Satır 6. Eski koşula döndürülünce Ödenen yeniden 150 + 150 oldu (koşuldu). Yalnız Mevcut Borç kartındaki işe kilitten sonra iade gelmiş caride fazladan ölçüm geçişi."
+   },
+   {
+    "yer": "server/lib/obligation-queue.mjs:797, 1746, 1808, 2090-2149",
+    "kod": "// 797: … || front.length || extra || (trim > 0 …\n// 1746 roomOn: left - wholeMark - (shifted || 0)\n// 1808: const only = !card.guess && short?.size === 1 ? [...short.keys()][0] : \"\"; card.extra > 0 ise borcun shifted'ı artar; measure = { only, … }\n// 2090: aynı `only` borcunun kartları bir grup; mahsuplar ortak, parts tek vade listesi, karttan alınan para ve avans kendi kartında;\n//       card.wanted = { advance, trim: overhang + cut + more, front, extra: cut + more - natural }",
+    "aciklama": "Satır 3. En büyük parça (yaklaşık 50 satır, çoğu var olan döngünün grup içine alınması). extra artık eksi de olabilir: bir kartın erken kesilen payı öbür kartın taşıdığı paydır. shifted olmazsa ikinci geçişte ölçüm değişir (koddan). Tek kartlı grupta formül bugünküyle aynıya iner (koddan izlendi; tek kart hücreleri ve 93 sınama aynı). Bir kart başka borç da taşıyorsa grup kurulmaz, bugünkü yol."
+   },
+   {
+    "yer": "server/routes/trash.mjs:532-534",
+    "kod": "if (payload.kind !== \"in\" || payload.opening || store.get(\"SELECT 1 AS found FROM plan_entries WHERE id = ?\", item.ref)) return;\nconst room = () => plans?.assertRoom?.(user, plan.id, money(payload.amount), { itemId, overpay: body.overpay === true, op: \"restore\" });\nif (!returnRecut?.withoutLater(user, { accountId: plan.accountId, since: payload.createdAt }, room)) room();",
+    "aciklama": "Satır 5. Denetim aynı denetim; yalnız tahsilattan sonra yazılmış iadeler yokken okunur. Tek kartın aynı 409'u da düzelir. Sonraki iade yoksa davranış aynıdır."
+   }
+  ],
+  "riskler": [
+   "KİLİT KALDIRMA: yalnız hâli değişen iadesi olan carilerde yeniden kesim koşar. Kilitli yılda yüzlerce iadesi olan dosyada süresi ÖLÇÜLMEDİ; büyük veride bir kez ölçülmeli (ders 53 a).",
+   "CARİ VE KART EKRANI: 1359'un fazladan ölçüm geçişi yalnız kilitten sonra iadesi olan kartlı carilerde; hızı ölçülmedi.",
+   "ESKİ DOSYA: güncellemeden önce kilidi kaldırılıp kayıttan kesilmiş kart kendiliğinden değişmez; sonraki silme, düzeltme ya da kilit değişiminde doğru yere gelir (koddan).",
+   "GERİ YÜKLEME: denetim geçer ama sonraki paylaştırma vazgeçerse (kart elle yeniden bölünmüş) tahsilat kartta fazla kalır, fazlası avans olur; borç doğru. Denenmedi.",
+   "MAHSUP: kartın satırlarındaki kalan, eski dosyalarda da iki kartlı ve mahsuplu işte hemen değişir (canlı hesap); borç değişmez. Sürüm notuna bir cümle gerekir.",
+   "İKİZ EFEKT: kilit değişiminde Değişiklik Geçmişi'ne kart başına 'yeniden paylaştırıldı' satırı eklenebilir; ekranda bakılmadı.",
+   "Tam npm test, e2e, mutabakat ve güvenilirlik koşulmadı; para çekirdeği değiştiği için birleşmeden önce gerekir."
+  ]
+ },
+ "hucreler": [
+  {
+   "ad": "Satır 1: tek iş, iki kart, kilit sonradan kalkar",
+   "adimlar": "1 Eylül 600 fatura; kart 400 (7 Mart), kart 200 (5 Şubat); 5 Ocak yıl kilidi; 10 Ocak 300 iade; 21 Ocak kilit kaldırılır",
+   "beklenen": "Kalan 300 + 0 = 300, borç 300; 20 Ocak / 7 Şubat / 20 Şubat / 12 Mayıs Gecikmiş 0 / 0 / 0 / 300",
+   "bugun": "100 + 0 = 100; 0 / 200 / 200 / 300. Öneriyle beklenen",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Satır 2: aynı, yıl açık",
+   "adimlar": "Kilit yok, 10 Ocak 300 iade",
+   "beklenen": "20 Şubat 0; kartlar 300 ve 0",
+   "bugun": "200; kartlar 100 ve 200. Öneriyle beklenen",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Satır 1-2 ödemeli çeşitleri",
+   "adimlar": "2. karttan 50 / 1. karttan 50 / cariden 50 alınmış; iade 300 ya da 100; ikinci iade 50; kartlar ters sırada",
+   "beklenen": "Açık = kilit kalkmış; 300 iadede 20 Şubat 0, 100 iadede (2. karttan 50) 50",
+   "bugun": "Kartlar ters sıralı değilse 150-200 ve kalan ≠ borç. Öneriyle hepsi beklenen",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Satır 3: Mahsup Et 250",
+   "adimlar": "İş 1 600 (21 Ekim 300, 22 Kasım 300); iş 2 500 iki kartta 300 (5 Ekim), 200 (7 Kasım); 15 Eylül 250 alış + Mahsup Et; devirsiz ve devirli",
+   "beklenen": "26 Ekim 350; kartlar 50 ve 200; 25 Kasım 850",
+   "bugun": "550; kartlar 250 ve 0. Öneriyle beklenen",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Mahsup 250 + iade 200, iki sırayla",
+   "adimlar": "Satır 3'ün üzerine 20 Eylül 200 iade; ya da önce iade sonra mahsup",
+   "beklenen": "26 Ekim 300; 7 Kasım taksitinde 50 kalır; borç 650",
+   "bugun": "350. Öneriyle 300",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Satır 4: yanlış ödeme, kilit dururken silinir",
+   "adimlar": "İş 1 600 (10 Şubat 300, 10 Nisan 300); iş 2 500 (5 Şubat 300, 7 Mart 200); 6 Ocak yanlış 300; 10 Ocak iş 2'den 400 iade; 11 Ocak ödeme silinir; 21 Ocak kilit kaldırılır",
+   "beklenen": "7 Şubat 0, 20 Şubat 300, 20 Mart 400, borç 700 (ödemesiz ikiziyle aynı)",
+   "bugun": "100 / 400 / 400. Öneriyle beklenen",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Satır 4: ödeme kilit kalktıktan sonra silinir",
+   "adimlar": "Aynı, silme 22 Ocak; ayrıca kilit 31.08'e geri alınır ve 31.01'e ileri alınır",
+   "beklenen": "Üçünde de 0 / 300",
+   "bugun": "Kalkan ve geri alınanda 100 / 400, ileri alınanda 0 / 300. Öneriyle beklenen",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Satır 5: silinen kart tahsilatı geri yüklenir",
+   "adimlar": "Satır 3'ün iki işi; 12 Eylül 1. karttan 100; 20 Eylül 400 iade; 21 Eylül 100 silinir; 22 Eylül geri yüklenir; devirsiz ve devirli",
+   "beklenen": "Borç 600; kalan 600 / 0 / 0; 26 Ekim 300",
+   "bugun": "409, borç 700. Öneriyle beklenen",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Satır 6: kilitli yılda ikinci işin iadesi",
+   "adimlar": "İş 1 600 (10 Şubat 200, 10 Nisan 200, 200 bölünmemiş), 5 Eylül 150 alınır; iş 2 300 iki kartta 200 (25 Ocak), 100 (7 Mart); kilit; 10 Ocak 300 ya da 150 iade; kilitli ve devirli",
+   "beklenen": "Ödenen toplamı 150; kalan 450 (300 iade) / 600 (150 iade); 150 iadede 20 Ocak 50",
+   "bugun": "300 iadede Ödenen 300, kalan 400; 150 iadede 20 Ocak 100. Öneriyle beklenen",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Kilit kalkar, yeniden konur",
+   "adimlar": "Satır 1 ve rastgele diziler: kilit 17 Ocak kalkar, 18 Ocak 31.12.2026'ya yeniden konur",
+   "beklenen": "Kart ilk kilitteki hâliyle aynı (S-P1C-1 = B)",
+   "bugun": "Bugün de sağlanıyor; öneriyle 67 rastgele müşterinin hepsinde sağlandı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Açığı aşan iade",
+   "adimlar": "Tek iş 600; 12 Eylül cariden 200; 10 Ocak 500 iade; iki kart ve tek kart; açık, kilitli, kilit kalkmış",
+   "beklenen": "Açık ve kilit kalkmışta Toplam 100, Ödenen 100; borç −100",
+   "bugun": "Aynı; öneriyle korunuyor",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Kısmen bölünmüş kart ya da nakit geri ödeme, kilit kalkar",
+   "adimlar": "Tek kart 600, 200 alınmış, 500 iade + 100 nakit geri; kilit kalkar",
+   "beklenen": "Toplam 100, Ödenen 100",
+   "bugun": "200 / 200. Öneriyle 100 / 100",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "İlk iade iptal, ikinci iade durur",
+   "adimlar": "Tek iş, iki kart; 10 Ocak 300 iade, 11 Ocak iptal, 12 Ocak 100 iade; açık, kilitli, kalkmış",
+   "beklenen": "20 Şubat 100, borç 500",
+   "bugun": "Açık ve kalkmışta 200. Öneriyle 100",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Mahsup kaldırılır",
+   "adimlar": "Tek iş, iki kart; 10 Eylül 300 mahsup, 12 Eylül 200 iade, 14 Eylül mahsup kaldırılır (alış durur)",
+   "beklenen": "Tek kartla aynı: borç 100, 20 Şubat 0",
+   "bugun": "Aynı; öneriyle korunuyor",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Kart elle yeniden bölünmüş",
+   "adimlar": "Kilitliyken 300 iade, 12 Ocak Mart kartı Otomatik Dağıt ile 2 taksit; kilit kalkar",
+   "beklenen": "Karta dokunulmaz (S-258-77'nin sınırı); borç 300, kalan 300",
+   "bugun": "Kalan 100, borç 300. Öneriyle kalan 300, 20 Şubat 200",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Rastgele: iki kart ile tek kart ikizi",
+   "adimlar": "İkinci işin aynı taksitleri iki kartta ve tek kartta; iade, mahsup, tahsilat, silinen yanlış ödeme; açık, kilitli, kalkmış, yeniden konmuş (tohum 4'te devirli de). Tohum 1-7, 67 müşteri",
+   "beklenen": "Gecikmiş (8 gün) ve kalan toplamı aynı; kalan = borç",
+   "bugun": "Aynı tohumlarda fark var (ör. tohum 5: 10 müşteride 4, tohum 6: 3). Öneriyle Gecikmiş farkı 0, kalan ≠ borç 0. İki müşteride taksit taksit yer, on müşteride yalnız Ödenen sütunu ayrı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Rastgele: kontrolün iki dizisi",
+   "adimlar": "b-rastgele AILE=iki tohum 11 (10 müşteri); f-rastgele77 tohum 1 (12 dizi, devirsiz ve devirli)",
+   "beklenen": "Kalan = borç, devirli = kilitli, kalkmış = açık, yeniden = kilitli; geri alınan = hiç yapılmamış",
+   "bugun": "Öneriyle hepsi sağlandı, 77 farkı 0. Bu iki dizi bugünkü kodda koşulmadı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "İade düzenleme, iki kart × üç kilit hâli",
+   "adimlar": "300 iade 200'e ve 400'e düzeltilir; açık, kilitli, kilit kalktıktan sonra",
+   "beklenen": "Baştan o tutarla yazılmış iadeyle aynı",
+   "bugun": "Bilinmiyor",
+   "nasilGoruldu": "denenmedi"
+  }
+ ],
+ "celisenSinamalar": [
+  {
+   "dosya": "test/mahsup-ilk-taksit-258.test.mjs:92 (\"bir faturanın iki kartı\", devirsiz ve devirli, 2 sınama)",
+   "karar": "S-258-100 = A ile çelişiyor; S-258-9 = A'nın eski okuması ('mahsup ikinci kartın ilk taksitinden')",
+   "nasil": "900'lük faturanın kartları 20 Aralık 200 + 20 Ocak 200 ve 5 Aralık 200 + 1 Şubat 300; 250 mahsup. Tek listede 5 Aralık 200 ve 20 Aralık 50 düşer: 5 Ocak Gecikmiş 200 yerine 150. Yeni beklenti gec [0, 150, 650], kart [[150, 200], [0, 300]], yorum satırı da değişir (kart dökümü elle hesaplandı, koşuda görülen 150). Borç 650 aynı."
+  },
+  {
+   "dosya": "test/kart-iki-kismen-258.test.mjs:70 (\"üçüncü kart TAM, stoktan iade 200, sonra onun borcu silinir\", 2 sınama)",
+   "karar": "Bu öneriyle ilgisi yok",
+   "nasil": "Bugünkü kodda da kırmızı (124 yeşil / 2 kırmızı; önerili kodla aynı sayı). Beklentisine dokunmayın, ayrı konu olarak ele alın."
+  },
+  {
+   "dosya": "test/kta2-d81-iade-bag-252.test.mjs ve test/kilit4b2-iade-mahsup-252.test.mjs",
+   "karar": "KS42-4 = A, S-258-100 = A",
+   "nasil": "Beklenti değişmez. Öneriyle yeşil: 18 / 18; ikinci dosya iade-kilitten-sonra-258 ile birlikte 129 / 129."
+  }
+ ],
+ "eminOlunmayan": [
+  "Kilit dururken Mahsup Et de olan işe iade gelirse mahsup tutarı kartta 'Ödenen' görünüyor: 360'lık işte 110 mahsup + 180 iade, para alınmadan Ödenen 110 (tek kart), iki kartta 170. Tek kartta da var, bugün de var; Kalan, borç ve Gecikmiş doğru. Altı satırın dışında, nedenini aramadım; yazılacak uç durum.",
+  "Kilitli yılda bir müşteride (iki mahsup, iki iade) iade bir kartın Toplam'ını kilit dururken 100'den 60'a küçülttü; KS41-2 = B'ye aykırı görünüyor. Bugünkü kodda da olup olmadığını ayrıca okumadım.",
+  "Satış faturasını azaltma (Düzenle) yolu cutOwnCover ortak olduğu için aynı kurala giriyor; karar metni yalnız 'iade ve Mahsup Et' diyor. İstenmezse çağrıya bir bayrak eklenip dışarıda bırakılabilir.",
+  "Mahsup + bölünmemiş kısım + iki kart karışımında iki müşteride taksit taksit yer tek karttan ayrıldı; okunan sekiz günün Gecikmiş'i ve kalan toplamı aynıydı.",
+  "1359'un koşulu 'müşterinin herhangi bir Mevcut Borç kartında bölünmemiş kısım varsa' diye daraltılabilir; satır 6'ya yeteceğini koddan düşünüyorum, denemedim.",
+  "iki-kart-devir-254 ve p0-kilit-artimli-253 son yamayla ilk koşuda 110 saniye sınırına takıldı; tek başına yeniden koşunca yeşil (102 / 102 ve 4 / 4)."
+ ]
+}

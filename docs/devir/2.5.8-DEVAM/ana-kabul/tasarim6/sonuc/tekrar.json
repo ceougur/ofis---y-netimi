@@ -1,0 +1,337 @@
+{
+ "ozet": "KÖK NEDEN: 2.5.7 devrinden sonra eski tekrar \"açık\" ama görünmez kalıyor. runRepeats (server/routes/invoices.mjs:4866) onu 2.5.8'de arşivden okuyup uyandırıyor, yeniden kurulmuş tekrara bakmıyor.\nÖNERİ: 2.5.8'in göçü (v71) yalnız devredilmiş ve faturası arşivde kalmış açık tekrarı olan dosyaya bir işaret koyar. İlk çalışmada bir kez karar verilir, işaret silinir; 2.5.8 ile yapılan devirde işaret hiç oluşmaz.\nAYNI KALEM: aynı cari + fatura türü + aralık, eskinin her satırı yenide. Satır adından ay ve yıl atılır; fiyat, adet ve KDV bakılmaz; iki dolu ürün kimliği ya da iki dolu açıklama farklıysa aynı sayılmaz. Yeni tekrar, eskinin hazırladığı son taslaktan kurulmuşsa ada bakılmaz. Aynı ada uyan eski sayısı yeniden çoksa hiçbiri durmaz.\nDENENDİ (veri gerçek 2.5.7, öneri bellekte yamayla; ekran yazılmadı): 18 hücre + Ocak ortası devri, hepsi beklenen. 2.5.8 devrinde çıktı kuralsızla aynı.\nDİKKAT: bulgudaki \"son taslağı bu dosyada yoksa\" koşulu kullanılmasın; devir 10 Ocak'tan sonra yapıldıysa çift taslak kalır. Bildirim de meta'ya bağlanmasın: sayfa açılışı onu göstermeden tüketiyor; liste şeridi olsun.",
+ "nedenler": [
+  {
+   "belirti": "Elle yeniden kurulan müşteride her ay iki taslak; Ocak elle kesilmişken bir de Ocak taslağı",
+   "yer": "server/routes/invoices.mjs:4866-4896 (runRepeats), 4855-4864 (repeatTemplate)",
+   "neden": "2.5.7'de faturası arşive giden tekrar active=1 kalır ama şablonu bulunamadığı için atlanırdı. 2.5.8 şablonu arşivden okuyor; aynı cariye sonradan kurulmuş tekrar olup olmadığına bakan satır yok. Koşuldu: 10.01 5.000, 10.02 5.000+6.000, 10.03 5.000+6.000."
+  },
+  {
+   "belirti": "Devir 10 Ocak'tan sonra yapılmış, Ocak taslağından Tekrarla'ya basılmışsa da çift gelir",
+   "yer": "2.5.7 server/routes/invoices.mjs:4520; 2.5.8 server/routes/invoices.mjs:4851-4853",
+   "neden": "2.5.7 Tekrarla'da yalnız template_id'si aynı olan tekrarı kapatıyordu. Arşivdeki asıl faturaya bağlı eski tekrar açık kaldı. Bu dosyada eskinin son taslağı canlıdadır; 'son taslağı bu dosyada yoksa' koşulu bu hâli kaçırır. Koşuldu: 10.02 ve 10.03 için 5.000+6.000."
+  },
+  {
+   "belirti": "Durdurma bildirimi kullanıcıya hiç ulaşmayabilir",
+   "yer": "client/assets/hof-invoices.js:4715 (loadMeta, bildirim göstermez) ve 207-210; server/routes/invoices.mjs:4773 (liste) ve server/routes/devir.mjs:380 (ön denetim) dönüşü atar",
+   "neden": "meta yanıtındaki sayı yalnız o isteğe özgü. Sayfa açılışındaki ilk meta isteği işi yapar, sonucu göstermez; Faturalar açıldığında sayı artık yoktur. Koddan okundu, ekranda denenmedi."
+  },
+  {
+   "belirti": "Dosyadan, devrin 2.5.7 ile mi 2.5.8 ile mi yapıldığı anlaşılmıyor",
+   "yer": "server/lib/devir/apply.mjs:873-876 (devir.years: year, cutoff, runId, at, first)",
+   "neden": "Sürüm yazılmıyor. Tekrar tarihleri de ayırt etmez: 8 Ocak'ta kurulan yeni, 10 Ocak'ta günü gelecek eskiyle iki sürümde aynı görünür. Tek kesin ayıraç yükseltme anıdır (göç v71)."
+  }
+ ],
+ "yollar": [
+  {
+   "yol": "Devir 10 Ocak'tan önce; Ocak faturası elle kesilip Tekrarla",
+   "yer": "invoices.mjs:4866",
+   "bugun": "Her ay iki taslak + fazladan Ocak (koşuldu)",
+   "gerekli": "Eski durur, yalnız yenisi",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Devir 10 Ocak'tan sonra; eskinin hazırladığı Ocak taslağı zamla kesilip Tekrarla",
+   "yer": "invoices.mjs:4851-4853; eski.last_invoice_id = yeni.template_id",
+   "bugun": "Şubattan sonra iki taslak (koşuldu)",
+   "gerekli": "Bağ kesin: ada bakılmadan eski durur",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "İki abonelikten yalnız biri yeniden kurulmuş (kira + aidat, Daire 1 + Daire 2)",
+   "yer": "invoices.mjs:4866",
+   "bugun": "İkisi de uyanır",
+   "gerekli": "Yalnız yeniden kurulanın eskisi durur, öbürü sürer",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "İki abonelik aynı adda, açıklaması boş, biri yeniden kurulmuş",
+   "yer": "invoices.mjs:4866",
+   "bugun": "İki eski + bir yeni",
+   "gerekli": "Hangisi belli değil: hiçbiri durmaz, fazla taslağı ofis siler",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Elle kesilmiş ama Tekrarla'ya basılmamış",
+   "yer": "invoices.mjs:4866",
+   "bugun": "Kaçan aylar gelir (S-258-94 = A)",
+   "gerekli": "Değişmez",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Hiç dokunulmamış tekrar",
+   "yer": "invoices.mjs:4866",
+   "bugun": "Kaçan aylar gelir",
+   "gerekli": "Değişmez",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Alış faturası tekrarı (ofisin kendi kirası)",
+   "yer": "invoices.mjs:4866",
+   "bugun": "Aynı çift",
+   "gerekli": "Aynı kural; tür eşitliği satış ile alışı ayırır",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "2.5.8 ile yapılmış devir",
+   "yer": "routes/devir.mjs:380, apply.mjs:53",
+   "bugun": "Devredilmeyen şirketteki gibi sürer",
+   "gerekli": "Kural girmez; işaret yok (koşuldu, çıktı aynı)",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Güncellemeden sonra (2.5.8'de) son taslaktan Tekrarla",
+   "yer": "invoices.mjs:4853, 4917",
+   "bugun": "Eskisi kapanır",
+   "gerekli": "Değişmez",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Arşiv dosyası o an açılamıyor",
+   "yer": "invoices.mjs:4859-4862",
+   "bugun": "Eski tekrar bekler ve söylenir",
+   "gerekli": "Karar da bekler; işaret silinmez, arşiv gelince verilir",
+   "siklik": "uç"
+  },
+  {
+   "yol": "2.5.7 yedeğinin 2.5.8'de geri yüklenmesi",
+   "yer": "lib/company-backups.mjs (geri yüklemede göç koşar)",
+   "bugun": "Aynı çift",
+   "gerekli": "Göç işareti yine koyar, kural bir kez işler (koddan, denenmedi)",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Devri Yenile düzeltme oturumu",
+   "yer": "invoices.mjs:4866; lib/period.mjs:151 (oturum)",
+   "bugun": "Oturumda da runRepeats yazar (yil-sonu 1)",
+   "gerekli": "yil-sonu 1'in 'period.oturum ise hiçbir şey yapma' satırı yeni çağrıdan ÖNCE durmalı",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Yanlış durdurulanı geri başlatma",
+   "yer": "invoices.mjs:4902 (POST repeat), 1606 (arşiv faturasında canRepeat: false)",
+   "bugun": "Arşivdeki faturadan Tekrarla yok; bu yılın faturasından var",
+   "gerekli": "Var olan yol: bu yıl bir fatura kesip Tekrarla. Yeni düğme gerekmez; cümle bunu söyler",
+   "siklik": "seyrek"
+  }
+ ],
+ "oneri": {
+  "kural": "Yalnız 2.5.7'den devredilmiş gelen dosyada, güncellemeden sonraki ilk çalışmada bir kez: faturası arşivde kalmış açık tekrar (eski), devirden sonra kurulmuş ve faturası bu dosyada olan açık tekrarla (yeni) karşılaştırılır.\n\nAynı kalem sayılır:\n(1) yeni, eskinin hazırladığı son taslaktan kurulmuşsa (last_invoice_id = template_id); ya da\n(2) cari, fatura türü ve aralık aynıysa ve eskinin HER satırı yenide varsa. Satır eşliği: küçük harfe ve Türkçe harfsiz yazıma çevrilmiş, ay adı, 'ayı', 20xx yılı ve 01/2027 ya da 01.01.2027 biçimi atılmış ad aynı; iki tarafta da ürün kimliği varsa aynı; iki tarafta da açıklama varsa aynı. Adı yalnız ay ve yıldan oluşan satır eşleşmez.\n\nFiyat, adet, KDV, not ve tekrar günü bakılmaz. Tekrarın taslak üretip üretmediği de ölçüt değildir. Eşleşen eski sayısı yeni sayısından çoksa hangisinin yenilendiği belli değildir, hiçbiri durmaz. Arada kalan her hâlde eski çalışır: bedeli silinecek bir taslaktır.",
+  "degisiklikler": [
+   {
+    "yer": "server/lib/migrations.mjs, göç v71'in sonu (migrateOfferGrants satırından önce; 2.5.8 yayımlanmadığı için v71'e eklenebilir)",
+    "kod": "const var_ = ad => store.get(\"SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?\", ad);\nif (var_(\"invoice_repeats\") && var_(\"invoices\") && store.get(\"SELECT 1 AS found FROM settings WHERE key = 'devir.years'\")\n  && store.get(\"SELECT 1 AS found FROM invoice_repeats r WHERE r.active = 1 AND NOT EXISTS (SELECT 1 FROM invoices i WHERE i.id = r.template_id)\"))\n  store.run(\"INSERT OR IGNORE INTO settings (key, value, updated_at) VALUES ('invoice.repeats.v70', '1', ?)\", now().toISOString());\n// up imzasına now eklenir: up(store, { company = null, now = systemClock } = {})",
+    "aciklama": "Kuralın tek kapısı. Devredilmemiş dosyada, tekrarı olmayan dosyada ve 2.5.8 ile devredilende hiç oluşmaz. Bozabileceği günlük iş: yok, yalnız bir ayar satırı. Denemede saat için new Date() kullanıldı; now() biçimi denenmedi."
+   },
+   {
+    "yer": "server/routes/invoices.mjs:4865 (runRepeats'in üstüne)",
+    "kod": "const PERIOD_WORDS = new Set(\"ocak subat mart nisan mayis haziran temmuz agustos eylul ekim kasim aralik ayi\".split(\" \"));\n// foldText: lib/audit-log.mjs\nconst lineKey = v => foldText(v).replace(/(?<!\\d)(\\d{1,2}[./-])?\\d{1,2}[./-]20\\d\\d(?!\\d)/g, \" \").split(/[^a-z0-9²]+/).filter(w => w && !PERIOD_WORDS.has(w) && !/^20\\d\\d$/.test(w)).join(\" \");\nconst differs = (a, b) => Boolean(a && b && a !== b);\nconst sameLine = (a, b) => Boolean(lineKey(a.name)) && lineKey(a.name) === lineKey(b.name) && !differs(a.itemId, b.itemId) && !differs(lineKey(a.description), lineKey(b.description));\nconst covers = (old, fresh) => {\n  if (old.rep.lastInvoiceId && old.rep.lastInvoiceId === fresh.rep.templateId) return true;\n  if (old.doc.accountId !== fresh.doc.accountId || old.doc.kind !== fresh.doc.kind || old.rep.everyMonths !== fresh.rep.everyMonths) return false;\n  const left = [...fresh.doc.lines];\n  return old.doc.lines.every(line => { const at = left.findIndex(o => sameLine(line, o)); return at >= 0 && Boolean(left.splice(at, 1)); });\n};\nfunction retireReplaced() {\n  if (!store.setting(\"invoice.repeats.v70\", \"\")) return \"\";\n  // devirAt: devir.years'taki en son kesimin first || at değeri\n  // olds: açık, template_id bu dosyada yok. fresh: açık, template_id bu dosyada ve created_at > devirAt. doc = repeatTemplate(...)\n  // doc.unread ise hemen o yılı döndür (işaret kalır); doc.status !== \"issued\" ise alma\n  // own = fresh.filter(f => covers(old, f)); rivals = olds.filter(o => own.some(f => covers(o, f)))\n  // own.length && own.length >= rivals.length → durdurulacaklar\n  // store.tx: active = 0 + audit(\"invoice.repeat.stop\", eski fatura, { replacedBy }) + \"invoice.repeats.replaced\" ayarına [{ name, line }] + işareti sil\n  return \"\";\n}",
+    "aciklama": "Bütün eskiler günü gelip gelmediğine bakılmadan TEK SEFERDE karara bağlanır; döngü içinde tek tek bakılırsa iki dairenin ikincisi yanlış durabilir. Tam metni deneme kancasında: /tmp/claude-0/s/464153500745/scratchpad/kabul258/tasarim/tekrar/kanca.mjs. Bozabileceği günlük iş: aynı adlı, açıklamasız ikinci bir işin eskisi durabilir; cümle bunun için var."
+   },
+   {
+    "yer": "server/routes/invoices.mjs:4870 (runRepeats)",
+    "kod": "if (period?.oturum) return { made: [], stopped: 0, unread: \"\" }; // yil-sonu 1\n…\nlet unread = retireReplaced();",
+    "aciklama": "Karar taslaklardan önce verilir, böylece fazladan Ocak da gelmez. Dört çağıran (meta 4703, liste 4773, Tekrarla 4921, ön denetim devir.mjs:380) aynı yerden geçer, ayrı değişiklik istemez."
+   },
+   {
+    "yer": "server/routes/invoices.mjs:4773-4785 (liste yanıtı) ve 4828'in yanına kapatma yolu; client/assets/hof-invoices.js:470 (restoreBanner'ın yanı)",
+    "kod": "// liste yanıtı: repeatNotice = ayardaki liste; canDismiss = invoices.manage\n// POST /api/workspace/invoices/repeat-notice/dismiss → ayarı siler\n// şerit (is-warn, \"Uyarıyı Kapat\"):\n\"Kiracı: geçen yıldan gelen “Kira” tekrarı durduruldu, yenisi sürüyor. İkisi ayrı işse eskisini yeniden başlatın: faturasını bu yıl bir kez kesin, o faturada Tekrarla'ya basın.\"",
+    "aciklama": "Kullanıcı Faturalar'ı açınca görür, kapatınca bir daha çıkmaz; var olan 'Yedek geri yüklendi' şeridinin aynısıdır. meta'daki kısa bildirim kullanılmaz (sayfa açılışı tüketir). Birden çok müşteri tek şeritte alt alta yazılır. İşlem Geçmişi'nde de 'Fatura tekrarını durdurdu' satırı kalır. Ekran kısmı denenmedi."
+   }
+  ],
+  "riskler": [
+   "Yanlış durdurma kalan tek hâl: eskisi hiç yeniden kurulmamışken aynı müşteriye aynı adla, açıklamasız yeni bir iş açılmış (ikinci daire, ikisi de 'Kira'). Saklanan alanlardan ayırt edilemez; şerit söyler.",
+   "Dar kuralın bedeli, yani eskisi durmaz ve çift taslak gelir: ad gerçekten değişmiş ('Kira' → 'Kira Bedeli'), aralık değişmiş, tek belgedeki kira + aidat iki ayrı faturaya bölünmüş ya da iki eski fatura tek faturada birleşmiş.",
+   "retireReplaced hata atarsa safeRepeats (4898) bütün tekrarları sessizce atlar, hiç taslak gelmez. Ayar metni parseJson ile okunmalı.",
+   "Arşiv okuması yalnız işaret varken ve bir kez yapılır; sonraki açılışlarda ek yük tek ayar okumasıdır (koddan; süre ölçülmedi).",
+   "v71'i zaten koşmuş deneme dosyalarında işaret oluşmaz; kabul verisi 2.5.7 dosyasından yeniden açılmalı."
+  ]
+ },
+ "hucreler": [
+  {
+   "ad": "1 Zam",
+   "adimlar": "10.12.2026 Kira 5.000 + Tekrarla; 5 Ocak 2.5.7 devri; 10 Ocak Kira 6.000 + Tekrarla; 15 Şubat 2.5.8; 10 Mart oku",
+   "beklenen": "10.02 6.000 · 10.03 6.000",
+   "bugun": "10.01 5.000 · 10.02 5.000+6.000 · 10.03 5.000+6.000 (öneriyle beklenen çıktı)",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "2 Ay adı",
+   "adimlar": "'Aralık 2026 Kira' → 'Ocak 2027 Kira' 6.000, öbür adımlar aynı",
+   "beklenen": "10.02 6.000 · 10.03 6.000",
+   "bugun": "1 ile aynı çift (öneriyle beklenen çıktı)",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "3 Açıklama ve büyük harf",
+   "adimlar": "'Kira' → 'KİRA', açıklama 'Ocak ödemesi'",
+   "beklenen": "10.02 6.000 · 10.03 6.000",
+   "bugun": "Çift (öneriyle beklenen çıktı)",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "4 Kira + Aidat, yalnız kira yenilendi",
+   "adimlar": "İki ayrı fatura 5.000 ve 500; yeni yalnız Kira 6.000",
+   "beklenen": "Aidat 10.01, 10.02, 10.03 500 · Kira 10.02, 10.03 6.000",
+   "bugun": "Ayrıca üç ay 5.000 (öneriyle beklenen çıktı)",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "5 Kira + Aidat, ikisi de yenilendi",
+   "adimlar": "Yeni Kira 6.000 ve Aidat 600",
+   "beklenen": "10.02 ve 10.03: 600 + 6.000",
+   "bugun": "Her ay dört taslak (öneriyle beklenen çıktı)",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "6 İki daire adıyla",
+   "adimlar": "'Kira Daire 1' 5.000, 'Kira Daire 2' 7.000; yeni yalnız Daire 1 6.000",
+   "beklenen": "7.000: 10.01, 10.02, 10.03 · 6.000: 10.02, 10.03",
+   "bugun": "Ayrıca üç ay 5.000 (öneriyle beklenen çıktı)",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "7 İki daire aynı ad, biri yenilendi",
+   "adimlar": "'Kira' 5.000 ve 'Kira' 7.000; yeni tek 'Kira' 6.000",
+   "beklenen": "Hiçbiri durmaz: 5.000 ve 7.000 üç ay, 6.000 iki ay",
+   "bugun": "Aynı (öneri değiştirmez)",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "8 İki daire aynı ad, ikisi de yenilendi",
+   "adimlar": "Yeni 6.000 ve 8.000",
+   "beklenen": "10.02 ve 10.03: 6.000 + 8.000",
+   "bugun": "Ayrıca üç ay 5.000 ve 7.000 (öneriyle beklenen çıktı)",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "9 İki araç, ayrım açıklamada",
+   "adimlar": "'Araç Kirası' açıklama Plaka 1 ve Plaka 2, 5.000'er; yeni yalnız Plaka 1 6.000",
+   "beklenen": "Plaka 2: 10.01, 10.02, 10.03 5.000 · 10.02, 10.03 6.000",
+   "bugun": "İki eski de üç ay (öneriyle beklenen çıktı)",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "10 Tek belgede kira + aidat, yenide yalnız kira",
+   "adimlar": "Eski 5.000 + 500; yeni 6.000",
+   "beklenen": "Durmaz: 5.500 üç ay, 6.000 iki ay",
+   "bugun": "Aynı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "11 Yenide fazla kalem",
+   "adimlar": "Eski Kira 5.000; yeni Kira 6.000 + Yakıt 200",
+   "beklenen": "10.02 6.200 · 10.03 6.200",
+   "bugun": "Çift (öneriyle beklenen çıktı)",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "12 Aralık farklı",
+   "adimlar": "Aylık 'Bakım' 5.000; yeni 3 ayda bir 900",
+   "beklenen": "Eski sürer: üç ay 5.000",
+   "bugun": "Aynı. Yeninin ilk taslağı 10.04'te; kalıcı sınamada Nisan da okunmalı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "13 Elle kesilmiş, Tekrarla'ya basılmamış",
+   "adimlar": "10 Ocak Kira 6.000, tekrar yok",
+   "beklenen": "10.01, 10.02, 10.03 5.000 (S-258-94)",
+   "bugun": "Aynı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "14 Yeni tekrar sonradan durdurulmuş",
+   "adimlar": "10 Ocak Tekrarla, sonra Tekrarı Durdur; 2.5.8",
+   "beklenen": "Öneriyle eski sürer: üç ay 5.000 (eminOlunmayan 1)",
+   "bugun": "Aynı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "15 Alış",
+   "adimlar": "Büro Kirası alış 5.000 → 6.000",
+   "beklenen": "10.02 6.000 · 10.03 6.000",
+   "bugun": "Çift (öneriyle beklenen çıktı)",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "16 Dokunulmayan",
+   "adimlar": "Yalnız eski tekrar",
+   "beklenen": "10.01, 10.02, 10.03 5.000",
+   "bugun": "Aynı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "17 Ad gerçekten değişti",
+   "adimlar": "'Kira' → 'Kira Bedeli' 6.000",
+   "beklenen": "Durmaz: 5.000 üç ay, 6.000 iki ay",
+   "bugun": "Aynı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "18 Eskinin gününden önce kuruldu",
+   "adimlar": "Yeni Kira 6.000 8 Ocak'ta kesildi + Tekrarla",
+   "beklenen": "08.02 6.000 · 08.03 6.000",
+   "bugun": "Ayrıca 10.01, 10.02, 10.03 5.000 (öneriyle beklenen çıktı)",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "19 Devir 15 Ocak'ta",
+   "adimlar": "10.12 5.000 + Tekrarla; 15 Ocak'ta 2.5.7 taslağı hazırladı, devir; taslak 6.000 ile kesildi + Tekrarla; 15 Şubat 2.5.8; 10 Mart",
+   "beklenen": "10.02 6.000 · 10.03 6.000",
+   "bugun": "10.02 ve 10.03 için 5.000+6.000 (öneriyle beklenen çıktı)",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "20 2.5.8 ile yapılmış devir",
+   "adimlar": "1–18'in aynısı; 5 Ocak'ta önce 2.5.8'e geçildi, devir onunla",
+   "beklenen": "Kurallı ve kuralsız çıktı aynı, işaret ayarı yok",
+   "bugun": "Fark yok; iki tekrar da sürer (1. hücre: 10.01 5.000, 10.02 ve 10.03 5.000+6.000)",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "21 Karar bir kez verilir",
+   "adimlar": "19'dan sonra eskisi için yeni fatura + Tekrarla; sonraki açılışlar",
+   "beklenen": "Yeniden başlatılan durdurulmaz, şerit bir daha çıkmaz",
+   "bugun": "Öneride işaretin silindiği koşuda görüldü; yeniden başlatma adımı koşulmadı",
+   "nasilGoruldu": "koddan"
+  },
+  {
+   "ad": "22 Arşiv dosyası yerinde değil",
+   "adimlar": "1. hücre; arşiv kenara, 2.5.8 aç; sonra geri koy",
+   "beklenen": "Önce eski bekler, 'arşiv açılamadı' söylenir, 6.000'ler gelir; arşiv gelince eski durur, 5.000 hiç gelmez",
+   "bugun": "Arşiv gelince 5.000'ler de gelir",
+   "nasilGoruldu": "denenmedi"
+  },
+  {
+   "ad": "23 Bildirim",
+   "adimlar": "1. hücre; tarayıcıda giriş yap, Faturalar'ı aç, Uyarıyı Kapat, yeniden aç",
+   "beklenen": "Şerit bir kez, müşteri ve kalem adıyla; kapatınca gelmez",
+   "bugun": "Yok",
+   "nasilGoruldu": "denenmedi"
+  }
+ ],
+ "celisenSinamalar": [
+  {
+   "dosya": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/hazir/u76/test/tekrar-devir-258.test.mjs",
+   "karar": "Değişmemeli; dört sınama da 2.5.8 ile devrediyor, işaret oluşmaz. Yeni hücreler (1, 4, 6, 7, 9, 16, 18, 19) buraya ya da 2.5.7'nin gerçek koduyla veri üreten ayrı dosyaya eklenir.",
+   "nasil": "Koddan okundu; öneriyle koşulmadı."
+  },
+  {
+   "dosya": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/hazir/u76/test/sema-kapisi-bs7.test.mjs",
+   "karar": "Çelişki beklenmez: ayarları karşılaştırıyor, işaret ise yalnız devredilmiş ve uyuyan tekrarı olan eski dosyada yazılıyor. Göçe dokunulduğu için komşu olarak koşulmalı.",
+   "nasil": "Yalnız ilgili satırlara (227-267) bakıldı; koşulmadı."
+  },
+  {
+   "dosya": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/hazir/u76/test/goc69-255.test.mjs",
+   "karar": "Öbür göç sınamalarıyla birlikte komşu; çelişki beklenmez.",
+   "nasil": "Okunmadı, koşulmadı."
+  }
+ ],
+ "eminOlunmayan": [
+  "Yeni kurulan tekrar güncellemeden önce DURDURULMUŞSA (kiracı çıkmış): kararın 'yenisi sürüyor' sözüne uyulup eskisi çalışır bırakıldı, kaçan ayların taslakları gelir. Kararın 'kurulmuş bir tekrar varsa' sözü harfiyen alınırsa eskisi de durmalı; ana oturum seçmeli.",
+  "Ofis tekrarı Şubat'ta yeniden kurmuş ve Ocak'ı hiç kesmemişse eskisi durunca Ocak taslağı da gelmez. Kararın doğrudan sonucu; şeride ek cümle önerilmedi.",
+  "2.5.8 ile devredip alışkanlıkla yine elle yeni fatura + Tekrarla yapan ofiste çift taslak sürer (20. hücre); devredilmeyen şirkette de böyledir, görev gereği kural girmiyor.",
+  "Devri Geri Al, Devri Yenile ve yedekten geri yükleme önerili kodla denenmedi; yalnız koddan izlendi.",
+  "Ekran görmeden: şeridin görünümü ve çok müşterili hâli, hız, tam test ve göç sınamaları denenmedi. Öneri gerçek ağaca yazılmadı; yalnız yükleme anında bellekte yamayla koştu."
+ ]
+}

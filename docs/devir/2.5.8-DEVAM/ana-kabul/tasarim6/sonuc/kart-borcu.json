@@ -1,0 +1,392 @@
+{
+ "ozet": "KÖK NEDEN: kartın borcu hiçbir yere yazılmıyor; chooseCover (cover-scope.mjs:68) eşitliği her okumada BUGÜNKÜ tutarla arıyor. Tutar değişince S123 = C sırasına dönüyor.\n\nÖNERİ: kolon ve göç YOK. Stoktan satışla açılan kartın satışı zaten kartın açılış izinde (audit_events 'plan.created' → saleMoveId). Kartın borcu da aynı ize 'coverDebt' olarak yazılsın. Borcu kuyruk zaten buluyor (coverage.sole, obligation-queue.mjs:2789). Ana oturumun (1), (3) ve (4)'ü taşıyıcı değişerek kalır; (2) tek işlevle yapılır; (5) gereksiz: öbür caride o borç bulunmaz, bugünkü kural işler. Göç 73, şema kapısı ve devir kolon listeleri hiç açılmaz.\n\nDENENDİ (modül yüklenirken yama; ağaca yazılmadı): kontrolün beş kırmızısı devirli ve devirsiz yeşil. Kontrolün öbür hücrelerinde değişen yok. Elle modele karşı tohumlu 2 × 80 okuma dizisi: bugün 50 doğru, 110 yanlış; öneriyle 4 × 80 = 320 doğru, 0 yanlış. Kontrolün geri alma dizileri (3 × 20) iki kodda da farksız. Alan yazılmamış eski kart toplu doldurmayla aynı sonucu verdi.\n\nDENENMEDİ: programın yeniden başlatılması, toplu taksit yolu, büyük veri hızı, tam test, mutabakat kapısı, e2e.\n\nBU ÖNERİYLE KAPANMAYAN: karttaki faturaya bağlı tahsilat (eminOlunmayan 1).",
+ "nedenler": [
+  {
+   "belirti": "Kart açıldıktan sonra fatura ya da Borç Yaz büyüyünce, karttan önceki ödeme silinince veya kartın Toplam'ı inince eski borcun gecikmesi görünmüyor (26 Ekim 0, doğrusu 100).",
+   "yer": "server/lib/cover-scope.mjs:58-73 (equal ve same); çağıranlar server/lib/obligation-queue.mjs:1720 ve server/lib/invoice-settle.mjs:610",
+   "neden": "Kartın açıldığı gün bulunan borç saklanmıyor; eşitlik her hesapta borcun ve kartın bugünkü tutarıyla aranıyor. Eşitlik bozulunca S120 / S123 sırası (elle borç, sonra eskiden yeniye) işliyor. Koşuldu: b1b A1, A3, B2, C1, E1."
+  },
+  {
+   "belirti": "Fatura azaltınca doğru, artırınca yanlış.",
+   "yer": "server/lib/cover-scope.mjs:81-155 (editCuts / withEditCuts)",
+   "neden": "Yalnız azalma kayda geçiyor ve kartın anındaki tutara geri ekleniyor. Artışın, silinen ödemenin ve elle küçülen Toplam'ın kaydı yok. Koşuldu: b1 hücre 2 doğru, hücre 1 ve 15 yanlış."
+  },
+  {
+   "belirti": "Aynı durumda stoktan satışla açılan kart doğru kalıyor.",
+   "yer": "server/lib/account-lines.mjs:68-124 (saleSources), server/routes/plans.mjs:2717, server/lib/accounts.mjs:166, server/lib/cover-scope.mjs:26-45",
+   "neden": "O kartın borcu açılış izine yazılı ve tutara bakılmadan tanınıyor. Elle açılan kartta karşılığı hiç yazılmadı; eksik olan yalnız bu."
+  },
+  {
+   "belirti": "Yeni yılda devreden 700'lük faturadan 100 ödenip 600'lük kart açılınca, ödeme silinirse 20 Ocak'ta Gecikmiş 0 (doğrusu 100).",
+   "yer": "server/lib/cover-scope.mjs:68",
+   "neden": "Aynı neden, devirli ve devredilmemiş dosyada birlikte. Kontrolün örneklerinde yoktu. Koşuldu: b3 H1."
+  }
+ ],
+ "yollar": [
+  {
+   "yol": "YAZAR: Yeni Taksit Kartı, Carinin Mevcut Borcu",
+   "yer": "server/routes/plans.mjs:1581-1586 (POST /plans)",
+   "bugun": "Borç yazılmıyor.",
+   "gerekli": "İz yazıldıktan sonra aynı işlemde nameCoverDebts(accountId). Taksitsiz açılan kartta da borç bulunuyor (b1b ve b2 G5, koşuldu).",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "YAZAR: Toplu Taksit (bakiyeden)",
+   "yer": "server/routes/accounts.mjs:2469 → server/routes/plans.mjs:2704 createForAccount",
+   "bugun": "Borç yazılmıyor.",
+   "gerekli": "İşlem bittikten sonra bir kez nameCoverDebts(); bütün carilerin kuyruğu tek okumada. Cari başına çağrılmaz (ders 47). Arada kesilirse sonraki açılış tamamlar. Denenmedi.",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "YAZAR: stoktan taksitli satış",
+   "yer": "server/routes/stock.mjs:584 → server/routes/plans.mjs:2717",
+   "bugun": "saleMoveId yazılıyor, kart satışını tutardan bağımsız tanıyor.",
+   "gerekli": "Davranış aynı kalır. ownSaleOf önce bakılır; coverDebt boş yazılabilir ki açılış doldurması bu kartı aramasın.",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "YAZAR: Excel / tablodan yüklenen kart",
+   "yer": "server/routes/plans.mjs:2986-3014 createScheduled, server/routes/plan-transfer.mjs:527",
+   "bugun": "coverSource 'transfer': S110 / S120 uygulanmaz.",
+   "gerekli": "Hiçbir şey; import_id dolu kart doldurulmaz, chooseCover ondan önce döner.",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "YAZMAZ: faturanın kendi kartı",
+   "yer": "server/routes/invoices.mjs:4245, server/routes/plans.mjs:2716",
+   "bugun": "invoice_id ile bağlı; kapsam seçimine girmez.",
+   "gerekli": "Hiçbir şey.",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "YAZAR: önceki sürümde açılmış kartlar",
+   "yer": "server/app.mjs:690-696 (repairOwnCards'ın yanı, openRepairs)",
+   "bugun": "Yalnız bugünkü eşitlik.",
+   "gerekli": "Açılışta nameCoverDebts(). İzde alanın varlığı 'yapıldı' demektir, ayrı ayar gerekmez. Kilitli, yeni şemalı ve arşiv dosyada çalışmaz; orada bugünkü eşitlik sürer. İşlev olarak koşuldu (13 / 13 kart), gerçek açılışla denenmedi.",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "OKUR: bütün carilerin kart satırı",
+   "yer": "server/lib/account-lines.mjs:125-150 ledgerPlansByAccount",
+   "bugun": "saleMoveId taşıyor.",
+   "gerekli": "coverDebt eklenir. Unutulursa Cari Listesi, Vade Takip ve raporlar kart ekranından ayrışır.",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "OKUR: seçili carilerin kart satırı",
+   "yer": "server/lib/account-lines.mjs:158-186 ledgerPlansOf",
+   "bugun": "saleMoveId taşıyor.",
+   "gerekli": "coverDebt eklenir (şüpheli alacak ve tek cari yolları).",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "OKUR: cari kartı ve taksit kartı penceresi",
+   "yer": "server/routes/plans.mjs:2683-2696",
+   "bugun": "saleMoveId taşıyor; üçüncü ayrı yer.",
+   "gerekli": "coverDebt eklenir.",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "OKUR: ekstre satırına çeviren yer",
+   "yer": "server/lib/accounts.mjs:166",
+   "bugun": "coverSale.",
+   "gerekli": "coverDebt, yalnız doluysa. Boşken de yazılınca obligation-input-250 hakemi kırıldı, yalnız doluyken geçti (koşuldu).",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "OKUR: tek borç sırası",
+   "yer": "server/lib/obligation-queue.mjs:1064, 1661-1674, 1720",
+   "bugun": "sale.",
+   "gerekli": "Kart nesnesine debt, coverOf'a debt, coverGet'e id. Satır 462'de değişiklik gerekmez: covers:false olan kart seçime girmez.",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "OKUR: kapama defteri (iade, iptal, Düzenle payları)",
+   "yer": "server/lib/invoice-settle.mjs:315, 582-592, 610",
+   "bugun": "sale.",
+   "gerekli": "debt ve coverGet.id. Unutulursa ekran ile iptal / iade başka kart seçer.",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "OKUR: peşin / avans hesabının yapay kartı",
+   "yer": "server/lib/invoice-advance.mjs:49",
+   "bugun": "Yapay kartta coverSale boş.",
+   "gerekli": "Hiçbir şey: alan yoksa 'bilinmiyor'. Carinin gerçek kartları alanı kendi satırlarından taşır.",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Dolaylı okuyanlar: Gider Ödemesi, yaşlandırma, şüpheli, devir planı, Devri Yenile, mobil",
+   "yer": "server/lib/expense-payment.mjs:79, server/lib/receivable-aging.mjs:51, server/lib/bank/doubtful.mjs, server/lib/devir/plan-reader.mjs:986, server/lib/devir/renew.mjs:348",
+   "bugun": "Satırları account-lines / accounts.mjs'ten alıyor.",
+   "gerekli": "Hiçbir şey; yukarıdaki üç kart sorgusu yeter (koddan).",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Kartın carisi değişir",
+   "yer": "server/routes/plans.mjs:1655-1677",
+   "bugun": "Yeni caride bugünkü eşitlik.",
+   "gerekli": "Hiçbir şey. Yeni caride o borç bulunmaz, bugünkü kural işler; kart geri dönünce kendi borcunu yine tanır (cari.mjs C2, koşuldu).",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Kart ya da borç silinip Silinenler'den geri yüklenir",
+   "yer": "server/routes/trash.mjs:350",
+   "bugun": "Kimlik ve iz duruyor.",
+   "gerekli": "Hiçbir şey (b2 G1 ve G2, koşuldu).",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Yıl sonu devri",
+   "yer": "server/lib/devir/apply.mjs:52 (audit_events iki dosyada 'aynen'), server/lib/devir/history.mjs:374-450",
+   "bugun": "Kart ve iz yeni yıla geçiyor. Borcun satır kimliği değişiyor: devir-2026-kalem-inv:<fatura>.",
+   "gerekli": "Kimlik sourceOf ile çözülmüş (asıl) hâliyle yazılır ve öyle karşılaştırılır. Devreden faturaya yeni yılda açılan kart devirli ve devirsiz aynı (b2 G11, b3 H1, koşuldu).",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Devri Yenile, eski yılda sonradan açılan kart",
+   "yer": "server/lib/devir/renew.mjs:61 (audit_events karşılaştırma dışı), 772",
+   "bugun": "Kart satırı gelir, açılış izi gelmez; saleMoveId de bugün böyle.",
+   "gerekli": "İz yoksa bugünkü eşitlik. Ayrı iş açılmaz. Denenmedi.",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Yedeği geri yükleme, eski yedek, yedekten yeni şirket",
+   "yer": "audit_events yedek dosyasının içinde",
+   "bugun": "İz dosyayla taşınıyor.",
+   "gerekli": "Hiçbir şey; 2.5.7 yedeği açılınca doldurma çalışır (koddan, denenmedi).",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Silineni yedekten kurtarma",
+   "yer": "Okuma ağacında bu kod bulunamadı",
+   "bugun": "Okunmadı.",
+   "gerekli": "Kartla birlikte 'plan.created' izi de taşınmalı; taşınmazsa saleMoveId de kaybolur ve kart bugünkü eşitliğe düşer.",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Cari birleştirme",
+   "yer": "server/routes ve server/lib arandı",
+   "bugun": "Cari birleştiren yol bulunamadı.",
+   "gerekli": "Hiçbir şey.",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Şirket Verisini Sıfırla",
+   "yer": "server/app.mjs:1542",
+   "bugun": "Kartlar ve izler birlikte siliniyor.",
+   "gerekli": "Hiçbir şey (koddan).",
+   "siklik": "uç"
+  }
+ ],
+ "oneri": {
+  "kural": "Kart açılırken bütün açığı karta giren tek borç varsa o borç kartın borcudur; borcun ya da kartın tutarı sonradan değişse de öyle kalır. Yazılı değilse, boşsa ya da o borç artık yoksa bugünkü kural aynen işler (eşitlik, S120, S123). Yeni para kuralı yok.",
+  "degisiklikler": [
+   {
+    "yer": "server/lib/cover-scope.mjs:63, `if (own) return …` satırından hemen sonra",
+    "kod": "  const known = card.debt ? items.find(item => get.debt(item) && get.id(item) === card.debt) : null;\n  if (known) return { rule: \"S110-elle\", chosen: candidates.includes(known) ? [known] : [], own: null, elle: [known], sure: true };",
+    "aciklama": "Satışla açılan karttaki gibi kart yalnız kendi borcunu taşır. Ana oturumun (4)'ünden fark: artan kısım S120 sırasıyla başka borca yayılmaz. Yayılsaydı eski borcun gecikmesi yine gizlenebilirdi; satış kartında da yayılmıyor. Yeri own'dan SONRA olmalı: öne konunca tyk-kapanis-250 kırıldı (kural adı), sonraya konunca 35 / 35 geçti (koşuldu)."
+   },
+   {
+    "yer": "server/lib/obligation-queue.mjs:1064, 1661 ve 1674; sourceOf 28. satırdaki içe aktarmaya eklenir",
+    "kod": "1064: sale: line.coverSale || \"\", debt: line.coverDebt || \"\"\n1661 coverGet: id: item => sourceOf(item.key.slice(item.key.indexOf(\":\") + 1)),\n1674 coverOf: sale: card.sale || \"\", debt: card.debt || \"\",",
+    "aciklama": "Anahtar 'inv:<fatura>' ya da 'line:<satır>'. sourceOf devir kaleminin kimliğini asıl belgeye çevirir; aynı borç devirli ve devirsiz dosyada aynı kimliktir."
+   },
+   {
+    "yer": "server/lib/invoice-settle.mjs:315 ve 582 (coverGet)",
+    "kod": "315: sale: line.coverSale || \"\", debt: line.coverDebt || \"\",\n582: id: item => sourceOf(item.invoiceId || item.lineId),",
+    "aciklama": "Kapama defteri aynı seçimi görür. sourceOf, devir/history.mjs'ten içe aktarılır; döngüsel içe aktarma deneyde sorun çıkarmadı."
+   },
+   {
+    "yer": "server/lib/account-lines.mjs, saleSources'ın yanına; 150 ve 186'da kullanılır, dönüşe (190) eklenir",
+    "kod": "/** Kartın borcu (S-258-81 = A): açılış izindeki coverDebt. Kart → asıl fatura / satır kimliği; yazılı değilse haritada yok. */\nfunction coverDebts(planIds) {\n  if (!planIds.length) return new Map();\n  return new Map(store.all(\"SELECT entity_id AS id, json_extract(payload_json, '$.coverDebt') AS debt FROM audit_events WHERE type = 'plan.created' AND json_valid(payload_json) AND entity_id IN (SELECT value FROM json_each(?))\", JSON.stringify(planIds)).filter(row => row.debt).map(row => [row.id, row.debt]));\n}\n// 150 ve 186: ...(debts.has(plan.id) ? { coverDebt: debts.get(plan.id) } : {})",
+    "aciklama": "Belleğe ALINMAZ: saleSources'ın belleği boşu da saklar, açılış doldurması görünmez kalırdı. entity_id indeksi var (migrations.mjs ensureBankSchema). Bu toplu sorgunun kendisi koşulmadı; deneyde kart başına tek satır okundu."
+   },
+   {
+    "yer": "server/routes/plans.mjs:2688-2695 ve server/lib/accounts.mjs:166",
+    "kod": "plans.mjs: ...(debts.has(plan.id) ? { coverDebt: debts.get(plan.id) } : {})\naccounts.mjs: ...(covers && plan.coverDebt ? { coverDebt: plan.coverDebt } : {}),",
+    "aciklama": "Alan yalnız doluyken eklenir; böylece obligation-input-250'nin eski kod hakemi değişmez (koşuldu, 2 / 2)."
+   },
+   {
+    "yer": "server/routes/plans.mjs, openByQueue'nun (≈1296) üstüne; modülün dönüşüne eklenir",
+    "kod": "/** S-258-81 = A: Mevcut Borç kartının borcu bir kez, açılış izine yazılır. accountId boşsa alanı olmayan bütün kartlar (açılış, Toplu Taksit). */\nfunction nameCoverDebts(accountId = \"\") {\n  const rows = store.all(\"SELECT p.id, p.account_id AS accountId, e.rowid AS seq FROM plans p JOIN audit_events e ON e.entity_id = p.id AND e.type = 'plan.created' WHERE p.deleted_at IS NULL AND p.covers_balance = 1 AND COALESCE(p.invoice_id, '') = '' AND COALESCE(p.import_id, '') = '' AND p.account_id <> '' AND CASE WHEN json_valid(e.payload_json) THEN json_type(e.payload_json, '$.coverDebt') IS NULL ELSE 0 END AND (?1 = '' OR p.account_id = ?1)\", accountId);\n  if (!rows.length || !invoices()?.allObligations || invoices().legacyView) return 0;\n  const views = accountId\n    ? new Map([[accountId, queueByLedger(accountId, accounts()?.detail?.(accountId, AUDITOR, { withRemaining: false })?.ledger)]])\n    : invoices().allObligations();\n  let n = 0;\n  for (const row of rows) {\n    const cover = views.get(row.accountId)?.coverage?.get(row.id);\n    if (!cover) continue;\n    const key = cover.sole && !(cover.sole.outside > 0.005) ? cover.sole.key : \"\";\n    store.run(\"UPDATE audit_events SET payload_json = json_set(payload_json, '$.coverDebt', ?) WHERE rowid = ?\", key ? sourceOf(key.slice(key.indexOf(\":\") + 1)) : \"\", row.seq);\n    n += 1;\n  }\n  return n;\n}",
+    "aciklama": "Yeni kart ve eski kart tek işlevden. outside 0 = borcun bütün açığı kartta. Boş metin 'belli değildi' demektir, bugünkü kuralla aynı davranır ve kart her açılışta yeniden aranmaz. Yeni iz satırı eklenmez, var olan yük güncellenir (return-recut.mjs:47 örneği): Değişiklik Geçmişi'ne satır düşmez, devrin 'veri değişti' sayacı da artmaz (koddan). Tek cari çağrısı 1,3-8 ms (koşuldu). Toplu çağrı ayrı bir store.tx içinde yapılmalı, allObligations ondan önce okunmalı."
+   },
+   {
+    "yer": "Çağıranlar: server/routes/plans.mjs:1586 (audit'ten sonra); server/routes/accounts.mjs ≈2474 (tx bittikten sonra); server/app.mjs:690-696",
+    "kod": "1586: if (covers) nameCoverDebts(accountId);\naccounts: if (!dryRun && byBalance) plans().nameCoverDebts();\napp.mjs: if (openRepairs) try { context.plans.nameCoverDebts(); } catch (error) { log.error?.(…); errorLog.recordJob(\"Taksit kartının borcu\", error); }",
+    "aciklama": "Açılışta hata olsa da program açılır ve sonraki açılışta yeniden denenir. Modül adı (context.plans) doğrulanmadı."
+   },
+   {
+    "yer": "GÖÇTE DOLDURMA: önerilmez",
+    "kod": "",
+    "aciklama": "Teknik olarak mümkün (obligation-input yalnız store ister), ama göç adımı yaşayan hesap koduna bağlanır: sonraki sürümde o kod daha yeni kolonları okursa eski dosyanın göçü düşer. Ayrıca devir arşivlerinin göçünde de çalışırdı. İz yolunda göç zaten gerekmez."
+   },
+   {
+    "yer": "KOLON SEÇİLİRSE (plans.cover_debt) ek olarak gerekenler",
+    "kod": "",
+    "aciklama": "Göç 73; kolonu olmayan eski arşivde okumaya dayanıklı sorgu (plan-reader.mjs:381 cols.has örneği); üç kart sorgusu; invoices.mjs:938 carinin önbellek izi; defter-kaynak-iz-250 kaynak listesi (close_rule ve devir_open_minor örneği); şema 73 olunca 2.5.7'nin dosyayı yalnız görüntülemesi. sema-kapisi-bs7 ve migrations sınamaları LATEST_VERSION okur, kırılmaz. Devir kolonları dosyadan okuduğu için ayrı liste görülmedi."
+   }
+  ],
+  "riskler": [
+   "Hangi günlük işi bozabilir: kart yanlış borca yazılırsa kalıcı olur. Kart açılırken tutarı rastlantıyla başka bir borca eşitse bugün de o borca sayılıyor; fark, sonradan kendiliğinden değişmemesidir.",
+   "Eski kartlarda doldurma bugünkü hâle bakar. Güncellemeden önce tutarı değişmiş kartın borcu çıkmaz, bugünkü kuralda kalır; sürüm notuna yazılmalı.",
+   "Toplu doldurma ilk açılışta bütün carilerin sırasını bir kez kurar. İlk ekranın zaten yaptığı hesap, ama açılışa alınır; büyük veride ölçülmedi.",
+   "İze dayanan para bilgisi: iz satırı silinirse kart bugünkü kurala düşer, sayı bozulmaz. İzi temizleyen yol bulunmadı; yalnız şirket sıfırlama kartlarla birlikte siliyor.",
+   "test/tyk-mutasyon-250.mjs:173, 174 ve 218 mutantları saleMoveId satırının metnini arıyor. Yeni alan satırın başka yerine konmalı ya da mutant metni güncellenmeli."
+  ]
+ },
+ "hucreler": [
+  {
+   "ad": "A1 Yeni fatura 700'e çıkar",
+   "adimlar": "01.09 F100 (vade 02.10); 10.09 F600 (vade 01.11); 11.09 kart 600 (01.11 300, 01.02 300); 20.09 Düzenle 700. Okuma 26.10, 25.11, 20.01, 20.02",
+   "beklenen": "100 500 500 800",
+   "bugun": "0 500 500 800; öneriyle 100 500 500 800 (devirli ve devirsiz)",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "A3 Yeni fatura 610'a çıkar",
+   "adimlar": "A1 gibi, Düzenle 610",
+   "beklenen": "100 410 410 710",
+   "bugun": "0 410 410 710; öneriyle doğru",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "B2 İki borç da Borç Yaz, yenisi 700 olur",
+   "adimlar": "Borç Yaz 100 (02.10), Borç Yaz 600 (01.11), kart 600, 20.09 Borç Yaz 700'e düzeltilir",
+   "beklenen": "100 500 500 800",
+   "bugun": "0 500 500 800; öneriyle doğru",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "C1 Karttan önceki ödeme silinir",
+   "adimlar": "F100; F700 ve ona bağlı 100 tahsilat; kart 600; 20.09 tahsilat silinir",
+   "beklenen": "100 500 500 800",
+   "bugun": "0 500 500 800; öneriyle doğru",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "E1 Kartın Toplam'ı 500'e iner",
+   "adimlar": "A taban; 20.09 ikinci taksit 200, Toplam 500",
+   "beklenen": "100 500 500 700",
+   "bugun": "0 500 500 700; öneriyle doğru",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "H1 Yeni yılda devreden faturanın ödemesi silinir",
+   "adimlar": "F100 (02.10), F700 (vade 01.03); 08.01 ona bağlı 100; 10.01 kart 600 (01.03, 01.04); 12.01 tahsilat silinir",
+   "beklenen": "100 100 100 100",
+   "bugun": "100 100 0 0; öneriyle doğru (devirli = devirsiz)",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "H5 Karttan 300 alınır, sonra fatura 700",
+   "adimlar": "A taban; 15.09 karttan 300; 20.09 Düzenle 700",
+   "beklenen": "100 200 200 500",
+   "bugun": "0 200 200 500; öneriyle doğru",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "G1 Kart silinip geri yüklenir, sonra 700",
+   "adimlar": "A taban; 15.09 kart silinir; 16.09 geri yüklenir; 20.09 Düzenle 700",
+   "beklenen": "100 500 500 800",
+   "bugun": "0 500 500 800; öneriyle doğru",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "G3 Eski fatura kart açılırken ödenmişti",
+   "adimlar": "F100, F600; 10.09 eski faturaya bağlı 100; kart 600; 20.09 tahsilat silinir; 21.09 Düzenle 700",
+   "beklenen": "100 500 500 800",
+   "bugun": "0 500 500 800; öneriyle doğru",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "G5 Kart taksitsiz açılır, sonra dağıtılır",
+   "adimlar": "F100, F600; kart 600 taksitsiz; 12.09 Otomatik Dağıt 2 (01.11, 01.12); 20.09 Düzenle 700",
+   "beklenen": "100 500 800 800",
+   "bugun": "0 500 800 800; öneriyle 100 500 800 800",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "C2 Kart başka cariye taşınıp geri döner, sonra 700",
+   "adimlar": "A taban; 13.09 kart ikinci cariye; 14.09 geri; 20.09 Düzenle 700. Okuma 26.10",
+   "beklenen": "100",
+   "bugun": "Önerisiz koşulmadı; öneriyle 100",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Eski kart toplu doldurmayla",
+   "adimlar": "b1b'nin hücreleri borç yazılmadan açılır, 12.09'da nameCoverDebts() bir kez çağrılır, sonra değişiklikler yapılır",
+   "beklenen": "b1b'nin beklenenleri",
+   "bugun": "Öneriyle 12 hücre doğru; kalan F1 (eminOlunmayan 1)",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Değişmeyecekler: kontrolün b1 listesi",
+   "adimlar": "b1.mjs, 18 hücre, devirli ve devirsiz",
+   "beklenen": "Yalnız hücre 1 ve 15 değişir",
+   "bugun": "Öneriyle değişen yalnız 1 ve 15; kalan 32 satır aynı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Tohumlu rastgele dizi",
+   "adimlar": "rast.mjs: eski borç 50-900, yeni iş 600 / 800, eşit kart; sonra büyütme, kart küçültme, karttan tahsilat, peşin silme. Beklenen elle hesap modelinden",
+   "beklenen": "Her tohumda 80 doğru (40 dizi × devirli / devirsiz)",
+   "bugun": "Tohum 1: 24 doğru, 56 yanlış; tohum 2: 26 doğru, 54 yanlış. Öneriyle tohum 1, 2, 3, 4: 80 doğru, 0 yanlış",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "2.5.7 dosyası gerçek açılışla",
+   "adimlar": "2.5.7'nin gerçek koduyla A taban; program 2.5.8 ile açılır; Düzenle 700",
+   "beklenen": "100 500 500 800",
+   "bugun": "Denenmedi",
+   "nasilGoruldu": "denenmedi"
+  },
+  {
+   "ad": "Toplu Taksit, sonra fatura büyür",
+   "adimlar": "Tek açık faturası 600 olan cari, Toplu Taksit (bakiyeden) 2 taksit; peşinden eski ödeme silinip 100'lük eski fatura açılır ve fatura 700 olur",
+   "beklenen": "Eski 100 kendi vadesinde gecikmiş",
+   "bugun": "Denenmedi",
+   "nasilGoruldu": "denenmedi"
+  }
+ ],
+ "celisenSinamalar": [
+  {
+   "dosya": "test/obligation-input-250.test.mjs",
+   "karar": "Değişmez; alan yalnız doluyken eklenmeli.",
+   "nasil": "Alan boşken de yazılınca 1 kırmızı (eski kodun hakemi satırı farklı buluyor); yalnız doluyken 2 / 2 geçti. Koşuldu."
+  },
+  {
+   "dosya": "test/tyk-kapanis-250.test.mjs",
+   "karar": "Değişmez; bilinen borç ownSaleOf'tan SONRA bakılmalı.",
+   "nasil": "Önce bakılınca C1'in kural adı S110-satis yerine S110-elle oldu, 1 kırmızı; sonra bakılınca 35 / 35. Koşuldu."
+  },
+  {
+   "dosya": "test/tyk-tur2b2-250.test.mjs (S120 öbür örnekler)",
+   "karar": "Bu öneriyle ilgisi yok: okuma ağacında zaten kırmızı; S-258-107 = A'nın beklentisiyle düzeltilecek.",
+   "nasil": "Önerisiz ve önerili 30 / 31, aynı sınama. Koşuldu."
+  },
+  {
+   "dosya": "test/kart-iki-kismen-258.test.mjs (22 ve 83)",
+   "karar": "Bu öneriyle ilgisi yok: okuma ağacında zaten kırmızı.",
+   "nasil": "Önerisiz ve önerili 124 / 126, aynı iki sınama. Koşuldu; nedeni okunmadı."
+  },
+  {
+   "dosya": "test/tyk-mutasyon-250.mjs:173, 174, 218",
+   "karar": "saleMoveId satırının çevresi değişirse mutant metni güncellenir.",
+   "nasil": "Koddan; mutasyon koşusu yapılmadı."
+  },
+  {
+   "dosya": "kart-kucultme-257, tyk-kapanis-sigma-250, supheli-kuyruk-defter-250, tyk-birlesik8-ekranlar-250, iki-kart-devir-254, devir-d4a4-kilit-istisna",
+   "karar": "Değişmez.",
+   "nasil": "Önerili hâlde sırasıyla 66, 15, 32, 13, 102 ve 9 sınama, kırmızı yok. Koşuldu; kart-kucultme, sigma ve kilit-istisna önerinin bir önceki ara hâliyle."
+  }
+ ],
+ "eminOlunmayan": [
+  "Karttaki faturaya sonradan BAĞLI tahsilat (Kapatılacak Fatura) eski borcu kapatıyor: 600'lük faturaya bağlı 200 alınınca 26 Ekim Gecikmiş 0; kart o faturanınsa 100 beklenir. 2.5.7'de de 0 ve bu öneriyle değişmiyor; günlük bir iş olduğu için ayrıca sorulmalı.",
+  "Tek açık borç karttan BÜYÜKSE (1.000'lik faturaya 600'lük kart) kartın borcu yazılmaz, çünkü A yalnız eşitliği söylüyor. Sonradan eski bir borç yeniden açılırsa bugünkü sıra (S123 = C) onu karta alır.",
+  "Bir faturayı iki kart bölüyorsa (600 + 400) ilk kart borcunu bilmez; eski 100'ün gecikmesi bugün de öneriyle de 0 (b2 G4). S123 = C kapsamında sayıldı.",
+  "Kart açılırken eşitlik yokken borç sonradan karta eşitlenirse (700'lük Borç Yaz 600'e düzeltilince) kart bugünkü gibi o borcun kartı olur (b3 H9); değiştirilmedi.",
+  "Silineni yedekten kurtarma yolunun açılış izini taşıyıp taşımadığı okunmadı; kodu okuma ağacında bulunamadı.",
+  "Açılış doldurmasının büyük verideki süresi ölçülmedi."
+ ]
+}

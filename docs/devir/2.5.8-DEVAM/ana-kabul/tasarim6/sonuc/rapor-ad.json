@@ -1,0 +1,316 @@
+{
+ "ozet": "KÖK NEDEN: Rapor adı server/routes/report-center.mjs:317 caseTitles'ta kuruluyor ve satırın HAM değerleri okunuyor (329, 338). Ekran ise `overrides` düzeltmelerini dataset.view'de uyguluyor (dataset.mjs:873, patchedValues). Yalnız \"Kayıt Adı\" sütununun düzeltmesi rapora geliyor (recordNames, dataset.mjs:497).\n\nÖNERİ: dataset.mjs'ye recordNames'in yanına ~20 satırlık `shownValues(list)`; caseTitles ilk iki değeri ondan alsın. SQL ve rapor tanımları değişmez; Excel ve PDF aynı yoldan düzelir. Bellekte yamayla koştum: \"Ayşe Yılmz\" → \"Ayşe Yılmaz\".\n\nYALIN applyPatch KULLANILMAZ: \"ADI\" kolonlu tabloya eklenen \"Baba Adı\" sütununu ADI'nın üstüne yazıyor (\"Ali Kaya\" → \"Veli Kaya\", koşuldu). case-page.mjs:24'te bu hata bugün var: Baba Adı yazılınca not, öbür sayfadaki aynı kişinin kartından kayboldu (koşuldu).\n\nSÜRE (10.000 kayıt, 2.000 not): 63,7 → 65,3 ms. İSTİSNA: numara iki sayfadaysa, ad birinde düzeltilmişse ve notun sayfası yazılmamışsa ad başına ~6 ms; 200 ad 1,2 sn, 2.000 ad 11,4 sn.\n\nAÇIK: Belgeler ve Kayıt Tahsilatları raporu, kayda o gün yazılmış adı basıyor; bu öneri onları düzeltmez. Kararın onları kapsayıp kapsamadığına ana oturum bakmalı.",
+ "nedenler": [
+  {
+   "belirti": "Kayıt Notları ve Görevler raporunda (ekran, Excel, PDF) programda düzeltilmiş ad yerine tablodaki eski yazım çıkıyor.",
+   "yer": "server/routes/report-center.mjs:317-349 (ham değer 329 ve 338; kullanan raporlar 3285 ve 3301)",
+   "neden": "caseTitles dataset_rows ve records'taki values_json'ı okuyor, `overrides` tablosuna bakmıyor. Ekran düzeltmeyi dataset.view'de uyguluyor (server/lib/dataset.mjs:861-873). KOŞULDU."
+  },
+  {
+   "belirti": "Kullanıcı \"Kayıt Adı\" yazmışsa rapor doğru, kişi kolonunu düzeltmişse yanlış.",
+   "yer": "server/lib/dataset.mjs:497-523 recordNames",
+   "neden": "recordNames yalnız ad sütununun düzeltmesini okuyor. Ad sütunu yoksa \"\" dönüyor ve caseTitles ham ilk iki değere düşüyor. KOŞULDU: \"Kayıt Adı\" yazılınca rapor \"Ayşe Hanım\" gösterdi."
+  },
+  {
+   "belirti": "Sayfası yazılmamış not, programda başka kişiye çevrilmiş satır varken \"Can Ak\" adıyla kesin yazılıyor; ekranda iki ayrı kişi var.",
+   "yer": "server/routes/report-center.mjs:354",
+   "neden": "İki sayfadaki HAM adlar aynı olunca onePerson'a hiç sorulmuyor. Düzeltilmiş adla karşılaştırılınca \"kime ait olduğu belli değil\" çıkıyor; karttaki kuralla aynı (not-sayfasi-258, 2026/63 hücresi). KOŞULDU."
+  },
+  {
+   "belirti": "Belgeler ve Kayıt Tahsilatları raporunda, ad sonradan düzeltilse de eski ad kalıyor.",
+   "yer": "server/routes/report-center.mjs:3326 ve 3265 (row.caseTitle || title(...))",
+   "neden": "Ad, belge yüklenirken (hof-documents.js:288) ya da cari bağlanırken saklanan case_title'dan basılıyor. Bu, caseTitles'tan ayrı bir neden. Belgeler KOŞULDU (\"Ayşe Yılmz\" kaldı), Kayıt Tahsilatları KODDAN."
+  }
+ ],
+ "yollar": [
+  {
+   "yol": "Rapor: Kayıt Notları (ekran, Excel, PDF)",
+   "yer": "server/routes/report-center.mjs:3285",
+   "bugun": "HAM ad (koşuldu)",
+   "gerekli": "Düzeltilir; kararın adıyla andığı rapor",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Rapor: Görevler (ekran, Excel, PDF)",
+   "yer": "server/routes/report-center.mjs:3301",
+   "bugun": "HAM ad (koşuldu)",
+   "gerekli": "Düzeltilir; kararın adıyla andığı rapor",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Rapor: Belgeler, başlığı saklanmış belge",
+   "yer": "server/routes/report-center.mjs:3326; saklanan ad server/routes/documents.mjs:97",
+   "bugun": "Yükleme anındaki ekran adı; sonradan düzeltme gelmiyor (koşuldu)",
+   "gerekli": "Bu öneri düzeltmez. Kararın genel cümlesine girebilir; ana oturum bakmalı",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Rapor: Belgeler, başlığı boş belge",
+   "yer": "server/routes/report-center.mjs:3324",
+   "bugun": "HAM ad (koşuldu)",
+   "gerekli": "Aynı düzeltmeyle kendiliğinden düzelir (koşuldu)",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Rapor: Kayıt Tahsilatları",
+   "yer": "server/routes/report-center.mjs:3259-3265",
+   "bugun": "payments.case_title ya da accounts.case_title: yazıldığı günkü ad. Saklı ad yoksa HAM ad (koddan)",
+   "gerekli": "Saklı adı olmayan satır düzelir, saklı adı olan kalır; ana oturum bakmalı",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Raporlar: Kasa ve banka raporlarındaki eski kayıt tahsilatı satırı, Kasa PDF'i, banka karşı taraf adı",
+   "yer": "server/routes/report-center.mjs:372; server/lib/cash-report.mjs:34; server/lib/bank/accounts.mjs:285 ve 986",
+   "bugun": "payments.case_title: saklı ad (koddan). Yeni kayıt tahsilatı girişi 2.4.5'te kapandı",
+   "gerekli": "Yalnız eski satırlar; dokunulmaz",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Rapor: Tablo Verisi ve tablonun Excel'e aktarımı",
+   "yer": "server/routes/report-center.mjs:3336; server/routes/workspace.mjs:847",
+   "bugun": "DÜZELTİLMİŞ ad (dataset.view; koddan)",
+   "gerekli": "Yok",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Raporlar: tablodan kurulan vade ve tahsilat raporları",
+   "yer": "server/routes/reports.mjs:91; server/lib/reports.mjs:388",
+   "bugun": "DÜZELTİLMİŞ ad (dataset.view; koddan)",
+   "gerekli": "Yok",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Raporlar: cari, taksit, fatura, çek, kasa",
+   "yer": "server/routes/report-center.mjs (accountName, planName)",
+   "bugun": "Cari ya da kart adı; tablo satırının adı değil (koddan)",
+   "gerekli": "Yok, konu dışı",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Vade Takip, Tahsilat Takvimi, Genel Bakış",
+   "yer": "server/routes/dues.mjs:76; server/routes/overview.mjs:611",
+   "bugun": "DÜZELTİLMİŞ ad (dataset.view; koddan)",
+   "gerekli": "Yok",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Görevlerim / Görevler penceresi",
+   "yer": "client/assets/hof-workspace.js:870-880",
+   "bugun": "Numara yazar. Numarasız kayıtta açık tablodan DÜZELTİLMİŞ ad; başka sayfadaki numarasız kayıtta ad yok (koddan)",
+   "gerekli": "Yok",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Zil ve görev bildirimi",
+   "yer": "client/assets/hof-alerts.js:95-118; hof-workspace.js:1646-1648",
+   "bugun": "Görev başlığı; kayıt adı yazmaz (koddan)",
+   "gerekli": "Yok",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Sohbet ve sohbet arşivi",
+   "yer": "client/assets/hof-chat.js:312; server/lib/chat-archive.mjs:97",
+   "bugun": "Kayıt numarası; ad yazmaz (koddan)",
+   "gerekli": "Yok",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Hızlı arama ve kayıt kartı başlığı",
+   "yer": "client/assets/hof-search.js:62; client/assets/hof-insight.js:262-290",
+   "bugun": "DÜZELTİLMİŞ ad (HOF.data.rows = view; koddan)",
+   "gerekli": "Yok",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Veri Sağlığı ve akıl yürütme bulguları",
+   "yer": "server/lib/insight/quality.mjs:20; server/lib/profile.mjs:442",
+   "bugun": "DÜZELTİLMİŞ ad (view; koddan)",
+   "gerekli": "Yok",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Silinenler listesi: silinmiş kayıt",
+   "yer": "server/routes/trash.mjs:122-126",
+   "bugun": "HAM ad (koşuldu: Ece Koçak diye düzeltilmiş kayıt \"2026/65 · Ece Koç\")",
+   "gerekli": "Rapor değil; yalnız listelendi",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Kaydı Sil izinde saklanan ad",
+   "yer": "server/routes/workspace.mjs:285-290 rowNameOf",
+   "bugun": "HAM ad (koddan; rowTitle)",
+   "gerekli": "Rapor değil; yalnız listelendi. Ad kalıcı yazıldığı için sonradan düzelmez",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Değişiklik Geçmişi aramasında duran tablo kaydı",
+   "yer": "server/routes/admin.mjs:463-466; server/lib/audit-log.mjs:600",
+   "bugun": "HAM ad (koddan). Arama düzeltilmiş değeri buluyor (587), cümle eski adı yazıyor",
+   "gerekli": "Rapor değil; yalnız listelendi",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Cari ve taksit kartındaki \"Tablodaki Kayıt\" satırı",
+   "yer": "client/assets/hof-accounts.js:587-588; client/assets/hof-plans.js:531",
+   "bugun": "Bağ kurulurken saklanan case_title (koddan)",
+   "gerekli": "Rapor değil; yalnız listelendi",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Belgelerin toplu indirme zip adı",
+   "yer": "server/routes/documents.mjs:133",
+   "bugun": "İlk belgenin saklı adı (koddan)",
+   "gerekli": "Rapor değil; yalnız listelendi",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Telefon (mobil özet, mobil yazma) ve WhatsApp kampanyası",
+   "yer": "client/mobil/*.js; server/lib/mobile-ozet.mjs; server/lib/whatsapp/",
+   "bugun": "Aramada tablo satırı okuyan yer çıkmadı (case_key, values_json, caseTitle yok; koddan)",
+   "gerekli": "Yok",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Yazdırma",
+   "yer": "client/assets/hof-report-center.js; client/assets/hof-documents.js:496",
+   "bugun": "Rapor sunucunun ürettiği içerikle çıkar; belge yazdırması dosyanın kendisidir. Ayrı ad kaynağı görmedim (tarama, ekranda denenmedi)",
+   "gerekli": "Rapor düzelince birlikte düzelir",
+   "siklik": "günlük"
+  }
+ ],
+ "oneri": {
+  "kural": "Raporda kaydın adı, satırın programdaki düzeltmeleri uygulanmış değerlerinden kurulur; ekranın kullandığı patchedValues ile. Kullanıcının yazdığı Kayıt Adı yine önce gelir, \"kime ait olduğu belli değil\" kuralı değişmez.",
+  "degisiklikler": [
+   {
+    "yer": "server/lib/dataset.mjs, recordNames'in hemen ardına (\"// ---- Yükleme ve eşitleme\" satırından önce, ~524); 2014. satırdaki dışa verilenlere `shownValues` eklenir",
+    "kod": "  /** Satırların programdaki düzeltmeleri uygulanmış değerleri (rapordaki ad). list: recordNames ile aynı; dönüş: değerler, aynı sırada. */\n  function shownValues(list) {\n    const patches = new Map();\n    const layouts = new Map();\n    for (const page of new Set(list.map(item => item.datasetKey))) {\n      const keys = JSON.stringify([...new Set(list.filter(item => item.datasetKey === page).map(item => item.key))]);\n      for (const row of store.all(\"SELECT case_key AS k, field, value FROM overrides WHERE source_name = ? AND case_key IN (SELECT value FROM json_each(?))\", page, keys)) {\n        if (row.field.startsWith(\"__\")) continue;\n        const id = `${page}\\u0000${row.k}`;\n        patches.set(id, { ...patches.get(id), [row.field]: row.value });\n      }\n      layouts.set(page, withKey(page, readLayout));\n    }\n    return list.map(({ datasetKey, key, tab, values }) => {\n      const patch = patches.get(`${datasetKey}\\u0000${key}`);\n      return patch ? patchedValues(values, patch, { entry: layouts.get(datasetKey)[String(tab || values.__sheet || \"\").trim()] || LAYOUT_ENTRY(), field: NAME_COLUMN }) : values;\n    });\n  }",
+    "aciklama": "Düzeltmeler 400'lük parça başına sayfa başına tek sorguyla okunur; sorgu planı idx_overrides_source_case dizinini kullanıyor (koşuldu). patchedValues şart: yalın applyPatch eklenen \"Baba Adı\" sütununu \"ADI\" kolonunun üstüne yazıp raporda yanlış kişi gösterir."
+   },
+   {
+    "yer": "server/routes/report-center.mjs:335-338 (caseTitles içindeki ikinci döngü)",
+    "kod": "      const shown = dataset?.shownValues ? dataset.shownValues(rows) : rows.map(row => row.values);\n      for (const [at, row] of rows.entries()) {\n        if (pages.get(row.key)?.has(row.datasetKey)) continue;\n        const values = shown[at];",
+    "aciklama": "Döngünün gerisi aynı kalır. recordNames(rows) çağrısı ham satırla sürer, çünkü kendi düzeltmesini kendisi okuyor. Rapor işçisinde dataset null'dur (report-worker.mjs:30); `?.` onun için. 317'nin üstündeki açıklamaya \"programdaki düzeltmeleriyle\" eklenir."
+   }
+  ],
+  "riskler": [
+   "Hangi günlük işi bozabilir: Tablodaki yanlış yazımla raporda arayan kişi artık düzeltilmiş adı görür; istenen budur. Sayı, süzgeç ve sıra değişmez.",
+   "Adı programda boşaltılmış kayıtta sıradaki dolu değer yazılır (\"2026/62 · 05001112233\", koşuldu). Tabloda adı baştan boş olan kayıt bugün de böyle çıkıyor.",
+   "Sayfası yazılmamış eski not ya da görevde, numara iki sayfadaysa ve ad yalnız birinde düzeltilmişse satır kesin ad yerine \"kime ait olduğu belli değil\" diyebilir. Ekranda da iki ayrı ad olduğu için karttaki kuralla uyumlu.",
+   "SÜRE, bu sınıfta: adlar ayrılınca onePerson çalışıyor (case-page.mjs:37). İki sayfada 10.000'er kayıt, 2.000 sayfasız not: 20 düzeltme 123 → 230 ms, 200 düzeltme 127 → 1.247 ms, 2.000 düzeltme 133 → 11.406 ms. Notun sayfası biliniyorsa fark yok (125 → 136 ms). Bu maliyet bugün de var: iki sayfada adı ayrı 200 numara düzeltmesiz kodda 1.325 ms. 200'den çok adı düzeltilmiş ve iki sayfada tutulan eski ofis uç durumdur.",
+   "Ölçümler yük 2,9-7,1 iken alındı; ders 52'ye göre kabul ölçümü sayılmaz, hız kabulü boş makinede yinelenmeli."
+  ]
+ },
+ "hucreler": [
+  {
+   "ad": "Örnekteki iş",
+   "adimlar": "Kasım sayfasında 2026/61 \"Ayşe Yılmz\"; not ve görev yaz; Müvekkil'i \"Ayşe Yılmaz\" diye düzelt; iki raporu aç",
+   "beklenen": "İkisinde de \"2026/61 · Ayşe Yılmaz\"",
+   "bugun": "\"2026/61 · Ayşe Yılmz\"; öneriyle beklenen çıktı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Aynı numara iki sayfada, düzeltme birinde",
+   "adimlar": "2026/61 Aralık sayfasında \"Mehmet Başka\"; düzeltme yalnız Kasım'da; iki sayfadan not",
+   "beklenen": "Kasım notu \"Ayşe Yılmaz\", Aralık notu \"Mehmet Başka\" (düzeltme öbür kişiye bulaşmaz)",
+   "bugun": "Kasım notu \"Ayşe Yılmz\", Aralık notu doğru; öneriyle ikisi de doğru",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Sayfası yazılmamış not, satır programda başka kişiye çevrilmiş",
+   "adimlar": "2026/63 iki sayfada \"Can Ak\"; Aralık'ta \"Mehmet Başka\" yapılır; notun caseSource'u silinir",
+   "beklenen": "\"2026/63 · kime ait olduğu belli değil\"",
+   "bugun": "\"2026/63 · Can Ak\"; öneriyle beklenen çıktı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Sayfası yazılmamış not, yazım hatası düzeltilip adlar eşitlenmiş",
+   "adimlar": "2026/66 Kasım \"Nil Er\", Aralık \"Nill Er\" → \"Nil Er\"; notun caseSource'u silinir",
+   "beklenen": "\"2026/66 · Nil Er\"",
+   "bugun": "Doğru; öneriyle de doğru",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Adı boşaltılmış",
+   "adimlar": "2026/62 Müvekkil \"Lale Uz\" → boş",
+   "beklenen": "Eski ad yazmaz; sıradaki dolu değer",
+   "bugun": "\"2026/62 · Lale Uz\"; öneriyle \"2026/62 · 05001112233\"",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Tabloda adı boş, programda yazılmış",
+   "adimlar": "2026/64 Müvekkil boş gelir, \"Boşken Yazılan\" yazılır",
+   "beklenen": "\"2026/64 · Boşken Yazılan\"",
+   "bugun": "\"2026/64 · 05001112233\"; öneriyle beklenen çıktı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Silinmiş kayıt, sonra geri yüklenen",
+   "adimlar": "2026/65 \"Ece Koçak\" diye düzeltilir, Kaydı Sil, rapor, geri yükle, rapor",
+   "beklenen": "İki raporda da \"2026/65 · Ece Koçak\"",
+   "bugun": "İkisinde de \"Ece Koç\"; öneriyle ikisi de doğru",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Sayfası silinmiş kayıt",
+   "adimlar": "Gidecek sayfasında 2026/81 düzeltilir, not yazılır, sayfa silinir",
+   "beklenen": "Yalnız numara: \"2026/81\"",
+   "bugun": "\"2026/81\"; öneriyle aynı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Programda eklenmiş kayıt",
+   "adimlar": "2026/90 \"Yeni Kisi\" eklenir, \"Yeni Kişi\" diye düzeltilir",
+   "beklenen": "\"2026/90 · Yeni Kişi\"",
+   "bugun": "\"Yeni Kisi\"; öneriyle beklenen çıktı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Ayırt edici hücre: eklenen \"Baba Adı\" sütunu",
+   "adimlar": "ADI kolonlu tabloya Baba Adı sütunu eklenir; 2026/71 Ali Kaya için \"Veli Kaya\" yazılır; not raporu",
+   "beklenen": "\"2026/71 · Ali Kaya\". Yalın applyPatch kullanan yanlış kod \"Veli Kaya\" yazar",
+   "bugun": "Doğru; öneriyle de doğru. Yalın applyPatch ayrıca koşuldu, ADI = \"Veli Kaya\" verdi",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Kayıt Adı yazılmış",
+   "adimlar": "Düzeltilmiş 2026/61'e Kayıt Adı \"Ayşe Hanım\" yazılır",
+   "beklenen": "\"Ayşe Hanım\"",
+   "bugun": "Doğru; öneriyle de doğru",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Excel ve PDF",
+   "adimlar": "Kayıt Notları xlsx ve pdf indirilir, içindeki ad okunur",
+   "beklenen": "Ekrandaki adla aynı",
+   "bugun": "İkisi de 200 döndü; dosyanın içindeki ad okunmadı",
+   "nasilGoruldu": "denenmedi"
+  },
+  {
+   "ad": "2.5.7 ile fark",
+   "adimlar": "İlk hücre 2.5.7'nin gerçek kodunda yürütülür",
+   "beklenen": "Ham ad (soru metni \"2.5.7'de de böyle\" diyor)",
+   "bugun": "2.5.7 kodunda koşmadım",
+   "nasilGoruldu": "denenmedi"
+  }
+ ],
+ "celisenSinamalar": [
+  {
+   "dosya": "test/not-sayfasi-258.test.mjs (Kayıt Notları ve Görevler raporu, S-258-88)",
+   "karar": "Çelişmez görünüyor: beklenen adlarda düzeltilmiş kayıt yok. 217. satırdaki \"ekrandaki ad sayılır\" hücresi kartı sınıyor, öneri raporu da aynı kurala getiriyor.",
+   "nasil": "Okundu, öneriyle koşulmadı. Yeni hücreler buraya eklenebilir."
+  },
+  {
+   "dosya": "test/raporlar-224.test.mjs, test/accounts-stock.test.mjs",
+   "karar": "Çelişki görmedim ama doğrulanmadı; ilki \"notlar\" / \"gorevler\", ikincisi \"Kayıt Notları\" aramasında çıktı.",
+   "nasil": "Yalnız arama sonucu; dosyalar okunmadı, koşulmadı. Düzeltmeden sonra koşulmalı."
+  }
+ ],
+ "eminOlunmayan": [
+  "KAPSAM: Belgeler ve Kayıt Tahsilatları raporu da eski adı basıyor, çünkü ad kayda yazılmış. Kararın cümlesi genel (\"raporda ekranda görünen ad\"), örneği yalnız iki rapor. Saklı adı bırakıp numaradan okumak, numara sonradan başka kişiye verilmişse yanlış kişi yazar; bu yüzden önermedim. Ana oturum kullanıcıya sorabilir.",
+  "AYRI BULGU, rapor dışı (koşuldu): case-page.mjs:24 yalın applyPatch kullanıyor. ADI kolonlu iki sayfada aynı kişi varken birine eklenen \"Baba Adı\" doldurulunca, o sayfada yazılmış not öbür sayfadaki kartta görünmez oldu. Not silinmiyor, yalnız o kartta gizleniyor. Aynı shownValues orada da kullanılabilir; denenmedi.",
+  "Serbest sayfa satırına yazılan not raporda iç kodla çıkıyor (\"serbest:fr39…\"). Denemede kullandığım satır kimliğinin gerçek satır olduğunu doğrulayamadım; kodda caseTitles yalnız \"satir:\" önekini gizliyor (report-center.mjs:361). Öneri bunu değiştirmez.",
+  "Sütunu × Sil ile gizlenmiş ya da sütun sırası değiştirilmiş tabloda rapor yine dosyadaki ilk iki dolu değeri yazar; gizli sütunun değeri görünebilir. Bugün de böyle; denenmedi.",
+  "Adı formülle birleştirilen tabloda (Ad + Soyad) parçası düzeltilince ekran formülü yeniden hesaplar, rapor hesaplamaz. Uç durum; denenmedi.",
+  "Öneri yalnız bellekte yamayla koşuldu (tasarim/rapor-ad/kanca.mjs ve dene.mjs); hiçbir sınama dosyası, tam test ya da ekran koşulmadı."
+ ]
+}

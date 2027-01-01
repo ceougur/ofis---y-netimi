@@ -1,0 +1,453 @@
+{
+ "ozet": "Kök neden tek: indirimin korumaları indirimi CANLI KART ya da TAKSİT üzerinden arıyor. Fatura \"Açık\" yapılınca veya taksit silinince bağ görünmez oluyor; geri yükleme de günü ve kalanı sormuyor.\n\nÖneri (plans, accounts, invoices.mjs; yeni tablo yok):\n1. discountGuard kartı kaldırılmış indirimi de görsün: iptal, silme, azaltma ve cari değişimi durur.\n2. Tahsilat sınırı (roomOf) kartta duran indirimin TAMAMINI düşsün: 900 yerine en çok 700. Taksit silme yasaklanmaz. Devredilmiş kartta indirim geçmişten okunur; yoksa devirli dosyada hata kalıyor (görüldü).\n3. Geri yüklemeden önce gün ve kalan denetlensin; silindiği andan beri kalan azalmadıysa serbest.\n\nTablodaki üç hâlin dışında aynı ailede bulunan, koşulmuş yollar: taksitli fatura Düzenle ile tamamı peşin (−1.200); Mevcut Borç kartı kapatılıp ya da silinip fatura iptali (−1.200); Açık'ta indirimin 20.000 yapılması (−8.000).\n\nDeneme: yama ağaca yazılmadan yükleme kancasıyla koşuldu. Üç hâl durdu, zararsız hücreler geçti; 9 sınama dosyası, 496 sınama, 0 hata (taksitli-fatura-alacak-yaz, kart-ayni-gun ve taksit-yetkisi devir eki öncesi yamayla). Tam test, mutabakat ve rastgele dizi denenmedi.\n\nAçık kalan: stok satışının silinmesi (−1.200), yama kapsamında değil.",
+ "nedenler": [
+  {
+   "belirti": "Hâl 1: indirimli taksitli fatura Açık kaydedilip iptal edilince müşteri 1.200 alacaklı (koşuldu: −1.200; Açık sonrası silme ve başka cariye taşıma da −1.200; 900'e indirme −300)",
+   "yer": "server/routes/plans.mjs:763-771 (discountGuard, p.deleted_at IS NULL)",
+   "neden": "Açık kaydedilince kart silinir (removeForInvoice, 2786), indirim satırı caride kalır. Koruma yalnız silinmemiş kartları okuduğu için null döner; indirim sıradan Alacak Yaz sayılır."
+  },
+  {
+   "belirti": "Hâl 1'in devamı: Açık faturada indirim 20.000 yapılabiliyor (−8.000), günü faturadan önceye alınabiliyor; fatura günü indirimden sonraya alınabiliyor",
+   "yer": "server/routes/plans.mjs:793-796 (assertDiscountEdit, !plan iken return); server/routes/invoices.mjs:1433 (existing.planId boşsa assertDiscountDay çağrılmıyor)",
+   "neden": "discountCard silinmiş kartı boş döndürüyor, düzeltme denetlenmeden geçiyor."
+  },
+  {
+   "belirti": "Hâl 2: indirim silinip 11.500 alındıktan sonra geri yüklenince 700 alacaklı; kartın günü indirimden sonraya alınınca geri gelen indirim kartta görünmüyor",
+   "yer": "server/routes/plans.mjs:804-813 (assertDiscountHome); çağıran server/routes/accounts.mjs:3041",
+   "neden": "Yalnız kartın durduğuna ve Toplam'ın indirimden küçük olmadığına bakıyor; gün ve kalan sorulmuyor. Çağrı satır yazıldıktan SONRA. O anda indirim kendinden sonraki paradan önce yerleştiği için kalan ölçümü doğru çıkmaz; denetim yazımdan ÖNCE yapılmalı (koddan)."
+  },
+  {
+   "belirti": "Hâl 3: Mevcut Borç kartında taksit silinince 900 alınabiliyor (−200). Aynısı taksit tutarı 1.200'den 300'e indirilince, çekle, 6 taksitin hepsi silinince ve devredilmiş dosyada",
+   "yer": "server/routes/plans.mjs:1962-1963 (roomOf)",
+   "neden": "Sınır, indirimi borç sırasının taksitlere yerleştirebildiği kadar düşüyor. Mevcut Borç kartının bölünmemiş kısmı sırada taksit değildir; indirim orada kaybolur. Yeni Borç kartı ve faturanın kendi kartı doğru (koşuldu: 700)."
+  },
+  {
+   "belirti": "Ek: indirimli taksitli fatura Düzenle ile tamamı peşin kaydedilince −1.200; 11.400 peşin + 600 taksit −600",
+   "yer": "server/routes/invoices.mjs:1432 ve 1513",
+   "neden": "Koruma yalnız fatura TUTARI azalınca kuruluyor ve debt olarak faturanın tamamı veriliyor. plans.mjs:760 açıklaması debt için 'kart kalksa da caride kalan borcu' diyor; peşin düşülmüyor."
+  },
+  {
+   "belirti": "Ek: Mevcut Borç kartı Kartı Kapat ile kapatılıp ya da silinip içindeki fatura iptal edilince −1.200; kart silinip Borç Yaz silinince de −1.200",
+   "yer": "server/routes/plans.mjs:775",
+   "neden": "Koşul yalnız işlem sırasında küçülen ya da kapanan canlı kartı sayıyor. Önceden kapatılmış kart iptalde küçülmüyor, silinmiş kart hiç okunmuyor."
+  }
+ ],
+ "yollar": [
+  {
+   "yol": "Taksitli fatura iptali / silme (kart duruyor)",
+   "yer": "invoices.mjs:4485, 4553",
+   "bugun": "Duruyor, doğru",
+   "gerekli": "Değişmez",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Fatura Açık kaydedilir, sonra iptal / sil / indirimin altına in / cari değiştir",
+   "yer": "invoices.mjs:1432, 1513, 4485; plans.mjs:763",
+   "bugun": "Kabul; −1.200 / −1.200 / −300 / −1.200",
+   "gerekli": "Dursun (öneri 1)",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Açık, yeniden taksitli, yeniden Açık, iptal",
+   "yer": "aynı",
+   "bugun": "Kabul; −1.200",
+   "gerekli": "Dursun (öneri 1)",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Faturayı Açık kaydetmenin kendisi",
+   "yer": "invoices.mjs:4249-4250 (lastDiscountedCard, carryDiscounts)",
+   "bugun": "Serbest; 10.800 borç kalır, yeniden taksitte indirim taşınır",
+   "gerekli": "Serbest kalsın (S-258-91 satır 3)",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Taksitli faturayı Düzenle ile tamamı ya da büyük kısmı peşin yapma; Açık faturayı peşin yapma",
+   "yer": "invoices.mjs:1432, 1513",
+   "bugun": "Kabul; −1.200 / −600",
+   "gerekli": "Kalan, indirimin altına inerse dursun (öneri 4)",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Faturayı indirimin üstünde bir tutara düzeltme, büyütme, aynen kaydetme",
+   "yer": "invoices.mjs:1513",
+   "bugun": "Serbest, doğru",
+   "gerekli": "Serbest kalsın",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Karttan tahsilatı olan taksitli faturayı düzeltme",
+   "yer": "Düzenle, invoice-locked",
+   "bugun": "Duruyor (kartta tahsilat var)",
+   "gerekli": "Değişmez",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Açık faturada indirim satırının tutarını ya da gününü düzeltme",
+   "yer": "plans.mjs:793 (accounts.mjs:1789)",
+   "bugun": "Denetimsiz; 20.000 kabul, −8.000",
+   "gerekli": "Sınır müşterinin borcu ve faturanın günü (öneri 5)",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Açık faturanın gününü indirimden sonraya alma",
+   "yer": "invoices.mjs:1433",
+   "bugun": "Kabul",
+   "gerekli": "Dursun (öneri 5)",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Kart dururken indirimin tutarını / gününü, kartın gününü değiştirme",
+   "yer": "plans.mjs:788-801, 1672",
+   "bugun": "Duruyor, doğru",
+   "gerekli": "Değişmez",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Yeni Borç kartını silme, başka cariye bağlama, toplamını indirimin altına indirme (Düzenle, Otomatik Dağıt)",
+   "yer": "plans.mjs:1688, 1728, 1769",
+   "bugun": "Duruyor (var olan sınama)",
+   "gerekli": "Değişmez",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Mevcut Borç kartını silme ya da kapatma",
+   "yer": "plans.mjs:1699, 1611",
+   "bugun": "Serbest; borç ve indirim caride kalır, 10.800",
+   "gerekli": "Serbest kalsın (silmeyi var olan sınama tutuyor)",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Mevcut Borç kartı kapatıldıktan sonra içindeki fatura iptali",
+   "yer": "plans.mjs:775",
+   "bugun": "Kabul; −1.200. Kart kapalıyken Borç Yaz silme duruyor",
+   "gerekli": "Dursun (öneri 1)",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Mevcut Borç kartı silindikten sonra fatura iptali ya da Borç Yaz silme",
+   "yer": "plans.mjs:768-775; accounts.mjs:1808, 1905",
+   "bugun": "Kabul; −1.200",
+   "gerekli": "Dursun (öneri 1)",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Açık Mevcut Borç kartının içindeki Borç Yaz ya da faturayı silme / azaltma",
+   "yer": "accounts.mjs:1854, 1916; invoices.mjs:1513, 4553",
+   "bugun": "Duruyor, doğru",
+   "gerekli": "Değişmez",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Taksit silme ya da tutarını küçültme, sonra karttan tahsilat (nakit, çek)",
+   "yer": "plans.mjs:1853, 1880, 1963; cheques.mjs:370",
+   "bugun": "Mevcut Borç kartında indirim kadar fazlası alınıyor (−200). Öbür kartlarda doğru",
+   "gerekli": "Taksit silme serbest, sınır indirimli (öneri 2)",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Karttan tahsilat, tahsilatı büyütme, silinen tahsilatı geri yükleme, çek",
+   "yer": "plans.mjs:1968 assertRoom; trash.mjs:533; cheques.mjs:370",
+   "bugun": "Duruyor; sınır 10.800",
+   "gerekli": "Değişmez",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Fazlasını Avans Yaz kutusuyla, kart seçmeden cariden ya da faturaya bağlı tahsilat",
+   "yer": "plans.mjs assertRoom overpay; accounts.mjs entries",
+   "bugun": "Serbest; kasıtlı avans",
+   "gerekli": "Serbest kalsın",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Silinen indirimi geri yükleme (kart duruyor)",
+   "yer": "accounts.mjs:3041; plans.mjs:804",
+   "bugun": "Gün ve kalan sorulmuyor; nakit, cari ve çekle alınan 11.500'de hep −700",
+   "gerekli": "Dursun (öneri 3)",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Silinen indirimi, kartı yenilenmiş ya da Açık yapılmış faturada geri yükleme",
+   "yer": "plans.mjs:804-812",
+   "bugun": "Duruyor; sayı doğru, ama ileti 'kartı geri yükleyin' diyor, o kart geri gelmez",
+   "gerekli": "Para hatası yok; iletiye 'ya da indirimi yeni karttan yazın' eklenebilir",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Mal iadesi (kısmi, tam)",
+   "yer": "plans.mjs:761 açıklaması",
+   "bugun": "Serbest; tam iadede −1.200",
+   "gerekli": "Değişmez (var olan karar)",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Mahsup Et",
+   "yer": "invoices.mjs:5848",
+   "bugun": "Taksit indirimi mahsup adayı değil; bakiyeyi değiştirmez (koddan)",
+   "gerekli": "Değişmez",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Karşılıksız ya da iade edilen çek",
+   "yer": "cheques.mjs",
+   "bugun": "Borcu artırır, indirimi açıkta bırakmaz (koddan)",
+   "gerekli": "Değişmez",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Stoktan Cariye Yaz satışını silme, küçültme, nakde çevirme",
+   "yer": "stock.mjs:613, 707",
+   "bugun": "Hiç denetim yok; −1.200 / −300 / −1.200",
+   "gerekli": "Aynı aile; yamada yok, eminOlunmayan'a yazıldı",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "İndirim satırını başka cariye taşıma ya da Borç'a çevirme",
+   "yer": "accounts.mjs:1789 (koşul !cariChange ve credit)",
+   "bugun": "Kabul; ilk müşteri 12.000 ya da 13.200 borçlu, taşınan carinin bakiyesi okunmadı (koddan: 1.200 alacak yazılır)",
+   "gerekli": "Kullanıcının açık düzeltmesi; eminOlunmayan",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Dönem kilidi: eski yılın faturası, indirimi",
+   "yer": "period.assertOpen, restoreDate",
+   "bugun": "Duruyor (iptal, silme, geri yükleme 409)",
+   "gerekli": "Değişmez",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Yıl devri: devredilmiş Mevcut Borç kartında taksit silme, sonra tahsilat",
+   "yer": "plans.mjs:1963",
+   "bugun": "−200; taksit Aralık'ta ya da Ocak'ta silinse de aynı",
+   "gerekli": "İndirim geçmişten okunsun (öneri 2)",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Yıl devri: arşivdeki faturayı iptal, arşivdeki indirimi silme / geri yükleme",
+   "yer": "404 / 409",
+   "bugun": "Duruyor",
+   "gerekli": "Değişmez",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Devri Yenile kopyası",
+   "yer": "invoices.mjs:4485 (force.copy)",
+   "bugun": "Denetim bilerek atlanıyor (koddan)",
+   "gerekli": "Değişmez",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Son Aktarımlar, Geri Al: tablodan aktarılmış karta indirim yazılmışsa",
+   "yer": "plan-transfer.mjs:610-626 (blockers indirime bakmıyor)",
+   "bugun": "Kart silinir, indirim caride kalabilir (koddan, denenmedi)",
+   "gerekli": "eminOlunmayan",
+   "siklik": "uç"
+  }
+ ],
+ "oneri": {
+  "kural": "İndirim, dayandığı borçla birlikte yaşar. Borç indirimin altına inecekse ya da kalkacaksa program durur ve önce 'Taksit indirimi' satırını sildirir. Karttan alınabilecek para, taksitler yazılı olsun olmasın, kartın kalanından indirimin tamamı düşülmüş hâlidir. Silinen indirim ancak kartın kalanına sığıyorsa geri gelir. Kullanıcının bilerek yazdığı fazla para (avans) engellenmez.",
+  "degisiklikler": [
+   {
+    "yer": "server/routes/plans.mjs:763-785 discountGuard (öneri 1)",
+    "kod": "function discountGuard(accountId, user, { day = \"\" } = {}) {\n  // SELECT'e eklenen: p.registered_on AS openedOn, p.deleted_at AS deletedAt, i.number\n  // JOIN: LEFT JOIN invoices i ON i.id = p.invoice_id AND p.invoice_id <> '' AND i.status = 'issued' AND i.account_id = p.account_id\n  // WHERE: p.account_id = ? AND (p.deleted_at IS NULL OR (p.invoice_id = '' AND p.covers_balance = 1) OR (i.id IS NOT NULL AND COALESCE(i.plan_id, '') = ''))\n  if (!cards.length) return null;\n  const before = ledgerBalanceMinor(store, accountId);\n  const lost = (card, debt, invoiceId) => {\n    if (card.deletedAt && card.invoiceId) {\n      const home = store.get(\"SELECT status, account_id AS accountId FROM invoices WHERE id = ?\", card.invoiceId);\n      return home?.status !== \"issued\" || home.accountId !== accountId || (card.invoiceId === invoiceId && debt < card.discount - 0.005);\n    }\n    if (card.covers && !card.invoiceId && (card.deletedAt || card.status === \"closed\")) return Boolean(day) && day <= card.openedOn && before >= 0 && ledgerBalanceMinor(store, accountId) < 0;\n    // ... bugünkü gövde aynen\n  };\n  // check(what, { debt, invoiceId = \"\" } = {}): cards.find(row => lost(row, debt, invoiceId))\n  // ileti: card.deletedAt && card.invoiceId ise `${card.number} faturasının taksitlerine ${tl(card.discount)}`, öbürlerinde bugünkü metin",
+    "aciklama": "Kartı kaldırılmış indirimi de görür. İleti örneği: 'Fatura iptal edilemez: FIS2026000000001 faturasının taksitlerine 1.200,00 TL indirim yazılmış; bu işlemden sonra indirim müşterinin alacağı olarak kalırdı. Önce cari kartındaki “Taksit indirimi” satırını silin, sonra yeniden deneyin.' Kapatılmış / silinmiş Mevcut Borç kartında hangi borcun kartta olduğu artık okunamaz; ölçü 'borç kart açılmadan önce yazılmış ve işlem bakiyeyi artıdan eksiye düşürdü'. Çağıranlar day verir: accounts.mjs:1808 ve 1905 { day: previous.date }; invoices.mjs:4485 { day: invoice.issueDate }."
+   },
+   {
+    "yer": "server/routes/plans.mjs:1963 roomOf ve yeni yardımcı (öneri 2); import satırı 5'e readHistory",
+    "kod": "// Kartta duran indirimlerin toplamı; devirle gelen kartta eski yılınki geçmişten.\nconst liveDiscount = planId => {\n  const { accountId } = store.get(\"SELECT account_id AS accountId FROM plans WHERE id = ?\", planId);\n  const ids = new Set(discountIdsOf(planId));\n  const now = store.get(\"SELECT COALESCE(SUM(amount), 0) AS sum FROM account_entries WHERE kind = 'credit' AND account_id = ? AND id IN (SELECT value FROM json_each(?))\", accountId, JSON.stringify([...ids])).sum;\n  const past = ids.size && devirCardRun(planId) ? readHistory(store, accountId, { tolerant: true })?.lines || [] : [];\n  return roundMoney(past.filter(line => line.kind === \"credit\" && ids.has(String(line.id))).reduce((sum, line) => sum + line.credit, now));\n};\n// roomOf:\nif (discounts) left = roundMoney(Math.max(0, left - Math.max(liveDiscount(planId), [...discounts.values()].reduce((sum, row) => sum + discountOf(row), 0))));",
+    "aciklama": "Taksit silmeyi yasaklamak yerine sınırı düzeltir: taksiti silip yeni vadeyle yazmak günlük iştir. Çek, tahsilat büyütme, geri yükleme ve formun önerisi (collectLeft) aynı işlevi okuduğu için hepsi birden düzelir. Ret cümlesi bugünkü cümledir ('… kalan 700,00 TL, girilen 900,00 TL …'). Math.max sınırı hiçbir hâlde bugünkünden gevşetmez."
+   },
+   {
+    "yer": "server/routes/plans.mjs, assertDiscountHome'un yanına; accounts.mjs restoreEntry'de satır INSERT edilmeden ÖNCE; accounts.mjs:1916-1918 silmede (öneri 3)",
+    "kod": "const discountLeft = (user, accountId, entryId) => { const planId = discountCard(accountId, entryId); return planId ? shownRemaining(planRow(planId), user) : null; };\nfunction assertDiscountBack(user, accountId, entryId, { amount, date, cardLeft }) {\n  const planId = discountCard(accountId, entryId);\n  if (!planId) return; // kartı yoksa assertDiscountHome karar verir\n  const plan = planRow(planId);\n  if (date < plan.registeredOn) throw new HttpError(409, `Taksit indirimi geri yüklenemez: indirim ${trDay(date)} günlü, kart ${trDay(plan.registeredOn)} gününde açılmış görünüyor. Önce kartın gününü geri alın ya da indirimi karttan yeniden yazın.`, { code: \"discount-day\", planId });\n  const left = shownRemaining(plan, user);\n  if (Math.min(amount, cardLeft ?? amount) > left + 0.005) throw new HttpError(409, `Taksit indirimi geri yüklenemez: indirim ${tl(amount)}, kartın kalanı ${tl(left)}; fazlası müşterinin alacağı olarak kalırdı. Kalan kadar indirimi karttaki İndirim ile yeniden yazın.`, { code: \"discount-over\", remaining: left, planId });\n}\n// accounts.mjs restoreEntry, INSERT'ten önce:\nif (payload.kind === \"credit\") plans()?.assertDiscountBack?.(user, account.id, item.ref, { amount, date: payload.date, cardLeft: payload.cardLeft });\n// accounts.mjs silme, discounts?.check(...)'ten sonra; değer trash.add yüküne: ...(cardLeft === null ? {} : { cardLeft })\nconst cardLeft = previous.kind === \"credit\" ? plans()?.discountLeft?.(user, account.id, previous.id) ?? null : null;",
+    "aciklama": "cardLeft, silindiği andaki kalandır. Amacı yanlış alarmı önlemek: önceden 500 avansı olan müşteride indirim yanlışlıkla silinip hemen geri yüklenirse durmaz (koşuldu: −500 olduğu gibi döner)."
+   },
+   {
+    "yer": "server/routes/invoices.mjs:1432 ve 1513 (öneri 4)",
+    "kod": "const discounts = plans()?.discountGuard?.(existing.accountId, user, { day: existing.issueDate });\n// 1513:\nif (decrease > 0.005 || splitOf(parseJson(existing.paymentJson, {})) - splitOf(payment) > 0.005) discounts?.check(\"Fatura düzenlenemez\", { debt: doc.account.id === existing.accountId ? splitOf(payment) : undefined, invoiceId: existing.id });",
+    "aciklama": "Borç olarak faturanın tamamı değil, peşin ve düşülen avans çıktıktan sonra kalan kısmı verilir. 10.800 peşin + 1.200 kalan serbesttir; 11.400 peşin + 600 durur. Peşin hâli tablodaki üç satırda yazılı değil; aynı aile olduğu için ana oturum isterse yalnız decrease koşulunu koruyarak dışarıda bırakabilir."
+   },
+   {
+    "yer": "server/routes/plans.mjs:796 assertDiscountEdit; server/routes/invoices.mjs:1433 (öneri 5)",
+    "kod": "if (!plan) {\n  const card = store.get(\"SELECT p.id, i.issue_date AS day FROM plans p LEFT JOIN invoices i ON i.id = p.invoice_id AND i.status = 'issued' WHERE p.id = ? AND p.account_id = ?\", spreadOf(previous.id)?.planId || \"\", accountId);\n  if (!card) return;\n  if (card.day && input.date !== previous.date && input.date < card.day) throw new HttpError(409, `Taksit indiriminin günü, faturanın ${trDay(card.day)} gününden önce olamaz.`, { code: \"discount-day\", field: \"date\", planId: card.id });\n  const room = roundMoney(previous.amount + Math.max(0, ledgerBalanceMinor(store, accountId)) / 100);\n  if (input.amount > previous.amount + 0.005 && input.amount > room + 0.005) throw new HttpError(409, `İndirim müşterinin borcundan (${tl(room)}) büyük olamaz.`, { code: \"discount-over\", field: \"amount\", remaining: room });\n  return;\n}\n// invoices.mjs:1433\nif (doc.date > existing.issueDate) plans()?.assertDiscountDay?.(existing.planId || plans().lastDiscountedCard?.(existing.id) || \"\", doc.date);",
+    "aciklama": "Kartı kaldırılmış indirimde S-258-91 satır 4 ve 5'in karşılığı. Kart yokken sınır müşterinin borcudur: 12.000'lik faturada 5.000 ödenmişse en çok 7.000 (koşuldu: 7.000 kabul, 7.001 ret). Denenmiş yamanın tamamı: /tmp/claude-0/s/464153500745/scratchpad/kabul258/tasarim/indirim/yama.mjs"
+   }
+  ],
+  "riskler": [
+   "Yanlış alarm olmaması gerekenler, yamayla koşuldu ve geçti: Açık faturayı 9.000'e ya da tam 1.200'e düzeltme; 13.200'e büyütme; aynı belgeyi yeniden kaydetme; fatura gününü değiştirmeden kaydetme; öbür faturayı iptal etme ya da düzeltme; 10.800 peşin + 1.200 kalan; indirimsiz faturayı peşin yapma; indirim silindikten sonra iptal; taksiti silip yeniden yazma; kapatılmış kartta ve ödenmiş kartta indirimi sil + geri yükle.",
+   "Kalan yanlış alarm (koddan): Mevcut Borç kartı kapatılmış ya da silinmiş, bakiye 0 ya da küçük; kart açılmadan önceki, kartla ilgisiz ve ödenmiş bir fatura iptal edilirse program indirim nedeniyle durur, oysa çıkan alacak o faturanın parasıdır. İki iş üst üste gelmeli; kabul edilmezse o satır (covers && closed/deleted) çıkarılır, iki −1.200 yolu açık kalır.",
+   "Silinmiş indirim varken sonradan küçük bir avans alınırsa (500 avans + 100) geri yükleme durur; iletideki kalan 600 doğrudur, kullanıcı 600 indirim yazabilir.",
+   "discountGuard artık her fatura Düzenle'de kuruluyor (önce yalnız azalmada). İndirimi olmayan caride tek sorgu; büyük veride süre ölçülmedi.",
+   "Öbür 5.000 borcu olan müşteride de Açık faturanın iptali durur; kart dururkenki var olan davranışla aynıdır (taksit-indirim-258 sınaması)."
+  ]
+ },
+ "hucreler": [
+  {
+   "ad": "Tablo 1: Açık, iptal",
+   "adimlar": "12.000 fatura 6 taksit, 1.200 indirim, Düzenle Açık, İptal Et",
+   "beklenen": "409 'Önce … “Taksit indirimi” satırını silin'; bakiye 10.800. İndirim silinince iptal olur, bakiye 0",
+   "bugun": "Kabul, −1.200 (devirsiz ve devirli)",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Açık, sil / başka cari / 900 Açık / 900 taksitli",
+   "adimlar": "Aynı kurulum, Açık'tan sonra dört ayrı işlem",
+   "beklenen": "Dördü de 409, 10.800",
+   "bugun": "−1.200 / −1.200 / −300 / −300",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Açık, yeniden taksitli, yeniden Açık, iptal",
+   "adimlar": "Kart iki kez kaldırılır",
+   "beklenen": "409, 10.800",
+   "bugun": "−1.200",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Tablo 2: sil, 11.500, geri yükle",
+   "adimlar": "12.000 kart (Mevcut Borç, Yeni Borç, fatura), indirim sil, 11.500 (karttan, cariden, çekle), Silinenler'den geri",
+   "beklenen": "409, kalan 500 yazar; bakiye 500",
+   "bugun": "Beş hâlde de −700",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Geri yüklenen indirimin günü karttan önce",
+   "adimlar": "İndirim 10.11, sil, kart günü 20.11, geri yükle",
+   "beklenen": "409 'kart 20.11.2026 gününde açılmış görünüyor'",
+   "bugun": "Kabul; kartta İndirim yok, 11.000 alınınca −200",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Tablo 3: tek taksit silinir, 900",
+   "adimlar": "1.200 Mevcut Borç kartı, 500 indirim, taksit sil, 900",
+   "beklenen": "409, kalan 700; 700 kabul, bakiye 0",
+   "bugun": "Kabul, −200",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Taksit 1.200'den 300'e iner, 900",
+   "adimlar": "Aynı kart, taksit tutarı düzeltilir",
+   "beklenen": "409, kalan 700",
+   "bugun": "Kabul, −200",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "3.000 ödenmiş kartta 6 taksit silinir",
+   "adimlar": "12.000, indirim 1.200, 3.000, taksitler silinir, 8.000 sonra 7.800",
+   "beklenen": "8.000 ret, 7.800 kabul, bakiye 0",
+   "bugun": "8.000 kabul, −200",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Devirli dosyada tablo 3",
+   "adimlar": "İndirim Aralık'ta; taksit 11.12'de ya da 10.01'de silinir; 15.01'de 900",
+   "beklenen": "409, kalan 700; devirli = devirsiz",
+   "bugun": "İki dosyada da −200",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Taksitli fatura peşine çevrilir",
+   "adimlar": "Düzenle: tamamı 12.000 nakit; ayrıca 11.400 nakit + 600 taksit",
+   "beklenen": "409, 10.800",
+   "bugun": "−1.200 / −600",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Peşin, indirim kadar kalan",
+   "adimlar": "Düzenle: 10.800 nakit + 1.200 Açık ya da taksit",
+   "beklenen": "Kabul, bakiye 0",
+   "bugun": "Kabul, 0",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Kart kapatılır ya da silinir, fatura iptal",
+   "adimlar": "12.000 vadeli fatura + Mevcut Borç kartı, indirim, Kartı Kapat / sil, fatura iptal",
+   "beklenen": "409, 10.800",
+   "bugun": "−1.200",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Açık'ta indirim düzeltme",
+   "adimlar": "Açık, 5.000 cariden, indirim 7.000 sonra 7.001; ayrıca 20.000; ayrıca gün 01.11",
+   "beklenen": "7.000 kabul (bakiye 0), 7.001 ret, 20.000 ret, 01.11 ret",
+   "bugun": "Hepsi kabul; 20.000'de −8.000",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Açık'ta fatura günü indirimden sonra",
+   "adimlar": "İndirim günü 20.11, Açık, fatura günü 21.11",
+   "beklenen": "409 discount-day",
+   "bugun": "Kabul",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Avanslı müşteride sil + geri",
+   "adimlar": "Cariden 11.300 (500 avans), indirim sil, hemen geri; aynısı karttan avans kutusuyla",
+   "beklenen": "Kabul, −500 (hiç silinmemiş gibi)",
+   "bugun": "Kabul, −500",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Kasıtlı fazla",
+   "adimlar": "Açık faturada cariden 12.000; kartta Fazlasını Avans Yaz ile 900",
+   "beklenen": "Kabul; avans",
+   "bugun": "Kabul",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Stok satışı silinir",
+   "adimlar": "Stoktan Cariye Yaz 12.000, Mevcut Borç kartı, 1.200 indirim, hareket silinir",
+   "beklenen": "Karar bekler",
+   "bugun": "−1.200; öneriyle de −1.200",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Tablodan aktarılan kartta indirim, Son Aktarımlar Geri Al",
+   "adimlar": "Eski sürümde aktarılmış kart, indirim, Geri Al",
+   "beklenen": "Durması gerekir",
+   "bugun": "blockers indirime bakmıyor",
+   "nasilGoruldu": "denenmedi"
+  }
+ ],
+ "celisenSinamalar": [
+  {
+   "dosya": "test/taksit-indirim-258.test.mjs (185)",
+   "karar": "Çelişki yok. 249. satırdaki 'olur: Mevcut Borç kartı silinir … ilgisiz fatura iptali' ve 300. satırdaki Silinenler sınaması aynen geçiyor",
+   "nasil": "Son yamayla koşuldu: 185 geçti, 0 hata, çıkış 0"
+  },
+  {
+   "dosya": "test/taksit-indirim-uc-258.test.mjs (109)",
+   "karar": "Çelişki yok",
+   "nasil": "Son yamayla koşuldu: 109 geçti, çıkış 0"
+  },
+  {
+   "dosya": "test/taksit-indirim-devir-258.test.mjs (8)",
+   "karar": "Çelişki yok",
+   "nasil": "Son yamayla koşuldu: 8 geçti, çıkış 0"
+  },
+  {
+   "dosya": "test/iade-silinince-258.test.mjs (65), test/iptal-kapali-257.test.mjs (9), test/fatura-duzenle-sira-255.test.mjs (16)",
+   "karar": "Çelişki yok",
+   "nasil": "Son yamayla koşuldu: hepsi geçti, çıkış 0"
+  },
+  {
+   "dosya": "test/kart-ayni-gun-indirim-258.test.mjs (24), test/taksitli-fatura-alacak-yaz-258.test.mjs (60), test/taksit-yetkisi-258.test.mjs (20)",
+   "karar": "Çelişki yok",
+   "nasil": "Devir eki (readHistory) konmadan önceki yamayla koşuldu: hepsi geçti; son yamayla yeniden koşulmadı"
+  },
+  {
+   "dosya": "docs/devir/2.5.8-DEVAM/ana-kabul/dar4/kart.md:136 (sınama değil, bilinen sınır metni)",
+   "karar": "'İndirimi duran kart silinemez' yazıyor; kod ve taksit-indirim-258:249 Mevcut Borç kartının silinmesine izin veriyor. Metin 'kendi borcu olan kart' diye düzeltilmeli",
+   "nasil": "Okundu ve koşuldu (kart silinir, bakiye 10.800)"
+  }
+ ],
+ "eminOlunmayan": [
+  "Stoktan 'Cariye Yaz' satışının silinmesi, küçültülmesi ya da nakde çevrilmesi indirimli müşteriyi alacaklı bırakıyor (−1.200 / −300 / −1.200, koşuldu). stock.mjs'de hiç koruma yok ve Mevcut Borç kartı da küçülmüyor; yalnız discountGuard çağırmak yetmez, çünkü koşul kartın küçülmesine bakıyor. Bu turda mı, bilinen sınır mı: karar gerekir.",
+  "Peşine çevirme (öneri 4) ve kapatılmış / silinmiş kart (öneri 1'in covers satırı) kullanıcının tablosundaki üç satırda yok. Aynı ilkeye giriyor ama kullanıcıya gösterilmeli.",
+  "Mevcut Borç kartının içindeki vadeli fatura Düzenle ile tamamı peşin yapılırsa −1.200 (koşuldu, öneriyle de aynı). Sıradan cari tahsilatı gibi kasıtlı fazla para saydım; öneri 4 ile tutarsız görülebilir.",
+  "İndirim satırı başka cariye taşınabiliyor ya da Borç'a çevrilebiliyor. Kullanıcının açık düzeltmesi olduğu için durdurma önermedim.",
+  "Son Aktarımlar'da Geri Al, indirim yazılmış eski aktarım kartını silerse indirim açıkta kalabilir; yalnız koddan okundu, denenmedi.",
+  "Silinen indirim, kartı yenilenmiş faturada geri gelmiyor ve ileti geri getirilemeyecek kartı gösteriyor. Sayı doğru; yalnız cümle yanıltıcı.",
+  "Denenmeyenler: tam npm test, mutabakat ve güvenilirlik koşuları, tohumlu rastgele dizi, e2e ve ekran, hız ölçümü, Devri Yenile, dövizli fatura, SMM, POS ve kartları görmeyen kullanıcının yeni iletileri (assertDiscountBack ve kart yokken düzeltme cümlesi tutar yazıyor; taksit yetkisi olmayana tutarsız cümle gerekip gerekmediği denetlenmeli)."
+ ]
+}

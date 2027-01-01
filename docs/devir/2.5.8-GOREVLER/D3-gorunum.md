@@ -6,6 +6,7 @@ Liste: `docs/devir/2.5.8-EKSIK-TARAMASI.md` bölüm 3 (aynı konu iki kaynaktan 
 ## Pay
 - **Pay 1 (raporlar, muhasebe, çıktılar)**: T1-34, T1-56, T1-62, T2-29 / T3-17, T2-38 / T3-15, T2-39 / T3-16, T2-40 / T3-19, T2-42 / T3-23, T2-43 / T3-25, T2-44 / T3-26, T2-45 / T3-27, T2-48 / T3-30, T2-49 / T3-35, T2-57, T2-61, T2-62'nin fiş tablosu, T2-77, T4-27.
 - **Pay 2 (öbür ekranlar ve mobil)**: kalanı.
+  - 01.01.2027 11.20 TSİ: Pay 1 teslim edildi. Pay 2'nin 15 satırı öbür oturumda (`OBUR-OTURUM.md` BEŞİNCİ İŞ): T1-29, T1-32 (kart), T1-33, T1-36 (Görev Ata), T1-59, T2-50 / T3-36 (iki söz), T2-56 / T3-48 (köşe uyarısı), T2-78, T3-50 / T4-31 (zil, Hızlı Arama), T4-22, T4-24, T4-25, T4-28, T4-29, T4-35. Burada YAPILMAZ; satırların parantez dışında kalan parçaları Pay 2'dedir.
 - Bu satırlar YAPILMAZ, başka pakettedir ya da düştü: T1-23, T1-24, T1-25, T2-76, T4-26.
 - S-258-80'in iki satırı (KDV Mahsup Fişi penceresinde ay kutusu alttaki cümleye değiyor; 390 genişlikte fatura düzenlemede belge no sağdan kesiliyor) Pay 2'ye girer (yanıtı A). S-258-85'in satırları ana oturumdadır, yapılmaz.
 

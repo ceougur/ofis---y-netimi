@@ -59,3 +59,33 @@ Yukarıdaki "Şartlar" aynen geçerlidir (kendi kopyanız, gönderme yok, yama +
 4. **Rakam:** hiçbir raporda tutar değişmez; `hazir-rapor`da eski rakam bir an bile görünmez (arada bir kayıt yazıldıysa baştan hesap).
 5. **Aynı anda yazılan komşu:** DEĞERSİZ paketi (`doubtful-gl.mjs`, `bank/doubtful.mjs`, şüpheli / değersiz satırlarını gösteren rapor yerleri). O satırlara dokunmanız gerekirse en küçük satırla ve notta yazarak.
 6. Üretilemeyen ya da işi büyüten satır BIRAKILIR, nedeni notun tablosuna yazılır. 100 binlik ölçüm ana oturumundur.
+
+# BEŞİNCİ İŞ: EKRAN KÜÇÜKLERİ 1 — arama, görev, bildirim, sayfa (01.01.2027 11.20 TSİ)
+
+KULLANICI (01.01.2027 ~11.14 TSİ, AYNEN): "başka bağımsız küçük iş varsa o oturuma yine verebilirsin kodu teslim aldıktan sonra"
+BAŞ MİMAR KARARI: verilen iş TEK küçük yama, `gorunum-ekran-1`: `D3-gorunum.md` Pay 2'nin aşağıdaki 15 satırı. Neden: para hesabına ve deftere dokunmuyor, göç yok, tarayıcısız sınanabiliyor, ana oturumun yazdığı dosyalardan ayrı. Pay 2'nin kalanı ana oturumda.
+
+| Satır | Yapılacak (kaynağı `2.5.8-EKSIK-TARAMASI.md` bölüm 3) |
+|---|---|
+| T1-29 | Cari düzenlenirken grup boşaltılıp aynı grup yeniden seçilince alt grup boş kalıyor |
+| T1-32 | YALNIZ kayıt kartında tutarın binlik ayracı (2500000) |
+| T1-33 | İçe aktarma özetinde "0 kart doğrulandı" |
+| T1-36 | YALNIZ Görev Ata'da kayda bağlama kutusunun işaretli gelmesi |
+| T1-59 | "Görev Ata" adının Hızlı Arama'da ve Görevler'de iki ayrı iş için kullanılması |
+| T2-50 / T3-36 | YALNIZ salt okunur yedek klasörünün cümlesi ve görevde ad yerine dosya no |
+| T2-56 / T3-48 | YALNIZ tamamlanan acil görevin köşe uyarısının ekranda kalması |
+| T2-78 | Kayda Git'e çift tıklayınca Kasa penceresinin açılıp kapanması |
+| T3-50 / T4-31 | YALNIZ zilin ilk saniyelerde bir eksik sayması ve Hızlı Arama'nın kişi bulmaması |
+| T4-22 | "Kaydım Nerede" aramasının not, telefon, haciz, serbest sayfa satırı ve personel kartına bakmaması |
+| T4-24 | Eski sürümlerdeki toplu silmenin Değişiklik Geçmişi'nde tek satırda toplanmaması |
+| T4-25 | Raporlar › İşlem Geçmişi'nde toplu silmenin "aynı seferde toplam N belge" sözü |
+| T4-28 | Sekmesiz eklenmiş kaydın gizli sekmedeyken sayfa düğmesindeki sayıya girmesi |
+| T4-29 | "Montajda" ile "Ölçü Alındı" durumlarının aynı renkte görünebilmesi |
+| T4-35 | Faturalar'da aramaya kısa sayı yazınca ilgisiz faturaların çıkması |
+
+Yukarıdaki "Şartlar" ve `D3-gorunum.md`'nin "Her satır için" bölümü aynen geçerlidir (önce üretin; kural, soru, yeni ekran ya da bir günü aşan iş isteyen satır BIRAKILIR, nedeni nota yazılır). Farklı olanlar:
+1. **Taban:** `bab14622e`, dal `claude/ajan-258-rapor4` (ortak ağaç + bu sabahki iki rapor tesliminiz). `git fetch origin claude/ajan-258-rapor4` yalnız okumadır. "Eski kod" kırmızısı bu tabanda görülür.
+2. **Başlama:** hemen.
+3. **Dokunulmayan dosyalar** (ana oturum ya da başka ajan yazıyor): `server/routes/{plans,accounts,stock,trash,doubtful,cheques}.mjs`, `server/lib/{obligation-*,return-recut,cover-scope,invoice-*}.mjs`, WhatsApp dosyaları, Silinenler ekranı. `server/routes/invoices.mjs`'de yalnız listenin arama süzgeci (T4-35). T1-29 gibi yalnız ekranda olan satır istemci dosyasında düzelir.
+4. **Yetki:** aramaya eklenen her yer o kişinin görme yetkisine uyar; göremediği kaydın adı, telefonu ve sayısı aramada da çıkmaz (T4-22, Hızlı Arama). Arama büyük dosyada yavaşlamaz: satır başına ayrı sorgu yok (ders 47); 20 bin kayıtta önce / sonra süreyi nota yazın.
+5. **Hafif düzen:** bir alt ajan yazar, bir alt ajan tek turda yalnız hata arar. Tam `npm test` KOŞULMAZ (ana oturumda koşulacak); yeni testler, `yazim-duzeni` ve değişen dosyayı okuyan komşular yeter.

@@ -1,0 +1,323 @@
+{
+ "ozet": "KÖK NEDEN: Bulgu 2: kartın \"avansla ödenen\" kısmı (deducted), bölünmemiş kısmın kapanan tutarı ile faturada yazılı eski kaporanın küçüğüdür; o kısmı hangi paranın kapattığına bakılmaz. Kapora silinince sonradan gelen para, hatta indirim, kapora sayılıyor. Bulgu 3: Düzenle farkı faturada yazılı eski kaporadan hesaplıyor; yazılı kapora yalnız Otomatik Dağıt'ta tazeleniyor, elle taksit ekle / düzelt / sil yollarında tazelenmiyor.\n\nEN KÜÇÜK DEĞİŞİKLİK (3 dosya, 5 küçük ekleme; yeni işlev yok):\n1) Kuyruk: deducted yalnız günü kartın gününe kadar (o gün dahil) alınmış tahsilatın kapattığı pay; üst sınır yazılı kapora.\n2) \"Tamamlandı\" ölçütü yazılı kaporaya bakar; yoksa kaporası silinip sonra tamamı ödenen kart bitmeyebilir (koddan).\n3) Düzenle: fatura gününe kadarki avans yazılıdan azsa fark, taksitlerin gerçek toplamını aşmaz.\n\nKANIT: Ağaca dokunmadan, bellekte yamayla denendi (6cf67d5a8). Örnek 1: 5 × 6.000, 11 Aralık Gecikmiş 0. Örnek 2: son taksit 11.000, toplam 36.000. Devirli = devirsiz. Kapora durduğunda sayılar aynı. Sınamalar: kapora-taksit 34/35 (kırmızı olan bir beklenti değişmeli), kapora-devir 2/2, kalan-avans 15/15, tyk-tur2b1 12/12. Tam test, mutabakat ve ekran denenmedi.",
+ "nedenler": [
+  {
+   "belirti": "Kapora silinince, azaltılınca, başka cariye geçince, günü faturadan sonraya alınınca ya da kapora çeki karşılıksız çıkınca Otomatik Dağıt hâlâ 25.000'i bölüyor; 11 Aralık'ta Gecikmiş 4.000 (doğrusu 0).",
+   "yer": "server/lib/obligation-queue.mjs:2684 ve 2731; kullanan server/routes/plans.mjs:355 (kart görünümü) ve 1762 (Otomatik Dağıt)",
+   "neden": "deducted = min(inst.amount − inst.left, faturada yazılı advance). Bölünmemiş kısmın vadesi fatura günü olduğundan sonradan gelen ilk para onu kapatıyor ve kapora sayılıyor. Paranın türüne de bakılmıyor: kaporası silinmiş kartta 27.000 indirimin 2.000'i 'avans' göründü (koşuldu). İlk kayıttaki ölçü (server/lib/invoice-advance.mjs:42) ise yalnız fatura gününe kadar alınmış tahsilatı sayar; iki ölçü ayrışmış."
+  },
+  {
+   "belirti": "Kapora silindi, elle 5.000'lik taksit eklendi, fatura 36.000 oldu: son taksit 16.000, taksitlerin toplamı 41.000.",
+   "yer": "server/routes/invoices.mjs:3848-3855 (touchedCardDelta), 3835 (ownPlanToKeep advance), 4233 (looser)",
+   "neden": "Fark = yeni bölünecek tutar − (kart toplamı − yazılı eski kapora) = 36.000 − 25.000 = 11.000; oysa taksitler elle 30.000'e tamamlanmıştı, doğru fark 6.000. 24.000'e küçültünce de aynı hata: taksitler 29.000 (koşuldu)."
+  },
+  {
+   "belirti": "Faturada yazılı kapora eskiyor.",
+   "yer": "server/routes/plans.mjs:1767 (tek tazeleme yeri); taksit ekle 1833, düzelt 1856, sil 1879 tazelemiyor",
+   "neden": "Yazılı değer fatura kesilirken, Düzenle'de ve Otomatik Dağıt'ta yazılıyor. Elle yollarda tazelemek gerekmez: düzeltme okuyan yerlerde yapılırsa değer yalnız 'en çok bu kadar' anlamında kalır."
+  }
+ ],
+ "yollar": [
+  {
+   "yol": "İlk kayıt (fatura, taslaktan, siparişten)",
+   "yer": "server/routes/invoices.mjs:2451 → server/lib/invoice-advance.mjs:42; kart 4243-4246; taslaktan kesme 5184",
+   "bugun": "Doğru: fatura gününe kadar alınmış tahsilat ölçülür.",
+   "gerekli": "Değişmez.",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Otomatik Dağıt",
+   "yer": "server/routes/plans.mjs:1762-1767",
+   "bugun": "Kapora silinmiş, azalmış, taşınmış ya da günü değişmiş ve araya para girmişse eski kaporayı düşüyor. Araya para girmemişse doğru.",
+   "gerekli": "Satır değişmez; deducted düzelince doğru böler ve faturada yazılı kaporayı tazeler.",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Düzenle: tutar değişti, taksitlere elle dokunulmamış",
+   "yer": "server/routes/invoices.mjs:2451, 4239-4246",
+   "bugun": "Doğru: kapora yeniden ölçülür, kart yeniden kurulur (kapora silinmiş, 36.000 → 5 × 7.200, koşuldu).",
+   "gerekli": "Değişmez.",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Düzenle: tutar değişti, taksitlere elle dokunulmuş",
+   "yer": "server/routes/invoices.mjs:3848-3855, 4225-4239",
+   "bugun": "Kapora eksilmiş ve elle taksit eklenmiş / büyütülmüşse taksitlerin toplamı kartı aşıyor.",
+   "gerekli": "Kapora eksildiyse fark, yeni bölünecek tutar − taksitlerin gerçek toplamını aşmasın; kart toplamı yeni fatura kalanına gelsin.",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Düzenle: dokunmadan kaydet ya da yalnız tarih",
+   "yer": "server/routes/invoices.mjs:2483 (same), 4227, 4237",
+   "bugun": "Kart ve yazılı kapora aynen kalır (bilinçli: N18 ve 'dokunmadan kaydet').",
+   "gerekli": "Değişmez. Tarih kaporadan önceye alınırsa kart artık 'avans' demez; Otomatik Dağıt 5 × 6.000 böler (koşuldu).",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Taksit ekle / düzelt / sil (kart penceresi)",
+   "yer": "server/routes/plans.mjs:1833, 1856, 1879",
+   "bugun": "Yalnız taksit satırını yazar, deducted okumaz; faturada yazılı kaporayı tazelemez.",
+   "gerekli": "Değişmez; eskimiş değeri Düzenle'deki sınır karşılar.",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "İade, iade iptali / Düzenle'si, kilit",
+   "yer": "server/routes/invoices.mjs:2976 (ownCard), 3167 (ownUnsplitOf), 3464 (retarget); server/routes/plans.mjs:1115 (cutTargets), 2727 (growForInvoice)",
+   "bugun": "deducted okumaz; bölünmemiş kısmı kart toplamı − taksitlerden bulur. Kaporası silinmiş kartta 6.000 ve 27.000 iade ile iptalleri kartı geri getirdi (koşuldu).",
+   "gerekli": "Değişmez.",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Taksitten indirim",
+   "yer": "server/routes/plans.mjs:1775-1818",
+   "bugun": "Taksit tutarını değiştirmez; indirimin bölünmemiş kısma düşen payı kartta 'avansla ödendi' görünür.",
+   "gerekli": "deducted yalnız tahsilatı sayınca düzelir.",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Tekrarlayan fatura",
+   "yer": "server/routes/invoices.mjs:4866-4887",
+   "bugun": "Taslak 'açık hesap' yazılır; kapora ve taksit kopyalanmaz.",
+   "gerekli": "Değişmez.",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Yıl sonu devri",
+   "yer": "server/lib/devir/history.mjs:32 (EXTRAS), 332 (bölünmemiş kısımlı kartta geçmiş hep okunur)",
+   "bugun": "Devirli dosya devirsizle aynı yanlış sayıyı veriyor.",
+   "gerekli": "Biçim değişmez; geçmişteki satırlar kendi günüyle okunur. Düzeltmeyle devirli = devirsiz (dört hücre koşuldu).",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Devri Yenile",
+   "yer": "server/lib/devir/renew.mjs:504, 590, 798",
+   "bugun": "deducted / advance okumaz; taksit satırlarını ve heldCutItems'ı taşır (koddan).",
+   "gerekli": "Kodda değişiklik gerekmez; hücre denenmedi.",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Kart penceresi ve Otomatik Dağıt yazıları",
+   "yer": "client/assets/hof-plans.js:499-502, 816; kart durumu server/routes/plans.mjs:355-358",
+   "bugun": "Kaporası silinmiş, sonradan para alınmış kartta 'Kartın 5.000 kısmı avansla ödendi' yazar.",
+   "gerekli": "İstemci değişmez: totals.advance 0 olunca var olan uyarı çıkar ('Taksitlerin toplamı 25.000, kartın toplam tutarından az: fark 5.000', koddan). Yalnız 'Tamamlandı' ölçütü yazılı kaporaya bağlanmalı.",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Fatura formu (Önce Avansı Düş)",
+   "yer": "client/assets/hof-invoices.js:1994-2020; server/routes/invoices.mjs:4985-5010 (advanceView)",
+   "bugun": "Düzenle hiç değiştirilmeden açılınca kartın bugünkü hâlini söyler (yazılı 5.000).",
+   "gerekli": "Değişmez; kaydedilenle aynı sayıyı söylüyor.",
+   "siklik": "uç"
+  },
+  {
+   "yol": "Telefon özeti, Genel Bakış, taksit raporu",
+   "yer": "server/lib/plan-report.mjs:97; server/lib/mobile*, server/routes/overview.mjs",
+   "bugun": "deducted / advance okuyan satır bulunmadı (arama). Kalan ve gecikmiş kuyruktan gelir; bu iki sayıyı düzeltme tek başına değiştirmez.",
+   "gerekli": "Değişmez. Telefon ekranı açılmadı.",
+   "siklik": "günlük"
+  }
+ ],
+ "oneri": {
+  "kural": "Kapora sayılan para, kartın gününe (faturanın tarihi) kadar, o gün dahil, alınmış ve bölünmemiş kısmı gerçekten kapatan tahsilattır; en çok faturada yazılı kapora kadar. Düzenle'de fatura gününe kadarki avans yazılıdan azsa taksitlere eklenecek fark, yeni bölünecek tutar − taksitlerin bugünkü toplamından büyük olamaz. Kapora duruyorsa hiçbir sayı değişmez.",
+  "degisiklikler": [
+   {
+    "yer": "server/lib/obligation-queue.mjs:2731-2732",
+    "kod": "const reserved = inst.itemId ? 0 : Math.round((Number(deductedBy.get(card.planId)) || 0) * 100);\nconst deducted = reserved ? Math.min(reserved, inst.closures.filter(c => !c.reverse && closureTypeOf(c.payer) === \"tahsilat\" && String(c.payer.line?.date || \"\") <= card.date).reduce((sum, c) => sum + c.amount, 0)) : 0;\nmap.set(inst.itemId || \"rest\", { ...(reserved > 0 ? { reserved: tl(reserved) } : {}), ...(deducted > 0 ? { deducted: tl(deducted) } : {}), /* kalanı aynen */ });",
+    "aciklama": "Bulgu 2. Kapora sayılan para günüyle ve türüyle seçilir. reserved: faturada yazılı kapora, yalnız 'Tamamlandı' ölçütü için. Kapama sırası, kalan ve gecikmiş hesabına dokunmaz. Hangi günlük işi bozabilir: bulunmadı; kutusuz faturada iki alan da yoktur."
+   },
+   {
+    "yer": "server/routes/plans.mjs:357",
+    "kod": "(advance > 0.005 && unplanned <= advance + 0.005)  →  (unsplit?.reserved > 0.005 && unplanned <= unsplit.reserved + 0.005)",
+    "aciklama": "Birinci değişikliğin zorunlu eşi: kapora silinip kart sonradan cariden tamamen ödenince advance 0 olur, bu satır değişmezse kart Kalan 0 iken 'Aktif' kalır (koddan; değişiklikle cariden ve karttan 30.000 → 'done' koşuldu). Bugünkü koşulla eşdeğerdir: bölünmemiş kısım kapalıyken eski advance = min(bölünmemiş kısım, yazılı kapora)."
+   },
+   {
+    "yer": "server/routes/invoices.mjs:3854 (touchedCardDelta)",
+    "kod": "if (!(splitOf(payment) > 0.005)) return null;\nconst delta = roundMoney(splitOf(payment) - (keep.total - keep.advance));\n// Kapora sonradan eksildiyse faturada yazılı tutar eskidir: fark, taksitlerin gerçek toplamından ölçülür.\nif (!((Number(payment.advance) || 0) < keep.advance - 0.005)) return delta;\nreturn Math.min(delta, roundMoney(splitOf(payment) - items.reduce((sum, item) => sum + (Number(item.amount) || 0), 0)));",
+    "aciklama": "Bulgu 3. items işlevin içinde zaten okunuyor. Kapora durduğunda (ya da tutar ve plan değişmediğinde) eski formül aynen; S-255-10 = B sürer: vadeler durur, fark son taksite. Yalnız vadesi elle değişmiş kartta sonuç bugünkü gibi (son taksit 16.000, toplam 36.000; koşuldu)."
+   },
+   {
+    "yer": "server/routes/invoices.mjs:4233",
+    "kod": "const looser = roundMoney((Number(payment.rest) || 0) - keepPlan.total - delta);",
+    "aciklama": "Üçüncü değişikliğin zorunlu eşi: kartın toplamı her durumda yeni fatura kalanına gelir. Eski formülle (yeni kapora − eski kapora) sınırlanmış farkta kart 36.000 yerine 31.000 olurdu (koddan). Sınır işlemediğinde iki formül aynı sayıyı verir."
+   }
+  ],
+  "riskler": [
+   "Kaporası silinip sonra para alınmış ama dağıtılmamış kartta 'avansla ödendi' cümlesinin yerine 'Taksitlerin toplamı az: fark 5.000' uyarısı çıkar. İstenen davranış, ama ekranda görünür değişikliktir; ekran görüntüsüyle bakılmadı.",
+   "deducted, ters kaydı olmayan (reverse işaretsiz) kapanışlardan okunuyor. Kapora durduğunda eski değerle aynı çıktığı var olan kapora sınamalarında görüldü; rastgele dizi ve mutabakat koşulmadı (ders 60 ve 64).",
+   "card.date, kartın defter satırının günüdür. Kartın Kayıt Tarihi elle ileri alınmış tek örnekte sonuç doğru çıktı (20 Ekim'deki 6.000 kapora sayılmadı); nedeni koddan izlenmedi.",
+   "Hız etkisi beklenmez: yalnız kutulu kartın bölünmemiş satırında kısa bir toplam; ölçülmedi."
+  ]
+ },
+ "hucreler": [
+  {
+   "ad": "Silindi × sonradan ödeme × Otomatik Dağıt (karar örneği 1)",
+   "adimlar": "1 Ekim kapora 5.000; 5 Ekim 30.000 fatura, kutu işaretli, 5 taksit; kapora silinir; 10 Kasım cariden 6.000; 20 Kasım Otomatik Dağıt 5, ilki 10 Aralık; 11 Aralık'ta okunur",
+   "beklenen": "5 × 6.000, ilki kapalı; avans 0; borç 24.000; Gecikmiş 0",
+   "bugun": "5 × 5.000, ilkinden 4.000 kalır; avans 5.000; Gecikmiş 4.000",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Azaltıldı × sonradan ödeme × Otomatik Dağıt",
+   "adimlar": "Kapora 5.000 → 2.000; 10 Kasım 6.000; Otomatik Dağıt 5, ilki 10 Aralık",
+   "beklenen": "5 × 5.600, ilki kapalı, ikincide 5.200; avans 2.000; borç 22.000; 11 Aralık Gecikmiş 0",
+   "bugun": "5 × 5.000, ilkinden 2.000 kalır; Gecikmiş 2.000",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Günü faturadan sonraya alındı × Otomatik Dağıt",
+   "adimlar": "Kaporanın günü 1 Ekim → 12 Ekim; Otomatik Dağıt 5, ilki 10 Aralık. İkinci yol: kapora silinir, aynı 5.000 karttan 12 Ekim'le yazılır",
+   "beklenen": "5 × 6.000, ilkinden 1.000 kalır; borç 25.000; 11 Aralık Gecikmiş 1.000 (iki yolda da)",
+   "bugun": "5 × 5.000, hepsi açık; Gecikmiş 5.000",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Başka cariye taşındı × sonradan ödeme × Otomatik Dağıt",
+   "adimlar": "Kapora satırı Düzenle ile öbür cariye geçirilir; 10 Kasım 6.000; Otomatik Dağıt 5",
+   "beklenen": "5 × 6.000, ilki kapalı; borç 24.000; öbür cari −5.000",
+   "bugun": "5 × 5.000, ilkinden 4.000 kalır",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Kapora çeki karşılıksız × sonradan ödeme × Otomatik Dağıt",
+   "adimlar": "1 Ekim 5.000 çek; kutulu fatura; 5 Kasım karşılıksız; 10 Kasım 6.000; Otomatik Dağıt 5",
+   "beklenen": "5 × 6.000, ilki kapalı; avans 0; borç 24.000",
+   "bugun": "5 × 5.000, ilkinden 4.000 kalır; avans 5.000",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Kapora tam durur × sonradan ödeme × Otomatik Dağıt (değişmemeli)",
+   "adimlar": "Kapora 5.000 durur; 10 Kasım 6.000; Otomatik Dağıt 5",
+   "beklenen": "5 × 5.000, ilki kapalı, ikincide 4.000; avans 5.000; borç 19.000",
+   "bugun": "Aynı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Silindi × ödeme yok × elle taksit × Düzenle 36.000 (karar örneği 2)",
+   "adimlar": "Kapora silinir; elle 6. taksit 5.000 (10 Nisan); fatura 36.000",
+   "beklenen": "5 × 5.000 ve 11.000; toplam 36.000; kart 36.000; borç 36.000",
+   "bugun": "Son taksit 16.000, toplam 41.000",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Silindi × son taksit elle 10.000 × Düzenle 36.000",
+   "adimlar": "Kapora silinir; son taksit 10.000 yapılır; fatura 36.000",
+   "beklenen": "Son taksit 16.000, toplam 36.000",
+   "bugun": "Son taksit 21.000, toplam 41.000",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Azaltıldı × elle taksit × Düzenle 36.000",
+   "adimlar": "Kapora 2.000'e iner; elle 3.000'lik taksit eklenir; fatura 36.000",
+   "beklenen": "Son taksit 9.000, taksit toplamı 34.000; avans 2.000; borç 34.000",
+   "bugun": "Son taksit 12.000, toplam 37.000",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Silindi × elle taksit × Düzenle 24.000, sonra 36.000",
+   "adimlar": "Kapora silinir; elle 5.000 eklenir; fatura 24.000, sonra 36.000",
+   "beklenen": "24.000'de toplam 24.000 (4 × 5.000 ve 4.000); 36.000'de toplam 36.000 (son 11.000)",
+   "bugun": "29.000 ve 41.000",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Silindi × yalnız vade elle × Düzenle 36.000 (değişmemeli)",
+   "adimlar": "Kapora silinir; ilk vade 20 Kasım'a alınır; fatura 36.000",
+   "beklenen": "Son taksit 16.000, toplam 36.000",
+   "bugun": "Aynı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Kapora durur × son taksit elle 10.000 × Düzenle 36.000 (değişmemeli)",
+   "adimlar": "Kapora durur; son taksit 10.000; fatura 36.000",
+   "beklenen": "Son taksit 16.000, toplam 36.000; borç 31.000",
+   "bugun": "Aynı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Silindi × dokunulmamış kart × Düzenle 36.000 (değişmemeli)",
+   "adimlar": "Kapora silinir; fatura 36.000",
+   "beklenen": "5 × 7.200",
+   "bugun": "Aynı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Silindi × elle taksit × dokunmadan kaydet; ayrıca yalnız tarih",
+   "adimlar": "Kapora silinir; elle 5.000; Düzenle'de değişiklik yapmadan kaydet; ayrı caride fatura günü 7 Ekim",
+   "beklenen": "6 × 5.000 aynen; borç 30.000",
+   "bugun": "Aynı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Silindi × tamamı sonradan ödendi",
+   "adimlar": "Kapora silinir; cariden ya da karttan 30.000 alınır, kart dağıtılmaz",
+   "beklenen": "Tamamlandı, Kalan 0, avans 0",
+   "bugun": "Tamamlandı, Kalan 0, avans 5.000",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Devirli = devirsiz",
+   "adimlar": "5 Aralık kapora, 10 Aralık fatura, 11 Aralık kapora silinir, 20 Aralık'ta (ayrı hücrede 8 Ocak'ta) 6.000; 15 Ocak Otomatik Dağıt 5, ilki 10 Şubat",
+   "beklenen": "İki dosyada da 5 × 6.000, ilki kapalı, avans 0, Kalan 24.000",
+   "bugun": "İki dosyada da 5 × 5.000, ilkinden 4.000 kalır, avans 5.000",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Aynı gün alınan para kaporadır",
+   "adimlar": "Kapora silinir; 5 Ekim (fatura günü) tarihli 5.000 yazılır; Otomatik Dağıt 5",
+   "beklenen": "5 × 5.000, avans 5.000, borç 25.000",
+   "bugun": "Aynı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Silinmiş kaporalı kartta iade ve iptali",
+   "adimlar": "Kapora silinir; 20 Kasım 6.000 iade ve iptali; ayrı kartta 27.000 iade ve iptali",
+   "beklenen": "İptalden sonra 5 × 5.000, kart 30.000, borç 30.000",
+   "bugun": "Aynı",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "İndirim kapora sayılmaz",
+   "adimlar": "Kapora silinir; karttan 26.000 ve 1.000 indirim yazılır",
+   "beklenen": "Kalan 3.000, avans 0",
+   "bugun": "Kalan 3.000, avans 2.000",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Siparişten fatura ve Devri Yenile",
+   "adimlar": "Siparişten kesilen kaporalı faturada kapora silinir, 6.000 ödenir, Otomatik Dağıt; ayrıca devirden sonra eski yılda kapora silinip Devri Yenile",
+   "beklenen": "5 × 6.000, ilki kapalı (aynı işlevler)",
+   "bugun": "Otomatik Dağıt aynı hatayı verir (koddan)",
+   "nasilGoruldu": "denenmedi"
+  }
+ ],
+ "celisenSinamalar": [
+  {
+   "dosya": "test/kapora-taksit-258.test.mjs — 'bütün taksitler ödenince kart Tamamlandı (karttan ya da cariden); kapora silinirse son taksit yeniden açılır'",
+   "karar": "Son beklenti değişmeli: kapora silindikten sonra [\"active\", 30000, 5000, 5000] yerine [\"active\", 30000, 0, 5000]. Gerekçe S-258-102 = A: silinen kapora avans sayılmaz; 15 Kasım'da karttan alınan 25.000 fatura gününden sonradır. Durum, toplam, Kalan ve borç aynı.",
+   "nasil": "Yamayla koşuldu: 35 sınamanın 34'ü geçti, yalnız bu düştü; iletide beklenen 5000, gelen 0."
+  },
+  {
+   "dosya": "test/kapora-devir-258.test.mjs, test/kalan-avans-258.test.mjs, test/tyk-tur2b1-250.test.mjs",
+   "karar": "Çelişki yok, değişmez.",
+   "nasil": "Yamayla koşuldu: 2/2, 15/15, 12/12 geçti, atlanan yok."
+  },
+  {
+   "dosya": "test/e2e/senaryo-siparis-fatura-258.mjs:178 ('avansla ödendi; taksitler kalan')",
+   "karar": "Kapora durduğu hâlde bakılıyor; değişmemeli.",
+   "nasil": "Koddan okundu, koşulmadı (tarayıcı yasak)."
+  },
+  {
+   "dosya": "test/bagimsiz/siparis (kâhin)",
+   "karar": "Kaporayı silip yeniden dağıtan senaryo var mı, baştan sona okunmadı; ana oturumun kâhin adımıyla görülmeli.",
+   "nasil": "Koşulmadı."
+  }
+ ],
+ "eminOlunmayan": [
+  "Kapora silinince kart kendiliğinden yeniden bölünmez: bölünmemiş 5.000 fatura gününden gecikmiş görünür, sonradan gelen para önce onu kapatır. Bugünkü davranış ve sınaması var; karar yalnız 'düşmesin' ve 'toplam aşmasın' dediği için dokunulmadı.",
+  "Kapora faturanın tamamını karşılamışken silinirse taksit kartı yoktur ve dokunmadan kaydet kart açmaz (koşuldu); kullanıcı Düzenle'de kutuyu kaldırıp taksitlendirebiliyor (5 × 6.000, koşuldu). Uç durum, çözüm önerilmedi.",
+  "Kapora 8.000'e çıkarılırsa Otomatik Dağıt yine yazılı 5.000'i düşer, 3.000 ilk taksite sayılır (koşuldu, bugünkü gibi). Kesin kural harfiyen uygulanırsa 8.000 düşerdi; karar yalnız silinen kaporayı söylediği için dokunulmadı.",
+  "Otomatik Dağıt'tan sonra kapora eski tarihiyle geri yazılırsa 5 × 6.000 kalır ve para sıradaki taksitlere sayılır; borç doğru 19.000 (koşuldu).",
+  "Kapora durur ya da artarken kullanıcının elle fazla bölmesi (taksitler karttan büyük) bugünkü gibi korunur ve uyarı yazar; sınır yalnız kapora eksildiğinde işler.",
+  "Tam test, mutabakat / güvenilirlik, rastgele dizi, e2e, telefon ekranı, Windows ve İstanbul saatiyle koşu denenmedi. Deney betikleri ve çıktıları: /tmp/claude-0/s/464153500745/scratchpad/kabul258/tasarim/kapora/ (yama.mjs, h.mjs, h2.mjs, h3.mjs, dvr.mjs; -y0 bugün, -y1 öneriyle). h2'nin d ve e adımları numara / tarih sırası yüzünden 400 aldı; geçerli sonuç h3'tedir."
+ ]
+}

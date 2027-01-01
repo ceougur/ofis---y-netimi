@@ -1,0 +1,421 @@
+{
+ "ozet": "KÖK NEDEN: yurt dışı numara üç ayrı okuyucuda, üç ayrı yazılmış kuralla okunuyor (kart, Kime? kutusu, sunucu); teklif kabulü ve karta telefon ekleme de yazıyı okuyucuya vermeden kendisi kırpıyor. Her düzeltme bir kopyada eksik kaldı.\nÖNERİ: tek okuyucu (69 satır, `phoneAfterPlus`). Aynı metin hof-workspace.js ile alici.mjs'te durur, sınama iki kopyanın birebir aynı olduğunu tutar. Kutu, sunucu ve teklif onu çağırır. Karta eklenen yurt dışı telefon yazıldığı gibi saklanır. Sonucu üç türlüdür: numara, \"belli değil\" (düğme yok), numara değil.\nDENENDİ (kendi klasörümdeki kopyada): numara-kurali-254 7/7. Kontrolün 92.000 yazısında yanlış numara veren 15.712 yazı 0'a indi. 192.359 Türk yazısında doğruyken bozulan 0. Sorudaki beş satır düzeldi. Daha sert 300.000'lik karışımda yanlışlar çok azalıyor ama sıfırlanmıyor; 297 okumada bugün doğru olan yanlışa dönüyor, yazdırılan örneklerin çoğu Endonezya / Nijerya numarasında \"+2\".\nBEDELİ: \"+49 170 123 45 67+2 kişi\" gibi bitişik \"+2\" yazılmış bazı numaralarda düğme artık çıkmaz (bugün doğru okunuyor).\nDENENMEDİ: tam test, ekran, gerçek sunucuda ekleme ve teklif kabulü.\nTaslak: /tmp/claude-0/s/464153500745/scratchpad/kabul258/tasarim/telefon/ (blok.js, fark.patch)",
+ "nedenler": [
+  {
+   "belirti": "Karta eklenen \"+49 1512 3456789 (2)\" WhatsApp'ta 49151234567892'ye açılıyor; \"(0)\" da numaraya giriyor (+49015123456789)",
+   "yer": "server/routes/workspace.mjs:448 (ekle), :609 (düzelt)",
+   "neden": "replace(/[^\\d+]/g, \"\") notu numaradan ayıran işaretleri kayıttan önce siliyor; sonraki hiçbir okuyucu notu göremez. 2.5.7'de aynı (orada :444 ve :605)."
+  },
+  {
+   "belirti": "\"+593 987 65 43 21 + 2 kişi\" kartta 905939876543 (bir Türk cebi)",
+   "yer": "client/assets/hof-workspace.js:59-63, rooms(more, true)",
+   "neden": "90'ı unutulmuş Türk cebi denemesinde on haneden sonraki \"21\", arkasındaki \"+ 2\" yüzünden oda sayısı sanılıyor; numaranın sürdüğü görülmüyor. 593 ve 595 gerçek ülke kodudur."
+  },
+  {
+   "belirti": "\"+43 664 123456 10+2\" üç okuyucuda da 4366412345610; \"· 12\" kutu ve sunucuda 4366412345612",
+   "yer": "client/assets/hof-workspace.js:50-52; server/lib/whatsapp/alici.mjs dropNote (19-33); client/assets/hof-doc-share.js notsuz (67-82)",
+   "neden": "\"Numara bitti mi\" ülke başına tek boyla ölçülüyor (43 için 12 hane). 11 haneli numara bitmemiş sayılıp not ekleniyor."
+  },
+  {
+   "belirti": "Kutu ve sunucu \"+49 1512 3456789 3+1\" yazısını 49151234567893 okuyor; kart doğru okuyor",
+   "yer": "server/lib/whatsapp/alici.mjs dropNote; client/assets/hof-doc-share.js notsuz",
+   "neden": "Not \"+\" işaretinde başlatılıyor, ondan önceki \"3\" numarada kalıyor. Oda sayısı kuralı yalnız kartta var."
+  },
+  {
+   "belirti": "\"+49 1512 345·6789\" kartta 491512345 (kısa, geçerli sayılan başka numara)",
+   "yer": "client/assets/hof-workspace.js phoneAfterPlus, digits.length < 8 sınırı",
+   "neden": "Kart tanımadığı işarette duruyor; sekiz hane toplandıysa yarım numarayı kabul ediyor."
+  },
+  {
+   "belirti": "\"+33 6 12 34 56/78\" sunucuda 336123456",
+   "yer": "server/lib/whatsapp/alici.mjs waNumber, split(/[,;/|\\n]/)",
+   "neden": "Yazı, numaranın bitip bitmediğine bakılmadan \"/\" işaretinden bölünüyor."
+  },
+  {
+   "belirti": "Özel tireli telefonda teklif kabulü başka müşteriyi \"telefonu aynı\" diye öneriyor, aynı müşteriyi önermiyor",
+   "yer": "server/lib/offer-input.mjs:33 (phoneKeys)",
+   "neden": "waNumber çağrılmadan önce tanınmayan ilk işaretten sonrası atılıyor; özel tire de atılanlardan. \"345‑6789\" ile \"345‑1111\" aynı 491512345 anahtarına iniyor."
+  }
+ ],
+ "yollar": [
+  {
+   "yol": "Kayıt kartı: WhatsApp düğmesi",
+   "yer": "client/assets/hof-workspace.js:411 (extractPhones, panel yazısının tamamı)",
+   "bugun": "Kart okuyucusu; yukarıdaki dört kart hatası burada görünüyor",
+   "gerekli": "Ortak okuyucu. Belli olmayan numaranın rakamları yazıdan çıkarılır ki içinden Türk numarası aranmasın",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Kayıt kartı: Telefon penceresi (Ara ve WhatsApp)",
+   "yer": "client/assets/hof-workspace.js:291-294",
+   "bugun": "Aynı okuyucu; \"Ara\" bağlantısı da aynı yanlış numarayı arar",
+   "gerekli": "Kendiliğinden düzelir",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Tablodaki ya da detaydaki telefon hücresine tıklama",
+   "yer": "client/assets/hof-workspace.js:1623",
+   "bugun": "Aynı okuyucu",
+   "gerekli": "Kendiliğinden düzelir; numara belli değilse tıklama bir şey açmaz",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Karta telefon ekleme",
+   "yer": "server/routes/workspace.mjs:448",
+   "bugun": "Yalnız rakam ve + saklanıyor; not numaraya karışıyor",
+   "gerekli": "Yurt dışı numara yazıldığı gibi, Türk numarası bugünkü gibi saklanır",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Karttaki telefonu düzeltme",
+   "yer": "server/routes/workspace.mjs:609 (phoneInput), :644",
+   "bugun": "Aynı kırpma",
+   "gerekli": "Ekleme ile aynı tek işlev. Koddan: dokunmadan kaydetmede değer değişmez",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Silinen kart telefonunu geri yükleme",
+   "yer": "server/routes/trash.mjs:59-63",
+   "bugun": "Saklanan metin aynen yazılıyor",
+   "gerekli": "Değişmez",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Seçilen resimler penceresi: Karttaki Numaralar",
+   "yer": "client/assets/hof-doc-share.js:469, :481 (extractPhones strict)",
+   "bugun": "Kart okuyucusu",
+   "gerekli": "Kendiliğinden düzelir",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Seçilen resimler penceresi: Kime? kutusu",
+   "yer": "client/assets/hof-doc-share.js:84-103 (numaraOku, notsuz)",
+   "bugun": "Ayrı yazılmış kural; \"3+1\", \"10+2\" ve \"· 12\" karışıyor",
+   "gerekli": "notsuz ve tamBoy kalkar, HOF.workspace.phoneAfterPlus çağrılır; belli değilse bugünkü \"Numara eksik ya da fazla haneli.\" yazısı",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Cari kartı: telefon bağlantısı ve WhatsApp",
+   "yer": "client/assets/hof-accounts.js:549, :607, :2483; client/assets/hof-whatsapp.js:424 (sohbet)",
+   "bugun": "Kart okuyucusu",
+   "gerekli": "Kendiliğinden düzelir; numara yoksa telefon düz yazı kalır",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Taksit kartı: telefon bağlantısı ve WhatsApp",
+   "yer": "client/assets/hof-plans.js:483, :517, :527, :1642",
+   "bugun": "Kart okuyucusu; numara yoksa düğme çizilmiyor",
+   "gerekli": "Kendiliğinden düzelir",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Fatura: WhatsApp'tan gönder",
+   "yer": "client/assets/hof-invoices.js:3212, :3238, :3539",
+   "bugun": "Kart okuyucusu; numara yoksa düğme yok",
+   "gerekli": "Kendiliğinden düzelir",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Teklif / sipariş: WhatsApp'tan paylaş",
+   "yer": "client/assets/hof-teklif.js:987, :1034, :1139",
+   "bugun": "Kart okuyucusu",
+   "gerekli": "Kendiliğinden düzelir",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Teklif kabulü: \"telefonu aynı\" cari araması",
+   "yer": "server/lib/offer-input.mjs:29-49; server/routes/offers.mjs:342-346",
+   "bugun": "Yazıyı okuyucuya vermeden kırpıyor",
+   "gerekli": "Özel tireler olağan tireye çevrilir, kırpma kalkar, ortak okuyucu çağrılır; aynı kutudaki Türk numarası kaybolmaz",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Elle toplu WhatsApp (wa.me) alıcı listesi",
+   "yer": "server/routes/whatsapp.mjs:141; client/assets/hof-whatsapp.js:61, :107-137",
+   "bugun": "waNumber; liste yalnız valid satırı seçtiriyor",
+   "gerekli": "waNumber ortak okuyucuyu çağırır; belli değilse valid:false, \"Numara biçimi tanınmadı\"",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Otomatik WhatsApp kuyruğu (Meta)",
+   "yer": "server/lib/whatsapp/queue.mjs:582 (e164Of, waNumber)",
+   "bugun": "Aynı sunucu kuralı; yanlış okunan numaraya ileti kendiliğinden gider",
+   "gerekli": "Kendiliğinden düzelir; belli olmayan numara elenenler listesinde nedeniyle görünür",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "WhatsApp bağlantı denemesi (yönetici)",
+   "yer": "server/routes/whatsapp.mjs:328",
+   "bugun": "waNumber",
+   "gerekli": "Kendiliğinden düzelir",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Tablo çözümlemesi: telefon hücresi geçerli mi",
+   "yer": "server/lib/insight/cells.mjs:66-80 (phonesIn), quality.mjs:62",
+   "bugun": "waNumber(part).valid",
+   "gerekli": "Değişiklik yok; belli olmayan numara geçersiz sayılır, yalnız veri kalitesi sayısı etkilenir",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Aynı kişi karşılaştırmaları (not ayıklanmaz, bütün rakamlar ya da son on hane)",
+   "yer": "client/assets/hof-accounts.js:828, :1185; server/routes/accounts.mjs:2215-2220, :2528; server/lib/import-gate.mjs:140; server/routes/plan-transfer.mjs:216-218; server/routes/plans.mjs:2297; server/lib/dataset-bonds.mjs:60; server/lib/reports.mjs:34",
+   "bugun": "Yeni cari uyarısı, Excel, taksit aktarımı ve cari eşleşmesinde ad da aranıyor; not eklenmiş numara \"aynı değil\" çıkabilir. dataset-bonds ve reports'ta telefonun tek başına ne zaman kullanıldığı sonuna kadar okunmadı",
+   "gerekli": "Değişmez; WhatsApp açmıyor, kararın dışında",
+   "siklik": "seyrek"
+  },
+  {
+   "yol": "Telefonla arama (cari, taksit, Anlık Durum, KVKK silme)",
+   "yer": "server/routes/accounts.mjs:495; plans.mjs:908; overview.mjs:265, :701; server/lib/whatsapp/queue.mjs:1259-1264",
+   "bugun": "Yazılan rakamlar telefonun içinde aranıyor",
+   "gerekli": "Değişmez",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Mobil (telefon) arayüzü",
+   "yer": "client/mobil/app.js, yazma.js, ozet.js; server/lib/mobile.mjs, mobile-write.mjs, mobile-ozet.mjs, mobile-sync.mjs (arandı)",
+   "bugun": "Numara okuyan ya da wa.me / tel: bağlantısı kuran yer bulunmadı; mobile-sync.mjs:68 notuna göre telefon buluta gitmez",
+   "gerekli": "Yok",
+   "siklik": "günlük"
+  },
+  {
+   "yol": "Sohbet",
+   "yer": "client/assets/hof-chat.js, server/routes/chat.mjs (arandı)",
+   "bugun": "Telefon okuyan ya da bağlantı kuran kod bulunmadı",
+   "gerekli": "Yok",
+   "siklik": "günlük"
+  }
+ ],
+ "oneri": {
+  "kural": "Yurt dışı numara (başında + ve ülke kodu) soldan okunur.\nKESİN: (1) Boşluk, tire (özel tireler dahil), nokta, parantez ve görünmez işaret numaranın ayracıdır. (2) Numara şurada biter: harf, köşeli ayraç, # veya + (en az 8 hane); ülkesinin boyuna ulaşınca gelen not; boyu hiç değişmeyen ülkelerde (1, 7, 31, 33, 34, 45, 47, 48) o hanede; ardından saat, tarih, tutar ya da başka tam numara gelince. (3) \"+\" önündeki tek haneli öbek oda sayısıdır (2+1). Bitişik yazılmış iki haneli öbek (10+2) numara bitmişse ya da abone no'su tek parça yazılmışsa (en az 11 hane, son öbek en az 6) nottur. \"21 + 2 kişi\"deki 21 numaranındır. (4) On haneden önce rakamların arasına bitişik yazılmış tanınmayan işaret (345·6789) numarayı bölmez.\nBELLİ DEĞİL (düğme yok, yazı olduğu gibi kalır): boyuna ulaşmamış numarada on haneden sonra bitişik işaret ya da bitişik \"dd+d\"; boşluklu tanınmayan işaret; tek parça abone no'sundan sonra tire ve kısa sayı; 15 haneyi aşan yazı.\n593 / 595 Türk cebi sanılmaz. +90, 0 ya da 5 ile başlayan Türk yazıları bugünkü yoldan okunur.",
+  "degisiklikler": [
+   {
+    "yer": "client/assets/hof-workspace.js:32-82 (PHONE_GAP'ten phoneAfterPlus'ın sonuna; notCountryCode olduğu gibi kalır) ve AYNI METİN server/lib/whatsapp/alici.mjs (waNumber'dan önce; wholeLength oradan kalkar)",
+    "kod": "/* YURTDISI-BASLA */ … /* YURTDISI-BITIS */  (69 satır; tamamı: /tmp/claude-0/s/464153500745/scratchpad/kabul258/tasarim/telefon/blok.js)\n\nfunction phoneAfterPlus(source, start) → { end, number } | { end, number: \"\" } (belli değil) | null (numara değil)\n\n// 90'ı unutulmuş cep denemesinde:\nconst other = mobile[1][1] === \"9\";   // 593, 595 gerçek ülke kodu\nif (/^5[1-8]/.test(mobile[1]) || !more || (!other && (more[2] || spacedDash(more))) || next(more) || (more[3].length <= (other ? 1 : 2) && room())) return …",
+    "aciklama": "Kuralın tek metni. Sonucu null / boş / numara diye ayırması, \"belli değilse düğme yok\" davranışını bütün çağıranlara verir. Denendi."
+   },
+   {
+    "yer": "client/assets/hof-workspace.js extractPhones (83-100) ve :1763 (HOF.workspace)",
+    "kod": "let text = plainDashes(value);\n…\nif (phone.number) found.push({ at: match.index, number: phone.number });   // belli olmayan da yazıdan çıkarılır\n…\nHOF.workspace = { …, extractPhones, phoneAfterPlus, plainDashes, … };",
+    "aciklama": "Belli olmayan numaranın rakamları x ile kapatılmazsa içinden Türk numarası okunabilir. HOF.workspace satırı taslak dosyada yok, elle eklenecek; Kime? kutusu bunsuz çalışmaz."
+   },
+   {
+    "yer": "server/lib/whatsapp/alici.mjs waNumber (36-41)",
+    "kod": "const all = plainDashes(phone);\n// first, coded, foreign bugünkü gibi; sonra:\nif (coded ? foreign : foreign && !/^\\D*5/.test(first)) {\n  const rest = coded ? all.slice(all.search(/[^,;/|\\n]*\\d/)).replace(/^[^\\d+]*(?:\\+|00)/, \"+\") : first.replace(/^\\D*/, \"+\");\n  const found = phoneAfterPlus(rest, 1);\n  const wa = found?.number || first.replace(/\\D/g, \"\").replace(/^00/, \"\");\n  return found?.number && (coded || wa.length >= 11) ? { wa, valid: true, reason: \"\" } : { wa, valid: false, reason: \"Numara biçimi tanınmadı\" };\n}\n\nexport const foreignPhone = value => {\n  const text = plainDashes(value).replace(/^([^\\d+]*)00/, \"$1 +\");\n  return phoneAfterPlus(text, text.indexOf(\"+\") + 1);\n};",
+    "aciklama": "dropNote yalnız başında + olmayan ve 5 ile başlayan yazı için kalır (0'sız Türk cebi). + olmayan yazıda yalnız ilk parça okunur; bütün yazı okunursa \"444 0 532 - 0500…\" yanlış geçerli çıkıyordu, denerken görüldü."
+   },
+   {
+    "yer": "client/assets/hof-doc-share.js:67-94",
+    "kod": "const metin = HOF.workspace.plainDashes(yazi).trim();\n…\nconst hane = metin.replace(/^00/, \"\").replace(/\\D/g, \"\");\nif (ulke && !ulke[1].startsWith(\"90\")) {\n  const no = HOF.workspace.phoneAfterPlus(metin.replace(/^(?:\\+|00)/, \"+\"), 1)?.number;\n  return no ? { no } : eksik;\n}",
+    "aciklama": "tamBoy, haneler ve notsuz silinir. Dosya index.html'de hof-workspace.js'ten sonra yükleniyor ve HOF.workspace'i zaten kullanıyor."
+   },
+   {
+    "yer": "server/lib/offer-input.mjs:10, :31-36",
+    "kod": "import { foreignPhone } from \"./whatsapp/alici.mjs\";\nconst lines = String(value || \"\").replace(/[\\u2010-\\u2015\\u2212\\uFE63\\uFF0D]/g, \"-\").replace(/\\s[-–—]\\s*(?=\\(?[0+])/g, \"\\n\");\nconst local = lines.replace(/…aynı ifade…/g, (all, start, part, at) => {\n  const found = foreignPhone(lines.slice(at + start.length)), wa = found?.number;\n  if (wa) keys.add(/^90\\d{10}$/.test(wa) ? wa.slice(2) : wa.length === 10 ? `+${wa}` : wa);\n  return wa ? `${start}${part.slice(found.end).match(TR_PHONE)?.join(\"\\n\") ?? \"\"}` : all;\n});",
+    "aciklama": "Özel tireli numara tam okunur. Son satır, aynı kutudaki ikinci Türk numarasını korur (ilk taslakta kayboluyordu, düzeltildi)."
+   },
+   {
+    "yer": "server/routes/workspace.mjs:448-449 ve :609-610 (tek işlev)",
+    "kod": "// Yurt dışı numara yazıldığı gibi saklanır (sondaki not okuyucuda ayıklanır); Türk numarası bugünkü gibi yalın rakam.\nconst casePhone = value => {\n  const raw = text(value), plain = raw.replace(/[^\\d+]/g, \"\");\n  if (plain.length < 7 || plain.length > 20) throw new HttpError(400, \"Geçerli bir telefon numarası gerekli.\");\n  const foreign = /^[^\\d+]*(?:\\+|00)[\\s(]*[1-9]/.test(raw) && !waNumber(raw).wa.startsWith(\"90\");\n  return foreign ? limited(raw, 60, \"Telefon\") : plain;\n};",
+    "aciklama": "Hane denetimi aynı kalır. Saklama kuralı benzetimle denendi; gerçek uçta denenmedi."
+   },
+   {
+    "yer": "test/fixtures/numara-okuyucular.mjs ve test/numara-kurali-254.test.mjs",
+    "kod": "parca(…, HOF) ile numaraOku'ya { workspace: ws } verilir; ws = { extractPhones, phoneAfterPlus, plainDashes }.\nYeni sınama: iki dosyadaki YURTDISI-BASLA … BITIS metni (CRLF ve girinti dışında) birebir aynı.\nhucreler listesindeki yazılar dört okuyucu + phoneKeys için eklenir.",
+    "aciklama": "PAYLAŞIM SORUSU: sunucunun istemciyle ortak dosya içe aktardığı örnek bulunmadı. Var olan düzen iki kopya + sınama: text-case.mjs ile HOF.titleCase. hof-excel-format.js'i tarayıcı ile sınamalar, yazma-bekleyen.js'i telefon ile kâhin sürücüsü paylaşıyor. Masaüstü betikleri olağan (modül olmayan) betik; ortak dosya yükleme düzenini değiştirir, bu iş için değmez. Aynı metin + eşitlik sınaması yeter."
+   }
+  ],
+  "riskler": [
+   "Günlük iş: \"+49 170 123 45 67+2 kişi\" (on haneden sonra bitişik +2) bugün doğru okunuyor, yeni kuralda düğme çıkmaz. Sert karışımda sunucunun bu yazıda 15.534 doğru okuması 12.957'ye indi, 2.508'i boşa döndü.",
+   "Aynı karışımda 297 okuma doğrudan yanlışa döndü; yazdırılan örneklerin çoğu \"+62 …\" ve \"+234 …\" numarasında arkadaki \"+2\" / \"+ 2 kişi\". Endonezya numarası 14 haneye çıkabiliyor.",
+   "Boşluklu \"· 12\", 12 haneli ülkelerde tek parça yazılmamış kısa numarada artık boş; kart bunların çoğunu bugün doğru okuyor.",
+   "Karta eklenen yurt dışı telefon İşlem Geçmişi'nde artık yazıldığı gibi (boşluklu, notlu) görünür; öncekiler yalın rakam kalır.",
+   "Kime? kutusu ve sunucu, iki numaralı yazıda (\"+49 … - 0500 …\") bugün \"geçersiz\" derken artık ilk numarayı kabul eder; kartla aynı olur.",
+   "Bu, numara okumanın beşinci düzeltmesi: girerse yalnız bu farka yeni gözle dar kontrol ve kâhinin numara kuralıyla karşılaştırma (test/bagimsiz/whatsapp-248) gerekir."
+  ]
+ },
+ "hucreler": [
+  {
+   "ad": "Sorudaki 1: karta eklenen not",
+   "adimlar": "Kartta Telefon › \"+49 1512 3456789 (2)\" ekle, WhatsApp'a bas; \"-12\" ve \"+33 6 12 34 56 78 dahili 12\" ile yinele",
+   "beklenen": "4915123456789; 4915123456789; 33612345678",
+   "bugun": "49151234567892; 491512345678912; 3361234567812 (kontrolün çıktısı ve benim benzetimim aynı). Öneri kopyasında benzetimle üçü de doğru",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Karta eklenen \"(0)\"",
+   "adimlar": "\"+49 (0) 1512 3456789\" ekle",
+   "beklenen": "4915123456789",
+   "bugun": "49015123456789",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Sorudaki 2: daire notu",
+   "adimlar": "Tabloda, cari telefonunda ve Kime? kutusunda \"+43 664 123456 10+2\"",
+   "beklenen": "43664123456 (üçünde)",
+   "bugun": "üçünde 4366412345610; öneride üçü de doğru",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Aynı not, numara parça parça yazılmış",
+   "adimlar": "\"+43 664 12 34 56 10+2\" karta eklenir",
+   "beklenen": "Düğme yok (belli değil)",
+   "bugun": "4366412345610; öneride boş",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Sorudaki 3: Türk cebine açılan Ekvador",
+   "adimlar": "\"+593 987 65 43 21 + 2 kişi\" ve \"+595 981 12 34 56 + 2 kişi\"",
+   "beklenen": "593987654321 ve 595981123456",
+   "bugun": "kart 905939876543 ve 905959811234, kutu ve sunucu doğru; öneride üçü de doğru",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Ekvador, oda sayısı",
+   "adimlar": "\"+593 987 65 43 21 2+1\"",
+   "beklenen": "593987654321",
+   "bugun": "kart doğru, kutu ve sunucu 5939876543212; öneride üçü de doğru",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Sorudaki 4: tanınmayan işaret",
+   "adimlar": "\"+49 1512 345·6789\", aynı yazı görünmez işaret (U+200B) ve yumuşak tire (U+00AD) ile",
+   "beklenen": "4915123456789 ya da düğme yok",
+   "bugun": "kart 491512345, kutu ve sunucu doğru; öneride üçü de 4915123456789",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Son öbek önünde · ' _ / ~ ⁃",
+   "adimlar": "\"+33 6 12 34 56·78\" ve öbür beş işaret",
+   "beklenen": "33612345678 ya da düğme yok",
+   "bugun": "kart 336123456; \"/\" ile sunucu da 336123456; öneride hepsi 33612345678",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "\"· 12\" ve \", 12\" notu",
+   "adimlar": "\"+43 664 123456 · 12\" ve \"+43 664 123456, 12\"",
+   "beklenen": "43664123456",
+   "bugun": "\"·\": kart doğru, kutu ve sunucu 4366412345612. \",\": yalnız kutu yanlış. Öneride hepsi doğru",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "\"+ 2 kişi\" ve \"+2\" notu",
+   "adimlar": "\"+43 664 123456 + 2 kişi\", \"+376 312 345 + 2 kişi\", \"+33 6 12 34 56 78 + 2 kişi\", \"+49 1512 3456789 +2\", tam genişlikte artı (U+FF0B) ile \"2 kişi\"",
+   "beklenen": "43664123456, 376312345, 33612345678, 4915123456789, 4915123456789",
+   "bugun": "Hepsi doğru; öneride de doğru",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Boşlukla ayrılmış \"2 kişi\"",
+   "adimlar": "\"+33 6 12 34 56 78 2 kişi\"",
+   "beklenen": "33612345678",
+   "bugun": "üçünde 336123456782; öneride doğru (Fransa'nın boyu sabit)",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Andorra, kısa numara",
+   "adimlar": "\"+376 312 345 (2)\" ve \"+376 312 345 · 2\"",
+   "beklenen": "376312345; ikincide düğme yok",
+   "bugun": "ilki üçünde 3763123452, ikincisi kartta doğru, öbürlerinde 3763123452. Öneride ilki doğru, ikincisi boş",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Harf, parantez, tire ve & ile not",
+   "adimlar": "\"+49 1512 3456789\" arkasında: (Ali), ve 2 kişi, & 2 kişi, - 2 kişi, tam genişlikte tireyle 12; \"+33 6 12 34 56 78 – eşi\"",
+   "beklenen": "4915123456789 ve 33612345678",
+   "bugun": "Hepsi doğru; öneride de doğru",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Özel tireli olağan numara",
+   "adimlar": "\"+7 495 123‑45‑67\" ve \"+1 505–1234567\"",
+   "beklenen": "74951234567 ve 15051234567",
+   "bugun": "Doğru; öneride de doğru",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Sorudaki 5: teklif kabulü",
+   "adimlar": "Cari Hans Weber \"+49 1512 345‑6789\" (özel tire); kabul edilen tekliflerin telefonu \"+49 1512 3456789\", \"+49 1512 345‑1111\", \"+49 1512 345-1111\"",
+   "beklenen": "Önerilir; önerilmez; önerilmez",
+   "bugun": "200 yeni cari; 409 Hans Weber; 200 (kontrolün çıktısı). Öneride anahtarlar 4915123456789 ve 4915123451111, yani doğru; kabul ucu yeni kodla denenmedi",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Teklif telefonunda yurt dışı + Türk numarası",
+   "adimlar": "\"+47 912 34 567 0500 111 22 33\" yazılı cari, 0500 111 22 33 ile teklif",
+   "beklenen": "Önerilir; iki numara da anahtar",
+   "bugun": "İki anahtar var; öneride de iki anahtar (Norveç numarası + ile)",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Türk numaraları",
+   "adimlar": "numara.mjs'teki Türk satırları ve 192.359 tohumlu yazı (0, +90, 90, 0090, 0'sız; 19 değişik not) beş okuyucuda eski ve yeni kodla",
+   "beklenen": "Doğru okunan hiçbir yazı bozulmaz",
+   "bugun": "Bozulan 0 (beş okuyucuda da). Yalnız 90'ı unutulup \"·\" ile ayrılmış \"+50x\" yazısında kart boşken 53 yazıda yanlış numara veriyor",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Kontrolün listesindeki iki Türk satırı",
+   "adimlar": "numara.mjs: \"0500 111‑22‑33\" ve \"500 111 22 33 − 12\" için beklenen boş yazılmış",
+   "beklenen": "Birincisi 905001112233 (betiğin beklentisi hatalı; S-258-84 sınaması da böyle bekler). İkincisinde kart 905001112233, kutu ve sunucu boş",
+   "bugun": "Aynı; öneride değişmiyor",
+   "nasilGoruldu": "koşuldu"
+  },
+  {
+   "ad": "Dokunmadan kaydet",
+   "adimlar": "Yurt dışı numaralı kart telefonunda Düzelt › Kaydet",
+   "beklenen": "Saklanan metin değişmez",
+   "bugun": "Koddan: yalın rakam yeniden aynı çıkar; öneride yazılan metin aynen döner",
+   "nasilGoruldu": "koddan"
+  },
+  {
+   "ad": "Ekran yürüyüşü",
+   "adimlar": "Kart, cari, taksit, fatura, teklif ve Kime? kutusunda belli olmayan numara",
+   "beklenen": "Düğme yok ya da açık neden; telefon yazısı yerinde",
+   "bugun": "Koşulmadı (tarayıcı bu görevde yasak)",
+   "nasilGoruldu": "denenmedi"
+  }
+ ],
+ "celisenSinamalar": [
+  {
+   "dosya": "test/numara-kurali-254.test.mjs",
+   "karar": "Beklenen sayılar değişmez; ISARETLI açıklamasındaki \"Kart böyle yazıyı numara saymaz\" sözü eskir, çünkü kart artık okur",
+   "nasil": "Öneri kopyasında koşuldu: 7 / 7, çıkış 0 (120.000 + 60.000 tohumlu yazı dahil)"
+  },
+  {
+   "dosya": "test/fixtures/numara-okuyucular.mjs",
+   "karar": "Değişmesi ZORUNLU: numaraOku artık HOF.workspace'i ister, bugün boş HOF ile yükleniyor",
+   "nasil": "Kopyada uyarlandı ve çalıştı; değişiklik fark.patch içinde"
+  },
+  {
+   "dosya": "test/wa-resim-254.test.mjs, test/kucuk-255.test.mjs, test/sutun-sirasi-kayit-adi-254.test.mjs, test/eh3-yurt-disi-numara-254.test.mjs, test/whatsapp-213.test.mjs",
+   "karar": "Çelişki görülmedi",
+   "nasil": "Dosyalar koşulmadı. Sekiz telefon sınamasındaki 485 yazı eski ve yeni okuyucudan geçirildi; 96 okuma farkı elle okundu, hiçbiri bu dosyaların okuduğum beklentisini bozmuyor"
+  },
+  {
+   "dosya": "test/teklif-kabul-258.test.mjs",
+   "karar": "Çelişki beklenmez",
+   "nasil": "Dosya koşulmadı; yazıları phoneKeys'ten geçirildi, farklar özel tire ve not satırlarında"
+  },
+  {
+   "dosya": "test/isgecmisi-230, silinenler-arama-258, kayit-bag-31e ve test/e2e/senaryo-dokunmadan-para.mjs, senaryo-wa-resim-254.mjs",
+   "karar": "Çelişki beklenmez: karta eklenen telefonların hepsi Türk numarası, yalın saklama sürüyor",
+   "nasil": "İlgili satırlar okundu, koşulmadı"
+  },
+  {
+   "dosya": "test/bagimsiz/whatsapp-248 (kâhin)",
+   "karar": "Bilinmiyor: kâhinin kendi numara kuralı var",
+   "nasil": "Okunmadı; birleşimden önce kâhin adımıyla karşılaştırılmalı"
+  }
+ ],
+ "eminOlunmayan": [
+  "Karta \"0049 1512 3456789\" eklenince WhatsApp bir Türk cebine açılıyor (905123456789; okuyucuda koşuldu, 2.5.7'de saklama aynı). Tablo için 22.12.2026'da \"00 kartta tanınmaz\" denmişti; ekleme formu tek numaralık alan olduğundan kaydederken 00 yerine + yazmak bunu kapatır, ama bu soruda yoktu: kullanıcıya sorulmalı. Aynı durum + olmadan yazılan \"49 1512 …\" için de var.",
+  "Önceden karta eklenmiş yanlış numaralar (+49151234567892) düzelmez: notun nerede başladığı artık bilinmiyor; kullanıcı elle düzeltmeli.",
+  "Boyu sabit sayılmayan ülkelerde boşlukla yazılan \"… 2 kişi\" (ör. +41, +43, +49) hâlâ numaraya katılır; \"+49 1512 345 678 9\" gibi doğru yazılmış numarayı kesmemek için bırakıldı. Uç durum.",
+  "Aynı hücrede ilk numara belli değilse WhatsApp ikinci numaraya açılır (\"+234 97113997‑45 / 0500 111 22 33\" → 905001112233). Bugün de okunamayan numarada böyle; karar istenirse sorulmalı.",
+  "Kartta numara yazılıyken düğmeye basılınca \"Bu kayıtta cep telefonu bulunamadı.\" çıkar (hof-workspace.js:412); belli olmayan numarada yanıltabilir, metin önerisi sorulmadı.",
+  "Ülke boyları ve sabit boylu ülke listesi genel bilgiden; resmî numara planından doğrulanmadı.",
+  "Görev metnindeki ET-12 telefon kararı değil (Gider Ödemesi sırası); S-258-24, 25 ve 26 da telefonla ilgili değil. İlgili kararlar: S-258-22, S-258-57 (bulgu 5), S-258-84, 22.12.2026'daki 00 kararı ve 2.5.4 EH-1 / EH-3.",
+  "2.5.7'nin kendi koduyla okuyucular bu turda koşulmadı; 2.5.7 değerleri kontrolün çıktısından ve kaynaktan."
+ ]
+}
