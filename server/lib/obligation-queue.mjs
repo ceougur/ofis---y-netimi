@@ -784,7 +784,7 @@ function invoicesAt(input, at) {
   return input.invoices.map(invoice => (invoice.planTotal !== undefined && cuts.has(invoice.planId) ? { ...invoice, planTotal: (cents(invoice.planTotal) + cuts.get(invoice.planId)) / 100 } : invoice));
 }
 function coverForcing(given, mode, pieces, late = null) {
-  const input = given.timedReturns || given.moneyPairs ? { ...given, timedReturns: false, moneyPairs: null } : given; // kartın açıldığı anın ölçümü timedQueue'ya bağlı değildir
+  const input = given.timedReturns || given.idlePairs ? { ...given, timedReturns: false, idlePairs: null } : given; // kartın açıldığı anın ölçümü timedQueue'ya bağlı değildir
   const { lines = [], offsets = [] } = input;
   const covers = coverLines(input);
   if (!covers.length) return null;
@@ -870,20 +870,21 @@ const paidBefore = (target, { lock, before = "" }) => (before && target ? target
 
 // Bağsız para: cari kartının Tahsilat / Ödeme satırı, çek ya da senet.
 const isFreeMoney = item => !item.due && !item.linkedOnly && item.kind === "payment" && (item.line?.origin === "account" || item.line?.origin === "cheque");
-// İki tarafın birbirini kapatmış bağsız paraları: [{ keys: [kalem, kalem], amount (kuruş), date }].
-const moneyPairsOf = state => state.items.filter(isFreeMoney).flatMap(item => item.closures.filter(c => !c.reverse && c.payer && c.payer.side !== item.side && isFreeMoney(c.payer)).map(({ payer, amount, date }) => ({ keys: [item.key, payer.key], amount, date })));
+// İki tarafın boştaki tutarları (bağsız para, iadeden artan alacak) birbirini kapatmışsa: [{ keys: [kalem, kalem], amount (kuruş), date }].
+const areIdle = (a, b) => !a.due && !b.due && a.side !== b.side;
+const idlePairsOf = state => state.items.flatMap(item => item.closures.filter(c => !c.reverse && (c.mode === "auto" || c.mode === "locked") && c.payer && areIdle(item, c.payer)).map(({ payer, amount, date }) => ({ keys: [item.key, payer.key], amount, date })));
 /**
  * S-258-122: iki tarafın boştaki parası birbirini (S98 = A) iadelerin KENDİ günündeki duruma göre kapatır. İade asıl faturasını kesildiği günden küçültür; o faturanın parası baştan beri boşta
  * görünüyor, karşı tarafa yapılan ödeme vadesi gelmemiş kendi faturasından önce onu kapatıyordu: erken ödenmiş alış faturası, müşteri mal iade edince yeniden açılıyordu.
- * Ölçüm geçişinde (timedReturns) iadenin kapattığı borç iade gününe dek açıktır. Orada eşleşen tutarlar asıl geçişte önce yazılır (moneyPairs); her tarafın kendi borçlarına dağılımı değişmez.
+ * Ölçüm geçişinde (timedReturns) iadenin kapattığı borç iade gününe dek açıktır. Orada eşleşen tutarlar asıl geçişte önce yazılır (idlePairs); her tarafın kendi borçlarına dağılımı değişmez.
  */
 function timedQueue(input, mode, pieces) {
   const state = runQueue(input, mode, pieces);
-  const pairs = moneyPairsOf(state);
+  const pairs = idlePairsOf(state);
   if (!pairs.length || !(input.invoices || []).some(invoice => RETURNS.has(invoice.kind))) return state;
-  const timed = moneyPairsOf(runQueue({ ...input, timedReturns: true }, mode, pieces));
+  const timed = idlePairsOf(runQueue({ ...input, timedReturns: true }, mode, pieces));
   const print = rows => rows.map(row => `${row.keys.join()}=${row.amount}`).sort().join("|");
-  return print(timed) === print(pairs) ? state : runQueue({ ...input, moneyPairs: timed }, mode, pieces);
+  return print(timed) === print(pairs) ? state : runQueue({ ...input, idlePairs: timed }, mode, pieces);
 }
 function runQueue(input, mode, pieces) {
   let forced = coverForcing(input, mode, pieces);
@@ -1698,8 +1699,8 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
         const take = Math.min(rest, Math.max(0, part));
         if (!(take > 0)) continue;
         rest -= take;
-        const { side, sign, role, date, at, rank: order, born, cls, sub } = home;
-        const item = add({ key: `returned:${noteId}:${events.length}`, kind: "returned", home, lineId: "", line: null, side, sign, role, due: true, amount: take, vade: vade || home.vade, date, at, rank: order, born, cls, sub });
+        const { side, sign, role, date, at, rank: order, born, cls } = home;
+        const item = add({ key: `returned:${noteId}:${events.length}`, kind: "returned", home, lineId: "", line: null, side, sign, role, due: true, amount: take, vade: vade || home.vade, date, at, rank: order, born, cls, sub: 1000 + events.length }); // aynı vadede önce faturanın kalan kısmı ödenir
         events.push({ type: "returned", item, date: note.born, at: note.at, sub: (note.sub || 0) - 1, cls: note.cls, rank: note.rank });
       }
     }
@@ -1985,9 +1986,9 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       }
     }
     // timedQueue'nun asıl geçişi: karşı tarafın boştaki parasıyla eşleşmeyen para, yeniden açılan kendi borcunu kapatır.
-    for (const debt of input.moneyPairs ? [...reopened].sort(s2) : []) {
+    for (const debt of input.idlePairs ? [...reopened].sort(s2) : []) {
       const list = listFor(debt, false);
-      meet(debt, [list], list.filter(isFreeMoney));
+      meet(debt, [list], list.filter(other => !other.due));
       const own = listFor(debt, true);
       if (!(debt.left > 0) && own.includes(debt)) own.splice(own.indexOf(debt), 1);
     }
@@ -2055,7 +2056,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     const list = listFor(debt, true);
     if (list.includes(debt)) list.splice(list.indexOf(debt), 1);
     Object.assign(debt, { closures: [], freeClosures: [], left: 0 });
-    release(freed, day, items.filter(other => other.due && (other === home || other.home === home || (home.ownCard && other.planId === home.ownCard))));
+    release(freed, day, items.filter(other => other.due && (other === home || other.home === home || (home.planId && other.planId === home.planId))));
   };
   const arrive = item => {
     if (item.returnTo) {
@@ -2149,7 +2150,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       for (const other of against) {
         if (!(item.left > 0)) break;
         if (mode === "side" && other.linkedOnly) continue;
-        if (input.moneyPairs && isFreeMoney(item) && isFreeMoney(other)) continue; // eşleşmesi ölçüldü (timedQueue)
+        if (input.idlePairs && areIdle(item, other)) continue; // eşleşmesi ölçüldü (timedQueue)
         // Açık iade kalemini (implicitRefunds) yalnız bağsız para kapatır.
         if ((item.kind === "pseudo" && !(other.kind === "payment" && (other.line?.origin === "account" || other.line?.origin === "cheque"))) || (other.kind === "pseudo" && !(item.kind === "payment" && (item.line?.origin === "account" || item.line?.origin === "cheque")))) continue;
         // Sıradaki taksit başka kartın olsa da: iade kendi küçülttüğü kartın borcunu kapatır, aynı pay öbür kartta ikinci kez düşmez.
@@ -2177,7 +2178,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       for (const list of lists) for (let i = list.length - 1; i >= 0; i -= 1) if (!(list[i].left > 0)) list.splice(i, 1);
     }
   }
-  for (const { keys, amount, date } of (pairMoney && input.moneyPairs) || []) {
+  for (const { keys, amount, date } of (pairMoney && input.idlePairs) || []) {
     const [target, payer] = keys.map(key => itemByKey.get(key));
     if (target && payer) close(target, payer, Math.min(amount, target.left, payer.left), "auto", date);
   }
