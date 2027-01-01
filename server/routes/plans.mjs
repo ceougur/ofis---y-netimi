@@ -851,16 +851,20 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const left = shownRemaining(plan, user);
     if (Math.min(amount, cardLeft) > left + 0.005) throw new HttpError(409, `Taksit indirimi geri yüklenemez: indirim ${tl(amount)}, ${seen ? `kartın kalanı ${tl(left)}` : "kartın kalanı daha az"}; fazlası müşterinin alacağı olarak kalırdı. İndirimi, kalanı aşmayacak şekilde karttaki İndirim ile yeniden yazın.`, { code: "discount-over", ...(seen ? { remaining: left, planId } : {}) });
   }
-  /** Silinenler'den dönen indirimin kartı silinmiş ya da borcu kalkmışsa aynı ret: önce kart geri gelir. Çağıranın işleminde, satır yazıldıktan sonra. */
+  /** Silinenler'den dönen indirimin kartı silinmiş ya da borcu kalkmışsa aynı ret: önce kart geri gelir. Mevcut Borç kartının bilinen borcu Silinenler'de ya da iptal edilmişse indirim, müşterinin
+   *  öbür borcu dursa da dönmez (S-258-101 = A). Çağıranın işleminde, satır yazıldıktan sonra. */
   function assertDiscountHome(accountId, entryId) {
     const planId = spreadOf(entryId)?.planId;
     const card = planId ? store.get("SELECT name, total, status, invoice_id AS invoiceId, covers_balance AS covers, account_id AS accountId, deleted_at AS deletedAt FROM plans WHERE id = ?", planId) : null;
     if (!card) return;
+    const debtId = [...coverDebts([planId]).values()][0] || saleSources([planId]).get(planId) || "";
     const discount = store.get("SELECT COALESCE(SUM(amount), 0) AS sum FROM account_entries WHERE kind = 'credit' AND account_id = ? AND id IN (SELECT value FROM json_each(?))", accountId, JSON.stringify(discountIdsOf(planId))).sum;
     const own = !card.covers || card.invoiceId;
     if (!card.deletedAt && card.accountId === accountId && card.total > discount - 0.005 && (own || card.status !== "closed")) return;
-    if (!own && ledgerBalanceMinor(store, accountId) >= 0) return;
-    throw new HttpError(409, `Taksit indirimi geri yüklenemez: “${card.name}” taksit kartı silinmiş ya da borcu kalkmış; indirim müşterinin alacağı olarak kalırdı. Kart Silinenler'deyse önce kartı geri yükleyin.`, { code: "plan-discount-left", planId });
+    const credit = ledgerBalanceMinor(store, accountId) < 0;
+    const debtGone = !own && debtId && store.get("SELECT 1 AS found FROM trash WHERE ref = ?1 AND restored_at IS NULL UNION ALL SELECT 1 FROM invoices WHERE id = ?1 AND status <> 'issued'", debtId);
+    if (!own && !credit && !debtGone) return;
+    throw new HttpError(409, `Taksit indirimi geri yüklenemez: “${card.name}” taksit kartı silinmiş, yenilenmiş ya da borcu kalkmış; indirim müşterinin ${debtGone && !credit ? "öbür borcundan düşerdi" : "alacağı olarak kalırdı"}. Kart Silinenler'deyse önce kartı ve borcunu geri yükleyin; değilse indirimi bugünkü karttaki İndirim ile yeniden yazın.`, { code: "plan-discount-left", planId });
   }
   // 2.5.3 G1b — açık nokta (a) (S118 = B; KS41-2 = B / KS42-1 = A; dk-g1 ön kapsam (6)): Tahsilat formunun sınırı ve önerisi sunucunun tahsilat sınırıyla AYNI hesaptan (roomOf —
   // assertRoom'un kalanı; cari kartının seçicisindeki collectLeft ile aynı küme ve hesap). Yalnız sınırın kartın kendi hesabından ayrılabildiği AÇIK kartlarda: Mevcut Borç kartı
