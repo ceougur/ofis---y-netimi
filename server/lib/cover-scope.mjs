@@ -29,7 +29,7 @@ export const s2 = (a, b) =>
  * @param {Record<string, [number, number]> | null | undefined} base  kart açılırken carinin borçlarının tutarı ve açığı (kartın açılış izinde; routes/plans.mjs nameCoverDebts)
  */
 export function grownPart(base, id, amount, left) {
-  const was = base?.[id];
+  const was = base ? base[id] || [0, 0] : null; // kart açılırken carinin olmayan borç (sonradan geri yüklenen, başka cariden alınan) bütünüyle sonradan gelmiştir (S-258-126 = A)
   return was ? Math.max(0, Math.min(amount - was[0], left - was[1])) : 0;
 }
 

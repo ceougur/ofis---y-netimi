@@ -36,7 +36,7 @@ const cents = value => Math.round((Number(value) || 0) * 100);
 // Borcun, kart açıldıktan sonra büyümüş açık kısmı (kuruş; S-258-113 = A): kartın payı olamaz. Borcun kart açılırkenki açığı, kartın ve sonraki kartların taksitlerine aldığı payı da taşır; karttan alınan para
 // kartın payını kapatır. cards: carinin kartları (kimliği → kart).
 const grownOn = (cards, card, debt) => {
-  if (!(debt.amount > (card.base?.[debtIdOf(debt.key)]?.[0] ?? Infinity))) return 0;
+  if (!(debt.amount > (card.base?.[debtIdOf(debt.key)]?.[0] ?? (card.base && !card.debt ? 0 : Infinity)))) return 0; // borcu belli kartın listesinde yalnız o borç vardır
   let left = debt.left;
   for (const other of cards.values()) if (other === card || String(other.at || "") > String(card.at || "")) for (const entry of other.consumedFrom || []) if (entry.target === debt) left += entry.take;
   for (const closure of debt.closures) if (!closure.reverse && closure.payer?.line?.planId === card.planId) left += closure.amount;
@@ -1395,11 +1395,26 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     const card = target ? cards.get(byId.get(target.invoiceId)?.planId || "") : null;
     return card && card.kind === "own" && card.invoiceId === target.invoiceId ? card : null;
   };
-  // S-258-76 = A: faturanın kendi kartı yoksa, yalnız o faturayı içine almış Mevcut Borç kartları. Kilit yokken iade onları keser (S-258-62 = A; routes/plans.mjs cutOwnCover), kilitten sonra gelen iade
-  // aynı taksitleri kapatır. Kartlardan biri başka borç da taşıyorsa boş: iadenin artanı bağsız dağılır.
+  // S-258-76 = A: faturanın kendi kartı yoksa, o faturayı içine almış Mevcut Borç kartları. Kilit yokken iade onları keser (S-258-62 = A; routes/plans.mjs cutOwnCover), kilitten sonra gelen iade
+  // aynı taksitleri kapatır. Kart başka borç da taşıyorsa iade taksitlerden en çok faturanın taksitlere bölünmüş payı kadar düşer (S-258-125 = A; coverShare). Kartın borcu belli değilse boş: iadenin artanı bağsız dağılır.
+  const coverShare = new Map();
   const ownCoversOf = target => {
-    const holders = [...(target ? forced || [] : [])].map(([planId, plan]) => ({ card: cards.get(planId), guess: plan.guess, keys: new Set([...plan.entries.map(entry => entry.key), ...(plan.whole?.keys() || [])]) })).filter(({ card, keys }) => card?.kind === "cover" && keys.has(target.key));
-    return holders.some(({ guess, keys }) => guess || keys.size > 1) ? [] : holders.map(({ card }) => card);
+    const holders = [...(target ? forced || [] : [])].map(([planId, plan]) => ({ card: cards.get(planId), guess: plan.guess, parts: [...plan.entries.map(({ key, take }) => [key, take]), ...(plan.whole || [])] })).filter(({ card, parts }) => card?.kind === "cover" && parts.some(([key]) => key === target.key));
+    if (holders.some(({ guess }) => guess)) return [];
+    for (const { card, parts } of holders) {
+      const id = `${card.planId}|${target.key}`;
+      if (coverShare.has(id) || parts.every(([key]) => key === target.key)) continue;
+      // Taksitlerin aldığı paylar sırayla; taksitleri aşanı bölünmemiş kısımdır.
+      let room = card.installments.reduce((sum, inst) => sum + inst.amount, 0);
+      let share = 0;
+      for (const { key, take } of forced.get(card.planId).entries) {
+        const part = Math.min(take, room);
+        room -= part;
+        if (key === target.key) share += part;
+      }
+      coverShare.set(id, share);
+    }
+    return holders.map(({ card }) => card);
   };
   const ownCardsOf = (link, target) => {
     const own = ownCardOf(link, target);
@@ -1425,13 +1440,15 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     let cap = link.heldDone ? link.heldMissing || 0 : Infinity;
     for (const inst of ordered) {
       if (!(link.from.left > 0) || !(cap > 0)) break;
-      const free = Math.min(inst.left, link.from.left, cap);
+      const share = `${inst.planId}|${link.targetKey}`;
+      const free = Math.min(inst.left, link.from.left, cap, coverShare.get(share) ?? Infinity);
       if (!(free > 0)) continue;
       const id = `${link.id}:${inst.key}`;
       const take = lockCaps?.has(id) ? Math.min(free, ownReturnCap(id, inst)) : free;
       close(inst, link.from, take, "linked");
       lockTook(id, inst, take);
       cap -= take;
+      if (coverShare.has(share)) coverShare.set(share, coverShare.get(share) - take);
       if (take < free) link.from.lockFreed = true;
     }
   };

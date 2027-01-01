@@ -5,9 +5,11 @@
 // ödemesinden ayırmayan kod (2.5.7 dahil) aynı 40'ı iki kez sayar (Ödenen 120 yerine 160); kilit kalkınca kesimin bölünmemiş payını son taksitten düşen kod "190'ı bölünmemiş", iadeyi
 // hem karttan kesip hem karta yazan kod "iki işin parası önceden alınmış",
 // kilit kalkınca ödenmiş kartı da kesen kod "müşteri alacaklı" hücresinde düşer.
+// S-258-125 = A: iki faturası bir kartta olan işte de öyle; iade karttan en çok kendi faturasının karttaki payı kadar düşer. Kartı atlayan kod (2.5.7 dahil) "ikincisinden 200"ün 20 Ocak'ında (100), paya
+// bakmayan kod "birincisi 200 ödenmiş"te (kartın kalanı 250; serbest kalan 100 öbür işe geçmez), bölünmemiş kısmı da karttan düşen kod "birincisi (400) bölünmemiş"te (20 Ocak 150) düşer.
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
-import { MAYIS, OCAK, SUBAT, elle, g, iade, karttan, kos, parcaliFatura, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
+import { MAYIS, OCAK, SUBAT, borcYaz, elle, g, iade, karttan, kos, parcaliFatura, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
 
 const OKUMALAR = [OCAK, "2027-02-07", SUBAT, MAYIS];
 const kart = (gun, toplam, taksitler) => elle(gun, async (p, o) => {
@@ -34,6 +36,15 @@ const H = {
   "tek iş, 200 iade": { adim: [...birinci, iade("10.01", 0, 200)], bekle: [[0, 0, 100, 400], [100, 300]] },
   "eski fatura açık (100), taksitli yeni işten 200 iade": { adim: [parcaliFatura("01.09", 100, "02.10"), parcaliFatura("10.09", 600, "01.11"), kart("11.09", 600, [["10.02", 300], ["10.04", 300]]), iade("10.01", 1, 200)], bekle: [[100, 100, 200, 500], [100, 300]] },
 };
+// İki fatura (250 ve 350) bir kartta, 25 Ocak; öbür iş 600 (15 Aralık 300, 6 Şubat 300).
+const [ikiFatura, obur] = [[parcaliFatura("01.09", 250, "05.12"), parcaliFatura("03.09", 350, "25.01")], [parcaliFatura("05.09", 600, "15.12"), kart("09.09", 600, [["15.12", 300], ["06.02", 300]])]];
+const tekKart = tutar => kart("04.09", tutar, [["25.01", tutar]]);
+Object.assign(H, {
+  "iki faturası bir kartta, ikincisinden 200 iade": { adim: [...ikiFatura, tekKart(600), ...obur, iade("10.01", 1, 200)], bekle: [[300, 1000, 1000, 1000], [400], [300, 300]] },
+  "iki faturası bir kartta, birincisinden 100, ikincisinden 200 iade": { adim: [...ikiFatura, tekKart(600), ...obur, iade("10.01", 0, 100), iade("12.01", 1, 200)], bekle: [[300, 900, 900, 900], [300], [300, 300]] },
+  "iki faturası bir kartta, birincisi önceden 200 ödenmiş, ondan 150 iade": { adim: [parcaliFatura("01.09", 250, "05.12"), parcaliFatura("02.09", 350, "25.01"), parcaliFatura("03.09", 600, "15.12"), kart("04.09", 600, [["15.12", 300], ["06.02", 300]]), tahsilat("05.09", 200), kart("06.09", 400, [["25.01", 400]]), iade("10.01", 0, 150)], bekle: [[200, 850, 850, 850], [200, 300], [350]] },
+  "iki borcu bir kartta, birincisi (400) bölünmemiş ve ödenmiş, ondan 200 iade": { adim: [parcaliFatura("01.09", 350, "20.09"), kart("02.09", 350, [["15.12", 350]]), parcaliFatura("04.09", 400, "05.11"), borcYaz("06.09", 600), kart("06.09", 1000, [["25.01", 300], ["15.02", 300]]), tahsilat("10.09", 600), iade("10.01", 1, 200)], bekle: [[0, 250, 550, 550], [0], [250, 300]] },
+});
 // Öbür işin kartı 460'ı kendi ödemesiyle kapatır; cariden önceden alınmış 120 bu işe kalır. Kilitliyken beklenen satırlar: [Tutar, Ödenen, İade, Kalan].
 const [ilkIs, sonIs] = [[parcaliFatura("04.09", 460, "17.10"), kart("05.09", 460, [["17.02", 460]]), tahsilat("09.09", 120)], parcaliFatura("17.09", 370, "25.10")];
 const KARTTA_50_ACIK = [["04.10", 60], ["20.11", 120], ["10.12", 140]]; // 370'in 50'si bölünmemiş: faturanın vadesiyle (25 Ekim) sıraya girer
