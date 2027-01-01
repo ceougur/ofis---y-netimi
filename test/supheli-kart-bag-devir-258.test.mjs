@@ -30,7 +30,9 @@ const tahsilatYaz = (gun, tutar, bagli) => once(elle(gun, async (p, o) => {
 describe("Devri durduran faturaya bağlı çek / tahsilat (ET-55)", { concurrency: false }, () => {
   it("ileti cariyi, kaydı, tutarı, tarihi ve çareyi yazar; şüphelisiz ve bağsız cariler geçmez; çareden sonra devir tamamlanır", async () => {
     const hucreler = {
-      CEK: { adim: [fatura("01.12", 900, "10.12"), fatura("15.12", 500, "25.12"), supheli("20.12", 300), cekBagli("04.01", 200), once(borcKarti("04.01", "28.12", 1100, 3, "10.01")), once(elle("04.01", (p, o) => cekDuzenle(p, o, { amount: "250" })))] },
+      CEK: { adim: [fatura("01.12", 900, "10.12"), fatura("15.12", 500, "25.12"), supheli("20.12", 300), once(borcKarti("04.01", "28.12", 1100, 3, "10.01")), cekBagli("04.01", 200), once(elle("04.01", (p, o) => cekDuzenle(p, o, { amount: "250" })))] },
+      // Karttan ÖNCE yazılmış çek, sonradan düzeltilse de eski sırasını korur (S-258-77 = A): şüpheliden düşer, devri durdurmaz, iletide geçmez (2.5.7'de düzeltme onu kartın arkasına atıyordu).
+      CEKONCE: { adim: [fatura("01.12", 900, "10.12"), fatura("15.12", 500, "25.12"), supheli("20.12", 300), cekBagli("04.01", 200, "Z5"), once(borcKarti("04.01", "28.12", 1100, 3, "10.01")), once(elle("04.01", (p, o) => cekDuzenle(p, o, { amount: "250" })))] },
       TAH: { adim: [fatura("01.12", 900, "10.12"), borcKarti("02.12", "02.12", 900, 3, "10.01"), supheli("20.12", 300), tahsilatYaz("04.01", 200, true)] },
       BAGSIZ: { adim: [fatura("01.12", 900, "10.12"), borcKarti("02.12", "02.12", 900, 3, "10.01"), supheli("20.12", 300), tahsilatYaz("04.01", 200, false)] },
       CEKCIRO: { adim: [...taksitli, cekBagli("04.01", 200, "Z2"), cekIslem("04.01", async p => {
@@ -62,7 +64,7 @@ describe("Devri durduran faturaya bağlı çek / tahsilat (ET-55)", { concurrenc
         assert.ok(ileti.neden.includes(`“Cari CEK” carisinin 04.01.2027 tarihli 250,00 TL tutarındaki çeki (Evrak No Z1, Fatura ${no.CEK})`), ileti.neden);
         assert.match(ileti.neden, new RegExp(`“Cari TAH” carisinin 04\\.01\\.2027 tarihli 200,00 TL tutarındaki tahsilatı \\((Makbuz [^,)]+, )?Fatura ${no.TAH}\\)`));
         const metin = JSON.stringify(ileti);
-        for (const yok of ["Cari BAGSIZ", "Cari SUPHESIZ", "program hatas", "invoice", "account-", "doubtful", "undefined", "null,"]) assert.ok(!metin.replace(/"nereye":\{[^}]*\}/, "").includes(yok), `iletide “${yok}”: ${metin}`);
+        for (const yok of ["Cari BAGSIZ", "Cari SUPHESIZ", "Cari CEKONCE", "program hatas", "invoice", "account-", "doubtful", "undefined", "null,"]) assert.ok(!metin.replace(/"nereye":\{[^}]*\}/, "").includes(yok), `iletide “${yok}”: ${metin}`);
         assert.match(ileti.neYapmali[0], /Düzenle ile açın .*Kapatılacak Fatura'yı “Otomatik” yapıp kaydedin/);
         // Bağımsız inceleme (31.12.2026): işlem görmüş evrakta kutu kapalı, sunucu 409 verir → çare önce geri almayı, sonra işlemi yeniden girmeyi söyler.
         assert.match(ileti.neYapmali[1], /^Tahsil ya da ciro edilmiş evrakta \(Evrak No Z2, Z3\) .*son işlemi geri alın, Kapatılacak Fatura'yı “Otomatik” yapın, sonra işlemi aynı günle yeniden girin/);
@@ -88,7 +90,7 @@ describe("Devri durduran faturaya bağlı çek / tahsilat (ET-55)", { concurrenc
         const supheliKalan = async o => (await p.ok("şüpheli", p.api.get(p.w(`accounts/${o.C}/doubtful`)))).records.filter(row => row.status === "open").reduce((sum, row) => sum + row.remainingMinor, 0);
         const okunan = {};
         for (const [ad, o] of Object.entries(O)) okunan[ad] = [Math.round((await p.ok("cari", p.api.get(p.w(`accounts/${o.C}`)))).totals.balance * 100) / 100, (await supheliKalan(o)) / 100];
-        assert.deepEqual(okunan, { CEK: [1150, 50], TAH: [700, 100], BAGSIZ: [700, 100], CEKCIRO: [700, 100], CEKNAKIT: [700, 100], CEKBANKA: [700, 100], SUPHESIZ: [700, 0] });
+        assert.deepEqual(okunan, { CEK: [1150, 50], CEKONCE: [1150, 50], TAH: [700, 100], BAGSIZ: [700, 100], CEKCIRO: [700, 100], CEKNAKIT: [700, 100], CEKBANKA: [700, 100], SUPHESIZ: [700, 0] });
       },
     });
   });
