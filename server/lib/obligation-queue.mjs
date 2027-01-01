@@ -1968,10 +1968,26 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       }
     }
   };
+  // S-258-50 = A: değersiz yazılan tutar kendi borcundan düşer: önce satırın sakladığı borç, o borç kalmadıysa (taksitler yeniden dağıtılmış) aynı faturanın ya da kartın öbür kalemi. Artanı (borç arada
+  // ödenmiş) ve dökümü boş satır bugünkü gibi vadesi en önce gelene gider.
+  const closeWriteOff = (item, against, debts) => {
+    const open = [...against].sort(s2);
+    for (const debt of debts) {
+      let rest = debt.minor;
+      for (const fits of [other => other.key === debt.key, other => debtHomeOf(other, debt)]) for (const other of open) {
+        const take = fits(other) && !(mode === "side" && other.linkedOnly) ? Math.min(item.left, rest, other.left) : 0;
+        if (!(take > 0)) continue;
+        close(other, item, take, "auto", item.born > other.born ? item.born : other.born);
+        other.closures.at(-1).own = true;
+        rest -= take;
+      }
+    }
+  };
   function meet(item, lists, against) {
     if (against.length) {
       const discount = discountOf(item);
       if (discount) closeDiscount(item, against, discount);
+      if (item.line?.origin === "doubtful") closeWriteOff(item, against, input.writeOffs?.get(String(item.line.id)) || []);
       if (mode === "net" && item.due && item.sign < 0) against.sort((a, b) => (isPurchaseReturn(a) === isPurchaseReturn(b) ? s2(a, b) : isPurchaseReturn(a) ? -1 : 1));
       else against.sort(s2);
       for (const other of against) {
@@ -2243,7 +2259,7 @@ function assemble(input, side, net) {
   const { invoices = [], today = "", doubtfulRecords = [] } = input;
   const byId = new Map(invoices.map(invoice => [invoice.id, invoice]));
   const tl = minor => roundMoney(minor / 100);
-  const closerOf = (closure, mode = closure.mode) => {
+  const closerOf = (closure, mode = closure.own ? "linked" : closure.mode) => {
     const line = closure.payer?.line || {};
     return { id: line.id || closure.payer?.lineId || "", date: line.date || closure.date || "", label: line.label || "", note: line.note || "", method: line.method || "", amount: tl(closure.amount), mode };
   };

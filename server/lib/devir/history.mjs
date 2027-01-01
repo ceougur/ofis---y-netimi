@@ -142,12 +142,13 @@ const nameOf = (store, accountId) => {
 };
 const unreadable = (store, accountId) => new HttpError(500, `Carinin devir geçmişi okunamadı (cari “${nameOf(store, accountId)}”). Yönetim › Yıl Sonu Devri'nden Devri Yenile'yi çalıştırın; sürerse destek ekibine yazın.`, { code: "devir-history-unreadable" });
 
-/** Ayrıştırılmış gövde → { year, runId, createdAt, summary, lines, invoices, numbers, links, chequeEvents, reversals, offsets, dueDates, promises, linkTimes, linkMoments, posRefunds, posSales, aliases }. */
+/** Ayrıştırılmış gövde → { year, runId, createdAt, summary, lines, invoices, numbers, links, chequeEvents, reversals, offsets, dueDates, promises, linkTimes, linkMoments, posRefunds, posSales, aliases, writeOffs }. */
 function historyOf({ year, runId, createdAt, summary, body }) {
-  const { l, i, o = [], r = [], s = [], a = [] } = body;
+  const { l, i, o = [], r = [], s = [], a = [], w = [] } = body;
   const history = {
     year: String(year), runId, createdAt, summary, lines: l.map(unpackLine), invoices: [], numbers: new Map(), links: new Map(), chequeEvents: new Map(), reversals: new Map(),
     dueDates: new Map(), promises: new Map(), linkTimes: new Map(), linkMoments: new Map(), posRefunds: new Map(r), posSales: new Map(s), aliases: new Map(a),
+    writeOffs: new Map(w.map(([id, debts]) => [id, debts.map(([key, invoice, plan, minor]) => ({ key, invoice, plan, minor }))])),
     offsets: o.map(([id, invoiceId, counterType, counterId, minor, date, createdAt]) => ({ id, invoiceId, counterType: counterType ? "entry" : "invoice", counterId, amount: unpackMoney(minor), date: unpackDay(date), note: "", createdAt: unpackAt(createdAt) })),
   };
   for (const packed of i) {
@@ -442,7 +443,7 @@ export function mergeHistory(live, history, needs) {
     if (origin && history.posSales.has(origin)) posRefunds.set(line.id, history.posSales.get(origin));
   }
   return {
-    ...live, lines, invoices, links, chequeEvents, reversals, offsets, posRefunds,
+    ...live, lines, invoices, links, chequeEvents, reversals, offsets, posRefunds, writeOffs: joined(history.writeOffs, pick(live.writeOffs, kept)),
     dueDates: joined(history.dueDates, pick(live.dueDates, kept)), promises: joined(history.promises, pick(live.promises, kept)),
     linkTimes: joined(history.linkTimes, pick(live.linkTimes, kept)), linkMoments: joined(history.linkMoments, pick(live.linkMoments, kept)),
     archiveReturns: null, devir: devirIndex(rows, history),
@@ -615,6 +616,8 @@ export function documentRowIds(history) {
 }
 
 // ---------- Yazma (yalnız devir) ----------
+/** Değersiz satırlarının düştüğü borçlar (S-258-50 = A); yalnız böyle satırı olan carinin gövdesine yazılır. */
+const withWriteOffs = rows => (rows.length ? { w: rows.map(([id, debts]) => [id, debts.map(({ key, invoice, plan, minor }) => [key, invoice, plan, minor])]) } : {});
 /** Budamadan ÖNCE: bütün carilerin eski yıl girdisi (önceki devrin geçmişi dahil). input: createObligationInput örneği. */
 export function collectHistory(store, input, K) {
   const accounts = new Map();
@@ -646,6 +649,7 @@ export function collectHistory(store, input, K) {
         r: own(given.posRefunds),
         s: [...(old?.posSales || []), ...lines.filter(line => posSales.has(line.id)).map(line => [posSales.get(line.id), line.id])],
         a: [...(old?.aliases || [])],
+        ...withWriteOffs(own(given.writeOffs)),
       },
     });
   }
