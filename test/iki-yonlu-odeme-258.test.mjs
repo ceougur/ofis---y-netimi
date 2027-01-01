@@ -8,7 +8,7 @@
 //   diziler bağımsız modelle: test/bagimsiz/cari/senaryolar/r*-iki-yonlu-*.json (npm run test:kahin-cari).
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
-import { DEVIR_GUNU, OCAK, alis, cek, elle, fatura, g, iade, kos, odeme, once, parcaliFatura, sorgu, tahsilat, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
+import { DEVIR_GUNU, OCAK, alis, cek, elle, fatura, faturaya, g, iade, kos, odeme, once, parcaliFatura, sorgu, tahsilat, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
 import { hucreKurus } from "./fixtures/para-254-ortak.mjs";
 
 const ortak = gun => elle(gun, (p, o) => p.ok("tür", p.api.put(p.w(`accounts/${o.C}`), { name: o.ad, type: "other" }))); // Gider Ödemesi müşteri türündeki caride işaretlenmez
@@ -36,6 +36,8 @@ const H = {
   "biz iade ettik": { adim: [parcaliAlis("16.09", 10000, "30.09"), fatura("28.09", 12000, "28.10"), odeme("03.10", 10000), tahsilat("04.10", 12000), iade("11.11", 0, 6000)], acik: [0, 0], bakiye: 6000, gecikmis: 6000, acikKalem: ["2026-10-03 6000"] },
   // 10.000 satış, 10.000 alışla netleşmişti; 4.000'lik mal geri gelince satışın 6.000'i kalır, alışın 4.000'i bizim borcumuzdur (kendi vadesiyle; iadenin artanı boşta durmaz).
   "netleşmiş satıştan mal geri geldi": { adim: [parcaliFatura("01.09", 10000, "30.09"), alis("05.09", 10000, "10.10"), iade("20.10", 0, 4000)], acik: [6000, 10000], bakiye: -4000, gecikmis: 0, acikKalem: ["2026-10-10 -4000"] },
+  // Parası faturasına bağlanmış satıştan mal geri gelince iadenin 4.000'i boştadır: önce müşterinin öbür satışını (o da alışla netleşmişti) kapatır, açılan alış bizim borcumuzdur.
+  "ödenmiş satıştan mal geri geldi": { adim: [parcaliFatura("01.09", 10000, "30.09"), faturaya("10.09", 0, 10000), alis("15.09", 8000, "15.10"), fatura("20.09", 8000, "20.10"), iade("25.10", 0, 4000)], acik: [0, 8000, 4000], bakiye: -4000, gecikmis: 0, acikKalem: ["2026-10-15 -4000"] },
   "iki yönde iade": { adim: [parcaliFatura("16.09", 10000, "30.09"), parcaliAlis("28.09", 12000, "28.10"), tahsilat("03.10", 10000), odeme("04.10", 12000), iade("11.11", 0, 6000), iade("12.11", 1, 3000)], acik: [0, 0], bakiye: -3000, gecikmis: 0, acikKalem: [] },
   // 10.10'da satış ilk alışla netleşti, müşteri o gün ayrıca 3.000 verdi (o günün netleşmesi yerinde kalır, S97 = A). Ödememiz ilk alışı kapatınca satış yeniden açılır: önce müşterinin kendi 3.000'i, kalan 2.000 ikinci alışla.
   "aynı gün netleşme ve aynı gün para": { adim: [alis("01.10", 5000, "05.10"), alis("07.10", 3000, "08.10"), fatura("10.10", 5000, "10.10"), tahsilat("10.10", 3000), odeme("20.10", 5000)], acik: [0, 3000, 2000], bakiye: -1000, gecikmis: 0, acikKalem: ["2026-10-08 -1000"] },
