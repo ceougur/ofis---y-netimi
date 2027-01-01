@@ -88,6 +88,44 @@ describe("15/3 — tek taksit, mahsup, taksit grubu", () => {
     await ret(P, "kart küçüldü", () => P.geri(id), "plan-item-restore", [/taksitleri bu arada yeniden düzenlendi \(taksitler 0,00 TL, kart 0,00 TL; 300,00 TL sığmıyor\)/]);
   });
 
+  // Rastgele ikizde bulundu (tohum 22, dizi 93): iade, taksit Silinenler'deyken yazılınca taksitlere eksik taksitle paylaştırılıyordu.
+  it("taksit silinmişken yazılan iade: taksit dönünce iade, hiç silinmemiş gibi yeniden paylaştırılır", async () => {
+    const I = await P.urun("Pul");
+    await P.stok(I, 50, 1, "2026-09-01");
+    const sonuc = [];
+    for (const [ad, silip] of [["Taksiti Silinen", true], ["Hiç Silinmeyen", false]]) {
+      const C = await P.cari(ad);
+      await P.stok(I, 7, 100, "2026-10-01", { kind: "out", pay: "account", accountId: C, installments: { count: 3, firstDue: "2026-10-15" } });
+      const kart = P.store.get("SELECT id FROM plans WHERE account_id = ?", C).id;
+      const { id } = (await taksitler(kart))[1];
+      if (silip) await P.ok("taksit sil", P.api.del(`${W}plans/${kart}/items/${id}`));
+      await P.stok(I, 2, 100, "2026-10-05", { kind: "in", reason: "return", pay: "account", accountId: C });
+      const arada = (await taksitler(kart)).map(t => t.amount);
+      if (silip) await P.geri(id).then(res => assert.equal(res.status, 200, JSON.stringify(res)));
+      sonuc.push({ arada, son: (await taksitler(kart)).map(t => t.amount) });
+    }
+    assert.equal(sonuc[0].arada.length, 2, "ön koşul: iade iki taksitli karta yazıldı");
+    assert.notDeepEqual(sonuc[0].arada, [sonuc[1].son[0], sonuc[1].son[2]], "ön koşul: iade eksik kartta başka paylaştı");
+    assert.deepEqual(sonuc[0].son, sonuc[1].son);
+  });
+
+  // Rastgele ikizde bulundu (tohum 21, dizi 53): iki iadenin kestiği taksit silinir, iadelerden biri geri alınır; kart öbür taksitlere büyür.
+  it("taksit silinmişken iade geri alınıp kart büyüdüyse kesik taksit eklenmez: nedeniyle reddedilir", async () => {
+    const [D, I] = [await P.cari("Büyüyen"), await P.urun("Rondela")];
+    await P.stok(I, 50, 1, "2026-09-01");
+    await P.stok(I, 10, 100, "2026-10-01", { kind: "out", pay: "account", accountId: D, installments: { count: 4, firstDue: "2026-10-15" } });
+    const kart = P.store.get("SELECT id FROM plans WHERE account_id = ?", D).id;
+    const iade = await P.stok(I, 6, 100, "2026-10-05", { kind: "in", reason: "return", pay: "account", accountId: D });
+    await P.stok(I, 3, 100, "2026-10-06", { kind: "in", reason: "return", pay: "account", accountId: D });
+    const { id } = (await taksitler(kart))[0];
+    await P.ok("taksit sil", P.api.del(`${W}plans/${kart}/items/${id}`));
+    await P.ok("iade sil", P.api.del(`${W}stock/${I}/moves/${iade}?cashForce=1&force=1`));
+    const once = await taksitler(kart);
+    assert.ok(!once.some(item => item.id === id), "ön koşul: taksit kendiliğinden gelmedi");
+    await ret(P, "kart büyüdü", () => P.geri(id), "plan-item-restore", [/silindikten sonra bir iade geri alındı/]);
+    assert.deepEqual(await taksitler(kart), once);
+  });
+
   it("kaldırılan mahsup: aynı gün, tutar ve belgelerle; iki belgenin ödenme durumu eski hâlinde", async () => {
     const f = await P.fatura(C, "2026-10-01", [hizmet(1, 900)]);
     const a = await P.fatura(C, "2026-10-02", [hizmet(1, 300)], {}, { kind: "purchase", number: "A2" });

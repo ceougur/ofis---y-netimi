@@ -1914,7 +1914,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
 
   /** Silinenler'den geri yükleme (2.5.8, S-258-34 = A): aynı vade, tutar ve açıklama; hâlâ bağsız duran tahsilatları yeniden bağlanır. */
   function restoreItem(user, item, { row, rowid, entries = [], total = 0, sum = 0, others = "", trace = 0 }) {
-    const plan = store.get("SELECT id, name, total, deleted_at AS deletedAt FROM plans WHERE id = ?", row.plan_id);
+    const plan = store.get("SELECT id, name, total, account_id AS accountId, deleted_at AS deletedAt FROM plans WHERE id = ?", row.plan_id);
     if (!plan) throw new HttpError(409, "Taksit geri yüklenmedi: taksit kartı artık yok.", { code: "plan-item-restore" });
     if (plan.deletedAt) throw new HttpError(409, `Taksit geri yüklenmedi: “${plan.name}” taksit kartı silinmiş. Önce kartı geri yükleyin.`, { code: "plan-item-restore" });
     // İadesi silinince ya da iptal edilince kart, silinen taksitle birlikte kendiliğinden eski taksitlerine büyümüş olabilir.
@@ -1928,6 +1928,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     if (roundMoney(left.amount + row.amount) > room + 0.004 || left.n >= MAX_ITEMS)
       throw new HttpError(409, `Taksit geri yüklenmedi: “${plan.name}” kartının taksitleri bu arada yeniden düzenlendi (taksitler ${tl(left.amount)}, kart ${tl(plan.total)}; ${tl(row.amount)} sığmıyor). Gerekiyorsa kartın taksitlerini elle düzeltin.`, { code: "plan-item-restore" });
     let bound = 0;
+    let cards = [];
     store.tx(() => {
       const free = Number(rowid) > 0 && !store.get("SELECT 1 AS found FROM plan_items WHERE rowid = ?", rowid);
       const values = { ...(free ? { rowid: Number(rowid) } : {}), ...row };
@@ -1935,8 +1936,10 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       for (const id of entries) bound += store.run("UPDATE plan_entries SET item_id = ? WHERE id = ? AND plan_id = ? AND item_id IS NULL", row.id, id, plan.id).changes;
       trash.markRestored(item.id, user);
       audit(user, "plan.item.restored", row.id, { planId: plan.id, planName: plan.name, dueDate: row.due_date, amount: row.amount });
+      // Taksit Silinenler'deyken yazılmış iadeler, taksit hiç silinmemiş gibi yeniden paylaştırılır (ikiz ilkesi; S-258-68 ve S-258-77 = A'nın yolu).
+      if (plan.accountId) cards = returnRecut()?.settleAfter(user, plan.accountId, item.deleted_at, `Taksit geri yüklendi: ${plan.name}`) || [];
     });
-    changed(user, { planId: plan.id });
+    for (const planId of new Set([plan.id, ...cards])) changed(user, { planId });
     const lost = entries.length - bound;
     return `Taksit “${plan.name}” kartına geri geldi.${lost ? ` Taksite bağlı ${lost} tahsilat bu arada silinmiş ya da başka taksite sayılmış; yeniden bağlanmadı.` : ""}`;
   }
