@@ -6,7 +6,11 @@
 // DERS 59 — hangi yanlış kod geçerdi? Devredeni saymayan: 2.100. Taksitliyi unutan: 4.100. Alışı katan: 5.550. Daha Fazla'da unutan: 2.100'e düşer.
 // Çalıştırma: node test/e2e/senaryo-devir-fatura-258.mjs
 import "../fixtures/surec-saati-sabah.mjs";
+import { renameSync } from "node:fs";
+import { archiveFileOf } from "../../server/lib/devir/archives.mjs";
 import { devret } from "../fixtures/ikiz-255-ortak.mjs";
+import { dataDirOf } from "../fixtures/devir-d4c1-ortak.mjs";
+import { faturaGovdesi } from "../fixtures/siparis-fatura-258.mjs";
 import { createUser, installPageClock } from "../helpers.mjs";
 import { UST, W, ortam } from "./gider-255-ortak.mjs";
 
@@ -40,6 +44,9 @@ try {
   await must("karttan", api.post(`${W}/plans/${planId}/entries`, { kind: "in", amount: "100", method: "cash", date: "2026-12-10", cashForce: true }));
   await fatura(kaya, 600, "2026-12-05", "2027-03-05");
   await fatura(kum, 650, "2026-11-01", "2026-12-01", { kind: "purchase", number: "A-1" });
+  // Peşin faturalanan sipariş (100 sandalyenin 60'ı): açık fatura sayılarını değiştirmez.
+  const siparis = await must("sipariş", api.post(`${W}/offers`, { kind: "order", issueDate: "2026-12-10", accountId: demir, lines: [{ name: "Sandalye", qty: 100, unit: "Adet", unitPrice: 10, vatRate: 0 }] }));
+  const { number: siparisFaturasi } = await must("siparişten fatura", api.post(`${W}/invoices`, faturaGovdesi(siparis, [60], { payment: { cash: [{ amount: 600, method: "cash", lineKey: "p" }], cheques: [], endorse: [], rest: "open" } })));
   o.clock.freeze("2027-01-05T12:00:00+03:00");
   await devret(api, company);
   o.clock.freeze("2027-01-20T12:00:00+03:00");
@@ -146,6 +153,27 @@ try {
     esit([(await gosterge(p))["Açık Bakiye"], await p.$(`${CUMLE} [data-act="carried-report"]`), await p.$eval(`${CUMLE} [data-act="carried-cards"]`, node => node.textContent)], ["₺4.900,00", null, "Taksit Kartları"], "Satış sekmesi");
     await shot("7-personel", p);
     await context.close();
+  });
+  await adim("8 Sipariş kartı: geçen yılın faturası arşiv yılıyla; arşiv dosyası yokken sayı uydurulmaz, neden bir kez yazar", async () => {
+    const KART = ".hof-modal-backdrop.is-visible .hof-offers-modal";
+    const kart = async () => {
+      await o.kapat();
+      await page.evaluate(id => void window.HOF.offers.open({ id }), siparis.id);
+      await page.waitForSelector(`${KART} .hof-offer-doc-lines`);
+      return { yazi: duz(await page.$eval(KART, node => node.innerText)), satir: await page.$$eval(`${KART} .hof-offer-doc-lines tbody td.num`, cells => cells.slice(0, 3).map(cell => cell.innerText.trim())), dugme: await page.$eval(`${KART} [data-act="invoice"]`, node => !node.disabled) };
+    };
+    const saglam = await kart();
+    esit([saglam.satir, saglam.dugme, saglam.yazi.includes(`${siparisFaturasi} · 2026 Arşivi`)], [["100 Adet", "60", "40"], true, true], "yeni yılda kalan");
+    await shot("8-siparis");
+    const dosya = archiveFileOf(dataDirOf(o, company), "2026");
+    renameSync(dosya, `${dosya}.yok`);
+    const kayip = await kart();
+    renameSync(`${dosya}.yok`, dosya);
+    esit([kayip.satir, kayip.dugme, kayip.yazi.split("2026 arşivi açılamadı").length - 1], [["100 Adet", "Hesaplanamıyor", "Hesaplanamıyor"], false, 1], "arşiv dosyası yok");
+    ok(kayip.yazi.includes("Arşivi açılamayan yılda kesilen faturalar burada görünmez.") && !kayip.yazi.includes("fatura kesilmedi"), "Faturalar bölümü 'kesilmedi' demez");
+    await shot("8-arsiv-yok");
+    esit((await kart()).satir, saglam.satir, "dosya dönünce");
+    await o.kapat();
   });
 } catch (error) {
   ok(false, `beklenmeyen hata: ${error.stack || error.message}`);

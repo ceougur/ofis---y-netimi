@@ -941,6 +941,8 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
   const cards = cardsAt(store, K);
   const cardById = new Map(cards.map(card => [card.id, card]));
   const cheques = chequesAt(store, K);
+  // 2.5.8: Devir Raporu'nun "kaç teklif ve sipariş geçti" satırı; silinmişler sayılmaz.
+  const tradeDocs = has(store, "trade_docs") ? Object.fromEntries(store.all("SELECT kind, COUNT(*) AS n FROM trade_docs WHERE deleted_at IS NULL GROUP BY kind").map(row => [row.kind, Number(row.n)])) : {};
   const repeats = has(store, "invoice_repeats")
     ? store.all("SELECT r.id, r.template_id AS templateId, r.next_date AS nextDate, COALESCE(i.number, '') AS templateNumber FROM invoice_repeats r LEFT JOIN invoices i ON i.id = r.template_id WHERE r.active = 1 AND i.issue_date <= ?", K)
     : [];
@@ -1041,6 +1043,7 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
     // 360 bakiyesinin K'deki türleri (KDV / stopaj / diğer): yeni yılın Vergi Ödemesi penceresi geçen yılın borcunu türüyle gösterir.
     taxShares: taxSharesOfEntries(store, entries),
     repeats,
+    tradeDocs,
     links,
     looseLinks: linkRowsOf(store, looseReceipts),
     offsetReservations: offsetRows,

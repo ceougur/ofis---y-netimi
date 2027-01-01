@@ -994,7 +994,7 @@
       if (canDo(doc, "open")) steps.push(button("open", "Yeniden Aç"));
     }
     const edits = manage ? [button("edit", "Düzenle", { off: !canDo(doc, "edit"), tip: blocks.edit }), button("copy", "Kopyala", { tip: `Aynı kalemlerle yeni ${name.one.toLocaleLowerCase("tr-TR")}` }), button("delete", "Sil", { danger: true, off: !canDo(doc, "delete"), tip: blocks.delete })] : [];
-    const why = manage ? [["Düzenle", blocks.edit], ["Sil", blocks.delete], ["Kabul Edildi", ["waiting", "expired", "orphan"].includes(doc.state) ? blocks.accept : ""], ["", order && ["open", "partial", "unknown"].includes(doc.state) ? invoiceWhy(doc) : ""]].filter(([, text]) => text) : [];
+    const why = manage ? [["Düzenle", blocks.edit], ["Sil", blocks.delete], ["Kabul Edildi", ["waiting", "expired", "orphan"].includes(doc.state) ? blocks.accept : ""], ["", order && ["open", "partial", "unknown"].includes(doc.state) ? invoiceWhy(doc) : ""]].filter(([, text]) => text && text !== doc.remainingError) : []; // kalan hesaplanamıyorsa nedeni aşağıda bir kez yazar
     const left = value => (value === null || value === undefined ? '<span class="hof-muted">Hesaplanamıyor</span>' : esc(qtyText(value)));
     const lines = doc.lines
       .map((line, index) => `<tr><td>${index + 1}</td><td><b>${esc(line.name)}</b>${line.code ? `<small>${esc(line.code)}</small>` : ""}${line.description ? `<small>${esc(line.description)}</small>` : ""}${line.itemDeleted ? '<small class="hof-inv-warn">Stok kartı silinmiş</small>' : ""}</td>
@@ -1009,6 +1009,8 @@
         return `<li>${link} · ${esc(dayText(item.issueDate))} · ${esc(curMoney(item.payable, item.currency))} · ${esc(item.statusLabel)}</li>`;
       })
       .join("");
+    // Okunamayan arşiv "fatura yok" demek değildir.
+    const noInvoices = doc.remainingError ? "Arşivi açılamayan yılda kesilen faturalar burada görünmez." : invoices ? "" : "Bu siparişten fatura kesilmedi.";
     const linked = order ? doc.source : doc.order;
     // Elle yazılan teklif cariye bağlı değildir; kabul edilince siparişinin carisi gösterilir.
     const owner = doc.accountId ? { id: doc.accountId, name: party.name, deleted: doc.accountDeleted } : doc.order?.accountId ? { id: doc.order.accountId, name: doc.order.accountName, deleted: doc.order.accountDeleted } : null;
@@ -1042,7 +1044,7 @@
       </dl>
       <div class="hof-rep-table"><table class="hof-table hof-inv-doc-lines hof-offer-doc-lines"><thead><tr><th>#</th><th>Ürün / Hizmet</th><th class="num">${order ? "Sipariş" : "Miktar"}</th>${order ? '<th class="num">Faturalanan</th><th class="num">Kalan</th>' : ""}<th class="num">Birim Fiyat</th><th class="num">İsk.</th><th class="num">KDV</th><th class="num">Tutar</th></tr></thead><tbody>${lines}</tbody></table></div>
       <div class="hof-inv-bottom">
-        <section class="hof-inv-pay">${order ? `<h4>Faturalar</h4>${invoices ? `<ul class="hof-inv-paylist">${invoices}</ul>` : '<p class="hof-muted">Bu siparişten fatura kesilmedi.</p>'}` : ""}<h4>Not</h4><p class="${doc.note ? "hof-offer-note" : "hof-muted"}">${esc(doc.note || "Not yok.")}</p></section>
+        <section class="hof-inv-pay">${order ? `<h4>Faturalar</h4>${invoices ? `<ul class="hof-inv-paylist">${invoices}</ul>` : ""}${noInvoices ? `<p class="hof-muted">${noInvoices}</p>` : ""}` : ""}<h4>Not</h4><p class="${doc.note ? "hof-offer-note" : "hof-muted"}">${esc(doc.note || "Not yok.")}</p></section>
         <section class="hof-inv-sum">${totalsHtml(doc.totals, doc.pricesIncludeVat, cur, doc.amountInWords)}</section>
       </div>`,
     );

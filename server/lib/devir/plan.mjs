@@ -910,7 +910,7 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
       oncekiYillar: closing.priorResults,
       ...(closing.aktarimlar.length ? { aktarimlar: closing.aktarimlar } : {}),
     },
-    newYear: { kasa: cash, banka: bank, cariler: accounts, digerAltDefter: other, kartlar: cards, evraklar: cheques, stok: stock, supheli: doubtful, vergi: vat, acilisFisi: openingVoucher, baglar: links, mahsupAyirmalari: offsetPlan, sablonlar: repeats, budama: prune, pos: posCarry },
+    newYear: { kasa: cash, banka: bank, cariler: accounts, digerAltDefter: other, kartlar: cards, evraklar: cheques, stok: stock, supheli: doubtful, vergi: vat, acilisFisi: openingVoucher, baglar: links, mahsupAyirmalari: offsetPlan, sablonlar: repeats, teklifSiparis: { teklif: facts.tradeDocs?.offer || 0, siparis: facts.tradeDocs?.order || 0 }, budama: prune, pos: posCarry },
     degismezler: invariants,
     sorunlar: problems,
     sayilar: counts,
