@@ -41,8 +41,9 @@ const STOCK_RETURNS = new Set(["return", "preturn"]);
 const isReturnPayer = payer => Boolean(payer?.line) && ((payer.line.origin === "stock" && STOCK_RETURNS.has(payer.line.stockReason)) || payer.line.origin === "doubtful");
 // Taksiti kapatanın türü (lib/devir/history.mjs CLOSURE_KINDS): iki yükümlülüğün netleşmesi (alış, Alacak Yaz) ne tahsilat ne iadedir. devirKapanis: devrin açılış ödemesinin türü yazılı parçası (withDevir).
 const closureTypeOf = payer => payer?.devirKapanis || (payer?.due ? (isCreditNote(payer) ? "alacak" : "alis") : isReturnPayer(payer) ? "iade" : "tahsilat");
-// Alacak Yaz satırı; devirle gelen alacak kaleminde kalemin türü (lib/devir/plan.mjs itemText "Devir: Alacak Yaz (…)"). Öbür yükümlülükler alıştır (fatura, alış kartı, faturasız alış).
-const isCreditNote = ({ line }) => line?.origin === "account" && line.kind === "credit" && (!DEVIR_ITEM_LINE.test(String(line.id)) || String(line.note || "").startsWith("Devir: Alacak Yaz ("));
+// Alacak Yaz (kind "credit") / Borç Yaz ("debt") satırı; devirle gelen kalemde kalemin türü (lib/devir/plan.mjs itemText "Devir: Alacak Yaz (…)"). Öbür yükümlülükler alıştır (fatura, alış kartı, faturasız alış).
+export const isNoteLine = (line, kind) => line?.origin === "account" && line.kind === kind && (!DEVIR_ITEM_LINE.test(String(line.id)) || String(line.note || "").startsWith(kind === "credit" ? "Devir: Alacak Yaz (" : "Devir: Borç Yaz ("));
+const isCreditNote = ({ line }) => isNoteLine(line, "credit");
 const EPS = 0; // kuruşla çalışılır
 
 /** Denetim izinden kilit geçmişi: [{ at, value }] (yazım sırasıyla). rows: audit_events (ledger.period.locked / unlocked) { at, payload }. */
@@ -553,7 +554,8 @@ export function buildObligations(given) {
   Object.defineProperty(result, "offsetShares", { get: () => (shares ||= closureShares(net, offsetIdOf)), enumerable: false, configurable: true });
   Object.defineProperty(result, "returnShares", { get: () => (returns ||= closureShares(net, returnIdOf)), enumerable: false, configurable: true });
   // 2.5.4 D1 tur 2: aynı okuyucu için bir kalemi kapatanlar (NET geçiş, kuyruğun işlediği sırayla; ters kayıt değil). born: kapatan paranın KENDİ günü (avansta kapanış gününden, date, öncedir).
-  const closuresOf = key => (net.itemByKey.get(key)?.closures || []).filter(closure => !closure.reverse).map(({ payer, amount, mode, date }) => ({ lineId: payer?.lineId || "", kind: payer?.kind || "", born: payer?.born || "", date: date || "", mode, minor: amount, type: closureTypeOf(payer) }));
+  // 2.5.8 (S-258-111): reverse — alacak tarafındaki kalemin (alış belgesi) karşılandığı kalemler; Borç Yaz "alacak", satış / taksit "alis" türünde (karşı yönün belgesi).
+  const closuresOf = (key, reverse = false) => (net.itemByKey.get(key)?.closures || []).filter(closure => Boolean(closure.reverse) === reverse).map(({ payer, amount, mode, date }) => ({ lineId: payer?.lineId || "", kind: payer?.kind || "", born: payer?.born || "", date: date || "", mode, minor: amount, type: reverse && isNoteLine(payer?.line, "debt") ? "alacak" : closureTypeOf(payer) }));
   Object.defineProperty(result, "closuresOf", { value: closuresOf, enumerable: false, configurable: true });
   // 2.5.5: bir ödeme satırının NET geçişte kapattığı kalemler (lib/expense-payment.mjs): [{ kind, born, minor }]; kind "payment" = cariden alınmış para.
   const spentOn = lineId => (net.itemByKey.get(`line:${lineId}`)?.closures || []).map(({ payer, amount }) => ({ kind: payer?.kind || "", born: payer?.born || "", minor: amount }));

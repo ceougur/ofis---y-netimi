@@ -5093,11 +5093,11 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const elsewhere = received - money.reduce((total, line) => total + line.here, 0);
     return { usable, ...(planned ? { checked: Boolean(own?.wanted), amount, split: roundMoney(rest - amount) } : {}), ...(elsewhere > 0 ? { note: { received: received / 100, elsewhere: elsewhere / 100, date: last, order: Boolean(doc.order) } } : {}) };
   }
-  /** "Kalanın Tamamını …" için: belgeyi kapatacak avans (TL). Belge deftere yazılacağı yerde, vadesiyle ölçülür. */
+  /** "Kalanın Tamamını …" için: belgeyi kapatacak avans ve ona kalan alacak (TL; lib/invoice-advance.mjs creditFor). Belge deftere yazılacağı yerde, vadesiyle ölçülür. */
   function creditView(body, doc, issuedId) {
     const due = openDueOf(body.payment && typeof body.payment === "object" ? body.payment : {}, doc);
     const own = issuedId ? { exceptId: issuedId, at: firstLineAt(issuedId, doc.account.id), ownCheques: ownCheques(issuedId).map(item => item.id) } : {};
-    return measuredCredit({ accountId: doc.account.id, kind: doc.kind, date: doc.date, dueDate: validDate(due) && due > doc.date ? due : doc.date, day: today(), ...own });
+    return measuredCredit({ accountId: doc.account.id, accountType: doc.account.type, kind: doc.kind, date: doc.date, dueDate: validDate(due) && due > doc.date ? due : doc.date, day: today(), ...own });
   }
   // Ön hesap her değişiklikte koşar: aynı veri durumunda aynı ölçüm yinelenmez.
   const remembered = measure => {
@@ -5133,7 +5133,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const orderForm = orderLinks.formView(doc, editedId);
     const advance = advanceView(user, body, doc, editedId);
     // S-258-92: "Kalanın Tamamını …" düğmesine basılınca sorulur.
-    const credit = body.askCredit && doc.account.id && ["sale", "smm", "purchase"].includes(doc.kind) ? creditView(body, doc, edited?.id || "") : 0;
+    const credit = body.askCredit && doc.account.id && ["sale", "smm", "purchase"].includes(doc.kind) ? creditView(body, doc, edited?.id || "") : { credit: 0, owed: 0 };
     const buyerIssues = doc.profile === "KAGIT" ? [] : partyIssues(doc.party, { profile: buyerProfileOf(doc.profile), role: "buyer", payable: c2(doc.money.payable) });
     ok(res, {
       kind: doc.kind,
@@ -5150,7 +5150,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       try: { net: c2(doc.money.net), vat: c2(doc.money.vat), withheld: c2(doc.money.withheld), stoppage: c2(doc.money.stoppage), payable: c2(doc.money.payable) },
       amountInWords: amountInWords(c2(t.payable), doc.currency),
       ...(advance ? { advance } : {}),
-      ...(credit > 0 ? { credit } : {}),
+      ...(credit.credit > 0 ? { credit: credit.credit } : {}),
+      ...(credit.owed > 0 ? { owed: { amount: credit.owed, toOffset: credit.toOffset } } : {}),
       party: doc.party,
       partyProblems: buyerIssues.map(issue => issue.text),
       // 2.4.4 (uzman UX9): sorunların cari kartındaki alanları — fatura formu "Cariyi Düzenle"de bunları zorunlu işaretler (denetimin kendisi değişmez).

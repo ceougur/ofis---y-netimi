@@ -441,6 +441,61 @@ try {
     await o.kapat();
   });
 
+  await adim("16. Kalanın Tamamını Tahsil Et müşterinin alacağını da yeniden istemez (S-258-111)", async () => {
+    const sayi = tutar => Number(tutar.replace("₺", "").replace(/\./g, "").replace(",", "."));
+    const ac = async (cari, scenario, fiyat) => {
+      await o.kapat();
+      await page.evaluate(([account, kind]) => void window.HOF.invoices.open({ account, scenario: kind }), [await must("cari", api.get(`${W}/accounts/${cari}`)), scenario]);
+      await page.waitForSelector(`${F} [data-l="0"][data-f="name"]`);
+      await kutu(`${F} [data-l="0"][data-f="name"]`, "Montaj");
+      await kutu(satir(0, "unitPrice"), String(fiyat));
+      await page.waitForFunction(sel => !document.querySelector(sel)?.disabled, `${F} [data-act="pay-rest"]`, { timeout: 8000 });
+      return sayi(await o.metin(`${F} [data-rest-amount]`));
+    };
+    const bas = async (soru, method = "cash") => {
+      await page.click(`${F} [data-act="pay-rest"]`);
+      await yazi(`${F} [data-pay-choose]`, soru, "soru");
+      await page.click(`${F} [data-act="pay-rest-method"][data-method="${method}"]`);
+    };
+    const tutarKutusu = `${F} [data-pay="cash"][data-i="0"][data-f="amount"]`;
+    const a = await o.cari("Alacaklı Müşteri", "customer", { openingBalance: "5000", openingSide: "credit", openingDate: "2026-01-02" });
+    const toplam = await ac(a, "service_sale", 25000);
+    ok(!(await page.$(`${F} [data-owed]`)), "düğmeye basılmadan alacak yazısı yok");
+    await bas("(5.000,00 TL alacağı düşüldü; faturayı kapatmak için Mahsup Et) hangi yolla tahsil edilsin?");
+    await page.waitForFunction(sel => document.querySelector(sel)?.value, tutarKutusu, { timeout: 8000 });
+    esit(sayi(await page.inputValue(tutarKutusu)), toplam - 5000, `alacak düşer (toplam ${toplam})`);
+    await yazi(`${F} [data-owed]`, "5.000,00 TL alacağı düşüldü; faturayı kapatmak için Mahsup Et.", "yazı kalanın altında durur");
+    await page.$eval(`${F} [data-owed]`, node => node.scrollIntoView({ block: "center" }));
+    await shot("16-alacak");
+    await page.click(`${F} [data-act="pay-rest"]`);
+    await page.click(`${F} [data-act="pay-rest-method"][data-method="cash"]`);
+    ok(await icinde("body", "Kalan tutar yok; carinin alacağı karşılıyor."), "ikinci basış yazmaz, nedenini söyler");
+    await kaydet();
+    await kartaDus();
+    esit(await o.bakiye(a), 0, "müşterinin borcu 0");
+
+    const b = await o.cari("Alacağı Büyük Müşteri", "customer");
+    await o.hareket(b, { kind: "credit", amount: 90000, date: "2026-11-03" });
+    await ac(b, "service_sale", 1000);
+    await bas("Kalan ₺0,00");
+    ok(await icinde("body", "Kalan tutar yok; carinin alacağı karşılıyor."), "alacak bütün tutarı karşılarsa satır açılmaz");
+    ok(!(await page.$(tutarKutusu)), "ödeme satırı yok");
+
+    const c = await o.cari("Borçlu Tedarikçi", "supplier");
+    await o.hareket(c, { kind: "debt", amount: 500, date: "2026-11-03" });
+    const alis = await ac(c, "expense_purchase", 1000);
+    await bas("(500,00 TL borcu düşüldü; faturayı kapatmak için Mahsup Et) hangi yolla ödensin?");
+    await page.waitForFunction(sel => document.querySelector(sel)?.value, tutarKutusu, { timeout: 8000 });
+    esit(sayi(await page.inputValue(tutarKutusu)), alis - 500, "alışta tedarikçinin borcu düşer");
+    await shot("16-alis");
+
+    await o.hareket(a, { kind: "credit", amount: 500, date: "2026-11-03" });
+    await ac(a, "service_sale", 1000);
+    await page.click(`${F} [data-rest="installments"]`);
+    await bas("(500,00 TL alacağı düşüldü) hangi yolla tahsil edilsin?");
+    await o.kapat();
+  });
+
   const denge = await must("Mutabakat Testi", api.get(`${W}/ledger/integrity`));
   esit(denge.ok, true, "Mutabakat Testi");
   esit(o.hatalar, [], "sayfa hatası yok");

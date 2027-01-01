@@ -530,7 +530,7 @@ export function translateDevir(result, input, net) {
     Object.defineProperty(result, name, { get: () => (own ||= shares(read())), enumerable: false, configurable: true });
   }
   const closuresOf = result.closuresOf;
-  Object.defineProperty(result, "closuresOf", { value: key => closuresOf(keyFor.get(key) || key), enumerable: false, configurable: true });
+  Object.defineProperty(result, "closuresOf", { value: (key, reverse) => closuresOf(keyFor.get(key) || key, reverse), enumerable: false, configurable: true });
   const heldOf = result.heldOf;
   Object.defineProperty(result, "heldOf", { value: key => heldOf(keyFor.get(key) || key), enumerable: false, configurable: true });
   return result;

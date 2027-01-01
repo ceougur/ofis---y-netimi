@@ -1635,9 +1635,18 @@
   // 2.8: "Kalanın Tamamını Öde" / "… Tahsil Et" (önceki "Tamamı Peşin"): kalan = ödenecek − girilen bütün ödemeler; tıklanınca yol sorulur.
   const payableOf = form => (form.calc ? form.calc.try?.payable ?? form.calc.totals.payable : 0);
   const restOf = form => Math.round((payableOf(form) - paidSum(form)) * 100) / 100;
-  // 2.5.8 (S-258-92 = A): "Kalanın Tamamını …" carinin avansını yeniden istemez; avansı düğmeye basılınca sunucu söyler (calc.credit).
-  const restDue = form => Math.max(0, Math.round((restOf(form) - (form.calc?.credit || 0)) * 100) / 100);
-  const creditNote = form => (form.calc?.credit > 0 && restOf(form) > 0.004 ? ` (${tlText(Math.min(form.calc.credit, restOf(form)))} avans düşüldü)` : "");
+  // 2.5.8 (S-258-92, 111 = A): "Kalanın Tamamını …" carinin avansını ve alacağını (tedarikçide borcunu) yeniden istemez; ikisini de düğmeye basılınca sunucu söyler (calc.credit, calc.owed).
+  const restDue = form => Math.max(0, Math.round((restOf(form) - (form.calc?.credit || 0) - (form.calc?.owed?.amount || 0)) * 100) / 100);
+  // Alacak faturayı kendiliğinden kapatmaz: kalanı Mahsup Et kapatır (taksitli belgede mahsup yoktur, alacak taksitlerden düşer).
+  const owedNote = form => {
+    const owed = Math.min(form.calc?.owed?.amount || 0, restOf(form) - (form.calc?.credit || 0));
+    const how = form.calc?.owed?.toOffset > 0.004 && form.pay.rest !== "installments" ? `; ${form.kind === "smm" ? "makbuzu" : "faturayı"} kapatmak için Mahsup Et` : "";
+    return owed > 0.004 ? `${tlText(owed)} ${form.side === "purchase" ? "borcu" : "alacağı"} düşüldü${how}` : "";
+  };
+  const creditNote = form => {
+    const notes = [form.calc?.credit > 0 && restOf(form) > 0.004 ? `${tlText(Math.min(form.calc.credit, restOf(form)))} avans düşüldü` : "", owedNote(form)].filter(Boolean);
+    return notes.length ? ` (${notes.join(", ")})` : "";
+  };
   const restVerb = form => (["sale", "smm", "purchase_return"].includes(form.kind) ? "Kalanın Tamamını Tahsil Et" : "Kalanın Tamamını Öde");
   function renderPay() {
     const form = view.form;
@@ -2014,7 +2023,7 @@
               form.pay.rest === "installments" && planOk
                 ? `<div class="hof-inv-pay-row"><label><span>Taksit Sayısı</span><input data-payf="installments.count" inputmode="numeric" value="${esc(form.pay.installments.count)}"></label><label><span>İlk Vade</span><input type="date" data-payf="installments.firstDue" value="${esc(firstDueOf(form))}" min="${esc(form.issueDate)}"></label><label><span>Aralık (Ay)</span><input data-payf="installments.everyMonths" inputmode="numeric" value="${esc(form.pay.installments.everyMonths)}"></label></div><small>Taksit kartı açılır; tahsilatlar taksitten düşer.</small>`
                 : `<div class="hof-inv-pay-row"><label><span>Vade Tarihi</span><input type="date" data-payf="dueDate" value="${esc(dueOf(form))}" min="${esc(form.issueDate)}"></label></div><small>${sale ? "Carinin borcu olarak kalır; Vade Takip'te görünür." : "Tedarikçiye borç olarak kalır; Vade Takip'te görünür."}</small>`
-            }<div data-advance-slot>${advanceHtml(form)}</div>
+            }<div data-advance-slot>${advanceHtml(form)}${paidSum(form) > 0 && !(restDue(form) > 0.004) && owedNote(form) ? `<div class="hof-inv-advance" data-owed><p>${esc(owedNote(form))}.</p></div>` : ""}</div>
           </div>`
         : form.calc
           ? `<p class="hof-inv-rest is-done">${sale ? "Tamamı tahsil edildi." : "Tamamı ödendi."}</p>`
@@ -2815,7 +2824,7 @@
         const rest = restDue(form);
         if (!(rest > 0.004)) {
           renderPay();
-          HOF.toast(restOf(form) > 0.004 ? "Kalan tutar yok; carinin avansı karşılıyor." : "Kalan tutar yok; ödeme tamam.", { type: "info" });
+          HOF.toast(restOf(form) > 0.004 ? `Kalan tutar yok; carinin ${form.calc?.credit > 0 ? "avansı" : form.side === "purchase" ? "borcu" : "alacağı"} karşılıyor.` : "Kalan tutar yok; ödeme tamam.", { type: "info" });
           return;
         }
         index = form.pay.cash.findIndex(item => item.method === method && !(amountNum(item.amount) > 0));
