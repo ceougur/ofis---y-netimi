@@ -5,6 +5,8 @@
 //   4. Tarih: gece yarısından sonra silinen kayıt, satırda yazan günde bulunur (sunucu UTC iken tarayıcı İstanbul).
 //   5. Arama açıkken Geri Yükle: satır düşer, süzgeç kalır, kayıt veri tabanında geri gelmiştir; son sayfanın son satırı geri yüklenince önceki sayfa gelir.
 //   6. Görünüm: kutular Değişiklik Geçmişi'ndekilerle aynı boy, yazı ve çerçeve; 1366 x 768 ve 390 x 844'te sayfa yana taşmaz.
+//   7. Birlikte silinenler (15/2): faturalar Fatura ekranından toplu silinir; Silinenler'de tek satır, açılınca belgeler; Hepsini Geri Yükle stok sorusunu bir kez sorar, dönemeyenin nedenini yazar.
+//   8. Yeni türler (15/3): taksit, mahsup, grup, banka hesabı, POS, personel kartı satırdan geri yüklenir; silme pencerelerinin sözü.
 // DERS 59 (beklenen ↔ yanlış kod): 1 "1–50 / 1.010" ↔ 1.000'de kesen · 2 tek satır ↔ yalnız açık sayfada arayan · 4 27.12 ↔ sunucunun gününe bakan (26.12) · 5 sayfa 21 → 20 ↔ boş sayfada kalan.
 // Çalıştırma: npm run test:senaryo-silinenler-258
 import { ADMIN_PASSWORD, installPageClock } from "../helpers.mjs";
@@ -170,6 +172,77 @@ try {
       ok(tasma[0] <= tasma[1], `${width}: sayfa yana taşmaz ${JSON.stringify(tasma)}`);
       await shot(`6-gorunum-${width}`);
     }
+  });
+  await adim("7. Birlikte silinen faturalar", async () => {
+    await o.page.setViewportSize({ width: 1366, height: 768 });
+    const gun = "2026-11-10";
+    const vida = await must("ürün", api.post(`${W}/stock`, { name: "Kelepçe", unit: "Adet" }));
+    await must("giriş", api.post(`${W}/stock/${vida.id}/moves`, { kind: "in", qty: "10", unitPrice: "1", date: "2026-11-09", pay: "none" }));
+    const belge = (satir, ek = {}) => must("fatura", api.post(`${W}/invoices`, { kind: "sale", accountId: cari, issueDate: gun, lines: [{ name: "", vatRate: 0, ...satir }], payment: { rest: "open" }, force: true, ...ek }));
+    const [stoklu, duz, alis] = [await belge({ itemId: vida.id, qty: 8, unitPrice: 10 }), await belge({ name: "Hizmet", qty: 1, unitPrice: 4000 }), await belge({ name: "Hizmet", qty: 1, unitPrice: 300 }, { kind: "purchase", number: "AL-9" })];
+    const bakiye = async () => (await must("cari", api.get(`${W}/accounts/${cari}`))).totals.balance;
+    const once = await bakiye();
+    await must("toplu sil", api.post(`${W}/invoices/bulk-delete`, { ids: [stoklu.id, duz.id, alis.id], force: true }));
+    // Silindikten sonra: aynı alış numarası yeniden girildi, stok başka satışla azaldı.
+    await belge({ name: "Hizmet", qty: 1, unitPrice: 20 }, { kind: "purchase", number: "AL-9" });
+    await belge({ itemId: vida.id, qty: 9, unitPrice: 1 });
+    await ac(o.page);
+    const ilk = (await satirlar(o.page))[0];
+    ok(ilk.includes("3 belge birlikte silindi") && ilk.includes("Satış Faturası: 2 belge, ₺4.080,00") && ilk.includes("Alış Faturası: 1 belge, ₺300,00"), ilk);
+    const uyeler = () => o.page.$$eval("#adm-trash tr.adm-trash-member:not([hidden])", rows => rows.map(row => row.innerText.replace(/\s+/g, " ")));
+    esit((await uyeler()).length, 0, "belgeler kapalı gelir");
+    await o.page.click("#adm-trash [data-batch-toggle]");
+    const acik = await uyeler();
+    ok(acik.length === 3 && [stoklu.number, duz.number, "AL-9"].every(no => acik.some(row => row.includes(no) && row.includes("Geri Yükle"))), `açılınca belgeler: ${acik.join(" | ")}`);
+    await shot("7-grup-acik");
+    for (const [width, height] of [[390, 844], [1366, 768]]) {
+      await o.page.setViewportSize({ width, height });
+      const tasma = await o.page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+      ok(tasma[0] <= tasma[1], `${width}: sayfa yana taşmaz ${JSON.stringify(tasma)}`);
+      await shot(`7-grup-${width}`);
+    }
+    await o.page.click("#adm-trash [data-batch-restore]");
+    const soru = o.page.locator(".hof-modal").last();
+    await soru.getByText("Yine de geri yüklensin mi?").waitFor({ timeout: 15000 });
+    const metin = (await soru.innerText()).replace(/\s+/g, " ");
+    ok(metin.includes("1 belge onay bekliyor") && metin.includes(stoklu.number) && metin.includes("Kelepçe") && !metin.includes("Yine de kaydedilsin mi"), `soru: ${metin}`);
+    await shot("7-soru");
+    await soru.getByRole("button", { name: "Yine de Geri Yükle" }).click();
+    const sonuc = o.page.locator(".hof-modal", { hasText: "Geri Yükleme Sonucu" });
+    await sonuc.waitFor({ timeout: 15000 });
+    const yazan = (await sonuc.innerText()).replace(/\s+/g, " ");
+    ok(yazan.includes("2 belge döndü, 1 belge dönemedi.") && /Alış Faturası AL-9 .*AL-9/.test(yazan), `sonuç: ${yazan}`);
+    await shot("7-sonuc");
+    await o.page.keyboard.press("Escape");
+    await sonuc.waitFor({ state: "detached", timeout: 15000 });
+    await o.page.waitForTimeout(300);
+    const kalan = (await satirlar(o.page))[0];
+    ok(kalan.includes("AL-9") && !kalan.includes("birlikte silindi"), `dönemeyen olağan satır: ${kalan}`);
+    // Alış (−300) dönmedi; yeni alış −20, yeni satış +9.
+    esit(Math.round((await bakiye()) * 100), Math.round((once + 300 - 20 + 9) * 100), "cari bakiyesi");
+    esit(store.get("SELECT group_concat(status) AS s FROM invoices WHERE id IN (?, ?)", stoklu.id, duz.id).s, "issued,issued", "iki satış kaydedilmiş döndü");
+  });
+  await adim("8. Yeni türler: satır, silme sözü, geri yükleme", async () => {
+    const kart = (await must("kart", api.post(`${W}/plans`, { name: "Duran Kart", total: "300", registeredOn: "2026-11-01", mode: "auto", count: "3", firstDue: "2026-12-15", everyMonths: 1 }))).id;
+    const taksit = store.get("SELECT id FROM plan_items WHERE plan_id = ? ORDER BY due_date LIMIT 1", kart).id;
+    await must("taksit sil", api.del(`${W}/plans/${kart}/items/${taksit}`));
+    const grup = (await must("grup", api.post(`${W}/plans/groups`, { name: "Yıldız Sitesi" }))).id;
+    await must("grup sil", api.del(`${W}/plans/groups/${grup}`));
+    await must("hesap", api.post(`${W}/bank/accounts`, { bankName: "Örnek", name: "Kapanan", kind: "demand", currency: "TRY", opening: { date: "2026-11-01", amount: "500", confirmed: true } }));
+    const hesap = son("bank_accounts");
+    await must("hesap sil", api.del(`${W}/bank/accounts/${hesap}`));
+    const kisi = await must("personel", api.post(`${W}/staff`, { fullName: "Zehra Çalışkan", position: "Muhasebe" }));
+    await must("personel sil", api.del(`${W}/staff/${kisi.id}`));
+    await ac(o.page);
+    await shot("8-yeni-turler");
+    for (const [ad, tur, not] of [["Zehra Çalışkan", "Personel Kartı", "30 gün saklanır"], ["Örnek · Kapanan", "Banka Hesabı", "açılış bakiyesi aynı gün ve tutarla"], ["Yıldız Sitesi", "Taksit Grubu", "geri döner"], ["1. taksit · 100,00 TL", "Taksit", "bağlı tahsilatlar"]]) {
+      const satir = o.page.locator("#adm-trash tr[data-id]", { hasText: ad });
+      const metin = (await satir.innerText()).replace(/\s+/g, " ");
+      ok(metin.includes(tur) && metin.includes(not), metin);
+      await bekleyerek(o.page, () => true, () => satir.getByRole("button", { name: "Geri Yükle" }).click());
+      ok(!(await satirlar(o.page)).some(row => row.includes(ad)), `${ad} listeden düştü`);
+    }
+    esit(store.get("SELECT (SELECT COUNT(*) FROM plan_items WHERE id = ?) AS t, (SELECT COUNT(*) FROM plan_groups WHERE id = ?) AS g, (SELECT COUNT(*) FROM bank_accounts WHERE id = ? AND deleted_at IS NULL) AS h, (SELECT COUNT(*) FROM staff_members WHERE id = ?) AS p", taksit, grup, hesap, kisi.id), { t: 1, g: 1, h: 1, p: 1 }, "dördü veri tabanında");
   });
 } catch (error) {
   ok(false, `beklenmeyen hata: ${error.stack || error.message}`);

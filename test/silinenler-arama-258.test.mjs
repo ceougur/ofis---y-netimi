@@ -244,9 +244,9 @@ describe("2.5.8 15/4 — her tür kendi süzgecinde", () => {
       assert.ok(!/total|people|Yönetici|Boş Kart/.test(JSON.stringify(red.data)), JSON.stringify(red.data));
     }
     const duz = await must("düz", selin.get(TRASH));
+    const sayfali = await hepsi(selin);
     assert.deepEqual(sayfali.rows.flatMap(row => row.members || [row]), duz);
     assert.ok(!JSON.stringify([duz, sayfali]).includes("Zehra"), "personel yetkisi olmayan silinmiş personel kartını görmez (15/3)");
-    assert.deepEqual(sayfali.rows, duz);
     assert.deepEqual(sayfali.people.map(person => person.name).sort(), [...new Set(duz.map(row => row.actorName))].sort(), "kişi listesi satırlarda yazan silenlerdir");
     assert.ok(!JSON.stringify(duz).includes("Gizli Kalem") && JSON.stringify(server.app.store.all("SELECT payload_json FROM trash")).includes("Gizli Kalem"));
     assert.equal((await hepsi(selin, { q: "gizli kalem" })).total, 0, "satırda yazmayan bilgi (faturanın kalemi) aranınca bulunmaz");
