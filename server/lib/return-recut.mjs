@@ -116,6 +116,8 @@ export function createReturnRecut({ store, audit, plans, sources }) {
         undoAll(user, rows, note);
         const changeStart = lastTrace();
         if (change) withoutThese(rows, () => change(true));
+        // Değişiklik silinmiş bir kartı geri getirdiyse (silinen fatura geri yüklendi) ölçüsü geri geldiği hâlidir.
+        if (change) for (const [id, card] of cardsOf(accountId)) if (!before.has(id)) before.set(id, card);
         const own = change ? tracesAfter(changeStart).filter(row => row.type === "plan.trimmed") : [];
         for (const { source, ...row } of rows) source.cut(user, row, note);
         const after = cardsOf(accountId);

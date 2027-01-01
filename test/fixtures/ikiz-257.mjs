@@ -183,7 +183,7 @@ async function taraf({ now, company = "" }) {
   const cekIslemi = (o, x, gun, action) => ok(x.a, api.post(w(`cheques/${o.cek[x.c]}/actions`), { action, date: gun(x.k), method: "cash", cashForce: true }));
   const silinen = async id => {
     const row = (await ok("Silinenler", api.get(adres("/api/admin/trash")))).find(item => item.ref === id || item.id.endsWith(`:${id}`));
-    if (!row) throw new Error(`Silinenler'de yok: ${id}`);
+    if (!row) throw Object.assign(new Error(`Silinenler'de yok: ${id}`), { ret: 404 });
     return row.id;
   };
   const adimlar = {
@@ -337,7 +337,7 @@ export async function ikizKos({ tohum = 1, adet = 40, yollar = Object.keys(YOLLA
           await is();
           return "";
         } catch (error) {
-          if (![400, 409].includes(error.ret)) throw new Error(`dizi ${no + 1} (${dizi.yol}): ${error.message}\n  ${yaz(dizi).join("\n  ")}`, { cause: error });
+          if (![400, 404, 409].includes(error.ret)) throw new Error(`dizi ${no + 1} (${dizi.yol}): ${error.message}\n  ${yaz(dizi).join("\n  ")}`, { cause: error });
           return error.kod || String(error.ret);
         }
       };
