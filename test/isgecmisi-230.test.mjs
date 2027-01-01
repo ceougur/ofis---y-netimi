@@ -6,6 +6,7 @@
 // bozuk telefon, bozuk tarih, sil → geri yükle → ikinci geri yükleme (409 "zaten"), iki kez sil (404).
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
+import { kartNumaralari } from "./fixtures/numara-okuyucular.mjs";
 import { createUser, loginAdmin, startTestServer } from "./helpers.mjs";
 
 // Sabit sahte saat (ders 13): haciz düşümü saat üzerinden hesaplanır; takvim gününe bağlı değildir.
@@ -97,6 +98,28 @@ describe("işlem geçmişi düzelt / sil / geri yükle (2.3.0 İz 5.6)", () => {
     phone = (await activity()).find(item => item.type === "phone" && item.id === id);
     assert.equal(phone.phone, "05334445566");
     assert.deepEqual(auditTypes(id), ["case.phone.created", "case.phone.updated", "case.phone.deleted", "case.phone.restored"]);
+  });
+
+  // S-258-103 = A: karta eklenen yurt dışı numara yazıldığı gibi durur; not yalın rakama çevrilince numaraya karışıyor, WhatsApp başkasına açılıyordu. Kutu tek numaralıktır, baştaki 00 da ülke kodudur.
+  it("telefon: yurt dışı numaranın notu numaraya karışmaz; Türk numarası yalın rakamlarıyla durur; dokunmadan kaydedilen değişmez", async () => {
+    const ekle = async phone => (await admin.post(`/api/workspace/cases/${encodeURIComponent(CASE)}/phones`, { phone, label: "Cep" })).data.data.id;
+    const oku = async id => (await activity()).find(item => item.id === id).phone;
+    for (const [yazi, duran, numara] of [
+      ["+49 1512 3456789 (2)", "+49 1512 3456789 (2)", "4915123456789"], ["+33 6 12 34 56 78 dahili 12", "+33 6 12 34 56 78 dahili 12", "33612345678"], ["+49 (0) 1512 3456789", "+49 (0) 1512 3456789", "4915123456789"],
+      ["0049 1512 3456789-12", "+49 1512 3456789-12", "4915123456789"], ["+43 664 12 34 56 10+2", "+43 664 12 34 56 10+2", ""], ["+53 5001 1122", "+53 5001 1122", "5350011122"],
+      ["+90 500 111 22 33 (eşi)", "+905001112233", "905001112233"], ["+500 111 22 33", "+5001112233", "905001112233"], ["0500 111 22 33", "05001112233", "905001112233"],
+    ]) {
+      const id = await ekle(yazi);
+      assert.deepEqual([await oku(id), kartNumaralari(await oku(id)).join()], [duran, numara], yazi);
+      assert.equal((await admin.put(`/api/workspace/phones/${id}`, { phone: duran, label: "Cep" })).status, 200);
+      assert.equal(await oku(id), duran, `dokunmadan kaydet: ${yazi}`);
+    }
+    // Önceki sürümde yalın rakamla eklenmiş numara da dokunmadan kaydedilince değişmez.
+    const id = await ekle("0500 111 22 33");
+    server.app.store.run("UPDATE phones SET phone = '0049151234567892' WHERE id = ?", id);
+    assert.equal((await admin.put(`/api/workspace/phones/${id}`, { phone: "0049151234567892", label: "Ev" })).status, 200);
+    assert.equal(await oku(id), "0049151234567892");
+    for (const phone of ["+49 12", `+49 1512 3456789 ${"uzun not ".repeat(8)}`]) assert.equal((await admin.post(`/api/workspace/cases/${encodeURIComponent(CASE)}/phones`, { phone, label: "Cep" })).status, 400, phone);
   });
 
   it("haciz: düzeltmede düşüm tarihi yeniden hesaplanır; Haciz Uyarıları (7 gün) düzeltilen ve silinen hacze uyar", async () => {

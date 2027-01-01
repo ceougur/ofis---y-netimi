@@ -64,33 +64,16 @@
   // Düğmenin yazısı ve kutuya yazdığı. "+53 50011122": 5 ile başlayan on haneli yabancı numarada ülke kodu ayrı yazılır; bitişik yazılsa kutu onu 90'ı
   // unutulmuş Türk cebi diye okurdu (yukarıdaki kural) ve başkasının sohbeti açılırdı.
   const numaraYazisi = no => (/^905\d{9}$/.test(no) ? `0${no.slice(2, 5)} ${no.slice(5, 8)} ${no.slice(8, 10)} ${no.slice(10)}` : /^5\d{9}$/.test(no) ? `+${no.slice(0, 2)} ${no.slice(2)}` : `+${no}`);
-  // Bitmiş yurt dışı numaranın sonundaki "(2)", "-12", "/ 12", "[2]" ya da "dahili 12" numaraya girmez; tanınmayan işaret bitmemiş numarayı kesmez (2.5.8; sunucudaki dropNote ile aynı kural).
-  const tamBoy = hane => (/^(?:3[26]|4[57]|53|65|354|372|96[01])/.test(hane) ? 10 : /^(?:4[39]|5[245]|62|86|22[59]|234|358|856|880|964|977)/.test(hane) ? 12 : 11);
-  const haneler = metin => metin.replace(/\D/g, "").replace(/^00/, "");
-  function notsuz(yazi) {
-    const not = [...yazi.matchAll(/[^\d\s)./–—-]/gu)].find(isaret => {
-      const hane = haneler(yazi.slice(0, isaret.index));
-      return hane.length >= (isaret[0] === "(" ? 10 : /[\p{L}[\]{}#+:*]/u.test(isaret[0]) ? 8 : tamBoy(hane));
-    });
-    let metin = not ? yazi.slice(0, not.index) : yazi;
-    for (let ek = /[-–—/]\s*\d{1,5}\D*$/.exec(metin); ek; ek = /[-–—/]\s*\d{1,5}\D*$/.exec(metin)) {
-      const hane = haneler(metin.slice(0, ek.index));
-      if (hane.length < tamBoy(hane)) break;
-      metin = metin.slice(0, ek.index);
-    }
-    return metin;
-  }
   // "Kime?" kutusuna yazılan: { no } ya da { hata }.
   function numaraOku(yazi) {
-    // "+49 (0) 1512…": ülke kodundan hemen sonraki "(0)" numaraya girmez (2.5.5; sunucudaki TRUNK_ZERO ile aynı kural); İtalya'da (39) girer.
-    const metin = String(yazi ?? "").trim().replace(/^([^\d+]*(?:\+|00)[\s(]*(?!39(?!\d))[1-9]\d{0,2}\s*\)?\s*)\(0\)/, "$1");
+    const metin = HOF.workspace.plainDashes(yazi).trim();
     const eksik = { hata: "Numara eksik ya da fazla haneli." };
     if (!metin) return { hata: "Kime? kutusuna cep telefonu yazın." };
     const ulke = /^(?:\+|00)[\s(]*([1-9]\d*)/.exec(metin);
-    const hane = (ulke && !ulke[1].startsWith("90") ? notsuz(metin) : metin).replace(/^00/, "").replace(/\D/g, "");
-    if (ulke && !hane.startsWith("90")) {
-      if (hane.length === 10 && hane[0] === "5" && ulke[1].length !== 2) return { no: `90${hane}` };
-      return hane.length >= 8 && hane.length <= 15 ? { no: hane } : eksik;
+    const hane = metin.replace(/^00/, "").replace(/\D/g, "");
+    if (ulke && !ulke[1].startsWith("90")) {
+      const no = HOF.workspace.phoneAfterPlus(metin.replace(/^(?:\+|00)/, "+"), 1)?.number;
+      return no ? { no } : eksik;
     }
     if (!hane) return eksik;
     if (!/^(?:0|5|90)/.test(hane)) return { hata: "Yurt dışı numarasının başına + ve ülke kodunu yazın." };

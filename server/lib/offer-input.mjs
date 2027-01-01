@@ -7,7 +7,7 @@ import { parseAmount, roundMoney } from "./money.mjs";
 import { isIsoDate } from "./period.mjs";
 import { classifyTaxId } from "./tax-id.mjs";
 import { unitLabel } from "./units.mjs";
-import { waNumber } from "./whatsapp/alici.mjs";
+import { foreignPhone, plainDashes } from "./whatsapp/alici.mjs";
 
 export const MAX_LINES = 500;
 export const PREFIX = Object.freeze({ offer: "TKF", order: "SIP" });
@@ -28,11 +28,12 @@ const TR_PHONE = /(?<!\d)(?:(?:\+|00)?90[\s().-]{0,3})?(?:\(?0\)?[\s().-]{0,2})?
  *  karışabilecek on haneli yurt dışı numara "+" ile durur, uzunu yalın yazılır ("+"sız yazılmışı da tutsun). */
 export function phoneKeys(value) {
   const keys = new Set();
-  const lines = String(value || "").replace(/\s[-–—]\s*(?=\(?[0+])/g, "\n");   // "… - 0500 …", "… - +49 …": yeni numara
-  const local = lines.replace(/(^|[,;/|\r\n])([^\d+,;/|\r\n]*(?:\+|00)[\s(]*(?!90)[1-9][^,;/|\r\n]*)/g, (all, start, part) => {
-    const { wa, valid } = waNumber(part.replace(/(\d)\s*[^\d\s().–—-].*$/u, "$1"));
-    if (valid) keys.add(/^90\d{10}$/.test(wa) ? wa.slice(2) : wa.length === 10 ? `+${wa}` : wa);   // 90'ı unutulmuş Türk cebi ("+500 111 22 33") yurt dışı değildir
-    return valid ? start : all;
+  const lines = plainDashes(value).replace(/\s-\s*(?=\(?[0+])/g, "\n");   // "… - 0500 …", "… - +49 …": yeni numara
+  const local = lines.replace(/(^|[,;/|\r\n])([^\d+,;/|\r\n]*(?:\+|00)[\s(]*(?!90)[1-9][^,;/|\r\n]*)/g, (all, start, part, at) => {
+    const { end, number } = foreignPhone(lines.slice(at + start.length)) || {};
+    if (!number) return all;
+    keys.add(/^90\d{10}$/.test(number) ? number.slice(2) : number.length === 10 ? `+${number}` : number);   // 90'ı unutulmuş Türk cebi ("+500 111 22 33") yurt dışı değildir
+    return `${start}${part.slice(end).match(TR_PHONE)?.join("\n") ?? ""}`;   // aynı parçadaki Türk numarası kalır
   });
   const rest = local.replace(TR_PHONE, (all, area, number, at) => {
     // 0'sız ve 90'sız yazılmış on hanenin arkasında iki hane daha varsa Türk numarası değildir ("380 50 123 45 67").

@@ -26,70 +26,94 @@
   // numara kartta tanınmaz (kullanıcı 22.12.2026). `strict`: bitişiğinde başka rakam olan yazı ("0500 111 22 333") numara sayılmaz (seçilen resimler penceresi).
   // Tek numaralık alanların kuralı sunucuda: lib/whatsapp/alici.mjs; ikisini test/numara-kurali-254.test.mjs tutar.
   const turkishPhone = sign => String.raw`(?:${sign}90[\s().-]*)?0?(5\d{2})[\s().-]*(\d{3})[\s().-]*(\d{2})[\s().-]*(\d{2})`;
-  const PHONE_GAP = String.raw`(?:[^\S\r\n]|[().-])*`;
+  // Yurt dışı numaranın okuyucusu: BASLA … BITIS arası sunucudakiyle (lib/whatsapp/alici.mjs) AYNI metindir, kutu (hof-doc-share.js numaraOku) da bunu çağırır (test/numara-kurali-254).
+  /* YURTDISI-BASLA */
+  const PHONE_GAP = String.raw`(?:[^\S\r\n]|[().\-\u00AD\u200B-\u200F\u202A-\u202E\u2060\uFEFF])*`;
   const FULL_PHONE = String.raw`(?:90${PHONE_GAP})?(?:0${PHONE_GAP})?[2-5]\d{2}${PHONE_GAP}\d{3}${PHONE_GAP}\d{2}${PHONE_GAP}\d{2}`;
-  // Sekiz haneden sonra gelirse yurt dışı numara bitmiştir: tam bir numaranın başlangıcı (00'lı ya da yurt içi), saat (10:00), tarih (28.09.2026)
-  // ya da tutar (6.987,00).
   const NEXT_THING = new RegExp(String.raw`^(?:00[1-9](?:${PHONE_GAP}\d){7}|(?:${FULL_PHONE}|\d{1,2}:\d{2}|\d{1,2}\.\d{1,2}\.\d{4}|\d{1,3}(?:\.\d{3})*,\d{2})(?!\d))`);
-  // 90'ı unutulmuş Türk cebi ("+500 111 22 33"), alışılmış öbekleriyle.
   const FORGOTTEN_90 = new RegExp(String.raw`[^\S\r\n(]{0,2}\(?(5\d{2})${PHONE_GAP}(\d{3})${PHONE_GAP}(\d{2})${PHONE_GAP}(\d{2})(?!\d)`, "y");
-  // Rakama bitişik "+" ülke kodu değildir ("3+1"). Boşlukla ayrılmış "+": oda sayısı ("3 + 1", "3 +1") ve enerji sınıfı ("A+ 500 …") da sayılmaz.
-  const notCountryCode = (before, after) => {
-    const spaced = /^[^\S\r\n]/.test(after);
-    return /\d[^\S\r\n]+$/.test(before) ? spaced || /^\d(?!\d)/.test(after) : spaced && /\p{L}$/u.test(before);
-  };
-  // Yurt dışı numaranın ülke koduyla boyu: bu boya ulaşan numaradan sonraki "-12" ektir, kısa numarada son öbektir ("+7 912 345-67-89", "+49 30 123456-78").
+  const plainDashes = value => String(value ?? "").replace(/[\u2010-\u2015\u2212\uFE63\uFF0D]/g, "-");
   const wholeLength = digits => (/^(?:3[26]|4[57]|53|65|354|372|96[01])/.test(digits) ? 10 : /^(?:4[39]|5[245]|62|86|22[59]|234|358|856|880|964|977)/.test(digits) ? 12 : 11);
-  // Metindeki "+" işaretinden sonraki numara: { end, number } ya da null.
-  const phoneAfterPlus = (source, start) => {
-    // "+49 (0) 1512…": ülke kodundan hemen sonraki "(0)" numaraya girmez (2.5.5; sunucudaki TRUNK_ZERO ile aynı kural); İtalya'da (39) girer. Aynı uzunlukta boşluk olur: `end` yazıdaki yeri gösterir.
+  // Boyu hiç değişmeyen ülkeler (ABD / Kanada, Rusya, Hollanda, Fransa, İspanya, Polonya; Danimarka, Norveç): numara o hanede biter.
+  const FIXED_LENGTH = /^(?:[17]\d{10}|(?:3[134]|48)\d{9}|4[57]\d{8})$/;
+  // "+" işaretinden sonraki numara: { end, number }; number "" = nerede bittiği belli değil (WhatsApp açılmaz); null = numara değil.
+  function phoneAfterPlus(source, start) {
     const trunkZero = /([^\S\r\n(]{0,2}\(?(?!39(?!\d))[1-9]\d{0,2}[^\S\r\n]*\)?[^\S\r\n]*)\(0\)/y;
     trunkZero.lastIndex = start;
     const zero = trunkZero.exec(source);
     const text = zero ? `${source.slice(0, start)}${zero[1]}   ${source.slice(trunkZero.lastIndex)}` : source;
-    const group = new RegExp(String.raw`(${PHONE_GAP})(\d{3,}|\d{1,2}(?!\d))`, "y");
-    // Numaradan sonra gelen oda sayısı ("… 33 2+1") numaraya katılmaz; bitmemiş numaranın iki haneli son öbeği katılır ("… 56 78 + 2 kişi").
-    const rooms = (part, whole) => part[2].length <= 2 && /^(?:\+|[^\S\r\n]\+[^\S\r\n])\d(?!\d)/.test(text.slice(group.lastIndex)) && (whole || part[2].length === 1);
-    // "+49 1512 3456789 - 0500 …": boşluklu tire ya da başka bir yazının başlaması, tamamlanmış numaradan sonra yeni yazıdır.
-    const dash = part => /[^\S\r\n]-[^\S\r\n]/.test(part[1]);
-    const next = part => NEXT_THING.test(text.slice(group.lastIndex - part[2].length));
-    // 51–58 ile başlayan üç haneli ülke kodu yoktur: 90'ı unutulmuş cep on hanede biter. 50x ve 59x ülke kodu da olabilir ("+593 987 65 43 21"): rakamlar
-    // sürerse yurt dışıdır.
+    // Öbek: [1] ayraç, [2] tanınmayan işaret ("·", "'", "/", ","; harf, "+", "#" ve köşeli ayraç numarayı bitirir), [3] rakamlar.
+    const group = new RegExp(String.raw`(${PHONE_GAP})([^\d\s\p{L}[\]{}#+:*]${PHONE_GAP})?(\d+)`, "uy");
+    const after = () => text.slice(group.lastIndex);
+    const room = () => /^(?:\+|[^\S\r\n]\+[^\S\r\n])\d(?!\d)/.exec(after());
+    const next = part => NEXT_THING.test(text.slice(group.lastIndex - part[3].length));
+    const spacedDash = part => /[^\S\r\n]-[^\S\r\n]/.test(part[1]);
     FORGOTTEN_90.lastIndex = start;
     const mobile = FORGOTTEN_90.exec(text);
     if (mobile) {
       group.lastIndex = FORGOTTEN_90.lastIndex;
       const more = group.exec(text);
-      if (/^5[1-8]/.test(mobile[1]) || !more || dash(more) || next(more) || rooms(more, true)) return { end: FORGOTTEN_90.lastIndex, number: `90${mobile.slice(1).join("")}` };
+      const other = mobile[1][1] === "9";   // 59x gerçek ülke kodudur (593, 595): iki haneli öbek numaranın devamıdır
+      if (/^5[1-8]/.test(mobile[1]) || !more || next(more) || (other ? more[3].length === 1 && room() : more[2] || spacedDash(more) || more[3].length <= 2))
+        return { end: FORGOTTEN_90.lastIndex, number: `90${mobile.slice(1).join("")}` };
     }
+    let digits = "", first = "", last = "", end = start;
+    // true: numara bitti; false: öbek numaranın; null: belli değil.
+    const over = part => {
+      const [, gap, sign, block] = part, n = digits.length, short = block.length;
+      if (short === 1 && !sign && room()) return true;
+      if (sign && (next(part) || /^[,;|]/.test(sign)) && n < 8) return true;
+      if (n < 8) return false;
+      const size = wholeLength(digits), whole = n >= size, block6 = n >= 11 && last.length >= 6;   // block6: abone no'su tek parça yazılmış ("+43 664 123456")
+      if (FIXED_LENGTH.test(digits) || next(part)) return true;
+      if (n + short > 15) return whole ? true : null;
+      if (sign) {
+        // Arkada yedi ya da daha çok rakam varsa ayrı numaradır; boşluklu işaret ancak bitmiş görünen numaradan sonra nottur.
+        const many = after().match(new RegExp(String.raw`^(?:${PHONE_GAP}\d)*`))[0].replace(/\D/g, "").length + short >= 7;
+        if (whole) return true;
+        if (/\s/.test(gap + sign)) return many || block6 || /^[,;|]/.test(sign) ? true : null;
+        return n < 10 ? (many ? null : false) : many ? true : null;
+      }
+      if (/\([^\S\r\n]*$/.test(gap) && (n >= 10 || (short === 1 && /^[^\S\r\n]*\)/.test(after())))) return true;
+      if (short <= 2 && n > size) return true;   // ülkesinin boyunu aşmış numaranın arkasındaki bir iki hane
+      if (short <= 2 && room()) {
+        if (block > 20) return whole ? null : false;   // oda sayısı olamaz ("67+2 kişi"): numaranın son öbeğidir
+        const tight = after()[0] === "+";   // "10+2"
+        return whole || (block6 && tight && !gap.includes("-")) ? true : block6 || (n >= 10 && tight) ? null : false;
+      }
+      if (gap.includes("-") && (short <= 5 || spacedDash(part))) return whole ? true : block6 && short <= 5 ? null : false;
+      return (short === 1 || (whole && short === 2)) && /^[^\S\r\n]*\p{L}/u.test(after()) ? null : false;   // "2 kişi"
+    };
     group.lastIndex = start;
-    let digits = "";
-    let first = "";
-    let end = start;
-    // Bitmiş numaranın sonundaki "(2)", "-12" ya da " -12" numaraya girmez (2.5.8; sunucudaki dropNote ile aynı kural).
-    const note = part =>
-      (digits.length >= 10 && /\([^\S\r\n]*$/.test(part[1])) || (part[2].length <= 5 && digits.length >= wholeLength(digits) && /^[^\S\r\n]*-[^\S\r\n]*$/.test(part[1]));
-    // Boşluklu tire de numaranın kendi ayracı olabilir ("+7 912 345 - 67 - 89"): numara ancak ülkesinin boyunda biter.
-    const over = part => (digits.length >= 8 && next(part)) || rooms(part, digits.length >= wholeLength(digits)) || (digits.length >= wholeLength(digits) && dash(part));
-    for (let part = group.exec(text); part && !over(part) && !note(part) && digits.length + part[2].length <= 15; part = group.exec(text)) {
-      first ||= part[2];
-      digits += part[2];
+    for (let part = group.exec(text); part; part = group.exec(text)) {
+      const done = over(part);
+      if (done) break;
+      if (done === null || digits.length + part[3].length > 15) return digits.startsWith("90") ? null : { end: group.lastIndex, number: "" };
+      first ||= part[3];
+      last = part[3];
+      digits += last;
       end = group.lastIndex;
     }
     if (digits.length < 8 || digits.startsWith("90")) return null;
-    // Tam on hane, 5 ile başlıyor, ilk öbek iki hane değil: 90'ı unutulmuş cebin başka yazılışı (sunucudaki kuralla aynı).
+    if (/^5[1-8]\d$/.test(first) && digits.length !== 10) return { end, number: "" };   // böyle ülke kodu yok: 90'ı unutulmuş cep, hanesi tutmuyor
     return { end, number: digits.length === 10 && digits[0] === "5" && first.length !== 2 ? `90${digits}` : digits };
+  }
+  /* YURTDISI-BITIS */
+  // Rakama bitişik "+" ülke kodu değildir ("3+1"). Boşlukla ayrılmış "+": oda sayısı ("3 + 1", "3 +1") ve enerji sınıfı ("A+ 500 …") da sayılmaz.
+  const notCountryCode = (before, after) => {
+    const spaced = /^[^\S\r\n]/.test(after);
+    return /\d[^\S\r\n]+$/.test(before) ? spaced || /^\d(?!\d)/.test(after) : spaced && /\p{L}$/u.test(before);
   };
   const extractPhones = (value, { strict = false } = {}) => {
     const found = [];
     // Web sayfalarının özel tireleri olağan tiredir (S-258-84).
-    let text = String(value ?? "").replace(/[\u2010-\u2015\u2212\uFE63\uFF0D]/g, "-");
+    let text = plainDashes(value);
     const plus = /(?<!\d)\+(?=[^\S\r\n(]{0,2}\(?[1-9])/g;
     let from = 0;
     for (let match = plus.exec(text); match; match = plus.exec(text)) {
       const phone = notCountryCode(text.slice(from, match.index), text.slice(plus.lastIndex)) ? null : phoneAfterPlus(text, plus.lastIndex);
       if (!phone) continue;
-      found.push({ at: match.index, number: phone.number });
+      if (phone.number) found.push({ at: match.index, number: phone.number });
       from = plus.lastIndex = phone.end;
       // Okunan numara yazıdan çıkar (aynı uzunlukta), içinden ayrıca Türk numarası aranmaz.
       text = `${text.slice(0, match.index)}${"x".repeat(phone.end - match.index)}${text.slice(phone.end)}`;
@@ -1760,5 +1784,5 @@
     });
     setInterval(() => badges(), 120_000);
   });
-  HOF.workspace = { openTasks, openMessages, openReports, performanceHtml, openLiens, openCash, refreshBadges, badgesSoon: () => badges(), refreshActivity, extractPhones, payment: target => actions.payment(target) };
+  HOF.workspace = { openTasks, openMessages, openReports, performanceHtml, openLiens, openCash, refreshBadges, badgesSoon: () => badges(), refreshActivity, extractPhones, phoneAfterPlus, plainDashes, payment: target => actions.payment(target) };
 })();

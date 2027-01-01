@@ -3,7 +3,9 @@
 // koduyla yazılmış numara rakamlarıyla olduğu gibi eklenir. "00" ile yazılmış yurt dışı numara kartta tanınmaz (kullanıcı 22.12.2026: "enerjimizi oraya çok
 // sarfetmeyelim"). TEK NUMARALIK alanlar (pencerenin 'Kime?' kutusu, sunucudaki cari telefonu) "00"ı da ülke kodu sayar.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
+import { phoneKeys } from "../server/lib/offer-input.mjs";
 import { kartNumaralari, kutuNumarasi, pencereNumaralari, sunucuNumarasi } from "./fixtures/numara-okuyucular.mjs";
 
 const T = "905001112233";
@@ -64,6 +66,14 @@ const TEK = [
   ["+7 495 123\u201145\u201167", "74951234567"], ["+7 495 123\u201045\u201067", "74951234567"], ["+7 495 123\u221245\u221267", "74951234567"], ["+7 495 123–45–67", "74951234567"], ["+33 6\u201112\u201134\u201156\u201178", "33612345678"],
   ["+49 1512 345\u20116789", D], ["+49 1512 3456789\u201112", D], ["+49 1512 3456789 \u2212 12", D], ["+1 505\u2011123\u20114567", "15051234567"], ["0500\u2011111\u201122\u201133", T], ["+90 500\u2011111\u201122\u201133", T],
   ["+33 6 12 34 56 78 + 2 kişi", "33612345678"], ["+33 6 12 34 56 78+2 kişi", "33612345678"], ["+49 1512 3456789 + 2 kişi", D], ["+47 912 34 567 + 1", "4791234567"], ["+500 111 22 33 + 2 kişi", T],
+  // S-258-103 = A: soruda yazılan satırlar ve aynı sınıftan olanlar. Boyu belli ya da ülkesinin boyunu aşmış numaranın arkasındaki oda sayısı, "2 kişi", "· 12" ve ", 12" nottur; tanınmayan işaret bitmemiş
+  // numarayı kesmez; "67+2 kişi"de 67 oda sayısı olamaz, numaranın son öbeğidir.
+  ["+43 664 123456 10+2", "43664123456"], ["+43 664 1234567 10+2", "436641234567"], ["+593 987 65 43 21 + 2 kişi", "593987654321"], ["+595 981 12 34 56 + 2 kişi", "595981123456"], ["+593 987 65 43 21 2+1", "593987654321"],
+  ["+593 987 65 43 21 2 kişi", "593987654321"], ["+49 1512 345·6789", D], ["+49 1512 345\u00AD6789", D], ["+33 6 12 34 56·78", "33612345678"], ["+33 6 12 34 56_78", "33612345678"], ["+43 664 123456 · 12", "43664123456"],
+  ["+43 664 123456, 12", "43664123456"], ["+43 664 123456 + 2 kişi", "43664123456"], ["+376 312 345 (2)", "376312345"], ["+49 170 123 45 67+2 kişi", "491701234567"], ["+49 170 123 45 67 + 2 kişi", "491701234567"],
+  ["+49 1512 3456789 2 kişi", D], ["+33 6 12 34 56 78 2 kişi", "33612345678"], ["+44 7911 123456 2 numara", "447911123456"], ["+994 50 123 45 67 2 kişi", "994501234567"], ["+49 1512 3456789 ve 2 kişi", D],
+  ["+500 111 22 33 2 kişi", T], ["+500 111 22 33 12", T], ["+49 151 23 45 67 89 Ahmet", D], ["+380 50 123 45 67 Ahmet", "380501234567"], ["+49 1512 345 678 9", D],
+  ["+33 6·12·34·56·78", "33612345678"], ["+49 1512 345\u200B6789", D], ["+7 495 123'45'67", "74951234567"], ["+33 6 12 34 56 78 · 12", "33612345678"], ["+49 1512 3456789\u202C", D], ["+47 912 34 567 & eşi 12", "4791234567"],
   // 2.5.5 F6: İtalya'da 0 numaranın parçasıdır.
   ["+39 (0)6 1234 5678", "390612345678"], ["0039 (0)6 1234 5678", "390612345678"], ["+(39) (0)6 1234 5678", "390612345678"],
   ["+39 (06) 1234 5678", "390612345678"], ["+39 06 1234 5678", "390612345678"], ["0 (500) 111 22 33", T], ["+49 1512 (0) 3456789", "49151203456789"],
@@ -92,8 +102,9 @@ const ARTISIZ = [
   ["500 111 22 33 dahili 12", T], ["500 111 22 33 (12)", T], ["500 111 22 33-12", ""], ["500 111 22 33 / 12", T], ["0500 111 22 33 dahili 12", ""], ["0500 111 22 33-12", ""], ["55 11 91234 5678", "5511912345678"],
 ];
 
-// Tanınmayan işaret ("·", görünmez işaret, kesme) bitmemiş numarayı kesmez; bitmiş numaradan sonra nottur. Kart böyle yazıyı numara saymaz (2.5.7'deki gibi).
-const ISARETLI = [["+33 6·12·34·56·78", "33612345678"], ["+49 1512 345\u200B6789", D], ["+7 495 123'45'67", "74951234567"], ["+33 6 12 34 56 78 · 12", "33612345678"], ["+49 1512 3456789\u202C", D], ["+47 912 34 567 & eşi 12", "4791234567"]];
+// S-258-103 = A: numaranın nerede bittiği belli değilse WhatsApp düğmesi çıkmaz (dört okuyucuda da boş). Avusturya'nın on bir haneli numarasının arkasındaki "-12", tam boyundaki numaranın arkasındaki "2 kişi",
+// kısa numaranın son öbeği olabilecek "10+2" ve ayraçsız uzun rakam dizisi.
+const BELIRSIZ = ["+43 664 12 34 56 10+2", "+43 664 123456-12", "+43 664 123456 - 12", "+41 79 123 45 67 2 kişi", "+49 170 1234567 2 kişi", "+376 312 345 · 2", "+49 1512 34567·89", "+62 812 345 678 2 kişi", "+551 111 22 3"];
 
 const ayni = (yazi, beklenen, ad = "") => {
   assert.deepEqual(kartNumaralari(yazi), beklenen, `kart: ${JSON.stringify(yazi)} ${ad}`);
@@ -110,8 +121,25 @@ describe("Telefon yazısı → WhatsApp numarası", () => {
     }
   });
 
-  it("tanınmayan işaret bitmemiş numarayı kesmez (kutu ve sunucu)", () => {
-    for (const [yazi, beklenen] of ISARETLI) assert.deepEqual([kutuNumarasi(yazi), sunucuNumarasi(yazi)], [beklenen, beklenen], yazi);
+  it("nerede bittiği belli olmayan yurt dışı numarada WhatsApp düğmesi çıkmaz (S-258-103)", () => {
+    for (const yazi of BELIRSIZ) assert.deepEqual([kartNumaralari(yazi), pencereNumaralari(yazi), kutuNumarasi(yazi), sunucuNumarasi(yazi)], [[], [], "", ""], yazi);
+  });
+
+  it("teklif kabulündeki 'telefonu aynı' okuyucusu da aynı numarayı bulur; rakamları başka olan tutmaz (S-258-103)", () => {
+    for (const [yazi, beklenen] of TEK) {
+      if (!beklenen || !/^[^\d+]*(?:\+|00)[\s(]*[1-9]/.test(yazi)) continue;
+      assert.ok(phoneKeys(yazi).has(/^90\d{10}$/.test(beklenen) ? beklenen.slice(2) : beklenen.length === 10 ? `+${beklenen}` : beklenen), `${yazi}: ${[...phoneKeys(yazi)]}`);
+    }
+    const tutar = (a, b) => [...phoneKeys(a)].some(key => phoneKeys(b).has(key));
+    const ozelTire = "+49 1512 345\u20116789";
+    assert.deepEqual([tutar(ozelTire, "+49 1512 3456789"), tutar(ozelTire, "+49 1512 345\u20111111"), tutar(ozelTire, "+49 1512 345-1111"), tutar("+47 912 34 567 0500 111 22 33", "0500 111 22 33")], [true, false, false, true]);
+  });
+
+  it("karttaki ve sunucudaki okuyucu birebir aynı metindir", () => {
+    const blok = yol => /\/\* YURTDISI-BASLA \*\/([\s\S]*?)\/\* YURTDISI-BITIS \*\//.exec(readFileSync(new URL(`../${yol}`, import.meta.url), "utf8"))[1].split(/\r?\n/).map(satir => satir.trim()).join("\n");
+    const kart = blok("client/assets/hof-workspace.js");
+    assert.ok(kart.includes("function phoneAfterPlus("));
+    assert.equal(kart, blok("server/lib/whatsapp/alici.mjs"));
   });
 
   it("ülke kodu '+'sız yazılmış numaranın sonundaki not da iletiyi başka numaraya göndermez (sunucu)", () => {

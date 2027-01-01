@@ -9,6 +9,7 @@ import { bankForm } from "../lib/bank/module-ref.mjs";
 import { posMetaOf } from "../lib/bank/pos.mjs";
 import { ownCaseRows } from "../lib/case-page.mjs";
 import { canUser } from "../lib/permissions.mjs";
+import { waNumber } from "../lib/whatsapp/alici.mjs";
 import { rowTitle } from "./trash.mjs";
 import { systemClock } from "../lib/clock.mjs";
 
@@ -441,12 +442,20 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     ok(res, { id: itemId });
   });
 
+  // Türk numarası yalın rakamlarıyla saklanır. Yurt dışı numara yazıldığı gibi durur (S-258-103 = A): sondaki not ("(2)", "dahili 12") ancak ayracıyla ayırt edilir; baştaki 00 kartta tanınmadığı
+  // için + olur.
+  const casePhone = value => {
+    const raw = text(value);
+    const plain = raw.replace(/[^\d+]/g, "");
+    if (plain.length < 7 || plain.length > 20) throw new HttpError(400, "Geçerli bir telefon numarası gerekli.");
+    const foreign = /^[^\d+]*(?:\+|00)[\s(]*(?!90)[1-9]/.test(raw) && !waNumber(raw).wa.startsWith("90");
+    return foreign ? limited(raw.replace(/^([^\d+]*)00/, "$1+"), 60, "Telefon") : plain;
+  };
   router.post("/api/workspace/cases/:key/phones", async ({ req, res, params }) => {
     const user = auth.requirePermission(req, "phones.create");
     const body = await readJson(req);
     const key = liveCaseKey(caseKeyOf(params.key));
-    const phone = text(body.phone).replace(/[^\d+]/g, "");
-    if (phone.length < 7 || phone.length > 20) throw new HttpError(400, "Geçerli bir telefon numarası gerekli.");
+    const phone = casePhone(body.phone);
     const itemId = newId("phone");
     store.run("INSERT INTO phones (id, case_key, phone, label, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?)", itemId, key, phone, limited(body.label, 60, "Etiket") || "Telefon", user.id, now());
     audit(user, "case.phone.created", itemId, { caseKey: key, caseSource: sourceNameOf() });
@@ -605,11 +614,6 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     if (!row) throw new HttpError(404, `${spec.label} kaydı bulunamadı. Başka biri silmiş olabilir.`);
     return { user, row, spec };
   };
-  const phoneInput = body => {
-    const phone = text(body.phone).replace(/[^\d+]/g, "");
-    if (phone.length < 7 || phone.length > 20) throw new HttpError(400, "Geçerli bir telefon numarası gerekli.");
-    return { phone, label: limited(body.label, 60, "Etiket") || "Telefon" };
-  };
   const lienInput = body => {
     const placed = new Date(text(body.placedAt));
     if (Number.isNaN(placed.getTime())) throw new HttpError(400, "Geçerli bir haciz tarihi gerekli.");
@@ -643,7 +647,9 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
   });
   router.put("/api/workspace/phones/:id", async ({ req, res, params }) => {
     const { user, row } = editableHistory(req, "phone", params.id);
-    const { phone, label } = phoneInput(await readJson(req));
+    const body = await readJson(req);
+    const phone = text(body.phone) === row.phone ? row.phone : casePhone(body.phone);   // dokunulmayan numara aynen kalır
+    const label = limited(body.label, 60, "Etiket") || "Telefon";
     store.run("UPDATE phones SET phone = ?, label = ?, updated_by = ?, updated_at = ? WHERE id = ?", phone, label, user.id, now(), row.id);
     audit(user, "case.phone.updated", row.id, { caseKey: row.caseKey, previous: { phone: row.phone, label: row.label }, phone, label });
     changed(user, "activity", { caseKey: row.caseKey });
