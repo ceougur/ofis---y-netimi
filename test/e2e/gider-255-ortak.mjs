@@ -19,13 +19,13 @@ export const UST = `${MODAL}:nth-last-child(1 of ${MODAL})`;
 export const KART = `${MODAL} [data-accounts]`;
 export const tl = value => new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" }).format(value);
 
-/** akan: sunucu ve sayfa saati işler (duran saatte aynı anda yazılmış iki kayıt ayrılmaz). sunucu: ek sunucu ayarı (ör. { edocEnabled: true }). */
-export async function ortam(ad, { akan = false, sunucu = {} } = {}) {
+/** akan: sunucu ve sayfa saati işler (duran saatte aynı anda yazılmış iki kayıt ayrılmaz). */
+export async function ortam(ad, { akan = false } = {}) {
   const root = mkdtempSync(path.join(tmpdir(), `${ad}-`));
   const shots = process.env.EKRAN_DIR || path.join(path.dirname(fileURLToPath(import.meta.url)), "artifacts", ad);
   mkdirSync(shots, { recursive: true });
   const clock = createClock({ time: `${BUGUN}T12:00:00+03:00`, fixed: !akan });
-  const server = await startTestServer({ dataDir: path.join(root, "data"), backupDir: path.join(root, "backups"), now: clock, remoteNow: clock, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" }, ...sunucu });
+  const server = await startTestServer({ dataDir: path.join(root, "data"), backupDir: path.join(root, "backups"), now: clock, remoteNow: clock, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
   const api = apiOf(await loginAdmin(server));
   const store = server.app.store;
   let kilit = "";
