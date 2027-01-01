@@ -53,6 +53,7 @@ describe("2.5.8 — toplu işlemde 200'den çok belge", () => {
     const view = { mode: "list", tab, q: "", from: "", to: "", pay: "", profile: "", account: null, list: null, selected: new Set() };
     const meta = (await must("meta", admin.get(`${W}/invoices/meta`)));
     const isReturn = kind => Boolean(meta.kinds?.[kind]?.return);
+    const isOwn = kind => Boolean(meta.kinds?.[kind]?.own);
     const HOF = {
       esc: String,
       confirm: async () => { kayit.soru += 1; return onayla; },
@@ -81,7 +82,7 @@ describe("2.5.8 — toplu işlemde 200'den çok belge", () => {
     const yinele = HOF.listRetry;
     HOF.listRetry = load => (kayit.yuk = yinele(load));
     const api = vm.runInNewContext(`${kod}; ({ bulkIssue, bulkDelete, bulkCancel, bulkWithNegative, bulkOutcome, loadList, selectedBy })`, {
-      HOF, view, meta, isReturn, URLSearchParams, lists: HOF.listGate(), renderList: () => {}, edoc: () => false, money: value => String(value), docTitle: doc => doc.displayNo, posOutcomeField: () => ({}), posOutcomeOf: () => "refunded",
+      HOF, view, meta, isReturn, isOwn, URLSearchParams, lists: HOF.listGate(), renderList: () => {}, edoc: () => false, money: value => String(value), docTitle: doc => doc.displayNo, posOutcomeField: () => ({}), posOutcomeOf: () => "refunded",
     });
     await api.loadList();
     while (view.list.hasMore) await api.loadList(true);

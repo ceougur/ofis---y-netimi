@@ -1,7 +1,8 @@
 // 2.5.8 S-258-92 = A: faturada "Kalanın Tamamını Tahsil Et / Öde" carinin avansını yeniden istemez — ön hesap (calc, askCredit) avansı söyler. Beklenen sayılar elle yazıldı.
 // "NASIL BOZULUR?": 1) eski borca giden kapora da düşülür (2.000 borç, 5.000 kapora → 3.000 avans); 2) Düzenle'de faturanın kendi peşini avans sanılır; 3) tedarikçide yön ters okunur; 4) borcu olan müşteride
-// tutar azalır; 5) fatura tarihinden sonra yazılmış para unutulur, müşteri alacaklı kalır; 6) erken ödenen taksit avans sanılır, yeni satış eksik tahsil edilir; 7) düğmeye basılmadan yanıt değişir.
-// DERS 59 — HANGİ YANLIŞ KOD GEÇERDİ? Alınan paranın bütününü düşen: 1'de 5.000. Bakiyeyi olduğu gibi okuyan: Düzenle'de 0 (beklenen 5.000). Yalnız faturaya ulaşan parayı ölçen: 5'te 0 (beklenen 5.000).
+// tutar azalır; 5) fatura tarihinden sonra yazılmış para unutulur, müşteri alacaklı kalır; 6) erken ödenen taksit avans sanılır, yeni satış eksik tahsil edilir; 7) düğmeye basılmadan yanıt değişir;
+// 8) hem müşteri hem tedarikçi olan caride karşı yönün borcu avans sanılır: müşterinin taksitli borcu varken ondan alınan malın parası eksik ödenir ya da hiç yazılmaz (bağımsız kontrol, dar5).
+// DERS 59 — HANGİ YANLIŞ KOD GEÇERDİ? Carinin net bakiyesini okuyan: 8'de 0 / 300 / 0 / 600 (beklenen hep 1.000), süren kartlı kaporada 30.000 (beklenen 25.000). Alınan paranın bütününü düşen: 1'de 5.000. Bakiyeyi olduğu gibi okuyan: Düzenle'de 0 (beklenen 5.000). Yalnız faturaya ulaşan parayı ölçen: 5'te 0 (beklenen 5.000).
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { W, bekle, kur } from "./fixtures/teklif-258.mjs";
@@ -66,6 +67,46 @@ describe("2.5.8 S-258-92 — Kalanın Tamamını Tahsil Et / Öde carinin avans�
     const borclu = await cari("supplier");
     await kayit(borclu, "credit", 700, "2026-10-01");
     assert.deepEqual(await tamaminiAl(borclu, 1000, { kind: "purchase" }), [1000, -700]);
+  });
+  // Satış ile alış birbirini kendiliğinden kapatmaz (2.0.17; yalnız Mahsup Et): karşı yönün borcu avans değildir. Düğmenin yazdığı tutarla belge bütünüyle kapanır, öbür yönün borcu yerinde kalır.
+  describe("hem müşteri hem tedarikçi olan caride", () => {
+    const belge = async (id, kind) => bekle(await k.admin.get(`${W}/invoices?account=${id}&limit=50`)).invoices.filter(row => row.kind === kind).map(row => [row.payState, row.open]);
+    const yeniAlis = { kind: "purchase" };
+    it("müşterinin taksitli 12.000 borcu varken ondan 1.000 alış: 1.000 ödenir", async () => {
+      const id = await cari("both");
+      bekle(await k.admin.post(`${W}/invoices`, { ...govde(id, 12000, { rest: "installments" }), payment: { cash: [], cheques: [], endorse: [], rest: "installments", installments: { count: 12, firstDue: "2026-12-01", everyMonths: 1 } } }));
+      assert.deepEqual(await tamaminiAl(id, 1000, yeniAlis), [1000, 12000]);
+      assert.deepEqual(await belge(id, "purchase"), [["paid", 0]]);
+    });
+    it("Borç Yaz ile 5.000 borcu varken ondan 1.000 alış: 1.000 ödenir", async () => {
+      const id = await cari("both");
+      await kayit(id, "debt", 5000, "2026-10-20", { dueDate: "2027-01-20" });
+      assert.deepEqual(await tamaminiAl(id, 1000, yeniAlis), [1000, 5000]);
+      assert.deepEqual(await belge(id, "purchase"), [["paid", 0]]);
+    });
+    it("400 açık faturası varken ondan 1.000 alış: 1.000 ödenir", async () => {
+      const id = await cari("both");
+      bekle(await k.admin.post(`${W}/invoices`, govde(id, 400, { issueDate: "2026-10-20" })));
+      assert.deepEqual(await tamaminiAl(id, 1000, yeniAlis), [1000, 400]);
+    });
+    it("cariye 700 alış borcumuz varken ona 1.000 satış: 1.000 tahsil edilir", async () => {
+      const id = await cari("both");
+      bekle(await k.admin.post(`${W}/invoices`, govde(id, 700, { kind: "purchase", issueDate: "2026-10-20" })));
+      assert.deepEqual(await tamaminiAl(id, 1000), [1000, -700]);
+      assert.deepEqual(await belge(id, "sale"), [["paid", 0]]);
+    });
+    it("iki yönde de avans: her belge kendi yönünün avansını düşer", async () => {
+      const id = await cari("both");
+      await kayit(id, "in", 300, "2026-11-03");
+      assert.equal(await avans(govde(id, 1000)), 300);
+      assert.equal(await avans(govde(id, 1000, yeniAlis)), 0);
+    });
+  });
+  it("süren taksit kartı olan müşteri kaporayı fatura günü verdi: 25.000 tahsil edilir, fatura kapanır, kartın borcu durur", async () => {
+    const id = await cari();
+    bekle(await k.admin.post(`${W}/invoices`, { ...govde(id, 5000, { issueDate: "2026-10-20" }), payment: { cash: [], cheques: [], endorse: [], rest: "installments", installments: { count: 5, firstDue: "2026-12-01", everyMonths: 1 } } }));
+    await kayit(id, "in", 5000, "2026-11-05");
+    assert.deepEqual(await tamaminiAl(id, 30000), [25000, 5000]);
   });
   it("serbest meslek makbuzunda da düşer", async () => {
     const id = await cari();

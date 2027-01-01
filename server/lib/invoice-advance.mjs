@@ -22,11 +22,18 @@ export function createInvoiceAdvance({ store }) {
     return line => Boolean(exceptId) && ((line.origin === "invoice" && line.sourceId === exceptId) || (line.origin === "cheque" && cheques.has(line.sourceId)) || (Boolean(planId) && line.planId === planId));
   };
   const planOf = exceptId => (exceptId ? store.get("SELECT plan_id AS planId FROM invoices WHERE id = ?", exceptId)?.planId || "" : "");
-  /** S-258-92: carinin bu belgeden önceki avansı, TL (payable: tedarikçiye verilmiş avans) — belge bütünüyle ödenince cari sıfır kalsın diye "Kalanın Tamamını …" bunu yeniden istemez. */
-  function creditFor({ accountId, payable = false, exceptId = "", ownCheques = [] }) {
+  /**
+   * S-258-92: cariden alınmış (alışta cariye verilmiş) paranın bu belgeyi kapatacak kısmı, TL — "Kalanın Tamamını …" bunu yeniden istemez. Ölçü yine borç sırasıdır: belge sınırsız olsaydı var olan
+   * kayıtlar ne kadarını kapatırdı? Fatura gününden sonra yazılmış para da sayılır. Karşı yönün borcu avans değildir (satış ile alış yalnız Mahsup Et ile kapanır).
+   */
+  function creditFor({ accountId, kind, date, dueDate = "", day, exceptId = "", at = "", ownCheques = [] }) {
     const own = isOwn({ exceptId, ownCheques, planId: planOf(exceptId) });
-    const net = linesOf(accountId).reduce((sum, line) => (own(line) ? sum : sum + cents(line.credit) - cents(line.debit)), 0);
-    return Math.max(0, payable ? -net : net) / 100;
+    const moment = at || "9999-12-31T23:59:59.999Z";
+    const payable = kind === "purchase";
+    const probe = { id: PROBE, origin: "invoice", kind: payable ? "credit" : "debt", sourceId: PROBE, label: "", note: "", method: "", invoiceId: "", date, at: moment, debit: payable ? 0 : LIMIT, credit: payable ? LIMIT : 0 };
+    const settle = input().accountSettleInput(accountId, [...linesOf(accountId).filter(line => !own(line)), probe], day, { withDue: true });
+    settle.invoices = [...settle.invoices.filter(invoice => invoice.id !== exceptId), { id: PROBE, kind, status: "issued", payable: LIMIT, originalId: "", dueDate: dueDate || date, planId: "", issuedAt: moment, planTotal: 0, schedule: [] }];
+    return buildObligations(input().withExtras(settle, input().obligationExtras(accountId, null, { history: "all" }), accountId)).invoices.get(PROBE)?.paid || 0;
   }
   /**
    * Dönüş: { reached: faturaya ulaşan para (kuruş; çağıran fatura toplamı − peşin ile sınırlar), received: o güne kadar alınmış para satırları }. exceptId: düzenlenen fatura (kendi satırları, peşini, çeki ve kartı sayılmaz); at: onun defterdeki ilk anı (sırası değişmesin; '' = günün sonu);

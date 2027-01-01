@@ -2453,6 +2453,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     }
     return payment;
   }
+  /** Kaydedilmiş belgenin bu cariye yazıldığı ilk an (Düzenle'de defterdeki sırası değişmesin); başka cariye geçiyorsa boş. */
+  const firstLineAt = (invoiceId, accountId) => store.get("SELECT created_at AS at FROM account_entries WHERE source = 'invoice' AND source_id = ? AND account_id = ? ORDER BY created_at, rowid LIMIT 1", invoiceId, accountId)?.at || "";
   /** Açık hesap faturanın vadesi: formda yazılan gün; boşsa carinin ya da programın vade günü kadar sonrası, o da yoksa fatura günü. */
   function openDueOf(p, doc) {
     const days = Number(doc.account.dueDays) || Number(doc.settings.defaults.dueDays) || 0;
@@ -4982,7 +4984,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (!(rest > 0.005)) return null;
     const existing = editedId ? store.get("SELECT id, status, account_id AS accountId, try_payable AS tryPayable, payment_json AS paymentJson FROM invoices WHERE id = ?", editedId) || null : null;
     const issued = existing?.status === "issued";
-    const at = issued && existing.accountId === doc.account.id ? store.get("SELECT created_at AS at FROM account_entries WHERE source = 'invoice' AND source_id = ? ORDER BY created_at, rowid LIMIT 1", existing.id)?.at || "" : "";
+    const at = issued ? firstLineAt(existing.id, doc.account.id) : "";
     // Taksitsiz faturada para, faturanın vadesine göre düşer (vadesi önce gelen eski borç öndedir).
     const due = planned ? "" : openDueOf(p, doc);
     const openDue = planned ? "" : validDate(due) && due > doc.date ? due : doc.date;
@@ -4999,13 +5001,23 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const elsewhere = received - money.reduce((total, line) => total + line.here, 0);
     return { usable, ...(planned ? { checked: Boolean(own?.wanted), amount, split: roundMoney(rest - amount) } : {}), ...(elsewhere > 0 ? { note: { received: received / 100, elsewhere: elsewhere / 100, date: last, order: Boolean(doc.order) } } : {}) };
   }
-  // Ön hesap her değişiklikte koşar: aynı veri durumunda aynı ölçüm yinelenmez.
-  let advanceMemo = { key: "", value: null };
-  function measuredAdvance(asked) {
-    const key = JSON.stringify([settleKey(today()), asked]);
-    if (advanceMemo.key !== key) advanceMemo = { key, value: advanceFor(asked) };
-    return advanceMemo.value;
+  /** "Kalanın Tamamını …" için: belgeyi kapatacak avans (TL). Belge deftere yazılacağı yerde, vadesiyle ölçülür. */
+  function creditView(body, doc, issuedId) {
+    const due = openDueOf(body.payment && typeof body.payment === "object" ? body.payment : {}, doc);
+    const own = issuedId ? { exceptId: issuedId, at: firstLineAt(issuedId, doc.account.id), ownCheques: ownCheques(issuedId).map(item => item.id) } : {};
+    return measuredCredit({ accountId: doc.account.id, kind: doc.kind, date: doc.date, dueDate: validDate(due) && due > doc.date ? due : doc.date, day: today(), ...own });
   }
+  // Ön hesap her değişiklikte koşar: aynı veri durumunda aynı ölçüm yinelenmez.
+  const remembered = measure => {
+    let memo = { key: "", value: null };
+    return asked => {
+      const key = JSON.stringify([settleKey(today()), asked]);
+      if (memo.key !== key) memo = { key, value: measure(asked) };
+      return memo.value;
+    };
+  };
+  const measuredAdvance = remembered(advanceFor);
+  const measuredCredit = remembered(creditFor);
   /** Formdaki satırın sipariş bilgisi: yaşayan bağda kalan ve taslakta; kopan satırda nedeni. Siparişle ilgisi olmayan satırın yanıtı değişmez. */
   const orderLineView = (line, form) =>
     line.orderBroken ? { orderBroken: line.orderBroken } : form && line.orderLineId ? { orderLineId: line.orderLineId, orderLeft: form.lines.get(line.orderLineId)?.remaining ?? null, orderDraft: form.lines.get(line.orderLineId)?.draft || 0 } : {};
@@ -5029,7 +5041,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const orderForm = orderLinks.formView(doc, editedId);
     const advance = advanceView(user, body, doc, editedId);
     // S-258-92: "Kalanın Tamamını …" düğmesine basılınca sorulur.
-    const credit = body.askCredit && doc.account.id && ["sale", "smm", "purchase"].includes(doc.kind) ? creditFor({ accountId: doc.account.id, payable: doc.kind === "purchase", exceptId: edited?.id || "", ownCheques: edited ? ownCheques(edited.id).map(item => item.id) : [] }) : 0;
+    const credit = body.askCredit && doc.account.id && ["sale", "smm", "purchase"].includes(doc.kind) ? creditView(body, doc, edited?.id || "") : 0;
     const buyerIssues = doc.profile === "KAGIT" ? [] : partyIssues(doc.party, { profile: buyerProfileOf(doc.profile), role: "buyer", payable: c2(doc.money.payable) });
     ok(res, {
       kind: doc.kind,
