@@ -71,6 +71,25 @@ function offsetCutsOf(store, queueOf, withHistory, skip) {
 }
 
 /**
+ * 2.5.8 (S-258-50 = A): düştüğü borcu saklı Değersiz Alacak satırı, tutarını o borcun hareketinden düşer (kaynak: tek borç sırası); kalan yine en yeni hareketten geriye dağılır. Önceden değersiz
+ * yazılan yeni borç açık görünüyor, eski borç değersiz kadar az yaşlanıyordu. Yalnız böyle satırı ve faturasız kalanı olan caride okunur; yıl devrinden sonra satır devrin geçmişindedir.
+ */
+function withoutWriteOffs(store, queueOf, withHistory) {
+  const own = new Map();
+  if (columnOf(store, "account_entries", "debt_detail")) {
+    for (const row of store.all("SELECT id, account_id AS accountId FROM account_entries WHERE source = 'doubtful' AND debt_detail <> ''")) own.set(row.accountId, [...(own.get(row.accountId) || []), row.id]);
+  }
+  return (accountId, moves) => {
+    const past = withHistory.has(accountId) ? readHistory(store, accountId, { tolerant: true })?.writeOffs.keys() : null;
+    const lines = new Set([...(own.get(accountId) || []), ...(past || [])]);
+    if (!lines.size) return moves;
+    const { closuresOf } = queueOf(accountId);
+    const written = move => closuresOf(`line:${move.id}`).reduce((sum, closure) => sum + (lines.has(closure.lineId) ? closure.minor : 0), 0);
+    return moves.map(move => ({ ...move, amount: (cents(move.amount) - written(move)) / 100 })).filter(move => move.amount > 0);
+  };
+}
+
+/**
  * accounts: [{ id, name, balance }] (silinmemiş cariler; balance cari kartı bakiyesi, borç artı). items: [{ accountId, date, amount, … }] carinin
  * kalemleri (açık taksit, açık satış faturası; tutar TL). Dönüş: { items: düşülmüş kalemler (tutarı 0'a inen çıkar), unbilled: [{ accountId, name, date,
  * amount }] }. day: bugün (dağıtılacak hareket bulunamazsa faturasız kalemin tarihi). skip (2.4.6 madde 11; isteğe bağlı): kalanı kendi kalemi olan cari
@@ -100,6 +119,7 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
   let input = null;
   const queueOf = accountId => buildObligations((input ||= createObligationInput({ store })).accountInput(accountId, day));
   const cutsOf = offsetCutsOf(store, queueOf, withHistory, skip);
+  const stillOpen = withoutWriteOffs(store, queueOf, withHistory);
   const returnsOf = accountId => new Map([...(devirSideOf(queueOf(accountId)) || [])].filter(([, state]) => state.side === "receivable").map(([id, state]) => [sourceOf(id), state.remaining]));
   const movesOf = accountId => {
     const own = [...(moves.get(accountId) || [])];
@@ -108,7 +128,7 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
       const index = own.findIndex(row => row.date < cut.date || (row.devirRun && !row.dueDate));
       own.splice(index < 0 ? own.length : index, 0, cut);
     }
-    return withHistory.has(accountId) ? [...own, ...(historyMovements(store, accountId, () => returnsOf(accountId)) || []).filter(row => !skipped?.has(row.id))].sort((a, b) => (a.date > b.date ? -1 : a.date < b.date ? 1 : 0)) : own;
+    return stillOpen(accountId, withHistory.has(accountId) ? [...own, ...(historyMovements(store, accountId, () => returnsOf(accountId)) || []).filter(row => !skipped?.has(row.id))].sort((a, b) => (a.date > b.date ? -1 : a.date < b.date ? 1 : 0)) : own);
   };
   const hasEntries = Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'account_entries'"));
   if (hasEntries) {

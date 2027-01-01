@@ -1048,9 +1048,9 @@ function pastDropOf(store, lines) {
  * düşürülmesi de aynı." Kural: işlem faturayı küçültüyorsa kalanı, ondan değersiz yazılmış tutarın altına inemez. Kalan iki ölçünün küçüğüdür: fatura − iadeler; işlem açık kalanı da düşürdüyse
  * tahsilat da düşülmüş açık. Çağrı writeOffBalanceGuard gibidir (önce kurulur, yazımlardan sonra check). writtenOn: lib/bank/doubtful-vat.mjs. Son devirden ESKİ yılın satırı silinemez
  * (Devri Yenile yalnız son yılı açar): çıkmaz olmasın diye sayılmaz, işlem eskisi gibi kabul edilir.
- * S-258-99 = A: faturasız borçta (Borç Yaz ve stok satışı satırı, Yeni Borç kartı) da aynı kural.
+ * S-258-99 = A: faturasız borçta (Borç Yaz, cariye verilen para ve stok satışı satırı, Yeni Borç kartı) da aynı kural. kind: cari hareketinin türü ("out": ödeme).
  */
-export function writeOffDebtGuard(store, party, debtIds, { action = "cancel", writtenOn }) {
+export function writeOffDebtGuard(store, party, debtIds, { action = "cancel", kind = "", writtenOn }) {
   const read = () => {
     const { rows, total, left } = writtenOn(party, debtIds);
     const lines = rows.filter(row => !row.past || archiveOfLine(store, row.date).renewable);
@@ -1073,12 +1073,14 @@ export function writeOffDebtGuard(store, party, debtIds, { action = "cancel", wr
         edit: { what: "Fatura düzenlenemez", then: "faturayı düzenleyin", names: fatura },
         "entry-delete": { what: "Borç hareketi silinemez", then: "borç hareketini silin", names: borc },
         "entry-edit": { what: "Borç hareketi düzeltilemez", then: "borç hareketini düzeltin", names: borc },
+        "entry-delete:out": { what: "Ödeme hareketi silinemez", then: "ödeme hareketini silin", names: borc },
+        "entry-edit:out": { what: "Ödeme hareketi düzeltilemez", then: "ödeme hareketini düzeltin", names: borc },
         "stock-delete": { what: "Stok hareketi silinemez", then: "stok hareketini silin", names: borc },
         "stock-edit": { what: "Stok hareketi düzeltilemez", then: "stok hareketini düzeltin", names: borc },
         "plan-delete": { what: "Taksit kartı silinemez", then: "taksit kartını silin", names: kart },
         "plan-edit": { what: "Taksit kartı düzenlenemez", then: "taksit kartını düzenleyin", names: kart },
         "plan-distribute": { what: "Otomatik Dağıt kaydedilemez", then: "Otomatik Dağıt'ı yeniden yapın", names: kart },
-      }[action];
+      }[kind === "out" ? `${action}:out` : action];
       const last = lines.at(-1);
       const many = lines.length > 1 ? `${lines.length} Değersiz Alacak satırıyla` : `${dayText(last.date)} tarihinde`;
       const again = room > 0 ? `, kalan ${tl(room)} için Değersiz Alacak'ı yeniden yazın` : "";
@@ -1289,6 +1291,20 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
     store.run("UPDATE fin_events SET status = ?, updated_by = ?, updated_at = ? WHERE id = ?", status, byId(user), stamp(), id);
     bank.assertWrittenNonMoney("fin_events", id);
     ctx?.events?.add(id);
+  }
+  /**
+   * Çıkarılmış kaydın başlığı, kaydın kalanının tamamıdır: kendi Değersiz satırı silinince çıkarılan tutar o kadar büyür. Yoksa satır da, satırı olan kayıt da silinemiyordu; değersiz yazılmış
+   * borcun "önce satırı silin" yolu (S-258-27, 99 = A) çıkmaza giriyordu.
+   */
+  function followRelease(ctx, record, user) {
+    if (record.status !== "released" || !record.closeEventId) return;
+    const { state } = stateOf(record);
+    const head = store.get("SELECT try_minor AS minor FROM fin_events WHERE id = ?", record.closeEventId);
+    if (!state || !head || releaseHolds(head.minor, state)) return;
+    period.assertOpen(record.closedDate, "Kaydın Şüpheliden Çıkar işlemi");
+    store.run("UPDATE fin_events SET amount_minor = ?, try_minor = ?, updated_by = ?, updated_at = ? WHERE id = ?", state.released, state.released, byId(user), stamp(), record.closeEventId);
+    bank.assertWrittenNonMoney("fin_events", record.closeEventId);
+    ctx?.events?.add(record.closeEventId);
   }
   const accountRow = accountId => store.get("SELECT id, name, type, deleted_at AS deletedAt FROM accounts WHERE id = ?", text(accountId).slice(0, 120));
   const liveAccount = accountId => {
@@ -1647,6 +1663,7 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
     const known = new Set(doubtfulProblems(store, { parties: [record.party] }).map(item => item.key));
     accounts().doubtfulEntry.remove(entry.id);
     setEventStatus(ctx, head?.id, "cancelled", user);
+    followRelease(ctx, record, user);
     const payload = { kind: "writeoff", id: entry.id, recordId: record.id, accountId: record.party, accountName: record.accountName, date: entry.date, amountMinor: toMinor(Number(entry.amount) || 0), entry, eventId: head?.id || "" };
     assertNoConflict(record.party, "Değersiz Alacak satırı", "silinemez", known);
     trash?.add({ kind: "doubtful-writeoff", ref: entry.id, title: record.accountName, detail: `Değersiz alacak ${tl(payload.amountMinor)} · ${dayText(entry.date)}`, payload, user });
@@ -1706,6 +1723,12 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
       const before = writeOffOutside(record);
       accounts().doubtfulEntry.reinsert(user, payload.entry);
       assertWriteOffFits(record, payload.id, Number(payload.amountMinor), before, why => new HttpError(409, `Değersiz Alacak satırı geri yüklenemez: ${why}.`, { code: "doubtful-writeoff-exceeds" }));
+      const gone = vatShare?.goneDebt(record.party, payload.entry?.debt_detail);
+      if (gone) {
+        const what = gone.invoice ? "faturadan" : "borçtan";
+        const now = gone.leftMinor > 0 ? `${gone.invoice ? "faturanın" : "borcun"} tutarı ${tl(gone.leftMinor)}` : gone.invoice ? "fatura yürürlükte değil" : "borç silinmiş";
+        throw new HttpError(409, `Değersiz Alacak satırı geri yüklenemez: bu ${what} ${tl(gone.minor)} değersiz yazılmıştı, şimdi ${now}; geri yüklenseydi fark carinin başka borcundan düşerdi. Ne yapmalı: kalan alacak şüpheliyse Değersiz Alacak'ı yeniden yazın. Hiçbir şey kaydedilmedi.`, { code: "doubtful-writeoff-debt-gone" });
+      }
       setEventStatus(ctx, payload.eventId, "active", user);
       return { id: payload.id, accountId: record.party, message: `“${record.accountName}” değersiz alacak satırı (${tl(payload.amountMinor)}) geri geldi.` };
     }

@@ -1646,11 +1646,12 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   // düzeltme: Borç, Ödeme ve Alacak (tutar / tür / cari değişince bakiye düşebilir). Tahsilat yok (BM-M2T4-3: tahsilat artışı avans — kabul). Denetim yalnız bakiye DÜŞÜP EKSİYE giderse reddeder.
   const WRITE_OFF_GUARDED = { delete: new Set(["debt", "out"]), edit: new Set(["debt", "out", "credit"]) };
   const guardKindOf = previous => (previous.kind === "out" && posRefundOf(null, previous) ? "pos-refund" : previous.kind);
-  // 2.5.8 (S-258-99 = A): değersiz yazılmış Borç Yaz satırı, carinin başka borcu olsa da durur (faturadaki kural).
+  // 2.5.8 (S-258-99 = A): değersiz yazılmış borç (Borç Yaz; cariye verilen para) carinin başka borcu olsa da durur (faturadaki kural).
   const writeOffGuardFor = (accountId, previous, op) => {
     if (!WRITE_OFF_GUARDED[op].has(previous.kind)) return null;
-    const ofDebt = previous.kind === "debt" && invoiceModule()?.writeOffGuardOf;
-    return ofDebt ? ofDebt(accountId, previous.id, `entry-${op}`) : writeOffBalanceGuard(store, accountId, { action: `entry-${op}`, kind: guardKindOf(previous) });
+    const kind = guardKindOf(previous);
+    const ofDebt = (kind === "debt" || kind === "out") && invoiceModule()?.writeOffGuardOf;
+    return ofDebt ? ofDebt(accountId, previous.id, `entry-${op}`, kind) : writeOffBalanceGuard(store, accountId, { action: `entry-${op}`, kind });
   };
   // 2.5.0 BİRLEŞİK TUR 1 (YB-1): hareket düzeltmesinde iyimser kilit (lib/row-version.mjs; gövdede updatedAt varsa).
   const ENTRY_STALE = { code: "account-entry-stale", message: "Bu cari hareketi siz açtıktan sonra başka biri tarafından değiştirildi; düzeltmeniz kaydedilmedi. Listeyi yenileyip yeniden deneyin." };

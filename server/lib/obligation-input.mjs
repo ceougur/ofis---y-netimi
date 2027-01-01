@@ -146,9 +146,14 @@ export function createObligationInput({ store }) {
     return store.all(`SELECT id, account_id AS accountId, debt_detail AS debts FROM account_entries WHERE ${accountId ? "account_id = ? AND +source" : "source"} = 'doubtful' AND debt_detail <> ''`, ...(accountId ? [accountId] : []));
   }
   const writeOffMap = rows => {
-    const writeOffs = new Map((rows || []).map(row => [row.id, parseJson(row.debts, [])]).filter(([, debts]) => Array.isArray(debts) && debts.length));
+    const writeOffs = new Map((rows || []).map(row => [row.id, parseJson(row.debts, [])]).filter(([, debts]) => Array.isArray(debts) && debts.length).map(([id, debts]) => [id, withCoverDebts(debts)]));
     return writeOffs.size ? { writeOffs } : {}; // dolu satırı olmayan carinin girdisi değişmez
   };
+  // Mevcut Borç kartının taksitinden yazılan borç, kartın bölüştürdüğü borcu da taşır (cover; S-258-81 = A): kart silinir ya da küçülürse değersiz tutar o borçta kalır.
+  function withCoverDebts(debts) {
+    const covers = linesOwn().coverDebts([...new Set(debts.map(debt => debt.plan).filter(Boolean))]);
+    return debts.map(debt => (covers.get(debt.plan) ? { ...debt, cover: covers.get(debt.plan) } : debt));
+  }
   function batchSettleInput(accountId, lines, tables, day) {
     const links = new Map(tables.baseLinks.get(accountId) || []);
     const chequeEvents = new Map();
@@ -491,5 +496,5 @@ export function createObligationInput({ store }) {
     for (const [accountId, lines] of map) out.set(accountId, withExtras(batchSettleInput(accountId, lines, tables, day), extras, accountId));
     return out;
   }
-  return { offsetLabel, chequeLinks, settleTables, batchSettleInput, settleKey, lockResolver, doubtfulRecordsOf, obligationExtras, linkTimesOf, chequeLinkMoments, withExtras, withStockCuts, accountSettleInput, ledgerLines, accountInput, batchInputs };
+  return { offsetLabel, chequeLinks, settleTables, batchSettleInput, settleKey, lockResolver, doubtfulRecordsOf, obligationExtras, linkTimesOf, chequeLinkMoments, withExtras, withStockCuts, withCoverDebts, accountSettleInput, ledgerLines, accountInput, batchInputs };
 }

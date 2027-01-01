@@ -798,7 +798,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
 
   // Ödeme durumu (kapama): carinin defteri + faturaya bağlı ödemeler (lib/invoice-settle.mjs).
   // 2.5.0 Ç5-A tur 3a: kuyruğun / kapamanın girdi kurucusu lib/obligation-input.mjs'te (yalnız store ile kurulur; tasarım §18.9). Servis BİR örnek kurar; aşağıdaki adlar oradan.
-  const { offsetLabel, settleTables, batchSettleInput, settleKey, obligationExtras, withExtras, accountSettleInput, lockResolver } = createObligationInput({ store });
+  const { offsetLabel, settleTables, batchSettleInput, settleKey, obligationExtras, withExtras, withCoverDebts, accountSettleInput, lockResolver } = createObligationInput({ store });
   // v2.0.22 (Excel denetimi, yük ölçümü): liste ve sol menü rozeti her cari için ayrı ayrı cari ayrıntısı + 5–7 sorgu
   // çalıştırıyordu (2.948 faturada 1,1 sn; her açık pencere başkasının her kaydında yeniden istiyordu). Çok carili istekte
   // aynı girdiler birkaç toplu sorguyla okunur, kapama kuralı (settleInvoices) AYNIDIR; sonuç veri tabanına yazma olana
@@ -1094,14 +1094,14 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
    */
   function doubtfulHoldingsOf(accountId, records, pins = []) {
     const input = withExtras(accountSettleInput(accountId, ledgerFor(accountId), today()), obligationExtras(accountId, new Map([[accountId, records]])), accountId);
-    return doubtfulHoldings({ ...input, lines: input.lines.filter(line => line.origin !== "doubtful") }, pins);
+    return doubtfulHoldings({ ...input, lines: input.lines.filter(line => line.origin !== "doubtful") }, withCoverDebts(pins));
   }
   // Değersiz satırı olan caride borç küçülürken iki ölçü: carinin bakiyesi (S-DKM2-2) ve borcun kendi kalanı (2.5.8 S-258-27, 99 = A: fatura, Borç Yaz, stok satışı, Yeni Borç kartı). Değersiz satırı yoksa null, hiçbir şey okunmaz.
   const vatOf = createDoubtfulVat({ store, companies, companyId, holdingsOf: doubtfulHoldingsOf });
-  function writeOffGuardOf(party, debtIds, action) {
-    const balance = writeOffBalanceGuard(store, party, { action });
+  function writeOffGuardOf(party, debtIds, action, kind = "") {
+    const balance = writeOffBalanceGuard(store, party, { action, kind });
     const known = [debtIds].flat().filter(Boolean);
-    const own = balance && known.length ? writeOffDebtGuard(store, party, known, { action, writtenOn: vatOf.writtenOn }) : null;
+    const own = balance && known.length ? writeOffDebtGuard(store, party, known, { action, kind, writtenOn: vatOf.writtenOn }) : null;
     return balance && { check: () => (balance.check(), own?.check()) };
   }
   // 2.4.5 madde 6 → 2.5.0 Ç5-B: carinin elle Borç / Alacak, açılış, stok ve karşılıksız satırlarının Kalan'ı — TYK'nın NET görünümünden (G1; karar (5)).

@@ -399,7 +399,7 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
     const debts = [...holdingsOf(party, [{ id: "", date: "9999-12-31", remainingMinor: Number.MAX_SAFE_INTEGER }]).values()].flat();
     const { refs } = sourcesOf(party, debts);
     const plain = store.get(
-      `SELECT amount FROM account_entries WHERE id ${IN_LIST} AND account_id = ? AND kind = 'debt' UNION ALL SELECT total FROM plans WHERE id ${IN_LIST} AND account_id = ? AND covers_balance = 0 AND deleted_at IS NULL`,
+      `SELECT amount FROM account_entries WHERE id ${IN_LIST} AND account_id = ? AND kind IN ('debt', 'out') UNION ALL SELECT total FROM plans WHERE id ${IN_LIST} AND account_id = ? AND covers_balance = 0 AND deleted_at IS NULL`,
       ids(names), party, ids(names), party,
     );
     return {
@@ -409,5 +409,22 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
     };
   }
 
-  return { writeOffVatShare, shareStillFree, writtenOn };
+  /**
+   * Silinenler'den dönen satırın düştüğü borç arada iptal edilmiş, silinmiş ya da küçülmüşse: { invoice: fatura mı, minor: o borçtan değersiz yazılan, leftMinor: borcun bugünkü tutarı }; yerindeyse
+   * null. Satır yazıldıktan SONRA çağrılır. Taksiti dağıtılmış kartın borcu kartındadır, burada bakılmaz; faturası canlı dosyada olmayan ve arşivden okunamayan borç bilinmez, sayılmaz.
+   */
+  function goneDebt(party, text) {
+    for (const { key, invoice } of detailOf(text)) {
+      const id = invoice || (String(key).startsWith("line:") ? lastPart(key) : "");
+      if (!id) continue;
+      const { rows, total } = writtenOn(party, [id]);
+      const minor = rows.reduce((sum, row) => sum + (row.past ? 0 : row.minor), 0);
+      if (minor <= total) continue;
+      if (invoice && !(total > 0) && !store.get("SELECT 1 AS found FROM invoices WHERE id = ?", id) && archiveYearsOf(companies, companyId).length) continue;
+      return { invoice: Boolean(invoice), minor, leftMinor: total };
+    }
+    return null;
+  }
+
+  return { writeOffVatShare, shareStillFree, writtenOn, goneDebt };
 }
