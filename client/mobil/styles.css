@@ -23,3 +23,5 @@
 #scan-open{margin-top:18px}.scan-frame{position:relative;width:100%;aspect-ratio:1/1;max-height:60vh;border-radius:14px;overflow:hidden;background:#102a36;margin:14px 0}
 .scan-frame video{width:100%;height:100%;object-fit:cover;display:block}.scan-frame::after{content:"";position:absolute;inset:16%;border:3px solid rgba(255,255,255,.85);border-radius:12px;pointer-events:none}
 .guide-steps{margin:16px 0 0;padding-left:22px;display:grid;gap:12px;font-size:15px;line-height:1.5;color:var(--ink)}.guide-steps b{font-weight:800}
+/* 2.5.8: listenin dibindeki Daha Fazla Göster (.btn) ve arama kutusunun yanındaki "50 / 60 kayıt" (390 px'te tek satır) */
+.list-more{margin:14px}.list-bar [data-count]{flex-shrink:0;white-space:nowrap;font-size:13px}

@@ -13,6 +13,7 @@
 //   Y7 gece yarısı: 23:58'de ulaşmayan istek 00:01'de yeniden gönderilir → kayıt yeni günün (01.11) tarihiyle.
 //   Y8 24 saat: belirsiz istek 25 saat sonra yeniden gönderilmez (düğme yok, neden yazılı); Listeden Kaldır.
 //   Y9 personel telefonu: yalnız Tahsilat Gir (Ödeme Gir yok); kayıt personelin adına.
+//   Y10 yavaş internet (2.5.8 S-258-67): hesap listesi gelmeden Kaydet'e basılır → 250 tahsilat yazılır, sayfa yenilenmez.
 // Çıkış: "N geçti, M kaldı" (kaldıysa 1). Ekran görüntüleri EKRAN_DIR (varsayılan test/e2e/artifacts/senaryo-mobil-yazma-247).
 process.env.TZ = "Europe/Istanbul";
 
@@ -454,6 +455,33 @@ await step("Y9 personel telefonu: yalnız Tahsilat Gir (Ödeme Gir yok); kayıt 
   await noOverflow("Personel cari kartı", staffPage);
   await shot("07-personel", staffPage);
   await staffContext.close();
+});
+
+await step("Y10 yavaş internet: hesap listesi gelmeden Kaydet → 250 tahsilat yazılır, sayfa yenilenmez", async () => {
+  let birak;
+  let tutuldu = false;
+  const askida = new Promise(tamam => { birak = tamam; });
+  await page.route("**/bank/choices*", async route => {
+    tutuldu = true;
+    await askida;
+    await route.continue().catch(() => null);
+  });
+  try {
+    const once = entries(veli.id).length;
+    await openDetail("accounts", veli.id);
+    await openForm("Tahsilat Gir");
+    await fill("amount", "250");
+    await submit();
+    ok(/Tahsilat kaydedildi/.test(await toastText()), "bildirim: Tahsilat kaydedildi");
+    ok(tutuldu, "ön koşul: hesap listesi gelmedi");
+    const rows = entries(veli.id).slice(once);
+    ok(rows.length === 1 && rows[0].amount === 250 && rows[0].kind === "in" && rows[0].method === "cash", `veri tabanı: ${JSON.stringify(rows)}`);
+    ok(new URL(page.url()).search === "" && !(await page.$(".yz-sheet")), `sayfa yenilenmedi, pencere kapandı (${new URL(page.url()).pathname}${new URL(page.url()).search})`);
+    await shot("08-erken-kaydet");
+  } finally {
+    birak();
+    await page.unroute("**/bank/choices*");
+  }
 });
 
 ok(pageErrors.length === 0, `sayfa hatası yok (${pageErrors.join(" | ") || "—"})`);

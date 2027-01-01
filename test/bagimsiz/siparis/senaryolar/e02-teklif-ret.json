@@ -1,0 +1,19 @@
+{"ad": "e02-teklif-ret",
+ "aciklama": "Ret, geri alma, reddedilmiş teklifte kapalı işler",
+ "kural": ["K2.2"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "teklif_yaz", "bugun": "2026-10-01", "ad": "T1", "cari": "M1", "tarih": "2026-10-01", "gecerlilik": "2026-10-10", "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}]},
+  {"olay": "teklif_reddet", "bugun": "2026-10-02", "teklif": "T1", "bekle": {"teklif": {"T1": "Reddedildi"}}},
+  {"olay": "teklif_kabul", "bugun": "2026-10-02", "teklif": "T1", "siparis": "S1", "tarih": "2026-10-02", "onay": true, "bekle": {"sonuc": "red", "neden": "reddedilmis_teklif", "teklif": {"T1": "Reddedildi"}}},
+  {"olay": "teklif_duzenle", "bugun": "2026-10-02", "teklif": "T1", "satirlar": [{"satir": "1", "urun": "A", "miktar": "90", "birimFiyat": "120"}], "bekle": {"sonuc": "red", "neden": "reddedilmis_teklif"}},
+  {"olay": "teklif_reddet", "bugun": "2026-10-02", "teklif": "T1", "bekle": {"sonuc": "red", "neden": "reddedilmis_teklif"}},
+  {"olay": "ret_geri_al", "bugun": "2026-10-02", "teklif": "T1", "bekle": {"teklif": {"T1": "Bekliyor"}}},
+  {"olay": "ret_geri_al", "bugun": "2026-10-02", "teklif": "T1", "bekle": {"sonuc": "red", "neden": "reddedilmis_degil"}},
+  {"olay": "teklif_duzenle", "bugun": "2026-10-02", "teklif": "T1", "satirlar": [{"satir": "1", "urun": "A", "miktar": "90", "birimFiyat": "120"}]},
+  {"olay": "teklif_reddet", "bugun": "2026-10-03", "teklif": "T1"},
+  {"olay": "ret_geri_al", "bugun": "2026-10-11", "teklif": "T1", "bekle": {"teklif": {"T1": "Süresi Doldu"}}},
+  {"olay": "teklif_reddet", "bugun": "2026-10-11", "teklif": "T1", "bekle": {"teklif": {"T1": "Reddedildi"}}},
+  {"olay": "ret_geri_al", "bugun": "2026-10-11", "teklif": "T1"},
+  {"olay": "teklif_kabul", "bugun": "2026-10-11", "teklif": "T1", "siparis": "S1", "tarih": "2026-10-11", "onay": true, "bekle": {"siparis": {"S1": {"1": ["90", "0", "0", "90"]}}, "no": {"S1": "2026/1"}}}
+ ]}

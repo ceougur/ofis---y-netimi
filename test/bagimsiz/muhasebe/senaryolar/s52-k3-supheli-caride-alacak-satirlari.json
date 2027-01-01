@@ -40,15 +40,15 @@
  "dil": "muhasebe-kahin/1",
  "elle": {
   "A": {
-   "g3/gecikmis": 3000,
-   "g3/supheli": 500,
+   "g3/gecikmis": 2500,
+   "g3/supheli": 1000,
    "mz/satirlar/100/bakiye": 17200,
    "mz/satirlar/120|C1/bakiye": 6000,
    "mz/satirlar/120|C2/bakiye": 4000,
-   "mz/satirlar/120|C3/bakiye": 3000,
+   "mz/satirlar/120|C3/bakiye": 2500,
    "mz/satirlar/128|C1/bakiye": 0,
    "mz/satirlar/128|C2/bakiye": 1600,
-   "mz/satirlar/128|C3/bakiye": 500,
+   "mz/satirlar/128|C3/bakiye": 1000,
    "mz/satirlar/129|C1/bakiye": 0,
    "mz/satirlar/644/bakiye": -1500,
    "mz/satirlar/654/bakiye": 2500,
@@ -152,12 +152,12 @@
    "kaynak": "mevcut_borc",
    "taksitler": [
     {
-     "tutar": 3000,
+     "tutar": 2500,
      "vade": "2026-11-15"
     }
    ],
    "tarih": "2026-10-15",
-   "toplam": 3000,
+   "toplam": 2500,
    "tur": "taksit_karti"
   },
   {

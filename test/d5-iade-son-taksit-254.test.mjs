@@ -3,7 +3,7 @@
 // Eski davranış (2.5.2 ve 2.5.3): karttan 1 TL bile tahsil edilince iade SON taksite yazılıyordu — 1. taksit gecikmiş görünüyor, müşteriye yanlış taksit hatırlatılıyordu.
 // KÂHİN (ders 5): sayılar ELLE, süren kararlardan (iade ve bağsız para en eski vadeye; karttan alınan tahsilat o kartın ilk açık taksitine); ayrıca aynı adımlar programın KENDİ devriyle devredilen dosyada.
 // DÜZEN: fatura 900 (01.12.2026), Mevcut Borç kartı 3 × 300 (15.01 / 15.02 / 15.03.2027), Dönem Kilidi 31.12.2026 (ya da devir), 10.01.2027'de 300'lük iade.
-// DERS 59 — hangi yanlış kod bu testi geçerdi? İadeyi son taksite yazan: K2–K4; iadeyi hep karta hapseden: K6, K7 (Ocak faturası taksitten önce / sonra vadeli); iadeyi hiç karta yazmayan: K1, K5; karttan
+// DERS 59 — hangi yanlış kod bu testi geçerdi? İadeyi son taksite yazan: K2–K4; iadeyi başka işin faturasına yazan: K6, K7 (Ocak faturası taksitten önce / sonra vadeli); iadeyi hiç karta yazmayan: K1, K5; karttan
 //   tahsilatı ilk taksite yazıp iadeyi arkasına koyan: K3 (1 TL — sayılar taksit taksit ayrışır).
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
@@ -24,9 +24,10 @@ const HUCRELER = {
   K3: { ad: "iade, sonra karttan 1", adimlar: [iade, karttan(1)], taksit: ["300→0", "1→299", "0→300"], gecikmis: [0, 299], bakiye: 599 },
   K4: { ad: "karttan 100 iadeden ÖNCE", adimlar: [karttan(100, "2027-01-05"), iade], taksit: ["300→0", "100→200", "0→300"], gecikmis: [0, 200], bakiye: 500 },
   K5: { ad: "iade, sonra kart seçilmeden 100", adimlar: [iade, [TAHSILAT, (p, o) => p.kayit(o.C, "in", 100, TAHSILAT)]], taksit: ["300→0", "100→200", "0→300"], gecikmis: [0, 200], bakiye: 500 },
-  // Ocak faturası 900: K6'da 1. taksitten (15.01) SONRA vadeli (20.01) — iadenin 200'ü 1. taksite, 100'ü faturaya; K7'de ÖNCE vadeli (10.01) — 300'ün hepsi faturaya.
-  K6: { ad: "ayrıca Ocak faturası 900 (vade 20.01), karttan 100", adimlar: [ocakFaturasi("2027-01-20"), iade, karttan(100)], taksit: ["300→0", "0→300", "0→300"], gecikmis: [0, 1100], bakiye: 1400 },
-  K7: { ad: "ayrıca Ocak faturası 900 (vade 10.01), karttan 100", adimlar: [ocakFaturasi("2027-01-10"), iade, karttan(100)], taksit: ["100→200", "0→300", "0→300"], gecikmis: [800, 1100], bakiye: 1400 },
+  // Ocak faturası 900 (K6: vadesi 1. taksitten sonra, K7: önce): iade kendi işinin 1. taksitini kapatır, karttan alınan 100 ikinci taksite gider, Ocak faturası olduğu gibi durur
+  // (S-258-76 = A: yıl kapandıktan sonra gelen iade de kendi işinin kartından düşer. Önceki kural "en eski borca" idi: 200 / 100 ve 0 / 300).
+  K6: { ad: "ayrıca Ocak faturası 900 (vade 20.01), karttan 100", adimlar: [ocakFaturasi("2027-01-20"), iade, karttan(100)], taksit: ["300→0", "100→200", "0→300"], gecikmis: [0, 1100], bakiye: 1400 },
+  K7: { ad: "ayrıca Ocak faturası 900 (vade 10.01), karttan 100", adimlar: [ocakFaturasi("2027-01-10"), iade, karttan(100)], taksit: ["300→0", "100→200", "0→300"], gecikmis: [900, 1100], bakiye: 1400 },
   K8: { ad: "iade yok, karttan 100", adimlar: [karttan(100)], taksit: ["100→200", "0→300", "0→300"], gecikmis: [200, 500], bakiye: 800 },
 };
 const OKUMA = ["2027-01-20", "2027-02-20"];

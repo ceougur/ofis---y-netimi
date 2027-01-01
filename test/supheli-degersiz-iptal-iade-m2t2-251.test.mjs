@@ -9,6 +9,7 @@
 //   → bakiye 423,55. İptal: cari 423,55 − 2.900 = −2.476,45 (Değersiz olmasaydı +523,55 → "Değersiz yüzünden"); iptalden sonra tahsilat bağsız, aynı gün Şüpheliye Al'dan sonra sayılır →
 //   kaydın kalanı 3.000 − 2.876,45 = 123,55 (S270) → iletideki "en çok" 123,55 (karar metnindeki örnek 523,55 bakiyedir; sınır S270 gereği kalan — m2t2-rapor.md). Tam iade (01.10): iade alacağı
 //   bağsız sonraki alacak (S270 "sonradan gelen bağsız") → 17.09 sınırı 3.000 − 2.900 = 100,00.
+// 2.5.8 S-258-59 = A (kullanıcı): şüpheliye almadan ÖNCE yazılmış aynı günkü bağlı tahsilat artık şüpheliden düşmez → T'nin tahsilatı aynı gün Şüpheliye Al'dan SONRA yazılır; elle sayılar aynı.
 // Sahte saat 15.10.2026 (ders 13), akan saat.
 import assert from "node:assert/strict";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -40,8 +41,8 @@ async function base(api, name, { extra = 0 } = {}) {
   const inv = await must("fatura", api.post(INV, { scenario: "service_sale", accountId: a.id, issueDate: "2026-09-10", lines: [{ name: "Hizmet", qty: 2, unitPrice: "1450", vatRate: 0 }], payment: { rest: "open" } }));
   await must("borç", api.post(`${ACC}/${a.id}/entries`, { kind: "debt", amount: "3400", date: "2026-09-12", note: "Borç" }));
   if (extra) await must("ek borç", api.post(`${ACC}/${a.id}/entries`, { kind: "debt", amount: String(extra), date: "2026-09-12", note: "Ek borç" }));
-  await must("bağlı", api.post(`${ACC}/${a.id}/entries`, { kind: "in", amount: "2876,45", date: "2026-09-17", method: "cash", cashForce: true, similarOk: true, note: "Bağlı", invoiceId: inv.id }));
   const s = (await must("şüpheli", api.post(`${ACC}/${a.id}/doubtful`, { amount: "3000", date: "2026-09-17", reason: "lawsuit" }))).record.id;
+  await must("bağlı", api.post(`${ACC}/${a.id}/entries`, { kind: "in", amount: "2876,45", date: "2026-09-17", method: "cash", cashForce: true, similarOk: true, note: "Bağlı", invoiceId: inv.id }));
   await must("Değersiz", api.post(`${ACC}/${a.id}/doubtful/${s}/write-off`, { amount: "3000", date: "2026-09-17" }));
   const detail = await must("fatura ayrıntısı", api.get(`${INV}/${inv.id}`));
   const line = (detail.lines || detail.invoice?.lines || [])[0];

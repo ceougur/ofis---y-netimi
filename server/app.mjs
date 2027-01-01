@@ -51,6 +51,7 @@ import { registerPlanRoutes } from "./routes/plans.mjs";
 import { registerPlanTransfer } from "./routes/plan-transfer.mjs";
 import { registerAccountRoutes } from "./routes/accounts.mjs";
 import { registerStockRoutes } from "./routes/stock.mjs";
+import { createReturnRecut } from "./lib/return-recut.mjs";
 import { registerChequeRoutes } from "./routes/cheques.mjs";
 import { registerDoubtfulRoutes } from "./routes/doubtful.mjs";
 import { registerOpeningReviewRoutes } from "./routes/opening-review.mjs";
@@ -92,7 +93,7 @@ import { rollbackRootDevirSync } from "./lib/devir/swap.mjs";
 import { resolveDbPath } from "./lib/db-path.mjs";
 import { createReportRunner } from "./lib/report-runner.mjs";
 import { USAGE_MONTHS, journalRowsOf, summarizeUsage, windowMonths } from "./lib/einvoice/kullanim.mjs";
-import { openUsageLedger } from "./lib/einvoice/kullanim-defteri.mjs";
+import { openUsageLedger, USAGE_NOTICE_KEY } from "./lib/einvoice/kullanim-defteri.mjs";
 import { USAGE_BACKUP_TABLE } from "./lib/backup.mjs";
 import { isoDay } from "./lib/plans.mjs";
 import { MOBILE_PREFIX, captureResponse, isPhone, resolveMobile, transformMobile } from "./lib/mobile.mjs";
@@ -102,6 +103,7 @@ import { mobileSyncFromConfig } from "./lib/mobile-sync.mjs";
 import { registerMobileAdminRoutes } from "./routes/mobile-admin.mjs";
 import { registerMobileTunnelRoutes } from "./routes/mobile-tunnel.mjs";
 import { attachTunnel } from "./lib/tunnel/attach.mjs";
+import { renewalDue } from "./lib/whatsapp/connection.mjs";
 import { createWhatsappHub } from "./lib/whatsapp/hub.mjs";
 import { createWhatsappHook, isHookRequest } from "./lib/whatsapp/hook.mjs";
 import { createWriteLock } from "./lib/write-lock.mjs";
@@ -119,6 +121,7 @@ function ensureInitialAdmin(store, config, log) {
 
 // Mutabakat kapısının tam taraması (v2.1.0, §3.11): arka planda bu aralıkla salt okuma.
 const INTEGRITY_SCAN_MINUTES = 15;
+const HEADER_LIMIT = 256 * 1024; // supervisor.mjs'teki ağ geçidiyle aynı
 
 // 2.4.9 B1 (docs/2.4.9-tasarim/B1-createApp-baglanti.md): açılış openDatabase'den SONRA düşerse (göç, kullanıcı aynası, bozuk tablo sayfası, kilit,
 // geç adımlar) kurulan her kaynak tersten geri alınır: şirket dosyasının bağlantısı SENKRON kapanır (çağıran hatayı aldığında dosya serbesttir —
@@ -356,6 +359,8 @@ function buildApp(overrides, opening) {
   }
   // 2.4.7 E4 (S4): açılışta bütün şirketlerin izi kullanım defterine aktarılır (önceki çalışmada deftere eklenemeyen satır tamamlanır).
   if (!hub) syncUsageAll();
+  // 2.5.8 (S-258-23): bozuk sayaç yeniden kuruldu → yöneticiye bir kez (routes/invoices.mjs edoc-usage-notice; "Anladım" siler).
+  if (usageLedger.rebuilt && !hub && !writeGate) store.setSetting(USAGE_NOTICE_KEY, JSON.stringify({ at: new Date(config.now()).toISOString(), file: usageLedger.rebuilt }));
   // 2.0.21 öncesinden gelen şirketler (gözden geçirme bulgusu): veri dosyası olan her şirket "açılmış" sayılır; dosyası
   // sonradan kaybolursa sessizce boş veri tabanı açılmaz (2.0.21'deki ilk açılışını beklemeden). BS-7: yeni şemalı 001'e yazılmaz.
   if (!hub && !schemaGate) {
@@ -407,6 +412,8 @@ function buildApp(overrides, opening) {
   let queueRecoverPending = false;
   const recoverWhatsappQueue = () => {
     queueRecoverPending = false;
+    // 2.5.8 (S-258-23): bozuk gönderim kaydının yerindeki boş defterle toparlama süren işleri yanlış kapatırdı; kayıt kenara alınınca toparlanır (whatsapp.recoverQueues).
+    if (whatsapp.ledger.broken || quietGate || !context.whatsapp.queue) return;
     try {
       const recovered = context.whatsapp.queue.recover();
       if (Object.values(recovered).some(Boolean)) log.info?.(`WhatsApp gönderim kuyruğu açılışta toparlandı: ${JSON.stringify(recovered)}`);
@@ -561,6 +568,9 @@ function buildApp(overrides, opening) {
         }
       },
       counts: ({ from = "" } = {}) => usageLedger.counts({ from, companyId }),
+      // Kurulumun tek bildirimi: ortak katmanın deposunda.
+      notice: () => Boolean((hub ? hub.store : store).setting(USAGE_NOTICE_KEY, "")),
+      clearNotice: () => (hub ? hub.store : store).run("DELETE FROM settings WHERE key = ?", USAGE_NOTICE_KEY),
     },
   };
   if (stagedRestore?.devir?.yenile) {
@@ -627,16 +637,19 @@ function buildApp(overrides, opening) {
   // Tablodan taksit kartına aktarma (v2.0.8): "/api/workspace/plans/from-table" ve "/imports" kalıpları kartın
   // "/api/workspace/plans/:id" kalıbından önce kaydedilir (yönlendirici ilk eşleşeni seçer).
   context.planTransfer = registerPlanTransfer(router, { ...context, plans: () => context.plans, accounts: () => context.accounts });
-  context.plans = registerPlanRoutes(router, { ...context, accounts: () => context.accounts, cheques: () => context.cheques, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module });
-  context.accounts = registerAccountRoutes(router, { ...context, offers: () => context.offers, plans: () => context.plans, cheques: () => context.cheques, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module, doubtful: () => context.doubtful });
+  context.plans = registerPlanRoutes(router, { ...context, returnRecut: () => context.returnRecut, accounts: () => context.accounts, cheques: () => context.cheques, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module });
+  context.accounts = registerAccountRoutes(router, { ...context, stock: () => context.stock, returnRecut: () => context.returnRecut, offers: () => context.offers, plans: () => context.plans, cheques: () => context.cheques, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module, doubtful: () => context.doubtful });
   // Şüpheli Ticari Alacaklar (2.3.0 İz 1; plan §3.11b): cari kartının 128/129 işlemleri; cari servisine (bakiye, Değersiz Alacak satırı) istek anında ulaşır.
   context.doubtful = registerDoubtfulRoutes(router, { ...context, accounts: () => context.accounts, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module });
   context.openingReview = registerOpeningReviewRoutes(router, context); // 2.5.0 Ç5-A: KG-16 "Açılış Olabilir" uçları (routes/opening-review.mjs)
-  context.stock = registerStockRoutes(router, { ...context, offers: () => context.offers, accounts: () => context.accounts, plans: () => context.plans, bankModule: () => context.bankAccounts?.module });
+  // 2.5.8: silinen / düzeltilen iadeden sonraki iadelerin kart kesimi (lib/return-recut.mjs); stok ve fatura servisleri istek anında ulaşır.
+  context.returnRecut = createReturnRecut({ store, audit, plans: () => context.plans, sources: () => [context.stock?.returnCuts, context.invoices?.returnCuts] });
+  context.stock = registerStockRoutes(router, { ...context, offers: () => context.offers, returnRecut: () => context.returnRecut, accounts: () => context.accounts, plans: () => context.plans, bankModule: () => context.bankAccounts?.module,
+    archives: () => archiveYearsOf(companies, companyId), canAsk: () => !quietGate && !inMaintenance() });
   // Çek / Senet (v2.0.7): cari ve taksit defterine bağlı; Kasa tahsil/ödeme olaylarını okur.
-  context.cheques = registerChequeRoutes(router, { ...context, accounts: () => context.accounts, plans: () => context.plans, bankModule: () => context.bankAccounts?.module });
+  context.cheques = registerChequeRoutes(router, { ...context, returnRecut: () => context.returnRecut, accounts: () => context.accounts, plans: () => context.plans, bankModule: () => context.bankAccounts?.module });
   // Fatura (v2.0.15): belge birincil kayıt; stok, cari, Kasa (peşin), çek/senet ve taksit (vadeli) aynı işlemde yazılır.
-  context.invoices = registerInvoiceRoutes(router, { ...context, offers: () => context.offers, accounts: () => context.accounts, stock: () => context.stock, plans: () => context.plans, cheques: () => context.cheques, bankModule: () => context.bankAccounts?.module });
+  context.invoices = registerInvoiceRoutes(router, { ...context, offers: () => context.offers, returnRecut: () => context.returnRecut, accounts: () => context.accounts, stock: () => context.stock, plans: () => context.plans, cheques: () => context.cheques, bankModule: () => context.bankAccounts?.module });
   // 2.5.8 Teklif ve Sipariş: para, stok ve defter yazmaz; kabulde cari açar (routes/offers.mjs).
   context.offers = registerOfferRoutes(router, { ...context, accounts: () => context.accounts, invoices: () => context.invoices });
   // Ana Defter (v2.0.13): alt defterlerden türetilen çift yönlü yevmiye, hesap planı mizanı ve mutabakat kapısı.
@@ -762,8 +775,15 @@ function buildApp(overrides, opening) {
     if (inMaintenance()) queueRecoverPending = true;
     else recoverWhatsappQueue();
     whatsapp.registry.set(companyId, context.whatsapp.connection.summary());
+    context.whatsapp.queue.recordError = error => errorLog.recordJob("WhatsApp gönderimi", error);
     whatsapp.scheduler.register(companyId, context.whatsapp.queue);
     undo.push(() => whatsapp.scheduler.unregister(companyId)); // yalnız bu örnek kaydettiyse (kayıttan hemen sonra)
+  }
+  if (!hub) {
+    whatsapp.recoverQueues = () => {
+      recoverWhatsappQueue();
+      for (const child of children.values()) child.recoverWhatsappQueue();
+    };
   }
   openFault("after-register");
   // ANLIK DURUM (v2.0.7): Kasa, Cari, Stok ve Çek/Senet'in kendi hesaplarını okur (tek kaynak); raporlar.
@@ -820,6 +840,8 @@ function buildApp(overrides, opening) {
       // 2.5.8 (teklif planı kural 14): neden ayrıca yazılır.
       if (/^\/api\/workspace\/offers(\/|$)/.test(pathname))
         throw new HttpError(403, `${archive.year} devir düzeltme oturumunda teklif ve sipariş yazılmaz: yeni yılın faturaları bu dosyada görünmediği için siparişin kalanı yanlış çıkardı. Oturumu bitirip teklif ve siparişi çalışma yılında düzenleyin.`, { code: "devir-renew-read-only" });
+      if (/^\/api\/admin\/trash(\/|$)/.test(pathname))
+        throw new HttpError(403, `${archive.year} devir düzeltme oturumunda Silinenler'den geri yükleme yapılmaz; oturum yalnız yeni düzeltmeleri aktarır. Teklif ve siparişi oturumu bitirip çalışma yılında geri yükleyin; silinmiş bir ${archive.year} kaydı gerekiyorsa oturumda yeniden yazın.`, { code: "devir-renew-read-only" });
       throw new HttpError(403, `${archive.year} devir düzeltme oturumunda yalnız fatura, cari, kasa, stok, çek / senet, taksit, banka ve KDV mahsup kayıtları ile Dönem Kilidi değiştirilir; bu işlem oturumda yapılamaz.`, { code: "devir-renew-read-only" });
     }
   }
@@ -1324,7 +1346,8 @@ function buildApp(overrides, opening) {
     await child.close({ reason: "company" });
     return true;
   }
-  const server = createServer((req, res) => {
+  // 2.5.8 (S-258-57): Fatura listesinde seçilen belgelerin PDF / Excel / ZIP adresi seçim büyüdükçe uzar (belge başına 37 harf); olağan 16 KB sınırı 445 belgede istek reddediyordu (431).
+  const server = createServer({ maxHeaderSize: HEADER_LIMIT }, (req, res) => {
     context.mobileSync?.izle(req, res); // 2.4.7 M3: başarılı yazma → özet tetiği
     dispatch(req, res).catch(error => {
       log.error("Beklenmeyen hata", error);
@@ -1411,6 +1434,24 @@ function buildApp(overrides, opening) {
         log.info?.(`Süren WhatsApp gönderimi için şirket açıldı: ${company.code} · ${company.name}`);
       } catch (error) {
         log.warn?.(`WhatsApp gönderimi için ${company.code} açılamadı (${error.message})`);
+      }
+    }
+  }
+
+  // 2.5.8: bu süreçte açılmamış şirketin WhatsApp belirteci bitişe 30 gün kala yenilensin diye şirket açılır (posDueCompanies kalıbı; yenilemeyi kendi kuyruğunun bakım turu
+  // yapar). Açılışta ve günde bir. Salt okunur lisansta ve kapıcı adresi yokken yenileme yapılamaz → açılmaz.
+  let waRenewTimer = null;
+  function renewWhatsappCompanies() {
+    if (hub || closed || !license.writable() || !context.mobileSync?.enabled?.()) return;
+    for (const company of companies.list()) {
+      if (!company || company.id === companyId || children.has(company.id) || company.deletedAt || company.deleted_at || maintenance?.has(company.id)) continue;
+      try {
+        const value = withCompanyDb(company, temp => temp.prepare("SELECT value FROM settings WHERE key = 'whatsapp.meta'").get()?.value ?? "");
+        if (!renewalDue(value, new Date(config.now()).getTime())) continue;
+        appFor(company);
+        log.info?.(`WhatsApp bağlantısı yenilenecek şirket açıldı: ${company.code} · ${company.name}`);
+      } catch (error) {
+        log.warn?.(`WhatsApp bağlantı süresi denetimi: ${company.code} okunamadı (${error.message})`);
       }
     }
   }
@@ -1682,6 +1723,8 @@ function buildApp(overrides, opening) {
     },
     mobileRemote: context.mobileRemote,
     mobileSync: context.mobileSync, // 2.4.7 M3
+    recoverWhatsappQueue,
+    renewWhatsappCompanies, // 2.5.8: günlük tarama (testler elle çağırır)
     whatsapp, // 2.4.8 W2: defter, işçi, bağlantı kaydı (testler ve araçlar)
     // Uzaktan erişim dinleyicisi (2.4.7 M2): yalnız yerel döngü adresinde (tünel istemcisi aynı bilgisayardan bağlanır); ofis ağına açılmaz.
     listenRemote(port = 0, host = "127.0.0.1") {
@@ -1705,6 +1748,9 @@ function buildApp(overrides, opening) {
           if (!hub) {
             whatsapp.scheduler.start();
             setImmediate(openWhatsappCompanies);
+            setImmediate(renewWhatsappCompanies);
+            waRenewTimer ||= setInterval(renewWhatsappCompanies, 24 * 3_600_000);
+            waRenewTimer.unref?.();
           }
           if (!hub && overrides.posQueue !== false) {
             posQueue.start();
@@ -1728,6 +1774,7 @@ function buildApp(overrides, opening) {
       if (!hub) await whatsapp.scheduler.stop();
       posQueue.stop();
       clearInterval(posHubTimer);
+      clearInterval(waRenewTimer);
       stopBackups();
       clearInterval(sessionTimer);
       clearInterval(context.integrity?.scanTimer);

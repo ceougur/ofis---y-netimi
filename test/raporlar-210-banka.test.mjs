@@ -637,8 +637,9 @@ describe("2.1.0 Rapor Merkezi BANKALI veriyle: bütün para raporları × bütü
       assert.equal(summaryOf(data, "Net Alış"), sum(list.filter(r => r.kind === "purchase"), r => r.net), "net alış (KDV'li banka masrafı faturası dahil)");
     },
     "gider-raporu"(data, c, range) {
-      const expected = sum(live().filter(r => r.expense && within(r.d, range)), r => r.net);
-      assert.equal(summaryOf(data, "Toplam Gider"), expected, "kira 2.000 + KDV'li banka masrafı 100");
+      // 2.5.8 S-258-14 = A: faturasız Kasa çıkışı (kırtasiye 50) da gider.
+      const expected = r2(sum(live().filter(r => r.expense && within(r.d, range)), r => r.net) + (within(ago(40), range) ? 50 : 0));
+      assert.equal(summaryOf(data, "Toplam Gider"), expected, "kira 2.000 + KDV'li banka masrafı 100 + kırtasiye 50");
       if (within(ago(45), range)) assert.ok(data.rows.some(row => String(row[col(data, "Hesap")]).startsWith("770") && moneyOf(row[col(data, "KDV")]) === 20 && moneyOf(row[col(data, "Tutar (KDV Hariç)")]) === 100), `banka masrafı 770 satırı, 100 + KDV 20: ${JSON.stringify(data.rows)}`);
     },
     "stopaj-tevkifat"(data, c, range) {
