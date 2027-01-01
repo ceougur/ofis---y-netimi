@@ -1,0 +1,39 @@
+{
+  "ad": "258-ortak-agac-8/npm-test-p3",
+  "komut": "node tools/test-parca.mjs 3/4",
+  "commit": "d858a4f74d0d9db44f06e1c19196086daf6e4c18",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v5796 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2027-01-01T10:25:33.598Z",
+  "sure_sn": 2244.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2870,
+    "gecen": 2870,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "parca": {
+    "no": 3,
+    "toplam": 4,
+    "dosya": 277,
+    "depo": 1110,
+    "ozet": "542c034d2b16b3b3d65f1cf5876d32d5f281d23592c30b2cdc24d3a611942069"
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2027-01-01/258-ortak-agac-8/npm-test-p3.log.gz",
+  "klasor": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/y8",
+  "ham_cikti_sha256": "5f18110d03856d6ca56ab4f3eba11b295bf5007b6d660a7408009bde08d526ec",
+  "ham_cikti_bayt": 1056106
+}
