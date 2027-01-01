@@ -3081,7 +3081,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       const devir = devirBondReason(store, payload.invoiceId, "artık bu hareketle kapatılamadığı için");
       const archived = !dropped && !devir ? archivedInvoiceOf(archiveYearsOf(companies, companyId), payload.invoiceId) : null;
       const number = dropped?.number || archived?.number;
-      const why = devir ? devir : archived ? `${archived.year} yılının dosyasında kaldığı için` : !dropped ? "silindiği için" : dropped.status === "cancelled" ? "iptal edildiği için" : dropped.status !== "issued" ? "kaydedilmiş olmadığı için" : dropped.planId ? "taksitli olduğu (kendi taksit kartıyla kapandığı) için" : "artık bu hareketle kapatılamadığı için";
+      const why = devir ? devir : archived ? archived.why : !dropped ? "silindiği için" : dropped.status === "cancelled" ? "iptal edildiği için" : dropped.status !== "issued" ? "kaydedilmiş olmadığı için" : dropped.planId ? "taksitli olduğu (kendi taksit kartıyla kapandığı) için" : "artık bu hareketle kapatılamadığı için";
       return `Cari hareketi geri eklendi. Bağlı olduğu ${number ? `${number} faturası` : "fatura"} ${why} faturaya bağlanmadı; otomatik kapamaya girer.`;
     }
     if (refundDropped) return `Cari hareketi geri eklendi; iade bağı kurulamadı (${refundDropped.replace(/\.$/, "")}); bağsız olarak kapamaya girer.`;
