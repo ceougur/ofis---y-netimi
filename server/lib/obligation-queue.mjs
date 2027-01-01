@@ -538,6 +538,18 @@ export function calendarState({ vade, promise = "", day }) {
   return { date, days, state: days === 0 ? "today" : days < 0 ? "overdue" : "upcoming" };
 }
 
+// S-258-118 = A: fatura durumunda taksit indirimi kendi taksitlerini kapatır ki müşterinin parası oraya değil sonraki faturaya gitsin. Ama indirim ödeme değildir (S-258-14 = A): sıra bitince o
+// kapanış kaldırılır, faturanın Ödenen'i ve Kapatanlar'ı değişmez, pay kendi alanında durur (noted).
+function liftDiscounts(side, { discounts }) {
+  for (const item of discounts ? side.items : []) {
+    const own = item.closures.filter(row => !row.reverse && discounts.has(String(row.payer?.line?.id)));
+    if (!own.length) continue;
+    item.closures = item.closures.filter(row => !own.includes(row));
+    item.left += own.reduce((sum, row) => sum + row.amount, 0);
+  }
+  return side;
+}
+
 /**
  * @param {object} input settleLedger girdisi + { schedules: Map<kartId, [{ id, seq, dueDate, amount }]>, dueDates: Map<satırId, gün>, promises: Map<satırId, gün>,
  *   doubtfulRecords: [{ date, remainingMinor }], lockAt: (an) → gün }
@@ -550,7 +562,7 @@ export function buildObligations(given) {
   const input = withDevir(withPosRefunds(withEditCuts(given)));
   const pieces = implicitRefunds(input);
   const net = runQueue(input, "net", pieces);
-  const side = runQueue(input, "side", pieces);
+  const side = liftDiscounts(runQueue(input, "side", pieces), input);
   const result = assemble(input, side, net);
   if (input.editCutIds) for (const id of input.editCutIds) result.invoices.delete(id);
   // 2.5.2 KİLİT TUR 4b-3 — BM 1 (S-K4B2-4 = A): Mahsup Et'in NET görünümde her kaleme yazdığı pay (mahsup kimliği → kalem anahtarı → kuruş). Devir planı okuyucusu (lib/devir/plan-reader.mjs
@@ -1649,7 +1661,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   // 2: bağsız dağılım — olay sırasıyla (karar (1)); kart açılışı (Mevcut Borç) o anda açık borçları S2 sırasıyla tüketir (M1e, K8-3).
   const events = [];
   // S-258-7 = A: taksit indirimi aynı gün açılmış kartının açılışından SONRA gelir (kartın taksitlerinden düşer), aynı gün ondan önce alınmış paradan da sonra.
-  const discountOf = item => (mode === "net" && item.line?.origin === "account" ? input.discounts?.get(String(item.line.id)) : null) || null;
+  const discountOf = item => (item.line?.origin === "account" ? input.discounts?.get(String(item.line.id)) : null) || null;
   for (const item of items) if (item.left > 0 && !(mode === "side" && item.linkedOnly)) events.push({ type: "item", item, date: item.born, at: item.at, sub: item.sub, ...(discountOf(item) ? { cls: 2, rank: Number.MAX_SAFE_INTEGER } : { cls: item.cls, rank: item.rank }) });
   // Kart açılışı gün içinde ÖDEME sınıfında, kayıt anıyla sıralanır (taksitleri hemen ardından, alt sıra 1…): aynı gün karttan ÖNCE yazılmış ödeme kartın tükettiği
   // borcu önce kapatır, sonra yazılan ödeme kartın taksitlerine düşer (v2.0.23 "kartın açıldığı ana kadar kaydedilmiş satırlar"; bulgu-223 3. tur).
@@ -1980,6 +1992,12 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       settleReturn(item, item.returnTo);
       if (!(item.left > 0)) return;
     }
+    // S-258-118 = A: fatura durumunda da kendi kartının taksitlerinden düşer (Alacak satırının orada karşısı ödemedir, taksit meet'e aday gelmez).
+    const discount = mode === "side" ? discountOf(item) : null;
+    if (discount) {
+      closeDiscount(item, open.rDue, discount);
+      if (!(item.left > 0)) return;
+    }
     const lists = againstOf(item);
     const all = lists.length === 1 ? lists[0] : [...lists[0], ...lists[1].filter(other => freeMoney(other))];
     // 2.5.8 (S-258-10 = A): Mevcut Borç kartından alınan, taksitleri aşan para o kartta kalır: önce kartın bölünmemiş kısmının durduğu borcu kapatır, artanı sıradakine gider.
@@ -2053,7 +2071,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   };
   function meet(item, lists, against) {
     if (against.length) {
-      const discount = discountOf(item);
+      const discount = mode === "net" ? discountOf(item) : null;
       if (discount) closeDiscount(item, against, discount);
       if (item.line?.origin === "doubtful") closeWriteOff(item, against, input.writeOffs?.get(String(item.line.id)) || []);
       if (mode === "net" && item.due && item.sign < 0) against.sort((a, b) => (isPurchaseReturn(a) === isPurchaseReturn(b) ? s2(a, b) : isPurchaseReturn(a) ? -1 : 1));
