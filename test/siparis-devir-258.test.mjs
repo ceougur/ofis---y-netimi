@@ -240,6 +240,7 @@ describe("ikinci devir, arşivin kaybı ve numara", () => {
       s.gun("2026-12-20");
       await i.fatura(bir, [20, 3], "2026-12-20");
       await i.fatura(kapali, [4], "2026-12-20");
+      const asil = await p.fatura(C, "2026-12-20", 2, { rest: "open" });
       s.gun("2027-01-05");
       const rapor = async () => (await p.ok("Devir Raporu", api.get(`/api/admin/devir/rapor?company=${company.id}&year=${s.now().getFullYear() - 1}`)));
       await devret(api, company.id);
@@ -271,11 +272,14 @@ describe("ikinci devir, arşivin kaybı ve numara", () => {
         for (const hal of ["yok", "bozuk"]) {
           renameSync(dosya, `${dosya}.saklanan`);
           if (hal === "bozuk") writeFileSync(dosya, "bu bir veri dosyası değil ".repeat(400));
-          const neden = new RegExp(`${yil} arşivi açılamadı \\(dosya bulunamadı ya da bozuk\\); o yıl kesilen faturalar sayılamıyor\\. Yönetici Yönetim › Yedekler › Devir Yedekleri'nden ${yil} arşivini geri yüklemeli\\.`);
+          const neden = new RegExp(`${yil} arşivi açılamadı \\(dosya bulunamadı ya da bozuk\\); o yıl kesilen faturalar sayılamıyor\\. Destek ekibini arayın; arşiv devir yedeğinde duruyor\\.`);
           assert.equal(await i.ozet(bir.id), "Kalan Hesaplanamıyor | null/0/null · null/0/null", `${yil} ${hal}`);
           assert.match((await i.oku(bir.id)).remainingError, neden);
           await reddi(`${yil} ${hal}: fatura`, i.faturaDene(bir, [1, 0], "2028-01-10"), 409, "order-remaining-unknown", neden);
           assert.equal(await i.listede(bir.id), "Kalan Hesaplanamıyor");
+          // S-258-96 = A: arşivi geri yükleyen düğme yok; iade iletisi de aynı yolu söyler.
+          const iade = { kind: `${asil.kind}_return`, accountId: C, originalId: `arsiv:${yil}:${asil.id}`, issueDate: "2028-01-10", lines: [{ originLineId: asil.line, qty: 1, unitPrice: asil.fiyat }], payment: { rest: "open" } };
+          await reddi(`${yil} ${hal}: iade`, api.post(p.w("invoices"), iade), 503, "return-archive-unreadable", /hiçbir kayıt değişmedi\. Destek ekibini arayın; arşiv devir yedeğinde duruyor\. Arşiv yerine konunca iadeyi yeniden kaydedin\.$/);
           const siparissiz = await p.fatura(C, "2028-01-10", 1, { rest: "open" });
           await p.iptal(siparissiz.id);
           if (hal === "bozuk") rmSync(dosya);

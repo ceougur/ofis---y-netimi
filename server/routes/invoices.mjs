@@ -61,6 +61,7 @@ import { systemClock } from "../lib/clock.mjs";
 import { RESTORE_NOTICE_KEY } from "../lib/company-backups.mjs";
 import { archivedFaces, attachDevirSide, carriedInvoices, entryOffsets, kalemBelgesi, openReopened, pastManualEntries, reopenedOf } from "../lib/devir/open-items.mjs";
 import { archiveInvoiceToken, archiveReturnCandidates, archiveYearsOf, closedArchives, parseArchiveInvoiceId, parseKalemInvoiceId, readArchiveInvoice, writeReturnArchiveRef } from "../lib/devir/archive-invoices.mjs";
+import { ARCHIVE_HELP } from "../lib/devir/archive-open.mjs";
 import { reboughtItems, samePrice, settledPrices } from "../lib/stock-price.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -704,10 +705,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   const returnOriginalMissing = (id, year = "") =>
     new HttpError(404, `İade edilecek fatura bulunamadı${year ? ` (${year} arşivinde de yok)` : " (bu yılda da, devredilmiş yılların arşivinde de yok)"}: kimlik ${String(id).slice(0, 80)}. Silinmiş ya da başka şirketin faturası olabilir. ${ARCHIVE_RETURN_HELP}`, { code: "return-original-missing", field: "originalId" });
   const archiveUnreadable = year =>
-    new HttpError(503, `${year} arşivi açılamadı (dosya bulunamadı ya da bozuk); asıl fatura okunamadığı için iade kaydedilmedi, hiçbir kayıt değişmedi. Ne yapmalı: yönetici Yönetim → Yedekler → Devir Yedekleri'nden ${year} arşivini geri yükleyip iadeyi yeniden kaydetsin.`, { code: "return-archive-unreadable", field: "originalId" });
+    new HttpError(503, `${year} arşivi açılamadı (dosya bulunamadı ya da bozuk); asıl fatura okunamadığı için iade kaydedilmedi, hiçbir kayıt değişmedi. ${ARCHIVE_HELP} Arşiv yerine konunca iadeyi yeniden kaydedin.`, { code: "return-archive-unreadable", field: "originalId" });
   // Arşivdeki faturanın `original` nesnesi (canlı faturanın okuma biçimi + archived). Bulunamazsa null (arşiv açılamazsa 503).
   function archivedOriginal(year, id) {
-    const entry = archiveEntries().find(item => item.year === String(year));
+    const entry = laterArchives().find(item => item.year === String(year)); // dosyası silinmiş yıl da: "fatura yok" değil "arşiv açılamadı" denir
     if (!entry) return null;
     const found = readArchiveInvoice(entry, id, { invoiceSql: INVOICE_SQL, lineSql: LINE_SQL, later: laterArchives() });
     if (found === null) throw archiveUnreadable(entry.year);

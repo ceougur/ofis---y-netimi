@@ -13,6 +13,7 @@ import { KIND_LABEL, PREFIX, addDays, computeLines, dayText, headInput, invalid,
 import { offerListPdf, offerListXlsx, offerPdf, offerXlsx, sellerHead } from "../lib/offer-output.mjs";
 import { createOrderRemaining } from "../lib/order-remaining.mjs";
 import { closedArchives } from "../lib/devir/archive-invoices.mjs";
+import { ARCHIVE_HELP } from "../lib/devir/archive-open.mjs";
 import { isIsoDate } from "../lib/period.mjs";
 import { canUser } from "../lib/permissions.mjs";
 import { createReportHeader } from "../lib/report-header.mjs";
@@ -102,7 +103,7 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
     return labels.has(CLOSE_LABEL.cancelled) ? `${CLOSE_LABEL.cancelled}'e basın` : `${CLOSE_LABEL.closed}'a basın`;
   }
   const archiveText = year =>
-    `Kalan miktar hesaplanamıyor: ${year} arşivi açılamadı (dosya bulunamadı ya da bozuk); o yıl kesilen faturalar sayılamıyor. Yönetici Yönetim › Yedekler › Devir Yedekleri'nden ${year} arşivini geri yüklemeli.`;
+    `Kalan miktar hesaplanamıyor: ${year} arşivi açılamadı (dosya bulunamadı ya da bozuk); o yıl kesilen faturalar sayılamıyor. ${ARCHIVE_HELP}`;
   const unknownRemaining = year => new HttpError(409, `${archiveText(year)} Hiçbir kayıt değişmedi.`, { code: "order-remaining-unknown", year });
 
   function detail(id, user) {
