@@ -76,11 +76,23 @@ describe("15/3 — tek taksit, mahsup, taksit grubu", () => {
     await ret(P, "zaten duruyor", () => P.geri(id), "plan-item-restore", [/“.+” kartında zaten duruyor/]);
   });
 
+  // Rastgele ikizde bulundu (tohum 21, dizi 137): taksit Silinenler'deyken yazılan iade kartı küçültür; taksit küçülen karta sığmaz.
+  it("taksit silinmişken yazılan iade kartı küçülttüyse taksit geri yüklenmez", async () => {
+    const [D, I] = [await P.cari("Can"), await P.urun("Somun")];
+    await P.stok(I, 50, 1, "2026-09-01");
+    await P.stok(I, 9, 100, "2026-10-01", { kind: "out", pay: "account", accountId: D, installments: { count: 3, firstDue: "2026-10-15" } });
+    const kart = P.store.get("SELECT id FROM plans WHERE account_id = ?", D).id;
+    const { id } = (await taksitler(kart))[2];
+    await P.ok("taksit sil", P.api.del(`${W}plans/${kart}/items/${id}`));
+    await P.stok(I, 9, 100, "2026-10-05", { kind: "in", reason: "return", pay: "account", accountId: D });
+    await ret(P, "kart küçüldü", () => P.geri(id), "plan-item-restore", [/taksitleri bu arada yeniden düzenlendi \(taksitler 0,00 TL, kart 0,00 TL; 300,00 TL sığmıyor\)/]);
+  });
+
   it("kaldırılan mahsup: aynı gün, tutar ve belgelerle; iki belgenin ödenme durumu eski hâlinde", async () => {
     const f = await P.fatura(C, "2026-10-01", [hizmet(1, 900)]);
     const a = await P.fatura(C, "2026-10-02", [hizmet(1, 300)], {}, { kind: "purchase", number: "A2" });
     const mahsup = async () => (await P.ok("mahsup", P.api.post(`${W}invoices/${f.id}/offsets`, { counterType: "invoice", counterId: a.id, amount: "300", date: "2026-10-05" }))).offsetId;
-    const durum = async () => (await P.ok("faturalar", P.api.get(`${W}invoices?accountId=${C}`))).invoices.map(({ id, updatedAt, ...row }) => [id, JSON.stringify(row)]);
+    const durum = async () => (await P.ok("faturalar", P.api.get(`${W}invoices?account=${C}`))).invoices.map(({ id, updatedAt, ...row }) => [id, JSON.stringify(row)]);
     const id = await mahsup();
     const once = await durum();
     // İki belgenin kartından da kaldırılır.

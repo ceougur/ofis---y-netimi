@@ -300,7 +300,7 @@ async function taraf({ now, company = "" }) {
     for (const { id } of o.siparis) siparis.push((await ok("sipariş oku", api.get(w(`offers/${id}`)))).lines.map(l => `kalan ${l.remaining} taslak ${l.draft} fazla ${l.over}`).join());
     const ek = [];
     if (ayrinti === "taksit") for (const id of o.kart) ek.push((await ok("kart oku", api.get(w(`plans/${id}`)))).items.map(t => [t.dueDate, kurus(t.amount), kurus(t.paid)].join("/")).join());
-    if (ayrinti === "mahsup") ek.push(...(await ok("faturalar", api.get(w(`invoices?accountId=${o.C}`)))).invoices.map(f => [f.kind, kurus(f.tryPayable), kurus(f.paid), kurus(f.open), f.payState].join("/")).sort());
+    if (ayrinti === "mahsup") ek.push(...(await ok("faturalar", api.get(w(`invoices?account=${o.C}`)))).invoices.map(f => [f.kind, kurus(f.tryPayable), kurus(f.paid), kurus(f.open), f.payState].join("/")).sort());
     return { bakiye: kurus(d.totals.balance), ...(ek.length ? { ayrinti: ek } : {}), gecikmis: kurus(d.totals.overdueDebt), kart, ...(siparis.length ? { siparis } : {}) };
   };
   /** Bütün dosya: { "kasa cash": kuruş, "stok": miktar, "defter 120": kuruş … }. */
