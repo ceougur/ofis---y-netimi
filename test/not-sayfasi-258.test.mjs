@@ -242,6 +242,8 @@ describe("ET-30: aynı Dosya No iki sayfada", { concurrency: false }, () => {
       const kasim = await yukle("Kasım", [["K", [H, ["2026/61", "Ayşe Yılmz", TEL], ["2026/62", "Lale Uz", TEL], ["2026/63", "Can Ak", TEL], ["2026/64", "", TEL], ["2026/65", "Ece Koç", TEL]]]]);
       const aralik = await yukle("Aralık", [["A", [H, ["2026/61", "Mehmet Başka", "05001112234"], ["2026/63", "Can Ak", TEL]]]]);
       const [adli, adli2] = [await yukle("Adlı", [["B", [["Dosya No", "ADI", "Telefon"], ["2026/71", "Ali Kaya", TEL]]]]), await yukle("Adlı 2", [["C", [["Dosya No", "ADI", "Telefon"], ["2026/71", "Ali Kaya", TEL]]]])];
+      const adSoyad = await yukle("Ad Soyad", [["D", [["Adı", "Soyadı", "Telefon"], ["Ayşe", "Yılmz", TEL], ["Yıldız Ticaret Ltd. Şti.", "", TEL]]]]);
+      const [ayse, yildiz] = side.db.prepare("SELECT case_key AS k FROM dataset_rows WHERE dataset_key = ? ORDER BY position").all(adSoyad).map(row => row.k);
       const sayfada = (page, yol, body) => must(yol, api.post(ek(`${W}/${yol}`, `hofPage=${encodeURIComponent(page)}`), body));
       const duzelt = (page, caseKey, value, field = "Müvekkil") => sayfada(page, "overrides", { caseKey, field, value });
       const yaz = async (page, no, ad = no) => { await notYaz(page, no, ad); await sayfada(page, "tasks", { title: ad, caseKey: no }); };
@@ -254,6 +256,9 @@ describe("ET-30: aynı Dosya No iki sayfada", { concurrency: false }, () => {
       await sayfada(adli, "columns/add", { tab: "B", name: "Baba Adı", after: "ADI" });
       await duzelt(adli, "2026/71", "Veli Kaya", "Baba Adı");
       await duzelt(kasim, "2026/61", "Ayşe Yılmaz");
+      await yaz(adSoyad, ayse, "Ayşe");
+      await yaz(adSoyad, yildiz, "Yıldız");
+      await duzelt(adSoyad, ayse, "Yılmaz", "Soyadı");
       await duzelt(kasim, "2026/62", "");
       await duzelt(aralik, "2026/63", "Mehmet Başka");
       await duzelt(kasim, "2026/64", "Boşken Yazılan");
@@ -261,7 +266,7 @@ describe("ET-30: aynı Dosya No iki sayfada", { concurrency: false }, () => {
       await duzelt(kasim, "2026/90", "Yeni Kişi");
       await sayfada(kasim, "deleted", { caseKey: "2026/65" });
       const rapor = async id => (await must(id, api.get(`${W}/report-center/${id}?preset=all`))).rows;
-      const AD = { "2026/61": "2026/61 · Ayşe Yılmaz", "Aralık 61": "2026/61 · Mehmet Başka", "2026/62": `2026/62 · ${TEL}`, "2026/64": "2026/64 · Boşken Yazılan", "2026/65": "2026/65 · Ece Koçak", "2026/71": "2026/71 · Ali Kaya", "2026/90": "2026/90 · Yeni Kişi" };
+      const AD = { "2026/61": "2026/61 · Ayşe Yılmaz", "Aralık 61": "2026/61 · Mehmet Başka", "2026/62": `2026/62 · ${TEL}`, "2026/64": "2026/64 · Boşken Yazılan", "2026/65": "2026/65 · Ece Koçak", "2026/71": "2026/71 · Ali Kaya", Ayşe: "Ayşe · Yılmaz", Yıldız: "Yıldız Ticaret Ltd. Şti.", "2026/90": "2026/90 · Yeni Kişi" };
       const notlar = async () => { const { "Eski notu": e, "Nil notu": n, "Mehmet notu": m, ...kalan } = Object.fromEntries((await rapor("notlar")).map(row => [row[2], row[1]])); return kalan; };
       // Sayfası yazılmamış notta numara iki sayfada; biri programda başka kişiye çevrilmiş.
       const NOTLAR = { ...AD, "2026/63": "2026/63 · kime ait olduğu belli değil" };

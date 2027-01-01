@@ -152,3 +152,34 @@ describe("15/1 — yeni yılda silinen faturanın geçen yılın belgesiyle mahs
     assert.match(eskiMahsup[2], /^Bu mahsup 05\.12\.2026 tarihli; bu şirketin 2026 yılı 31\.12\.2026 tarihinde yıl sonu devriyle arşive ayrıldı\./);
   });
 });
+
+// Ocakta kesilip geçen yılın alışıyla / Alacak Yaz'ıyla mahsup edilen satış, yıl devredilmeden önce ya da sonra silinir, devirden sonra geri yüklenir. Devir karşı belgeyi yeni yılın açılış kalemine çevirmiştir;
+// mahsup da ona döner. İkizde satış hiç silinmez. Düzeltmeden önce: önce silinen mahsupsuz dönerdi, sonra silinen hiç dönemezdi (409).
+it("15/1 — ocakta mahsup edilen satış, devirden sonra geri yüklenince mahsubuyla döner", { timeout: 120_000 }, async () => {
+  const r = {};
+  const sil = (p, o) => p.ok("sil", p.api.del(p.w(`invoices/${o.s.id}?force=1&cashForce=1`)));
+  const hucreler = Object.fromEntries(["alis", "credit"].flatMap(tur => ["önce", "sonra", "ikiz"].map(an => [`${tur} ${an}`, { adim: [
+    elle("10.12", async (p, o) => { o.karsi = tur === "alis" ? ["invoice", (await p.fatura(o.C, "2026-12-10", 1, { rest: "open" }, { fiyat: 300, kind: "purchase" })).id] : ["entry", (await p.kayit(o.C, "credit", 300, "2026-12-10")).entryId]; }),
+    elle("04.01", async (p, o) => {
+      o.s = await p.fatura(o.C, "2027-01-04", 1, { rest: "open" }, { fiyat: 500 });
+      await p.ok("mahsup", p.api.post(p.w(`invoices/${o.s.id}/offsets`), { counterType: o.karsi[0], counterId: o.karsi[1], amount: "300", date: "2027-01-04" }));
+      if (an === "önce") await sil(p, o);
+    }),
+  ] }])));
+  await kos({ devirli: true, hucreler, okumalar: [], raporlu: false, sonra: async ({ p, O, company, s }) => {
+    s.gun("2027-01-20");
+    for (const [ad, o] of Object.entries(O)) {
+      if (ad.endsWith("sonra")) await sil(p, o);
+      if (!ad.endsWith("ikiz")) {
+        const { id } = (await p.ok("Silinenler", p.api.get(at("/api/admin/trash", company)))).find(item => item.ref === o.s.id);
+        assert.match((await p.ok(`geri ${ad}`, p.api.post(at("/api/admin/trash/restore", company), { id, cashForce: true, stockForce: true }))).message, /hiç silinmemiş gibi\.$/, ad);
+      }
+      const { paid, open } = await p.ok("fatura", p.api.get(p.w(`invoices/${o.s.id}`)));
+      const { bakiye, gecikmis } = await p.oku(o.C);
+      r[ad] = [bakiye, gecikmis, paid, open];
+    }
+    await p.mutabakat("ocakta mahsup");
+  } });
+  for (const tur of ["alis", "credit"]) for (const an of ["önce", "sonra", "ikiz"]) assert.deepEqual([tur, an, ...r[`${tur} ${an}`].slice(0, 1), ...r[`${tur} ${an}`].slice(2)], [tur, an, 20000, 300, 200]);
+  for (const tur of ["alis", "credit"]) for (const an of ["önce", "sonra"]) assert.deepEqual(r[`${tur} ${an}`], r[`${tur} ikiz`]);
+});

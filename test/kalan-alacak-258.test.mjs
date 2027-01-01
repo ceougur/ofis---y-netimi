@@ -109,6 +109,23 @@ describe("2.5.8 S-258-111 — Kalanın Tamamını … carinin alacağını yenid
     bekle(await k.admin.post(url, { counterType: "entry", counterId: bekle(await k.admin.get(url)).entries[0].id, amount: 5000, date: GUN }));
     assert.deepEqual(await dusulen(govde(id, 32000, { pesin: 25000 }), f), [0, 5000, 0]);
   });
+  // 9.000'lik fatura, 3.000'lik Alacak / Borç Yaz satırıyla mahsuplu: faturadan ne kaldıysa (6.000) düğme onu yazar; carinin eski borcu ya da türü bunu değiştirmez.
+  for (const [ad, type, kind, eski] of [
+    ["eski borcu olan müşteri", "customer", "sale", 4000],
+    ["müşteriden alış", "customer", "purchase", 0],
+    ["eski borcumuz olan tedarikçi", "supplier", "purchase", 4000],
+  ]) it(`Düzenle: mahsup edilmiş 3.000 yeniden istenmez — ${ad}`, async () => {
+    const id = await cari(type);
+    const [borc, karsi] = kind === "sale" ? ["debt", "credit"] : ["credit", "debt"];
+    if (eski) await kayit(id, borc, eski, "2026-10-01");
+    await kayit(id, karsi, 3000, "2026-10-20");
+    const f = await fatura(govde(id, 9000, { kind }));
+    const url = `${W}/invoices/${f}/offsets`;
+    bekle(await k.admin.post(url, { counterType: "entry", counterId: bekle(await k.admin.get(url)).entries[0].id, amount: 3000, date: GUN }));
+    assert.equal(bekle(await k.admin.get(`${W}/invoices/${f}`)).open, 6000, "ön koşul: faturanın Kalan'ı");
+    const { credit = 0, owed, offset = 0 } = bekle(await k.admin.post(`${W}/invoices/calc`, { ...govde(id, 9000, { kind }), askCredit: true, existingId: f }));
+    assert.deepEqual([credit + (owed?.amount || 0) + offset, owed?.toOffset || 0], [3000, 0], "düğmede düşen; yeniden Mahsup Et istenen");
+  });
   it("serbest meslek makbuzunda da düşer; düğmeye basılmadan ön hesabın yanıtı aynıdır", async () => {
     const id = await acilis(300);
     assert.deepEqual(await dusulen(govde(id, 1000, { kind: "smm" })), [0, 300, 300]);

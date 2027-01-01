@@ -492,11 +492,13 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
   function writtenReader(party) {
     // Borcu taksitlendiren Mevcut Borç kartı (açılış izindeki coverDebt; stoktan taksitli satışta saleMoveId): kartın taksitinden yazılan da bu borçtandır.
     const cards = store.all(
-      `SELECT p.id, json_extract(c.payload_json, '$.coverDebt') AS debt, json_extract(c.payload_json, '$.saleMoveId') AS sale
+      `SELECT p.id, json_extract(c.payload_json, '$.coverDebt') AS debt, json_extract(c.payload_json, '$.saleMoveId') AS sale, json_extract(c.payload_json, '$.coverBase') AS base
          FROM plans p CROSS JOIN audit_events c ON c.entity_id = p.id AND c.type = 'plan.created' WHERE p.account_id = ? AND p.covers_balance = 1`,
       party,
     );
     const written = [...pastOf(party, true).rows.map(row => ({ ...row, past: true })), ...rowsOf(party).map(row => ({ ...row, past: false }))];
+    const bases = new Map(cards.filter(card => card.base).map(card => [card.id, JSON.parse(card.base)]));
+    const mayHold = (plan, names) => !bases.has(plan) || [...names].some(name => bases.get(plan)[name]?.[1] > 0);
     let open = null;
     return debtIds => {
       const names = new Set(debtIds.filter(Boolean).map(lastPart));
@@ -504,18 +506,22 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
       const isOn = ({ key = "", invoice = "", plan = "" }) => [invoice, plan, lastPart(key)].some(name => names.has(name));
       const minorOn = row => (row.debts.length ? row.debts.filter(isOn).map(debt => debt.minor) : row.detail.filter(part => names.has(part.fatura)).map(part => part.tutar)).reduce((sum, minor) => sum + minor, 0);
       const rows = written.map(row => ({ date: row.date, recordId: row.recordId, past: row.past, minor: minorOn(row) })).filter(row => row.minor > 0);
-      if (!rows.length || store.get(`SELECT 1 AS found FROM invoices WHERE id ${IN_LIST} AND account_id <> ?`, ids(names), party)) return { rows, total: 0, left: 0 };
+      if (!rows.length || store.get(`SELECT 1 AS found FROM invoices WHERE id ${IN_LIST} AND account_id <> ?`, ids(names), party)) return { rows, total: 0, left: 0, shared: 0 };
       open ||= [...holdingsOf(party, EVERY_DEBT).values()].flat();
       const { refs } = sourcesOf(party, open);
       const plain = store.get(
         `SELECT amount FROM account_entries WHERE id ${IN_LIST} AND account_id = ? AND kind IN ('debt', 'out') UNION ALL SELECT total FROM plans WHERE id ${IN_LIST} AND account_id = ? AND covers_balance = 0 AND deleted_at IS NULL`,
         ids(names), party, ids(names), party,
       );
+      // Geçen yıl değersiz yazılan kısım, sıra o yılın satırlarıyla kurulduysa borcun açığındadır; borç devir satırıysa (değersizi düşülmüş kalanıyla) ya da kapanıp devretmediyse o yılın satırlarından eklenir.
+      const mine = open.filter((debt, index) => isOn({ key: debt.key, invoice: refs[index].invoice, plan: refs[index].plan }));
+      const replayed = mine.length > 0 && !mine.some(debt => /:devir-\d{4}-kalem-/.test(debt.key));
       return {
         rows,
         total: [...sourcesOf(party, debtIds.map(invoiceId => ({ invoiceId }))).facts.values()][0]?.totalMinor || toMinor(Number(plain?.amount) || 0),
-        // Geçen yıl kapanmış borç sırada yoktur: değersiz yazılmış kısmı, o yılın satırlarıdır.
-        left: open.reduce((sum, debt, index) => (isOn({ key: debt.key, invoice: refs[index].invoice, plan: refs[index].plan }) ? sum + debt.minor : sum), 0) || rows.reduce((sum, row) => (row.past ? sum + row.minor : sum), 0),
+        left: mine.reduce((sum, debt) => sum + debt.minor, 0) + (replayed ? 0 : rows.reduce((sum, row) => (row.past ? sum + row.minor : sum), 0)),
+        // Birden çok borcu taşıyan Mevcut Borç kartının açığı, kart açılırken bu borç da açıksa: ne kadarının bu borca ait olduğu sıradan okunmaz.
+        shared: open.reduce((sum, debt, index) => (refs[index].covers && !names.has(refs[index].plan) && mayHold(refs[index].plan, names) ? sum + debt.minor : sum), 0),
       };
     };
   }
@@ -558,7 +564,7 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
       else {
         out.rows.push(...state.rows);
         out.total += total;
-        out.left += state.left;
+        out.left += Math.min(Math.max(total, state.left), state.left + state.shared);
       }
     }
     return { ...out, total: out.total - Math.max(0, back) };

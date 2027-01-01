@@ -99,7 +99,7 @@ export function createInvoiceRestore({ store, bank, audit }) {
   const wasChanged = what => new HttpError(409, `${what} Hiçbir kayıt değişmedi; belge Silinenler'de kalır.`, { code: "invoice-restore-changed" });
 
   /**
-   * Belgenin kartlar dışındaki etkileri (stok, cari, çek, bağlar). fits(offset): mahsup iki belgeye de sığıyor mu; handOver(offset, rowid): sığmayan mahsup, karşı belgesi de Silinenler'deyse onun
+   * Belgenin kartlar dışındaki etkileri (stok, cari, çek, bağlar). fits(offset, kayıt): mahsup iki belgeye de sığıyor mu; handOver(kayıt): sığmayan mahsup, karşı belgesi de Silinenler'deyse onun
    * kaydına geçer → o belgenin adı. Dönüş: kurulamayan bağlar { entries, offsets, waiting: mahsubu bekleten belgelerin adları } ve düşen banka bağının nedeni.
    */
   function applyRecords(effects, { fits = () => true, handOver = () => "" } = {}) {
@@ -114,8 +114,8 @@ export function createInvoiceRestore({ store, bank, audit }) {
         if (item.before) {
           if (live) throw wasChanged("Belgenin bir hareketi zaten var.");
           const row = { ...item.before };
-          if (table === "invoice_offsets" && !fits(row)) {
-            const other = handOver(row, item.rowid);
+          if (table === "invoice_offsets" && !fits(row, item)) {
+            const other = handOver(item);
             if (other) lost.waiting.push(other);
             else lost.offsets += 1;
             continue;

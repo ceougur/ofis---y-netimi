@@ -61,6 +61,8 @@ describe("2.5.8 S-258-116 — değersiz yazılmış stok satışının malı sto
     "Eski Borç, Taksidi Ödenmiş": [600, 6, RET, 5700, { satis: taksitle, kur: eskiBorc, once: o => D.yaz("karttan", `plans/${D.satirlar("SELECT id FROM plans WHERE account_id = ?", o.C)[0].id}/entries`, { kind: "in", amount: "600", method: "cash", date: "2026-06-01", similarOk: true, cashForce: true }), supheli: 600 }],
     "Eski Borç, Yarısı": [600, 6, KABUL, 5700, { satis: faturala, kur: eskiBorc }],
     "Eski Borç, Yarısı Fazla": [600, 7, RET, 6300, { satis: faturala, kur: eskiBorc }],
+    // Kalan 900, sonraki 700'lük borçla birlikte karta bölünmüş: satışın kartta ne kadarı durduğu sıradan okunmaz; 1.200 − 300 − 300 = 600 sığar, girer.
+    "Kartta Başka Borç da Var": [300, 3, KABUL, 6300, { sonra: async o => { await D.kayit(o.C, "debt", 700, "2026-09-10", { dueDate: "2026-09-10" }); await D.yaz("kart", "plans", { name: "Kart", registeredOn: IADE, total: "6600", accountId: o.C, mode: "auto", count: "2", firstDue: "2026-11-01", coversBalance: true }); } }],
     "Başka Ürün": [1200, 6, KABUL, 4400, { baska: true }],
     "Peşin İade": [1200, 6, KABUL, 5000, { ek: { pay: "cash", method: "cash", accountId: undefined } }],
     "Yalnız Miktar": [1200, 6, KABUL, 5000, { ek: { pay: "none", accountId: undefined } }],
@@ -160,13 +162,14 @@ describe("2.5.8 S-258-116 — devredilmiş dosya ve 2.5.7'nin satırı", { concu
         k[ad] = { Tamamı: await kur(p[ad], "Tamamı"), Yarısı: await kur(p[ad], "Yarısı"), "Yeni Yılda": await kur(p[ad], "Yeni Yılda"), "Yarısı Ödenmiş": await kur(p[ad], "Yarısı Ödenmiş", kdvsiz) };
         await p[ad].kayit(k[ad]["Yarısı Ödenmiş"].C, "debt", 700, "2026-03-01", { dueDate: "2026-03-01" });
         await p[ad].kayit(k[ad]["Yarısı Ödenmiş"].C, "in", 600, SATIS, { invoiceId: k[ad]["Yarısı Ödenmiş"].s });
+        k[ad]["Çeyreği Değersiz"] = await kur(p[ad], "Çeyreği Değersiz");
         k[ad]["Çeyreği Ödenmiş"] = await kur(p[ad], "Çeyreği Ödenmiş", kdvsiz);
         await p[ad].kayit(k[ad]["Çeyreği Ödenmiş"].C, "debt", 700, "2026-03-01", { dueDate: "2026-03-01" });
         await p[ad].kayit(k[ad]["Çeyreği Ödenmiş"].C, "in", 300, SATIS, { invoiceId: k[ad]["Çeyreği Ödenmiş"].s });
       }
       const her = async f => { for (const ad of ["devirli", "ikiz"]) await f(p[ad], k[ad], ad); };
       D.gun(YAZ);
-      await her(async (q, x) => { for (const [kim, yazilan] of [["Tamamı", 1200], ["Yarısı", 600], ["Yeni Yılda", 0]]) { x[kim].did = await q.supheliAl(x[kim].C, 1200, YAZ); if (yazilan) await q.degersiz(x[kim].C, x[kim].did, yazilan, YAZ); } const y = x["Yarısı Ödenmiş"]; await q.degersiz(y.C, await q.supheliAl(y.C, 600, YAZ), 600, YAZ); const c = x["Çeyreği Ödenmiş"]; await q.degersiz(c.C, await q.supheliAl(c.C, 900, YAZ), 600, YAZ); });
+      await her(async (q, x) => { for (const [kim, yazilan] of [["Tamamı", 1200], ["Yarısı", 600], ["Çeyreği Değersiz", 300], ["Yeni Yılda", 0]]) { x[kim].did = await q.supheliAl(x[kim].C, kim === "Çeyreği Değersiz" ? 300 : 1200, YAZ); if (yazilan) await q.degersiz(x[kim].C, x[kim].did, yazilan, YAZ); } const y = x["Yarısı Ödenmiş"]; await q.degersiz(y.C, await q.supheliAl(y.C, 600, YAZ), 600, YAZ); const c = x["Çeyreği Ödenmiş"]; await q.degersiz(c.C, await q.supheliAl(c.C, 900, YAZ), 600, YAZ); });
       D.gun("2027-01-05");
       const started = await D.api.post("/api/admin/devir/uygula", { company, cutoff: "2026-12-31", option: "borc-alacak", previewId: (await previewOf(D.api, { company, cutoff: "2026-12-31" })).id });
       assert.equal(started.status, 200, JSON.stringify(started.data).slice(0, 600));
@@ -177,10 +180,10 @@ describe("2.5.8 S-258-116 — devredilmiş dosya ve 2.5.7'nin satırı", { concu
       await her(async (q, x, ad) => {
         sonuclar[ad] = [];
         await q.degersiz(x["Yeni Yılda"].C, x["Yeni Yılda"].did, 1200, "2027-02-12");
-        for (const kim of ["Tamamı", "Yarısı", "Yeni Yılda", "Yarısı Ödenmiş", "Çeyreği Ödenmiş"]) { const r = await iade(q, x[kim], 6, "2027-02-12"); sonuclar[ad].push([...sonuc(r), await bakiye(q, x[kim])]); if (ad === "devirli") ileti ||= r.error; }
+        for (const kim of ["Tamamı", "Yarısı", "Çeyreği Değersiz", "Yeni Yılda", "Yarısı Ödenmiş", "Çeyreği Ödenmiş"]) { const r = await iade(q, x[kim], kim === "Çeyreği Değersiz" ? 7 : 6, "2027-02-12"); /* 1.200 − 300 − 700 = 200 sığar */ sonuclar[ad].push([...sonuc(r), await bakiye(q, x[kim])]); if (ad === "devirli") ileti ||= r.error; }
         await q.mutabakat(ad);
       });
-      for (const ad of ["devirli", "ikiz"]) assert.deepEqual(sonuclar[ad], [[...RET, 5000], [...KABUL, 5000], [...RET, 5000], [...RET, 5700], [...RET, 6000]], ad);
+      for (const ad of ["devirli", "ikiz"]) assert.deepEqual(sonuclar[ad], [[...RET, 5000], [...KABUL, 5000], [...KABUL, 5200], [...RET, 5000], [...RET, 5700], [...RET, 6000]], ad);
       assert.match(ileti, /Ne yapmalı: yönetici Yönetim › Yıl Sonu Devri'nde Devri Yenile ile 2026 yılını açıp Değersiz Alacak satırını .*ve yenilemeyi bitirsin, sonra iadeyi kaydedin, kalan 600,00 TL için/);
     } finally {
       await D.close();

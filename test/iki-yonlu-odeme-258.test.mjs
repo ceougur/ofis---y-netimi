@@ -53,6 +53,19 @@ const H = {
   "ödememizin tarihi öne alındı": { adim: [...ORNEK, tahsilat("15.09", 10000), isaretli("15.10", "out", 12000), tarihi("16.10", "12.09")], acik: [0, 0, 8000], bakiye: 8000, gecikmis: 0, acikKalem: ["2026-11-30 8000"] },
 };
 
+// Yeni yılda gelen mal iadesi (27.02.2027'de okunur): biz alış iadesiyle 3.000 fazla ödemiş durumdayız, müşteriye iadeden 6.000 borcumuz doğar. İkisi birbirini 3.000 kapatır, kalan 3.000 yeni satıştan
+// düşer: 6.000'in vadesi 17 Nisan'dır, gecikmiş borç yoktur. İade eşleşmeyi kaçırınca fazla ödememiz "gecikmiş 3.000" görünüyordu. fatura: kilitli dönemde iade artanı yeni satışa iner (liste 3.000), net aynı.
+const stokIade = (gun, tutar) => elle(gun, async (p, o) => {
+  o.urun ||= (await p.ok("ürün", p.api.post(p.w("stock"), { name: `Mal ${o.ad}`, unit: "Adet", unitPrice: "10", openingQty: "1000", openingCash: false, openingDate: g(gun) }))).id;
+  await p.ok("stoktan iade", p.api.post(p.w(`stock/${o.urun}/moves`), { kind: "in", reason: "return", qty: String(tutar / 10), unitPrice: "10", pay: "account", accountId: o.C, date: g(gun) }));
+});
+const FAZLA = [parcaliFatura("04.09", 12000, "01.10"), tahsilat("09.09", 12000), parcaliAlis("31.10", 8000, "15.11"), odeme("10.11", 8000), iade("20.11", 1, 3000)];
+const YENI_YIL = {
+  "iade yeni satıştan önce": [...FAZLA, iade("20.01", 0, 6000), fatura("03.02", 9000, "17.04")],
+  "iade yeni satıştan sonra": [...FAZLA, fatura("03.02", 9000, "17.04"), iade("11.02", 0, 6000)],
+  "stoktan iade": [...FAZLA, stokIade("20.01", 6000), fatura("03.02", 9000, "17.04")],
+};
+
 /** Aynı carinin bütün ekranları: Açık Faturalar, kart (bakiye, Gecikmiş, hatırlatma), takvim ve Vade Takip. */
 async function oku(p, o) {
   const { headers, rows } = await p.rapor("acik-faturalar", `account=${o.C}`);
@@ -87,5 +100,11 @@ describe("2.5.8 S-258-122 = A — ödeme önce kendi tarafının borcunu kapatı
       assert.deepEqual(r[ad].ocak, { acik, bakiye, gecikmis: gecen, hatirlatma: gecen, takvim: yediGun("2027-01-27"), vadeTakip: acikKalem }, "20.01.2027: yıl dönünce aynı");
       if (h.gider && !secenek.devirli) assert.equal(r[ad].gider, h.gider, "gidere giden kısım");
     });
+  });
+  for (const [kip, secenek] of [["açık dönem", { kilit: false }], ["31.12 kilitli", { kilit: true }], [`${DEVIR_GUNU} günü devredilmiş`, { devirli: true }]]) it(`yeni yılda gelen iade, fazla ödememizle eşleşir — ${kip}`, async () => {
+    const r = {};
+    const hucreler = Object.fromEntries(Object.entries(YENI_YIL).map(([ad, adim]) => [ad, { adim: [...adim, elle("27.02", async (p, o) => { r[ad] = await oku(p, o); })] }]));
+    await kos({ devirli: false, ...secenek, hucreler, okumalar: [], raporlu: false });
+    for (const ad of Object.keys(YENI_YIL)) assert.deepEqual([ad, r[ad].bakiye, r[ad].gecikmis, r[ad].hatirlatma, r[ad].takvim, r[ad].vadeTakip], [ad, 6000, 0, 0, [], ["2027-04-17 6000"]]);
   });
 });

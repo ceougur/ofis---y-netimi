@@ -355,7 +355,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         // Kişi ilk iki hücrede değilse (ikinci sütun Durum, banka ya da yalnız Adı; ad karta sonradan yazılmış) yanına kişi yazılır: karttaki "kimlik + kişi".
         const name = people.nameBeyond(row.datasetKey, item, filled.map(([column]) => column));
         const first = row.key.startsWith("satir:") || filled[0][1].includes(row.key) ? filled[0][1] : row.key;
-        put(row, (name ? [first, name].slice(name.startsWith(`${first} `) ? 1 : 0) : filled.map(([, textValue]) => textValue)).map(textValue => (textValue.length > 40 ? `${textValue.slice(0, 38)}…` : textValue)).join(" · "));
+        put(row, (name ? [first, name].slice(`${name} `.startsWith(`${first} `) ? 1 : 0) : filled.map(([, textValue]) => textValue)).map(textValue => (textValue.length > 40 ? `${textValue.slice(0, 38)}…` : textValue)).join(" · "));
       }
     }
     const shared = new Map();

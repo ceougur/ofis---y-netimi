@@ -55,6 +55,12 @@ const geriYukle = (gun, sira) => elle(gun, async (p, o) => {
 });
 const yanlisCariye = (gun, tutar, vade) => elle(gun, async (p, o) => { o.yanlis = { cari: await p.cari(`Yanlış ${o.ad}`), vade }; o.yanlis.id = (await p.kayit(o.yanlis.cari, "debt", tutar, g(gun), { dueDate: g(vade) })).entryId; });
 const buCariye = (gun, borcGunu, tutar) => elle(gun, (p, o) => p.ok("cari düzelt", p.api.put(p.w(`accounts/${o.yanlis.cari}/entries/${o.yanlis.id}`), { kind: "debt", amount: String(tutar), date: g(borcGunu), dueDate: g(o.yanlis.vade), accountId: o.C, cashForce: true, similarOk: true })));
+const satisSil = (gun, sira) => elle(gun, (p, o) => p.ok("satış sil", p.api.del(p.w(`stock/${p.satisUrunu}/moves/${o.ss[sira].id}?force=1&cashForce=1`))));
+const satisGeri = (gun, sira) => elle(gun, async (p, o) => {
+  const cop = url => p.w("x").replace("/api/workspace/x", `/api/admin/trash${url}`);
+  const { id } = (await p.ok("Silinenler", p.api.get(cop("")))).find(item => item.ref === o.ss[sira].id);
+  await p.ok("geri yükle", p.api.post(cop("/restore"), { id, force: true, cashForce: true, stockForce: true }));
+});
 const mahsup = (gun, sira, hareket, tutar) => elle(gun, (p, o) => p.mahsup(o.f[sira].id, "entry", o.h[hareket], tutar, g(gun)));
 const ayri = (gun, borcGunu, tutar, vade) => elle(gun, async (p, o) => { (o.h ||= []).push((await p.kayit(o.C, "debt", tutar, g(borcGunu), { dueDate: g(vade) })).entryId); });
 
@@ -65,6 +71,8 @@ const UCUNCU = B => [B.yaz("06.09", 400, "20.01"), mevcutKart("07.09", 400, [["2
 const TEK = B => [B.yaz("02.09", 500, "20.10"), mevcutKart("05.09", 500, [["05.11", 250], ["05.01", 250]])];
 const GEC = B => [B.yaz("02.09", 500, "20.11"), B.yaz("04.09", 600, "15.12"), KART];
 const BOLUNMEMIS = B => [B.yaz("02.09", 500, "20.10"), mevcutKart("05.09", 500, [["05.11", 100]])];
+// Kart, cariye verilmiş parayı da içine alabilir (500'lük borç + 300 ödeme): o da kart açılırken vardır, sonradan gelmiş sayılmaz (S-258-126'nın ara hâlinde 300'ü hemen gecikiyordu).
+const VERILEN = B => [B.yaz("02.09", 500, "20.10"), kayit("03.09", "out", 300), mevcutKart("05.09", 800, [["05.11", 400], ["05.01", 400]])];
 const buyumemis = [[0, 0, 550, 550, 1100], 1100, [1100, [550, 550]]];
 // İade yazıldıktan sonra büyüyüp geri azalan ya da iadeden önceki kaydı silinen borç: iadenin karttan düştüğü pay yazıldığı gündeki gibi kalır, artan kısım ona girmez. Bugünkü tutarla ölçen kodda ilk hücrede
 // 26 Ekim 0, kart 450'dir (2.5.8'in ara hâli; 2.5.7'de sayılar doğruydu). e: 15 Ekim'de açık duran artış (satışın vadesi kendi günüdür).
@@ -128,9 +136,14 @@ const HUCRELER = {
     "karttan önce silinmiş 300'lük borç geri yüklenir": { adim: [kayit("01.09", "debt", 300, { dueDate: g("20.10") }), ...ikiBorc(FATURA).slice(0, 2), sil("04.09", 0), KART, geriYukle("10.09", 0)], ikiz: [...ikiBorc(FATURA), ayri("10.09", "01.09", 300, "20.10")], bekle: [[0, 300, 850, 850, 1400], 1400, [1100, [550, 550]]] },
     "yanlış cariye yazılmış 300 karttan sonra bu cariye alınır": { adim: [ikiBorc(FATURA)[0], yanlisCariye("03.09", 300, "20.10"), ...ikiBorc(FATURA).slice(1), buCariye("10.09", "03.09", 300)], ikiz: [...ikiBorc(FATURA), ayri("10.09", "03.09", 300, "20.10")], bekle: [[0, 300, 850, 850, 1400], 1400, [1100, [550, 550]]] },
     "karttan önce 100 ödenmiş, 500 → 750": { adim: [...ikiBorc(FATURA).slice(0, 2), bagli("04.09", 0, 100), mevcutKart("05.09", 1000, [["05.11", 500], ["05.01", 500]]), FATURA.degis("20.09", 0, 750)], bekle: [[0, 250, 750, 750, 1250], 1250, [1000, [500, 500]]] },
+    "kart cariye verilmiş 300'ü de taşır": { adim: VERILEN(FATURA), bekle: [[0, 0, 400, 400, 800], 800, [800, [400, 400]]] },
+    "kart cariye verilmiş 300'ü de taşır, 500 → 750": { adim: [...VERILEN(FATURA), FATURA.degis("20.09", 0, 750)], ikiz: [...VERILEN(FATURA), ayri("20.09", "02.09", 250, "20.10")], bekle: [[0, 250, 650, 650, 1050], 1050, [800, [400, 400]]] },
   },
   "Borç Yaz": ORTAK(BORC),
-  "stoktan satış": IADEDEN_SONRA(SATIS, 1),
+  "stoktan satış": {
+    ...IADEDEN_SONRA(SATIS, 1),
+    "satış silinip geri yüklenir": { adim: [...ikiBorc(SATIS), satisSil("10.09", 0), satisGeri("11.09", 0)], ikiz: ikiBorc(SATIS), bekle: buyumemis },
+  },
 };
 const kisa = r => [r.gecikmis / 100, r.bakiye / 100, r.kartlar.map(kart => `${kart.toplam / 100}/${kart.kalan / 100}/${kart.satirlar.map(row => row.split("→")[1]).filter(Number).join(" ")}`)];
 

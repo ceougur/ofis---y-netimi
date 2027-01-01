@@ -5473,9 +5473,11 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       let effects = null;
       if (invoice.status === "issued") {
         const effectsOf = effectsLog.watch(invoice);
+        const rooms = offsetRooms(invoice);
         // Etkiler iptaldeki gibi geri alınır (çeki işlem görmüş, taksitinden tahsilat alınmış belge burada 409 verir).
         cancel(user, invoice.id, { reason: reason || "Silindi", force, posOutcome, paidCard: "reject", silent: true });
         effects = effectsOf();
+        for (const item of effects?.rows || []) if (item.table === "invoice_offsets" && item.before) item.rooms = rooms;
         invoice = invoiceRow(id);
       }
       const raw = store.get("SELECT * FROM invoices WHERE id = ?", invoice.id);
@@ -5615,11 +5617,29 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const paid = sum(input.lines.filter(item => is(input.links.get(item.id)) && !bounced.has(item.id)), item => (isDebit ? item.credit : item.debit) || 0);
     return roundMoney((doc ? doc.payable : line.debit || line.credit) - used - returned - paid);
   }
+  // Silinecek belgenin mahsuplarında iki tarafın silinmeden önceki yeri: { belgenin ya da satırın kimliği: yer (TL) }.
+  function offsetRooms({ id, accountId }) {
+    const offsets = store.all("SELECT invoice_id AS a, counter_id AS b FROM invoice_offsets WHERE invoice_id = ?1 OR counter_id = ?1", id);
+    if (!offsets.length) return {};
+    const input = settleInputOf(accountId);
+    return Object.fromEntries([...new Set(offsets.flatMap(({ a, b }) => [a, b]))].map(key => [sourceOf(key), offsetRoom(input, key)]));
+  }
+  const settleInputOf = accountId => withExtras(accountSettleInput(accountId, ledgerFor(accountId), today()), obligationExtras(accountId, null, { history: "all" }), accountId);
+  // Belge Silinenler'deyken yıl devredildiyse mahsubun öbür tarafı bu dosyada devir satırıyladır (devir, silinmemiş mahsubun kimliğini de ona çevirir); devreden satırı da yoksa mahsup kurulamaz.
   function offsetFitter(accountId) {
     let input = null;
-    return offset => {
-      input ||= withExtras(accountSettleInput(accountId, ledgerFor(accountId), today()), obligationExtras(accountId, null, { history: "all" }), accountId);
-      const fits = offset.amount <= Math.min(offsetRoom(input, offset.invoice_id), offsetRoom(input, offset.counter_id)) + 0.004;
+    const inFile = (table, id) => store.get(`SELECT 1 AS found FROM ${table} WHERE id = ?`, id);
+    const carriedAs = id => store.all("SELECT id FROM account_entries WHERE account_id = ? AND id LIKE 'devir-____-kalem-%'", accountId).find(row => sourceOf(row.id) === id)?.id || "";
+    return (offset, { rooms = {} }) => {
+      const fields = ["invoice_id", "counter_id"];
+      for (const field of fields) if (!inFile("invoices", offset[field]) && !inFile("account_entries", offset[field])) offset[field] = carriedAs(offset[field]);
+      if (!offset.invoice_id || !offset.counter_id) return false;
+      input ||= settleInputOf(accountId);
+      // Mahsuptan sonra girilen iade ya da bağlı para yüzünden yer silmeden önce de tutardan küçük olabilir: silmeden bu yana azalmadıysa mahsup yine döner.
+      const fits = fields.every(field => {
+        const room = offsetRoom(input, offset[field]);
+        return offset.amount <= room + 0.004 || room >= (rooms[sourceOf(offset[field])] ?? Infinity) + offset.amount - 0.004;
+      });
       if (!fits) return false;
       input.offsets.push({ invoiceId: offset.invoice_id, counterId: offset.counter_id, amount: offset.amount });
       if (offset.counter_type === "entry") openReopened(store, bank, accountId, offset.counter_id, { userId: offset.created_by, at: now(), lock: period?.lockedUntil?.() || "" });
@@ -5627,12 +5647,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     };
   }
   /** Mahsubun iki faturası da silinmişse ilk dönen faturada kurulamaz: öbürünün Silinenler'deki kaydına geçer, o da dönünce kurulur. Dönüş: bekleten belgenin adı ya da "". */
-  function handOffsetOver(offset, rowid) {
-    const missing = [offset.invoice_id, ...(offset.counter_type === "invoice" ? [offset.counter_id] : [])].find(id => !store.get("SELECT 1 AS found FROM invoices WHERE id = ?", id));
+  function handOffsetOver({ id: offsetId, rowid, before, rooms }) {
+    const missing = [before.invoice_id, ...(before.counter_type === "invoice" ? [before.counter_id] : [])].find(id => !store.get("SELECT 1 AS found FROM invoices WHERE id = ?", id));
     const other = missing ? store.get("SELECT id, title, payload_json AS json FROM trash WHERE kind = 'invoice' AND ref = ? AND restored_at IS NULL", missing) : null;
     const payload = parseJson(other?.json, null);
     if (!hasEffects(payload)) return "";
-    payload.effects.rows.push({ table: "invoice_offsets", id: offset.id, rowid, before: offset });
+    payload.effects.rows.push({ table: "invoice_offsets", id: offsetId, rowid, before, rooms });
     store.run("UPDATE trash SET payload_json = ? WHERE id = ?", JSON.stringify(payload), other.id);
     return other.title;
   }
@@ -5700,7 +5720,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     }
     const lost = restoreEffects(user, item, { row, lines, effects, label, write, done, stockOk, cashOk, negativeOk, cardOk });
     const bonds = [lost.entries ? `${lost.entries} tahsilat / ödeme` : "", lost.offsets ? `${lost.offsets} mahsup` : ""].filter(Boolean).join(" ve ");
-    const how = lost.cards ? `. ${lost.cards} bugünkü hâliyle kaldı; fatura açık hesap olarak duruyor.` : ": bütün etkileriyle, hiç silinmemiş gibi.";
+    const how = lost.cards ? `. ${lost.cards} bugünkü hâliyle kaldı; fatura açık hesap olarak duruyor.` : bonds ? "." : ": bütün etkileriyle, hiç silinmemiş gibi.";
     const waiting = lost.waiting.length ? ` ${[...new Set(lost.waiting)].join(", ")} ile mahsubu, o da geri yüklenince kurulur.` : "";
     return `${label} ${row.number || ""} geri geldi${how}${waiting}${bonds ? ` Bu faturaya bağlı ${bonds} bu arada değiştiği için bağı kurulmadı; gerekiyorsa faturadan yeniden bağlayın.` : ""}${lost.dropped ? ` ${bank.droppedText(lost.dropped)}` : ""}${orderText}`;
   }

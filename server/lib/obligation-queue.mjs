@@ -1835,8 +1835,8 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     // yazılan satırın açtığı kalem (ör. karşılıksızla yeniden açılan fatura) kartın kapsamına girmez.
     const forcedCard = forced?.get(card.planId) || null;
     const plan = forcedCard?.entries || null;
-    // Borcu daha yazılmamış kart: carinin bütün borçlarının kart açıldığı andaki açığı (baseOf; kapanmış ya da öbür kartlardaki borç 0).
-    card.openAt = forcedCard?.openAt || (card.debt === undefined && !card.base ? new Map(items.filter(item => coverGet.debt(item) && eligible(item)).map(item => [item.key, item.left])) : null);
+    // Borcu daha yazılmamış kart: kartın içine alabileceği bütün kalemlerin (cariye verilen para da) kart açıldığı andaki açığı (baseOf; kapanmış ya da öbür kartlardaki borç 0).
+    card.openAt = forcedCard?.openAt || (card.debt === undefined && !card.base ? new Map(items.filter(item => item.sign > 0 && !item.ownCard && eligible(item)).map(item => [item.key, item.left])) : null);
     // Ön geçiş kartın anındaki seçimi yaptı (Y-1 / sonradan yazılan satır): seçim adı ve S101 kümesi oradan (bu geçişte kartın günü kaymış olabilir — açık borç farklı görünür).
     if (forcedCard?.rule) {
       card.rule = forcedCard.rule;
@@ -2099,7 +2099,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     release(freed, day);
     if (item.left > 0) debt.linkOverflow = (debt.linkOverflow || 0) + item.left;
   };
-  // Borcu iadeyle kalkan para o gün yeniden sıraya girer: [para kalemi, tutar]. kin: aynı işin açık kalanı; para önce onu, sonra kendi tarafının öbür borçlarını kapatır, artanı karşı tarafla eşleşir.
+  // Borcu iadeyle kalkan para o gün yeniden sıraya girer: [para kalemi, tutar]. kin: aynı işin açık kalanı; para önce onu kapatır, artanı o gün alınmış gibi dağılır (karşı tarafın boştaki parası dahil, vade sırasıyla; S98 = A).
   const release = (freed, day, kin = null) => {
     for (const [money, amount] of freed) {
       money.closures = money.closures.filter(row => row.amount > 0);
@@ -2109,7 +2109,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       if (list.includes(money)) list.splice(list.indexOf(money), 1);
       const born = money.born;
       money.born = day;
-      for (const debts of kin ? [kin, listFor(money, false)] : []) meet(money, [listFor(money, false)], debts.filter(debt => debt.left > 0));
+      if (kin) meet(money, [listFor(money, false)], kin.filter(debt => debt.left > 0));
       if (money.left > 0) arrive(money);
       money.born = born;
     }
@@ -2218,7 +2218,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       for (const other of against) {
         if (!(item.left > 0)) break;
         if (mode === "side" && other.linkedOnly) continue;
-        if (input.idlePairs && areIdle(item, other)) continue; // eşleşmesi ölçüldü (bothQueues)
+        if (input.idlePairs && areIdle(item, other) && isFreeMoney(item) && isFreeMoney(other)) continue; // eşleşmesi ölçüldü (bothQueues); iade ve stok alacağını fatura durumu karşı tarafla eşleştirmez, burada kendi gününde kapanır
         // Açık iade kalemini (implicitRefunds) yalnız bağsız para kapatır.
         if ((item.kind === "pseudo" && !(other.kind === "payment" && (other.line?.origin === "account" || other.line?.origin === "cheque"))) || (other.kind === "pseudo" && !(item.kind === "payment" && (item.line?.origin === "account" || item.line?.origin === "cheque")))) continue;
         // Sıradaki taksit başka kartın olsa da: iade kendi küçülttüğü kartın borcunu kapatır, aynı pay öbür kartta ikinci kez düşmez.

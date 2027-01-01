@@ -829,7 +829,10 @@
         before = result.next;
       }
       const askOf = item => RESTORE_ASKS.find(ask => !flags[ask.flag] && ask.when(item));
-      const asked = failed.filter(askOf);
+      const open = failed.filter(askOf);
+      // Kartın sorusu en sona kalır: öbür soruyu bekleyen belge dönünce kart da eski hâline dönebilir.
+      const others = open.filter(item => askOf(item).flag !== "cardForce");
+      const asked = others.length ? others : open;
       const go =
         asked.length &&
         (await HOF.confirm({

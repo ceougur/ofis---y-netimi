@@ -255,6 +255,33 @@ try {
     await shot("7b-dondu");
     esit(JSON.stringify(await durum()), JSON.stringify([900, "closed"]), "fatura açık hesap döndü, kart kapalı");
   });
+  // Birlikte silinen iki fatura bir Mevcut Borç kartında; biri stok sorusu bekliyor. Kartın sorusu en sona kalır: stok onaylanınca ikisi de döner, kart da eski hâlini alır ve hiç sorulmaz.
+  await adim("7c. Hepsini Geri Yükle: stok sorusu bekleyen belge, kartın öbür belgesi", async () => {
+    const gun = "2026-11-10";
+    const C = (await must("cari", api.post(`${W}/accounts`, { name: "Hülya Vitrinli", type: "customer" }))).id;
+    const masa = await must("ürün", api.post(`${W}/stock`, { name: "Masa", unit: "Adet" }));
+    await must("giriş", api.post(`${W}/stock/${masa.id}/moves`, { kind: "in", qty: "10", unitPrice: "1", date: "2026-11-09", pay: "none" }));
+    const belge = satir => must("fatura", api.post(`${W}/invoices`, { kind: "sale", accountId: C, issueDate: gun, lines: [{ name: "", vatRate: 0, ...satir }], payment: { rest: "open" }, force: true }));
+    const [stoklu, duz] = [await belge({ itemId: masa.id, qty: 9, unitPrice: 100 }), await belge({ name: "Hizmet", qty: 1, unitPrice: 600 })];
+    await must("kart", api.post(`${W}/plans`, { name: "Masa Kartı", registeredOn: gun, total: "1500", accountId: C, mode: "auto", count: "3", firstDue: "2026-12-15", everyMonths: 1, coversBalance: true }));
+    await must("toplu sil", api.post(`${W}/invoices/bulk-delete`, { ids: [stoklu.id, duz.id], force: true }));
+    await must("stok azaldı", api.post(`${W}/stock/${masa.id}/moves`, { kind: "out", qty: "8", unitPrice: "1", date: gun, pay: "none" }));
+    await o.page.reload({ waitUntil: "load" });
+    await ac(o.page);
+    await o.page.click("#adm-trash [data-batch-restore]");
+    const soru = o.page.locator(".hof-modal", { hasText: "Yine de geri yüklensin mi?" });
+    await soru.waitFor({ timeout: 15000 });
+    const metin = (await soru.innerText()).replace(/\s+/g, " ");
+    ok(metin.includes("Masa") && metin.includes(stoklu.number) && !metin.includes("Taksit Kartı"), `yalnız stok sorulur: ${metin}`);
+    await o.page.waitForTimeout(400);
+    await shot("7c-stok-sorusu");
+    await soru.getByRole("button", { name: "Yine de Geri Yükle" }).click();
+    await o.page.getByText("2 belge döndü.").first().waitFor({ timeout: 15000 });
+    await o.page.waitForTimeout(300);
+    esit(await o.page.locator(".hof-modal", { hasText: "Yine de geri yüklensin mi?" }).count(), 0, "kart sorusu çıkmadı");
+    const { totals, plans } = await must("cari", api.get(`${W}/accounts/${C}`));
+    esit(JSON.stringify([totals.balance, plans.map(plan => [plan.status, plan.totals.total, plan.totals.remaining].join(" "))]), JSON.stringify([1500, ["active 1500 1500"]]), "iki fatura döndü, kart silinmeden önceki gibi");
+  });
   await adim("8. Yeni türler: satır, silme sözü, geri yükleme", async () => {
     const kart = (await must("kart", api.post(`${W}/plans`, { name: "Duran Kart", total: "300", registeredOn: "2026-11-01", mode: "auto", count: "3", firstDue: "2026-12-15", everyMonths: 1 }))).id;
     const taksit = store.get("SELECT id FROM plan_items WHERE plan_id = ? ORDER BY due_date LIMIT 1", kart).id;

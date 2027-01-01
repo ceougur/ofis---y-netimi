@@ -519,12 +519,12 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       asOf(store, { until: move.at, ref: move.id }, () => trimReturn(user, move.id, move.accountId, note || accountNote(item, move)));
     },
   };
-  function syncAccount(user, item, moveId, move, previousAccountId = "", createdAt = "") {
+  function syncAccount(user, item, moveId, move, previousAccountId = "", createdAt = "", entryId = "") {
     const service = accounts();
     if (!service?.stockEntry) return [];
     const touched = new Set([previousAccountId].filter(Boolean));
     if (move.pay === "account") {
-      service.stockEntry.upsert(user, moveId, { accountId: move.accountId, kind: move.kind === "in" ? "credit" : "debt", amount: move.amount, date: move.date, note: accountNote(item, move), createdAt });
+      service.stockEntry.upsert(user, moveId, { accountId: move.accountId, kind: move.kind === "in" ? "credit" : "debt", amount: move.amount, date: move.date, note: accountNote(item, move), createdAt, entryId });
       touched.add(move.accountId);
     } else service.stockEntry.remove(moveId);
     return [...touched];
@@ -752,6 +752,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       write: () => {
         k7.capture();
         const guard = saleGuard(user, previous, "delete");
+        const entryId = store.get("SELECT id FROM account_entries WHERE source = 'stock' AND source_id = ?", previous.id)?.id || "";
         store.run("DELETE FROM stock_moves WHERE id = ?", previous.id);
         accountId = accounts()?.stockEntry ? accounts().stockEntry.remove(previous.id) : "";
         // 2.5.0 İzleyen tur 2 — İş 5 (S238 = A'nın komşusu; §20.5): silinen müşteri iadesinin kestiği taksitler aynı taksitlere geri büyür (iade iptali gibi).
@@ -763,7 +764,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
           cards = [...new Set([...grown.map(plan => plan.id), ...(later?.cards || [])])];
         } else if (previous.pay === "account") cards = returnRecut()?.settleAfter(user, previous.accountId, previous.createdAt, "Stok hareketi silindi") || [];
         guard?.check();
-        trash?.add({ kind: "stock-move", ref: previous.id, title: item.name, detail: `${previous.kind === "in" ? "Giriş" : "Çıkış"} ${qtyText(previous.qty)} ${item.unit}${previous.note ? ` · ${previous.note}` : ""}`, payload: { ...previous, itemId: item.id, itemName: item.name, unit: item.unit }, user });
+        trash?.add({ kind: "stock-move", ref: previous.id, title: item.name, detail: `${previous.kind === "in" ? "Giriş" : "Çıkış"} ${qtyText(previous.qty)} ${item.unit}${previous.note ? ` · ${previous.note}` : ""}`, payload: { ...previous, entryId, itemId: item.id, itemName: item.name, unit: item.unit }, user });
         audit(user, "stock.move.deleted", previous.id, { itemId: item.id, itemName: item.name, ...previous });
         if (previous.kind === "in" && !previous.reason && canUser(user, "stock.manage")) refreshCardPrices(store, [{ itemId: item.id, price: previous.unitPrice, id: previous.id, at: previous.createdAt }], lastTraceAt(store));
         return { id: previous.id };
@@ -1060,7 +1061,8 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
             bank.eventFor("stock_moves", { kind: move.kind, pay: move.pay, amount: move.amount, date: move.date, method: move.method, event_id: payload.eventId || "" }), openingFlag(move), payload.createdBy || user.id, payload.createdAt || now(), user.id, now(),
           );
           const back = move.reason === "return" && move.pay === "account";
-          syncAccount(user, item, entry.ref, move, "", payload.createdAt || "");
+          // Cari satırı eski kimliğiyle döner: onu içine almış Mevcut Borç kartı borcunu kimliğinden tanır (plans.mjs nameCoverDebts).
+          syncAccount(user, item, entry.ref, move, "", payload.createdAt || "", payload.entryId || "");
           // 2.5.0 İzleyen tur 2 — İş 5 (§20.5): geri yüklenen müşteri iadesi kartı yeniden küçültür (silmede geri büyümüştü; kayıtla).
           if (back && plans()?.trimCovers) {
             cards = trimReturn(user, entry.ref, move.accountId, accountNote(item, move)).map(plan => plan.id);

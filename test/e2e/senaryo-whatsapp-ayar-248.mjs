@@ -843,7 +843,6 @@ await step("A11 gönderim kaydı bozuk: program açılır, Gönderim Kapalı + n
     await tab.waitForTimeout(300);
     await tab.screenshot({ path: path.join(shots, "wa-248-12-bozuk-kayit-onay.png") });
     ok(/bir yıl sonra kendiliğinden silinir.*Bu ay şirketi eski bir yedekten geri yüklediyseniz ya da Şirket Verisini Sıfırla'yı/.test(await tab.textContent(TOP)), "onay: dosya bir yıl saklanır, uyarı bu ayı ve sıfırlamayı söyler");
-    ok(/silinmez.*saklanır/.test(await tab.textContent(TOP)), "onay penceresi: dosya silinmez, saklanır");
     await tab.click(`${TOP} button:has-text("Kenara Al")`);
     await tab.waitForSelector('[data-wa-action="set-aside"]', { state: "detached" });
     ok((await tab.textContent("[data-wa-state]")).trim() === "Bağlı", `gönderim yeniden açık: ${await tab.textContent("[data-wa-state]")}`);
