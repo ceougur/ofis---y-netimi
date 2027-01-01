@@ -1,0 +1,16 @@
+{"ad": "e13-kopya",
+ "aciklama": "Kopya ve tekrar bağ taşımaz; iptal edilmiş siparişli faturanın kopyası taşır",
+ "kural": ["K3.7", "K3.9"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S1", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}]},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "60"}], "toplam": "7200.00"},
+  {"olay": "fatura_kopyala", "bugun": "2026-10-03", "fatura": "F1", "ad": "K1", "tarih": "2026-10-03", "bekle": {"siparis": {"S1": {"1": ["100", "60", "0", "40"]}}, "cari": {"M1": "14400"}}},
+  {"olay": "fatura_kopyala", "bugun": "2026-10-03", "fatura": "F1", "ad": "K2", "tarih": "2026-10-03", "yol": "tekrar", "bekle": {"siparis": {"S1": {"1": ["100", "60", "0", "40"]}}}},
+  {"olay": "fatura_iptal", "bugun": "2026-10-04", "fatura": "F1", "bekle": {"siparis": {"S1": {"durum": "Açık"}}}},
+  {"olay": "fatura_kopyala", "bugun": "2026-10-04", "fatura": "F1", "ad": "K3", "tarih": "2026-10-04", "bekle": {"siparis": {"S1": {"durum": "Kısmen Faturalandı", "1": ["100", "60", "0", "40"]}}, "cari": {"M1": "21600"}}},
+  {"olay": "fatura_kopyala", "bugun": "2026-10-05", "fatura": "F1", "ad": "K4", "tarih": "2026-10-05", "bekle": {"sonuc": "red", "neden": "fazla_onayi"}},
+  {"olay": "fatura_kopyala", "bugun": "2026-10-05", "fatura": "K1", "ad": "K4", "tarih": "2026-10-05", "bekle": {"siparis": {"S1": {"1": ["100", "60", "0", "40"]}}}},
+  {"olay": "kalani_kapat", "bugun": "2026-10-06", "siparis": "S1"},
+  {"olay": "fatura_kopyala", "bugun": "2026-10-06", "fatura": "F1", "ad": "K5", "tarih": "2026-10-06", "onay": true, "bekle": {"sonuc": "red", "neden": "siparis_kapali"}}
+ ]}

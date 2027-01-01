@@ -450,7 +450,7 @@ try {
   // S-255-12 = A (2.5.5): düzenlenen fatura yerinde kalır; bağsız 90 ilk faturada durur.
   await step(A, "aynı gün aynı vadeli iki faturadan ilki, bağsız tahsilat onda", () => ikiKez(F.sira1));
   await step(A, "portföyden ciro: çek formda görünür", () =>
-    ikiKez(F.ciro, { ek: (tur, kutu) => ok(!/PRT-1/.test(kutu.odemeYazi) && /1\.200,00/.test(kutu.kalanYazi), `${tur}: BİLİNEN, 2.5.5'te düzelir: ciro edilen çek (PRT-1, 250,25) formda görünmüyor, kalan 949,75 yerine 1.200,00: '${kutu.odemeYazi.slice(0, 160)}'`) }));
+    ikiKez(F.ciro, { ek: (tur, kutu) => ok(/PRT-1/.test(kutu.odemeYazi) && /949,75/.test(kutu.kalanYazi), `${tur}: S-258-16 = A: ciro edilen çek (PRT-1, 250,25) formda işaretli, kalan 949,75: '${kutu.odemeYazi.slice(0, 160)}'`) }));
 
   await step(A, "stoğu zaten eksi olan ürün: değişiklik yokken 'Stok Eksiye Düşecek' sorulmaz", () => ikiKez(F.eksi, { bilinenSoru: /Stok Eksiye Düşecek/ }));
 
@@ -487,13 +487,14 @@ try {
     ok(now === 80, `kurulum: son alış 80 (06.10); düzenlenen alış 60 (04.10): ${now}`);
     await ikiKez(F.eskiAlis);
   });
-  await step(D, "carinin adresi değişti: kesilmiş belgenin alıcı bilgisi", async () => {
+  await step(D, "carinin adresi değişti: Düzenle ile kaydedilen belge adresi karttan alır", async () => {
     tick();
     await must("cari düzelt", api.put(`${W}/accounts/${C.degisen}`, { name: "Değişen Müşteri", type: "customer", address: "Yeni Adres 99", city: "İzmir" }));
     const eski = JSON.parse(row("SELECT party_json AS p FROM invoices WHERE id = ?", F.degisen).p);
     const yeni = row("SELECT address, city FROM accounts WHERE id = ?", C.degisen);
     ok(eski.address === "Eski Adres 1" && yeni.address === "Yeni Adres 99", `kurulum: belgede '${eski.address}', cari kartında '${yeni.address}'`);
-    await ikiKez(F.degisen);
+    // S-258-48 = A: vergi no'su olmayan müşteride de Düzenle ile kaydedilen belge adı ve adresi karttan alır (2.5.7'de eski adres kalırdı).
+    await ikiKez(F.degisen, { ilk: { neden: "S-258-48 = A: belgenin adı ve adresi cari kartından yenilenir", db: [/^invoices\.party_json: .*"address":"Eski Adres 1","city":"Ankara".* → .*"address":"Yeni Adres 99","city":"İzmir"/] } });
   });
   await step(D, "ürünün alış fiyatı değişti: eski satışın maliyeti", async () => {
     const urunRow = await must("ürün", api.get(`${W}/stock/${kg}`));
@@ -684,6 +685,86 @@ try {
     await ayarIki();
   });
   await must("ayar geri", api.put(S, { seller: { ...FIRMA, firstName: "", familyName: "" }, defaults: { stoppageRate: 17 } }));
+
+  // ---------- 5b) Teklif ve sipariş (2.5.8) ----------
+  // Ayırt edici veri: varsayılanlar KDV 10, KDV dahil, 15 gün; belgelerde KDV 20 / 1, KDV hariç / dahil, 15'ten farklı geçerlilik, kesirli miktar ve dört haneli fiyat; ürünün fiyatı ve adı sonradan değişmiş.
+  const O = `${W}/offers`;
+  const tkf = `${MODAL} .hof-offers-modal`;
+  const teklifBelgesi = async (label, body) => (await must(label, api.post(O, { issueDate: "2026-10-02", deliveryDate: "2026-11-19", paymentTerms: "Siparişte %30", deliveryTerms: "Montaj dahil", note: "İlk satır\nİkinci satır", ...body }))).id;
+  const teklifKutulari = () =>
+    page.evaluate(sel => {
+      const out = {};
+      for (const node of document.querySelectorAll(`${sel} input, ${sel} select, ${sel} textarea`)) {
+        const d = node.dataset;
+        const name = d.l !== undefined ? `kalem${d.l}.${d.f}` : d.p ? `alici.${d.p}` : d.f || (node.hasAttribute("data-acc-query") ? "cari" : "");
+        if (name && name !== "allVat") out[name] = node.type === "checkbox" ? node.checked : node.value;
+      }
+      return out;
+    }, tkf);
+  const teklifIki = async (id, { izin = {} } = {}) => {
+    for (const tur of ["1. kayıt", "2. kayıt"]) {
+      tick();
+      const once = await hal();
+      await page.evaluate(value => void window.HOF.offers.open({ id: value }), id);
+      await page.waitForSelector(`${tkf} [data-act="edit"]:not([disabled])`, { timeout: 15000 });
+      await page.click(`${tkf} [data-act="edit"]`);
+      await page.waitForSelector(`${tkf} .hof-inv-totals .is-total`, { timeout: 15000 });
+      await human();
+      const doc = row("SELECT * FROM trade_docs WHERE id = ?", id);
+      const alici = JSON.parse(doc.party_json);
+      const kutu = await teklifKutulari();
+      const list = [["issueDate", doc.issue_date], ["deliveryDate", doc.delivery_date], ["paymentTerms", doc.payment_terms], ["deliveryTerms", doc.delivery_terms], ["note", doc.note], ["currency", doc.currency], ["pricesIncludeVat", Boolean(doc.vat_included)], ["discountRate", doc.discount_rate, "sayı"], ["alici.contact", alici.contact]];
+      if (doc.kind === "offer") list.push(["validUntil", doc.valid_until]);
+      if (doc.currency !== "TRY") list.push(["rate", doc.rate, "sayı"]);
+      if (doc.account_id) list.push(["cari", alici.name]);
+      else for (const key of ["name", "phone", "email", "address", "city", "district", "taxOffice", "taxNo"]) list.push([`alici.${key}`, alici[key]]);
+      rows("SELECT * FROM trade_doc_lines WHERE doc_id = ? ORDER BY seq", id).forEach((line, i) => list.push([`kalem${i}.code`, line.code], [`kalem${i}.name`, line.name], [`kalem${i}.description`, line.description], [`kalem${i}.qty`, line.qty, "sayı"], [`kalem${i}.unit`, line.unit], [`kalem${i}.unitPrice`, line.unit_price, "sayı"], [`kalem${i}.discountRate`, line.discount_rate, "sayı"], [`kalem${i}.vatRate`, String(line.vat_rate)]));
+      const kotu = list.filter(([key, beklenen, tip]) => (tip === "sayı" ? !(Math.abs(num(kutu[key]) - Number(beklenen)) < 1e-9) : String(kutu[key]) !== String(beklenen ?? ""))).map(([key, beklenen]) => `${key}: kutuda ${JSON.stringify(kutu[key])}, kayıtta ${JSON.stringify(beklenen)}`);
+      ok(kotu.length === 0, `${tur}: ${list.length} kutu kayıttaki değeri gösteriyor${kotu.length ? ` — ${kotu.join(" · ")}` : ""}`);
+      if (tur === "1. kayıt") await shot(`teklif-${doc.number}`);
+      await page.click(`${tkf} [data-act="save"]`);
+      await page.waitForSelector(`${tkf} .hof-offer-doc-lines, ${tkf} [data-form-error]:not(:empty)`, { timeout: 15000 });
+      const hata = await text(`${tkf} [data-form-error]`);
+      ok(!hata, `${tur}: kaydedildi${hata ? ` — ${hata}` : ""}`);
+      if (hata) return;
+      await human();
+      await karsilastir(tur, once, { izin });
+      await closeAll();
+    }
+  };
+  const TK = "teklif-duzenle";
+  const SK = "siparis-duzenle";
+  const TA = "teklif-ayarlari";
+  if (secili(TK) || secili(SK)) {
+    const urun = await must("teklif ürünü", api.post(`${W}/stock`, { name: "Teklif Masası", code: "TM-1", unit: "Adet", unitPrice: 60, salePrice: 100, vatRate: 20, openingQty: 5 }));
+    const kalemler = [{ itemId: urun.id, name: "Teklif Masası", unit: "Adet", qty: "2", unitPrice: "99,9925", discountRate: "7,5", vatRate: 20 }, { name: "Özel Ölçü", description: "240 × 90 cm", code: "OZ-9", unit: "M²", qty: "1,333", unitPrice: "1.250,50", vatRate: 1 }];
+    const elle = await teklifBelgesi("elle teklif", { kind: "offer", validUntil: "2026-12-07", pricesIncludeVat: false, discountRate: "1,7", party: { name: "Elle Yazılan Ltd.", contact: "Selin Er", phone: "0532 111 22 33", email: "selin@ornek.test", address: "Sanayi Cad. 3", city: "Bursa", district: "Nilüfer", taxOffice: "Çekirge", taxNo: "1234567890" }, lines: kalemler });
+    const suresiz = await teklifBelgesi("cariden, dövizli, süresiz", { kind: "offer", validUntil: "", accountId: C.acik, party: { contact: "Yetkili Kişi" }, currency: "USD", rate: "34,2575", pricesIncludeVat: true, lines: kalemler });
+    const siparis = await teklifBelgesi("sipariş", { kind: "order", accountId: C.acik, party: { contact: "Depo" }, pricesIncludeVat: true, lines: kalemler });
+    const dovizSiparis = await teklifBelgesi("kuru yazılmamış dövizli sipariş", { kind: "order", accountId: C.pesin, currency: "EUR", pricesIncludeVat: false, lines: kalemler });
+    // Ürünün adı, fiyatı ve KDV'si belgeden sonra değişti: belge kendi yazdığını korur.
+    await must("ürün değişti", api.put(`${W}/stock/${urun.id}`, { name: "Teklif Masası (Yeni)", code: "TM-1", unit: "Adet", unitPrice: 70, salePrice: 140, vatRate: 10 }));
+    await step(TK, "elle yazılan alıcı, iskontolu, KDV hariç", () => teklifIki(elle));
+    await step(TK, "cariden, dövizli, KDV dahil, süresiz", () => teklifIki(suresiz));
+    await step(SK, "KDV dahil sipariş", () => teklifIki(siparis));
+    await step(SK, "kuru yazılmamış dövizli sipariş", () => teklifIki(dovizSiparis));
+  }
+  await step(TA, "hazır geçerlilik süresi", async () => {
+    await must("süre", api.put(`${O}/settings`, { validDays: 21 }));
+    for (const tur of ["1. kayıt", "2. kayıt"]) {
+      tick();
+      const once = await hal();
+      await page.evaluate(() => void window.HOF.offers.open({ kind: "offer" }));
+      await page.click(`${tkf} [data-act="settings"]`);
+      await page.waitForSelector(`${topSel} [name="validDays"]`);
+      ok((await page.inputValue(`${topSel} [name="validDays"]`)) === "21", `${tur}: kutu kayıttaki süreyi gösteriyor`);
+      await page.click(`${topSel} form button[type="submit"]`);
+      await human();
+      ok(!(await page.$(`${MODAL} [name="validDays"]`)), `${tur}: kaydedildi`);
+      await karsilastir(tur, once);
+      await closeAll();
+    }
+  });
 
   // ---------- 6) Yetkisi az kullanıcı ----------
   const K = "yetkisi-az-kullanici";

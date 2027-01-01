@@ -29,7 +29,7 @@ import { statementData, statementFileName, statementPdf } from "../statement-pdf
 import { e164Of, waPresetRange } from "./alici.mjs";
 import { HOOK_SEEN_KEY, HOOK_SEEN_MODE_KEY, isTokenRejectCode } from "./connection.mjs";
 import { allPeriodStartOf, localDayOf, periodKeyOf, periodKeysOf, queueKeysOf, rollingSinceOf, sameKeys, sentSinceOf } from "./donem.mjs";
-import { DAY_MS, hookAppOf } from "./defter.mjs";
+import { DAY_MS, hookAppOf, WA_LEDGER_BROKEN } from "./defter.mjs";
 import { META_D0, META_DEFAULT_TTL_SECONDS, MetaGraphError, classifyMetaCode, createMetaTemplates, neverReachedMeta, tierInfo } from "./meta-graph.mjs";
 import { deliveryTtlRules, listedDeliveryTtl, noteDeliveryTtl, noteListing, sendingVerdict } from "./templates.mjs";
 import { SKIP_ERASED, SKIP_REQUEST, SKIP_RETENTION, candidateBound, checkpoint as walCheckpoint, erasedMarker, erasedOf, retentionDue, retentionStartSql, scrubDigits, wamidDigest, wamidForms, withSecureDelete } from "./saklama.mjs";
@@ -298,7 +298,7 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
     // İş P2: arka plan işçisi şirket dosyasını kilitli gördü (İş P1 işareti) ve bu toplu işte gidecek ileti var → ekranda neden. Yalnız SÜREN toplu iş: duraklatılmış iş
     // kullanıcıyı bekler (gönderim kilidi beklemiyor), Devam Et'in kendi hatası görünür. İşaret kalkınca (≤ 30 sn) not da kalkar.
     const open = OPEN_JOB.reduce((sum, state) => sum + (c[state] || 0), 0);
-    const lockNote = row.state === "running" && open > 0 && lockShown ? LOCK_NOTES[lockShown] : null;
+    const lockNote = row.state === "running" && open > 0 ? (ledger.broken ? WA_LEDGER_BROKEN : LOCK_NOTES[lockShown] || null) : null;
     const actor = store.get("SELECT display_name AS name FROM users WHERE id = ?", row.created_by)?.name || "";
     return {
       id: row.id,
@@ -379,6 +379,14 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
   const templateCache = new Map(); // `${waba}|${name}` → { at, result }
   const templateEpoch = new Map(); // waba → Şablonları Denetle sayacı (2.4.9 W-2: Denetle'den önce başlamış okuma önbelleğe yazılmaz)
   const tierCache = new Map(); // waba → { at, limit, tier }
+  // 2.5.8 (KULLANICI KARARI S-258-24 = A): işçinin kendi okumalarında (watch, maintain) Meta art arda "hayır" dedikçe bekleme 1 → 2 → 4 → 8 → en çok 10 dakika; ilk başarılı
+  // okuma (kim yaparsa yapsın) ve Şablonları Denetle sıfırlar. Olağan sıklıklar değişmez. Yalnız Meta'nın YANITLADIĞI ret sayılır; internet yokken
+  // ve yanıtsız kalan istekte bekleme uzamaz (1 dakika).
+  const readRefusals = new Map(); // `${waba}|${şablon}` / `tier|${waba}` → art arda ret sayısı
+  const tierKeyOf = wabaId => `tier|${wabaId}`;
+  const noteRefusal = (key, error) => {
+    if (error instanceof MetaGraphError && error.httpStatus) readRefusals.set(key, (readRefusals.get(key) || 0) + 1);
+  };
   // T2-7: karar ekrandaki "Gönderime Hazır" ile AYNI kuralla, tek yerde (lib/whatsapp/templates.mjs sendingVerdict: durum, kategori VE içerik).
   const judgeTemplate = (items, name) => sendingVerdict(items, name);
   // Şablon listesi Şablonlar kartıyla AYNI okumayla (createMetaTemplates.details: içerik dahil ayrıntılı alanlar; alan reddinde temel alanlara bir kez düşer).
@@ -397,6 +405,7 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
     const epoch = templateEpoch.get(record.wabaId) || 0;
     const readAt = iso();
     const listing = await createMetaTemplates(connection.metaOptions(record)).details(record.wabaId);
+    readRefusals.delete(key);
     const result = judgeTemplate(listing.items, name);
     const read = { result, items: listing.items, readAt };
     // W-2: okuma sürerken Şablonları Denetle bittiyse (forgetTemplates) bu okuma Denetle'ninkinden eskidir — önbelleğe ve şablon kaydına YAZILMAZ (karar yalnız bu
@@ -425,6 +434,7 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
     let info = cached && !force && nowMs() - cached.at < TIER_CHECK_MS && nowMs() >= cached.at ? cached : null;
     if (!info) {
       const tier = tierInfo(await graph.phoneLimit(record.phoneNumberId));
+      readRefusals.delete(tierKeyOf(record.wabaId));
       info = { at: nowMs(), tier: tier.tier, limit: tier.limit };
       tierCache.set(record.wabaId, info);
     }
@@ -723,6 +733,7 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
   // "Gönder" onay işaretlenene dek pasif kalır); toplu iş açma reddeder.
   // T2-8: aynı engel süren toplu işte de geçerlidir — Devam Et reddedilir, işçi her adımda ve ileti isteğinden hemen önce denetler (pauseCode / pauseReason).
   function startBlock() {
+    if (ledger.broken) return { code: "whatsapp-ledger-broken", message: WA_LEDGER_BROKEN, pauseCode: "ledger", pauseReason: WA_LEDGER_BROKEN };
     // 2.5.0 W-1(a) / W-2: bağlantının süresi doldu (Meta 190 ya da bitiş anı geçti) ya da bağlantı kaldırılıyor — yeni gönderim başlatılamaz, süren toplu iş duraklar
     // (Yeniden Bağla → Devam Et). Neden görünür Türkçe yazı (lib/whatsapp/connection.mjs sendBlock).
     const link = connection.sendBlock?.();
@@ -1365,6 +1376,11 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
     } catch (error) {
       log.warn?.(`WhatsApp gönderim defterinin saklama süresi okunamadı (${error?.code || error?.message || error}).`);
     }
+    try {
+      ledger.dropSetAside?.(nowT);
+    } catch (error) {
+      log.warn?.(`WhatsApp: kenara alınmış eski gönderim kaydı silinemedi (${error?.code || error?.message || error}); bir saat sonra yeniden denenecek.`);
+    }
     return out;
   }
 
@@ -1512,9 +1528,15 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
   // 131049 beklemesinde / yeniden denemeyi bekleyen işi olanlar: lisans salt okunura düştüyse "Lisans Nedeniyle Durdu" (plan §4, §7a 25: kendiliğinden SÜRMEZ),
   // onay / firma adı / bağlantı (T2-8 ile aynı engeller), şablon kategorisi + içeriği R2 aralığıyla (her 100 iletide / en geç 10 dakikada; §7a 27), Meta sınır
   // basamağı 6 saatte bir (§6 W2) — basamak yükseldiyse sınırda bekleyenler erkenden bırakılır (yeni sınırı yine işçinin pencere denetimi uygular). "Bağlantı
-  // Bekleniyor"daki toplu işte Meta okunmaz (R1). Okuma düşerse en erken 1 dk sonra yeniden. Dönüş: { acted, waitMs } (en yakın denetim anı).
+  // Bekleniyor"daki toplu işte Meta okunmaz (R1). Okuma düşerse en erken 1 dk sonra yeniden (Meta reddettikçe seyrekleşir: readRefusals). Dönüş: { acted, waitMs } (en yakın denetim anı).
   const WATCH_RETRY_MS = 60_000;
   const watchTried = new Map(); // `${waba}|${şablon}` / `tier|${waba}` → son deneme (ms)
+  const retryMsOf = key => Math.min(WATCH_RETRY_MS * 2 ** Math.max(0, (readRefusals.get(key) || 1) - 1), TEMPLATE_CHECK_MS);
+  const triedRecently = key => {
+    const since = nowMs() - (watchTried.get(key) ?? -Infinity);
+    return since >= 0 && since < retryMsOf(key);
+  };
+  const refusedRecently = key => readRefusals.has(key) && triedRecently(key);
   // 2.4.9 W-2 (ANA OTURUM ONAYI 03.11.2026; docs/2.4.9-tasarim/W-whatsapp-sablon.md §5): "Şablonları Denetle ve Oluştur" bitince (templates.mjs ensure → routes/whatsapp.mjs
   // → scheduler.forgetTemplates: aynı WABA'yı kullanan BÜTÜN şirketlerin kuyrukları) bu WABA'nın şablon kararları unutulur — süren toplu işin sonraki adımı şablonu
   // Meta'dan TAZE okur (kart "gönderilmez" derken önbellekle 10 dk / 100 ileti sürmez). Sınır basamağı (tier|…) önbelleğine dokunulmaz. Dönüş: silinen karar sayısı.
@@ -1529,6 +1551,7 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
       forgotten += 1;
     }
     for (const key of [...watchTried.keys()]) if (key.startsWith(prefix)) watchTried.delete(key);
+    for (const key of [...readRefusals.keys()]) if (key.startsWith(prefix)) readRefusals.delete(key);
     return forgotten;
   }
   async function watch() {
@@ -1537,7 +1560,7 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
     const consider = at => {
       if (Number.isFinite(at)) soon = soon === null ? at : Math.min(soon, at);
     };
-    const due = (key, at, span) => (!Number.isFinite(at) || nowMs() < at || nowMs() - at >= span) && !(nowMs() - (watchTried.get(key) ?? -Infinity) < WATCH_RETRY_MS && nowMs() >= (watchTried.get(key) ?? 0));
+    const due = (key, at, span) => (!Number.isFinite(at) || nowMs() < at || nowMs() - at >= span) && !triedRecently(key);
     for (const batch of store.all("SELECT * FROM wa_batches WHERE state = 'running' ORDER BY created_at, rowid")) {
       const waiting = store.get("SELECT COUNT(*) AS n, COALESCE(SUM(CASE WHEN state = 'limited' THEN 1 ELSE 0 END), 0) AS limited FROM wa_jobs WHERE batch_id = ? AND state IN ('pending', 'limited', 'held')", batch.id);
       if (!waiting.n || !ledger.batchState(batch.id).live) continue;
@@ -1561,12 +1584,13 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
       if (batch.pause_code === "offline") continue;
       const key = `${batch.waba_id}|${batch.template}`;
       const cached = templateCache.get(key);
-      if (due(key, cached?.at, TEMPLATE_CHECK_MS) || (cached && cached.sent >= TEMPLATE_CHECK_EVERY)) {
+      if (due(key, cached?.at, TEMPLATE_CHECK_MS) || (cached && cached.sent >= TEMPLATE_CHECK_EVERY && !refusedRecently(key))) {
         watchTried.set(key, nowMs());
         let result = null;
         try {
           result = await checkTemplate(record, batch.template, { force: true });
         } catch (error) {
+          noteRefusal(key, error);
           if (!(error instanceof MetaGraphError) && !(error instanceof HttpError)) throw error;
         }
         if (result && !result.ok) {
@@ -1575,9 +1599,9 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
           continue;
         }
       }
-      consider(Math.max((templateCache.get(key)?.at ?? -Infinity) + TEMPLATE_CHECK_MS, (watchTried.get(key) ?? -Infinity) + WATCH_RETRY_MS));
+      consider(Math.max((templateCache.get(key)?.at ?? -Infinity) + TEMPLATE_CHECK_MS, (watchTried.get(key) ?? -Infinity) + retryMsOf(key)));
       if (waiting.limited) {
-        const tierKey = `tier|${batch.waba_id}`;
+        const tierKey = tierKeyOf(batch.waba_id);
         const tier = tierCache.get(batch.waba_id);
         if (due(tierKey, tier?.at, TIER_CHECK_MS)) {
           watchTried.set(tierKey, nowMs());
@@ -1585,6 +1609,7 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
           try {
             await dailyLimit(connection.client().graph, record, { force: true });
           } catch (error) {
+            noteRefusal(tierKey, error);
             if (!(error instanceof MetaGraphError) && !(error instanceof HttpError)) throw error;
           }
           const after = tierCache.get(batch.waba_id)?.limit;
@@ -1596,7 +1621,7 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
             acted = true;
           }
         }
-        consider(Math.max((tierCache.get(batch.waba_id)?.at ?? -Infinity) + TIER_CHECK_MS, (watchTried.get(tierKey) ?? -Infinity) + WATCH_RETRY_MS));
+        consider(Math.max((tierCache.get(batch.waba_id)?.at ?? -Infinity) + TIER_CHECK_MS, (watchTried.get(tierKey) ?? -Infinity) + retryMsOf(tierKey)));
       }
     }
     return { acted, waitMs: soon === null ? null : Math.max(0, soon - nowMs()) };
@@ -2217,12 +2242,15 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
         const record = writable() ? connection.read() : null;
         for (const [key, row] of toRead) {
           let read = null;
-          if (record && record.wabaId === row.waba_id) {
+          // 2.5.8 (S-258-24): Meta reddediyorsa bu okuma da seyrekleşir; okunmayan turda Süresi Doldu yazılmaz (aşağıda).
+          if (record && record.wabaId === row.waba_id && !refusedRecently(key)) {
+            watchTried.set(key, nowMs());
             try {
               const got = await readTemplate(record, row.template);
               read = { seconds: listedDeliveryTtl(got.items, row.template), ms: Date.parse(got.readAt) };
             } catch (error) {
               if (isLockError(error)) throw error;
+              noteRefusal(key, error);
               log.warn?.(`WhatsApp: teslim süresi Meta'dan taze okunamadı (${row.template}; ${error?.message || error}); bu turda Süresi Doldu yazılmadı, sonraki turda yeniden denenecek.`);
             }
           }
@@ -2328,6 +2356,9 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
         log.warn?.(`WhatsApp durum bildirimi adresi kaydedilemedi: ${error.message}`);
       }
     }
+    // 2.5.8: "WhatsApp'ı Bağla" belirteci bitişe 30 gün kala yenilenir (günde en çok bir deneme; gelmediyse yalnız ayar satırı okunur). Lisansa kendisi bakar, hata fırlatmaz.
+    const renewal = await connection.renewIfDue?.();
+    if (renewal && !renewal.skipped) out.renewal = renewal;
     return out;
   }
 

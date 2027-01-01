@@ -10,12 +10,12 @@ import { DatabaseSync } from "node:sqlite";
 import { bitir, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { boot } from "./banka-210-ortak.mjs";
 import { liveOf } from "./fixtures/devir-d4c1-ortak.mjs";
-import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
+import { islemler, kapanissiz, kartSatiriTutar, saat } from "./fixtures/para-254-ortak.mjs";
 import { bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
 import { removeTestDir } from "./helpers.mjs";
 import { __devirUygulamaTest } from "../server/routes/devir.mjs";
 import {
-  DEVIR_GUNU, OCAK, SON_GUN, SUBAT, borcKarti, borcYaz, cek, dagit, devret, fatura, faturaya, gorunum, iade, karsiliksiz, kart, kartiKapat, karttan, kos, once, ozet, parcaliFatura, sorgu, supheli, supheliyiCoz, tahsilat, taksitIadesi, taksite, taksitliFatura,
+  DEVIR_GUNU, OCAK, SON_GUN, SUBAT, alis, borcKarti, borcYaz, cek, dagit, devret, elle, fatura, faturaya, g, gorunum, iade, karsiliksiz, kart, kartiKapat, karttan, kos, once, ozet, parcaliFatura, sorgu, supheli, supheliyiCoz, tahsilat, taksitIadesi, taksite, taksitliFatura,
 } from "./fixtures/ikiz-255-ortak.mjs";
 
 const P01 = [kart("01.12", 3, 300, "01.02"), taksite("10.12", 0, 3, 300)];
@@ -130,7 +130,7 @@ describe("2.5.5 para-1 — (P23) bütün listeler aynı gecikmişi gösterir", (
       assert.deepEqual(r.acikFaturalar.map(row => [row.no, row.vade, row.gun, row.kalan]), ikiz.acikFaturalar.map(row => [row.no, row.vade, row.gun, row.kalan]), "Açık Faturalar");
     });
   }
-  it("(P23) satırı olmayan kalem cari kartında 0,00 TL satırıyla ve Kalan'ıyla görünür, düzeltilemez; Kapatılacak Fatura'da seçilemez", () => {
+  it("(P23) satırı olmayan kalem cari kartında 0,00 TL satırıyla ve Kalan'ıyla görünür, düzeltilemez; Kapatılacak Fatura'da devirsizdeki gibi seçilir", () => {
     const { SATIRSIZF, SATIRSIZB } = sonuc.devirli.ek;
     const satirsiz = ek => ek.kart.filter(row => row[0].startsWith("Devir: "));
     assert.equal(satirsiz(SATIRSIZF).length, 1, JSON.stringify(SATIRSIZF.kart));
@@ -139,17 +139,46 @@ describe("2.5.5 para-1 — (P23) bütün listeler aynı gecikmişi gösterir", (
     assert.deepEqual(satirsiz(SATIRSIZB), [["Devir: Borç Yaz (05.12.2026)", "2027-01-15", 300, 0, false]]);
     // Ekranın tablosu (ledger): satır oradadır, bakiyeyi değiştirmez.
     for (const ek of [SATIRSIZF, SATIRSIZB]) assert.deepEqual(ek.ekran, [[satirsiz(ek)[0][0], 0, 300]]);
-    assert.deepEqual(SATIRSIZF.secici, []);
+    // 2.5.8 (A24): önceden [] — satırı olmayan kalem bağ hedefi değildi; kalemi artık seçildiği işlemde yazılır (test/devir-netlesmis-belge-258).
+    assert.deepEqual(SATIRSIZF.secici, [30000]);
     assert.equal(sonuc["devredilmemiş"][SUBAT].SATIRSIZF.acikFaturalar.length, 1);
   });
 });
 
 describe("2.5.5 para-1 — geçmişin dosyası", () => {
   const P1 = { P01: { adim: P01 } };
-  it("(P26) 'Yalnız Bakiye' devrinde geçmiş yazılmaz", async () => {
-    const r = await kos({ devirli: true, hucreler: P1, option: "sadece-bakiye", raporlu: false, sonra: async ({ dosya }) => sorgu(dosya, "SELECT COUNT(*) AS n FROM devir_history")[0].n });
-    assert.equal(r.ek, 0);
-    assert.deepEqual([r[OCAK].P01.bakiye, r[SUBAT].P01.bakiye], [60_000, 60_000]);
+  // 2.5.8 ET-07 (S-258-13 = A): önceden "Yalnız Bakiye devrinde geçmiş yazılmaz" denetleniyordu; taksit kartının kapanışı o seçenekte yanlış görünüyordu.
+  it("(P26) Sadece Bakiyeyi Aktar: geçmiş yazılır; taksit kartı ve Gecikmiş öbür seçenekle ve devredilmemiş ikizle aynı", async () => {
+    const alacakYaz = (gun, tutar) => elle(gun, (p, o) => p.kayit(o.C, "credit", tutar, g(gun)));
+    // Taksite sayılan çek (Karttan, Çek / Senet).
+    const cekTaksite = (gun, no, tutar, vade) => elle(gun, async (p, o) => {
+      const { items } = await p.ok("kart", p.api.get(p.w(`plans/${o.k[0]}`)));
+      o.c = [(await p.ok("çek", p.api.post(p.w("cheques"), { direction: "in", instrument: "cheque", accountId: o.C, planId: o.k[0], itemId: items[no - 1].id, amount: String(tutar), issueDate: g(gun), dueDate: g(vade), serialNo: "1", bank: "Ziraat" }))).id];
+    });
+    const KART = kart("02.11", 3, 200, "01.12");
+    // beklenen: 20.02'de [bakiye, kartın Kalan'ı, Tahsil Edilen, taksitlerin kalanı]
+    const hucreler = {
+      CEK: { adim: [KART, cekTaksite("05.11", 1, 200, "08.01"), karsiliksiz("10.01", 0)], beklenen: [600, 600, 0, "200,200,200"] },
+      ALACAK: { adim: [KART, alacakYaz("20.11", 200)], beklenen: [400, 400, 0, "0,200,200"] },
+      ALIS: { adim: [KART, alis("20.11", 200)], beklenen: [400, 400, 0, "0,200,200"] },
+      IKINCI: { adim: [KART, taksite("05.12", 0, 2, 200), tahsilat("12.01", 100)], beklenen: [300, 300, 300, "100,0,200"] },
+      BAGSIZ: { adim: [KART, tahsilat("05.12", 300), tahsilat("12.01", 100)], beklenen: [200, 200, 400, "0,0,200"] },
+    };
+    const sonra = async ({ p, O, dosya }) => ({
+      gecmis: sorgu(dosya, "SELECT COUNT(*) AS n FROM devir_history")[0].n,
+      kart: Object.fromEntries(await Promise.all(Object.entries(O).map(async ([no, o]) => [no, (await p.ok("kart", p.api.get(p.w(`plans/${o.k[0]}`)))).totals]))),
+    });
+    const dosyalar = {};
+    for (const [ad, secim] of Object.entries({ ikiz: { devirli: false }, "Borç ve Alacakları Aktar": { devirli: true }, "Sadece Bakiyeyi Aktar": { devirli: true, option: "sadece-bakiye" } })) dosyalar[ad] = await kos({ hucreler, sonra, ...secim });
+    for (const [ad, r] of Object.entries(dosyalar)) {
+      assert.equal(r.ek.gecmis, ad === "ikiz" ? 0 : 5, `${ad}: geçmiş satırı`);
+      for (const [no, h] of Object.entries(hucreler)) {
+        const okunan = r[SUBAT][no];
+        const { remaining, paid } = r.ek.kart[no];
+        assert.deepEqual([okunan.bakiye / 100, remaining, paid, ozet({ gecikmis: 0, kartlar: okunan.kartlar }).slice(4)], h.beklenen, `${ad} ${no}`);
+        for (const gun of [OCAK, SUBAT]) assert.deepEqual([r[gun][no].gecikmis, r[gun][no]["alacak-yaslandirma"]], [dosyalar.ikiz[gun][no].gecikmis, dosyalar.ikiz[gun][no]["alacak-yaslandirma"]], `${ad} ${no} ${gun}: Gecikmiş ve Alacak Yaşlandırma = ikiz`);
+      }
+    }
   });
   it("(P29) Devri Yenile iki kez: sayılar aynı, cari başına TEK satır, satır yeni çalışmanın", async () => {
     const satirlar = dosya => sorgu(dosya, "SELECT account_id AS id, year, run_id AS run FROM devir_history ORDER BY account_id");
@@ -267,6 +296,8 @@ const ESKI_DOSYA = {
   P49: { adim: P49_ADIM, beklenen: [150, 150] },
 };
 const iadeKaydi = (dosya, cari) => Object.values(JSON.parse(sorgu(dosya, "SELECT payment_json AS j FROM invoices WHERE account_id = ? AND kind = 'sale_return'", cari)[0].j).heldCutItems)[0].map(row => row.take);
+// Taksit Kartları'nda tahsilat dışında kapananların sütunu o sürümde yoktu (S-258-14 = A): satır onlarsız karşılaştırılır, sütunlu satırın toplamı ayrıca denetlenir.
+const kapanissizGorunum = g => ({ ...g, "taksit-kartlari": g["taksit-kartlari"].map(kapanissiz) });
 const P49B = { P49b: { adim: [...P49_ADIM, faturaya("12.01", 0, 300)], beklenen: [150, 150] } };
 describe(`2.5.5 para-1 — ${ESKI} ile devredilmiş dosya`, { skip: tagsAvailable([ESKI]) ? false : `${ESKI} etiketi yok` }, () => {
   const kokler = [];
@@ -323,7 +354,7 @@ describe(`2.5.5 para-1 — ${ESKI} ile devredilmiş dosya`, { skip: tagsAvailabl
     }
     return sonuc;
   }
-  it("(P27, P28) listeler o sürümdekiyle aynı, yalnız P48 ve P49 düzelir; 120, 128 ve Mutabakat aynı, uyarı yok; Devri Yenile'den sonra hepsi ikizi gibi", { timeout: 600_000 }, async () => {
+  it("(P27, P28) listeler o sürümdekiyle aynı, yalnız P48, P49 ve P16'nın kart sınırı düzelir; 120, 128 ve Mutabakat aynı, uyarı yok; Devri Yenile'den sonra hepsi ikizi gibi", { timeout: 600_000 }, async () => {
     const r = await eskiDosya(ESKI_DOSYA, { sonra: async ({ side, company, oku, O }) => {
       const once = iadeKaydi(liveOf(side, company), O.P16.C);
       const son = await bitir(side.api, await yenileBaslat(side.api, company));
@@ -334,8 +365,15 @@ describe(`2.5.5 para-1 — ${ESKI} ile devredilmiş dosya`, { skip: tagsAvailabl
     const gecikmis = (kaynak, no) => kaynak.gorunum[no].gecikmis / 100;
     assert.deepEqual([gecikmis(r.once, "P48"), gecikmis(r.once, "P49"), ozet(r.once.gorunum.P01)], [50, 0, "0 · 0,300,300"], "ön koşul: eski sürümde yanlış");
     for (const no of Object.keys(ESKI_DOSYA)) {
+      const once = structuredClone(kapanissizGorunum(r.once.gorunum[no]));
+      if (no === "P16") {
+        // 2.5.8 ET-06 (S-258-13 = A): Ocak'ta alınan 300'lük iade, Ocak kilitlenince de kartın tahsilat sınırından düşer; eski sürüm unutuyordu (100 borçlu müşteriden 400 alınırdı).
+        assert.deepEqual(once.kartlar.map(kart => kart.kendi), [[10000, 30000]], "ön koşul: eski sürümde sınır 400");
+        once.kartlar[0].kendi = [0, 10000];
+      }
       if (["P48", "P49"].includes(no)) assert.equal(gecikmis(r.simdi, no), 150, `${no} düzelir`);
-      else assert.deepEqual(r.simdi.gorunum[no], r.once.gorunum[no], `${no}: ${ESKI}'teki gibi`);
+      else assert.deepEqual(kapanissizGorunum(r.simdi.gorunum[no]), once, `${no}: ${ESKI}'teki gibi`);
+      for (const row of r.simdi.gorunum[no]["taksit-kartlari"]) assert.equal(...kartSatiriTutar(row), `${no}: Toplam = Ödenen + kapanışlar + Kalan`);
       assert.equal(r.simdi.gorunum[no].bakiye, r.once.gorunum[no].bakiye, `${no}: bakiye`);
     }
     assert.deepEqual([r.simdi.hesap, r.simdi.fark, r.simdi.kirmizi], [r.once.hesap, [], []], "120, 128; Kural Değişikliği Farkı ve kırmızı yok");

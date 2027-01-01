@@ -73,7 +73,8 @@ const HUCRELER = {
   C4: { ad: "tek fatura, bağsız para yok: 03.01'de tamamı şüpheli, 04.01'de X'e 300", adimlar: [X, supheli(900, "2027-01-03"), tahsilat(300, "2027-01-04", "X")], beklenen: { fatura: { X: 600 }, bakiye: 600, supheli: 600 } },
   C5: { ad: "03.01'de 400'ü şüpheli (tam X), 04.01'de X'e 300", adimlar: [...taban, supheli(400, "2027-01-03"), tahsilat(300, "2027-01-04", "X")], beklenen: { fatura: { X: 100, Y: 600 }, bakiye: 700, supheli: 100 } },
   C6: { ad: "03.01'de 400'ü şüpheli, 04.01'de X'e 500: 400'ü 128'den, 100'ü 120'den; bağ kalemde durur", adimlar: [...taban, supheli(400, "2027-01-03"), tahsilat(500, "2027-01-04", "X")], beklenen: { fatura: { Y: 500 }, bakiye: 500, supheli: 0 } },
-  C7: { ad: "aynı gün önce X'e 100, sonra 900 şüpheli: günün başında şüpheliye alınır, tahsilat 128'den düşer", adimlar: [...taban, tahsilat(100, "2027-01-03", "X"), supheli(900, "2027-01-03")], beklenen: { fatura: { X: 300, Y: 600 }, bakiye: 900, supheli: 800 } },
+  // 2.5.8 (S-258-59 = A; önceden 800): ödeme şüpheliden ÖNCE yazıldı, düşmez.
+  C7: { ad: "aynı gün önce X'e 100, sonra 900 şüpheli: tahsilat 128'den düşmez", adimlar: [...taban, tahsilat(100, "2027-01-03", "X"), supheli(900, "2027-01-03")], beklenen: { fatura: { X: 300, Y: 600 }, bakiye: 900, supheli: 900 } },
   C8: { ad: "03.01'de tamamı şüpheli; 04.01'de X'e 200 iade ve 300 tahsilat", adimlar: [...taban, supheli(1000, "2027-01-03"), iade("X", 200, "2027-01-04"), tahsilat(300, "2027-01-04", "X")], beklenen: { fatura: { Y: 500 }, bakiye: 500, supheli: 500 } },
   C9: { ad: "03.01'de tamamı şüpheli; 04.01'de X'e bağlı 500'lük havale", adimlar: [...taban, supheli(1000, "2027-01-03"), havale(500, "2027-01-04", "X")], beklenen: { fatura: { Y: 500 }, bakiye: 500, supheli: 500 } },
   // D) Şüpheli kayıt ve bağlı tahsilat devirden sonra.
