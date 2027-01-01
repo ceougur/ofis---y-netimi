@@ -804,7 +804,7 @@ const ekran = p =>
         if (stil.display === "contents" || stil.display === "inline") continue;
         if (stil.textOverflow === "ellipsis" || stil.webkitLineClamp !== "none") kisalan = true;
         const kutu = kap.getBoundingClientRect();
-        if (kutu.width < 3 || kutu.height < 3 || stil.clipPath === "inset(50%)" || node.matches(".hof-pulse-time") && stil.color === "rgba(0, 0, 0, 0)") break; // yalnız ekran okuyucu için; dar ekranda "canlı" yazısı yerine nokta
+        if (kutu.width < 3 || kutu.height < 3 || stil.clipPath === "inset(50%)") break; // yalnız ekran okuyucu için
         const gizler = eksen => ["hidden", "clip"].includes(stil[eksen]);
         const yanda = gizler("overflowX") && (yazi.right > kutu.right + 1.5 || yazi.left < kutu.left - 1.5);
         const dikeyde = gizler("overflowY") && (yazi.bottom > kutu.bottom + 3 || yazi.top < kutu.top - 3);

@@ -759,7 +759,7 @@
       const pos = method === "card" && !corporate;
       return {
         amount: amountText(item.amount), method, lineKey: /^[A-Za-z0-9_-]{1,40}$/.test(String(item.lineKey || "")) ? item.lineKey : `i${index}`, bankAccountId: pos ? "" : item.bankAccountId || "", bound: issued && !pos && item.bankAccountId ? method : "", legacy, legacyMethod: legacy ? method : "",
-        ...(pos ? { posId: item.posId || item.bankAccountId || "", recordedPosId: issued ? item.posId || item.bankAccountId || "" : "", posInstallments: String(item.posInstallments || item.installments || 1), authCode: item.authCode || "", cardLast4: item.cardLast4 || "", posRefundOf: item.posSourceless ? SOURCELESS : item.posRefundOf || "" } : {}),
+        ...(pos ? { posId: item.posId || item.bankAccountId || "", recordedPosId: issued ? item.posId || item.bankAccountId || "" : "", posInstallments: String(item.posInstallments || item.installments || 1), recordedPosInstallments: issued ? String(item.posInstallments || item.installments || 1) : "", authCode: item.authCode || "", cardLast4: item.cardLast4 || "", posRefundOf: item.posSourceless ? SOURCELESS : item.posRefundOf || "" } : {}),
       };
     }),
     // recorded: kaydedilmiş evrakın kendi hesabı — pasife alınmışsa ya da hiç yazılmamışsa Düzenle onu değiştirmez (chequeBankCell; sunucu evrakı kimliğiyle tanır).
@@ -2589,7 +2589,11 @@
         syncNoneNote(target);
       }
       // 2.2.0 (İz 3.2): POS değişince yalnız POS hücresi çizilir (taksit seçenekleri POS'un oranları); taksit değişince önizleme.
-      if (item && target.dataset.pay === "cash" && target.dataset.f === "posId") redrawPosCells({ only: Number(target.dataset.i) });
+      if (item && target.dataset.pay === "cash" && target.dataset.f === "posId") {
+        // Kaydın POS'una dönülünce kaydın taksiti geri gelir (2.5.8 T1-27).
+        if (item.recordedPosInstallments && item.posId === item.recordedPosId) item.posInstallments = item.recordedPosInstallments;
+        redrawPosCells({ only: Number(target.dataset.i) });
+      }
       else if (item && target.dataset.pay === "cash" && posRow(item) && ["posInstallments", "amount"].includes(target.dataset.f)) syncPosCell(Number(target.dataset.i));
       if (target.dataset.pay === "cash") syncInvoiceBalances();
       return refreshRest();
@@ -2890,7 +2894,9 @@
       const dirty = usedLines(form).length && !form.id;
       if (dirty && !(await HOF.confirm({ title: "Form Kapatılsın mı?", message: "Girdiğiniz bilgiler kaydedilmedi. Taslak olarak saklamak için Taslak Olarak Kaydet'i kullanın.", confirmLabel: "Kaydetmeden Kapat", danger: true }))) return;
       view.form = null;
-      return form.id ? loadDoc(form.id) : showList();
+      // Düzenle'den vazgeçen, açtığı belgenin kartına döner (taslaktaki gibi; 2.5.8 T2-62).
+      const cardId = form.id || form.modifyId;
+      return cardId ? loadDoc(cardId) : showList();
     }
     if (act === "save-draft") return submitForm("draft");
     if (act === "issue") return submitForm("issue");
@@ -2928,7 +2934,9 @@
   // Formun düğmeleri (2.4.2, kullanıcı denemesi 17.10.2026): belge türü hesaplamadan sonra belli olur; kâğıt belgede "Kaydet ve Gönder" görünmez
   // (form açılırken tür bilinmiyordu, düğmeler hesaplamadan sonra yenilenmiyordu → kâğıt fatura "entegratöre gönderilir" diye kaydediliyordu).
   const formActions = form => (form.drawnSendable = sendable(form), form.drawnDraft = draftUploadFor(form), `<button type="button" class="hof-button hof-button-ghost" data-act="cancel-form">Vazgeç</button>${form.modifyId ? '<button type="button" class="hof-button" data-act="issue" title="Eski stok, cari, Kasa, taksit ve çek/senet kayıtları geri alınır, yenileri yazılır; numara değişmez">Değişiklikleri Kaydet</button>' : `<button type="button" class="hof-button hof-button-ghost" data-act="save-draft">Taslak Olarak Kaydet</button>${sendable(form) ? `<button type="button" class="hof-button hof-button-ghost" data-act="issue-later" title="Stok, cari, Kasa, taksit ve çek/senet şimdi işlenir; belge Gönderilecekler'de bekler">Kaydet, Sonra Gönder</button><button type="button" class="hof-button" data-act="issue-now">${draftUploadFor(form) ? "Kaydet ve Taslak Yükle" : "Kaydet ve Gönder"}</button>` : `<button type="button" class="hof-button" data-act="issue">${esc(ISSUE_LABELS[form.kind] || "Kaydet")}</button>`}`}`);
-  const sendable = form => edoc() && Boolean(meta.kinds[form.kind]?.send) && (form.calc?.profile || form.profile || "") !== "KAGIT";
+  const sendable = form => edoc() && Boolean(meta.kinds[form.kind]?.send) && (form.calc?.profile || form.profile || profileBeforeCalc(form)) !== "KAGIT";
+  // 2.5.8 (T1-36): firma e-Belge kullanıcısı olarak işaretli değilse tür her caride kâğıttır (sunucunun allowedProfiles kuralı); "Kaydet ve Gönder" hesap beklenirken de görünmez.
+  const profileBeforeCalc = form => ((form.kind === "smm" ? meta.settings?.esmm : meta.settings?.efatura) ? "" : "KAGIT");
   // 2.4.4 madde 22: e-SMM portala taslak olarak yüklenmez (sunucu da doğrudan gönderir) — düğme "Kaydet ve Gönder" kalır.
   const draftUploadFor = form => Boolean(meta?.settings?.draftUpload) && (form.calc?.profile || form.profile || "") !== "ESMM";
   async function submitForm(mode, eSend = "") {
@@ -3366,7 +3374,7 @@
     const hint = doc.payHint;
     if (!hint) return "";
     const debt = hint.balance > 0.004 ? `Müşterinin borcu ${money(hint.balance)}` : "Müşterinin borcu yok";
-    return hint.offset > 0.004 ? ` ${debt}, ${money(hint.offset)}'yi Mahsup Et ile bu faturadan düşebilirsiniz.` : ` ${debt}.`;
+    return hint.offset > 0.004 ? `${debt}, ${money(hint.offset)}'yi Mahsup Et ile bu faturadan düşebilirsiniz.` : `${debt}.`;
   };
   // Faturaya tahsilat / ödeme: taksitli faturada taksit kartından (taksitten düşer), değilse cariye Kasa hareketi. Cari
   // ödemeleri faturalara en eski açık faturadan başlayarak sayılır (bu faturadan önce açık fatura varsa önce o kapanır).
@@ -3385,9 +3393,9 @@
     HOF.formModal({
       title: sale ? "Tahsilat Ekle" : "Ödeme Yap",
       eyebrow: docTitle(doc),
-      intro: `Açık tutar ${money(doc.open)}.${planNote(doc)} Kayıt cariye ve Kasa'ya yazılır; bu faturaya bağlı kapatılır (fazlası carinin vadesi en önce gelen açık borcuna gider).${payHintNote(doc)}`,
+      intro: `Açık tutar ${money(doc.open)}.${planNote(doc)} Kayıt cariye ve Kasa'ya yazılır; bu faturaya bağlı kapatılır (fazlası carinin vadesi en önce gelen açık borcuna gider).`,
       fields: [
-        { name: "amount", label: "Tutar (₺)", required: true, inputmode: "decimal", value: amountText(doc.open), autofocus: true },
+        { name: "amount", label: "Tutar (₺)", required: true, inputmode: "decimal", value: amountText(doc.open), autofocus: true, help: payHintNote(doc) },
         { name: "date", label: "Tarih", type: "date", required: true, value: todayIso(), max: "today" },
         method,
         { name: "note", label: "Açıklama", maxlength: 300, value: `${doc.displayNo} ${sale ? "tahsilatı" : "ödemesi"}` },
@@ -3399,7 +3407,7 @@
         // 2.7: seçicide bakiye (tahsilat hesaba girer; ödeme hesaptan / kredi kartından çıkar).
         const picker = HOF.bank?.attachPicker ? HOF.bank.attachPicker(dialog.querySelector("form"), { methodName: "method", card: sale ? null : {}, pos: sale ? {} : null, direction: sale ? "in" : "out" }) : null;
         // m4 (10.10.2026): açıklama seçilen YOLA göre (cari formundaki metin; önceden yol ne olursa olsun "Kasa'ya yazılır").
-        const help = () => HOF.accounts?.syncEntryHelp?.(dialog, sale ? "in" : "out", text => `Açık tutar ${money(doc.open)}.${planNote(doc)} ${text} Bu faturaya bağlı kapatılır (fazlası carinin vadesi en önce gelen açık borcuna gider).${payHintNote(doc)}`);
+        const help = () => HOF.accounts?.syncEntryHelp?.(dialog, sale ? "in" : "out", text => `Açık tutar ${money(doc.open)}.${planNote(doc)} ${text} Bu faturaya bağlı kapatılır (fazlası carinin vadesi en önce gelen açık borcuna gider).`);
         dialog.querySelector("form")?.addEventListener("change", help);
         help();
         Promise.resolve(picker).then(help).catch(() => null);

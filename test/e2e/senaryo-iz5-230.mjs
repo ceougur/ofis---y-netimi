@@ -167,8 +167,8 @@ try {
   list = await typeQuery(admin, "mehmet");
   ok(list.length === 1 && list[0].group === "Kişi" && /Mehmet Türkoğlu/.test(list[0].label), `tablodaki kişi adı Kişi grubunda (${JSON.stringify(list)})`);
   await admin.keyboard.press("Enter");
-  await admin.waitForFunction(() => /Türkoğlu/.test(document.querySelector(".detail-panel .detail-title")?.textContent || ""), null, { timeout: 8000 });
-  ok(true, "Enter → kaydın kartı açıldı");
+  await admin.waitForFunction(() => /22821911000/.test(document.querySelector(".detail-panel .detail-header")?.textContent || "") && /Türkoğlu/.test(document.querySelector(".dynamic-table tr.selected")?.textContent || ""), null, { timeout: 8000 });
+  ok(true, "Enter → kaydın kartı açıldı, satırı seçili");
   await escClose(admin);
 
   console.log("\n■ 5.5 Personel: rapor yetkisi yok → Rapor grubu gelmez; fatura yetkisi yok → Yeni Alış Faturası gelmez");

@@ -149,7 +149,9 @@ try {
     await page.waitForTimeout(3000);
     const nums = [w2, w1, w0].map(doc => row(doc.id).number);
     const seqs = nums.map(number => Number(String(number).slice(7)));
-    ok(nums.every(number => /^TEA/.test(number)) && seqs[1] === seqs[0] + 1 && seqs[2] === seqs[1] + 1, `eski önce numaralandı, üçü de gönderildi: ${nums.join(", ")}`);
+    // Numara her yıl kendi sırasından verilir (ders 13: yılbaşında belgelerin günü iki yıla düşer).
+    const years = nums.map(number => String(number).slice(3, 7));
+    ok(nums.every(number => /^TEA/.test(number)) && [1, 2].every(i => (years[i] === years[i - 1] ? seqs[i] === seqs[i - 1] + 1 : years[i] > years[i - 1])), `eski önce numaralandı, üçü de gönderildi: ${nums.join(", ")}`);
   });
 
   await step("\n■ 1 H8 Stok kartında KDV Oranı → faturada kalemin KDV'si", async () => {

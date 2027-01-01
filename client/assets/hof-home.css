@@ -1843,12 +1843,12 @@ html.hof-home .hof-pulse-report:focus-visible {
   outline-offset: 2px;
   box-shadow: none;
 }
-/* Sayıların saati (sunucunun hesapladığı an); dar yerde yalnız nokta kalır, bağlantı kopunca yazı her boyda görünür. */
+/* "bağlantı bekleniyor": yalnız bağlantı kopukken çizilir, her boyda görünür. */
 html.hof-home .hof-pulse-time {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: var(--home-koyu-soluk);
+  color: var(--home-bugun);
   font: 500 12.5px/1 var(--do-font);
 }
 html.hof-home .hof-pulse-time::before {
@@ -1857,21 +1857,7 @@ html.hof-home .hof-pulse-time::before {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #5fcf95;
-}
-html.hof-home .hof-pulse-time.is-offline {
-  color: var(--home-bugun);
-}
-html.hof-home .hof-pulse-time.is-offline::before {
   background: var(--home-bugun);
-}
-@media (max-width: 1279px) {
-  html.hof-home .hof-pulse-time:not(.is-offline) {
-    width: 8px;
-    gap: 0;
-    overflow: hidden;
-    color: transparent;
-  }
 }
 @media (max-width: 1099px) {
   html.hof-home .hof-home-top-collapse > .hof-pulse-toggle {
@@ -2047,7 +2033,7 @@ html.hof-home .hof-pulse-title {
   letter-spacing: 0.06em;
 }
 html.hof-home .hof-pulse-dot {
-  display: none; /* canlılık noktası üst satırda */
+  display: none;
 }
 html.hof-home .hof-pulse.is-collapsed .hof-pulse-mini {
   display: flex;
@@ -3164,6 +3150,30 @@ html.hof-home .hof-home-foot .hof-summary-help {
 }
 html.hof-home .hof-home-foot [data-kpi="money"] > .hof-summary-help {
   flex-shrink: 100000000; /* tarih özetinden önce "44 kayıtta tutar" kısalır */
+}
+/* 2.5.8 T3-51 / T4-31: çok sayfalı tabloda yer daralınca toplamın rakamı kesiliyordu. Tutar hiç kesilmez; sıra: "kayıtta tutar", tarih özetinin sonu, en son adlar (tamamı ipucunda). */
+html.hof-home .hof-home-foot > #hof-summary {
+  container-type: inline-size;
+}
+html.hof-home .hof-home-foot .hof-summary-value {
+  max-width: none;
+}
+html.hof-home .hof-home-foot > #hof-summary .hof-summary-card[data-kpi="money"] {
+  flex-shrink: 0.1;
+}
+@media (max-width: 1279px) {
+  /* Sayfa düğmelerinin yanında tutara yer kalmıyorsa düğmeler alt satıra iner. */
+  html.hof-home .hof-home-foot {
+    flex-wrap: wrap;
+  }
+  html.hof-home .hof-home-foot > #hof-summary {
+    flex-basis: 320px;
+  }
+}
+@container (max-width: 740px) {
+  html.hof-home .hof-home-foot [data-kpi="money"] > .hof-summary-help {
+    display: none;
+  }
 }
 html.hof-home .hof-foot-count {
   flex: none;

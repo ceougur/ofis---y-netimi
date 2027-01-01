@@ -107,7 +107,7 @@ export function sayfaKitapligi() {
     for (const n of hepsi("[data-pulse-go]")) koy("kutu", parca(n, ".hof-pulse-label") || n.dataset.pulseGo, [parca(n, ".hof-pulse-value"), parca(n, ".hof-pulse-sub")].filter(Boolean).join(" | ") || metin(n));
     for (const n of hepsi("[data-badge]")) koy("rozet", n.dataset.badge, metin(n));
     for (const n of hepsi(".hof-bell-badge")) koy("rozet", "bildirim", metin(n));
-    for (const n of hepsi(".hof-pulse-time")) koy("üst", "canlı", metin(n));
+    for (const n of hepsi(".hof-pulse-time")) koy("üst", "bağlantı", metin(n));
     for (const n of hepsi("[data-kpi]")) koy("özet", parca(n, ".hof-summary-label") || n.dataset.kpi, [parca(n, ".hof-summary-value"), parca(n, ".hof-summary-help")].join(" | "));
     for (const n of hepsi(".hof-payment-promises-heading small")) koy("takvim", "başlık", metin(n));
     for (const n of document.querySelectorAll(".hof-payment-pill")) if (gorunur(n)) koy("takvim", parca(n, "b"), `${parca(n, ".hof-payment-pill-text span")} | ${parca(n, ".hof-payment-pill-state")}`);

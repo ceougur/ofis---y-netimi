@@ -607,7 +607,13 @@
     if (change?.kind === "source" || change?.kind === "records") countsSoon();
   });
   HOF.on("live:resync", () => load().catch(() => {}));
-  HOF.on("data", () => render());
+  // Canlı olay işlemi yapana gelmez: bu pencerede eklenen / silinen kayıt, tablo yenilenince sayıya yansır (2.5.8 T1-66).
+  let tableRows = -1;
+  HOF.on("rows", data => {
+    const rows = data?.rows?.length || 0;
+    if (tableRows >= 0 && rows !== tableRows) countsSoon();
+    tableRows = rows;
+  });
 
   // Yeniden yüklemeden sonra: bekleyen kayıt bu sayfanın tablosu gelince seçilir, görünür yere kaydırılır, detay kartı açılır.
   function revealPending() {

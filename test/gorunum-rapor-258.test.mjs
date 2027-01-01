@@ -314,16 +314,17 @@ describe("T2-45, T2-61, T2-77 — ekranın kendi kodu", () => {
     assert.doesNotMatch(await ciz([odeme, { ...odeme, entryId: "f", code: "customer", reason: "Müşteri carisi" }]), /data-expense-none/);
   });
 
-  it("T2-38: alçak pencerede mali tablonun alt satırları sabitlenmez; yer varken sabit kalır", () => {
+  it("T2-38: telefonda mali tablonun alt satırları sabitlenmez; yer varken ve geniş ekranda sabit kalır", () => {
     const parca = kes(kaynak("hof-report-center.js"), "  function fitTable() {", "  let fitQueued = false;");
-    const serbest = (sinif, boy) => {
+    const serbest = (sinif, boy, en = 390) => {
       let son = null;
-      const box = { matches: secici => secici.split(", ").includes(sinif), closest: () => cerceve, nextElementSibling: null, getBoundingClientRect: () => ({ top: 0 }), style: {}, clientHeight: boy, querySelector: () => ({ offsetHeight: 120 }), classList: { toggle: (ad, acik) => { son = [ad, acik]; } } };
+      const box = { matches: secici => secici.split(", ").includes(sinif), closest: () => cerceve, nextElementSibling: null, getBoundingClientRect: () => ({ top: 0 }), style: {}, clientHeight: boy, querySelector: () => ({ offsetHeight: 120 }), classList: { toggle: (ad, acik) => { son = [ad, acik]; }, remove: ad => { son = [ad, false]; } } };
       const cerceve = { getClientRects: () => [1], getBoundingClientRect: () => ({ bottom: boy }), scrollTop: 0 };
-      vm.runInNewContext(`${parca}\nfitTable();`, { root: () => ({ querySelector: () => box }), window: { innerHeight: boy }, getComputedStyle: () => ({ paddingBottom: "0" }) });
+      vm.runInNewContext(`${parca}\nfitTable();`, { root: () => ({ querySelector: () => box }), window: { innerHeight: boy, innerWidth: en }, getComputedStyle: () => ({ paddingBottom: "0" }) });
       return son;
     };
     assert.deepEqual([serbest(".is-mali", 200), serbest(".is-mali", 600), serbest(".is-baska", 200)], [["is-foot-free", true], ["is-foot-free", false], null]);
+    assert.deepEqual(serbest(".is-mali", 200, 1366), ["is-foot-free", false], "1366 genişlikte toplam hep görünür");
   });
 
   /** Raporlar penceresinin gerçek kodu; istekler elle bitirilir. */

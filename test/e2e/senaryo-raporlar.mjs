@@ -305,13 +305,14 @@ try {
     const sumOf = (data, label) => data.summary.find(([name]) => name === label)?.[1];
     // Aylık kasa: bu yılın hareketleri (tohumdaki tarihlerle hesaplanır; yıl sonuna yakın koşulsa da doğru kalır).
     const year = TODAY.slice(0, 4);
-    const seeds = [[TODAY, 1500], [local(-5), -500], [TODAY, 250], [local(15), -4000]].filter(([date]) => date.startsWith(year));
+    const allSeeds = [[TODAY, 1500], [local(-5), -500], [TODAY, 250], [local(15), -4000]];
+    const seeds = allSeeds.filter(([date]) => date.startsWith(year));
     const kasa = await run("kasa-aylik", `from=${year}-01-01&to=${year}-12-31`);
     const seedIn = seeds.filter(([, value]) => value > 0).reduce((total, [, value]) => total + value, 0);
     const seedOut = -seeds.filter(([, value]) => value < 0).reduce((total, [, value]) => total + value, 0);
     ok(String(sumOf(kasa, "Toplam Giriş")).includes(money(seedIn)) && String(sumOf(kasa, "Toplam Çıkış")).includes(money(seedOut)), `aylık kasa: giriş ${sumOf(kasa, "Toplam Giriş")}, çıkış ${sumOf(kasa, "Toplam Çıkış")}`);
     const monthRow = kasa.rows.findIndex(row => row[0].endsWith(year) && row[0].startsWith(["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"][Number(TODAY.slice(5, 7)) - 1]));
-    const monthEnd = round(seeds.filter(([date]) => date.slice(0, 7) <= TODAY.slice(0, 7)).reduce((a, [, v]) => a + v, 0));
+    const monthEnd = round(allSeeds.filter(([date]) => date.slice(0, 7) <= TODAY.slice(0, 7)).reduce((a, [, v]) => a + v, 0)); // ay sonu kasası geçen yıldan kalanı da taşır
     ok(monthRow >= 0 && String(cell(kasa, monthRow, "Ay Sonu Kasa")).includes(money(Math.abs(monthEnd))), `bu ayın ay sonu kasası ${money(monthEnd)} (Kasa hareketlerinden)`);
     // Cari bazında tahsilat: Ahmet (1) nakit 1.500 + alınan çek 1.000 = 2.500; Ahmet (2) alınan senet 700 (aynı adlı iki
     // cari ayrı satır, cari numarasıyla); tedarikçi tahsilatsız.
