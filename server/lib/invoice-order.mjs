@@ -66,7 +66,7 @@ export function createInvoiceOrder({ store, offers = () => null, renewing = () =
     return sums;
   };
   const savedSums = invoiceId => sumsOf(store.all("SELECT order_line_id AS orderLineId, qty FROM invoice_lines WHERE invoice_id = ? AND order_line_id <> ''", invoiceId));
-  const RENEW_TEXT = "Devir düzeltme oturumunda siparişten fatura yazılmaz: yeni yılın faturaları bu dosyada görünmediği için siparişin kalanı yanlış çıkardı. Oturumu bitirip faturayı çalışma yılında yazın.";
+  const RENEW_WHY = "yeni yılın faturaları bu dosyada görünmediği için siparişin kalanı yanlış çıkardı";
 
   /** Kalanı aşan satırlar (kural 6). sums: sipariş satırı → bu belgedeki miktar; before: kaydedilmiş faturanın önceki miktarları (yalnız ARTAN satır sorulur); drafts: öbür taslaklar da sayılır. */
   function excessOf(sums, { exceptId = "", before = null, drafts = false } = {}) {
@@ -103,7 +103,7 @@ export function createInvoiceOrder({ store, offers = () => null, renewing = () =
     const sums = sumsOf(doc.lines);
     const before = edited ? savedSums(edited) : null;
     const grows = !before || [...sums].some(([id, qty]) => qty > (before.get(id) || 0));
-    if (grows && renewing()) throw refuse(RENEW_TEXT, "order-renewing");
+    if (grows && renewing()) throw refuse(edited ? `${order.number} siparişinden yazılan faturanın miktarı devir düzeltme oturumunda artırılmaz: ${RENEW_WHY}. Miktar burada azaltılır, fatura iptal edilir; fazlası için oturumu bitirip siparişten çalışma yılında yeni fatura yazın.` : `Devir düzeltme oturumunda siparişten fatura yazılmaz: ${RENEW_WHY}. Oturumu bitirip faturayı çalışma yılında yazın.`, "order-renewing");
     if (!edited && order.status === "closed") throw closedRefusal(order);
     assertRoom(order, sums, { exceptId: selfId || edited, before, drafts: draft }, confirmed);
   }

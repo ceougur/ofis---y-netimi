@@ -126,7 +126,7 @@ describe("Devri Yenile: oturumda sipariş yazılmaz, düzeltilen Aralık faturas
             q = islemler(side.api, company, url => oturum(url, company, job));
             await yazilmaz(q, O, side.api, url => oturum(url, company, job));
             await q.ok("oturumun kilidi", side.api.put(oturum("/api/admin/period-lock", company, job), { lockedUntil: "2026-11-30", force: true }));
-            await reddi("miktar artar", artir(q, O.Y6), 409, "order-renewing", RET);
+            await reddi("miktar artar", artir(q, O.Y6), 409, "order-renewing", /^SIP2026\d{6} siparişinden yazılan faturanın miktarı devir düzeltme oturumunda artırılmaz: .* fazlası için oturumu bitirip siparişten çalışma yılında yeni fatura yazın\.$/);
           } else await p.kilit("2026-11-30");
           for (const [no, h] of Object.entries(YENILE)) await h.duzelt?.(q, O[no]);
           if (devirli) {
