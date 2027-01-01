@@ -90,6 +90,30 @@ describe("ET-30: aynı Dosya No iki sayfada", { concurrency: false }, () => {
     } finally { await kapat(); }
   });
 
+  // S-258-88 = A. Hangi yanlış kod geçerdi?: notu her zaman son sayfanın adıyla yazan kod Mehmet'in satırını doğru çıkarırdı; bu yüzden iki kişi, eski satır ve tek sayfadaki numara birlikte.
+  it("Kayıt Notları ve Görevler raporu: satır, yazıldığı sayfadaki kişinin adıyla; sayfası bilinmeyende numara ve 'belli değil'", async () => {
+    try {
+      const rapor = async id => (await must(id, api.get(`${W}/report-center/${id}?preset=all`))).rows;
+      const notlar = async () => Object.fromEntries((await rapor("notlar")).map(row => [row[2], row[1]]));
+      const gorevler = async () => Object.fromEntries((await rapor("gorevler")).map(row => [row[0], row[1]]));
+      const gorev = (page, title, caseKey = NO) => must("görev", api.post(ek(`${W}/tasks`, `hofPage=${encodeURIComponent(page)}`), { title, caseKey }));
+      await gorev(ilk, "Nil görevi");
+      await gorev(rehber, "Mehmet görevi");
+      await gorev(ilk, "Eski görev");
+      await gorev(ilk, "Lale görevi", "2026/40");
+      side.db.prepare("UPDATE tasks SET case_source = '' WHERE title IN ('Eski görev', 'Lale görevi')").run();
+      eskit(side.db, { note: (await d.yaz(ilk, "Lale", "05321112234", { no: "2026/40" })).note });
+      const BELLI_DEGIL = `${NO} · kime ait olduğu belli değil`;
+      assert.deepEqual(await notlar(), { "Eski notu": BELLI_DEGIL, "Nil notu": `${NO} · Nil Er`, "Mehmet notu": `${NO} · Mehmet Başka`, "Lale notu": "2026/40 · Lale Uz" });
+      assert.deepEqual(await gorevler(), { "Nil görevi": `${NO} · Nil Er`, "Mehmet görevi": `${NO} · Mehmet Başka`, "Eski görev": BELLI_DEGIL, "Lale görevi": "2026/40 · Lale Uz" });
+      // Mehmet'in sayfası silinince notu Nil'in adını almaz; eski not tek kişiye kalır.
+      await must("Rehber silinir", api.post(`${W}/sessions/delete`, { key: rehber, confirm: true }));
+      assert.deepEqual(await notlar(), { "Eski notu": `${NO} · Nil Er`, "Nil notu": `${NO} · Nil Er`, "Mehmet notu": BELLI_DEGIL, "Lale notu": "2026/40 · Lale Uz" });
+    } finally {
+      await kapat();
+    }
+  });
+
   it("her rol aynı ayrımı görür; kutusu boş kişi hiçbirini", async () => {
     try {
       for (const role of ["muhasebe", "avukat", "personel"]) {
