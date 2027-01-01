@@ -25,7 +25,8 @@ import { buildXlsx } from "../lib/xlsx-write.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { IMPORT_SCOPES, createImportRequests } from "../lib/import-request.mjs";
 import { recordingHidden } from "../lib/cash-opening.mjs";
-import { devirBondReason } from "../lib/devir/open-items.mjs";
+import { archiveYearsOf } from "../lib/devir/archive-invoices.mjs";
+import { archivedInvoiceOf, devirBondReason } from "../lib/devir/open-items.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const validDate = value => {
@@ -41,7 +42,7 @@ const collator = new Intl.Collator("tr", { numeric: true, sensitivity: "base" })
 // Geri çevrilebilir etkilerin yazılabileceği tablolar (effects_json'dan gelen ad SQL'e yalnız bu listeden girer).
 const EFFECT_TABLES = new Set(["account_entries", "plan_entries"]);
 
-export function registerChequeRoutes(router, { store, bank, auth, audit, events, period = null, cash = null, accounts = () => null, plans = () => null, returnRecut = () => null, bankModule = () => null, now: clock = systemClock }) {
+export function registerChequeRoutes(router, { store, bank, auth, audit, events, period = null, cash = null, accounts = () => null, plans = () => null, returnRecut = () => null, bankModule = () => null, now: clock = systemClock, companies = null, companyId = "" }) {
   // İş saati (v2.1.0): context.now (config.now).
   const now = () => clock().toISOString();
   const today = () => isoDay(clock());
@@ -1174,7 +1175,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
           kept = "";
         }
         if (!kept) {
-          dropped = { ...store.get("SELECT number, status, plan_id AS planId FROM invoices WHERE id = ?", bond), devir: devirBondReason(store, bond, "artık bu evrakla kapatılamadığı için") };
+          dropped = { ...store.get("SELECT number, status, plan_id AS planId FROM invoices WHERE id = ?", bond), devir: devirBondReason(store, bond, "artık bu evrakla kapatılamadığı için"), bond };
           store.run("UPDATE cheque_events SET invoice_id = '' WHERE id = ?", first.id);
         }
       }
@@ -1186,8 +1187,10 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
     changed(user, { chequeId: raw.id, ...touched });
     const restored = `${INSTRUMENTS[raw.instrument]}${raw.serialNo ? ` No ${raw.serialNo}` : ""} geri geldi.`;
     if (!dropped) return restored;
-    const why = dropped.devir ? dropped.devir : !dropped.status ? "silindiği için" : dropped.status === "cancelled" ? "iptal edildiği için" : dropped.status !== "issued" ? "kaydedilmiş olmadığı için" : dropped.planId ? "taksitli olduğu (kendi taksit kartıyla kapandığı) için" : "artık bu evrakla kapatılamadığı için";
-    return `${restored} Kapatacağı ${dropped.number ? `${dropped.number} faturası` : "fatura"} ${why} faturaya bağlanmadı; otomatik kapamaya girer.`;
+    const archived = !dropped.status && !dropped.devir ? archivedInvoiceOf(archiveYearsOf(companies, companyId), dropped.bond) : null;
+    const number = dropped.number || archived?.number;
+    const why = dropped.devir ? dropped.devir : archived ? `${archived.year} yılının dosyasında kaldığı için` : !dropped.status ? "silindiği için" : dropped.status === "cancelled" ? "iptal edildiği için" : dropped.status !== "issued" ? "kaydedilmiş olmadığı için" : dropped.planId ? "taksitli olduğu (kendi taksit kartıyla kapandığı) için" : "artık bu evrakla kapatılamadığı için";
+    return `${restored} Kapatacağı ${number ? `${number} faturası` : "fatura"} ${why} faturaya bağlanmadı; otomatik kapamaya girer.`;
   }
 
   // v2.0.15: faturanın çek/senetle ödenen kısmı. Fatura ile aynı işlem bloğunda (store.tx) çağrılır:

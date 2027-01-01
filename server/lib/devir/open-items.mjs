@@ -34,6 +34,14 @@ export function devirBondReason(store, id, held) {
   if (!year) return "";
   return store.get("SELECT 1 AS found FROM account_entries WHERE id = ?", id) ? held : `31.12.${year} itibarıyla artık açık olmadığı için`;
 }
+/** Kaydın bağlı olduğu fatura bu dosyada yoksa arşiv yıllarından birinde durup durmadığı (2.5.8 T1-63): { year, number } ya da null (gerçekten silinmiş). archives: archiveYearsOf. */
+export function archivedInvoiceOf(archives, id) {
+  for (const { year, file } of id ? archives : []) {
+    const row = withArchiveDb(file, db => db.get("SELECT number FROM invoices WHERE id = ?", id));
+    if (row) return { year, number: row.number || "" };
+  }
+  return null;
+}
 const DEVIR_LINE_ITEM = "devir-____-kalem-line:%";
 const RETURN_NOTE = /^Devir: (.+) (Alıştan İade|Satıştan İade) \((\d{2})\.(\d{2})\.(\d{4})\)$/;
 const KALEM_ROW = /^devir-\d{4}-kalem-(?:inv|line):/;

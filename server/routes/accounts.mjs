@@ -9,7 +9,7 @@ import { DEVIR_TARGETS, devirIletisi } from "../lib/devir/iletiler.mjs";
 import { archiveYearsOf, withArchiveDb } from "../lib/devir/archive-invoices.mjs";
 import { shareRemaining } from "../lib/devir/doubtful-piece.mjs";
 import { hasHistory, historyRows } from "../lib/devir/history.mjs";
-import { devirBondReason, openReopened, withOriginalPayables } from "../lib/devir/open-items.mjs";
+import { archivedInvoiceOf, devirBondReason, openReopened, withOriginalPayables } from "../lib/devir/open-items.mjs";
 import { createHash, randomUUID } from "node:crypto";
 import { methodInput } from "../lib/pay-method.mjs";
 import { SKIP_LATER, doubtfulKeepOf, doubtfulSkipOf } from "../lib/doubtful-gl.mjs";
@@ -3079,8 +3079,10 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       // v2.0.26 (gözden geçirme G8): hangi fatura ve neden bağlanmadığı söylenir (önceki cümle yarım kalıyordu).
       const dropped = store.get("SELECT number, status, plan_id AS planId FROM invoices WHERE id = ?", payload.invoiceId);
       const devir = devirBondReason(store, payload.invoiceId, "artık bu hareketle kapatılamadığı için");
-      const why = devir ? devir : !dropped ? "silindiği için" : dropped.status === "cancelled" ? "iptal edildiği için" : dropped.status !== "issued" ? "kaydedilmiş olmadığı için" : dropped.planId ? "taksitli olduğu (kendi taksit kartıyla kapandığı) için" : "artık bu hareketle kapatılamadığı için";
-      return `Cari hareketi geri eklendi. Bağlı olduğu ${dropped?.number ? `${dropped.number} faturası` : "fatura"} ${why} faturaya bağlanmadı; otomatik kapamaya girer.`;
+      const archived = !dropped && !devir ? archivedInvoiceOf(archiveYearsOf(companies, companyId), payload.invoiceId) : null;
+      const number = dropped?.number || archived?.number;
+      const why = devir ? devir : archived ? `${archived.year} yılının dosyasında kaldığı için` : !dropped ? "silindiği için" : dropped.status === "cancelled" ? "iptal edildiği için" : dropped.status !== "issued" ? "kaydedilmiş olmadığı için" : dropped.planId ? "taksitli olduğu (kendi taksit kartıyla kapandığı) için" : "artık bu hareketle kapatılamadığı için";
+      return `Cari hareketi geri eklendi. Bağlı olduğu ${number ? `${number} faturası` : "fatura"} ${why} faturaya bağlanmadı; otomatik kapamaya girer.`;
     }
     if (refundDropped) return `Cari hareketi geri eklendi; iade bağı kurulamadı (${refundDropped.replace(/\.$/, "")}); bağsız olarak kapamaya girer.`;
     return `Cari hareketi geri eklendi; bakiye ve Kasa yeniden hesaplandı.${kept.dropped ? ` ${bank.droppedText(kept.dropped)}` : ""}`;
