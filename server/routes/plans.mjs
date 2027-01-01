@@ -1747,7 +1747,9 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       discounts?.check("Taksit kartı düzenlenemez");
       audit(user, "plan.updated", previous.id, { previous: { name: previous.name, total: previous.total, status: previous.status, accountId: previous.accountId }, ...input, accountId, status });
       // S-258-77: Yeni Borç kartı carinin borcudur; tutarı, günü ya da carisi değişince, silinince ondan sonra yazılmış iadeler yeniden paylaştırılır (Borç Yaz gibi).
-      if (moneyChange && !previous.coversBalance) for (const id of new Set([previous.accountId, accountId].filter(Boolean))) cards.push(...(returnRecut()?.settleAfter(user, id, previous.createdAt, "Taksit kartı düzeltildi") || []));
+      // Yalnız tutarı büyüyen kartta iadelerin payı yerinde kalır (S242 = A).
+      const grewOnly = accountId === previous.accountId && input.registeredOn === previous.registeredOn && input.total > (Number(previous.total) || 0);
+      if (moneyChange && !grewOnly && !previous.coversBalance) for (const id of new Set([previous.accountId, accountId].filter(Boolean))) cards.push(...(returnRecut()?.settleAfter(user, id, previous.createdAt, "Taksit kartı düzeltildi") || []));
       return detail(previous.id, user);
     });
     if (wrote) {
@@ -1819,7 +1821,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         // 2.5.1 M2 tur 5 — ORTA-A (dar kontrol DK-M2T4; BAŞ MİMAR KARARI 28.11 08:22: "Kararın metni kart toplamını düşüren her yolu kapsıyor"): S-DKM2T3-1 = A (28.11 04:49 UTC — KULLANICI
         // KARARIYLA ÖNERİ UYGULANDI, 20:26 yetkisi; AYNEN: "taksit kartı silme de aynı sınıf — ölçülür, aynı kuralla ele alınır") — Otomatik Dağıt kartın toplamını değiştiriyorsa kart
         // düzenlemesiyle AYNI denetim: yazımdan ÖNCE kurulur, kart ve taksitler yazıldıktan SONRA denetlenir; ret işlemin içinde (store.tx) — hiçbir şey yazılmaz. Dönem kilidi önce (yukarıda).
-        resized = !plan.coversBalance;
+        resized = !plan.coversBalance && total < (Number(plan.total) || 0);
         writeOffGuard = plan.accountId ? writeOffGuardOf(plan, "plan-distribute") : null;
         discounts = discountGuard(plan.accountId, user);
         store.run(`UPDATE plans SET ${FREEZE_CLOSE}, total = ?, updated_by = ?, updated_at = ? WHERE id = ?`, total, user.id, now(), plan.id);

@@ -1523,8 +1523,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       writeOffGuard?.check();
       // Peşini artan faturada da (S-258-101): taksitlere ya da açığa kalan, indirimin altına inmez.
       if (decrease > 0.005 || splitOf(parseJson(existing.paymentJson, {})) - splitOf(payment) > 0.005) discounts?.check("Fatura düzenlenemez", { debt: doc.account.id === existing.accountId ? splitOf(payment) : undefined });
-      // S-258-77, 91: tutarı, günü, peşini ya da carisi değişen eski faturadan sonra yazılmış iadeler ve indirimler yeniden paylaştırılır (düzeltilen iadede yukarıda paylaştırıldı).
-      if (!recut && firstMove && moves() !== movesWere) for (const id of new Set([existing.accountId, doc.account.id])) for (const planId of returnRecut()?.settleAfter(user, id, firstMove.at, `Fatura düzenlendi ${existing.number}`, "", id === existing.accountId && coversPast ? shrink : null) || []) touched.plans.add(planId);
+      // S-258-77, 91: tutarı, günü, peşini ya da carisi değişen eski faturadan sonra yazılmış iadeler ve indirimler yeniden paylaştırılır (düzeltilen iadede yukarıda paylaştırıldı). Yalnız büyüyen satış
+      // kartı büyütmez (S242 = A): iadenin taksitten düştüğü pay yerinde kalır, artan kısım faturanın vadesiyle durur.
+      const grewOnly = decrease < -0.005 && ["sale", "smm"].includes(existing.kind) && doc.account.id === existing.accountId && doc.date === existing.issueDate;
+      if (!recut && !grewOnly && firstMove && moves() !== movesWere) for (const id of new Set([existing.accountId, doc.account.id])) for (const planId of returnRecut()?.settleAfter(user, id, firstMove.at, `Fatura düzenlendi ${existing.number}`, "", id === existing.accountId && coversPast ? shrink : null) || []) touched.plans.add(planId);
       return written;
     } });
     k7.prime(result);

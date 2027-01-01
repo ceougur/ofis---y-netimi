@@ -708,8 +708,9 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         const later = same || !(back(previous) || back(input)) ? null : returnRecut()?.recutLater(user, { accountId: stays ? input.accountId : previous.accountId, since: previous.createdAt, include: stays ? previous.id : "", note: "Stok iadesi düzeltildi", grown });
         plans()?.settleGrown?.(user, previous.accountId, later?.grown || grown, "Stok iadesi düzeltildi");
         for (const id of [...grown.map(plan => plan.id), ...(later?.cards || [])]) cards.add(id);
-        // S-258-77 = A: düzeltilen açık hesap satış / alıştan sonra yazılmış iadeler de taksitlere yeniden paylaştırılır.
-        const moved = ["kind", "reason", "pay", "date", "accountId"].some(key => (previous[key] || "") !== (input[key] || "")) || roundMoney(previous.amount) !== roundMoney(input.amount);
+        // S-258-77 = A: düzeltilen açık hesap satış / alıştan sonra yazılmış iadeler de taksitlere yeniden paylaştırılır; yalnız büyüyen satış kartı büyütmez (S242 = A).
+        const change = roundMoney(input.amount - previous.amount);
+        const moved = ["kind", "reason", "pay", "date", "accountId"].some(key => (previous[key] || "") !== (input[key] || "")) || (input.kind === "out" ? change < 0 : change !== 0);
         if (moved && !back(previous) && !back(input)) for (const id of new Set([previous.accountId, input.accountId].filter(Boolean))) for (const planId of returnRecut()?.settleAfter(user, id, previous.createdAt, "Stok hareketi düzeltildi") || []) cards.add(planId);
         guard?.check(onAccount(input) && input.accountId === previous.accountId ? input.amount : 0);
         writeOff?.check();

@@ -5,7 +5,7 @@
 // 250 peşin" hücresinde (artış iki kez düşer), yalnız açık farkına bakan kod "karttan önceki ödeme silinir" hücresinde, iki hesaptan birini düzelten kod "sonra 300 iade" hücresinde düşer.
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
-import { DEVIR_GUNU, MAYIS, SUBAT, elle, g, iade, kos, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
+import { DEVIR_GUNU, MAYIS, SUBAT, elle, g, iade, karttan, kos, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
 
 const GUNLER = ["2026-10-15", "2026-10-26", "2026-11-25", "2026-12-20", SUBAT];
 const TAKSITLER = [["05.11", 550], ["05.01", 550]];
@@ -33,6 +33,10 @@ const mevcutKart = (gun, toplam, taksitler) => elle(gun, async (p, o) => {
 });
 const kayit = (gun, kind, tutar, ek = {}) => elle(gun, async (p, o) => { (o.h ||= []).push((await p.kayit(o.C, kind, tutar, g(gun), ek)).entryId); });
 const bagli = (gun, sira, tutar) => elle(gun, async (p, o) => { (o.h ||= []).push((await p.kayit(o.C, "in", tutar, g(gun), { invoiceId: o.f[sira].id })).entryId); });
+const stokIade = (gun, tutar) => elle(gun, async (p, o) => {
+  p.iadeUrunu ||= (await p.ok("ürün", p.api.post(p.w("stock"), { name: "İade Ürünü", unit: "Adet", openingQty: "1000", unitPrice: "10", openingCash: false }))).id;
+  await p.ok("stoktan iade", p.api.post(p.w(`stock/${p.iadeUrunu}/moves`), { kind: "in", reason: "return", qty: String(tutar / 10), unitPrice: "10", pay: "account", accountId: o.C, date: g(gun) }));
+});
 const sil = (gun, sira) => elle(gun, (p, o) => p.ok("sil", p.api.del(p.w(`accounts/${o.C}/entries/${o.h[sira]}?cashForce=1`))));
 const mahsup = (gun, sira, hareket, tutar) => elle(gun, (p, o) => p.mahsup(o.f[sira].id, "entry", o.h[hareket], tutar, g(gun)));
 const ayri = (gun, borcGunu, tutar, vade) => elle(gun, async (p, o) => { (o.h ||= []).push((await p.kayit(o.C, "debt", tutar, g(borcGunu), { dueDate: g(vade) })).entryId); });
@@ -42,6 +46,8 @@ const KART = mevcutKart("05.09", 1100, TAKSITLER);
 const ikiBorc = B => [B.yaz("02.09", 500, "20.10"), B.yaz("04.09", 600, "15.12"), KART];
 const UCUNCU = B => [B.yaz("06.09", 400, "20.01"), mevcutKart("07.09", 400, [["25.10", 200], ["10.01", 200]])];
 const TEK = B => [B.yaz("02.09", 500, "20.10"), mevcutKart("05.09", 500, [["05.11", 250], ["05.01", 250]])];
+const GEC = B => [B.yaz("02.09", 500, "20.11"), B.yaz("04.09", 600, "15.12"), KART];
+const BOLUNMEMIS = B => [B.yaz("02.09", 500, "20.10"), mevcutKart("05.09", 500, [["05.11", 100]])];
 const buyumemis = [[0, 0, 550, 550, 1100], 1100, [1100, [550, 550]]];
 const ORTAK = B => ({
   "artış yok": { adim: ikiBorc(B), bekle: buyumemis },
@@ -64,6 +70,8 @@ const ORTAK = B => ({
   "yarısı taksitli, 500 → 750 → 500": { adim: [...ikiBorc(B).slice(0, 2), mevcutKart("05.09", 1100, [["05.11", 550]]), B.degis("20.09", 0, 750), B.degis("22.09", 0, 500)], bekle: [[0, 0, 550, 1100, 1100], 1100, [1100, [550]]] },
   // Yalnız 250'si taksitli kart: 300'ün 250'si ilk borcun bölünmemiş kısmını, 50'si taksiti kapatır; ikinci borcun artan kısmı kartın Kalan'ını (800) büyütmez.
   "çeyreği taksitli, ikinci 600 → 850, ödeme": { adim: [...ikiBorc(B).slice(0, 2), mevcutKart("05.09", 1100, [["05.11", 250]]), B.degis("20.09", 1, 850), tahsilat("24.09", 300)], ikiz: [...ikiBorc(B).slice(0, 2), mevcutKart("05.09", 1100, [["05.11", 250]]), ayri("20.09", "04.09", 250, "15.12"), tahsilat("24.09", 300)], bekle: [[0, 0, 200, 1050, 1050], 1050, [1100, [200]], 800] },
+  // 100'ü taksitli 500'lük kart; karttan alınan 250 bölünmemiş 400'ün 250'sini kapatır. Sonra büyüyen borcun 250'si o parayı almaz: kartın Kalan'ı 250.
+  "beşte biri taksitli tek borçlu kart, karttan 250, 500 → 750": { adim: [...BOLUNMEMIS(B), karttan("18.09", 0, 250), B.degis("20.09", 0, 750)], ikiz: [...BOLUNMEMIS(B), karttan("18.09", 0, 250), ayri("20.09", "02.09", 250, "20.10")], bekle: [[0, 400, 500, 500, 500], 500, [500, [100]], 250] },
   // Sonra açılmış ikinci kart üçüncü borcundur: birincinin artan kısmını o da almaz.
   "iki kart, 500 → 750": { adim: [...ikiBorc(B), ...UCUNCU(B), B.degis("20.09", 0, 750)], ikiz: [...ikiBorc(B), ...UCUNCU(B), ayri("20.09", "02.09", 250, "20.10")], bekle: [[0, 450, 1000, 1000, 1750], 1750, [1100, [550, 550]]] },
   "iki kart, 500 → 750 → 500": { adim: [...ikiBorc(B), ...UCUNCU(B), B.degis("20.09", 0, 750), B.degis("22.09", 0, 500)], ikiz: [...ikiBorc(B), ...UCUNCU(B)], bekle: [[0, 200, 750, 750, 1500], 1500, [1100, [550, 550]]] },
@@ -71,6 +79,14 @@ const ORTAK = B => ({
   "kartla aynı gün 200 alacak, 500 → 750 → 500": { adim: [...ikiBorc(B), kayit("05.09", "credit", 200), B.degis("20.09", 0, 750), B.degis("22.09", 0, 500)], ikiz: [...ikiBorc(B), kayit("05.09", "credit", 200)], bekle: [[0, 0, 550, 550, 900], 900, [1100, [550, 350]]] },
   "tek borçlu kart, aynı gün 200 alacak, 500 → 750 → 500": { adim: [...TEK(B), kayit("05.09", "credit", 200), B.degis("20.09", 0, 750), B.degis("22.09", 0, 500)], ikiz: [...TEK(B), kayit("05.09", "credit", 200)], bekle: [[0, 0, 250, 250, 300], 300, [500, [250, 50]]] },
   "tek borçlu kart, aynı gün 200 alacak, 500 → 750 → 400": { adim: [...TEK(B), kayit("05.09", "credit", 200), B.degis("20.09", 0, 750), B.degis("22.09", 0, 400)], ikiz: [...TEK(B), kayit("05.09", "credit", 200), B.degis("22.09", 0, 400)], bekle: [[0, 0, 150, 150, 200], 200, [400, [150, 50]]] },
+  // Artıştan önceki mal iadesi kartın ilk taksitinden düşmüştür: artış o payı yerinden oynatmaz, kart büyümez (S242 = A). Faturasız iade sıradaki açık borcu kapatır: o borç artan kısımsa (20.10) kartın
+  // bıraktığı 100 ikinci borcun vadesiyle durur — ayrı yazılmış borçtaki gibi.
+  "stoktan 100 iade, 500 → 750": { adim: [...ikiBorc(B), stokIade("18.09", 100), B.degis("20.09", 0, 750)], ikiz: [...ikiBorc(B), stokIade("18.09", 100), ayri("20.09", "02.09", 250, "20.10")], bekle: [[0, 150, 600, 700, 1250], 1250, [1000, [450, 550]]] },
+  "tek borçlu kart, stoktan 100 iade, 500 → 750": { adim: [...TEK(B), stokIade("18.09", 100), B.degis("20.09", 0, 750)], ikiz: [...TEK(B), stokIade("18.09", 100), ayri("20.09", "02.09", 250, "20.10")], bekle: [[0, 250, 400, 400, 650], 650, [400, [150, 250]]] },
+  // İlk borcun vadesi kartın ilk taksitinden sonraysa iade kartın bıraktığı borca gider, artan kısma değil.
+  "geç vadeli, stoktan 100 iade, 500 → 750": { adim: [...GEC(B), stokIade("18.09", 100), B.degis("20.09", 0, 750)], ikiz: [...GEC(B), stokIade("18.09", 100), ayri("20.09", "02.09", 250, "19.11")], bekle: [[0, 0, 700, 700, 1250], 1250, [1000, [450, 550]]] },
+  "stoktan 100 iade, 500 → 750 → 500": { adim: [...ikiBorc(B), stokIade("18.09", 100), B.degis("20.09", 0, 750), B.degis("22.09", 0, 500)], ikiz: [...ikiBorc(B), stokIade("18.09", 100)], bekle: [[0, 0, 450, 450, 1000], 1000, [1000, [450, 550]]] },
+  "500 → 750, stoktan 100 iade, 750 → 500": { adim: [...ikiBorc(B), B.degis("20.09", 0, 750), stokIade("21.09", 100), B.degis("22.09", 0, 500)], ikiz: [...ikiBorc(B), stokIade("21.09", 100)], bekle: [[0, 0, 450, 450, 1000], 1000, [1000, [450, 550]]] },
   // Kart artıştan SONRA açıldı: 1.350'yi bölüştürür, azalış karttan düşer (S241 = A).
   "kart artıştan sonra açılır, 750 → 500": { adim: [B.yaz("02.09", 500, "20.10"), B.yaz("03.09", 600, "15.12"), B.degis("04.09", 0, 750), mevcutKart("05.09", 1350, [["05.11", 675], ["05.01", 675]]), B.degis("20.09", 0, 500)], bekle: [[0, 0, 425, 425, 1100], 1100, [1100, [425, 675]]] },
 });

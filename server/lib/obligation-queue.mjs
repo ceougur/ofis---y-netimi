@@ -33,6 +33,15 @@ export { PAY_STATES };
 export const CLOSER_MODES = Object.freeze({ linked: "Bağlı", auto: "Otomatik (vadesi en önce gelen)", offset: "Mahsup", locked: "Bağsız (kilitli dönemde kapanmıştı)" });
 
 const cents = value => Math.round((Number(value) || 0) * 100);
+// Borcun, kart açıldıktan sonra büyümüş açık kısmı (kuruş; S-258-113 = A): kartın payı olamaz. Borcun kart açılırkenki açığı, kartın ve sonraki kartların taksitlerine aldığı payı da taşır; karttan alınan para
+// kartın payını kapatır. cards: carinin kartları (kimliği → kart).
+const grownOn = (cards, card, debt) => {
+  if (!(debt.amount > (card.base?.[debtIdOf(debt.key)]?.[0] ?? Infinity))) return 0;
+  let left = debt.left;
+  for (const other of cards.values()) if (other === card || String(other.at || "") > String(card.at || "")) for (const entry of other.consumedFrom || []) if (entry.target === debt) left += entry.take;
+  for (const closure of debt.closures) if (!closure.reverse && closure.payer?.line?.planId === card.planId) left += closure.amount;
+  return grownPart(card.base, debtIdOf(debt.key), debt.amount, left);
+};
 const RECEIVABLE = new Set(["sale", "smm"]);
 const PAYABLE = new Set(["purchase"]);
 const RETURNS = new Set(["sale_return", "purchase_return"]);
@@ -2002,9 +2011,9 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     let left = stockCutLeft.get(key) ?? cents(cut);
     const card = cards.get(planId);
     const own = [...new Set([...(card?.consumedFrom || []).map(row => row.target), ...[...(card?.measure?.set || []), ...(card?.openedOver || [])].sort(s2)])];
-    // 2.5.8: başka kartın bölünmemiş kısmının durduğu pay (wholeHeld) o kartındır; iade onu kapatmaz.
-    for (const debt of own) {
-      const take = Math.min(item.left, left, debt.left - (debt.wholeHeld || 0));
+    // 2.5.8: başka kartın bölünmemiş kısmının durduğu pay (wholeHeld) o kartındır; iade onu kapatmaz. Borcun karttan sonra büyümüş kısmını kart bırakmadı: o en son (S-258-113 = A).
+    for (const grown of card?.base ? [grownOn, () => 0] : [() => 0]) for (const debt of own) {
+      const take = Math.min(item.left, left, debt.left - (debt.wholeHeld || 0) - grown(cards, card, debt));
       if (!(take > 0) || (mode === "side" && debt.linkedOnly)) continue;
       close(debt, item, take, item.lockFreed ? "locked" : "auto", item.born > debt.born ? item.born : debt.born);
       left -= take;
@@ -2601,9 +2610,7 @@ function assemble(input, side, net) {
     return [...new Set([...debtsOfCard(card), ...(card.openedOver || []), ...wide])];
   };
   const unplannedOf = card => Math.max(0, (card.coverGross || 0) - (card.coverTotal || 0));
-  // Borcun karttan sonra büyümüş, açık duran kısmı kartın payı olamaz (S-258-113 = A).
-  const grownOn = (card, debt) => (card.base && !card.debt ? grownPart(card.base, debtIdOf(debt.key), debt.amount, debt.left) : 0);
-  const ownLeft = (card, debt) => Math.max(0, debt.left - grownOn(card, debt));
+  const ownLeft = (card, debt) => Math.max(0, debt.left - grownOn(net.cards, card, debt));
   // Bölünmemiş kısmı olan birden çok kart aynı borcu gösteriyorsa borcun açığı bir kez sayılır: önce açılan karttan başlayarak her karta altındaki borçlardan düşen en büyük pay (kart → kuruş; tek kartta null).
   const openShares = (() => {
     const list = [...net.cards.values()].filter(card => card.kind === "cover" && unplannedOf(card) > 0).sort((a, b) => (a.at === b.at ? a.rank - b.rank : a.at < b.at ? -1 : 1));
@@ -2666,7 +2673,7 @@ function assemble(input, side, net) {
     const closures = debts.flatMap(debt => debt.closures.filter(c => !c.reverse && c.payer && c.mode !== "offset").map(c => ({ c, debt, later: later(c) })));
     // Başka kartın taksitlerine alınmış pay bu kart açılırken kapanmış değildir.
     const elsewhere = debt => [...net.cards.values()].reduce((sum, other) => sum + (other === card ? 0 : (other.consumedFrom || []).reduce((part, entry) => part + (entry.target === debt ? entry.take : 0), 0)), 0);
-    const known = Math.max(0, debts.reduce((sum, debt) => sum + Math.max(0, (debt.amount0 ?? debt.amount) - grownOn(card, debt) - elsewhere(debt)), 0) - (card.coverGross || 0));
+    const known = Math.max(0, debts.reduce((sum, debt) => sum + Math.max(0, (debt.amount0 ?? debt.amount) - grownOn(net.cards, card, debt) - elsewhere(debt)), 0) - (card.coverGross || 0));
     let early = Math.max(0, closures.reduce((sum, row) => sum + (row.later ? 0 : row.c.amount), 0) - known);
     // S101'in saydığı avans (advClaimed) taksitlerde zaten Tahsil Edilen'dir.
     const claims = new Map(debts.map(debt => [debt, debt.advClaimed || 0]));

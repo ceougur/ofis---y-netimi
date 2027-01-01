@@ -1855,8 +1855,11 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         if (covers && !coversPast) shrink(false);
         // Yalnız notu ya da tarihi değişen indirim taksitlerde yer değiştirmez.
         if (previous.kind === "credit" && (cariChange || input.kind !== previous.kind || roundMoney(input.amount) !== roundMoney(previous.amount))) plans()?.respreadDiscount?.(user, account.id, previous.id);
-        // Parası, günü, türü, carisi ya da faturası değişen eski hareket: ondan sonra yazılmış iadeler ve indirimler taksitlere yeniden paylaştırılır (S-258-77, 91).
-        if (cariChange || ["kind", "date", "invoiceId"].some(key => input[key] !== previous[key]) || roundMoney(input.amount) !== roundMoney(previous.amount)) for (const id of new Set([account.id, party.id])) step.cards = [...(step.cards || []), ...(returnRecut()?.settleAfter(user, id, previous.createdAt, `${KIND_TEXT[previous.kind]} düzeltildi`, previous.id, id === account.id && coversPast ? shrink : null) || [])];
+        // Parası, günü, türü, carisi ya da faturası değişen eski hareket: ondan sonra yazılmış iadeler ve indirimler taksitlere yeniden paylaştırılır (S-258-77, 91). Yalnız büyüyen borç kartı büyütmez
+        // (S242 = A): iadenin taksitten düştüğü pay yerinde kalır, artan kısım kendi vadesiyle durur.
+        const elsewhere = cariChange || ["kind", "date", "invoiceId"].some(key => input[key] !== previous[key]);
+        const change = roundMoney(input.amount - previous.amount);
+        if (elsewhere || (["debt", "out"].includes(input.kind) ? change < 0 : change !== 0)) for (const id of new Set([account.id, party.id])) step.cards = [...(step.cards || []), ...(returnRecut()?.settleAfter(user, id, previous.createdAt, `${KIND_TEXT[previous.kind]} düzeltildi`, previous.id, id === account.id && coversPast ? shrink : null) || [])];
         step.cards = [...shrunk, ...(step.cards || [])];
         discounts?.check("Borç hareketi düzeltilemez", { debt: !cariChange && input.kind === "debt" ? input.amount : undefined });
         const normalNow = input.doubtfulSkip === SKIP_LATER ? doubtful().keptMinor(party.id, previous.id) > 0 : input.doubtfulSkip;
