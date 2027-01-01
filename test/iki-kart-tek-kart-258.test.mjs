@@ -74,6 +74,10 @@ const aralikli = [parcaliFatura("01.09", 300, "10.02"), kart("02.09", 300, [["10
 const ocakli = [parcaliFatura("01.09", 600, "05.12"), kartlar("02.09", [["05.12", 300]], [["15.02", 300]]), parcaliFatura("10.09", 500, "05.02"), kart("11.09", 500, [["05.02", 250], ["10.04", 250]])];
 const UC_YUZ = { gec: [0, 250, 250, 500], kalan: { "05.02": 250, "10.04": 250 }, odenen: 300, kilitliTutar: 1100 };
 const YUZ = { gec: [0, 250, 450, 700], kalan: { "15.02": 200, "05.02": 250, "10.04": 250 }, kilitliTutar: 1100 };
+// Birinci iş 400 (5 Aralık), ikinci iş 500 (10 Aralık 200, 15 Şubat 300; iki kart), üçüncü iş 300 (20 Aralık).
+const ucIs = [parcaliFatura("01.09", 400, "05.12"), kart("02.09", 400, [["05.12", 400]]), parcaliFatura("10.09", 500, "10.12"), kartlar("11.09", [["10.12", 200]], [["15.02", 300]]), parcaliFatura("12.09", 300, "20.12"), kart("13.09", 300, [["20.12", 300]])];
+// Birinci iş 400 (10 Ekim), ikinci iş 500 (6 Ekim 200, 10 Şubat 300; iki kart). Stoktan iade yeni yılın kaydıdır, kartı hemen küçültür.
+const ikiIs = [parcaliFatura("01.09", 400, "10.10"), kart("02.09", 400, [["10.10", 400]]), parcaliFatura("10.09", 500, "06.10"), kartlar("11.09", [["06.10", 200]], [["10.02", 300]])];
 const sonradanGirilen = (gun, tarih, tutar) => elle(gun, (p, o) => p.kayit(o.C, "in", tutar, g(tarih)));
 
 // gec: Gecikmiş Borç (20.01, 07.02, 20.02, 12.05; ekim: 26.10) · kalan: vade → taksitten kalan · acik: kartın bölünmemiş kısmından kalan · odenen: kartların Ödenen toplamı ·
@@ -109,6 +113,9 @@ const H = {
   "ocakta 300 alınmış, birinci işten 300 iade": { adim: () => [...ocakli, tahsilat("10.01", 300), iade("15.01", 0, 300)], ...UC_YUZ },
   "ocakta 100 alınmış, birinci işten 300 iade": { adim: () => [...ocakli, tahsilat("10.01", 100), iade("15.01", 0, 300)], ...YUZ, odenen: 100 },
   "ocakta 100 Alacak Yaz, birinci işten 300 iade": { adim: () => [...ocakli, elle("10.01", (p, o) => p.kayit(o.C, "credit", 100, g("10.01"))), iade("15.01", 0, 300)], ...YUZ, odenen: 0 },
+  // Araya giren stok iadesi (parayla birlikte 6 Ekim'i) ve başka iadenin artanı (10 Aralık'ı) ikinci işin ilk taksitini kapatmıştır: sonraki iade son taksitten düşer, artanı öbür işe gider.
+  "ocakta stoktan 100 iade, 100 alınmış, ikinci işten 400 iade": { adim: () => [...ikiIs, stoktanIade("10.01", 100), tahsilat("12.01", 100), iade("15.01", 1, 400)], ekim: 600, gec: [300, 300, 300, 300], kalan: { "10.10": 300 }, odenen: 100, kilitliTutar: 800 },
+  "ocakta birinci işin iadesinden 200 artar, sonra ikinci işten 400 iade": { adim: () => [...ucIs, tahsilat("10.01", 300), iade("12.01", 0, 300), iade("15.01", 1, 400)], gec: [200, 200, 200, 200], kalan: { "20.12": 200 }, kilitliTutar: 1200 },
   "ocakta 100 Mahsup Et silinir, birinci işten 300 iade": { devirsiz: true, adim: () => [...ocakli, mahsup("10.01", 1, 100), mahsupSil("12.01"), iade("15.01", 0, 300)], ...YUZ, odenen: 0 },
   "ocakta 350 alınmış, ikinci işten 250 iade": { adim: () => [...ocakli, tahsilat("10.01", 350), iade("15.01", 1, 250)], gec: [0, 0, 300, 500], kalan: { "15.02": 300, "10.04": 200 }, odenen: 350, kilitliTutar: 1100 },
   "ocakta birinci işten 100 iade, 300 alınmış, birinci işten 200 iade": { adim: () => [...ocakli, iade("06.01", 0, 100), tahsilat("10.01", 300), iade("15.01", 0, 200)], gec: [0, 150, 250, 500], kalan: { "15.02": 100, "05.02": 150, "10.04": 250 }, odenen: 300, kilitliTutar: 1100 },

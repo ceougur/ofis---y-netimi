@@ -840,9 +840,9 @@ const freeClosedBy = (target, lock) => (target ? target.closures.filter(c => (c.
 // 2.5.2 KİLİT TUR 4b-2 — S-KS35-6 = A: Mahsup Et'in kilitli tarafının kilit anındaki kapanışı NET görünümde netleşmeyi de sayar (kararın örneği: alış satışla netleşmişti — "bağsız S1'in
 // 150'sini kapatır"). Yalnız Mahsup Et'in tek taraflı kilit sınırında (lockLinks `netting`); öbür bağlarda ölçü AYNEN (yukarıdaki).
 const lockClosedBy = (target, link) => (link.netting ? (target ? target.closures.filter(c => (c.mode === "auto" || c.mode === "locked") && c.date <= link.lock).reduce((sum, c) => sum + c.amount, 0) : 0) : freeClosedBy(target, link.lock) + paidBefore(target, link));
-// S-258-114 = A: kilitten sonra, ama iade yazılmadan ÖNCE kaydedilmiş bağsız para taksiti o an kapatmıştır; iade işin Mevcut Borç kartlarında onu açıp parayı öbür işe kaydırmaz (açık yılda iade kartı o anki
+// S-258-114 = A: kilitten sonra, ama iade yazılmadan ÖNCE kaydedilmiş bağsız kapanış (para, Alacak Yaz, stoktan iade, başka iadenin artanı) taksiti o an kapatmıştır; iade işin Mevcut Borç kartlarında onu açıp öbür işe kaydırmaz (açık yılda iade kartı o anki
 // açıktan keser — routes/plans.mjs cutOwnCover). Ölçü kayıt anıdır, tarih değil. before: iadenin kaydı, yalnız o kartların taksitlerinde (ownReturnLinks); faturanın kendi kartında ölçü kilit günüdür.
-const paidBefore = (target, { lock, before = "" }) => (before && target ? target.closures.reduce((sum, { mode, reverse, date, payer, amount }) => ((mode === "auto" || mode === "locked") && !reverse && date > lock && payer?.recorded && payer.recorded < before && payer.kind !== "note" && !isReturnPayer(payer) ? sum + amount : sum), 0) : 0);
+const paidBefore = (target, { lock, before = "" }) => (before && target ? target.closures.reduce((sum, { mode, reverse, date, payer, amount }) => ((mode === "auto" || mode === "locked") && !reverse && date > lock && payer?.recorded && payer.recorded < before ? sum + amount : sum), 0) : 0);
 
 function runQueue(input, mode, pieces) {
   let forced = coverForcing(input, mode, pieces);
