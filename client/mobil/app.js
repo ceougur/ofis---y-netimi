@@ -328,7 +328,7 @@ async function downloadAccountStatement(id){
 }
 // 2.4.8 L1: mobil kullanım hakkının uyarısı her girişte (bitişe 7 gün kala "Lisansınız N gün sonra bitiyor." / hoşgörüde "Lisansınız bitti; mobil kullanım hakkınız N gün sonra sona erecek.").
 function hakNotu(ileti){const el=$('license-banner');if(!el)return;el.textContent=ileti||'';el.classList.toggle('hidden',!ileti)}
-async function startSession(){const auth=await api('/session');setAuth(auth);hakNotu(auth.mobilHak?.ileti||'');state.mobilHak=auth.mobilHak||null;state.writesEnabled=auth.writesEnabled===true;state.writes=auth.writes||{};setPage('home')}
+async function startSession(){const auth=await api('/session');setAuth(auth);hakNotu(auth.mobilHak?.ileti||'');state.mobilHak=auth.mobilHak||null;state.writesEnabled=auth.writesEnabled===true&&!ozet.aktif();state.writes=auth.writes||{};setPage('home')}
 // ---------- 2.4.7 M2: cihaz anahtarı, eşleme ve imzalı giriş ----------
 const KEY_DB='destekofis-mobil',KEY_STORE='cihaz';
 function keyDb(){return new Promise((resolve,reject)=>{const r=indexedDB.open(KEY_DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(KEY_STORE);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}

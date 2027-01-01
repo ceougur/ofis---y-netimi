@@ -123,6 +123,26 @@ describe("2.5.8 — telefonda erken Kaydet ve son özette olmayan şirket", () =
     assert.equal((await must("stok", api.get(`${W}/stock?limit=50`))).items.find(o => o.id === boya).qty, 15);
   });
 
+  // S-258-85/1 = A: ofis kapalıyken kayıt girilmez (2.4.7). Hangi yanlış kod geçerdi?: düğmeyi ↻'den sonra hep gizleyen kod; son satır (ofis açılınca geri gelir) onu düşürür.
+  it("ofis kapalıyken ↻: kartta Tahsilat Gir çıkmaz; ofis açılınca geri gelir", async () => {
+    const dugmeler = async () => {
+      await tel.git("accounts");
+      await tel.kart(ayse);
+      await uyu(80);
+      return tel.belge.querySelectorAll("[data-yazma]").map(o => o.textContent);
+    };
+    const canli = await dugmeler();
+    assert.ok(canli.includes("Tahsilat Gir"), "ön koşul: ofis açıkken düğme var");
+    const [oturum, kart, liste] = await Promise.all([must("oturum", api.get("/api/mobil/session")), must("kart", api.get(`/api/mobil/accounts/${ayse}`)), must("liste", api.get(`${W}/accounts?limit=500`))]);
+    await tel.ofisKapanir({ uretim: "2026-10-12T06:00:00.000Z", oturum, sirketler: { [oturum.company]: { "/accounts": liste, "/stock": { items: [], total: 0, hasMore: false }, [`/accounts/${ayse}`]: kart } } });
+    assert.deepEqual(await dugmeler(), [], "ofis kapandı");
+    await tel.yenile();
+    await bekle("↻'den sonra yine son özet", () => !tel.$("offline-banner").classList.contains("hidden"));
+    assert.deepEqual(await dugmeler(), [], "↻'den sonra");
+    await tel.ofisAcilir();
+    assert.deepEqual(await dugmeler(), canli, "ofis açıldı");
+  });
+
   it("açık şirket son özette yok: karta dokununca ya da sayfa açılırken ofis kapanırsa özetteki şirketin sayfası açılır, \"Kayıt açılıyor…\" yazısında kalmaz", async () => {
     const ikinci = (await must("ikinci şirket", api.post("/api/companies", { name: "Mobil İkinci Şirket" }))).company.id;
     const obur = [];
