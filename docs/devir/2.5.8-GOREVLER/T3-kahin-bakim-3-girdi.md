@@ -110,7 +110,8 @@ AYNEN: "Bir işte yapılan iptal ya da iade yalnız o işin kartını değiştir
 ### 8f. Bir kısmı taksitli faturada Mahsup Et — S-258-90 = A
 AYNEN: "Uç durum, böyle kalsın. Faturaya bağlı tahsilat da önce taksitlenmemiş kısmı kapatıyor."
 900'lük faturanın 500'ü taksitte (1 Aralık 200, 1 Şubat 300), 400'ü 15 Ocak'ta. 250 Mahsup Et taksitlenmemiş 400'den düşer: 5 Ocak'ta Gecikmiş 200, borç 650.
-Aynı faturanın iki taksit kartı varsa bu hâl KURULMAZ (8j'nin 3. satırıyla yan yana kullanıcıya soruldu: S-258-108; yanıt gelince ana oturum buraya yazar).
+S-258-108 = A (01.01.2027, AYNEN "üçü de A"; seçilen şık AYNEN: "Son yanıtınız (100) geçsin: önce vadesi gelen taksitten düşsün, 150."): aynı faturanın iki taksit kartı varsa ve faturanın tamamı taksitliyse Mahsup Et, iki kartın taksitleri tek kartmış gibi önce vadesi gelenden düşer.
+900'lük fatura iki kartta: birinci kart 20 Aralık 200 ve 20 Ocak 200; ikinci kart 5 Aralık 200 ve 1 Şubat 300. 250 Mahsup Et: 5 Ocak'ta Gecikmiş 150 (5 Aralık'ın 200'ü kapanır, 20 Aralık'tan 50 düşer), borç 650. Faturanın bir kısmı hiç taksitlenmemişse önce o kısım kapanır (yukarıdaki örnek).
 
 ### 8g. Taksit indiriminin uç hâlleri — S-258-91 = A (bölüm 1'e ek)
 AYNEN: "Beşi de düzelsin, en basit yolla. 1'de program "Önce kartı taksitlendirin" desin; 2 ve 3'te indirim taksitlere yeniden bölünsün; 4 ve 5'te kayıt kabul edilmesin, nedeni yazılsın."
