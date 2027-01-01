@@ -193,6 +193,13 @@ const ISLEM = {
     const k = d.sec(d.kayitlar().filter(b => b.entry && b.tur === "para" && !b.eskiYil), x);
     if (k && (await d.dene("para sil", d.p.api.del(d.p.w(`accounts/${d.o.C}/entries/${k.entry}?cashForce=1`))))) k.yok = true;
   },
+  // Şüpheli ve değersiz modele yazılmaz (kendi kuralları var): böyle carinin okuması "modelsiz"dir, yalnız iki sürüm karşılaştırılır.
+  supheli: async (x, d) => { if (await d.dene("şüpheli", d.p.api.post(d.p.w(`accounts/${d.o.C}/doubtful`), { amount: String(x.tutar), date: d.gun, reason: "other" }))) d.o.modelsiz = true; },
+  degersiz: async (x, d) => {
+    const { records } = await d.p.ok("şüpheli kayıtlar", d.p.api.get(d.p.w(`accounts/${d.o.C}/doubtful`)));
+    const k = records.find(row => row.status === "open");
+    if (k) await d.dene("değersiz", d.p.api.post(d.p.w(`accounts/${d.o.C}/doubtful/${k.id}/write-off`), { amount: String(Math.min(x.tutar, k.remainingMinor / 100)), date: d.gun }));
+  },
   iadeIptal: async (x, d) => {
     const k = d.sec(d.kayitlar().filter(b => b.iadeBelgesi && !b.eskiYil), x);
     if (k && (await d.dene("iade iptal", d.p.api.post(d.p.w(`invoices/${k.iadeBelgesi}/cancel`), { reason: "vazgeçildi", force: true, cashForce: true, stockForce: true })))) Object.assign(k, { yok: true, iptal: true });
@@ -280,12 +287,14 @@ async function oku(p, o, ad) {
   const bugun = ad.slice(-10);
   const modelGecikmis = net.filter(x => x.isaret > 0 && x.vade < bugun).reduce((q, x) => q + x.kalan, 0);
   const modelKart = net.filter(x => x.borc?.kart || x.borc?.ikiKart).reduce((q, x) => q + x.kalan, 0);
-  o.okuma.push({ ad, belgeler, kartlar, modelGecikmis, modelKart, bugunYazilan: o.defter.filter(k => k.gun === bugun).reduce((q, k) => q + k.tutar, 0), bakiye: Number(totals.balance), modelBakiye: bakiye, gecikmis: Number(totals.overdueDebt), takvim, ikiYon: ["r", "p"].every(yon => canli.some(k => k.tur === "iade" && k.yon === yon)), dokum: canli.map(k => `${k.gun.slice(5)} ${k.yon}:${k.tur} ${k.tutar}${k.hedef ? `→${k.hedef.no}` : ""}${k.kart ? " (taksitli)" : ""}${k.ikiKart ? " (iki kart)" : ""} #${k.no}`).join(" · ") });
+  o.okuma.push({ ad, modelsiz: Boolean(o.modelsiz), belgeler, kartlar, modelGecikmis, modelKart, bugunYazilan: o.defter.filter(k => k.gun === bugun).reduce((q, k) => q + k.tutar, 0), bakiye: Number(totals.balance), modelBakiye: bakiye, gecikmis: Number(totals.overdueDebt), takvim, ikiYon: ["r", "p"].every(yon => canli.some(k => k.tur === "iade" && k.yon === yon)), dokum: canli.map(k => `${k.gun.slice(5)} ${k.yon}:${k.tur} ${k.tutar}${k.hedef ? `→${k.hedef.no}` : ""}${k.kart ? " (taksitli)" : ""}${k.ikiKart ? " (iki kart)" : ""} #${k.no}`).join(" · ") });
 }
 
 const KARISIM = {
   // Ödemesi bağsız, kartsız: müşterinin anlattığı iş.
   bagsiz: ["satisIade", "satisIade", "alisIade", "alisIade", "tahsilat", "tahsilat", "odeme", "odeme", "alinanCek", "verilenCek", "stoktanSatisIade", "stoktanAlisIade", "satis", "alis", "borcYaz", "alacakYaz", "borcSil", "paraSil", "geriYukle", "geriYukle", "iadeIptal"],
+  // Şüpheli / değersiz: satışın yarısı, iadeler seyrek (tek yönlü ve iadesiz cari çok).
+  supheli: ["supheli", "supheli", "degersiz", "degersiz", "satisIade", "alisIade", "stoktanSatisIade", "stoktanAlisIade", "tahsilat", "odeme", "satis", "alis", "borcYaz", "iadeIptal"],
   kartli: ["satisIade", "satisIade", "alisIade", "alisIade", "tahsilat", "odeme", "odeme", "alinanCek", "verilenCek", "karttan", "karttan", "karttan", "stoktanSatisIade", "stoktanAlisIade", "alis", "borcYaz", "borcSil", "paraSil", "geriYukle", "iadeIptal"],
   hepsi: ["satisIade", "satisIade", "alisIade", "alisIade", "tahsilat", "odeme", "faturayaTahsilat", "faturayaTahsilat", "faturayaOdeme", "faturayaOdeme", "alinanCek", "verilenCek", "karttan", "stoktanSatisIade", "stoktanAlisIade", "satis", "alis", "borcYaz", "alacakYaz", "borcSil", "paraSil", "geriYukle", "iadeIptal"],
 };
@@ -296,7 +305,7 @@ export function diziler(tohum, adet, { karisim = "bagsiz", boy = 8, yeniYil = 3,
     const adim = [];
     let gunNo = 1;
     const ekle = ad => adim.push({ ad, gunNo, tutar: R.int(1, 12) * 50, sira: R.int(0, 97), ...(vadeli && (ad === "satis" || ad === "alis") ? { vadeGun: gunNo + R.int(0, 80) } : {}) });
-    const ilk = karisim === "bagsiz" ? "satis" : R.pick(["satis", "taksitliSatis", "ikiKartliSatis"]);
+    const ilk = karisim === "bagsiz" || karisim === "supheli" ? "satis" : R.pick(["satis", "taksitliSatis", "ikiKartliSatis"]);
     for (const ad of [ilk, "alis"]) { ekle(ad); adim.at(-1).tutar = R.int(8, 24) * 50; gunNo += R.int(1, 3); }
     for (let i = 0; i < boy; i++) { ekle(R.pick(KARISIM[karisim])); gunNo += R.int(1, Math.max(1, Math.floor((KESIM - 12) / boy))); }
     gunNo = KESIM + 6;
