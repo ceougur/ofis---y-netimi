@@ -280,7 +280,7 @@ async function oku(p, o, ad) {
   const bugun = ad.slice(-10);
   const modelGecikmis = net.filter(x => x.isaret > 0 && x.vade < bugun).reduce((q, x) => q + x.kalan, 0);
   const modelKart = net.filter(x => x.borc?.kart || x.borc?.ikiKart).reduce((q, x) => q + x.kalan, 0);
-  o.okuma.push({ ad, belgeler, kartlar, modelGecikmis, modelKart, bakiye: Number(totals.balance), modelBakiye: bakiye, gecikmis: Number(totals.overdueDebt), takvim, ikiYon: ["r", "p"].every(yon => canli.some(k => k.tur === "iade" && k.yon === yon)), dokum: canli.map(k => `${k.gun.slice(5)} ${k.yon}:${k.tur} ${k.tutar}${k.hedef ? `→${k.hedef.no}` : ""}${k.kart ? " (taksitli)" : ""}${k.ikiKart ? " (iki kart)" : ""} #${k.no}`).join(" · ") });
+  o.okuma.push({ ad, belgeler, kartlar, modelGecikmis, modelKart, bugunYazilan: o.defter.filter(k => k.gun === bugun).reduce((q, k) => q + k.tutar, 0), bakiye: Number(totals.balance), modelBakiye: bakiye, gecikmis: Number(totals.overdueDebt), takvim, ikiYon: ["r", "p"].every(yon => canli.some(k => k.tur === "iade" && k.yon === yon)), dokum: canli.map(k => `${k.gun.slice(5)} ${k.yon}:${k.tur} ${k.tutar}${k.hedef ? `→${k.hedef.no}` : ""}${k.kart ? " (taksitli)" : ""}${k.ikiKart ? " (iki kart)" : ""} #${k.no}`).join(" · ") });
 }
 
 const KARISIM = {

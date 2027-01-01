@@ -30,6 +30,7 @@ const geriYukle = gun => elle(gun, async (p, o) => {
   await p.ok("geri yükle", p.api.post(cop("/restore"), { id: satir.id, force: true, cashForce: true }));
 });
 const alisaOdeme = (gun, tutar) => elle(gun, (p, o) => p.kayit(o.C, "out", tutar, g(gun), { invoiceId: o.f[1].id }));
+const satisaTahsilat = (gun, tutar) => elle(gun, (p, o) => p.kayit(o.C, "in", tutar, g(gun), { invoiceId: o.f[0].id }));
 const ikiKart = [borcKarti("02.11", "02.11", 500, 1, "20.01"), borcKarti("02.11", "02.11", 500, 1, "20.02")];
 
 // bekle: [satışın açığı, alışın açığı, bakiye, Gecikmiş Borç (20.11), kartların Kalan'ı]. eski: taban kodun verdiği (yalnız bilgi; kırmızı kanıtı raporda).
@@ -45,9 +46,15 @@ const H = {
   "fazla para: karar durur": { adim: [satis(), alim(), tahsilat("05.11", 1300), odeme("06.11", 500), S("10.11", 300), A("11.11", 200)], bekle: [0, 300, -700, 0] },
   "fazla ve iade parası birlikte: yalnız 50'si fazla": { adim: [satis(), alim(), tahsilat("05.11", 1050), odeme("06.11", 500), S("10.11", 300), A("11.11", 200)], bekle: [0, 150, -450, 0] },
   "taksitli satış": { adim: [taksitliFatura("02.11", 1000, 2, "20.01"), alim(), ...odendi, S("10.11", 300), A("11.11", 200)], bekle: [null, 0, -100, 0, 0] },
+  // Alışın yalnız 600'ü ödendi, 200'ü iade edildi: kapanmıştır. Taksitli satışın iadesinden boşta kalan 300, o iadeyi geri ödemiş sayılmaz.
+  "taksitli satış, alışın iade dışı kısmı ödendi": { adim: [taksitliFatura("02.11", 1000, 2, "20.01"), alim(), tahsilat("05.11", 1000), odeme("06.11", 600), S("10.11", 300), A("11.11", 200)], bekle: [null, 0, -300, 0, 0] },
   // 1.000 satış iki karta bölündü, birinden 400 alındı, 300 iade: satıştan 300 kalır. Alıştan dönen 200 ayrıca alacaktır, satışın borcunu büyütmez.
   "bir satışın iki kartı": { adim: [satis(), alim(), ...ikiKart, karttan("05.11", 0, 400), odeme("06.11", 800), S("10.11", 300), A("11.11", 200)], bekle: [null, 0, 500, 200, 300] },
   "kartı bitmiş satış": { adim: [satis(), alim(), borcKarti("02.11", "02.11", 1000, 2, "20.01"), karttan("05.11", 0, 1000), odeme("06.11", 800), S("10.11", 300), A("11.11", 200)], bekle: [null, 0, -100, 0, 0] },
+  // Karttan 1.000, cariden 200 alındı; 300 iade. Cariden alınan 200 iadesiz de fazlaydı (iadenin boşa çıkardığı para karttan alınandır): alış iadesini geri öder, alış 800 − 500 = 300.
+  "kartı bitmiş satışta ayrıca fazla para": { adim: [satis(), alim(), borcKarti("02.11", "02.11", 1000, 2, "20.01"), karttan("05.11", 0, 1000), tahsilat("05.11", 200), odeme("06.11", 500), S("10.11", 300), A("11.11", 200)], bekle: [null, 300, -600, 0, 0], ayni: true },
+  // 550 satış iki kartta; 450 satışa bağlı, 250 karttan alındı, 300 iade: satış fazlasıyla ödenmiş, kartlarda borç kalmaz. Ona fazla ödenen 50 ayrı alacaktır.
+  "iki kartı da bitmiş satış": { adim: [satis(550), alim(400), borcKarti("02.11", "02.11", 270, 2, "20.01"), borcKarti("02.11", "02.11", 280, 2, "20.02"), odeme("03.11", 450), satisaTahsilat("04.11", 450), odeme("05.11", 150), A("06.11", 300), karttan("07.11", 0, 250), S("10.11", 300)], bekle: [null, 0, 50, 50, 0], ayni: true },
   "çekle": { adim: [satis(), alim(), cek("05.11", 1000, "20.12"), cek("06.11", 800, "20.12", { direction: "out" }), S("10.11", 300), A("11.11", 200)], bekle: [0, 0, -100, 0] },
   "stoktan iade": { adim: [satis(), alim(), ...odendi, stoktan("10.11", "S", 300), stoktan("11.11", "A", 200)], bekle: [0, 0, -100, 0] },
   "Borç Yaz silinip geri yüklenir": { adim: [satis(), alim(), borc("04.11", 150), tahsilat("05.11", 1150), odeme("06.11", 800), S("10.11", 300), A("11.11", 200), borcSil("12.11"), geriYukle("13.11")], bekle: [0, 0, -100, 0] },
@@ -112,17 +119,21 @@ describe("2.5.8 ET-63 — iki yönlü iadede ödenmiş fatura açık görünmez"
   for (const tohum of (process.env.IKIYON_TOHUM || "1,12").split(",").map(Number)) for (const devirli of [false, true]) it(`rastgele dizi, tohum ${tohum}, ${devirli ? "devirli" : "devredilmemiş"}: her belgenin kalanı modelle aynı`, async t => {
     const sonuc = await yurut({ dizi: diziler(tohum, adet, { vadeli: tohum % 2 === 1 }), devirli });
     const farklar = [];
-    let [okunan, ikiYon, reddedilen] = [0, 0, 0];
+    let [okunan, ikiYon, reddedilen, ikinci] = [0, 0, 0, 0];
     for (const [no, { okuma, yanit }] of Object.entries(sonuc)) {
       reddedilen += yanit.filter(y => !y.endsWith("oldu")).length;
       for (const o of okuma) {
         okunan += o.belgeler.length;
         ikiYon += o.ikiYon ? 1 : 0;
-        const yanlis = o.belgeler.filter(b => b.program !== b.model || (b.liste !== null && b.liste !== b.model));
-        if (yanlis.length || o.bakiye !== o.modelBakiye || o.gecikmis !== o.modelGecikmis) farklar.push(`#${no} ${o.ad}: ${yanlis.map(b => `#${b.no} ${b.program} ≠ ${b.model}`).join(", ")} bakiye ${o.bakiye}/${o.modelBakiye} Gecikmiş ${o.gecikmis}/${o.modelGecikmis} · ${o.dokum}`);
+        const yanlis = o.belgeler.filter(b => ![b.model, b.avanssiz].includes(b.program) || (b.liste !== null && b.liste !== b.program));
+        ikinci += o.belgeler.filter(b => b.program !== b.model).length;
+        // Bugün yazılan işlemin boşa çıkardığı para bugün vadelidir, Gecikmiş'e yarın girer: eksik en çok o işlemin tutarıdır.
+        const eksik = o.modelGecikmis - o.gecikmis;
+        if (yanlis.length || o.bakiye !== o.modelBakiye || eksik < 0 || eksik > o.bugunYazilan) farklar.push(`#${no} ${o.ad}: ${yanlis.map(b => `#${b.no} ${b.program} ≠ ${b.model}`).join(", ")} bakiye ${o.bakiye}/${o.modelBakiye} Gecikmiş ${o.gecikmis}/${o.modelGecikmis} · ${o.dokum}`);
       }
     }
-    t.diagnostic(`${okunan} belge okundu, ${ikiYon} okuma iki yönde iadeli, ${reddedilen} istek reddedildi`);
+    t.diagnostic(`${okunan} belge okundu, ${ikiYon} okuma iki yönde iadeli, ${reddedilen} istek reddedildi, ${ikinci} belgede modelin ikinci okuması (kapanmış yılın parası)`);
+    assert.ok(ikinci * 100 <= okunan, `ikinci okuma ${ikinci} / ${okunan}`);
     assert.ok(ikiYon >= adet, `iki yönde iadeli okuma ${ikiYon}`);
     assert.equal(reddedilen, 0, "karışımda reddedilen istek");
     assert.deepEqual(farklar, []);
