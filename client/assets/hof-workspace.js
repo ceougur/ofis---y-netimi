@@ -1498,7 +1498,8 @@
     if (!box) {
       box = HOF.el("section", { id: "hof-activity", class: "hof-activity", "aria-live": "polite" });
       panel.appendChild(box);
-    } else if (box.parentNode !== panel) panel.appendChild(box);
+      // 2.5.8 (T3-50): kayıt seçili değilken React kartın alanlarını kaldırır, kayıt seçilince panelin SONUNA ekler. Geçmiş yine onların altına iner; Belgeler onu izler (hof-documents.js section).
+    } else if (box.parentNode !== panel || box.compareDocumentPosition(panel.querySelector(".detail-header")) & Node.DOCUMENT_POSITION_FOLLOWING) panel.appendChild(box);
     box.hidden = false;
     if (activityKey === selected.key) return;
     activityKey = selected.key;
