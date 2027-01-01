@@ -37,7 +37,7 @@ Yok.
 - Tohum 25 ilk koşuda durdu, nedeni 7.2'dir; o gün işlenen çek üreteçten çıkarıldı, yeniden koşuda fark 0.
 
 ## 6. DENENEN / DENENMEYEN / BİLİNEN SINIRLAR
-- DENENEN: @@KOMSU@@ · ekran 1366 × 768 ve 390 × 844: yeni yıl, arşiv yılı, oturum, rapor, arşiv yokken; görüntülere bakıldı, ret cümleleri ekrandan okundu.
+- DENENEN: komşu 230 test dosyası (bütün `*devir*`, sipariş, teklif, kapora, ikiz, yetki, arşiv, kaynak tarayıcılar) tek tek: 2.443 test, 0 kırmızı, 0 atlanan · iki yeni dosya İstanbul saatiyle 27 / 27 · e2e `kanit.mjs kos` GEÇTİ: devir-fatura-258 23, siparis-fatura-258 57, teklif-258 151 (ham çıktı `docs/kanit/2027-01-01`) · ekran 1366 × 768 ve 390 × 844: yeni yıl, arşiv yılı, oturum, rapor, arşiv yokken; görüntülere bakıldı, ret cümleleri ekrandan okundu.
 - DENENMEYEN: tam `npm test`, bütün e2e yığını, Windows, kâhin koşuları, 100 binlik ölçüm. Arşivi yeniden adlandıran sınamalar Windows'ta ilk kez CI'de koşacak. Devir 002'de denendi; ilk şirketin (001) devri `siparis-fatura-258` ve `teklif-baglar-258`'de.
 - BİLİNEN SINIR: oturumda siparişten yeni fatura yazılmaz (kural 14); unutulan Aralık faturası siparişe bağlı yazılacaksa yol Devri Geri Al'dır.
 - Oturumda Yenile, yeni yılda kartına tahsilat ya da iade bağlanmış Aralık faturasının iptalinde nedenini yazıp durur (eski kural); rastgele dizi bu faturaları seçmez.
