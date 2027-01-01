@@ -22,4 +22,5 @@ for (const ref of ["r1", "r2"]) for (const full of [false, true]) {
 for (const [ad, s] of Object.entries(T)) console.log(ad.padEnd(10), JSON.stringify(s));
 const degisen = iyi.filter(r => JSON.stringify(r.v) !== JSON.stringify(r[`v${yol}`]));
 console.log(`yol ${yol}: toplam ${rows.length}, koşulamayan ${rows.length - iyi.length}, sonucu değişen ${degisen.length}, reddi değişen ${iyi.filter(r => r.retFark).length}, nedenler ${JSON.stringify([...new Set(rows.filter(r => r.hata).map(r => r.hata.slice(0, 120)))].slice(0, 4))}`);
+for (const [n, ad] of [[0, "kutuyu çevir + geri çevir"], [1, "borcun tarihini ileri al + geri al"]]) { const r = iyi.filter(r => r.ikiz?.length === 2 && r[`ikiz${yol}`]?.length === 2); if (r.length) console.log(`ikiz, ${ad}: ${r.length} dizi, eskide aynı ${r.filter(x => x.ikiz[n]).length}, yenide aynı ${r.filter(x => x[`ikiz${yol}`][n]).length}, bozulan ${r.filter(x => x.ikiz[n] && !x[`ikiz${yol}`][n]).map(x => `${x.f}#${x.i}`).slice(0, 8).join(" ") || 0}`); }
 for (const [ad, l] of Object.entries(ornek)) console.log(ad, l.length, l.slice(0, 10).join(" "));

@@ -54,6 +54,7 @@ function plan(fam) {
   if (fam === "A") {
     while (order.length) base();
     const want = pays.filter(() => rnd() < 0.85);
+    if (pays.length && rnd() < 0.2) add({ op: "yaz", key: pick(pays) }); // Karşılığını Yaz
     const mix = want.map(k => [rnd(), k]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     for (const k of mix) { add({ op: "mark", key: k }); if (rnd() < 0.2) { const z = pick(mix); add({ op: "unmark", key: z }); } }
     for (const k of mix.slice().reverse()) add({ op: "mark", key: k });
@@ -124,10 +125,15 @@ class Cari {
       if (r.status === 200) this.meta.set(k, { kind: "iade", of: op.of, share: op.share, date, alive: true, n: this.meta.size }); else this.ret.push(`${k}:${r.status}`);
     } else if (op.op === "mark" || op.op === "unmark") {
       const m = this.meta.get(k);
-      if (!m?.alive) return;
+      if (!m?.alive || m.off) return;
       const to = op.op === "mark";
       m.want = to;
       if (marks && m.marked !== to) await this.put(k, { expense: to });
+    } else if (op.op === "yaz") {
+      const item = (await api.get(`${ACC}/expense-candidates?entryId=${this.ids.get(k)}`)).data.items?.[0];
+      if (!item || item.code) return;
+      must(await api.post(`${ACC}/expense-offsets`, { items: [{ entryId: item.entryId, amount: item.amount, expenseCode: "rent" }] }), "karşılığını yaz");
+      Object.assign(this.meta.get(k), { marked: true, off: true });
     } else if (op.op === "edit") {
       if (this.meta.get(k)?.alive) await this.put(k, op);
     } else if (op.op === "del") {
@@ -175,6 +181,18 @@ for (let i = Number(firstText); i < Number(firstText) + Number(countText); i += 
       for (const op of p.ops) await c.run(op);
       if (p.locked) must(await api.put("/api/admin/period-lock", { lockedUntil: "", force: true }), "kilit kalkar");
       row[`v${yol}`] = await c.sonuc();
+      c.ret = [...c.ret];
+      // İKİZ: geri alınan işlem (kutuyu çevirip geri çevirmek; borcun tarihini ileri alıp geri almak) hiç yapılmamış gibi mi?
+      if (FAM === "B") {
+        const ayni = async () => JSON.stringify(await c.sonuc());
+        const once = await ayni();
+        const list = f => [...c.meta].filter(([, m]) => m.alive && f(m)).map(([k]) => k);
+        const o = list(m => m.kind === "out" && !m.link)[0], b = list(m => m.kind === "credit")[0];
+        row[`ikiz${yol}`] = [];
+        if (o) { const m = c.meta.get(o).marked; if (await c.put(o, { expense: !m }) && await c.put(o, { expense: m })) row[`ikiz${yol}`].push(once === await ayni()); }
+        const ara = await ayni();
+        if (b) { const d = c.meta.get(b).date; if (await c.put(b, { date: "2026-12-10" }) && await c.put(b, { date: d })) row[`ikiz${yol}`].push(ara === await ayni()); }
+      }
       if (!yol) { v = c; row.ret = c.ret; } else if (JSON.stringify(c.ret) !== JSON.stringify(row.ret)) row.retFark = c.ret;
     }
     process.env.GS_YOL = "";
