@@ -650,7 +650,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       else if (kod === "degismez") {
         // 2.5.2 D4a TUR 6 (İş 4 (b)): ilk farklar (hesap, beklenen, bulunan) ve canlı dosyanın Mutabakat Testi (devir-worker ölçer; yoksa null — adım eskisi gibi).
         const live = ayrinti.sonuc?.canliMutabakat;
-        entry.nedenler.push(devirUygulamaIletisi(kod, { adlar: (ayrinti.degismezler || []).map(row => row.ad), farklar: degismezFarklari(ayrinti.degismezler || [], CHART), canliKirmizi: live ? live.kirmizi : null, secenek: entry.option }));
+        entry.nedenler.push(devirUygulamaIletisi(kod, { adlar: (ayrinti.degismezler || []).map(row => row.ad), farklar: degismezFarklari(ayrinti.degismezler || [], CHART), canliKirmizi: live ? live.kirmizi : null, secenek: entry.option, bagliPara: ayrinti.bagliPara || [] }));
         entry.sonuc = ayrinti.sonuc || { degismezler: ayrinti.degismezler || [] };
       } else entry.nedenler.push(devirUygulamaIletisi(kod, ayrinti));
       // Kopyalar silinir (yalnız kendi tam yolu); canlı dosya aynen (özet yeniden okunur).
@@ -1471,7 +1471,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     await restoreRenewLock(company, { id: job.id, companyId: job.companyId, year: job.yil, cutoff: job.kesim, file, adminId: job.adminId }, { user: admin, target: job.kilit }, kilit < job.kilit);
   }
   /**
-   * Devirden önce yazılmış Ocak iadesi yeni yılda iptal edilmişse iki kopyada da iptal sayılır: devredilmemiş dosyada faturanın iptaline / düzenlenmesine engel olmazdı. Programın kendi iptaliyle
+   * Devirden önce yazılmış Ocak iadesi yeni yılda iptal edilmiş ya da silinmişse (2.5.8, ET-27) iki kopyada da iptal sayılır: devredilmemiş dosyada faturanın iptaline / düzenlenmesine engel olmazdı. Programın kendi iptaliyle
    * (defter, stok ve kart etkisiyle) oturum kopyasında yapılır, sonra o kopya taban olur: aralarındaki fark yalnız kullanıcının düzeltmesidir.
    */
   async function cancelLateReturns(job, { company, admin, livePath, taban, kaynak }) {
@@ -1479,8 +1479,8 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     let returns = [];
     try {
       db.exec(`ATTACH DATABASE '${livePath.replaceAll("'", "''")}' AS canli`);
-      returns = db.prepare(`SELECT t.id, t.number AS no, t.issue_date AS tarih, COALESCE(a.name, '') AS cari FROM main.invoices t JOIN canli.invoices c ON c.id = t.id AND c.status = 'cancelled' LEFT JOIN main.accounts a ON a.id = t.account_id
-        WHERE t.kind IN ('sale_return', 'purchase_return') AND t.status = 'issued' AND t.issue_date > ? ORDER BY t.issue_date DESC, t.rowid DESC`).all(job.kesim);
+      returns = db.prepare(`SELECT t.id, t.number AS no, t.issue_date AS tarih, COALESCE(a.name, '') AS cari, c.id IS NULL AS silinmis FROM main.invoices t LEFT JOIN canli.invoices c ON c.id = t.id LEFT JOIN main.accounts a ON a.id = t.account_id
+        WHERE (c.id IS NULL OR c.status = 'cancelled') AND t.kind IN ('sale_return', 'purchase_return') AND t.status = 'issued' AND t.issue_date > ? ORDER BY t.issue_date DESC, t.rowid DESC`).all(job.kesim);
     } finally {
       db.close();
     }

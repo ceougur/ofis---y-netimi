@@ -3,6 +3,8 @@
 // kilit izi alınır; sonra v20 uygulanır ve aynı tablolar aynı kolonlarla yeniden okunur. Kural: hiçbir mevcut satır değişmez.
 // İzinli farklar yalnız: settings'e meta.schema.v20At eklenir; ortak katmanda (001) users.grants_json ve roles.permissions_json'a
 // yalnız banka yetkileri (bank.*) eklenir (yetki göçü K4, §9.1).
+// 2.5.8 — BEKLENTİ BİLEREK GENİŞLEDİ (S-258-47'nin onaylı satırı: "Teklifleri Görme ve Teklif Yönetimi. Fatura yetkisi olanlar kendiliğinden alır"): göç 71 aynı iki alana teklif yetkisini
+// de ekler; ancak yalnız eşi olan fatura yetkisi aynı listede duruyorsa (eklenmişse eklenir, kaldırılmışsa kaldırılır). Eşi olmayan teklif yetkisi yine sorundur.
 import { copyFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -65,6 +67,8 @@ export function snapshot(db, only = null) {
 }
 
 const BANK_KEY = /^bank\.[a-z]+$/;
+const OFFER_PAIR = { "offers.view": "invoices.view", "offers.manage": "invoices.manage" };
+const allowedKey = (item, list) => BANK_KEY.test(item) || (Object.hasOwn(OFFER_PAIR, item) && list.includes(OFFER_PAIR[item]));
 const parse = (value, fallback) => {
   try {
     return JSON.parse(value);
@@ -120,13 +124,13 @@ export function compareSnapshots(before, after, { hub }) {
           const was = parse(a[at], []);
           const now = parse(b[at], []);
           const added = now.filter(item => !was.includes(item));
-          if (!was.every(item => now.includes(item)) || !added.every(item => BANK_KEY.test(item))) problems.push(`roles[${index}]: yalnız banka yetkisi eklenmeli (${a[at]} → ${b[at]})`);
+          if (!was.every(item => now.includes(item)) || !added.every(item => allowedKey(item, now))) problems.push(`roles[${index}]: yalnız banka ve teklif yetkisi eklenmeli (${a[at]} → ${b[at]})`);
         } else {
           const was = grantsOf(a[at]);
           const now = grantsOf(b[at]);
           for (const side of ["add", "remove"]) {
             const added = now[side].filter(item => !was[side].includes(item));
-            if (!was[side].every(item => now[side].includes(item)) || !added.every(item => BANK_KEY.test(item))) problems.push(`users[${index}].${side}: yalnız banka yetkisi eklenmeli (${a[at]} → ${b[at]})`);
+            if (!was[side].every(item => now[side].includes(item)) || !added.every(item => allowedKey(item, now[side]))) problems.push(`users[${index}].${side}: yalnız banka ve teklif yetkisi eklenmeli (${a[at]} → ${b[at]})`);
           }
         }
       });

@@ -1,0 +1,123 @@
+
+> destekofis@2.5.7 test:senaryo-silinenler-258
+> node --disable-warning=ExperimentalWarning test/e2e/senaryo-silinenler-258.mjs
+
+
+■ 1. Bütün silinenler, sayfa sayfa
+  ✓ ilk sayfa: [50,"1–50 / 1.010"]
+  ✓ ilk sayfada Önceki Sayfa kapalı
+  ✓ liste yanıtı: 200
+  ✓ ikinci sayfa: "51–100 / 1.010"
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ son sayfa: [10,"1.001–1.010 / 1.010"]
+  ✓ en eski silinen: 05.11.2026 09:00 Ofis yöneticisi Cari Boş Kart Ltd Cari No 2 Cari listesine geri döner; varsa hareketleri de geri gelir ve Kasa yeniden hesaplanır. Geri Yükle
+
+■ 2. Arama insan hızında
+  ✓ liste yanıtı: 200
+  ✓ “1.250,50”: 05.11.2026 09:00 Ofis yöneticisi Cari Hareketi Işıl Çiçekçilik ₺1.250,50 · 02.11.2026 · Tahsilat · Kapıdan alındı Aynı tutar ve tarihle geri eklenir; Kasa yeniden hesaplanır. Geri Yükle
+  ✓ liste yanıtı: 200
+  ✓ “k1-7788”: 05.11.2026 09:00 Ofis yöneticisi Çek / Senet Alınan çek No K1-7788 · Işıl Çiçekçilik 1.500,00 TL · vade 10.02.2027 Portföye geri döner; cari/taksit hareketi yeniden yazılır. Geri Yükle
+  ✓ liste yanıtı: 200
+  ✓ “TKF2026000001”: 05.11.2026 09:00 Ofis yöneticisi Teklif TKF2026000001 · Yıldız İnşaat ₺18.000,00 · 05.11.2026 Teklifler listesine kendi numarasıyla geri döner; para ve stok değişmez. Geri Yükle
+  ✓ liste yanıtı: 200
+  ✓ “isil cicekcilik 1250,5”: 05.11.2026 09:00 Ofis yöneticisi Cari Hareketi Işıl Çiçekçilik ₺1.250,50 · 02.11.2026 · Tahsilat · Kapıdan alındı Aynı tutar ve tarihle geri eklenir; Kasa yeniden hesaplanır. Geri Yükle
+  ✓ liste yanıtı: 200
+  ✓ bulunmayan tutar: ["Bu süzgece uyan silinen yok.",""]
+  ✓ liste yanıtı: 200
+  ✓ aynı adlı iki cari: 2
+  ✓ liste yanıtı: 200
+  ✓ arama silinince bütün liste: "1–50 / 1.010"
+
+■ 3. Tür ve Kişi
+  ✓ liste yanıtı: 200
+  ✓ Cariler: 3 satır
+  ✓ liste yanıtı: 200
+  ✓ Tahsilat ve Kasa: 1 satır
+  ✓ liste yanıtı: 200
+  ✓ Çek / Senet: 1 satır
+  ✓ liste yanıtı: 200
+  ✓ Stok: 2 satır
+  ✓ liste yanıtı: 200
+  ✓ Teklif ve Sipariş: 1 satır
+  ✓ liste yanıtı: 200
+  ✓ Faturalar: 0 satır
+  ✓ liste yanıtı: 200
+  ✓ İşlem Geçmişi (Not, Telefon, Haciz): 50 satır
+  ✓ liste yanıtı: 200
+  ✓ Kişi: Herkes, Ofis yöneticisi, Zeynep Ak
+  ✓ liste yanıtı: 200
+  ✓ Zeynep'in sildikleri: ["Somun","Vida"]
+  ✓ liste yanıtı: 200
+
+■ 4. Tarih: satırda yazan gün
+  ✓ Europe/Istanbul: satırda 27.11.2026
+  ✓ liste yanıtı: 200
+  ✓ Europe/Istanbul: Başlangıç 27.11.2026 → satır bulunur
+  ✓ liste yanıtı: 200
+  ✓ Europe/Istanbul: Bitiş bir gün önce → o satır yok: "1–50 / 1.010"
+  ✓ UTC: satırda 26.11.2026
+  ✓ liste yanıtı: 200
+  ✓ UTC: Başlangıç 26.11.2026 → satır bulunur
+  ✓ liste yanıtı: 200
+  ✓ UTC: Bitiş bir gün önce → o satır yok: "1–50 / 1.010"
+
+■ 5. Arama açıkken Geri Yükle
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ satır düştü, arama duruyor: ["Bu süzgece uyan silinen yok.","1.250,50"]
+  ✓ tahsilat veri tabanında: {"n":1,"t":1250.5}
+  ✓ liste yanıtı: 200
+  ✓ kalan silinen: "1–50 / 1.010"
+  ✓ 1.001 satır: "1–50 / 1.001"
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ liste yanıtı: 200
+  ✓ son sayfada tek satır: 1
+  ✓ liste yanıtı: 200
+  ✓ önceki sayfa geldi: [50,"951–1.000 / 1.000"]
+
+■ 6. Görünüm: Değişiklik Geçmişi'yle aynı, dar ekranda taşmaz
+  ✓ 1366: kutu sayısı: 5
+  ✓ 1366: kutular Değişiklik Geçmişi'ndekilerle aynı 
+  ✓ 1366: sayfa yana taşmaz [1366,1366]
+  ✓ 390: kutu sayısı: 5
+  ✓ 390: kutular Değişiklik Geçmişi'ndekilerle aynı 
+  ✓ 390: sayfa yana taşmaz [390,390]
+  ✓ sayfa hatası yok
+
+✓ senaryo-silinenler-258: 105 geçti, 0 kaldı, 0 denenmedi

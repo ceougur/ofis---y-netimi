@@ -2142,6 +2142,16 @@ export const MIGRATIONS = [
       });
     },
   },
+  {
+    version: 72,
+    name: "v2.5.8 Değersiz Alacak satırının düştüğü borçlar (account_entries.debt_detail; yalnız ekleyici)",
+    up(store) {
+      // Hiçbir satır doldurulmaz: boş = bilinmiyor, satır 2.5.7'deki gibi okunur. Eşgüçlü.
+      store.raw("migration.v72", () => {
+        if (store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'account_entries'")) addColumn(store, "account_entries", "debt_detail", "TEXT NOT NULL DEFAULT ''");
+      });
+    },
+  },
 ];
 /** Excel / Sheets "Açılış portföyü" evrakının ilk olay notu (routes/cheques.mjs OPENING_PORTFOLIO_NOTE ile AYNI metin; göç 49). */
 const OPENING_PORTFOLIO_NOTE = "Açılış portföyü (Excel/Sheets)";

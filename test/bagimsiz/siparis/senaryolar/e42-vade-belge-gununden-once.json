@@ -1,0 +1,20 @@
+{"ad": "e42-vade-belge-gununden-once",
+ "aciklama": "İlk vade / vade belge gününden önce olamaz, aynı gün olur; tarih vadenin ötesine çekilemez; taslakta bakılmaz, kaydedilirken bakılır",
+ "kural": ["N13"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "fatura_yaz", "bugun": "2026-10-05", "ad": "F1", "siparis": null, "cari": "M1", "tarih": "2026-10-05", "satirlar": [{"satir": null, "urun": "Z", "miktar": "10", "birimFiyat": "120"}], "toplam": "1200.00", "taksit": {"adet": 2, "ilkVade": "2026-10-04", "aralik": 1}, "bekle": {"sonuc": "red", "neden": "vade_once"}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-05", "ad": "F1", "siparis": null, "cari": "M1", "tarih": "2026-10-05", "satirlar": [{"satir": null, "urun": "Z", "miktar": "10", "birimFiyat": "120"}], "toplam": "1200.00", "taksit": {"adet": 2, "ilkVade": "2026-10-05", "aralik": 1}, "bekle": {"fatura": {"F1": {"vadeler": ["2026-10-05", "2026-11-05"], "tutarlar": ["600", "600"]}}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-05", "ad": "F2", "siparis": null, "cari": "M1", "tarih": "2026-10-05", "satirlar": [{"satir": null, "urun": "Z", "miktar": "10", "birimFiyat": "120"}], "toplam": "1200.00", "vade": "2026-10-04", "bekle": {"sonuc": "red", "neden": "vade_once"}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-05", "ad": "F2", "siparis": null, "cari": "M1", "tarih": "2026-10-05", "satirlar": [{"satir": null, "urun": "Z", "miktar": "10", "birimFiyat": "120"}], "toplam": "1200.00", "vade": "2026-10-05"},
+  {"olay": "borc", "bugun": "2026-10-05", "ad": "B1", "cari": "M1", "tarih": "2026-10-05", "vade": "2026-10-04", "tutar": "100.00", "bekle": {"sonuc": "red", "neden": "vade_once"}},
+  {"olay": "borc", "bugun": "2026-10-05", "ad": "B1", "cari": "M1", "tarih": "2026-10-05", "vade": "2026-10-06", "tutar": "100.00", "bekle": {"borc": {"B1": "100"}}},
+  {"olay": "borc_degistir", "bugun": "2026-10-07", "borc": "B1", "tarih": "2026-10-07", "bekle": {"sonuc": "red", "neden": "vade_once"}},
+  {"olay": "borc_degistir", "bugun": "2026-10-07", "borc": "B1", "tarih": "2026-10-06"},
+  {"olay": "fatura_duzenle", "bugun": "2026-10-07", "fatura": "F2", "tarih": "2026-10-06", "bekle": {"sonuc": "red", "neden": "vade_once"}},
+  {"olay": "fatura_duzenle", "bugun": "2026-10-07", "fatura": "F2", "tarih": "2026-10-06", "vade": "2026-10-06"},
+  {"olay": "fatura_yaz", "bugun": "2026-10-07", "ad": "D1", "siparis": null, "cari": "M1", "tarih": "2026-10-07", "satirlar": [{"satir": null, "urun": "Z", "miktar": "10", "birimFiyat": "120"}], "toplam": "1200.00", "tur": "taslak", "taksit": {"adet": 2, "ilkVade": "2026-10-06", "aralik": 1}, "bekle": {"fatura": {"D1": {"durum": "Taslak"}}}},
+  {"olay": "taslagi_kaydet", "bugun": "2026-10-08", "fatura": "D1", "bekle": {"sonuc": "red", "neden": "vade_once"}},
+  {"olay": "fatura_duzenle", "bugun": "2026-10-08", "fatura": "D1", "taksit": {"adet": 2, "ilkVade": "2026-10-07", "aralik": 1}},
+  {"olay": "taslagi_kaydet", "bugun": "2026-10-08", "fatura": "D1", "bekle": {"fatura": {"D1": {"durum": "Fatura"}}, "cari": {"M1": "3700"}}}
+ ]}

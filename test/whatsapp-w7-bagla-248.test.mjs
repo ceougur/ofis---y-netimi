@@ -332,6 +332,55 @@ describe("2.4.8 W7 (B) — program: WhatsApp'ı Bağla düz açık; belirteç ka
     }
   });
 
+  // 2.5.8 (16/2; docs/devir/2.5.6-IS-LISTESI.md "EK BULGU"): Meta eşitlemeyi yalnız ilk bağlanıştan sonraki 24 saatte kabul eder, sonra 135000 der. "Hangi yanlış kod geçerdi?": bütün
+  // hataları "tamam" sayan → başka hata kodu ve hiç tutmamış adım hücreleri; numaraya bakmayan → başka numara hücresi.
+  const PENCERE = { sticky: true, match: /smb_app_data/, status: 400, body: { error: { message: "Synchronization Request made outside of allowed time window", type: "OAuthException", code: 135000 } } };
+  const yenidenBagla = async (c, ek = {}) => {
+    const { session, url, secret } = (await c.admin.post("/api/workspace/whatsapp/connection/embedded", {})).data.data;
+    assert.equal((await c.sayfayaKod(url, secret, ek)).status, 200);
+    const view = (await c.admin.post(`/api/workspace/whatsapp/connection/embedded/${session}`, {})).data.data.connection;
+    return view.embedded.steps.map(s => [s.name, s.ok, s.earlier === true, /135000/.test(s.message)]);
+  };
+  const TUTTU = [["smb_app_state_sync", true, false, false], ["history", true, false, false]];
+  const ONCEKI = [["smb_app_state_sync", true, true, false], ["history", true, true, false]];
+  const UYARI = [["smb_app_state_sync", false, false, true], ["history", false, false, true]];
+  const eslesme = (ad, fn) => it(`yeniden bağlanınca eşitleme yazısı: ${ad}`, async () => {
+    const c = await program();
+    try {
+      await fn(c);
+    } finally {
+      await c.close();
+    }
+  });
+  eslesme("ilk bağlanışta ikisi de tuttu, aynı numara, Meta 135000 → 'ilk bağlanışta yapıldı' (üçüncü bağlanışta da)", async c => {
+    assert.deepEqual(await yenidenBagla(c), TUTTU);
+    c.graph.state.failNext = PENCERE;
+    assert.deepEqual(await yenidenBagla(c), ONCEKI);
+    assert.deepEqual(await yenidenBagla(c), ONCEKI);
+  });
+  eslesme("başka hata kodunda uyarı kalır; sonraki bağlanışta 135000 gelirse yine 'ilk bağlanışta yapıldı'", async c => {
+    assert.deepEqual(await yenidenBagla(c), TUTTU);
+    c.graph.state.failNext = { ...PENCERE, body: { error: { message: "Service unavailable", type: "OAuthException", code: 131000 } } };
+    assert.deepEqual(await yenidenBagla(c), [["smb_app_state_sync", false, false, false], ["history", false, false, false]]);
+    c.graph.state.failNext = PENCERE;
+    assert.deepEqual(await yenidenBagla(c), ONCEKI);
+  });
+  eslesme("ilk bağlanışta biri tuttu biri tutmadı → tutmayanın uyarısı kalır", async c => {
+    c.graph.state.failQueue = [{ match: /smb_app_data/, status: 200, body: { success: true } }, { match: /smb_app_data/, status: 500, body: { error: { message: "Internal", type: "OAuthException", code: 1 } } }];
+    assert.deepEqual((await yenidenBagla(c)).map(s => s[1]), [true, false]);
+    c.graph.state.failNext = PENCERE;
+    assert.deepEqual(await yenidenBagla(c), [ONCEKI[0], UYARI[1]]);
+  });
+  eslesme("başka numaraya geçiş ve Bağlantıyı Kaldır sonrası → önceki numaranın başarısı taşınmaz, bugünkü uyarı", async c => {
+    assert.deepEqual(await yenidenBagla(c), TUTTU);
+    c.graph.state.failNext = PENCERE;
+    assert.deepEqual(await yenidenBagla(c, { phoneNumberId: "106540352242999" }), UYARI, "başka numara");
+    c.graph.state.failNext = null;
+    assert.equal((await c.admin.del("/api/workspace/whatsapp/connection")).data.data.configured, false);
+    c.graph.state.failNext = PENCERE;
+    assert.deepEqual(await yenidenBagla(c), UYARI, "kaldırıp yeniden bağlama (önceki başarı kaydı silindi)");
+  });
+
   it("Tech Provider onayı yokken (kapıcı Meta ayarı yok): düğme açık, ileti 'Bu bağlantı DestekOfis'in Meta onayından sonra çalışır; şimdilik Elle Bağla.'; Meta reddederse aynı ileti + Meta'nın yanıtı", async () => {
     const yok = await program({ ekEnv: {} });
     try {

@@ -7,8 +7,10 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, sta
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { DEVIR_HISTORY_DAY, DEVIR_TABLE_CLASSES, PLAN_IMPORT_DAY, excelLateSql } from "./plan-reader.mjs";
+import { frozenValuationCards } from "../ledger-snapshots.mjs";
 import { correctedPricesAt, cutPricesOf, latePricesOf, writeDevirPrices } from "../stock-price.mjs";
 import { kalemKunyesi } from "./open-items.mjs";
+import { localDayOf } from "../general-ledger.mjs";
 import { ARCHIVE_MARK_KEY, DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
 import { pruneVouchersThrough } from "../ledger-vouchers.mjs";
 import { pruneThrough } from "../ledger-snapshots.mjs";
@@ -305,6 +307,9 @@ export function prepareArchive(store, services, { K, plan, runId, companyId = ""
   const { period, ledger } = services;
   const out = {};
   const before = period.lockedUntil() || "";
+  // 2.5.8: kilitli yılın saklanan ürün kartları (S236 = A; plan ve yeni yılın açılışı onları okur). Kilit aşağıda geri çekilince K kapsamdan çıkar, artık okunamaz.
+  const frozen = frozenValuationCards(store);
+  const kept = (K <= frozen.cover && frozen.runs.find(run => run.from < K && K <= run.through)?.cards) || new Map();
   if (before && before >= K) {
     // C2 §11 (D4): kilit önceden K'de (ya da sonrasında) ise kapanış fişi yazılamaz — kopyada önce kilit K'den önceki güne çekilir (yalnız (K−1, K] yeniden donar).
     const back = dayBeforeOf(K);
@@ -318,6 +323,9 @@ export function prepareArchive(store, services, { K, plan, runId, companyId = ""
   // 2.5.2 D4a TUR 6 (S-D4B1-1 = A): arşivin ürün kartları K günü sonundaki fiyatı taşır (planın değerlemesi — plan-reader cardPricesAtCut — ile aynı); kapanışla dondurulan kartlar da
   // K günününkü olur, arşivin raporları kapanış fişleriyle aynı değeri okur. updated_at değişmez → fiyat geçmişine (göç 61 tetikleyicisi) yazılmaz. Yalnız ARŞİV kopyası.
   const cutPrices = cutPricesOf(store, K);
+  // Yalnız değeri KARTTAN gelen ürüne: içinde yılın faturalı alışı ya da açılışı olan ürünün açılışı alışların ortalamasıdır (planın dayanağı), kilitteki kart fiyatı ona girmez.
+  const averaged = new Set((plan.newYear?.stok || []).filter(row => row.dayanak === "ortalama").map(row => row.urun));
+  for (const [id, card] of kept) if (!averaged.has(id)) cutPrices.set(id, card.unitPrice);
   // Arşivin kartları bu fiyatlarla donar (stock-price.mjs lockPricesOf devrin kestiği günde bunları okur; yeni yılda elle yazılan fiyat arşive girmez).
   store.tx(() => store.raw("devir.apply.arsiv", () => writeDevirPrices(store, K, cutPrices, at)));
   if (cutPrices.size) {
@@ -325,6 +333,9 @@ export function prepareArchive(store, services, { K, plan, runId, companyId = ""
       const update = store.db.prepare("UPDATE stock_items SET unit_price = ? WHERE id = ?");
       let n = 0;
       for (const [id, price] of cutPrices) n += changes(update.run(price, id));
+      // Kilitten sonra Hizmet'e / Ürün'e çevrilen ya da silinmişken geri yüklenen kart da arşivde kilitteki hâliyledir.
+      const asLocked = store.db.prepare("UPDATE stock_items SET kind = ?, deleted_at = COALESCE(?, deleted_at) WHERE id = ?");
+      for (const [id, card] of kept) asLocked.run(card.kind, card.deletedAt && localDayOf(card.deletedAt) <= K ? card.deletedAt : null, id);
       return n;
     }));
   }
