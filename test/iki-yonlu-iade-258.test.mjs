@@ -58,8 +58,9 @@ const H = {
   "çekle": { adim: [satis(), alim(), cek("05.11", 1000, "20.12"), cek("06.11", 800, "20.12", { direction: "out" }), S("10.11", 300), A("11.11", 200)], bekle: [0, 0, -100, 0] },
   "stoktan iade": { adim: [satis(), alim(), ...odendi, stoktan("10.11", "S", 300), stoktan("11.11", "A", 200)], bekle: [0, 0, -100, 0] },
   "Borç Yaz silinip geri yüklenir": { adim: [satis(), alim(), borc("04.11", 150), tahsilat("05.11", 1150), odeme("06.11", 800), S("10.11", 300), A("11.11", 200), borcSil("12.11"), geriYukle("13.11")], bekle: [0, 0, -100, 0] },
-  // S98 = A: avans da kalemdir, vadesi ödeme günüdür. 800 ödemenin 300'ü müşterinin 05.11'den boşta kalan parasına, 500'ü vadesi 10.12 olan alışa gider: 600 − 500 = 100, vadesi gelmemiş açık (bakiye −100).
-  "vadeler farklı": { adim: [satis(1000, "20.01"), alim(800, "10.12"), ...odendi, S("10.11", 300), A("11.11", 200)], bekle: [0, 100, -100, 0] },
+  // S-258-122 = A: 800 ödememiz önce kendi borcumuzu (vadesi 10.12 olsa da alışı) kapatır, müşterinin boşta kalan 300'ü fazla parasıdır; 200 alış iadesi düşülünce 100 kalır. Önce S98 = A'nın vade sırası
+  // uygulanıyordu: 300'ü o paraya, 500'ü alışa; alış 100 açık görünüyordu.
+  "vadeler farklı": { adim: [satis(1000, "20.01"), alim(800, "10.12"), ...odendi, S("10.11", 300), A("11.11", 200)], bekle: [0, 0, -100, 0] },
   "alış iadesi iptal": { adim: [satis(), alim(), ...odendi, S("10.11", 300), A("11.11", 200), elle("12.11", (p, o) => p.iptal(o.i[1]))], bekle: [0, 0, -300, 0] },
   // Değişmeyenler (eski kodda da yeşil): ödemesi faturasına bağlı; tek yönlü iade.
   "ödemeler faturasına bağlı": { adim: [satis(), alim(), faturaya("05.11", 0, 1000), alisaOdeme("06.11", 800), S("10.11", 300), A("11.11", 200)], bekle: [0, 0, -100, 0], ayni: true },

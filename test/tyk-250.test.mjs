@@ -7,7 +7,8 @@ import { buildObligations, calendarState, lockAtOf, lockHistory } from "../serve
 import { allocate } from "../server/lib/plans.mjs";
 
 let seq = 0;
-const at = (date, n = 0) => `${date}T09:${String(10 + (n % 50)).padStart(2, "0")}:00.000Z`;
+// Kayıt anları birbirinden ayrıdır: aynı güne aynı milisaniyede yazılmış iki kaydın sırası yazım sırasıdır, ters çevrilen girdide o da ters döner (değişmezlerin "girdi sırası" denetimi).
+const at = (date, n = 0) => `${date}T09:${String(10 + (n % 50)).padStart(2, "0")}:00.${String(Math.floor(n / 50) % 1000).padStart(3, "0")}Z`;
 // Satır kurucuları (lib/accounts.mjs accountLedger satır biçimi).
 const sale = (id, date, amount, dueDate = "", extra = {}) => ({ inv: { id, kind: "sale", status: "issued", payable: amount, dueDate, planId: "", ...extra }, line: { id: `l-${id}`, origin: "invoice", kind: "debt", sourceId: id, date, at: at(date, seq++), debit: amount, credit: 0 } });
 const purchase = (id, date, amount, dueDate = "") => ({ inv: { id, kind: "purchase", status: "issued", payable: amount, dueDate, planId: "" }, line: { id: `l-${id}`, origin: "invoice", kind: "credit", sourceId: id, date, at: at(date, seq++), debit: 0, credit: amount } });
