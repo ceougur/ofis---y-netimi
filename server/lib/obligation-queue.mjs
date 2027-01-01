@@ -794,7 +794,7 @@ const prepaidOf = (state, previous = null) => {
     const { advance, trim, front = [], extra = 0 } = card.wanted;
     // S-258-64 = A: karttan para alınmışsa taksitlere bölünmemiş kısım da ölçülür (1c: para o kısma, borcun kendi vadesiyle sıraya girerek yazılır).
     const whole = card.payments.length && !card.guess ? [...(card.wholeFrom || [])].map(([key, amount]) => ({ vade: state.itemByKey.get(key).vade, amount })).sort((a, b) => (a.vade < b.vade ? -1 : a.vade > b.vade ? 1 : 0)) : [];
-    if (advance > 0 || whole.length || front.length || (trim > 0 && (card.payments.length || previous?.has(card.planId)))) out.set(card.planId, { advance, trim, whole, front, extra });
+    if (advance > 0 || whole.length || front.length || extra || (trim > 0 && (card.payments.length || previous?.has(card.planId)))) out.set(card.planId, { advance, trim, whole, front, extra });
   }
   return out.size ? out : null;
 };
@@ -1744,7 +1744,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     card.advanceSet = advanceSet;
     // S-258-9 = A: kartın açılırken içine aldığı borçlardan (bölünmemiş kısmıyla) bugün eksilen tutar (borç → kuruş); missing: kartın bugünkü tutarına yetmeyen kısım (iadenin küçülttüğü kadarı düşülmüş).
     // Mahsup Et'in karttan düştüğü pay ikisini de aşmaz. Önceki kartların bölünmemiş kısmının durduğu pay (wholeMark) onlarındır.
-    const roomOn = key => (itemByKey.has(key) ? Math.max(0, itemByKey.get(key).left - (itemByKey.get(key).wholeMark || 0)) : Infinity);
+    const roomOn = key => (itemByKey.has(key) ? Math.max(0, itemByKey.get(key).left - (itemByKey.get(key).wholeMark || 0) - (itemByKey.get(key).shifted || 0)) : Infinity);
     card.roomAt = new Map(candidates.map(target => [target.key, roomOn(target.key)]));
     const short = plan ? new Map(forcedCard.whole || []) : null;
     for (const entry of plan || []) short.set(entry.key, (short.get(entry.key) || 0) + entry.take);
@@ -1806,7 +1806,10 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
         gone -= part;
       }
     }
-    card.measure = { preA, overhang, preDebt, short, missing, wholeAt: forcedCard?.whole || null, set: advanceSet || items.filter(item => item.sign > 0 && DEBT_KINDS.has(item.kind) && !item.ownCard && eligible(item)) };
+    // Mahsup Et bu kartın ilk taksitinden düştüğü için almadığı pay: aynı borcun sonraki kartı onu taşır; ölçüsünde borç açığı sayılmaz.
+    const only = !card.guess && short?.size === 1 ? [...short.keys()][0] : "";
+    if (card.extra > 0 && itemByKey.has(only)) itemByKey.get(only).shifted = (itemByKey.get(only).shifted || 0) + card.extra;
+    card.measure = { only, preA, overhang, preDebt, short, missing, wholeAt: forcedCard?.whole || null, set: advanceSet || items.filter(item => item.sign > 0 && DEBT_KINDS.has(item.kind) && !item.ownCard && eligible(item)) };
     card.consumed = cap - preA - preDebt - leftover;
     card.capacity = capacity; // lateCovers (Y-1): kırpmadan önceki taksit toplamı
     card.wanted = { advance: preA, trim: overhang + preDebt + leftover };
@@ -2107,12 +2110,14 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   // S-258-9 = A (ET-17): kart açıldıktan sonra kartın borcuna yapılan Mahsup Et, tahsilat ve Alacak Yaz gibi kartın önce vadesi gelen açık kısmından düşer. Avansın, seçilen taksite alınan paranın ve
   // mahsuptan önce yazılmış kapanışların payı yerinde kalır; taksitlere bölünmemiş kısım borcun kendi vadesiyle sıradadır (payı borçta zaten eksik: taksitten düşen kadarı oraya geri döner — extra).
   const offsetUsed = new Map();
+  // Bir borcun birden çok kartı tek kart gibidir: mahsupları ortak, sıraları tek liste.
+  const groups = new Map();
   for (const card of measured) {
-    const { overhang, short, missing, wholeAt, set } = card.measure;
+    const { overhang, short, missing, set, only } = card.measure;
     const { advance, trim } = card.wanted;
     const natural = Math.max(0, trim - overhang - (card.extra || 0));
     let room = short ? Math.max(0, missing - advance) : natural;
-    if (!wholeAt) room = Math.min(room, natural);
+    if (!card.measure.wholeAt) room = Math.min(room, natural);
     const taken = []; // kapanışlar yazılış sırasıyla: { at, offset } Mahsup Et payı, { at, money } karttan alınan para, { at, inst, amount } taksitte yeri belli olan
     for (const target of short ? [...short.keys()].map(key => itemByKey.get(key)).filter(Boolean) : set) {
       let limit = short ? short.get(target.key) : Infinity;
@@ -2126,43 +2131,61 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
         taken.push({ at: closure.payer.at, offset });
       }
     }
-    if (!taken.length && !card.extra) continue;
-    for (const p of card.payments) taken.push({ at: p.line.devirOpening ? "" : String(p.line.at || ""), money: p.amount - (p.targeted || 0) });
-    for (const inst of card.installments) for (const c of inst.closures) {
-      if (c.reverse || c.payer?.kind === "advance" || c.payer?.key === `card:${card.planId}`) continue;
-      taken.push({ at: c.mode === "linked" ? "" : String(c.payer?.recorded || "\uffff"), inst, amount: c.amount });
+    const key = only || card;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push({ card, natural, taken });
+  }
+  for (const group of groups.values()) {
+    if (!group.some(({ card, taken }) => taken.length || card.extra)) continue;
+    const taken = group.flatMap(row => row.taken);
+    for (const { card } of group) {
+      for (const p of card.payments) taken.push({ card, at: p.line.devirOpening ? "" : String(p.line.at || ""), money: p.amount - (p.targeted || 0) });
+      for (const inst of card.installments) for (const c of inst.closures) {
+        if (c.reverse || c.payer?.kind === "advance" || c.payer?.key === `card:${card.planId}`) continue;
+        taken.push({ at: c.mode === "linked" ? "" : String(c.payer?.recorded || "\uffff"), inst, amount: c.amount });
+      }
     }
     taken.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
     // Karttan geri verilen para, kendisinden önce alınandan düşer.
-    let back = 0;
-    for (const row of [...taken].reverse()) {
-      if (row.money < 0) back -= row.money;
-      if (!(row.money > 0)) continue;
-      const cut = Math.min(back, row.money);
-      row.money -= cut;
-      back -= cut;
+    for (const { card } of group) {
+      let back = 0;
+      for (const row of [...taken].reverse()) {
+        if (row.card !== card) continue;
+        if (row.money < 0) back -= row.money;
+        if (!(row.money > 0)) continue;
+        const cut = Math.min(back, row.money);
+        row.money -= cut;
+        back -= cut;
+      }
     }
     // Sıra: vade; aynı vadede bölünmemiş kısım önce (borç karttan önce doğmuştur — s2).
-    const parts = [...[...(wholeAt || [])].map(([key, amount]) => ({ vade: itemByKey.get(key)?.vade || "", free: amount })), ...[...card.installments].sort(s2).map(inst => ({ inst, vade: inst.vade, free: inst.amount0 ?? inst.amount }))].sort((a, b) => (a.vade < b.vade ? -1 : a.vade > b.vade ? 1 : 0));
+    const parts = [...group.flatMap(({ card }) => [...(card.measure.wholeAt || [])].map(([key, amount]) => ({ card, vade: itemByKey.get(key)?.vade || "", free: amount }))), ...group.flatMap(({ card }) => card.installments).sort(s2).map(inst => ({ card: cards.get(inst.planId), inst, vade: inst.vade, free: inst.amount0 ?? inst.amount }))].sort((a, b) => (a.vade < b.vade ? -1 : a.vade > b.vade ? 1 : 0));
     const fill = (amount, list, cut = null) => {
       for (const part of list) {
         const take = Math.min(part.free, amount);
         if (!(take > 0)) continue;
         part.free -= take;
         amount -= take;
-        if (part.inst) cut?.set(part.inst.key, (cut.get(part.inst.key) || 0) + take);
+        if (part.inst) cut?.set(part.inst, (cut.get(part.inst) || 0) + take);
       }
     };
-    fill(advance, parts.filter(part => part.inst));
+    for (const { card } of group) fill(card.wanted.advance, parts.filter(part => part.inst && part.card === card));
     const cuts = new Map();
     for (const row of taken) {
       if (row.offset) fill(row.offset, parts, cuts);
       else if (row.inst) fill(row.amount, parts.filter(part => part.inst === row.inst));
-      else fill(row.money, parts);
+      else fill(row.money, parts.filter(part => part.card === row.card));
     }
-    const front = [...cuts];
-    const cut = front.reduce((sum, [, amount]) => sum + amount, 0);
-    card.wanted = { advance, trim: overhang + Math.max(natural, cut), front, extra: Math.max(0, cut - natural) };
+    const cutOf = card => [...cuts].filter(([inst]) => inst.planId === card.planId);
+    const total = list => list.reduce((sum, [, amount]) => sum + amount, 0);
+    let slack = Math.max(0, group.reduce((sum, row) => sum + row.natural, 0) - total([...cuts]));
+    for (const { card, natural } of group) {
+      const front = cutOf(card);
+      const cut = total(front);
+      const more = Math.min(slack, Math.max(0, natural - cut));
+      slack -= more;
+      card.wanted = { advance: card.wanted.advance, trim: card.measure.overhang + cut + more, front: front.map(([inst, amount]) => [inst.key, amount]), extra: cut + more - natural };
+    }
   }
   return { mode, items, itemByKey, cards, lockLinks, ownCoverRest };
 }
