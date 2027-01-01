@@ -37,9 +37,11 @@ const sil = (gun, sira) => elle(gun, (p, o) => p.ok("sil", p.api.del(p.w(`accoun
 const mahsup = (gun, sira, hareket, tutar) => elle(gun, (p, o) => p.mahsup(o.f[sira].id, "entry", o.h[hareket], tutar, g(gun)));
 const ayri = (gun, borcGunu, tutar, vade) => elle(gun, async (p, o) => { (o.h ||= []).push((await p.kayit(o.C, "debt", tutar, g(borcGunu), { dueDate: g(vade) })).entryId); });
 
-// bekle: [15.10, 26.10, 25.11, 20.12, 20.02 Gecikmiş] · bakiye · kart [Toplam, taksitlerin kalanı]
+// bekle: [15.10, 26.10, 25.11, 20.12, 20.02 Gecikmiş] · bakiye · ilk kart [Toplam, taksitlerin kalanı] · varsa kartın Kalan'ı
 const KART = mevcutKart("05.09", 1100, TAKSITLER);
 const ikiBorc = B => [B.yaz("02.09", 500, "20.10"), B.yaz("04.09", 600, "15.12"), KART];
+const UCUNCU = B => [B.yaz("06.09", 400, "20.01"), mevcutKart("07.09", 400, [["25.10", 200], ["10.01", 200]])];
+const TEK = B => [B.yaz("02.09", 500, "20.10"), mevcutKart("05.09", 500, [["05.11", 250], ["05.01", 250]])];
 const buyumemis = [[0, 0, 550, 550, 1100], 1100, [1100, [550, 550]]];
 const ORTAK = B => ({
   "artış yok": { adim: ikiBorc(B), bekle: buyumemis },
@@ -60,6 +62,15 @@ const ORTAK = B => ({
   // 1.100'lük kartın yalnız 550'si taksitli; bölünmemiş 550 ikinci borcun vadesiyle durur.
   "yarısı taksitli, 500 → 750": { adim: [...ikiBorc(B).slice(0, 2), mevcutKart("05.09", 1100, [["05.11", 550]]), B.degis("20.09", 0, 750)], bekle: [[0, 250, 800, 1350, 1350], 1350, [1100, [550]]] },
   "yarısı taksitli, 500 → 750 → 500": { adim: [...ikiBorc(B).slice(0, 2), mevcutKart("05.09", 1100, [["05.11", 550]]), B.degis("20.09", 0, 750), B.degis("22.09", 0, 500)], bekle: [[0, 0, 550, 1100, 1100], 1100, [1100, [550]]] },
+  // Yalnız 250'si taksitli kart: 300'ün 250'si ilk borcun bölünmemiş kısmını, 50'si taksiti kapatır; ikinci borcun artan kısmı kartın Kalan'ını (800) büyütmez.
+  "çeyreği taksitli, ikinci 600 → 850, ödeme": { adim: [...ikiBorc(B).slice(0, 2), mevcutKart("05.09", 1100, [["05.11", 250]]), B.degis("20.09", 1, 850), tahsilat("24.09", 300)], ikiz: [...ikiBorc(B).slice(0, 2), mevcutKart("05.09", 1100, [["05.11", 250]]), ayri("20.09", "04.09", 250, "15.12"), tahsilat("24.09", 300)], bekle: [[0, 0, 200, 1050, 1050], 1050, [1100, [200]], 800] },
+  // Sonra açılmış ikinci kart üçüncü borcundur: birincinin artan kısmını o da almaz.
+  "iki kart, 500 → 750": { adim: [...ikiBorc(B), ...UCUNCU(B), B.degis("20.09", 0, 750)], ikiz: [...ikiBorc(B), ...UCUNCU(B), ayri("20.09", "02.09", 250, "20.10")], bekle: [[0, 450, 1000, 1000, 1750], 1750, [1100, [550, 550]]] },
+  "iki kart, 500 → 750 → 500": { adim: [...ikiBorc(B), ...UCUNCU(B), B.degis("20.09", 0, 750), B.degis("22.09", 0, 500)], ikiz: [...ikiBorc(B), ...UCUNCU(B)], bekle: [[0, 200, 750, 750, 1500], 1500, [1100, [550, 550]]] },
+  // Kartla aynı gün yazılan alacak önce borçtan düşer (S97 = A), kartın son taksitlerinde görünür: artış geri alınınca kart yine açıldığı gibi.
+  "kartla aynı gün 200 alacak, 500 → 750 → 500": { adim: [...ikiBorc(B), kayit("05.09", "credit", 200), B.degis("20.09", 0, 750), B.degis("22.09", 0, 500)], ikiz: [...ikiBorc(B), kayit("05.09", "credit", 200)], bekle: [[0, 0, 550, 550, 900], 900, [1100, [550, 350]]] },
+  "tek borçlu kart, aynı gün 200 alacak, 500 → 750 → 500": { adim: [...TEK(B), kayit("05.09", "credit", 200), B.degis("20.09", 0, 750), B.degis("22.09", 0, 500)], ikiz: [...TEK(B), kayit("05.09", "credit", 200)], bekle: [[0, 0, 250, 250, 300], 300, [500, [250, 50]]] },
+  "tek borçlu kart, aynı gün 200 alacak, 500 → 750 → 400": { adim: [...TEK(B), kayit("05.09", "credit", 200), B.degis("20.09", 0, 750), B.degis("22.09", 0, 400)], ikiz: [...TEK(B), kayit("05.09", "credit", 200), B.degis("22.09", 0, 400)], bekle: [[0, 0, 150, 150, 200], 200, [400, [150, 50]]] },
   // Kart artıştan SONRA açıldı: 1.350'yi bölüştürür, azalış karttan düşer (S241 = A).
   "kart artıştan sonra açılır, 750 → 500": { adim: [B.yaz("02.09", 500, "20.10"), B.yaz("03.09", 600, "15.12"), B.degis("04.09", 0, 750), mevcutKart("05.09", 1350, [["05.11", 675], ["05.01", 675]]), B.degis("20.09", 0, 500)], bekle: [[0, 0, 425, 425, 1100], 1100, [1100, [425, 675]]] },
 });
@@ -90,11 +101,12 @@ describe("2.5.8 — karttaki borçlardan biri büyür: artan kısım kendi vades
       }
       Object.assign(r, await kos({ devirli, hucreler, okumalar: [...GUNLER, MAYIS], raporlu: false }));
     });
-    for (const [tur, H] of Object.entries(HUCRELER)) for (const [ad, { ikiz, bekle: [gecikmis, bakiye, [toplam, taksitler]] }] of Object.entries(H)) it(`${tur}: ${ad} — ${devirli ? `${DEVIR_GUNU} günü devredilmiş` : "devredilmemiş"}`, () => {
+    for (const [tur, H] of Object.entries(HUCRELER)) for (const [ad, { ikiz, bekle: [gecikmis, bakiye, [toplam, taksitler], kalan] }] of Object.entries(H)) it(`${tur}: ${ad} — ${devirli ? `${DEVIR_GUNU} günü devredilmiş` : "devredilmemiş"}`, () => {
       const no = `${tur}: ${ad}`;
       assert.deepEqual(GUNLER.map(gun => r[gun][no].gecikmis / 100), gecikmis, "Gecikmiş Borç: 15.10 · 26.10 · 25.11 · 20.12 · 20.02");
       const [kart] = r[SUBAT][no].kartlar;
       assert.deepEqual([r[SUBAT][no].bakiye / 100, kart.toplam / 100, kart.satirlar.map(row => Number(row.split("→")[1]) / 100)], [bakiye, toplam, taksitler], "bakiye, kartın Toplam'ı, taksitlerin kalanı");
+      if (kalan) assert.equal(kart.kalan / 100, kalan, "kartın Kalan'ı");
       if (ikiz) for (const gun of [...GUNLER, MAYIS]) assert.deepEqual(kisa(r[gun][no]), kisa(r[gun][`${no} — ikiz`]), `ikizi, ${gun}`);
     });
   }

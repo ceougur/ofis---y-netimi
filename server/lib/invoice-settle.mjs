@@ -671,7 +671,7 @@ function settleLedgerOnce({ lines, invoices, links = new Map(), chequeEvents = n
     // bütün açık borç s2 sırasıyla). Önceden en YENİ borçtan (newestFirst) — kuyruk başka kalemi seçiyordu.
     const opened = passes(known, knownOffsets, coverage, false).receivable.obligations;
     // S-258-113 = A: karttan sonra büyüyen borcun artan kısmı kartın değildir (kuyrukla aynı; bu kalemler yalnız bu kartın ölçüsüdür).
-    if (plan.base) for (const item of opened) if (!item.planned && item.free > 0) item.free -= grownPart(plan.base, coverGet.id(item), coverGet.amount(item), item.free);
+    if (plan.base && !plan.debt) for (const item of opened) if (!item.planned && item.free > 0) item.free -= grownPart(plan.base, coverGet.id(item), coverGet.amount(item), item.free);
     const { chosen, candidates, sure } = coverChoice(plan, opened, known);
     const taken = item => parts.get(item.lineId) || 0;
     for (const reserved of [item => wholeHeld.get(item.lineId) || 0, () => 0]) for (const item of chosen) {

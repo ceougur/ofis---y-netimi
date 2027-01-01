@@ -2841,7 +2841,9 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const write = () => {
       for (const { seq, cover } of found) {
         const debt = cover.sole && !(cover.sole.outside > 0.005) ? debtIdOf(cover.sole.key) : "";
-        const base = (!debt || cover.near) && cover.base ? [JSON.stringify(cover.base)] : [];
+        // Borcu belli kartta yalnız o borcun tutarı; değilse carinin bütün borçlarınınki.
+        const kept = debt && !cover.near ? (cover.base?.[debt] ? { [debt]: cover.base[debt] } : null) : cover.base;
+        const base = kept ? [JSON.stringify(kept)] : [];
         store.run(`UPDATE audit_events SET payload_json = json_set(payload_json, '$.coverDebt', ?${cover.near ? ", '$.coverSame', 1" : ""}${base.length ? ", '$.coverBase', json(?)" : ""}) WHERE rowid = ?`, debt, ...base, seq);
       }
     };
@@ -3023,6 +3025,11 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     for (const [planId, row] of coverageNow(accountId, user) || []) if (row.wholeOn?.[`inv:${invoiceId}`] > 0.005) out.set(planId, shareOf(row, `inv:${invoiceId}`));
     return out;
   }
+  // S-258-113 = A: kart açıldıktan sonra büyümüş borç geri azalınca önce artan kısım gider, kart yalnız yetmeyen kadar küçülür. Dönüş: azalışın kartlara düşebilecek payı.
+  function beyondGrowth(view, key, decrease) {
+    const grew = [...(view?.coverage?.values() || [])].filter(row => row.debts.includes(key)).map(row => row.grew?.[debtIdOf(key)] || 0);
+    return grew.length ? roundMoney(decrease - Math.min(decrease, ...grew)) : decrease;
+  }
   // Dönüş: { ids, cuts: { [kart]: { cut, items, rest, closed } } } — cuts Silinenler'deki kayda yazılır; borç geri yüklenince kart aynı taksitlerle geri büyür (regrowForDebt).
   function shrinkForDebt(user, accountId, covers, decrease, note, { removed = false } = {}) {
     const cuts = {};
@@ -3033,14 +3040,15 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       // Taksitlere bölünmemiş kısımdan kesilen pay: geri yüklemede yalnız kartın tutarına döner, taksit olmaz.
       row.rest = roundMoney((row.rest || 0) + cut - items.reduce((sum, item) => sum + (Number(item.take) || 0), 0));
     };
-    if (!covers || !(decrease > 0.005)) return { ids: [], cuts };
-    const own = cutOwnCover(user, accountId, covers.before, { key: covers.key, amount: decrease, note, trace: true });
+    const limit = covers ? beyondGrowth(covers.before?.view, covers.key, decrease) : 0;
+    if (!(limit > 0.005)) return { ids: [], cuts };
+    const own = cutOwnCover(user, accountId, covers.before, { key: covers.key, amount: limit, note, trace: true });
     for (const cut of own || []) {
       add(cut.id, cut.cut, cut.items);
       if (cut.freed) cuts[cut.id].freed = cut.freed;
     }
     const after = own ? null : coverageNow(accountId, user);
-    let room = decrease;
+    let room = limit;
     for (const [planId, { was, share }] of own ? [] : covers.shares) {
       const items = [];
       const cut = shrinkPlan(user, planId, roundMoney(Math.min(room, Math.max(0, was - taken(after?.get(planId))))), note, { log: items, share });
@@ -3197,5 +3205,5 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // ikinci kez saymaz; aktarma "kartı var" der.
   const linkedCases = source => new Set(store.all("SELECT case_key AS k FROM plans WHERE deleted_at IS NULL AND case_key <> '' AND case_source = ?", source || "").map(row => row.k));
 
-  return { restoreItem, restoreGroup, coverBefore, cutOwnCover, leftBefore, isCover, respreadPlan, respreadDiscount, respreadAfter, respreadRestored, lastDiscountedCard, carryDiscounts, discountGuard, discountLeft, assertDiscountBack, assertDiscountDay, assertDiscountEdit, assertDiscountHome, shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, invoiceCovers, invoiceShares, assertRestorable, assertRestoredFits, assertCloseOpen, bouncedOf, assertRoom, collectRoom: planId => roomOf(planId)?.left ?? null, closeDayOf, trimCovers, shrinkPlan, shrinkListed, shrinkTail, heldOwnRemaining, cutTargets, settleCoverOnCancel, debtCovers, shrinkForDebt, regrowForDebt, settleGrown, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, nameCoverDebts, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
+  return { restoreItem, restoreGroup, coverBefore, cutOwnCover, beyondGrowth, leftBefore, isCover, respreadPlan, respreadDiscount, respreadAfter, respreadRestored, lastDiscountedCard, carryDiscounts, discountGuard, discountLeft, assertDiscountBack, assertDiscountDay, assertDiscountEdit, assertDiscountHome, shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, invoiceCovers, invoiceShares, assertRestorable, assertRestoredFits, assertCloseOpen, bouncedOf, assertRoom, collectRoom: planId => roomOf(planId)?.left ?? null, closeDayOf, trimCovers, shrinkPlan, shrinkListed, shrinkTail, heldOwnRemaining, cutTargets, settleCoverOnCancel, debtCovers, shrinkForDebt, regrowForDebt, settleGrown, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, nameCoverDebts, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
 }

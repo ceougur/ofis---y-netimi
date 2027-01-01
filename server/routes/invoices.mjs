@@ -3781,7 +3781,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   }
   // 2.5.0 İzleyen küçük tur — S234-c (§19.5): Düzenle'den önceki kart payları (pre) ile sonrası arasındaki azalış kadar her kart karar (4) ile küçülür (shrinkPlan — kalanla sınırlı, fazlası avans);
   // carinin borcundan büyük kalan kartlar iadedeki gibi kırpılır (trimCovers). Kesim kaydı yazılmaz (iade belgesi yok; artırma kartı büyütmez — SK-42 (b) bugünkü davranış).
-  // limit: faturanın azalan tutarı — kart payındaki azalış onu aşamaz (Düzenle'deki öbür değişiklik — ör. eklenen peşin — kartı küçültmez).
+  // decrease: faturanın azalan tutarı — kart payındaki azalış onu aşamaz (Düzenle'deki öbür değişiklik — ör. eklenen peşin — kartı küçültmez).
   // S241 = A (§20.1): dönüş — kesilen tutar ve taksitler kart kart (iade belgesinin coverCuts / coverCutItems'ı gibi; çağıran faturanın editCuts kaydına yazar).
   // S-258-62 = A: faturanın borcu before.change kadar azaldı — fatura Mevcut Borç kartındaysa o kart (bölünmüşse kartlar) küçülür (plans.cutOwnCover); değilse null.
   const cutCoverOf = (user, accountId, invoiceId, before, note, dry = false) => (before?.view ? plans().cutOwnCover(user, accountId, before, { key: `inv:${invoiceId}`, amount: before.change, note, dry }) : null);
@@ -3790,8 +3790,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const list = (own || []).filter(cut => cut.freed > 0.005);
     return list.length ? Object.fromEntries(list.map(cut => [cut.id, cut.freed])) : null;
   };
-  function shrinkCoversByEdit(user, pre, touched, note, limit, shares, before) {
+  function shrinkCoversByEdit(user, pre, touched, note, decrease, shares, before) {
     const out = { cuts: {}, items: {} };
+    const limit = plans().beyondGrowth(before?.view, `inv:${pre.row.id}`, decrease);
+    if (!(limit > 0.005)) return out;
     const own = cutCoverOf(user, pre.row.accountId, pre.row.id, { ...before, change: limit }, note);
     if (own) {
       for (const cut of own) touched.plans.add(cut.id);
