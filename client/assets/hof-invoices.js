@@ -1604,6 +1604,9 @@
   // 2.8: "Kalanın Tamamını Öde" / "… Tahsil Et" (önceki "Tamamı Peşin"): kalan = ödenecek − girilen bütün ödemeler; tıklanınca yol sorulur.
   const payableOf = form => (form.calc ? form.calc.try?.payable ?? form.calc.totals.payable : 0);
   const restOf = form => Math.round((payableOf(form) - paidSum(form)) * 100) / 100;
+  // 2.5.8 (S-258-92 = A): "Kalanın Tamamını …" carinin avansını yeniden istemez; avansı düğmeye basılınca sunucu söyler (calc.credit).
+  const restDue = form => Math.max(0, Math.round((restOf(form) - (form.calc?.credit || 0)) * 100) / 100);
+  const creditNote = form => (form.calc?.credit > 0 && restOf(form) > 0.004 ? ` (${tlText(Math.min(form.calc.credit, restOf(form)))} avans düşüldü)` : "");
   const restVerb = form => (["sale", "smm", "purchase_return"].includes(form.kind) ? "Kalanın Tamamını Tahsil Et" : "Kalanın Tamamını Öde");
   function renderPay() {
     const form = view.form;
@@ -1639,7 +1642,7 @@
         ${form.kind === "purchase" && chequeOk && (!form.portfolio || form.portfolioOwn) ? '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="pay-endorse">Portföyden Ciro Et</button>' : ""}
         <button type="button" class="hof-button hof-button-small" data-act="pay-rest" ${restOf(form) > 0.004 ? "" : "disabled"}>${esc(restVerb(form))}</button>
       </div>
-      <div class="hof-inv-pay-choose" data-pay-choose hidden><span>Kalan <b data-pay-choose-amount>${esc(money(Math.max(0, restOf(form))))}</b> hangi yolla ${paySign() > 0 ? "tahsil edilsin" : "ödensin"}?</span>${payWays(form.kind).map(method => `<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="pay-rest-method" data-method="${esc(method)}">${esc(methodLabel(method))}</button>`).join("")}<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="pay-rest-cancel">Vazgeç</button></div>
+      <div class="hof-inv-pay-choose" data-pay-choose hidden><span>Kalan <b data-pay-choose-amount>${esc(money(restDue(form)))}</b><small data-pay-choose-credit>${esc(creditNote(form))}</small> hangi yolla ${paySign() > 0 ? "tahsil edilsin" : "ödensin"}?</span>${payWays(form.kind).map(method => `<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="pay-rest-method" data-method="${esc(method)}">${esc(methodLabel(method))}</button>`).join("")}<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="pay-rest-cancel">Vazgeç</button></div>
       <div data-pay-rest>${restBlock}</div>`;
     const box = slot.querySelector("[data-pay-rest]");
     if (box) box.hofHtml = restBlock;
@@ -1990,6 +1993,11 @@
   const tlText = value => `${new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(value) || 0)} TL`; // cümlede ek alır: "5.000,00 TL'nin"
   function advanceHtml(form) {
     const a = form.calc?.advance;
+    if (!asksAdvance(form) && form.calc?.credit > 0) {
+      const credit = tlText(form.calc.credit);
+      const text = form.kind === "purchase" ? `Bu cariye verilmiş ${credit} avans var; fatura kaydedilince kendiliğinden düşer, yeniden ödemeyin.` : `Bu carinin ${credit} avansı var; ${form.kind === "smm" ? "makbuz" : "fatura"} kaydedilince kendiliğinden düşer, Peşin'e yeniden yazmayın.`;
+      return `<div class="hof-inv-advance" data-advance><p>${esc(text)}</p></div>`;
+    }
     if (!a || !asksAdvance(form)) return "";
     const planned = form.pay.rest === "installments";
     const gone = a.note;
@@ -2017,7 +2025,9 @@
     const button = body()?.querySelector('[data-pay] [data-act="pay-rest"]');
     if (button) button.disabled = !(rest > 0.004);
     const amount = body()?.querySelector("[data-pay] [data-pay-choose-amount]");
-    if (amount) amount.textContent = money(Math.max(0, rest));
+    if (amount) amount.textContent = money(restDue(form));
+    const credit = body()?.querySelector("[data-pay] [data-pay-choose-credit]");
+    if (credit) credit.textContent = creditNote(form);
     if (!(rest > 0.004)) {
       const choose = body()?.querySelector("[data-pay] [data-pay-choose]");
       if (choose) choose.hidden = true;
@@ -2243,7 +2253,7 @@
     try {
       // 2.4.3 (uzman UX2): düzenlenen iadenin kimliği — sunucu iadenin kendi miktarını "önce iade edilen" saymaz (tam iade Düzenle'de kaydedilir).
       // 2.4.4 (UX15): Düzenle'de her belgenin kimliği — sunucu numara/tarih çakışmasını Düzenle kuralıyla söyler.
-      const calc = await HOF.api("/api/workspace/invoices/calc", { method: "POST", body: { ...docBody(form), ...(asksAdvance(form) ? { payment: payBody(form) } : {}), ...(form.modifyId || ((isReturn(form.kind) || asksAdvance(form)) && form.id) ? { existingId: form.modifyId || form.id } : {}) } });
+      const calc = await HOF.api("/api/workspace/invoices/calc", { method: "POST", body: { ...docBody(form), ...(asksAdvance(form) ? { payment: payBody(form) } : {}), ...(form.askCredit ? { askCredit: true } : {}), ...(form.modifyId || ((isReturn(form.kind) || asksAdvance(form)) && form.id) ? { existingId: form.modifyId || form.id } : {}) } });
       if (ticket !== calcTicket || view.form !== form) return;
       form.calc = calc;
       form.calcError = "";
@@ -2751,8 +2761,11 @@
       const choose = body()?.querySelector("[data-pay] [data-pay-choose]");
       if (!choose) return;
       choose.hidden = !choose.hidden;
-      if (!choose.hidden) choose.querySelector('[data-act="pay-rest-method"]')?.focus();
-      return;
+      if (choose.hidden) return;
+      choose.querySelector('[data-act="pay-rest-method"]')?.focus();
+      if (form.askCredit || !["sale", "smm", "purchase"].includes(form.kind)) return;
+      form.askCredit = true;
+      return scheduleCalc(0);
     }
     if (act === "pay-rest-cancel") {
       const choose = body()?.querySelector("[data-pay] [data-pay-choose]");
@@ -2768,10 +2781,10 @@
       const job = (async () => {
         await flushCalc();
         if (view.form !== form) return;
-        const rest = restOf(form);
+        const rest = restDue(form);
         if (!(rest > 0.004)) {
           renderPay();
-          HOF.toast("Kalan tutar yok; ödeme tamam.", { type: "info" });
+          HOF.toast(restOf(form) > 0.004 ? "Kalan tutar yok; carinin avansı karşılıyor." : "Kalan tutar yok; ödeme tamam.", { type: "info" });
           return;
         }
         index = form.pay.cash.findIndex(item => item.method === method && !(amountNum(item.amount) > 0));

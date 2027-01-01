@@ -626,7 +626,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // 2.5.8 Siparişten fatura (lib/invoice-order.mjs): bağ satırda, kalan denetimi yazma işleminin içinde.
   const orderLinks = createInvoiceOrder({ store, offers, renewing: () => Boolean(period?.oturum) });
 
-  const advanceFor = createInvoiceAdvance({ store });
+  const { advanceFor, creditFor } = createInvoiceAdvance({ store });
 
   // ---------- Okuma ----------
   const INVOICE_SQL = `SELECT i.id, i.kind, i.scenario, i.status, i.series, i.year, i.seq, i.number, i.ettn, i.issue_date AS issueDate, i.issue_time AS issueTime, i.account_id AS accountId,
@@ -4962,6 +4962,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // Alıcı denetimi bir kez (partyProblems = partyIssues'un metinleri; kayıt ve gönderim denetimi aynı fonksiyondan).
     const orderForm = orderLinks.formView(doc, editedId);
     const advance = advanceView(user, body, doc, editedId);
+    // S-258-92: "Kalanın Tamamını …" düğmesine basılınca sorulur.
+    const credit = body.askCredit && doc.account.id && ["sale", "smm", "purchase"].includes(doc.kind) ? creditFor({ accountId: doc.account.id, payable: doc.kind === "purchase", exceptId: edited?.id || "", ownCheques: edited ? ownCheques(edited.id).map(item => item.id) : [] }) : 0;
     const buyerIssues = doc.profile === "KAGIT" ? [] : partyIssues(doc.party, { profile: buyerProfileOf(doc.profile), role: "buyer", payable: c2(doc.money.payable) });
     ok(res, {
       kind: doc.kind,
@@ -4978,6 +4980,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       try: { net: c2(doc.money.net), vat: c2(doc.money.vat), withheld: c2(doc.money.withheld), stoppage: c2(doc.money.stoppage), payable: c2(doc.money.payable) },
       amountInWords: amountInWords(c2(t.payable), doc.currency),
       ...(advance ? { advance } : {}),
+      ...(credit > 0 ? { credit } : {}),
       party: doc.party,
       partyProblems: buyerIssues.map(issue => issue.text),
       // 2.4.4 (uzman UX9): sorunların cari kartındaki alanları — fatura formu "Cariyi Düzenle"de bunları zorunlu işaretler (denetimin kendisi değişmez).

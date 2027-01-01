@@ -17,15 +17,24 @@ export function createInvoiceAdvance({ store }) {
   const input = () => (inputs ||= createObligationInput({ store }));
   const linesOf = accountId => input().ledgerLines({ ids: [accountId], plans: (accountLines ||= createAccountLines({ store })).ledgerPlansOf([accountId]) }).get(accountId) || [];
 
+  const isOwn = ({ exceptId = "", ownCheques = [], planId = "" }) => {
+    const cheques = new Set(ownCheques);
+    return line => Boolean(exceptId) && ((line.origin === "invoice" && line.sourceId === exceptId) || (line.origin === "cheque" && cheques.has(line.sourceId)) || (Boolean(planId) && line.planId === planId));
+  };
+  const planOf = exceptId => (exceptId ? store.get("SELECT plan_id AS planId FROM invoices WHERE id = ?", exceptId)?.planId || "" : "");
+  /** S-258-92: carinin bu belgeden önceki avansı, TL (payable: tedarikçiye verilmiş avans) — belge bütünüyle ödenince cari sıfır kalsın diye "Kalanın Tamamını …" bunu yeniden istemez. */
+  function creditFor({ accountId, payable = false, exceptId = "", ownCheques = [] }) {
+    const own = isOwn({ exceptId, ownCheques, planId: planOf(exceptId) });
+    const net = linesOf(accountId).reduce((sum, line) => (own(line) ? sum : sum + cents(line.credit) - cents(line.debit)), 0);
+    return Math.max(0, payable ? -net : net) / 100;
+  }
   /**
    * Dönüş: { reached: faturaya ulaşan para (kuruş; çağıran fatura toplamı − peşin ile sınırlar), received: o güne kadar alınmış para satırları }. exceptId: düzenlenen fatura (kendi satırları, peşini, çeki ve kartı sayılmaz); at: onun defterdeki ilk anı (sırası değişmesin; '' = günün sonu);
    * ownCheques: onun evrakının kimlikleri; openDue: taksitsiz (açık hesap) faturanın vadesi — o fatura borç sırasında taksitli gibi önce kendi günüyle değil vadesiyle durur.
    */
-  return function advanceFor({ accountId, date, exceptId = "", at = "", ownCheques = [], openDue = "" }) {
-    const own = exceptId ? store.get("SELECT plan_id AS planId FROM invoices WHERE id = ?", exceptId)?.planId || "" : "";
-    const cheques = new Set(ownCheques);
-    const lines = linesOf(accountId).filter(line =>
-      !(exceptId && ((line.origin === "invoice" && line.sourceId === exceptId) || (line.origin === "cheque" && cheques.has(line.sourceId)) || (own && line.planId === own))) && !(line.date > date && isMoneyIn(line)));
+  function advanceFor({ accountId, date, exceptId = "", at = "", ownCheques = [], openDue = "" }) {
+    const own = isOwn({ exceptId, ownCheques, planId: planOf(exceptId) });
+    const lines = linesOf(accountId).filter(line => !own(line) && !(line.date > date && isMoneyIn(line)));
     const moment = at || "9999-12-31T23:59:59.999Z";
     const base = { label: "", note: "", method: "", invoiceId: "", date, at: moment, debit: 0, credit: 0 };
     const probe = [
@@ -45,5 +54,6 @@ export function createInvoiceAdvance({ store }) {
     // Formun cümlesi (S-258-56): son günlerde alınan paranın ne kadarı bu faturaya kalıyor.
     const received = lines.filter(line => line.date <= date && isMoneyIn(line)).map(line => ({ date: line.date, minor: cents(line.credit), here: paidBy.reduce((sum, closure) => sum + (closure.lineId === line.id ? closure.minor : 0), 0) }));
     return { reached, received };
-  };
+  }
+  return { advanceFor, creditFor };
 }

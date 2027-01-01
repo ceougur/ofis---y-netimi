@@ -387,6 +387,60 @@ try {
     esit([await taksitler(f), await kalan(s.id)], [[5000, 5000, 5000, 5000, 5000], [0]], "banka yetkisi olmayan satışçının faturası: 5 × 5.000");
   });
 
+  await adim("15. Kalanın Tamamını Tahsil Et avansı yeniden istemez (S-258-92)", async () => {
+    const yol = async (soru, method = "cash") => {
+      await page.click(`${F} [data-act="pay-rest"]`);
+      await yazi(`${F} [data-pay-choose]`, soru, "soru");
+      await page.click(`${F} [data-act="pay-rest-method"][data-method="${method}"]`);
+      await page.waitForFunction(sel => document.querySelector(sel)?.value, `${F} [data-pay="cash"][data-i="0"][data-f="amount"]`, { timeout: 8000 });
+      return page.inputValue(`${F} [data-pay="cash"][data-i="0"][data-f="amount"]`);
+    };
+    const yeni = async (cari, scenario, fiyat) => {
+      await o.kapat();
+      await page.evaluate(([account, kind]) => void window.HOF.invoices.open({ account, scenario: kind }), [await must("cari", api.get(`${W}/accounts/${cari}`)), scenario]);
+      await page.waitForSelector(`${F} ${satirAdi}`);
+      await kutu(`${F} ${satirAdi}`, "Montaj");
+      await kutu(satir(0, "unitPrice"), String(fiyat));
+      await page.waitForFunction(sel => !document.querySelector(sel)?.disabled, `${F} [data-act="pay-rest"]`, { timeout: 8000 });
+    };
+    const satirAdi = '[data-l="0"][data-f="name"]';
+    const a = await o.cari("Kaporalı Müşteri", "customer");
+    await o.hareket(a, { kind: "in", amount: 5000, date: "2026-11-03", method: "cash" });
+    const s = await siparisAc(a);
+    await donustur(s.id);
+    esit(await yol("Kalan ₺25.000,00 (5.000,00 TL avans düşüldü) hangi yolla tahsil edilsin?"), "25000", "siparişten gelen faturada Nakit satırı 25.000");
+    await yazi(`${F} [data-advance]`, "Bu carinin 5.000,00 TL avansı var; fatura kaydedilince kendiliğinden düşer, Peşin'e yeniden yazmayın.", "avans cümlesi durur");
+    await shot("15-kalan-avans");
+    await page.click(`${F} [data-act="pay-rest"]`);
+    await page.click(`${F} [data-act="pay-rest-method"][data-method="cash"]`);
+    ok(await icinde("body", "Kalan tutar yok; carinin avansı karşılıyor."), "ikinci basış yazmaz, nedenini söyler");
+    await kaydet();
+    await kartaDus();
+    esit(await o.bakiye(a), 0, "müşterinin borcu 0");
+
+    const b = await o.cari("Avanslı Müşteri", "customer");
+    await o.hareket(b, { kind: "in", amount: 500, date: "2026-11-03", method: "cash" });
+    await yeni(b, "service_sale", 1000);
+    const toplam = tutar => tutar.replace(/\./g, "").replace(",", ".");
+    const kdvli = Number(toplam((await o.metin(`${F} [data-rest-amount]`)).replace("₺", "")));
+    ok(!(await page.$(`${F} [data-advance]`)), "siparişsiz formda düğmeye basılmadan avans yazısı yok");
+    esit(Number(toplam(await yol("(500,00 TL avans düşüldü)", "cash"))), kdvli - 500, `siparişsiz faturada da avans düşer (toplam ${kdvli})`);
+    await yazi(`${F} [data-advance]`, "Bu carinin 500,00 TL avansı var; fatura kaydedilince kendiliğinden düşer", "nedeni yazar");
+    await shot("15-siparissiz");
+    await kaydet();
+    await kartaDus();
+    esit(await o.bakiye(b), 0, "borcu 0");
+
+    const c = await o.cari("Avanslı Tedarikçi", "supplier");
+    await o.hareket(c, { kind: "out", amount: 500, date: "2026-11-03", method: "cash" });
+    await yeni(c, "expense_purchase", 1000);
+    const alis = Number(toplam((await o.metin(`${F} [data-rest-amount]`)).replace("₺", "")));
+    esit(Number(toplam(await yol("hangi yolla ödensin?", "cash"))), alis - 500, "alışta tedarikçiye verilen avans düşer");
+    await yazi(`${F} [data-advance]`, "Bu cariye verilmiş 500,00 TL avans var; fatura kaydedilince kendiliğinden düşer, yeniden ödemeyin.", "alışta nedeni yazar");
+    await shot("15-alis");
+    await o.kapat();
+  });
+
   const denge = await must("Mutabakat Testi", api.get(`${W}/ledger/integrity`));
   esit(denge.ok, true, "Mutabakat Testi");
   esit(o.hatalar, [], "sayfa hatası yok");
