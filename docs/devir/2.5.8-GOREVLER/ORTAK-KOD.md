@@ -40,6 +40,14 @@ Okunacaklar, sırayla: görev metniniz → görevinizde adı geçen plan bölüm
 - Komşu sınamalar (yenileri): `iade-kilitten-sonra-258`, `odeme-silinince-iade-258`, `kapora-taksit-258`, `taksit-indirim-uc-258`, `tekrar-devir-258`, `cek-ocak-devir-258`, `siparis-devir-258`.
 - Aynı anda yazılan komşular: `degersiz` (borç sırası, şüpheli / değersiz, göç 72) · öbür oturum (raporların görünümü, üç raporun hazır gelmesi) · ana oturum (bağımsız kontrolün bulguları). Bu tabanın tam testi (yedincisi) aynı saatlerde koşar; kırmızısını ana oturum düzeltir.
 
+## Altıncı dalga (01.01.2027 14.45'den sonra başlayanlar; önceki bölümlerin maddeleri de geçerlidir, yalnız taban değişti)
+- Taban görev metnindeki commit'tir. Beşinci dalganın tabanına ek olarak içinde: Silineni Kurtarma (silinen fatura, taksit, mahsup, banka hesabı, POS, personel kartı geri yüklenir), Değersiz (göç 72), tekrarlayan faturanın eski devri (göç 73), hazır gelen üç rapor, görünüm turunun ilk iki payı ve S-258-98 … 110'un onaylı düzeltmeleri. Yanıtların tamamı A'dır, metinleri `docs/devir/2.5.8-SORULAR-8.md` ve `-9.md`.
+- BİR İŞİN İKİ TAKSİT KARTI TEK KART GİBİ ÇALIŞIR (S-258-100 = A). Bu ailede kullanıcının sözü kesindir: bundan sonra çıkan yeni uç durum DÜZELTİLMEZ, raporda yazılır; yalnız kendi değişikliğinizin getirdiği gerileme düzeltilir.
+- Kullanıcıya sorulmayı bekleyenler (bulgu değildir, düzeltilmez; sayısı değişirse raporda yazılır): açılışta alacağı olan müşteride "Kalanın Tamamını Tahsil Et" · bir kaporanın aynı günkü iki taksitli satışta birden düşmesi · taksitli faturayı büyütüp geri küçültünce kartın toplamı · iki faturası şüphelide olanda değersizin hangi faturadan düştüğü · stoktan açık hesap satış değersiz yazıldıktan sonra iade · kilitli yılda önce tahsilat, sonra iade · taksit hem karttan hem cariden ödenmişken iade · bir kısmı bölünmemiş tek kartta devirden sonra iade.
+- Komşu sınamalar (yenileri): `iki-kart-tek-kart-258`, `degersiz-kendi-faturasi-258`, `degersiz-borc-yaz-258`, `birlikte-geri-yukle-258`, `silinenler-yeni-turler-258`, `fatura-geri-yukle-258`, `tekrar-eski-devir-258`, `gorunum-rapor-258`, `gorunum-ekran-258`, `yerlesim-258`.
+- Aynı anda yazılan komşular: `gorunum-ekran` (`client/**`) · `iki-yonlu-iade` (`obligation-queue.mjs`, `invoice-settle.mjs`) · ana oturum (WhatsApp satırları, ekran senaryolarının kabulü, bağımsız kontrolün kalanları).
+- Ortak ağacın sekizinci tam testi 12.257 sınamada iki eski beklenti dışında yeşildi (ikisi düzeltildi); dokuzuncusu be60a8e70'te koşuyor.
+
 ## Kapsam
 - Yalnız görevinizdeki iş yazılır. Planın "ÇÖZÜM"ünden ayrılmanız gerekirse en basit yolu seçin, nedenini rapora yazın. Söylenenden geniş iş yok.
 - YENİ BULGU düzeltilmez: örneği (gerçek programda koşulmuş sayıyla), nedeni ve üç şıklı kısa soruyla rapora yazılır; kararı kullanıcı verir. Kendi değişikliğinizin getirdiği gerileme bulgu değildir, düzeltilir.
