@@ -1,4 +1,4 @@
-import { personsOf, samePerson } from "./dataset-bonds.mjs";
+import { layoutOf, personText, samePerson, signatureOf } from "./dataset-bonds.mjs";
 
 // Not, telefon, haciz (S-258-21) ve belgenin (S-258-82) yazıldığı veri sayfası: aynı Dosya No ofisin iki sayfasında iki ayrı kişinin olabilir. Tablolarda sayfa kolonu yok; sayfa, satırın
 // "eklendi" denetim kaydında durur (caseSource). Kimlik düzeltmede, silip geri yüklemede ve devirde aynı kalır. 2.5.8'den önce yazılan satırda sayfa yoktur.
@@ -10,34 +10,64 @@ const pagesWith = (table, column) =>
 const PAGES = `${pagesWith("dataset_rows", "dataset_key")} UNION SELECT page FROM (${pagesWith("records", "source_name")})`;
 
 const read = json => { try { return JSON.parse(json) || {}; } catch { return {}; } };
+// Bir kez okunup saklananlar: komşu satırlar ve kişi kolonu sayfanın sekmesi başına aynıdır (toplu raporda binlerce kayıt; ders 47).
+const keeper = () => {
+  const kept = new Map();
+  return (id, load) => {
+    if (!kept.has(id)) kept.set(id, load());
+    return kept.get(id);
+  };
+};
 /**
- * Numaranın o sayfadaki satırları (borçlu ile kefil ayrı satırda olabilir), ofisin programda yaptığı hücre düzeltmeleriyle: ekranda görünen ad. sample: kişi kolonunu tanımaya
- * yarayan satırlar, tablodaki hâliyle (ofisin eklediği "Baba Adı" sütunu kişi kolonu sayılmasın): kaydın kendisi, kendi sekmesinden komşuları (başka sekmenin kolonları başka
- * olabilir) ve programda eklenmiş kayıtlar.
+ * Kaydın bir sayfadaki satırları ve kişi kolonunu tanımaya yarayan örnekler. rows: [{ tab, position, added, values (tablodaki hâli), shown (programdaki hücre düzeltmeleriyle: ekranda görünen ad) }].
+ * Örnekler tablodaki hâliyledir (ofisin eklediği "Baba Adı" sütunu kişi kolonu sayılmasın): kaydın kendisi, kendi sekmesinden komşuları (başka sekmenin kolonları başka olabilir) ve programda
+ * eklenmiş kayıtlar. place: aynı yerdeki kayıtların ortak adı.
  */
-function recordAt(store, dataset, page, key) {
-  const rows = store.all("SELECT tab, position, values_json AS v FROM dataset_rows WHERE dataset_key = ? AND case_key = ? ORDER BY position LIMIT 20", page, key);
-  const added = store.all("SELECT values_json AS v FROM records WHERE source_name = ? AND case_key = ?", page, key);
-  const near = [...new Map(rows.map(row => [row.tab, row.position]))].flatMap(([tab, at]) => store.all("SELECT values_json AS v FROM dataset_rows WHERE dataset_key = ? AND position >= ? AND tab = ? ORDER BY position LIMIT 50", page, at - 25, tab));
-  const others = added.length ? store.all("SELECT * FROM (SELECT values_json AS v FROM records WHERE source_name = ?1 LIMIT 50) UNION ALL SELECT * FROM (SELECT values_json FROM dataset_rows WHERE dataset_key = ?1 ORDER BY position LIMIT 50)", page) : [];
-  const own = [...rows, ...added].map(row => ({ datasetKey: page, key, tab: row.tab, values: read(row.v) }));
-  return { rows: dataset.shownValues(own), sample: [...own.map(row => row.values), ...[...near, ...others].map(row => read(row.v))] };
+function caseAt(store, page, rows, once) {
+  const parsed = (sql, ...args) => store.all(sql, ...args).map(row => read(row.v));
+  const tabs = new Map(rows.filter(row => !row.added).map(row => [row.tab, row.position]));
+  const near = [...tabs].flatMap(([tab, at]) => once(JSON.stringify(["near", page, tab]), () => parsed("SELECT values_json AS v FROM dataset_rows WHERE dataset_key = ? AND position >= ? AND tab = ? ORDER BY position LIMIT 50", page, at - 25, tab)));
+  const added = rows.some(row => row.added);
+  const others = added ? once(JSON.stringify(["others", page]), () => parsed("SELECT * FROM (SELECT values_json AS v FROM records WHERE source_name = ?1 LIMIT 50) UNION ALL SELECT * FROM (SELECT values_json FROM dataset_rows WHERE dataset_key = ?1 ORDER BY position LIMIT 50)", page)) : [];
+  return { rows: rows.map(row => row.shown), sample: [...rows.map(row => row.values), ...near, ...others], place: [page, ...tabs.keys(), added] };
 }
+// Numaranın o sayfadaki satırları (borçlu ile kefil ayrı satırda olabilir).
+function recordAt(store, dataset, page, key, once) {
+  const rows = [
+    ...store.all("SELECT tab, position, values_json AS v FROM dataset_rows WHERE dataset_key = ? AND case_key = ? ORDER BY position LIMIT 20", page, key),
+    ...store.all("SELECT values_json AS v FROM records WHERE source_name = ? AND case_key = ?", page, key).map(row => ({ ...row, added: true })),
+  ].map(row => ({ datasetKey: page, key, tab: row.tab, position: row.position, added: row.added, values: read(row.v) }));
+  const shown = dataset.shownValues(rows);
+  return caseAt(store, page, rows.map((row, at) => ({ ...row, shown: shown[at] })), once);
+}
+// Kaydın kendi kişi kolonu: ad yalnız programda yazılmış olabilir, kendi satırı da örnektir.
+const ownLayout = (item, once) => once(JSON.stringify(["own", item.place, [...new Set(item.rows.flatMap(values => Object.keys(values)))]]), () => layoutOf([...item.rows, ...item.sample]));
 // İki sayfadaki kayıt: 2 = aynı kişi (adı aynı; telefonu, kimlik numarası çelişmiyor) · 1 = belli değil (adı ya da kimlik numarası aynı, ötekiler çelişiyor) · 0 = ayrı kişi ya da adı
 // okunamıyor. Kişi kolonu iki sayfada birlikte tanınır (tek satırlık sayfada "Alacaklı" ile "Borçlu" ayırt edilemez); ortak kolonları yoksa ya da ad yalnız programda yazılmışsa her
 // sayfanın kendi kolonundan okunur.
-function relation(a, b) {
-  const pairs = (left, right) => left.flatMap(p => right.map(q => [p, q]));
-  const all = personsOf([...a.rows, ...b.rows], [...a.sample, ...b.sample]);
-  let list = pairs(all.slice(0, a.rows.length), all.slice(a.rows.length));
-  if (!list.some(([p, q]) => (p.name && q.name) || (p.tax && q.tax))) list = pairs(...[a, b].map(item => personsOf(item.rows, [...item.rows, ...item.sample])));
+function relation(a, b, once) {
+  const pairs = (p, q) => a.rows.flatMap(left => b.rows.map(right => [signatureOf(left, p), signatureOf(right, q)]));
+  const both = once(JSON.stringify(["both", a.place, b.place]), () => layoutOf([...a.sample, ...b.sample]));
+  let list = pairs(both, both);
+  if (!list.some(([p, q]) => (p.name && q.name) || (p.tax && q.tax))) list = pairs(ownLayout(a, once), ownLayout(b, once));
   return Math.max(0, ...list.map(([p, q]) => (samePerson(p, q) ? 2 : (p.name && p.name === q.name) || (p.tax && p.tax === q.tax) ? 1 : 0)));
 }
 
-/** Numaranın bu sayfalardaki kaydı hep aynı kişinin mi (satırın yazıldığı sayfa bilinmiyorsa; Kayıt Notları ve Görevler raporu, S-258-88). */
-export function onePerson(store, dataset, key, pages) {
-  const [first, ...rest] = pages.map(page => recordAt(store, dataset, page, key));
-  return rest.every(item => relation(first, item) === 2);
+/** Toplu okuma (Raporlar): çağıranın elindeki satırlarla, kayıt başına yeni sorgu yok. rows: caseAt'inki. */
+export function peopleOf(store) {
+  const once = keeper();
+  return {
+    /** Satırın kişisi, ekranda yazdığı gibi; columns'tan (satırın gösterilecek hücreleri) biri zaten kişi ya da kurumsa, kişi kolonu yoksa "". */
+    nameBeyond(page, row, columns) {
+      const layout = ownLayout(caseAt(store, page, [row], once), once);
+      return columns.some(column => layout.people.includes(column)) ? "" : personText(row.shown, layout);
+    },
+    /** Numaranın bu sayfalardaki kaydı hep aynı kişinin mi (satırın yazıldığı sayfa bilinmiyorsa; Kayıt Notları ve Görevler raporu, S-258-88). places: [[sayfa, satırlar]]. */
+    isOne(places) {
+      const [first, ...rest] = places.map(([page, rows]) => caseAt(store, page, rows.slice(0, 20), once));
+      return rest.every(item => relation(first, item, once) === 2);
+    },
+  };
 }
 
 /**
@@ -47,10 +77,11 @@ export function onePerson(store, dataset, key, pages) {
 export function ownCaseRows(store, dataset, { key, page }) {
   // İki sayfadaki kaydın adı aynıysa aynı kişidir (aylık listeyi yeni sayfa olarak yükleyen ofis). Sayfalar bir kez okunur; numara tek sayfadaysa kişilere bakılmaz.
   let near = null;
+  const once = keeper();
   const load = () => {
     const pages = store.all(PAGES, key).map(row => row.page);
-    const mine = pages.length > 1 ? recordAt(store, dataset, page, key) : null;
-    return new Map(pages.map(item => [item, item === page ? 2 : mine ? relation(mine, recordAt(store, dataset, item, key)) : 0]));
+    const mine = pages.length > 1 ? recordAt(store, dataset, page, key, once) : null;
+    return new Map(pages.map(item => [item, item === page ? 2 : mine ? relation(mine, recordAt(store, dataset, item, key, once), once) : 0]));
   };
   return rows => {
     if (!rows.length) return rows;

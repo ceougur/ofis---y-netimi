@@ -274,6 +274,35 @@ describe("ET-30: aynı Dosya No iki sayfada", { concurrency: false }, () => {
     } finally { await kapat(); }
   });
 
+  // Dar kontrol (01.01.2027). Hangi yanlış kod geçerdi?: ilk iki dolu hücreyi yazan → "Açık", telefon; kişi sütununu hep ikinci sıraya koyan → "Karşı Taraf"; kayıt başına sayfaları yeniden okuyan → sorgu sayısı.
+  it("raporda kişinin adı: ikinci sütunu Durum olan tabloda, adı karta sonradan yazılan kayıtta, Dosya No'suz satırda; aylık liste iki sayfadayken kayıt başına sorgu açılmaz", async () => {
+    try {
+      const [H, TEL, ADET] = [["Dosya No", "Durum", "Müvekkil", "Telefon"], "05001112233", 120];
+      const kisi = i => `Kişi ${String.fromCharCode(65 + (i % 26))}${String.fromCharCode(65 + Math.floor(i / 26))} Soyadı`;
+      const liste = (durum, yaz = ad => ad) => [H, ...Array.from({ length: ADET }, (_, i) => [`2025/${i + 1}`, durum, yaz(kisi(i)), TEL])];
+      const ekim = await yukle("Ekim Liste", [["E", liste("Açık")]]);
+      await yukle("Aralık Liste", [["A", liste("Kapalı", ad => ad.toLocaleUpperCase("tr-TR"))]]);
+      const dava = await yukle("Dava", [["D", [["Dosya No", "Müvekkil", "Karşı Taraf"], ["2024/1", "Nur Tan", "Deniz İnşaat Ltd. Şti."], ["2024/2", "Eren Tan", "Ada Yapı A.Ş."], ["2024/3", "Ziya Ok", "Kaya Gıda Ltd. Şti."]]]]);
+      const nosuz = await yukle("No'suz", [["N", [["Kayıt Günü", "Durum", "Müvekkil"], ["10.10.2026", "Açık", "Can Ak"], ["11.10.2026", "Açık", "Ece Koç"]]]]);
+      const sayfada = (yol, body) => must(yol, api.post(ek(`${W}/${yol}`, `hofPage=${encodeURIComponent(ekim)}`), body));
+      await sayfada("records", { sourceName: "E", values: { __sheet: "E", "Dosya No": "2025/900", Telefon: TEL } });
+      await sayfada("overrides", { caseKey: "2025/900", field: "Müvekkil", value: "Zeynep Ak" });
+      for (let i = 0; i < ADET; i += 1) await notYaz(ekim, `2025/${i + 1}`, `eski ${i}`);
+      side.db.prepare("UPDATE audit_events SET payload_json = json_remove(payload_json, '$.caseSource') WHERE entity_id IN (SELECT id FROM notes WHERE note LIKE 'eski %') AND type = 'case.note.created'").run();
+      await notYaz(ekim, "2025/900", "sonradan");
+      await notYaz(dava, "2024/1", "dava");
+      await notYaz(nosuz, side.store.get("SELECT case_key AS k FROM dataset_rows WHERE dataset_key = ? ORDER BY position", nosuz).k, "no'suz");
+      const [oku, sorgular] = [side.store.all, []];
+      side.store.all = (sql, ...args) => { sorgular.push(sql); return oku.call(side.store, sql, ...args); };
+      let rows;
+      try { ({ rows } = await must("notlar", api.get(`${W}/report-center/notlar?preset=all`))); } finally { side.store.all = oku; }
+      const ad = Object.fromEntries(rows.map(row => [row[2], row[1]]));
+      assert.deepEqual([ad.sonradan, ad.dava, ad["no'suz"]], ["2025/900 · Zeynep Ak", "2024/1 · Nur Tan", "10.10.2026 · Can Ak"]);
+      assert.deepEqual(rows.filter(row => row[2].startsWith("eski ")).map(row => row[1].toLocaleUpperCase("tr-TR")), Array.from({ length: ADET }, (_, i) => `2025/${i + 1} · ${kisi(i)}`.toLocaleUpperCase("tr-TR")));
+      assert.ok(sorgular.length > 0 && sorgular.length < ADET, `kayıt başına sorgu: ${sorgular.length}`);
+    } finally { await kapat(); }
+  });
+
   it("çok sekmeli ve tek satırlık sayfa: alacaklısı aynı banka olan iki borçlu ayrı kişidir; borçlu ile kefilin satır sırası değişse de kişi aynıdır", async () => {
     try {
       const H = ["Dosya No", "Alacaklı", "Borçlu", "Tutar"];
