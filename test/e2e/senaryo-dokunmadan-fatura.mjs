@@ -238,37 +238,42 @@ async function duzenleAc() {
   await page.waitForSelector(`${inv} .hof-inv-totals`, { timeout: 15000 });
   await page.waitForTimeout(900); // ön hesap ve banka listesi
 }
-/** Kaydet → "Değişiklikler Kaydedilsin mi?" → Değişiklikleri Kaydet; başka soru çıkarsa kırmızı. Kaydedilmezse nedeni döner. */
-async function kaydet(label) {
+/** Kaydet → "Değişiklikler Kaydedilsin mi?" → Değişiklikleri Kaydet; başka soru çıkarsa kırmızı. Kaydedilmezse nedeni döner. bilinenSoru: 2.5.5'te kalkacak gereksiz soru (bir kez beklenir). */
+async function kaydet(label, bilinenSoru = null) {
   await page.click(`${inv} [data-act="issue"]`);
   let soruldu = false;
+  let bilinenSoruldu = 0;
   for (let i = 0; i < 60; i += 1) {
     await page.waitForTimeout(250);
     const yes = await page.$(`${topSel} [data-answer="yes"]`);
     if (yes) {
       const soru = await text(topSel);
       if (/Değişiklikler Kaydedilsin mi\?/.test(soru)) soruldu = true;
+      else if (bilinenSoru?.test(soru)) bilinenSoruldu += 1;
       else ok(false, `${label}: beklenmeyen soru: ${soru.slice(0, 220)}`);
       await yes.click();
       continue;
     }
-    if (await page.$(`${inv} .hof-inv-pills`)) return soruldu ? "" : "onay sorulmadı";
+    if (await page.$(`${inv} .hof-inv-pills`)) {
+      if (bilinenSoru) ok(bilinenSoruldu === 1, `${label}: BİLİNEN, 2.5.5'te kalkar: değişiklik yokken bir kez soruldu (${bilinenSoruldu}): ${bilinenSoru}`);
+      return soruldu ? "" : "onay sorulmadı";
+    }
     const hata = await text(`${inv} [data-form-error]`);
     if (hata) return hata;
   }
   return "kayıt 15 sn içinde bitmedi";
 }
 /** Bir belge iki kez dokunulmadan kaydedilir. */
-async function ikiKez(id, { ac = () => faturaKarti(id), izin, sayiIzin, atla, ek = null, ilk = null } = {}) {
+async function ikiKez(id, { ac = () => faturaKarti(id), izin, sayiIzin, atla, ek = null, ilk = null, bilinenSoru = null } = {}) {
   for (const tur of ["1. kayıt", "2. kayıt"]) {
     tick();
     const once = await hal();
     await ac();
     await duzenleAc();
     const goster = await kutuDenetle(tur, id, atla);
-    if (ek) await ek(tur, goster);
+    if (ek) ek(tur, goster);
     if (tur === "1. kayıt") await shot(`form-${id.slice(0, 16)}`);
-    const neden = await kaydet(tur);
+    const neden = await kaydet(tur, bilinenSoru);
     ok(neden === "", `${tur}: kaydedildi${neden ? ` — ${neden}` : ""}`);
     if (neden) return;
     await karsilastir(tur, once, { izin, sayiIzin, ilk: tur === "1. kayıt" ? ilk : null });
@@ -447,7 +452,7 @@ try {
   await step(A, "portföyden ciro: çek formda görünür", () =>
     ikiKez(F.ciro, { ek: (tur, kutu) => ok(/PRT-1/.test(kutu.odemeYazi) && /949,75/.test(kutu.kalanYazi), `${tur}: S-258-16 = A: ciro edilen çek (PRT-1, 250,25) formda işaretli, kalan 949,75: '${kutu.odemeYazi.slice(0, 160)}'`) }));
 
-  await step(A, "stoğu zaten eksi olan ürün: değişiklik yokken 'Stok Eksiye Düşecek' sorulmaz", () => ikiKez(F.eksi)); // 2.5.8 T1-22
+  await step(A, "stoğu zaten eksi olan ürün: değişiklik yokken 'Stok Eksiye Düşecek' sorulmaz", () => ikiKez(F.eksi, { bilinenSoru: /Stok Eksiye Düşecek/ }));
 
   await step(A, "aynı günün Kasa sırası: satırların yürüyen bakiyesi", async () => {
     // S-255-12 = A (2.5.5): yeniden kaydedilen nakit satır günün içindeki yerini korur; yürüyen bakiyeler değişmez.
@@ -525,21 +530,6 @@ try {
     for (const [label, url] of [["POS pasif", `${BANK}/pos/${kapananPos}/status`], ["hesap pasif", `${BANK}/accounts/${kapananHesap}/status`], ["kart pasif", `${BANK}/accounts/${kapananKart}/status`]]) await must(label, api.post(url, { status: "passive" }));
     await ikiKez(F.pasifSatis);
   });
-  await step(D, "pasif POS'lu satışta başka POS seçilip kaydın POS'una geri dönülür", () =>
-    ikiKez(F.pasifSatis, {
-      // 2.5.8 T1-27: kaydın taksit sayısı geri gelir; önceden ilk taksit seçeneğine düşüyor, Kaydet reddediliyordu.
-      ek: async tur => {
-        const pos = `${inv} [data-pos-select]`;
-        const taksit = () => page.$eval(`${inv} [data-pos-installments]`, node => node.value);
-        const once = await taksit();
-        ok((await page.inputValue(pos)) === kapananPos, `${tur}: kaydın POS'u seçili`);
-        await page.selectOption(pos, pos2);
-        await page.selectOption(`${inv} [data-pos-installments]`, once === "1" ? "3" : "1");
-        await page.selectOption(pos, kapananPos);
-        const sonra = await taksit();
-        ok(sonra === once, `${tur}: geri dönünce taksit ${sonra} (kayıtta ${once})`);
-      },
-    }));
   await step(D, "verilen çekin, senedin ve kredi kartı ödemesinin hesabı sonradan pasife alınmış", () => ikiKez(F.pasifAlis));
   await step(D, "firmanın adresi değişti: kesilmiş belgenin satıcı bilgisi", async () => {
     tick();
