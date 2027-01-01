@@ -218,6 +218,8 @@ async function fetchOne(api, request, side = "eski", company = null) {
       if (response.data.footer && JSON.stringify(response.data.footers) !== JSON.stringify([response.data.footer])) k10Problems.push(`UX24: ${request.url} footers ≠ [footer]`);
       data = rest;
     }
+    // 2.5.8 (S-258-38 = A): Hesap Planı Mizanı'nın satırı Büyük Defter'i açar; 2.0.26'da düğme yoktu, alan atılır (test/gorunum-rapor-258 tutar).
+    if (side === "yeni" && request.url.includes("/report-center/hesap-mizani") && data?.rowLinks) data = Object.fromEntries(Object.entries(data).filter(([key]) => key !== "rowLinks"));
     // 2.4.3 MM5 (bilerek): Nakit Akışı faturasız cari alacağını (kaynak "unbilled") hareket tarihinde beklenen giriş sayar; 2.0.26'da yoktu. Satırlar
     // ve gecikmişlerden bu kalemler çıkarılıp akış aynı işlevle (finance-report projection) yeniden kurulur; kalan her şey birebir karşılaştırılır.
     if (side === "yeni" && response.status === 200 && request.url.split("?")[0] === "/api/workspace/overview/nakit-akisi" && Array.isArray(data.rows)) {

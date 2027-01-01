@@ -60,8 +60,13 @@ export function withoutAdded(out) {
 }
 /**
  * Eski SÜRÜMÜN (gerçek kod) yanıtıyla karşılaştırma: yukarıdaki kodlar + 2.5.5'in yalnız METİN değişiklikleri ayrılır — dipnot 3'ün cümlesi (3.6/8) ve 600 / 602'nin hesap adı (S-MMI-3 = A).
- * Tutar, satır, sıra, öbür neden ve dipnotlar olduğu gibi kalır.
+ * Tutar, satır, sıra, öbür neden ve dipnotlar olduğu gibi kalır. 2.5.8 (S-258-38 = A): nedenlerin sonuna eklenen "nereye gidilir" sözü de ayrılır (test/gorunum-rapor-258 tutar).
  */
+const YOL_258 = [
+  " Yönetim › Sistem › Dönem Kilidi ve Mutabakat › Açılış Eşleştirme'den dağıtın.", " Yıl içinde giderilmez; Yıl Sonu Devri'nde kesinleşir.", " Eksik alış faturası varsa Faturalar'dan girin.",
+  " Yönetim › Yıl Sonu Devri'nden devredin.", " Defter Türü Fatura Ayarları › Firma Bilgisi'nden seçilir.",
+];
+const yolsuz = text => YOL_258.reduce((kalan, yol) => (kalan.endsWith(yol) ? kalan.slice(0, -yol.length) : kalan), text).replace("(Raporlar › Ana Defter › Defter Mutabakatı)", "(Defter Mutabakatı)");
 export function eskiSurumle(out) {
   const plain = value => {
     if (Array.isArray(value)) return value.map(plain);
@@ -70,6 +75,7 @@ export function eskiSurumle(out) {
     if (typeof copy.hesap === "string" && /^60[02](\.|$)/.test(copy.hesap) && "ad" in copy) copy.ad = "";
     if (typeof copy.account === "string" && /^60[02]$/.test(copy.account) && "name" in copy) copy.name = "";
     if (copy.kod === "kasa-banka-gider") copy.metin = "";
+    if (typeof copy.aciklama === "string") copy.aciklama = yolsuz(copy.aciklama);
     return copy;
   };
   return plain(out.kesinDegil ? withoutAdded(out) : out);

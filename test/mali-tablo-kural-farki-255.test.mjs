@@ -23,6 +23,7 @@ const FS = "/api/workspace/financial-statements";
 const CORRECTION = "/api/admin/ledger/rule-diff-correction";
 const reasonOf = out => out.kesinDegil.find(row => row.kod === "kural-farki") || null;
 const tl = minor => `${minor < 0 ? "−" : ""}${String(Math.floor(Math.abs(minor) / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ".")},${String(Math.abs(minor) % 100).padStart(2, "0")} TL`;
+const reversed = "Dönem Kilidi yokken Kural Farkı Düzeltme Fişi (Fiş 2026-000001) bu tarihte duruyordu; tutarı tabloda fazladan sayılıyor. Fiş 10.01.2027 tarihinde ters kaydedildi; o günden sonraki tablolarda yoktur.";
 const sentence = "Dönem Kilidi yokken Kural Farkı Düzeltme Fişi (Fiş 2026-000001) duruyor; tutarı tabloda fazladan sayılıyor. Fişi Yönetim › Sistem › Kural Farkı Düzeltme'den Ters Kaydedin.";
 
 async function correct(api) {
@@ -127,7 +128,7 @@ describe("2.5.5 tablo-2 H2 — kilitsiz dosyada düzeltme fişinin ayrıntısı 
         assert.deepEqual([january?.ayrinti, january?.aciklama], [extra, sentence.replace("2026-000001", "2027-000001")], "Ocak: yalnız kendi fişi");
         for (const [index, id] of [voucher.id, second.id].entries()) await must("ters kayıt", api.post(`/api/admin/ledger/vouchers/${id}/reverse`, { requestId: `t2-h2-ters-0000000${index}`, date: "2027-01-10" }));
         assert.deepEqual([await sheetReason(api, "2027-01-15"), await profitReason(api, "2027-01-01", "2027-01-15")], [null, null], "ters kaydedilmiş: neden yok");
-        assert.deepEqual(await at("2026-12-31"), [[...LINES[sinif]].sort(), sentence], "ters kayıttan önceki günün tablosu fişi hâlâ taşır");
+        assert.deepEqual(await at("2026-12-31"), [[...LINES[sinif]].sort(), reversed], "ters kayıttan önceki günün tablosu fişi hâlâ taşır; yapılacak iş yok, günü yazılır (S-258-38 = A)");
       } finally {
         await server.close();
         removeTestDir(root);
