@@ -80,6 +80,7 @@ import { registerCompanyRoutes } from "./routes/companies.mjs";
 import { registerGettingStartedRoutes } from "./routes/getting-started.mjs";
 import { createBackup } from "./lib/backup.mjs";
 import { applyStagedRestore, commonLayer, createCompanyBackups } from "./lib/company-backups.mjs";
+import { REPEAT_NOTICE_KEY } from "./lib/invoice-repeat.mjs";
 import { ARCHIVE_READ_ONLY_CODE, archiveFileOf, archiveKey, validYear } from "./lib/devir/archives.mjs";
 import { RENEW_SEND_BLOCKED, RENEW_WRITE_ALLOWED } from "./lib/devir/renew.mjs";
 import { archiveStatus, prepareArchive } from "./lib/devir/archive-open.mjs";
@@ -1617,7 +1618,7 @@ function buildApp(overrides, opening) {
       if (has("invoices")) {
         // 2.4.4: seriden ayrılmış (bırakılıp e-Belge olarak gönderilmiş) kâğıt numaralarının kaydı faturalardan türer; faturalar silinince MAX(seq) gibi o da
         // silinir (routes/invoices.mjs FLOOR_KEY).
-        store.run("DELETE FROM settings WHERE key = 'invoice.numberFloor'");
+        store.run("DELETE FROM settings WHERE key IN ('invoice.numberFloor', ?)", REPEAT_NOTICE_KEY);
         let invoice = null;
         try {
           invoice = JSON.parse(store.setting("invoice.settings", "") || "null");

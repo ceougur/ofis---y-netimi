@@ -8,9 +8,11 @@ import { migrateBankGrants } from "./bank/grants.mjs";
 import { systemClock } from "./clock.mjs";
 import { DEFAULT_ADMIN_PASSWORD } from "./config.mjs";
 import { rowHash, rowIdentities } from "./dataset-identity.mjs";
+import { DEVIR_YEARS_KEY } from "./devir/archives.mjs";
 import { parseJson } from "./http.mjs";
 import { rebuildHeldCuts } from "./held-replay.mjs";
 import { isFullDate } from "./insight/validators.mjs";
+import { REPEAT_NOTICE_KEY } from "./invoice-repeat.mjs";
 import { mergeFloor } from "./number-floor.mjs";
 import { migrateOfferGrants } from "./offer-grants.mjs";
 import { verifyPassword } from "./passwords.mjs";
@@ -2149,6 +2151,19 @@ export const MIGRATIONS = [
       // Hiçbir satır doldurulmaz: boş = bilinmiyor, satır 2.5.7'deki gibi okunur. Eşgüçlü.
       store.raw("migration.v72", () => {
         if (store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'account_entries'")) addColumn(store, "account_entries", "debt_detail", "TEXT NOT NULL DEFAULT ''");
+      });
+    },
+  },
+  {
+    version: 73,
+    name: "v2.5.8 Devirde duran tekrarlayan faturanın işareti (settings invoice.repeatNotice)",
+    up(store, { now = systemClock } = {}) {
+      // S-258-98 = A: faturası arşivde kalmış açık tekrarı olan dosya işaretlenir; yenisi kurulmuşsa eskisi ilk açılışta durdurulur (lib/invoice-repeat.mjs). Devredilmemiş dosyada iz yok. Eşgüçlü.
+      store.raw("migration.v73", () => {
+        const has = table => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", table));
+        if (!has("invoice_repeats") || !has("invoices") || !store.get("SELECT 1 AS found FROM settings WHERE key = ?", DEVIR_YEARS_KEY)) return;
+        if (!store.get("SELECT 1 AS found FROM invoice_repeats r WHERE r.active = 1 AND NOT EXISTS (SELECT 1 FROM invoices i WHERE i.id = r.template_id)")) return;
+        store.run("INSERT OR IGNORE INTO settings (key, value, updated_at) VALUES (?, '{\"check\":true}', ?)", REPEAT_NOTICE_KEY, now().toISOString());
       });
     },
   },

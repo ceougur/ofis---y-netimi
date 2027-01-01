@@ -334,6 +334,7 @@ export const AUDIT_LABELS = Object.freeze({
   "invoice.repeat.set": "Faturayı tekrarlı yaptı",
   "invoice.repeat.stop": "Fatura tekrarını durdurdu",
   "invoice.restore-notice.dismissed": "Geri yükleme uyarısını kapattı",
+  "invoice.repeat-notice.dismissed": "Durdurulan tekrar uyarısını kapattı",
   "invoice.pdf": "Fatura PDF'ini açtı",
   "invoice.pdf.bulk": "Faturaların PDF'ini toplu indirdi",
   "invoice.ubl.bulk": "Faturaların UBL dosyalarını toplu indirdi",

@@ -63,6 +63,8 @@ import { RESTORE_NOTICE_KEY } from "../lib/company-backups.mjs";
 import { archivedFaces, attachDevirSide, carriedInvoices, entryOffsets, kalemBelgesi, openReopened, pastManualEntries, reopenedOf } from "../lib/devir/open-items.mjs";
 import { archiveInvoiceToken, archiveReturnCandidates, archiveYearsOf, closedArchives, parseArchiveInvoiceId, parseKalemInvoiceId, readArchiveInvoice, writeReturnArchiveRef } from "../lib/devir/archive-invoices.mjs";
 import { ARCHIVE_HELP } from "../lib/devir/archive-open.mjs";
+import { DEVIR_YEARS_KEY, devirYearsOfSetting } from "../lib/devir/archives.mjs";
+import { REPEAT_NOTICE_KEY, renewedRepeats } from "../lib/invoice-repeat.mjs";
 import { reboughtItems, samePrice, settledPrices } from "../lib/stock-price.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -4708,9 +4710,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // Hakem K5: banka hesabının eksi bakiye onayı cashForce (plan §3.9) ya da eşanlamlı negativeOk (module-ref.mjs negativeConfirmed).
   const forceOf = body => ({ stock: body?.force === true || body?.stockForce === true, cash: body?.cashForce === true, negative: negativeConfirmed(body), similar: body?.similarOk === true, order: body?.orderForce === true });
 
-  router.get("/api/workspace/invoices/meta", async ({ req, res }) => {
+  // open=1: Faturalar penceresi açılıyor, sonuç ekranda söylenir. Sayfanın açılıştaki okuması bir şey söylemez, hazırlanamayan tekrarı da kapatmaz.
+  router.get("/api/workspace/invoices/meta", async ({ req, res, url }) => {
     const user = requireView(req);
-    const repeated = safeRepeats({ stop: true });
+    const repeated = safeRepeats({ stop: url.searchParams.get("open") === "1" });
     const s = settings();
     ok(res, {
       // send: bu tür HERHANGİ bir profilde gönderilir mi (madde 22: serbest meslek makbuzu yalnız e-SMM açıkken, ESMM profiliyle) — istemci profili
@@ -4788,7 +4791,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const kalemler = query.pay === "open" && query.account && query.side && !offset ? devirItemsOf(query.account, query.side) : [];
     // Cari kartının "faturası arşivdedir" cümlesi: devrin son günü bu listeyi okuyabilen her role gelir (dönem kilidi isteği Avukat'a kapalı). Devredilmemiş dosyada alan yok.
     const devirBase = period?.devirBase?.() || "";
-    ok(res, { ...data, offset, limit, hasMore: offset + limit < data.total, restoreNotice: restoreNotice(user), ...(kalemler.length ? { devirKalemleri: kalemler } : {}), ...(devirBase ? { devirBase } : {}) });
+    ok(res, { ...data, offset, limit, hasMore: offset + limit < data.total, restoreNotice: restoreNotice(user), ...repeatNotice(user), ...(kalemler.length ? { devirKalemleri: kalemler } : {}), ...(devirBase ? { devirBase } : {}) });
   });
   // 2.5.2 D4c TUR 2 (D (6); BM-D4A2-1 (2)): Kapatılacak Fatura / Mahsup Et seçicisinin listesine devrin yazdığı fatura KALEMLERİ (devirli dosyada ≤K açık faturanın yeni yıldaki karşılığı;
   // eski faturanın numarası, tarihi, vadesi ve KALANI). Seçilince bağ kaleme kurulur (D4a TUR 3 / B1). Yalnız ayrı alan (devirKalemleri) — fatura listesi ve devirsiz dosyanın yanıtı AYNEN.
@@ -4856,6 +4859,21 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     ok(res, { dismissed, restoreNotice: restoreNotice(user) });
   });
   // ---------- Tekrarlayan fatura ----------
+  // 2.5.8 S-258-98 = A: yenisi kurulduğu için durdurulan tekrarlar, kullanıcı kapatana kadar listenin üstünde yazar.
+  function repeatNotice(user) {
+    const raw = parseJson(store.setting(REPEAT_NOTICE_KEY, ""), null);
+    return Array.isArray(raw?.rows) && raw.rows.length ? { repeatNotice: { at: String(raw.at || ""), rows: raw.rows, canDismiss: canUser(user, "invoices.manage") } } : {};
+  }
+  router.post("/api/workspace/invoices/repeat-notice/dismiss", async ({ req, res }) => {
+    const user = requireManage(req);
+    store.tx(() => {
+      if (!repeatNotice(user).repeatNotice) return;
+      store.run("DELETE FROM settings WHERE key = ?", REPEAT_NOTICE_KEY);
+      audit(user, "invoice.repeat-notice.dismissed", "settings", {});
+    });
+    publish(user, { kind: "invoices" });
+    ok(res, { dismissed: true });
+  });
   const REPEAT_SQL = "SELECT id, template_id AS templateId, every_months AS everyMonths, next_date AS nextDate, until_date AS untilDate, active, made, last_invoice_id AS lastInvoiceId FROM invoice_repeats";
   // Yıl devredildiyse tekrarlanan fatura arşivdedir: tekrar, hazırladığı son belgede görünür ve oradan durdurulur.
   const repeatOf = invoiceId =>
@@ -4872,20 +4890,50 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     }
     return null;
   }
+  const repeatUser = id => ({ id, display_name: "Tekrarlayan Fatura", role: "admin", permissions: [] });
+  const isLive = id => Boolean(store.get("SELECT 1 AS found FROM invoices WHERE id = ?", id));
+  // 2.5.8 S-258-98 = A: 2.5.7 ile devredilmiş dosyada yenisi elle kurulmuş tekrarın eskisini durdurur; bir kez, taslaklardan önce (göç 73'ün işareti varken). Sonradan durdurulmuş yenisi de sayılır.
+  // Arşiv açılamıyorsa yılını döner: karar ve arşivdeki tekrarlar bekler.
+  function retireRenewed() {
+    if (!parseJson(store.setting(REPEAT_NOTICE_KEY, ""), null)?.check) return "";
+    const last = devirYearsOfSetting(store.setting(DEVIR_YEARS_KEY, "")).reduce((best, row) => (!best || row.cutoff > best.cutoff ? row : best), null);
+    const since = String(last?.first || last?.at || "");
+    const olds = [];
+    const renewals = [];
+    for (const rep of store.all("SELECT id, template_id AS templateId, last_invoice_id AS lastInvoiceId, every_months AS everyMonths, active, created_by AS createdBy, created_at AS createdAt FROM invoice_repeats ORDER BY created_at, rowid")) {
+      const live = isLive(rep.templateId);
+      if (live ? rep.createdAt <= since : !rep.active) continue;
+      const doc = repeatTemplate(rep.templateId);
+      if (doc?.unread) return doc.unread;
+      if (doc?.status === "issued") (live ? renewals : olds).push({ ...rep, doc });
+    }
+    const renewed = renewedRepeats(olds, renewals);
+    store.tx(() => {
+      for (const { old, by } of renewed) {
+        store.run("UPDATE invoice_repeats SET active = 0, updated_at = ? WHERE id = ?", now(), old.id);
+        audit(repeatUser(old.createdBy), "invoice.repeat.stop", old.templateId, { number: old.doc.number, accountName: by.doc.accountName, renewedBy: by.doc.number });
+      }
+      if (renewed.length) store.setSetting(REPEAT_NOTICE_KEY, JSON.stringify({ at: now(), rows: renewed.map(({ old, by }) => ({ name: by.doc.accountName, lines: old.doc.lines.map(line => line.name), running: Boolean(by.active) })) }), null);
+      else store.run("DELETE FROM settings WHERE key = ?", REPEAT_NOTICE_KEY);
+    });
+    return "";
+  }
   // Günü gelen tekrarlar için taslak hazırlar (en çok 12 dönem geriye). Deftere yazmaz; kullanıcı Taslaklar'dan keser. stopped: hazırlanamayan tekrar sayısı; unread: arşivi açılamayan yıl (tekrar
   // bekler). stop: hazırlanamayan tekrar kapatılır; yalnız bunu kullanıcıya söyleyen istek (meta) ister. Liste ve devir ön denetimi kapatmaz.
   function runRepeats({ stop = false } = {}) {
     const day = today();
     const made = [];
     let stopped = 0;
-    let unread = "";
     // Devri Yenile oturumu yalnız kapanan yılı düzeltir: yeni yılın taslağı burada hazırlanmaz, canlı dosyada hazırlanır (oturum onunla bitemezdi).
-    if (period?.oturum) return { made, stopped, unread };
+    if (period?.oturum) return { made, stopped, unread: "" };
+    const undecided = retireRenewed();
+    let unread = undecided;
     for (const rep of store.all(`${REPEAT_SQL} WHERE active = 1 AND next_date <= ?`, day)) {
+      if (undecided && !isLive(rep.templateId)) continue;
       const template = repeatTemplate(rep.templateId);
       if (template?.unread) unread = template.unread;
       if (!template || template.unread || template.status === "draft") continue;
-      const system = { id: store.get("SELECT created_by AS id FROM invoice_repeats WHERE id = ?", rep.id).id, display_name: "Tekrarlayan Fatura", role: "admin", permissions: [] };
+      const system = repeatUser(store.get("SELECT created_by AS id FROM invoice_repeats WHERE id = ?", rep.id).id);
       let next = rep.nextDate;
       let count = 0;
       try {

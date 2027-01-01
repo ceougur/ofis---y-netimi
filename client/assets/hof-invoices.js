@@ -145,9 +145,10 @@
   const isReturn = kind => Boolean(meta?.kinds?.[kind]?.return);
   const isOwn = kind => Boolean(meta?.kinds?.[kind]?.own);
 
-  async function loadMeta(force = false) {
+  // opening: pencere açılıyor; yanıttaki tekrar bildirimleri ekranda söylenir (open).
+  async function loadMeta(force = false, { opening = false } = {}) {
     if (meta && !force) return meta;
-    meta = await HOF.api("/api/workspace/invoices/meta");
+    meta = await HOF.api(`/api/workspace/invoices/meta${opening ? "?open=1" : ""}`);
     metaLocal = HOF.localToday();
     return meta;
   }
@@ -204,7 +205,7 @@
       window.addEventListener("resize", () => placeOpenHits());
     }
     try {
-      await loadMeta(true);
+      await loadMeta(true, { opening: true });
       if (meta.repeated) HOF.toast(`${meta.repeated} tekrarlayan fatura taslağı hazırlandı; Taslaklar sekmesinde.`, { type: "info", timeout: 7000 });
       if (meta.repeatStopped) HOF.toast(`${meta.repeatStopped} tekrarlayan fatura durdu: carisi ya da kalemindeki ürün silinmiş. Sürecekse yeni faturasından yeniden Tekrarla'ya basın.`, { type: "warning", timeout: 15000 });
       if (meta.repeatUnread) HOF.toast(`Tekrarlayan fatura hazırlanamadı: ${meta.repeatUnread} yılının arşivi açılamadı. Arşiv açılınca taslağı kendiliğinden gelir; destek ekibini arayın.`, { type: "warning", timeout: 15000 });
@@ -443,7 +444,7 @@
           <span class="hof-rep-export" role="group" aria-label="Dışa aktar">${HOF.outputButton({ kind: "pdf", href: `/api/workspace/invoices/liste.pdf?${listParams()}`, what: "Fatura Listesi", attrs: 'target="_blank" rel="noopener"' })}${HOF.outputButton({ kind: "xlsx", href: `/api/workspace/invoices/export.xlsx?${listParams()}`, what: "Fatura Listesi", attrs: "download" })}</span>${portalButton()}
         </div></div>
       <div class="hof-inv-tabs" role="tablist" aria-label="Fatura listeleri">${tabs.map(([id, label]) => `<button type="button" role="tab" class="hof-rep-chip ${view.tab === id ? "is-on" : ""}" aria-selected="${view.tab === id}" data-tab="${id}">${label}${id !== "inbox" && counts[id] ? ` <b>${counts[id].toLocaleString("tr-TR")}</b>` : ""}</button>`).join("")}</div>
-      ${restoreBanner(data)}
+      ${restoreBanner(data)}${repeatBanner(data)}
       ${t ? `<div class="hof-rep-stats">${tile("Toplam (KDV Dahil)", t.payable, "", `${t.issued.toLocaleString("tr-TR")} belge`)}${tile("KDV", t.vat)}${tile("Açık Bakiye", t.open + carried.open, t.open + carried.open > 0 ? "is-receivable" : "")}${tile("Vadesi Geçmiş", t.overdue + carried.overdue, t.overdue + carried.overdue > 0 ? "is-payable" : "")}</div>${carried.count ? carriedNote(carried) : ""}` : ""}
       <div class="hof-plans-filters hof-chq-filters hof-inv-filters">
         <div class="hof-rep-presets" role="group" aria-label="Tarih">${PRESETS.map(([id, label]) => `<button type="button" class="hof-rep-chip ${view.preset === id && (id || (!view.from && !view.to)) ? "is-on" : ""}" data-preset="${id}">${label}</button>`).join("")}</div>
@@ -476,6 +477,32 @@
       : `Yedek geri yüklendi${when}. Yedekten sonra verilmiş kâğıt/fiş numaraları programda yeniden verilebilir. Yeni belge kaydetmeden önce Fatura Ayarları → Numaralar'dan sıradaki numarayı elinizdeki son numaranın ilerisine alın.`;
     const tail = notice.canDismiss ? "" : " Sıradaki numarayı Fatura Ayarları yetkisi olan kullanıcı ileri alır ve bu uyarıyı kapatır.";
     return `<div class="hof-inv-banner is-warn" data-restore-notice role="status"><span>${textOf}${tail}</span>${notice.canDismiss ? `<span class="hof-inv-banner-actions">${canSettings() ? '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="settings">Fatura Ayarları</button>' : ""}<button type="button" class="hof-button hof-button-small" data-act="restore-notice-dismiss" data-at="${esc(notice.at)}">Uyarıyı Kapat</button></span>` : ""}</div>`;
+  }
+  // 2.5.8 S-258-98 = A: devirden sonra elle yeniden kurulan tekrarın eskisi durduruldu; bir kez söylenir, kapatılınca bir daha çıkmaz.
+  function repeatBanner(data) {
+    const notice = data?.repeatNotice;
+    if (!notice) return "";
+    const names = running => notice.rows.filter(row => row.running === running).map(row => `<b>${esc(row.name)}</b> (${esc(row.lines.join(", "))})`).join(" · ");
+    const [renewed, ended] = [names(true), names(false)];
+    const textOf = [
+      renewed && `Geçen yıldan gelen tekrar durduruldu, yenisi sürüyor: ${renewed}.`,
+      ended && `Yenisini durdurduğunuz için geçen yıldan gelen tekrar da durduruldu: ${ended}.`,
+      "Ayrı bir iş durduysa o iş için bu yıl bir fatura kesip Tekrarla'ya basın.",
+    ].filter(Boolean).join(" ");
+    return `<div class="hof-inv-banner is-warn" data-repeat-notice role="status"><span>${textOf}</span>${notice.canDismiss ? '<span class="hof-inv-banner-actions"><button type="button" class="hof-button hof-button-small" data-act="repeat-notice-dismiss">Uyarıyı Kapat</button></span>' : ""}</div>`;
+  }
+  async function dismissRepeatNotice(button) {
+    button.disabled = true;
+    try {
+      await HOF.api("/api/workspace/invoices/repeat-notice/dismiss", { method: "POST", body: {} });
+      if (view.list) delete view.list.repeatNotice;
+      renderList();
+      const root = body();
+      focusNode(root?.querySelector('[data-act="new"]')) || focusNode(root?.querySelector('[data-filter="q"]'));
+    } catch (error) {
+      button.disabled = false;
+      HOF.toast(error.message, { type: "error" });
+    }
   }
   async function dismissRestoreNotice(button) {
     button.disabled = true;
@@ -596,6 +623,7 @@
     if (act === "integrator") return showIntegrator();
     if (act === "portal") return openPortal();
     if (act === "restore-notice-dismiss") return dismissRestoreNotice(target);
+    if (act === "repeat-notice-dismiss") return dismissRepeatNotice(target);
     if (act === "more") return loadList(true);
     if (act === "carried-report") return HOF.reportCenter?.open("acik-faturalar", view.account ? { account: view.account } : null);
     if (act === "carried-cards") {

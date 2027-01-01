@@ -22,7 +22,8 @@ async function ofis(is) {
       p, side, company, gun: gun => s.gun(gun),
       devret: cutoff => devret(side.api, company, cutoff),
       tekrarla: (id, ek = {}) => p.ok("Tekrarla", p.api.post(p.w(`invoices/${id}/repeat`), { everyMonths: 1, ...ek })),
-      meta: () => p.ok("meta", p.api.get(p.w("invoices/meta"))),
+      /** Faturalar penceresinin açılışı (söylenenleri gösterir); acilis false: sayfanın açılıştaki okuması. */
+      meta: (acilis = true) => p.ok("meta", p.api.get(p.w(`invoices/meta${acilis ? "?open=1" : ""}`))),
       belge: id => p.ok("belge", p.api.get(p.w(`invoices/${id}`))),
       /** Taslaklar sekmesi: { cari adı: ["gün tutar | kalem adet × fiyat [ürün]"] }. */
       taslaklar: async () => {
@@ -167,7 +168,8 @@ describe("Yıl devrinden sonra tekrarlayan fatura (S-258-94)", { concurrency: fa
         assert.deepEqual(fazla, []);
       }
       await p.ok("faturalar", p.api.get(p.w("invoices?status=draft&limit=200")));
-      assert.deepEqual(o.tekrarlar().map(row => row.active), [1], "ön denetim ve liste tekrarı kapatmaz");
+      await o.meta(false);
+      assert.deepEqual(o.tekrarlar().map(row => row.active), [1], "ön denetim, liste ve sayfanın açılıştaki okuması tekrarı kapatmaz");
       assert.deepEqual([(await o.meta()).repeatStopped, (await o.meta()).repeatStopped, o.tekrarlar().map(row => row.active)], [1, undefined, [0]]);
     });
   });
