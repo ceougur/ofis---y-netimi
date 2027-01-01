@@ -187,6 +187,8 @@ describe("2.5.0 Ç3 — donmuş defter: kilit, ilerletme, geri çekme, kural de�
     const trial2027 = await reportRows(admin, "hesap-mizani", q2027);
     // Yeni kural (sürüm yükseltmesi benzetimi): Kasa'ya elle girişin karşılığı 649 yerine 642.
     rule.fn = entries => entries.map(entry => (entry.id.startsWith("cash:") && entry.lines.some(line => line.account === "649") ? { ...entry, lines: entry.lines.map(line => (line.account === "649" ? { ...line, account: "642", sub: undefined } : line)) } : entry));
+    // Kural program sürümüyle değişir; yeni sürüm boş bellekle açılır. Burada program açık kaldığı için hazır raporlar (2.5.8 S-258-39 = A) bir yazımla eskitilir.
+    store.run("UPDATE settings SET value = value");
     try {
       assert.deepEqual(await reportRows(admin, "yevmiye", q2026), journal2026, "kilitli yılın Yevmiye Defteri aynı");
       assert.deepEqual(await reportRows(admin, "hesap-mizani", q2026), trial2026, "kilitli yılın Hesap Planı Mizanı aynı");
