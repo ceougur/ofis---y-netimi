@@ -694,12 +694,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   //   - defter, KDV (iade ayı) ve stok (yeni yıl) normal fatura kuralıyla — DEĞİŞMEZ; asıl faturanın kartı / kapsayan kartları devirli dosyada K'de donmuştur (retarget çalışmaz — devirsiz
   //     K kilitli eşinde de S-KS35-2 = A / S-KLDK-2 = A kartı küçültmez).
   // 2.5.5: geçen yılların iadeleri devredilmiş yılların arşivlerinden sayılır.
+  // 2.5.8 (ET-58): Devri Yenile oturumunda düzeltilen yıl dosyanın kendisidir; faturası arşivinden ikinci kez sunulmaz. Dosyası bulunamayan yıl da listededir.
   const laterArchives = () => closedArchives(companies, companyId, period?.devirBase?.() || "");
-  // 2.5.8 (ET-58): Devri Yenile oturumunda düzeltilen yıl dosyanın kendisidir; faturası arşivinden ikinci kez sunulmaz.
-  const archiveEntries = () => {
-    const closed = new Set(laterArchives().map(entry => entry.year));
-    return archiveYearsOf(companies, companyId).filter(entry => closed.has(entry.year));
-  };
   const archiveRefsReady = () => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'archive_refs'"));
   const ARCHIVE_RETURN_HELP = "İade, asıl faturası seçilmeden kaydedilmez. Ne yapmalı: Fatura → Satıştan İade (ya da Alıştan İade) penceresinde üstteki arama kutusundan faturayı yeniden seçin; geçen yılın faturaları listede ayrı grupta ('<yıl> (Devredilmiş Yıl)') durur.";
   const returnOriginalMissing = (id, year = "") =>
@@ -718,7 +714,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   }
   // Ham kimlikle (eski istemci / bayat form): canlı dosyada yoksa arşivlerde (yeniden eskiye).
   function archivedByRawId(id) {
-    for (const entry of archiveEntries()) {
+    for (const entry of laterArchives()) {
       const found = archivedOriginal(entry.year, id);
       if (found) return found;
     }
@@ -4623,11 +4619,14 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       if (out.length >= 50) break;
     }
     // 2.5.2 KTA-IADE (b): devredilmiş yılların faturaları (arşivden salt okunur) AYRI grupta, canlı listeden sonra — aynı süzgeç, iade edilebilir = arşivdeki miktar − arşivdeki
-    // iadeler − yeni yıldaki iadeler. Kimlik `arsiv:<yıl>:<fatura>`; grup adı "<yıl> (Devredilmiş Yıl)". Arşiv açılamazsa o yıl listelenmez (iade kaydında açık ileti).
+    // iadeler − yeni yıldaki iadeler. Kimlik `arsiv:<yıl>:<fatura>`; grup adı "<yıl> (Devredilmiş Yıl)". Açılamayan arşiv listede söylenir (S-258-96 = A).
     const later = laterArchives();
-    for (const entry of archiveEntries()) {
+    const unread = new Set();
+    for (const entry of later) {
       let count = 0;
-      for (const { row, lines, returned: archived } of archiveReturnCandidates(entry, { kind, accountId, invoiceSql: INVOICE_SQL, lineSql: LINE_SQL, later })) {
+      const found = archiveReturnCandidates(entry, { kind, accountId, invoiceSql: INVOICE_SQL, lineSql: LINE_SQL, later });
+      if (found.unreadable) unread.add(found.unreadable);
+      for (const { row, lines, returned: archived } of found.invoices || []) {
         const party = parseJson(row.partyJson, {});
         if (needle) {
           const hay = `${row.number} ${party.name || row.accountName} ${row.accountTaxNo} ${lines.map(line => `${line.name} ${line.code}`).join(" ")}`.toLocaleLowerCase("tr-TR");
@@ -4641,7 +4640,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         if (count >= 50) break;
       }
     }
-    return out;
+    return { invoices: out, ...(unread.size ? { unread: `${[...unread].sort().join(" ve ")} arşivi açılamadı (dosya bulunamadı ya da bozuk); devredilmiş yılların faturaları eksik listeleniyor. ${ARCHIVE_HELP}` } : {}) };
   }
 
   // Uyarılar (engellemez): VUK md. 231 — fatura, malın teslimi / hizmetin yapılmasından itibaren 7 gün içinde düzenlenir.
@@ -4700,7 +4699,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
 
   router.get("/api/workspace/invoices/meta", async ({ req, res }) => {
     const user = requireView(req);
-    const repeated = safeRepeats();
+    const repeated = safeRepeats({ stop: true });
     const s = settings();
     ok(res, {
       // send: bu tür HERHANGİ bir profilde gönderilir mi (madde 22: serbest meslek makbuzu yalnız e-SMM açıkken, ESMM profiliyle) — istemci profili
@@ -4862,12 +4861,15 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     }
     return null;
   }
-  // Günü gelen tekrarlar için taslak hazırlar (en çok 12 dönem geriye). Deftere yazmaz; kullanıcı Taslaklar'dan keser. stopped: duran tekrar sayısı; unread: arşivi açılamayan yıl (tekrar bekler).
-  function runRepeats() {
+  // Günü gelen tekrarlar için taslak hazırlar (en çok 12 dönem geriye). Deftere yazmaz; kullanıcı Taslaklar'dan keser. stopped: hazırlanamayan tekrar sayısı; unread: arşivi açılamayan yıl (tekrar
+  // bekler). stop: hazırlanamayan tekrar kapatılır; yalnız bunu kullanıcıya söyleyen istek (meta) ister. Liste ve devir ön denetimi kapatmaz.
+  function runRepeats({ stop = false } = {}) {
     const day = today();
     const made = [];
     let stopped = 0;
     let unread = "";
+    // Devri Yenile oturumu yalnız kapanan yılı düzeltir: yeni yılın taslağı burada hazırlanmaz, canlı dosyada hazırlanır (oturum onunla bitemezdi).
+    if (period?.oturum) return { made, stopped, unread };
     for (const rep of store.all(`${REPEAT_SQL} WHERE active = 1 AND next_date <= ?`, day)) {
       const template = repeatTemplate(rep.templateId);
       if (template?.unread) unread = template.unread;
@@ -4889,15 +4891,15 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         if (rep.untilDate && next > rep.untilDate) store.run("UPDATE invoice_repeats SET active = 0, updated_at = ? WHERE id = ?", now(), rep.id);
       } catch {
         // Faturanın carisi silinmişse ya da kalemi artık geçersizse tekrar durur; kullanıcıya söylenir.
-        store.run("UPDATE invoice_repeats SET active = 0, updated_at = ? WHERE id = ?", now(), rep.id);
+        if (stop) store.run("UPDATE invoice_repeats SET active = 0, updated_at = ? WHERE id = ?", now(), rep.id);
         stopped += 1;
       }
     }
     return { made, stopped, unread };
   }
-  const safeRepeats = () => {
+  const safeRepeats = options => {
     try {
-      return runRepeats();
+      return runRepeats(options);
     } catch {
       return { made: [], stopped: 0, unread: "" };
     }
@@ -4960,7 +4962,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   });
   router.get("/api/workspace/invoices/returnable", async ({ req, res, url }) => {
     requireView(req);
-    ok(res, { invoices: returnable({ side: text(url.searchParams.get("side")), q: text(url.searchParams.get("q")).slice(0, 120), accountId: text(url.searchParams.get("account")).slice(0, 120) }) });
+    ok(res, returnable({ side: text(url.searchParams.get("side")), q: text(url.searchParams.get("q")).slice(0, 120), accountId: text(url.searchParams.get("account")).slice(0, 120) }));
   });
   router.get("/api/workspace/invoices/last-prices", async ({ req, res, url }) => {
     requireView(req);

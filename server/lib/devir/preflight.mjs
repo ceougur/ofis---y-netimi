@@ -235,11 +235,11 @@ function invariantText(row) {
 }
 
 /**
- * Ön denetim. facts: readDevirFacts().preflight; plan: buildDevirPlan() çıktısı; context: { isRoot (001), today, readProblems, names (cari kimliği → ad) }. decisions: test içindir (varsayılan
+ * Ön denetim. facts: readDevirFacts().preflight; plan: buildDevirPlan() çıktısı; context: { isRoot (001), today, readProblems, names (cari kimliği → ad), repeats (hazırlanamayan tekrarlar: { stopped, unread }) }. decisions: test içindir (varsayılan
  * DEVIR_DECISIONS). Dönüş: { durdurur: [ileti], uyarir: [ileti], gecebilir: boolean } — ileti: iletiler.mjs devirIletisi (kod, seviye, baslik, neOldu, neden, neYapmali, nereye, git, metin,
  * adet?, ornek?, belirgin?, ayrinti?). Sıra kararlı: aşağıdaki denetim sırası (aynı olgu → aynı liste).
  */
-export function devirPreflight(facts = {}, plan = null, { isRoot = false, today = "", readProblems = [], names = new Map(), decisions = DEVIR_DECISIONS } = {}) {
+export function devirPreflight(facts = {}, plan = null, { isRoot = false, today = "", readProblems = [], names = new Map(), repeats: unready = null, decisions = DEVIR_DECISIONS } = {}) {
   const stop = [];
   const warn = [];
   const K = plan?.meta?.K || facts.K || "";
@@ -521,13 +521,32 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
       nereye: DEVIR_TARGETS.taksitler, adet: n,
     });
   }
+  // S-258-94 = A: günü gelip taslağı hazırlanamayan tekrar (routes/devir.mjs ön denetimden önce hazırlar). Kapanan yılın faturası eksik kalmasın diye söylenir; devir durmaz.
+  if (unready?.stopped) {
+    notice({
+      kod: "tekrar-hazirlanamadi", baslik: "Tekrarlayan Fatura Hazırlanamadı",
+      neOldu: `Günü gelen ${countText(unready.stopped)} tekrarlayan faturanın taslağı hazırlanamadı`,
+      neden: "Faturanın carisi ya da kalemindeki ürün silinmiş",
+      neYapmali: [`Bu faturayı ${Kt} ve öncesi için kesecekseniz devirden önce Faturalar'da elle girin`, RESTART],
+      nereye: DEVIR_TARGETS.faturalar, adet: unready.stopped,
+    });
+  }
+  if (unready?.unread) {
+    notice({
+      kod: "tekrar-arsiv-okunamadi", baslik: "Tekrarlayan Fatura Hazırlanamadı",
+      neOldu: `${unready.unread} arşivi açılamadı; o yıldan gelen tekrarlayan faturanın taslağı hazırlanamadı`,
+      neden: "Arşiv dosyası bulunamadı ya da bozuk; taslak arşiv açılınca hazırlanır",
+      neYapmali: ["Destek ekibini arayın; arşiv devir yedeğinde duruyor", RESTART],
+      nereye: DEVIR_TARGETS.faturalar,
+    });
+  }
   const repeats = plan?.newYear?.sablonlar || [];
   if (repeats.length) {
     notice({
       kod: "tekrarlayan-sablon", baslik: "Tekrarlayan Fatura Yeni Yılda Sürer",
       neOldu: `${countText(repeats.length)} fatura için Tekrarla açık`,
       neden: "Yeni yılda da günü gelince taslağı, geçen yılın faturasındaki kalem ve tutarlarla hazırlanır",
-      neYapmali: ["Tutar yeni yılda değişecekse gelen ilk taslağı düzeltip kaydedin; o faturada Tekrarı Durdur'a, sonra Tekrarla'ya basın"],
+      neYapmali: ["Tutar yeni yılda değişecekse gelen son taslağı düzeltip kaydedin; o faturada Tekrarı Durdur'a, sonra Tekrarla'ya basın"],
       nereye: DEVIR_TARGETS.faturalar, adet: repeats.length,
     });
   }

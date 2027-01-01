@@ -1,12 +1,13 @@
 // 2.5.8 (S-258-94 = A) — yıl devrinden sonra Tekrarla açık fatura: geçen yılın faturası arşivdedir, tekrar yeni yılda da sürer. Beklenen: devredilen şirketin taslakları devredilmeyeninkiyle
 // (ikiz) gün, tutar ve kalem olarak aynıdır. 2.5.7'de devirden sonra tekrar sessizce dururdu (taslak gelmez, kayıt açık kalırdı).
 import assert from "node:assert/strict";
-import { renameSync } from "node:fs";
+import { renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { boot } from "./banka-210-ortak.mjs";
 import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
 import { liveOf } from "./fixtures/devir-d4c1-ortak.mjs";
+import { bitir, oturum, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { devret, sorgu } from "./fixtures/ikiz-255-ortak.mjs";
 import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
 
@@ -142,6 +143,94 @@ describe("Yıl devrinden sonra tekrarlayan fatura (S-258-94)", { concurrency: fa
       assert.deepEqual(sonuc, { Süren: ["2027-01-10 1000 | Hizmet 1 × 1000"] });
       assert.deepEqual([meta.repeated, meta.repeatStopped, meta.repeatUnread], [1, 1, undefined]);
       assert.deepEqual([(await o.meta()).repeatStopped, o.tekrarlar().map(row => row.active)], [undefined, [1, 0]], "duran tekrar bir kez söylenir");
+    });
+  });
+
+  it("hazırlanamayan tekrarı ön denetim söyler ve kapatmaz; Faturalar listesi de kapatmaz, kapatan istek (meta) söyler", async () => {
+    await ofis(async o => {
+      const { p } = o;
+      o.gun("2026-11-10");
+      const C = await p.cari("Silinen Hizmet");
+      const bakim = (await p.ok("hizmet", p.api.post(p.w("stock"), { name: "Bakım", unit: "Adet", kind: "service", salePrice: "700" }))).id;
+      await o.tekrarla((await p.ok("fatura", p.api.post(p.w("invoices"), { kind: "sale", accountId: C, issueDate: "2026-11-10", lines: [{ itemId: bakim, name: "Bakım", unit: "Adet", qty: 1, unitPrice: 700, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true }))).id);
+      o.gun(YIL_SONU);
+      const maddeler = async () => (await previewOf(o.side.api, { company: o.company })).result.onDenetim.uyarir.filter(row => row.kod.startsWith("tekrar-")).map(row => row.metin);
+      assert.deepEqual(await maddeler(), [], "ürün dururken uyarı yok");
+      // Hazırlanan Aralık taslağı ve hizmet silinir: aynı tekrarın günü yeniden gelir.
+      const { sonuc } = await o.taslaklar();
+      assert.deepEqual(sonuc, { "Silinen Hizmet": ["2026-12-10 700 | Bakım 1 × 700 [ürün]"] });
+      await p.ok("ürün sil", p.api.del(p.w(`stock/${bakim}?force=1`)));
+      o.gun("2027-01-11");
+      for (let kez = 0; kez < 2; kez += 1) {
+        const [madde, ...fazla] = await maddeler();
+        assert.match(madde, /Günü gelen 1 tekrarlayan faturanın taslağı hazırlanamadı.*carisi ya da kalemindeki ürün silinmiş.*31\.12\.2026 ve öncesi için kesecekseniz devirden önce Faturalar'da elle girin/s);
+        assert.deepEqual(fazla, []);
+      }
+      await p.ok("faturalar", p.api.get(p.w("invoices?status=draft&limit=200")));
+      assert.deepEqual(o.tekrarlar().map(row => row.active), [1], "ön denetim ve liste tekrarı kapatmaz");
+      assert.deepEqual([(await o.meta()).repeatStopped, (await o.meta()).repeatStopped, o.tekrarlar().map(row => row.active)], [1, undefined, [0]]);
+    });
+  });
+
+  for (const acildi of [true, false]) {
+    it(`Devri Yenile: Faturalar açılsa da oturumda yeni yılın taslağı doğmaz, oturum biter; canlıda Ocak ve Şubat taslağı birer kez (Ocak taslağı oturumdan ${acildi ? "önce" : "sonra"} hazırlanır)`, async () => {
+      await ofis(async o => {
+        const { p, side, company } = o;
+        o.gun("2026-12-10");
+        const [kira, hatali] = [await p.cari("Kiracı"), await p.cari("Hatalı")];
+        await o.tekrarla((await p.fatura(kira, "2026-12-10", 1, { rest: "open" }, { fiyat: 5000 })).id);
+        const yanlis = await p.fatura(hatali, "2026-12-10", 1, { rest: "open" }, { fiyat: 900 });
+        o.gun(YIL_SONU);
+        await o.devret();
+        o.gun("2027-01-12");
+        if (acildi) assert.equal((await o.meta()).repeated, 1);
+        const is = await yenileBaslat(side.api, company);
+        const q = islemler(side.api, company, url => oturum(url, company, is));
+        await q.ok("kilit", side.api.put(oturum("/api/admin/period-lock", company, is), { lockedUntil: "2026-10-31", force: true }));
+        assert.equal((await q.ok("meta", q.api.get(q.w("invoices/meta")))).repeated, 0);
+        assert.deepEqual((await q.ok("taslaklar", q.api.get(q.w("invoices?status=draft&limit=200")))).invoices, []);
+        await q.iptal(yanlis.id);
+        const son = await bitir(side.api, is);
+        assert.equal(son.state, "done", JSON.stringify(son.nedenler || son.error || "").slice(0, 400));
+        o.gun("2027-02-25");
+        assert.deepEqual((await o.taslaklar()).sonuc, { Kiracı: ["2027-01-10 5000 | Hizmet 1 × 5000", "2027-02-10 5000 | Hizmet 1 × 5000"] });
+        assert.deepEqual(o.tekrarlar(), [{ gun: "2027-03-10", active: 1, made: 2 }]);
+        assert.equal((await p.ok("cari", p.api.get(p.w(`accounts/${hatali}`)))).totals.balance, 0);
+      });
+    });
+  }
+
+  it("iade araması açılamayan arşivi söyler; ham kimlikle iade de \"fatura yok\" demez", async () => {
+    await ofis(async o => {
+      const { p } = o;
+      o.gun("2026-12-10");
+      const C = await p.cari("Müşteri");
+      const f = await p.fatura(C, "2026-12-10", 2, { rest: "open" }, { fiyat: 500 });
+      o.gun(YIL_SONU);
+      await o.devret();
+      const ara = async () => {
+        const { invoices, unread = "" } = await p.ok("iade araması", p.api.get(p.w("invoices/returnable?side=sale&q=")));
+        return [invoices.map(row => row.id), unread];
+      };
+      const iade = id => p.api.post(p.w("invoices"), { kind: "sale_return", accountId: C, originalId: id, issueDate: YIL_SONU, lines: [{ originLineId: f.line, name: "Hizmet", qty: 1, unitPrice: 500, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true });
+      const listede = [[`arsiv:2026:${f.id}`], ""];
+      assert.deepEqual(await ara(), listede);
+      const dosya = o.arsiv("2026");
+      renameSync(dosya, `${dosya}.kenar`);
+      for (const bozuk of [false, true]) {
+        if (bozuk) writeFileSync(dosya, "bozuk ".repeat(900));
+        const [liste, not] = await ara();
+        assert.deepEqual(liste, []);
+        assert.match(not, /^2026 arşivi açılamadı \(dosya bulunamadı ya da bozuk\); .*Destek ekibini arayın; arşiv devir yedeğinde duruyor\.$/);
+        for (const id of [f.id, `arsiv:2026:${f.id}`]) {
+          const ret = await iade(id);
+          assert.deepEqual([ret.status, ret.code], [503, "return-archive-unreadable"], ret.error);
+        }
+      }
+      rmSync(dosya);
+      renameSync(`${dosya}.kenar`, dosya);
+      assert.deepEqual(await ara(), listede);
+      assert.equal((await iade(f.id)).status, 200);
     });
   });
 

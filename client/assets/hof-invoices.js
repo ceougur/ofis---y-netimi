@@ -1241,8 +1241,8 @@
             ? ""
             : hits.length
               ? hits.map((hit, index) => `${hit.archiveYear && hits[index - 1]?.archiveYear !== hit.archiveYear ? `<li class="hof-inv-return-group" role="presentation">${esc(archiveGroupLabel(hit.archiveYear))}<small>Geçen yılın faturaları arşivdedir: salt okunur; iade yeni yılda kaydedilir.</small></li>` : ""}<li data-original="${esc(hit.id)}" tabindex="0"${hit.archiveYear ? ' class="is-archived"' : ""}><b>${esc(hit.number)}</b> · ${esc(hit.accountName)} · ${esc(HOF.formatDate(hit.issueDate))}<small>${esc(curMoney(hit.payableTotal, hit.currency))} · ${hit.lines.filter(line => line.left > 0).length} kalem iade edilebilir: ${esc(hit.lines.filter(line => line.left > 0).slice(0, 3).map(line => `${line.name} (${String(line.left).replace(".", ",")} ${line.unit})`).join(", "))}</small></li>`).join("")
-              : '<li class="is-empty">Eşleşen fatura yok.</li>'
-        }</ul>`;
+              : form.returnUnread ? "" : '<li class="is-empty">Eşleşen fatura yok.</li>'
+        }${hits && form.returnUnread ? `<li class="is-empty" role="note">${esc(form.returnUnread)}</li>` : ""}</ul>`;
     if (!form.original && hits === null) searchReturnable("");
   }
   let returnTimer = 0;
@@ -1255,6 +1255,7 @@
         const data = await HOF.api(`/api/workspace/invoices/returnable?side=${side}&q=${encodeURIComponent(q)}`);
         if (view.form !== form || form.original) return;
         form.returnHits = data.invoices;
+        form.returnUnread = data.unread || "";
         const list = body()?.querySelector(".hof-inv-return-hits");
         if (!list) return;
         const input = body().querySelector("[data-return-q]");

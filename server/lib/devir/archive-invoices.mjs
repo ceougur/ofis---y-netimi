@@ -120,8 +120,8 @@ export function readArchiveInvoice(entry, id, { invoiceSql, lineSql, later = [] 
 
 /**
  * İade arama listesi için carinin (ya da bütün carilerin) arşivdeki kaydedilmiş faturaları (yeni → eski; en çok `limit`). kind: "sale" | "purchase".
- * Dönüş: [{ row, lines, returned }] — çağıran canlı arama ile AYNI süzgeci (aranan sözcük, iade edilebilir kalem) uygular. later: sonraki devredilmiş yılların arşivleri (iadeleri düşülür);
- * biri açılamazsa miktar bilinmez → [].
+ * Dönüş: { invoices: [{ row, lines, returned }] } — çağıran canlı arama ile AYNI süzgeci (aranan sözcük, iade edilebilir kalem) uygular. later: sonraki devredilmiş yılların arşivleri (iadeleri
+ * düşülür). Bu arşiv ya da biri açılamazsa miktar bilinmez → { unreadable: yıl }.
  */
 export function archiveReturnCandidates(entry, { kind, accountId = "", invoiceSql, lineSql, limit = 2000, later = [] }) {
   const found =
@@ -141,12 +141,13 @@ export function archiveReturnCandidates(entry, { kind, accountId = "", invoiceSq
         cutoffOf(entry), JSON.stringify(ids),
       )) returned.set(item.originId, Number(item.qty) || 0);
       return rows.map(row => ({ row, lines: linesOf.get(row.id) || [], returned }));
-    }) || [];
-  if (!found.length) return found;
+    });
+  if (!found) return { unreadable: entry.year };
+  if (!found.length) return { invoices: found };
   const after = returnedInLaterArchives(later, entry, found.flatMap(item => item.lines.map(line => line.id)));
-  if (after.unreadable) return [];
+  if (after.unreadable) return { unreadable: after.unreadable };
   addReturned(found[0].returned, after.returned); // aynı harita bütün faturalarda
-  return found;
+  return { invoices: found };
 }
 
 /**
