@@ -219,14 +219,14 @@ try {
 
   await step("E) Gözcü Taksitler LİSTESİNDE: yönetici yeniden siler (₺900,00) ve geri yükler (₺300,00) — liste kendiliğinden yenilenir", async () => {
     await openPlans(watcher, K, { card: false });
-    ok(/kayıt 02\.09\.2026₺300,00/.test(await listRow(watcher, K)), `liste satırı (Tutar) ₺300,00: ${await listRow(watcher, K)}`);
+    ok(/borç 02\.09\.2026₺300,00/.test(await listRow(watcher, K)), `liste satırı (Tutar) ₺300,00: ${await listRow(watcher, K)}`);
     await deleteReturn(boss, mal, moveId);
     ok(planTotal(K) === 900, `kart 900 (veri tabanı): ${planTotal(K)}`);
-    const d = await waitShown(watcher, () => listRow(watcher, K), /kayıt 02\.09\.2026₺900,00/);
+    const d = await waitShown(watcher, () => listRow(watcher, K), /borç 02\.09\.2026₺900,00/);
     ok(d.shown, `liste satırı ₺900,00 (dokunmadan): ${d.seen}`);
     await restoreFromTrash(boss, ITEM_NAME);
     ok(planTotal(K) === 300, `kart 300 (veri tabanı): ${planTotal(K)}`);
-    const r = await waitShown(watcher, () => listRow(watcher, K), /kayıt 02\.09\.2026₺300,00/);
+    const r = await waitShown(watcher, () => listRow(watcher, K), /borç 02\.09\.2026₺300,00/);
     ok(r.shown, `liste satırı ₺300,00 (dokunmadan; tabanda ₺900,00 kalıyordu): ${r.seen}`);
     await shot(watcher, "gozcu-liste-geri-yukleme-300");
   });
