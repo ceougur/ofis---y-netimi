@@ -225,6 +225,8 @@ export function createBank({ store, now = systemClock, log = null, strict = fals
    *   - K4: bağlı satır silindiyse (sil işleminde) bank.cancel, parası değiştiyse / taşındıysa bank.move; geri yüklenen ya da taşınan bağlı satır
    *     bank.move ister. Hesap atama işlemi (op 'assign', Banka penceresi) kendi yetkisiyle (bank.accounts) gelir.
    *   - Yolu hesabın türüne uymayan satırın (havale → nakit/POS, peşin → açık hesap) bağı kalkar: tutar hem Kasa'da hem hesapta sayılmasın.
+   *   - 2.5.8 (S-258-11 = A): Şüpheli Alacağa Al'ın aynı günün ödemesine koyduğu işaret (ctx.marked, lib/bank/doubtful.mjs markEarlier) para değişikliği değildir; elle değiştirilen
+   *     işaret eskisi gibi bank.move ister.
    */
   function boundRules(ctx) {
     if (!ctx.boundRows.size && !ctx.insertedRows.size) return;
@@ -240,7 +242,7 @@ export function createBank({ store, now = systemClock, log = null, strict = fals
         after.fin_ref = "";
       }
       const { __table, __new, ...prior } = before;
-      if (moneyChanged(__table, prior, after)) need ||= "bank.move";
+      if (moneyChanged(__table, prior, ctx.marked?.has(before.id) ? { ...after, doubtful_skip: prior.doubtful_skip } : after)) need ||= "bank.move";
     }
     if (["restore", "move", "update"].includes(ctx.op)) {
       for (const [table, rowids] of ctx.insertedRows) {

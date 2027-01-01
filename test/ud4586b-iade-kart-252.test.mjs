@@ -19,7 +19,7 @@
 //   (c) tür b, 4 taksit + D 500: "artanı düşen" → kart küçük, F açık; "bağsız dağıtan" → D 0, F 200 (kırmızı; doğrusu F 0, D 200).
 //   (e) önceden (bağsız tahsilatla) kapanmış taksitler: "artanı düşen" → kart 600; "bağ sınırını yok sayan" (m7) → taksit 2 / 3'ün kapatanı iade olur (accountPaid 0 — kırmızı; doğrusu 300).
 //   (l) K2: "bağsız dağıtan" (taban) → D 700, F 600, gecikmiş 700; "taksitleri en YENİDEN kapatan" (m9) → 01.03 açık kalır (kırmızı; doğrusu 01.04).
-//   (n) S-KLDK-2: "uzantı kapsayan Mevcut Borç kartına / carinin başka kartına uzanır" (m8) → kart ödenen > 0, SKF2 açık (kırmızı).
+//   (n) S-258-76 = A (2.5.8): "uzantı kapsayan Mevcut Borç kartına uzanmaz" (2.5.7'ye kadarki kural) → kart ödenen 0, SKF2 0 (kırmızı).
 //   (o) kilit anındaki kapanış: "bağ sınırını yok sayan" (m7) → iade taksit 1'i alır, 15.12 bağsız tahsilatı taksit 2'ye kayar — tutarlar / bakiye AYNI, ayıran yalnız taksit satırının
 //     bağsız kapanan payı (accountPaid: doğrusu 300 · 0 · 0, m7'de 0 · 300 · 0). Taban da kırmızı (uzantı yok): iade bağsız dağılıp vadesi önce gelen G'yi kapatıyordu (F 600, G 0,
 //     gecikmiş 0 — K2 ile aynı sınıf).
@@ -193,9 +193,10 @@ describe("UD #4586 (S-UD4586-1 = A) — ÇEKİRDEK: açığı aşan / açığın
   });
 });
 
-// S-KLDK-2 = A (KULLANICI 03.12.2026 03:57 UTC = A): faturanın kendi kartı YOK, kapsayan Mevcut Borç kartı var — uzantı oraya UZANMAZ; iade en eski borca (d79). Kurgu kta2-d81 testinden.
-describe("UD #4586 — (n) S-KLDK-2 kapsayan kart (d79) DEĞİŞMEZ", () => {
-  cell("(n) d79: SKF2 açık 0, gecikmiş 0, kart 600 / 0 / 600, bakiye 600", async (ctx, t) => {
+// 2.5.8 (S-258-76 = A: "Yeni yılda da kendi işinin kartından düşsün"): faturanın kendi kartı yokken onu içine almış Mevcut Borç kartı da aynı kurala girer (önceden S-KLDK-2 = A: iade en eski borca, SKF2 0).
+// Kurgu kta2-d81 testinden.
+describe("UD #4586 — (n) kapsayan kart (d79): iade kendi işinin kartından", () => {
+  cell("(n) d79: SKF2 300 açık, gecikmiş 300, kart 600 / 300 / 300, bakiye 600", async (ctx, t) => {
     const api = ctx.api;
     const S = (await okOf("cari", api.post("/api/workspace/accounts", { name: "Kapsayan Kart Kilit İade", type: "customer", registeredOn: "2026-09-01" }))).id;
     const skf = await sale(api, S, "2026-12-01", 300, 3, "Hizmet");
@@ -214,7 +215,7 @@ describe("UD #4586 — (n) S-KLDK-2 kapsayan kart (d79) DEĞİŞMEZ", () => {
     const acc = (await okOf("cari", api.get(`/api/workspace/accounts/${S}`))).totals;
     const out = { kart: [kurus(tt.total), kurus((tt.paid || 0) + (tt.returned || 0)), kurus(tt.remaining)], skf2: kurus("ownOpen" in inv ? inv.ownOpen : inv.open), gecikmis: kurus(acc.overdueDebt), bakiye: kurus(acc.balance) };
     t.diagnostic(JSON.stringify(out));
-    assert.deepEqual(out, { kart: [60000, 0, 60000], skf2: 0, gecikmis: 0, bakiye: 60000 }, JSON.stringify(out));
+    assert.deepEqual(out, { kart: [60000, 30000, 30000], skf2: 30000, gecikmis: 30000, bakiye: 60000 }, JSON.stringify(out));
   }, NOW_AKAN);
 });
 

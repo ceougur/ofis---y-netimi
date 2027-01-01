@@ -24,13 +24,13 @@
      "cari": "C3",
      "detay": [
       {
-       "kalan": 3000,
+       "kalan": 2500,
        "kalem": "kart:TK3",
        "vade": "2026-11-15"
       }
      ],
-     "gecikmis": 3000,
-     "supheli": 500,
+     "gecikmis": 2500,
+     "supheli": 1000,
      "tarih": "2026-11-16"
     },
     "mz": {
@@ -42,14 +42,14 @@
        "devir": 0
       },
       "120": {
-       "alacak": 21200,
-       "bakiye": 13000,
+       "alacak": 21700,
+       "bakiye": 12500,
        "borc": 34200,
        "devir": 0
       },
       "128": {
-       "alacak": 12900,
-       "bakiye": 2100,
+       "alacak": 12400,
+       "bakiye": 2600,
        "borc": 15000,
        "devir": 0
       },
@@ -117,8 +117,8 @@
        "devir": 0
       },
       "120|C3": {
-       "alacak": 7000,
-       "bakiye": 3000,
+       "alacak": 7500,
+       "bakiye": 2500,
        "borc": 10000,
        "devir": 0
       },
@@ -135,8 +135,8 @@
        "devir": 0
       },
       "128|C3": {
-       "alacak": 5500,
-       "bakiye": 500,
+       "alacak": 5000,
+       "bakiye": 1000,
        "borc": 6000,
        "devir": 0
       },

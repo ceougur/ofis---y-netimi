@@ -9,16 +9,17 @@ import { bodyHash, createIdempotency } from "../lib/idempotency.mjs";
 import { CURRENCIES, VAT_RATES, amountInWords } from "../lib/invoice-math.mjs";
 import { foldPersonName } from "../lib/names.mjs";
 import { ACCOUNT_TYPES } from "../lib/accounts.mjs";
-import { KIND_LABEL, PREFIX, addDays, computeLines, dayText, headInput, invalid, linesInput, onDay, partyFromAccount, partyInput, qtyInput, totalsOf } from "../lib/offer-input.mjs";
+import { KIND_LABEL, PREFIX, addDays, computeLines, dayText, headInput, invalid, linesInput, onDay, partyFromAccount, partyInput, phoneKeys, qtyInput, totalsOf } from "../lib/offer-input.mjs";
 import { offerListPdf, offerListXlsx, offerPdf, offerXlsx, sellerHead } from "../lib/offer-output.mjs";
 import { createOrderRemaining } from "../lib/order-remaining.mjs";
 import { closedArchives } from "../lib/devir/archive-invoices.mjs";
+import { ARCHIVE_HELP } from "../lib/devir/archive-open.mjs";
 import { isIsoDate } from "../lib/period.mjs";
 import { canUser } from "../lib/permissions.mjs";
 import { createReportHeader } from "../lib/report-header.mjs";
 import { assertRowVersion } from "../lib/row-version.mjs";
 import { ANONYMOUS_TCKN } from "../lib/tax-id.mjs";
-import { UNITS } from "../lib/units.mjs";
+import { UNITS, unitLabel } from "../lib/units.mjs";
 import { systemClock } from "../lib/clock.mjs";
 
 const BASE = "/api/workspace/offers";
@@ -90,8 +91,19 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
     if (lines.length && lines.every(line => line.remaining <= 0)) return "done";
     return lines.some(line => line.invoiced > 0) ? "partial" : "open";
   };
+  // S-258-72: düğmenin adı durum adının kuralından gelir; kapatılınca "İptal Edildi" olacak siparişte "Siparişi İptal Et".
+  const CLOSE_LABEL = { cancelled: "Siparişi İptal Et", closed: "Kalanı Kapat" };
+  const closeLabelOf = (lines, unreadable = "") => CLOSE_LABEL[orderState({ status: "closed" }, lines, unreadable)];
+  /** Siparişleri kapatmanın yolu, düğmenin o siparişlerde yazan adıyla. lines: satır → kalan bilgisi (orderRemaining().lines); rows: { id, docId }. */
+  function closeHint(rows, left) {
+    const byDoc = new Map();
+    for (const row of rows) byDoc.set(row.docId, [...(byDoc.get(row.docId) || []), left.lines.get(row.id)]);
+    const labels = new Set([...byDoc.values()].map(lines => closeLabelOf(lines, left.unreadable)));
+    if (labels.size > 1) return `${CLOSE_LABEL.cancelled}'e (bir kısmı faturalanan siparişte ${CLOSE_LABEL.closed}'a) basın`;
+    return labels.has(CLOSE_LABEL.cancelled) ? `${CLOSE_LABEL.cancelled}'e basın` : `${CLOSE_LABEL.closed}'a basın`;
+  }
   const archiveText = year =>
-    `Kalan miktar hesaplanamıyor: ${year} arşivi açılamadı (dosya bulunamadı ya da bozuk); o yıl kesilen faturalar sayılamıyor. Yönetici Yönetim › Yedekler › Devir Yedekleri'nden ${year} arşivini geri yüklemeli.`;
+    `Kalan miktar hesaplanamıyor: ${year} arşivi açılamadı (dosya bulunamadı ya da bozuk); o yıl kesilen faturalar sayılamıyor. ${ARCHIVE_HELP}`;
   const unknownRemaining = year => new HttpError(409, `${archiveText(year)} Hiçbir kayıt değişmedi.`, { code: "order-remaining-unknown", year });
 
   function detail(id, user) {
@@ -100,13 +112,15 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
     const manage = canUser(user, "offers.manage");
     const party = parseJson(row.partyJson, {});
     const accountAlive = !row.accountId || accounts().exists(row.accountId);
-    const deadItems = new Set(store.all("SELECT s.id FROM stock_items s WHERE s.deleted_at IS NOT NULL AND s.id IN (SELECT item_id FROM trade_doc_lines WHERE doc_id = ?)", row.id).map(item => item.id));
-    let lines = linesOf(row.id).map(({ docId, ...line }) => ({ ...line, itemDeleted: deadItems.has(line.itemId) }));
+    const items = new Map(store.all("SELECT id, sale_price AS price, vat_rate AS vat, deleted_at AS deletedAt FROM stock_items WHERE id IN (SELECT item_id FROM trade_doc_lines WHERE doc_id = ?)", row.id).map(item => [item.id, item]));
+    // cardPrice, cardVat: ürünün bugünkü satış fiyatı ve KDV oranı — formda ürün değişince kendiliğinden gelmiş olan yeni ürününkiyle değişir, elle yazılan kalır (S-258-67, 83).
+    let lines = linesOf(row.id).map(({ docId, ...line }) => ({ ...line, itemDeleted: Boolean(items.get(line.itemId)?.deletedAt), ...(items.has(line.itemId) ? { cardPrice: Number(items.get(line.itemId).price) || 0, cardVat: items.get(line.itemId).vat } : {}) }));
     const totals = totalsOf(lines, Boolean(row.vatIncluded));
     const isOrder = row.kind === "order";
     const blocks = { edit: "", delete: "", accept: "", invoice: "" };
     let state;
     let remainingError = "";
+    let closeLabel = "";
     let linked = { invoices: [] };
     let source = null;
     let order = null;
@@ -115,6 +129,7 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
       const left = orderRemaining(lines.map(line => line.id));
       const values = [...left.lines.values()];
       state = orderState(row, values, left.unreadable);
+      closeLabel = closeLabelOf(values, left.unreadable);
       remainingError = left.unreadable ? archiveText(left.unreadable) : "";
       lines = lines.map(line => {
         const { invoiced, draft, remaining, over } = left.lines.get(line.id);
@@ -170,6 +185,7 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
       order,
       invoices: linked.invoices.map(invoice => ({ ...invoice, statusLabel: INVOICE_STATUS[invoice.status] || invoice.status })),
       remainingError,
+      closeLabel,
       notices,
       closedAt: row.closedAt,
       closedBy: personName(row.closedBy),
@@ -223,12 +239,15 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
     const previous = existing ? parseJson(existing.partyJson, {}) : null;
     const accountId = body.accountId === undefined && existing ? existing.accountId : text(body.accountId);
     let party;
-    if (accountId) {
+    if (kind === "offer" && body.accountId === undefined && accountId && !accounts().exists(accountId)) {
+      // Carisi silinmiş teklif: alıcı ve bağ olduğu gibi kalır (cari geri yüklenirse teklif yine onundur); yalnız Yetkili değişebilir.
+      party = body.party?.contact === undefined ? previous : { ...previous, contact: partyInput({ name: "-", contact: body.party.contact }).contact };
+    } else if (accountId) {
       if (!accounts().exists(accountId))
         throw kind === "order" ? accountRequired("Seçilen cari bulunamadı; silinmiş olabilir. Silinenler'den geri yükleyin ya da başka cari seçin.") : invalid("Seçilen cari bulunamadı; silinmiş olabilir. Başka cari seçin ya da alıcıyı elle yazın.", "accountId");
       const own = existing?.accountId === accountId;
       const contact = body.party?.contact === undefined ? (own ? previous.contact || "" : "") : partyInput({ name: "-", contact: body.party.contact }).contact;
-      party = partyFromAccount(accounts().accountRow(accountId), own ? previous : null, contact);
+      party = partyFromAccount(accounts().accountRow(accountId), contact);
     } else {
       if (kind === "order") throw accountRequired("Siparişin carisini seçin. Sipariş yalnız var olan cariye yazılır; yeni müşteriyi önce Cariler'den “+ Yeni Cari” ile açın ya da ona teklif verin.");
       party = partyInput(body.party === undefined && previous ? previous : body.party);
@@ -309,21 +328,22 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
       const at = doc.lines.findIndex(item => item.id === line.id);
       const state = invoiced > 0 ? `${qtyText(invoiced)} ${line.unit} faturalandı` : `${qtyText(draft)} ${line.unit} taslak faturada`;
       if (at < 0) throw refuse(`“${line.name}”: ${state}; satır siparişten çıkarılamaz (${listText(numbers)}).`);
+      if (unitLabel(doc.lines[at].unit) !== unitLabel(line.unit)) throw refuse(`“${line.name}”: ${state}; satırın birimi değiştirilemez. Yeni birimi ayrı satır olarak ekleyin.`, { line: at });
       if (doc.lines[at].itemId !== line.itemId) throw refuse(`“${line.name}”: ${state}; satırın ürünü değiştirilemez. Yeni ürünü ayrı satır olarak ekleyin.`, { line: at });
-      if (doc.lines[at].qty < invoiced) throw refuse(`“${line.name}”: ${state}; sipariş miktarı bundan az olamaz.`, { line: at });
+      // Yalnız miktarı AZALTILAN satır: onayla fazla faturalanmış satır, siparişin notu ya da başka satırı düzeltilirken engel olmaz (N6).
+      if (doc.lines[at].qty < line.qty && doc.lines[at].qty < invoiced) throw refuse(`“${line.name}”: ${state}; sipariş miktarı bundan az olamaz.`, { line: at });
     }
   }
 
   // ---------- Kabul Et ----------
-  const digits = value => String(value || "").replace(/\D/g, "").replace(/^(?:0090|90(?=\d{10}$)|0)/, "");
   /** Alıcıyla aynı olabilecek cariler: vergi no → telefon → ad (kural: önce var olan önerilir). 11111111111 kimlik sayılmaz. */
   function candidatesOf(party) {
     const taxNo = party.taxNo && party.taxNo !== ANONYMOUS_TCKN ? party.taxNo : "";
-    const phone = digits(party.phone).length >= 7 ? digits(party.phone) : "";
+    const phones = phoneKeys(party.phone);
     const name = foldPersonName(party.name);
     const found = [];
     for (const row of store.all("SELECT id, name, ref_no AS refNo, phone, tax_no AS taxNo, type, status FROM accounts WHERE deleted_at IS NULL ORDER BY rowid")) {
-      const reasons = [taxNo && String(row.taxNo || "").replace(/\s+/g, "") === taxNo ? "taxNo" : "", phone && digits(row.phone) === phone ? "phone" : "", name && foldPersonName(row.name) === name ? "name" : ""].filter(Boolean);
+      const reasons = [taxNo && String(row.taxNo || "").replace(/\s+/g, "") === taxNo ? "taxNo" : "", phones.size && [...phoneKeys(row.phone)].some(key => phones.has(key)) ? "phone" : "", name && foldPersonName(row.name) === name ? "name" : ""].filter(Boolean);
       if (reasons.length) found.push({ ...row, typeLabel: ACCOUNT_TYPES[row.type] || "", reasons });
     }
     const rank = { taxNo: 0, phone: 1, name: 2 };
@@ -377,13 +397,13 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
       notices.push(`“${line.name}” stoktan silinmiş; siparişe stoksuz satır olarak yazıldı, faturada stok düşmez.`);
     }
     const head = headInput(
-      { ...row, pricesIncludeVat: Boolean(row.vatIncluded), issueDate: body.orderDate || today(), deliveryDate: body.deliveryDate === undefined ? row.deliveryDate : body.deliveryDate },
+      { ...row, pricesIncludeVat: Boolean(row.vatIncluded), issueDate: body.orderDate === undefined ? today() : body.orderDate, deliveryDate: body.deliveryDate === undefined ? row.deliveryDate : body.deliveryDate },
       { kind: "order", today: today(), validDays: 0, pricesIncludeVat: false },
     );
     const computed = computeLines(lines, head);
     const account = accountFor(user, row, party, body);
     const accountRow = accounts().accountRow(account.id);
-    const doc = { kind: "order", ...head, accountId: account.id, party: partyFromAccount(accountRow, party, party.contact || ""), lines: computed, totals: totalsOf(computed, head.pricesIncludeVat) };
+    const doc = { kind: "order", ...head, accountId: account.id, party: partyFromAccount(accountRow, party.contact || ""), lines: computed, totals: totalsOf(computed, head.pricesIncludeVat) };
     const order = insertDoc(user, doc, { sourceId: row.id });
     setStatus(user, row, "accepted");
     audit(user, "offer.accepted", row.id, { ...docInfo(row), orderId: order.id, orderNumber: order.number, accountId: account.id, accountCreated: account.created });
@@ -732,31 +752,42 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
 
   // ---------- Öbür modüller ----------
   /** Cari / ürün silmenin engeli (kural 16): açık teklif ve sipariş. Dönüş: null ya da { message, numbers }. */
-  const openDocs = (sql, id) => store.all(`SELECT d.kind, d.number FROM trade_docs d WHERE d.deleted_at IS NULL AND d.status = 'open' AND ${sql} ORDER BY d.kind, d.year, d.seq`, id);
+  const openDocs = (sql, ...args) => store.all(`SELECT d.id, d.kind, d.number FROM trade_docs d WHERE d.deleted_at IS NULL AND d.status = 'open' AND ${sql} ORDER BY d.kind, d.year, d.seq`, ...args);
   function accountBlock(accountId) {
-    const rows = openDocs("d.account_id = ? AND d.account_id <> ''", accountId);
+    // Süresi dolmuş teklif engel değildir (durumu okurken hesaplanır; veri tabanında 'open' durur).
+    let rows = openDocs("d.account_id = ? AND d.account_id <> '' AND (d.kind = 'order' OR d.valid_until = '' OR d.valid_until >= ?)", accountId, today());
+    // Siparişte ölçü KALANDIR (saklanan durum değil): tamamı faturalanan sipariş açık durur, Kalanı Kapat da yapılamaz; carinin engeli o faturadır (yıl sonundan sonra arşivdedir).
+    const lines = store.all("SELECT id, doc_id AS docId FROM trade_doc_lines WHERE doc_id IN (SELECT value FROM json_each(?))", JSON.stringify(rows.filter(row => row.kind === "order").map(row => row.id)));
+    const left = orderRemaining(lines.map(line => line.id));
+    const waiting = new Set(lines.filter(line => left.unreadable || left.lines.get(line.id).remaining > 0).map(line => line.docId));
+    rows = rows.filter(row => row.kind === "offer" || waiting.has(row.id));
     if (!rows.length) return null;
     const offers = rows.filter(row => row.kind === "offer").length;
     const what = offers === rows.length ? "teklifi" : offers ? "teklifi ve siparişi" : "siparişi";
     const numbers = rows.map(row => row.number);
-    return { message: `Bu carinin açık ${what} var (${listText(numbers)}); cari silinmez. ${offers ? "Teklifi Reddedildi olarak işaretleyin ya da silin." : ""}${offers && offers < rows.length ? " " : ""}${offers < rows.length ? "Siparişte Kalanı Kapat'a basın ya da siparişi silin." : ""}`, numbers };
+    return { message: `Bu carinin açık ${what} var (${listText(numbers)}); cari silinmez. ${offers ? "Teklifi Reddedildi olarak işaretleyin ya da silin." : ""}${offers && offers < rows.length ? " " : ""}${offers < rows.length ? `Siparişte ${closeHint(lines.filter(line => waiting.has(line.docId)), left)} ya da siparişi silin.` : ""}`, numbers };
   }
   function itemBlock(item) {
-    const lines = store.all("SELECT l.id, d.number FROM trade_doc_lines l JOIN trade_docs d ON d.id = l.doc_id WHERE l.item_id = ? AND l.item_id <> '' AND d.kind = 'order' AND d.status = 'open' AND d.deleted_at IS NULL ORDER BY d.year, d.seq", item.id);
+    const lines = store.all("SELECT l.id, d.id AS docId, d.number FROM trade_doc_lines l JOIN trade_docs d ON d.id = l.doc_id WHERE l.item_id = ? AND l.item_id <> '' AND d.kind = 'order' AND d.status = 'open' AND d.deleted_at IS NULL ORDER BY d.year, d.seq", item.id);
     if (!lines.length) return null;
     const left = orderRemaining(lines.map(line => line.id));
-    const numbers = [...new Set(lines.filter(line => left.unreadable || left.lines.get(line.id).remaining > 0).map(line => line.number))];
-    return numbers.length ? { message: `“${item.name}” açık siparişte (${listText(numbers)}); ürün silinmez. Önce siparişi faturalayın, Kalanı Kapat'a basın ya da satırı siparişten çıkarın.`, numbers } : null;
+    const open = lines.filter(line => left.unreadable || left.lines.get(line.id).remaining > 0);
+    if (!open.length) return null;
+    const numbers = [...new Set(open.map(line => line.number))];
+    // Düğmenin adı siparişin BÜTÜN satırlarına bakar: ürünün kendi satırı faturalanmamış olsa da başka satırı faturalanmış olabilir.
+    const all = store.all("SELECT id, doc_id AS docId FROM trade_doc_lines WHERE doc_id IN (SELECT value FROM json_each(?))", JSON.stringify([...new Set(open.map(line => line.docId))]));
+    return { message: `“${item.name}” açık siparişte (${listText(numbers)}); ürün silinmez. Önce siparişi faturalayın, ${closeHint(all, orderRemaining(all.map(line => line.id)))} ya da satırı siparişten çıkarın.`, numbers };
   }
   // Silinenler (routes/trash.mjs).
   const deletedList = () =>
-    store.all(`SELECT d.id, d.kind, d.number, d.party_json AS partyJson, d.payable_total AS payable, d.currency, d.issue_date AS issueDate, d.deleted_at AS deletedAt, COALESCE(u.display_name, '') AS actorName
+    store.all(`SELECT d.id, d.kind, d.number, d.party_json AS partyJson, d.payable_total AS payable, d.currency, d.issue_date AS issueDate, d.deleted_at AS deletedAt, d.deleted_by AS actorId, COALESCE(u.display_name, '') AS actorName
       FROM trade_docs d LEFT JOIN users u ON u.id = d.deleted_by WHERE d.deleted_at IS NOT NULL`).map(row => ({
       id: `${row.kind}:${row.id}`,
       kind: row.kind,
       title: [row.number, parseJson(row.partyJson, {}).name].filter(Boolean).join(" · "),
       detail: `${new Intl.NumberFormat("tr-TR", { style: "currency", currency: row.currency }).format(row.payable || 0)} · ${dayText(row.issueDate)}`,
       deletedAt: row.deletedAt,
+      actorId: row.actorId,
       actorName: row.actorName,
       restorable: true,
       note: row.kind === "order" ? "Siparişler listesine kendi numarasıyla geri döner; para ve stok değişmez." : "Teklifler listesine kendi numarasıyla geri döner; para ve stok değişmez.",
@@ -778,5 +809,5 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
     changed(user, id);
     return message;
   }
-  return { orderRemaining, orderedQty, linkedInvoices, accountBlock, itemBlock, deletedList, restoreDeleted, detail };
+  return { orderRemaining, orderedQty, linkedInvoices, unknownRemaining, accountBlock, itemBlock, deletedList, restoreDeleted, detail };
 }

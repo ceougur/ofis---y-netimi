@@ -328,16 +328,18 @@ describe("Madde 1: fatura Sil — kartta ve toplu; etkiler geri alınır; Siline
     ids.trashId = entries.at(-1).id;
     ids.deleted = sale.data.id;
   });
-  test("Silinenler'den geri yükle: belge 'İptal Edildi' olarak döner, etkisiz (stok/cari/Kasa aynı)", async () => {
+  test("Silinenler'den geri yükle: belge bütün etkileriyle döner (10 adet satış, 40 peşin, 60 borç)", async () => {
     const before = { stock: await stockQty(), balance: await balance(), cash: await cashBalance() };
     const restored = await raw.post("/api/admin/trash/restore", { id: ids.trashId });
     assert.equal(restored.status, 200, JSON.stringify(restored.data));
     const doc = (await api.get(`/api/workspace/invoices/${ids.deleted}`)).data;
-    assert.equal(doc.status, "cancelled");
+    // 2.5.8 (S-258-31 = A): BEKLENTİ BİLEREK DEĞİŞTİ — silinen kaydedilmiş belge bütün etkileriyle döner. Önceden "İptal Edildi" (etkisiz) dönüyordu.
+    assert.equal(doc.status, "issued");
     assert.equal(doc.lines.length, 1);
-    assert.deepEqual([await stockQty(), await balance(), await cashBalance()], [before.stock, before.balance, before.cash]);
-    // İptal edilmiş belge de silinir.
+    assert.deepEqual([await stockQty(), await balance(), await cashBalance()], [before.stock - 10, before.balance + 60, before.cash + 40]);
+    // Dönen belge yeniden silinir; etkileri yine geri alınır.
     assert.equal((await api.del(`/api/workspace/invoices/${ids.deleted}`)).status, 200);
+    assert.deepEqual([await stockQty(), await balance(), await cashBalance()], [before.stock, before.balance, before.cash]);
   });
   test("engeller: iadesi olan fatura silinmez (409, nedeni deleteBlock); taslak silinir; aradaki numara boşluk kalır", async () => {
     const a = await api.post("/api/workspace/invoices", { scenario: "goods_sale", accountId: ids.customer, issueDate: shift(-2), lines: [{ itemId: ids.item, qty: 2, unitPrice: 10, vatRate: 0 }], payment: { rest: "open" } });

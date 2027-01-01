@@ -1,0 +1,14 @@
+{"ad": "e01-teklif-gecerlilik",
+ "aciklama": "Geçerlilik gününün kendisi geçerlidir, ertesi gün Süresi Doldu; onaysız kabul red, onaylı kabul geçer; günü boş teklif süresiz",
+ "kural": ["K2.1", "K1.1", "K1.3"],
+ "olaylar": [
+  {"olay": "teklif_yaz", "bugun": "2026-10-01", "ad": "T1", "cari": null, "tarih": "2026-10-01", "gecerlilik": "2026-10-10", "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}], "bekle": {"teklif": {"T1": "Bekliyor"}}},
+  {"olay": "teklif_yaz", "bugun": "2026-10-01", "ad": "T2", "cari": null, "tarih": "2026-10-01", "gecerlilik": null, "satirlar": [{"satir": "1", "urun": "A", "miktar": "7", "birimFiyat": "120"}]},
+  {"olay": "teklif_yaz", "bugun": "2026-10-01", "ad": "T3", "cari": null, "tarih": "2026-10-01", "gecerlilik": "2026-10-10", "satirlar": [{"satir": "1", "urun": "B", "miktar": "3", "birimFiyat": "120"}]},
+  {"olay": "gun_gecti", "bugun": "2026-10-10", "bekle": {"teklif": {"T1": "Bekliyor", "T2": "Bekliyor"}}},
+  {"olay": "teklif_kabul", "bugun": "2026-10-10", "teklif": "T3", "siparis": "S3", "tarih": "2026-10-10", "cari": "M3", "yeniCari": true, "bekle": {"teklif": {"T3": "Kabul Edildi"}, "cari": {"M3": "0"}}},
+  {"olay": "gun_gecti", "bugun": "2026-10-11", "bekle": {"teklif": {"T1": "Süresi Doldu", "T2": "Bekliyor", "T3": "Kabul Edildi"}}},
+  {"olay": "teklif_kabul", "bugun": "2026-10-11", "teklif": "T1", "siparis": "S1", "tarih": "2026-10-11", "cari": "M1", "yeniCari": true, "bekle": {"sonuc": "red", "neden": "sure_onayi", "teklif": {"T1": "Süresi Doldu"}}},
+  {"olay": "teklif_kabul", "bugun": "2026-10-11", "teklif": "T1", "siparis": "S1", "tarih": "2026-10-11", "cari": "M1", "yeniCari": true, "onay": true, "bekle": {"teklif": {"T1": "Kabul Edildi"}, "siparis": {"S1": {"durum": "Açık", "1": ["100", "0", "0", "100"]}}, "sipariste": {"A": "100"}, "cari": {"M1": "0"}, "no": {"S1": "2026/2"}}},
+  {"olay": "gun_gecti", "bugun": "2026-12-31", "bekle": {"teklif": {"T2": "Bekliyor", "T1": "Kabul Edildi"}}}
+ ]}

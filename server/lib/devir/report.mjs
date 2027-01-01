@@ -77,8 +77,8 @@ const OLD_CLOSING_NAME = "Kapanış Öncesi / Sonrası";
 /** 2.5.7 (plan §4 D9): bağ satırında satırın iç kimliği ("plan-…", "aentry-…") yazılmaz; saklı eski raporda okurken atılır. */
 const LINK_ID = / [a-z]+-\S+ \((\d{2}\.\d{2}\.\d{4}|)\) → /;
 const CARRIED_ITEM = "Devreden Açık Kalem";
-/** Aynı karar: 2.5.6 ve öncesinin özetindeki iç kimlik kutusu saklı raporda okurken atılır. */
-const DATA_VERSION = "Veri Sürümü";
+/** Aynı karar: önceki sürümlerin özetindeki iç kimlik kutuları saklı raporda okurken atılır. */
+const INTERNAL_BOXES = new Set(["Veri Sürümü", "Devir Çalışma Kimliği"]);
 const LINK_LABELS = new Set(["Bağı Arşiv Başvurusuna Çevrilen Ödeme", "Bağı Açık Kaleme Yönelen Ödeme"]);
 /**
  * 2.5.3 DZ1 (M2 / M4 — DKB DÜŞÜK-1 / -3; BAŞ MİMAR KARARI K1): SAKLI Devir Raporu (arsiv/<yıl>/devir-raporu.json) OKUNURKEN — 2.5.2 ve önceki sürümlerin yazdığı raporda
@@ -100,7 +100,7 @@ export function readableStoredReport(rapor) {
     }
     return row;
   });
-  return { ...rapor, rows, ...(Array.isArray(rapor.summary) ? { summary: rapor.summary.filter(box => box?.[0] !== DATA_VERSION) } : {}) };
+  return { ...rapor, rows, ...(Array.isArray(rapor.summary) ? { summary: rapor.summary.filter(box => !INTERNAL_BOXES.has(box?.[0])) } : {}) };
 }
 
 /** Rapor tablosunun kolonları (ekran = PDF = Excel). */
@@ -367,7 +367,9 @@ export function devirReport(plan, preflight = null, { companyLabel = "", measure
   open("listeler", "Listeler");
   const itemTexts = new Map(plan.newYear.cariler.flatMap(row => (row.satirlar || []).map(line => [line.kimlik, line.aciklama])));
   for (const link of plan.newYear.baglar) textRow(link.tur === "arsiv-basvurusu" ? "Bağı Arşiv Başvurusuna Çevrilen Ödeme" : "Bağı Açık Kaleme Yönelen Ödeme", `${tableName(link.tablo)} (${dayText(link.tarih)}) → ${link.tur === "arsiv-basvurusu" ? `${link.arsiv.yil} Arşivi ${link.arsiv.no || "Numarasız Belge"} (${dayText(link.arsiv.tarih)})` : itemTexts.get(link.yeniHedef) || CARRIED_ITEM}`);
-  for (const item of plan.newYear.sablonlar) textRow("Taşınan Tekrarlayan Fatura Şablonu", `${item.sablonNo || "Numarasız Şablon"} — sonraki ${dayText(item.sonrakiTarih)}`);
+  for (const item of plan.newYear.sablonlar) textRow("Yeni Yılda Süren Tekrarlayan Fatura", `${item.sablonNo || "Numarasız Fatura"} — sonraki ${dayText(item.sonrakiTarih)}`);
+  const { teklif = 0, siparis = 0 } = plan.newYear.teklifSiparis || {};
+  if (teklif || siparis) textRow("Yeni Yıla Geçen Teklif ve Sipariş", `${[teklif && `${count(teklif)} teklif`, siparis && `${count(siparis)} sipariş`].filter(Boolean).join(", ")} — kendi numarasıyla arşivde de yeni yılda da durur`);
   for (const item of plan.newYear.stok.filter(stock => stock.eksi)) textRow("Eksi Stokla Devreden Ürün", `${item.ad}: ${String(item.miktar).replace(".", ",")} ${item.birim} (değer 0)`);
   textRow("Bilgi", "590 Dönem Net Kârı / 591 Dönem Net Zararı vergi öncesi dönem sonucudur; vergi karşılığı ve kâr dağıtımı mali müşavirin işidir.");
   const meta = plan.meta;
@@ -380,7 +382,6 @@ export function devirReport(plan, preflight = null, { companyLabel = "", measure
     ["Yeni Yılın Açılış Günü", dayText(meta.acilisGunu)],
     ["Cari Bakiye Tipi", meta.secenekAd],
     ["Defter Türü (Arşivin)", BOOK_TYPES[meta.defterTuru] || meta.defterTuru],
-    ["Devir Çalışma Kimliği", meta.calismaKimligi],
     ["Devri Durduran Neden", stopCount ? count(stopCount) : "Yok"],
     ["Uyarı", warnCount ? count(warnCount) : "Yok"],
     ["Dönem Net Kârı (Zararı)", tl(result)],

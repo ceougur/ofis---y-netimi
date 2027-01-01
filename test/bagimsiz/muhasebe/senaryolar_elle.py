@@ -1317,10 +1317,11 @@ S("s52-k3-supheli-caride-alacak-satirlari", ["K3 (2.3.0 şüpheli kabul)", "§3.
     o("borc_yaz", "2026-10-01", cari="C3", tutar=10000, aciklama="Bedel"),
     o("supheliye_al", "2026-10-05", cari="C3", tutar=4000),
     o("tahsilat", "2026-10-07", cari="C3", yol="nakit", tutar=5000),
-    # aynı gün: önce girilen tahsilat, sonra girilen şüpheli kaydı → gün sırası al → alacak satırı
+    # aynı gün: önce girilen tahsilat, sonra girilen şüpheli kaydı → bakım 27 (S-258-11 = A; README İ27-1): yazım sırası — tahsilat şüpheliden DÜŞMEZ
+    # (eski: gün sırası al → alacak satırı; kart 3000'di = o günkü normal borcun tamamı, şimdi normal borç 2500 → kart 2500)
     o("tahsilat", "2026-10-10", cari="C3", yol="nakit", tutar=500),
     o("supheliye_al", "2026-10-10", cari="C3", tutar=2000),
-    o("taksit_karti", "2026-10-15", id="TK3", cari="C3", kaynak="mevcut_borc", toplam=3000, taksitler=[{"vade": "2026-11-15", "tutar": 3000}]),
+    o("taksit_karti", "2026-10-15", id="TK3", cari="C3", kaynak="mevcut_borc", toplam=2500, taksitler=[{"vade": "2026-11-15", "tutar": 2500}]),
     o("tahsilat", "2026-11-15", cari="C3", yol="nakit", tutar=1000, taksit_karti="TK3"),
     # E: iki kayıt, en eskisi önce; Normal Cari Hesaba İşle + sınır; bağlı tahsilat; Alacak Yaz; iade; kayıttan sonra açılan kart
     o("borc_yaz", "2026-10-01", cari="C2", tutar=10000, aciklama="Bedel"),
@@ -1342,7 +1343,9 @@ S("s52-k3-supheli-caride-alacak-satirlari", ["K3 (2.3.0 şüpheli kabul)", "§3.
     "mz/satirlar/644/bakiye": -1500, "mz/satirlar/654/bakiye": 2500, "mz/satirlar/659/bakiye": 0,
     # C3: D → A 128 4000 + A 120 1000; 10.10 kayıt 2000, aynı günkü tahsilat 500 şüpheliden; Mevcut Borcu Taksitlendir kartının
     # taksiti her zaman şüpheliden (A 128 1000) → 120 3000, 128 500; taksit (11-15) CH'de ödenmedi → gecikmiş 3000
-    "mz/satirlar/120|C3/bakiye": 3000, "mz/satirlar/128|C3/bakiye": 500, "g3/gecikmis": 3000, "g3/supheli": 500,
+    # ESKİ (bakım 26'ya kadar): "120|C3" 3000, "128|C3" 500, g3 gecikmiş 3000, şüpheli 500.
+    # YENİ — S-258-11 = A (bakım 27, İ27-1): 10.10 tahsilat 500 → 120 5000 − 500 = 4500; Al 2000 → 120 2500, 128 2000; kart 2500; taksit tahsilatı 1000 şüpheliden → 128 1000
+    "mz/satirlar/120|C3/bakiye": 2500, "mz/satirlar/128|C3/bakiye": 1000, "g3/gecikmis": 2500, "g3/supheli": 1000,
     # C2: 2500 → kayıt1 2000 + kayıt2 500; normal 1000 (120); normal 4500 > 120 4000 → red; F7 bağlı 3000 normal; Alacak Yaz 500 ve
     # iade 400 şüpheliden; kayıttan SONRA açılan kartın taksiti normal → 120 4000, 128 1600
     "mz/satirlar/120|C2/bakiye": 4000, "mz/satirlar/128|C2/bakiye": 1600,
@@ -7548,3 +7551,158 @@ S("gp17-b26-gider-sonradan-once-alinan-sonra-alis", _KGP26 + ["S-PG-6", "İ26-3"
     "redler": [], "mz/satirlar/760/bakiye": 1000000, "mz/satirlar/336|D1/bakiye": -1100000,
 }}, aciklama="Bakım 26 örnek 10: sonradan işaretlenen ödemede önce alınmış parayı kapatan kısım gider, sonraki alışı kapatan kısım borç ödemesidir.")
 # Ders 59: ödeme gününün ölçüsünü (A 0) yazan kod gider 12.000; bugünkü bütün borcu düşen kod 9.000; yalnız avansın kalanını yazan kod 0 verir.
+
+# ================================================================================================ bakım 27 (2.5.8; README İ27-1 … İ27-7) — beklenenler model değişmeden ÖNCE elle yazıldı
+def _b27(id, c, t, tarih="2026-04-01"):
+    return o("borc_yaz", tarih, id=id, cari=c, tutar=t, aciklama="Bedel")
+
+
+def _al27(id, c, t, tarih="2026-05-05"):
+    return o("supheliye_al", tarih, id=id, cari=c, tutar=t)
+
+
+def _g27(ad, c, tarih="2026-05-06"):
+    return R(ad, "gecikmis", cari=c, tarih=tarih)
+
+
+def _nk27(id, tarih, c, t):
+    return o("tahsilat", tarih, id=id, cari=c, yol="nakit", tutar=t)
+
+
+_K27 = ["S-258-11", "K3", "J-01", "T-13"]
+
+# ------------------------------------------------------------------------------------------------ S240 — örnek 1, örnek 2, çekle alınan
+S("s240-b27-ayni-gun-odeme-sonra-supheli", _K27 + ["İ27-1", "İ27-2", "İ27-3", "örnek 1", "örnek 2"], [
+    _b27("B1", "C1", 50000), _b27("B2", "C2", 50000), _b27("B3", "C3", 50000),
+    # C1: sabah 100 ödedi, öğleden sonra kalan 400 şüpheliye; ertesi gün 100 daha ödedi
+    _nk27("P1", "2026-05-05", "C1", 10000), _al27("S1", "C1", 40000), _g27("g1", "C1"), MZ("m1", "2026-01-01", "2026-05-05"),
+    o("degersiz_yaz", "2026-05-05", cari="C1", kayit="S1", tutar=40001),
+    _nk27("P1b", "2026-05-06", "C1", 10000), _g27("g1b", "C1", "2026-05-07"),
+    # C2: önce 400 şüpheliye, sonra aynı gün 100 ödeme
+    _al27("S2", "C2", 40000), _nk27("P2", "2026-05-05", "C2", 10000), _g27("g2", "C2"),
+    # C3: aynı gün önce 100 liralık çek, sonra 400 şüpheliye (kararda "bugünkü sonuç sürer")
+    o("tahsilat", "2026-05-05", id="P3", cari="C3", yol="cek", evrak="CK27", tutar=10000), _al27("S3", "C3", 40000), _g27("g3", "C3"),
+    MZ("mz", "2026-01-01", "2026-05-31"),
+], {"A": {
+    # C1: 50000 − 10000 = 40000 → tamamı şüpheliye: şüpheli 40000, gecikmiş 0, bakiye 40000. Değersiz'in sınırı 40000 → 40001 red. Ertesi gün 10000 şüpheliden: 30000
+    "g1/supheli": 40000, "g1/gecikmis": 0, "m1/satirlar/120|C1/bakiye": 0, "m1/satirlar/128|C1/bakiye": 40000,
+    "g1b/supheli": 30000, "g1b/gecikmis": 0,
+    # C2: şüpheli 40000 − 10000 = 30000, normal 50000 − 40000 = 10000 (vade 01.04 → gecikmiş)
+    "g2/supheli": 30000, "g2/gecikmis": 10000,
+    # C3 (çek, eski kural): şüpheliden düşer → 30000 / 10000
+    "g3/supheli": 30000, "g3/gecikmis": 10000,
+    "mz/satirlar/120|C1/bakiye": 0, "mz/satirlar/128|C1/bakiye": 30000, "mz/satirlar/120|C2/bakiye": 10000, "mz/satirlar/128|C2/bakiye": 30000,
+    "mz/satirlar/120|C3/bakiye": 10000, "mz/satirlar/128|C3/bakiye": 30000, "mz/satirlar/100/bakiye": 30000, "redler": ["DEGERSIZ_FAZLA"],
+}}, aciklama="Bakım 27 örnek 1, 2: aynı gün önce ödeme sonra Şüpheli Alacağa Al — ödeme şüpheliyi kapatmaz; sonra gelen ödeme şüpheliden düşer; çekte eski kural.")
+# Ders 59: eski gün sırası C1'de 30000 / 10000 verir; aynı günkü HİÇBİR ödemeyi şüpheliden düşmeyen kod C2'de 40000 / 0; çeki de kapsayan kod C3'te 40000 / 0.
+
+# ------------------------------------------------------------------------------------------------ S241 — hangi borç kapanır, İKİZ (sil / geri yükle), SK-55, iki Al, aynı günün borcu
+S("s241-b27-ayni-gun-kalemler-ikiz-iki-kayit", _K27 + ["İ27-1", "İ27-2", "İ27-4", "İ27-5", "SK-55", "S14", "S25", "M13"], [
+    o("satis_faturasi", "2026-03-10", id="F1", cari="C1", M=30000, K=0, vade="2026-04-10"), o("satis_faturasi", "2026-03-11", id="F2", cari="C1", M=40000, K=0, vade="2026-06-10"),
+    o("tahsilat", "2026-05-05", id="P1", cari="C1", yol="havale", banka="B1", tutar=20000), _al27("S1", "C1", 30000),
+    _g27("g1", "C1"), _g27("g1h", "C1", "2026-06-11"), R("af1", "acik_faturalar", cari="C1", tarih="2026-05-06"),
+    o("sil", kaynak="S1"), _g27("g1s", "C1"), R("af1s", "acik_faturalar", cari="C1", tarih="2026-05-06"),
+    o("geri_yukle", kaynak="S1"), _g27("g1y", "C1"), R("af1y", "acik_faturalar", cari="C1", tarih="2026-05-06"),
+    # C2 (SK-55 = C): aynı gün faturaya bağlı 100 → faturasız 100 → kalan 300 şüpheliye
+    o("satis_faturasi", "2026-04-01", id="F3", cari="C2", M=50000, K=0),
+    o("tahsilat", "2026-05-05", id="L3", cari="C2", yol="nakit", tutar=10000, fatura="F3"), _nk27("P3", "2026-05-05", "C2", 10000), _al27("S2", "C2", 30000), _g27("g2", "C2"),
+    # C3: hepsi aynı gün — borç 500, POS 100, Al 200, nakit 50, kalanın tamamı (200) Al
+    _b27("B4", "C3", 50000, "2026-05-05"), o("tahsilat", "2026-05-05", id="P4", cari="C3", yol="pos", pos="POS1", tutar=10000, valor="2026-05-06"), _al27("S3", "C3", 20000),
+    _nk27("P5", "2026-05-05", "C3", 5000), _al27("S4", "C3", 20000), _g27("g3", "C3"),
+    MZ("mz", "2026-01-01", "2026-05-31"),
+], {"A": {
+    # C1: 20000 vadesi önce gelen F1'i kapatır (kalan 10000). Al 30000 = F1 10000 + F2 20000; normal F2 20000 (vade 10.06). Açık Faturalar şüpheli kısmı da gösterir (S213 = B)
+    "g1/supheli": 30000, "g1/gecikmis": 0, "g1h/supheli": 30000, "g1h/gecikmis": 20000,
+    "af1": [{"fatura": "F1", "kalan": 10000, "vade": "2026-04-10", "tarih": "2026-03-10"}, {"fatura": "F2", "kalan": 40000, "vade": "2026-06-10", "tarih": "2026-03-11"}],
+    # İKİZ: Al silinince hiç alınmamış gibi (F1 10000 gecikmiş, F2 40000); geri yüklenince silinmemiş gibi
+    "g1s/supheli": 0, "g1s/gecikmis": 10000,
+    "af1s": [{"fatura": "F1", "kalan": 10000, "vade": "2026-04-10", "tarih": "2026-03-10"}, {"fatura": "F2", "kalan": 40000, "vade": "2026-06-10", "tarih": "2026-03-11"}],
+    "g1y/supheli": 30000, "g1y/gecikmis": 0,
+    "af1y": [{"fatura": "F1", "kalan": 10000, "vade": "2026-04-10", "tarih": "2026-03-10"}, {"fatura": "F2", "kalan": 40000, "vade": "2026-06-10", "tarih": "2026-03-11"}],
+    # C2: faturasız 10000 Al'dan önce normal borcu kapatır; faturalı 10000 faturanın şüpheli kısmından (S25; SK-55 = C AYNEN) → 128 30000 − 10000, normal 50000 − 10000 − 30000
+    "g2/supheli": 20000, "g2/gecikmis": 10000, "mz/satirlar/120|C2/bakiye": 10000, "mz/satirlar/128|C2/bakiye": 20000,
+    # C3: 50000 − 10000 = 40000; Al 20000; 5000 S3'ten; Al 20000 → normal 0; şüpheli 15000 + 20000. Bakiye 35000
+    "g3/supheli": 35000, "g3/gecikmis": 0, "mz/satirlar/120|C3/bakiye": 0, "mz/satirlar/128|C3/bakiye": 35000,
+    "mz/satirlar/120|C1/bakiye": 20000, "mz/satirlar/128|C1/bakiye": 30000, "redler": [],
+}}, aciklama="Bakım 27: aynı gün önce yazılan ödeme vadesi ilk gelen borcu kapatır, Al kalandan alır; Al silinip geri yüklenince ikiz; faturalı ödeme eski kuralda; aynı gün iki Al.")
+# Ders 59: defteri düzeltip kuyrukta Al'ı önce işleyen kod af1'de F1 30000, F2 20000 verir; "aynı gün, sıraya bakmadan" kodu C3'te 40000 / 0 (P5 S3'ten düşmez);
+# faturalı ödemeyi de kapsayan kod C2'de 30000 / 0; geri yüklemede yeni kayıt sayan ve sıra değiştiren kod g1y'de aynıyı verir (bu veride ayırt edilmez — Al zaten sonda).
+
+# ------------------------------------------------------------------------------------------------ S242 — örnek 3 (adım adım, sınırlar) ve örnek 4
+S("s242-b27-ayni-gun-bes-adim-ve-onceki-gun", _K27 + ["İ27-1", "İ27-5", "J-05", "örnek 3", "örnek 4"], [
+    _b27("B1", "C1", 100000),
+    _nk27("P1", "2026-05-05", "C1", 15000), _g27("a1", "C1"), MZ("m1", "2026-01-01", "2026-05-05"),
+    o("tahsilat", "2026-05-05", id="P2", cari="C1", yol="havale", banka="B1", tutar=25000), _g27("a2", "C1"), MZ("m2", "2026-01-01", "2026-05-05"),
+    _al27("SX", "C1", 60001), _al27("S1", "C1", 60000), _g27("a3", "C1"), MZ("m3", "2026-01-01", "2026-05-05"),
+    _nk27("P3", "2026-05-05", "C1", 8000), _g27("a4", "C1"), MZ("m4", "2026-01-01", "2026-05-05"),
+    o("degersiz_yaz", "2026-05-05", cari="C1", kayit="S1", tutar=52001), o("degersiz_yaz", "2026-05-05", id="D1", cari="C1", kayit="S1", tutar=52000),
+    _g27("a5", "C1"), MZ("m5", "2026-01-01", "2026-05-05"),
+    _b27("B2", "C2", 50000), _nk27("P4", "2026-05-04", "C2", 10000), _nk27("P5", "2026-05-05", "C2", 10000), _al27("S2", "C2", 30000), _g27("b", "C2"),
+    MZ("mz", "2026-01-01", "2026-05-31"),
+], {"A": {
+    # örnek 3: normal 100000 − 15000 = 85000; − 25000 = 60000; Al 60001 red, 60000 → şüpheli 60000, normal 0; 8000 şüpheliden → 52000; Değersiz 52001 red, 52000 kabul → 0
+    "a1/gecikmis": 85000, "a1/supheli": 0, "m1/satirlar/120|C1/bakiye": 85000, "a2/gecikmis": 60000, "a2/supheli": 0, "m2/satirlar/120|C1/bakiye": 60000,
+    "a3/gecikmis": 0, "a3/supheli": 60000, "m3/satirlar/120|C1/bakiye": 0, "m3/satirlar/128|C1/bakiye": 60000,
+    "a4/gecikmis": 0, "a4/supheli": 52000, "m4/satirlar/120|C1/bakiye": 0, "m4/satirlar/128|C1/bakiye": 52000,
+    "a5/gecikmis": 0, "a5/supheli": 0, "m5/satirlar/120|C1/bakiye": 0, "m5/satirlar/128|C1/bakiye": 0, "m5/satirlar/659/bakiye": 52000,
+    "redler": ["SUPHELI_FAZLA", "DEGERSIZ_FAZLA"],
+    # örnek 4: önceki günün 10000'i ve aynı günün 10000'i normal borcu kapatır; kalan 30000'in tamamı şüphelide
+    "b/gecikmis": 0, "b/supheli": 30000, "mz/satirlar/120|C2/bakiye": 0, "mz/satirlar/128|C2/bakiye": 30000,
+    "mz/satirlar/100/bakiye": 43000, "mz/satirlar/102.B1/bakiye": 25000,
+}}, aciklama="Bakım 27 örnek 3: aynı gün nakit, havale, Al, nakit, Değersiz — her adımın sonucu ve sınırların bir kuruş üstü; örnek 4: önceki gün ve bugün ödeme.")
+# Ders 59: eski gün sırası a3'te 20000 / 40000 verir ve Değersiz 52000'i reddeder; yalnız SON ödemeye bakan kod a3'te 45000 / 15000; Değersiz'in tavanını Al tutarından okuyan kod 52001'i kabul eder.
+
+# ------------------------------------------------------------------------------------------------ S243 — devirden sonraki ekstre: örnek 1, ikizi, yalnız Al
+_KE27 = ["S-258-13", "M12", "İ27-6"]
+
+
+def _bt27(borc, alacak):
+    return [{"tarih": "2027-01-01", "aciklama": "Devir — Borç Toplamı", "borc": borc, "alacak": 0, "vade": None, "bakiye": borc},
+            {"tarih": "2027-01-01", "aciklama": "Devir — Alacak Toplamı", "borc": 0, "alacak": alacak, "vade": None, "bakiye": borc - alacak}]
+
+
+S("s243-b27-devir-ekstresi-supheli-toplamda-yok", _KE27 + ["örnek 1", "örnek 2"], [
+    o("satis_faturasi", "2026-03-01", id="F1", cari="C1", M=360000, K=0, vade="2026-03-31"), o("satis_faturasi", "2026-03-01", id="F2", cari="C2", M=360000, K=0, vade="2026-03-31"),
+    o("satis_faturasi", "2026-03-01", id="F3", cari="C3", M=360000, K=0, vade="2026-03-31"),
+    _nk27("P1", "2026-04-01", "C1", 5000), _nk27("P2", "2026-04-01", "C2", 5000),
+    _al27("S1", "C1", 300000, "2026-05-01"), _al27("S3", "C3", 100000, "2026-05-01"), o("degersiz_yaz", "2026-06-01", cari="C1", kayit="S1", tutar=50000),
+    o("devir", K="2026-12-31", ad="devir"),
+    _nk27("P3", "2027-01-10", "C1", 70000), _nk27("P4", "2027-01-10", "C2", 70000), MZ("mz", "2027-01-01", "2027-01-31"), _g27("g1", "C1", "2027-01-11"),
+], {"A": {
+    # C1: 120 = 360000 − 5000 − 300000 = 55000; 128 = 300000 − 50000 = 250000. Alacak Toplamı = 5000 + 50000 (Değersiz) = 55000 (Al sayılmaz);
+    # Borç Toplamı = 360000 − açık 55000 − açık şüpheli 250000 = 55000. ESKİ (bakım 26): 305000 / 305000
+    "devir/acilis/ekstre/C1/Borç Toplamı": 55000, "devir/acilis/ekstre/C1/Alacak Toplamı": 55000, "devir/acilis/supheli/C1/tutar": 250000,
+    "devir/acilis/ekstre/C1/satirlar": _bt27(55000, 55000) + [{"tarih": "2027-01-01", "aciklama": "Devir: F1 (2026-03-01)", "borc": 55000, "alacak": 0, "vade": "2026-03-31", "bakiye": 55000}],
+    # C2 (ikiz, şüpheli ve Değersiz yok): açık 355000; 5000 / 5000
+    "devir/acilis/ekstre/C2/satirlar": _bt27(5000, 5000) + [{"tarih": "2027-01-01", "aciklama": "Devir: F2 (2026-03-01)", "borc": 355000, "alacak": 0, "vade": "2026-03-31", "bakiye": 355000}],
+    # C3 (yalnız Al): kapanmış kalem yok → iki satır HİÇ yazılmaz, yalnız açık 260000 (ESKİ: 100000 / 100000)
+    "devir/acilis/ekstre/C3/Borç Toplamı": 0, "devir/acilis/ekstre/C3/Alacak Toplamı": 0, "devir/acilis/supheli/C3/tutar": 100000,
+    "devir/acilis/ekstre/C3/satirlar": [{"tarih": "2027-01-01", "aciklama": "Devir: F3 (2026-03-01)", "borc": 260000, "alacak": 0, "vade": "2026-03-31", "bakiye": 260000}],
+    # Ocak 70000: C1 şüpheliden (250000 → 180000), bakiye 235000; C2 285000. Fark 50000 = Değersiz
+    "mz/satirlar/120|C1/bakiye": 55000, "mz/satirlar/128|C1/bakiye": 180000, "mz/satirlar/120|C2/bakiye": 285000, "g1/gecikmis": 55000, "g1/supheli": 180000, "redler": [],
+}}, aciklama="Bakım 27: devirle gelen iki toplam satırı Şüpheli Alacağa Al'ı saymaz, Değersiz'i sayar; kapanmış kalem yoksa satır yok. Yeni yılın ekstresi 3.600 / 1.250 (ikizi 3.600 / 750).")
+# Ders 59: Al'ı sayan ve 128'i hiç okumayan kod C1'de 305000 / 305000, C3'te 100000 / 100000; Al'ı saymayıp 128'den düşenleri de saymayan kod C1'de 5000 / 5000 verir (Değersiz kaybolur).
+
+# ------------------------------------------------------------------------------------------------ S244 — Şüpheliden Çıkar, ikinci devir, K günü aynı gün ödeme + Al
+S("s244-b27-devir-ekstresi-cikar-ikinci-yil", _KE27 + ["İ27-1", "J-06", "M2"], [
+    o("satis_faturasi", "2026-03-01", id="F1", cari="C1", M=360000, K=0, vade="2026-03-31"), _nk27("P1", "2026-04-01", "C1", 5000), _al27("S1", "C1", 300000, "2026-05-01"),
+    o("degersiz_yaz", "2026-06-01", cari="C1", kayit="S1", tutar=50000),
+    o("satis_faturasi", "2026-03-01", id="F2", cari="C2", M=360000, K=0, vade="2026-03-31"), _al27("S2", "C2", 100000, "2026-05-01"), _nk27("P2", "2026-06-01", "C2", 30000),
+    o("supheliden_cikar", "2026-07-01", cari="C2", kayit="S2"),
+    o("satis_faturasi", "2026-11-01", id="F3", cari="C3", M=50000, K=0), _nk27("P3", "2026-12-31", "C3", 10000), _al27("S3", "C3", 30000, "2026-12-31"),
+    o("devir", K="2026-12-31", ad="devir"), _g27("g3", "C3", "2027-01-02"),
+    _nk27("P4", "2027-01-10", "C1", 70000), _nk27("P5", "2027-01-10", "C3", 10000), _g27("g3b", "C3", "2027-01-11"),
+    o("devir", K="2027-12-31", ad="devir2"),
+], {"A": {
+    "devir/acilis/ekstre/C1/Borç Toplamı": 55000, "devir/acilis/ekstre/C1/Alacak Toplamı": 55000,
+    # C2: Al 100000, 30000 şüpheliden, 70000 Çıkar → 120 = 330000, 128 = 0. Yalnız 30000 kapandı: 30000 / 30000 (ESKİ: 100000 / 100000)
+    "devir/yeni_acilis/120|C2": 330000, "devir/yeni_acilis/128|C2": 0, "devir/acilis/ekstre/C2/satirlar/0": _bt27(30000, 30000)[0], "devir/acilis/ekstre/C2/satirlar/1": _bt27(30000, 30000)[1],
+    # C3: 31.12 önce 10000 ödedi, sonra 30000 şüpheliye → 120 10000, 128 30000 (İ27-1); toplamlar 10000 / 10000; Ocak 10000 şüpheliden → 20000
+    "devir/yeni_acilis/120|C3": 10000, "devir/yeni_acilis/128|C3": 30000, "devir/acilis/ekstre/C3/Borç Toplamı": 10000, "devir/acilis/ekstre/C3/Alacak Toplamı": 10000,
+    "g3/gecikmis": 10000, "g3/supheli": 30000, "g3b/gecikmis": 10000, "g3b/supheli": 20000,
+    # ikinci devir: C1 2027'yi 55000 + 250000 ile açtı, 70000 ödedi → kapanan 70000 / 70000, açık F1 55000, şüpheli 180000 (ESKİ: 0 / 0 — şüpheliden düşen para hiç sayılmıyordu)
+    "devir2/acilis/ekstre/C1/Borç Toplamı": 70000, "devir2/acilis/ekstre/C1/Alacak Toplamı": 70000, "devir2/yeni_acilis/120|C1": 55000, "devir2/yeni_acilis/128|C1": 180000,
+    "devir2/acilis/ekstre/C2/Borç Toplamı": 0, "devir2/acilis/ekstre/C2/Alacak Toplamı": 0,
+    "devir2/acilis/ekstre/C3/Borç Toplamı": 10000, "devir2/acilis/ekstre/C3/Alacak Toplamı": 10000, "redler": [],
+}}, aciklama="Bakım 27: devir ekstresinin toplamları Şüpheliden Çıkar'ı da saymaz; ikinci yılda açılıştan gelen şüpheli tutar ve ondan düşen tahsilat sayılır; K günü ödeme + Al devirden sonra aynı.")
+# Ders 59: yalnız Al'ı dışarıda bırakıp Çıkar'ı sayan kod C2'de 100000 / 100000; açılıştan gelen şüpheli tutarı Al gibi dışarıda bırakan kod devir2'de C1'i eksiye düşürür.

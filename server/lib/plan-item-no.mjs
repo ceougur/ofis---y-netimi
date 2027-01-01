@@ -82,10 +82,12 @@ export function numberedLines(lines, numbers) {
 
 /**
  * Cari defterinin GÖSTERİLEN satırları (cari kartı ekranı, ekstre PDF / Excel, WhatsApp ekstresi, Tüm Cari Hareketleri): görünen taksit numarasıyla ve devrin 0,00 TL'lik fatura kalemi
- * olmadan (2.5.4 D1 — o faturanın tutarı şüpheli alacak satırındadır; kalem yalnız bağ hedefidir). Kuyruğun girdisi ham satırlardır.
+ * olmadan (2.5.4 D1 — o faturanın tutarı şüpheli alacak satırındadır; kalem yalnız bağ hedefidir). Devreden taksit kartının açılışı da yazılmaz (S-258-109 = A): tutarı devrin cari
+ * satırındadır, burada borcu da alacağı da boştur. Kuyruğun girdisi ham satırlardır.
  */
+const isBlank = line => line.devirOpening || isEmptyInvoiceItem(line);
 export function shownLines(lines, numbers) {
-  return numberedLines(Array.isArray(lines) && lines.some(isEmptyInvoiceItem) ? lines.filter(line => !isEmptyInvoiceItem(line)) : lines, numbers);
+  return numberedLines(Array.isArray(lines) && lines.some(isBlank) ? lines.filter(line => !isBlank(line)) : lines, numbers);
 }
 
 // Kart listesinden (forAccount öğeleri; her biri items taşır) taksit numaraları — cari kartında ek sorgu yok.
