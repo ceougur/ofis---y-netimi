@@ -136,7 +136,7 @@ describe("A1 — Kurulum Sihirbazı ortasında SIGKILL (elektrik kesintisi)", ()
       const run = await must("yeniden çalıştır", again.post("/api/workspace/bank/setup", { accountId: ziraat.id, carryClose: true, assign: "all", requestId: "sihirbaz-kesinti-0001-abcdef" }));
       assert.notEqual(run.replayed, true);
       assert.equal(run.assigned, 1);
-      assert.equal(run.no, `BNK-${TODAY.slice(0, 4)}-${String(maxNo + 1).padStart(6, "0")}`, "İşlem No kesintide harcanmadı");
+      assert.equal(run.no, `BNK-${dayOf(-20).slice(0, 4)}-${String(maxNo + 1).padStart(6, "0")}`, "İşlem No kesintide harcanmadı");
       assert.equal(store.get("SELECT fin_ref FROM account_entries WHERE id = ?", late.entryId).fin_ref, ziraat.id);
       assert.equal(store.get("SELECT fin_ref FROM account_entries WHERE id = ?", early.entryId).fin_ref, "", "açılıştan önceki havale bağlanmaz (Devir Kapanışı'nda)");
       const after = Object.fromEntries((await must("alt hesap", again.get("/api/workspace/bank/sub-trial"))).rows.map(row => [row.sub, row.balance]));

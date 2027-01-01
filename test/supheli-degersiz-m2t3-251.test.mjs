@@ -8,6 +8,7 @@
 //   → bakiye 6.300 − 2.876,45 − 3.000 = 423,55. Avans 3.000 (05.10) → −2.576,45. İptal / tam iade olsaydı −2.900 → −5.476,45 (Değersiz olmasaydı −2.476,45).
 //   Düzenle 2.900 → 100: −2.800 → 423,55 − 2.800 = −2.376,45 (Değersiz olmasaydı +623,55 → "Değersiz yüzünden"); iletideki "en çok" programın sınır işlevinden (tur 2 BAŞ MİMAR KARARI (1)):
 //   Düzenle azalışı iade gibi sonradan gelen bağsız alacak (S241 = A; S270) — kaydın kalanı 3.000'den fazlası düşer → yazılamaz.
+// 2.5.8 S-258-59 = A (kullanıcı): şüpheliye almadan ÖNCE yazılmış aynı günkü bağlı tahsilat artık şüpheliden düşmez → T'nin tahsilatı aynı gün Şüpheliye Al'dan SONRA yazılır; elle sayılar aynı.
 // Sahte saat 15.10.2026 (ders 13), akan saat.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
@@ -34,8 +35,8 @@ async function base(api, name, { extra = 0, advance = 0, split = false, writeOff
   const inv = await must("fatura", api.post(INV, saleBody(a.id, 2900)));
   await must("borç", api.post(`${ACC}/${a.id}/entries`, { kind: "debt", amount: "3400", date: "2026-09-12", note: "Borç" }));
   if (extra) await must("ek borç", api.post(`${ACC}/${a.id}/entries`, { kind: "debt", amount: String(extra), date: "2026-09-12", note: "Ek borç" }));
-  await must("bağlı", api.post(`${ACC}/${a.id}/entries`, { kind: "in", amount: "2876,45", date: "2026-09-17", method: "cash", cashForce: true, similarOk: true, note: "Bağlı", invoiceId: inv.id }));
   const s = (await must("şüpheli", api.post(`${ACC}/${a.id}/doubtful`, { amount: "3000", date: "2026-09-17", reason: "lawsuit" }))).record.id;
+  await must("bağlı", api.post(`${ACC}/${a.id}/entries`, { kind: "in", amount: "2876,45", date: "2026-09-17", method: "cash", cashForce: true, similarOk: true, note: "Bağlı", invoiceId: inv.id }));
   if (writeOff && split) {
     await must("Değersiz 1.000", api.post(`${ACC}/${a.id}/doubtful/${s}/write-off`, { amount: "1000", date: "2026-09-17" }));
     await must("Değersiz 2.000", api.post(`${ACC}/${a.id}/doubtful/${s}/write-off`, { amount: "2000", date: "2026-09-17" }));

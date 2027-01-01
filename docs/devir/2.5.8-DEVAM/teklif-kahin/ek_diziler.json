@@ -1,0 +1,1079 @@
+{
+ "1a taslak, ilk vade fatura günü, kapora 5.000; taslağı kaydet": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "siparis_yaz",
+   "bugun": "2026-10-01",
+   "ad": "S1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "satirlar": [
+    {
+     "satir": "1",
+     "urun": "A",
+     "miktar": "250",
+     "birimFiyat": "120"
+    }
+   ]
+  },
+  {
+   "olay": "tahsilat",
+   "bugun": "2026-10-01",
+   "ad": "P1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "tutar": "5000.00"
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-05",
+   "ad": "F1",
+   "siparis": "S1",
+   "tarih": "2026-10-05",
+   "satirlar": [
+    {
+     "satir": "1",
+     "miktar": "250"
+    }
+   ],
+   "toplam": "30000.00",
+   "tur": "taslak",
+   "taksit": {
+    "adet": 5,
+    "ilkVade": "2026-10-05",
+    "aralik": 1
+   }
+  },
+  {
+   "olay": "taslagi_kaydet",
+   "bugun": "2026-10-05",
+   "fatura": "F1"
+  }
+ ],
+ "1b AYNISI taslaksız": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "siparis_yaz",
+   "bugun": "2026-10-01",
+   "ad": "S1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "satirlar": [
+    {
+     "satir": "1",
+     "urun": "A",
+     "miktar": "250",
+     "birimFiyat": "120"
+    }
+   ]
+  },
+  {
+   "olay": "tahsilat",
+   "bugun": "2026-10-01",
+   "ad": "P1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "tutar": "5000.00"
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-05",
+   "ad": "F1",
+   "siparis": "S1",
+   "tarih": "2026-10-05",
+   "satirlar": [
+    {
+     "satir": "1",
+     "miktar": "250"
+    }
+   ],
+   "toplam": "30000.00",
+   "taksit": {
+    "adet": 5,
+    "ilkVade": "2026-10-05",
+    "aralik": 1
+   }
+  }
+ ],
+ "1c taslak, ilk vade faturadan 1 gün önce; taslağı kaydet": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "siparis_yaz",
+   "bugun": "2026-10-01",
+   "ad": "S1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "satirlar": [
+    {
+     "satir": "1",
+     "urun": "A",
+     "miktar": "250",
+     "birimFiyat": "120"
+    }
+   ]
+  },
+  {
+   "olay": "tahsilat",
+   "bugun": "2026-10-01",
+   "ad": "P1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "tutar": "5000.00"
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-05",
+   "ad": "F1",
+   "siparis": "S1",
+   "tarih": "2026-10-05",
+   "satirlar": [
+    {
+     "satir": "1",
+     "miktar": "250"
+    }
+   ],
+   "toplam": "30000.00",
+   "tur": "taslak",
+   "taksit": {
+    "adet": 5,
+    "ilkVade": "2026-10-04",
+    "aralik": 1
+   }
+  },
+  {
+   "olay": "taslagi_kaydet",
+   "bugun": "2026-10-05",
+   "fatura": "F1"
+  }
+ ],
+ "1d AYNISI taslaksız": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "siparis_yaz",
+   "bugun": "2026-10-01",
+   "ad": "S1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "satirlar": [
+    {
+     "satir": "1",
+     "urun": "A",
+     "miktar": "250",
+     "birimFiyat": "120"
+    }
+   ]
+  },
+  {
+   "olay": "tahsilat",
+   "bugun": "2026-10-01",
+   "ad": "P1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "tutar": "5000.00"
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-05",
+   "ad": "F1",
+   "siparis": "S1",
+   "tarih": "2026-10-05",
+   "satirlar": [
+    {
+     "satir": "1",
+     "miktar": "250"
+    }
+   ],
+   "toplam": "30000.00",
+   "taksit": {
+    "adet": 5,
+    "ilkVade": "2026-10-04",
+    "aralik": 1
+   }
+  }
+ ],
+ "1e taslak, ilk vade fatura günü, kapora 36.000 (tam aşan)": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "siparis_yaz",
+   "bugun": "2026-10-01",
+   "ad": "S1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "satirlar": [
+    {
+     "satir": "1",
+     "urun": "A",
+     "miktar": "250",
+     "birimFiyat": "120"
+    }
+   ]
+  },
+  {
+   "olay": "tahsilat",
+   "bugun": "2026-10-01",
+   "ad": "P1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "tutar": "36000.00"
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-05",
+   "ad": "F1",
+   "siparis": "S1",
+   "tarih": "2026-10-05",
+   "satirlar": [
+    {
+     "satir": "1",
+     "miktar": "250"
+    }
+   ],
+   "toplam": "30000.00",
+   "tur": "taslak",
+   "taksit": {
+    "adet": 5,
+    "ilkVade": "2026-10-05",
+    "aralik": 1
+   }
+  },
+  {
+   "olay": "taslagi_kaydet",
+   "bugun": "2026-10-05",
+   "fatura": "F1"
+  }
+ ],
+ "1f EN KISA: siparişsiz taslak, ilk vade 1 gün önce": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "tahsilat",
+   "bugun": "2026-10-01",
+   "ad": "P1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "tutar": "5000.00"
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-05",
+   "ad": "F1",
+   "tur": "taslak",
+   "siparis": null,
+   "cari": "M1",
+   "tarih": "2026-10-05",
+   "satirlar": [
+    {
+     "satir": null,
+     "urun": "A",
+     "miktar": "250",
+     "birimFiyat": "120"
+    }
+   ],
+   "toplam": "30000.00",
+   "taksit": {
+    "adet": 5,
+    "ilkVade": "2026-10-04",
+    "aralik": 1
+   },
+   "onceAvansiDus": true
+  },
+  {
+   "olay": "taslagi_kaydet",
+   "bugun": "2026-10-05",
+   "fatura": "F1"
+  }
+ ],
+ "1g EN KISA: siparişsiz taslak, ilk vade fatura günü": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "tahsilat",
+   "bugun": "2026-10-01",
+   "ad": "P1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "tutar": "5000.00"
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-05",
+   "ad": "F1",
+   "tur": "taslak",
+   "siparis": null,
+   "cari": "M1",
+   "tarih": "2026-10-05",
+   "satirlar": [
+    {
+     "satir": null,
+     "urun": "A",
+     "miktar": "250",
+     "birimFiyat": "120"
+    }
+   ],
+   "toplam": "30000.00",
+   "taksit": {
+    "adet": 5,
+    "ilkVade": "2026-10-05",
+    "aralik": 1
+   },
+   "onceAvansiDus": true
+  },
+  {
+   "olay": "taslagi_kaydet",
+   "bugun": "2026-10-05",
+   "fatura": "F1"
+  }
+ ],
+ "2 silinen taksitli fatura, araya eski borç girdikten sonra geri yüklenir": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "siparis_yaz",
+   "bugun": "2026-10-01",
+   "ad": "S1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "satirlar": [
+    {
+     "satir": "1",
+     "urun": "A",
+     "miktar": "250",
+     "birimFiyat": "120"
+    }
+   ]
+  },
+  {
+   "olay": "tahsilat",
+   "bugun": "2026-10-01",
+   "ad": "P1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "tutar": "5000.00"
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-05",
+   "ad": "F1",
+   "siparis": "S1",
+   "tarih": "2026-10-05",
+   "satirlar": [
+    {
+     "satir": "1",
+     "miktar": "250"
+    }
+   ],
+   "toplam": "30000.00",
+   "taksit": {
+    "adet": 5,
+    "ilkVade": "2026-11-10",
+    "aralik": 1
+   }
+  },
+  {
+   "olay": "fatura_sil",
+   "bugun": "2026-10-06",
+   "fatura": "F1"
+  },
+  {
+   "olay": "borc",
+   "bugun": "2026-10-07",
+   "ad": "B1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "tutar": "3000.00"
+  },
+  {
+   "olay": "fatura_geri_yukle",
+   "bugun": "2026-10-08",
+   "fatura": "F1"
+  }
+ ],
+ "3 yalnız fatura tarihi geri alınır, kapora yeni tarihten sonra": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "siparis_yaz",
+   "bugun": "2026-10-01",
+   "ad": "S1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "satirlar": [
+    {
+     "satir": "1",
+     "urun": "A",
+     "miktar": "250",
+     "birimFiyat": "120"
+    }
+   ]
+  },
+  {
+   "olay": "tahsilat",
+   "bugun": "2026-10-04",
+   "ad": "P1",
+   "cari": "M1",
+   "tarih": "2026-10-04",
+   "tutar": "5000.00"
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-05",
+   "ad": "F1",
+   "siparis": "S1",
+   "tarih": "2026-10-05",
+   "satirlar": [
+    {
+     "satir": "1",
+     "miktar": "250"
+    }
+   ],
+   "toplam": "30000.00",
+   "taksit": {
+    "adet": 5,
+    "ilkVade": "2026-11-10",
+    "aralik": 1
+   }
+  },
+  {
+   "olay": "fatura_duzenle",
+   "bugun": "2026-10-06",
+   "fatura": "F1",
+   "tarih": "2026-10-02"
+  }
+ ],
+ "4a tamamlanmış siparişte cari değiştirme": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M2"
+  },
+  {
+   "olay": "siparis_yaz",
+   "bugun": "2026-10-01",
+   "ad": "S1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "satirlar": [
+    {
+     "satir": "1",
+     "urun": "A",
+     "miktar": "250",
+     "birimFiyat": "120"
+    }
+   ]
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-05",
+   "ad": "F1",
+   "siparis": "S1",
+   "tarih": "2026-10-05",
+   "satirlar": [
+    {
+     "satir": "1",
+     "miktar": "250"
+    }
+   ],
+   "toplam": "30000.00"
+  },
+  {
+   "olay": "siparis_duzenle",
+   "bugun": "2026-10-06",
+   "siparis": "S1",
+   "cari": "M2"
+  }
+ ],
+ "4b tamamlanmış siparişte miktarı faturalananın altına indirme": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "siparis_yaz",
+   "bugun": "2026-10-01",
+   "ad": "S1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "satirlar": [
+    {
+     "satir": "1",
+     "urun": "A",
+     "miktar": "250",
+     "birimFiyat": "120"
+    }
+   ]
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-05",
+   "ad": "F1",
+   "siparis": "S1",
+   "tarih": "2026-10-05",
+   "satirlar": [
+    {
+     "satir": "1",
+     "miktar": "250"
+    }
+   ],
+   "toplam": "30000.00"
+  },
+  {
+   "olay": "siparis_duzenle",
+   "bugun": "2026-10-06",
+   "siparis": "S1",
+   "satirlar": [
+    {
+     "satir": "1",
+     "urun": "A",
+     "miktar": "100",
+     "birimFiyat": "120"
+    }
+   ]
+  }
+ ],
+ "4c tamamlanmış siparişin faturalı satırını silme": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "siparis_yaz",
+   "bugun": "2026-10-01",
+   "ad": "S1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "satirlar": [
+    {
+     "satir": "1",
+     "urun": "A",
+     "miktar": "250",
+     "birimFiyat": "120"
+    }
+   ]
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-05",
+   "ad": "F1",
+   "siparis": "S1",
+   "tarih": "2026-10-05",
+   "satirlar": [
+    {
+     "satir": "1",
+     "miktar": "250"
+    }
+   ],
+   "toplam": "30000.00"
+  },
+  {
+   "olay": "siparis_duzenle",
+   "bugun": "2026-10-06",
+   "siparis": "S1",
+   "satirlar": [
+    {
+     "satir": "9",
+     "urun": "A",
+     "miktar": "1",
+     "birimFiyat": "120"
+    }
+   ]
+  }
+ ],
+ "5 kapalı siparişten onaysız fazla fatura (neden listesi)": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "siparis_yaz",
+   "bugun": "2026-10-01",
+   "ad": "S1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "satirlar": [
+    {
+     "satir": "1",
+     "urun": "A",
+     "miktar": "10",
+     "birimFiyat": "120"
+    }
+   ]
+  },
+  {
+   "olay": "kalani_kapat",
+   "bugun": "2026-10-02",
+   "siparis": "S1"
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-05",
+   "ad": "F1",
+   "siparis": "S1",
+   "tarih": "2026-10-05",
+   "satirlar": [
+    {
+     "satir": "1",
+     "miktar": "250"
+    }
+   ],
+   "toplam": "30000.00"
+  }
+ ],
+ "6 süresi geçmiş ve zaten siparişe dönmüş teklifin ikinci kabulü, artırılmış miktarla": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "teklif_yaz",
+   "bugun": "2026-10-01",
+   "ad": "T1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "gecerlilik": "2026-10-03",
+   "satirlar": [
+    {
+     "satir": "1",
+     "urun": "A",
+     "miktar": "10",
+     "birimFiyat": "120"
+    }
+   ]
+  },
+  {
+   "olay": "teklif_kabul",
+   "bugun": "2026-10-02",
+   "teklif": "T1",
+   "siparis": "S1",
+   "tarih": "2026-10-02"
+  },
+  {
+   "olay": "teklif_kabul",
+   "bugun": "2026-10-05",
+   "teklif": "T1",
+   "siparis": "S2",
+   "tarih": "2026-10-05",
+   "miktarlar": {
+    "1": "11"
+   }
+  }
+ ],
+ "7 süresi geçmiş teklif, sipariş tarihi geçerlilik içinde": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "teklif_yaz",
+   "bugun": "2026-10-01",
+   "ad": "T1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "gecerlilik": "2026-10-03",
+   "satirlar": [
+    {
+     "satir": "1",
+     "urun": "A",
+     "miktar": "10",
+     "birimFiyat": "120"
+    }
+   ]
+  },
+  {
+   "olay": "teklif_kabul",
+   "bugun": "2026-10-05",
+   "teklif": "T1",
+   "siparis": "S1",
+   "tarih": "2026-10-03"
+  }
+ ],
+ "8 taksitsiz fatura sonradan taksitlenir, seçim yazılı değil": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "siparis_yaz",
+   "bugun": "2026-10-01",
+   "ad": "S1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "satirlar": [
+    {
+     "satir": "1",
+     "urun": "A",
+     "miktar": "250",
+     "birimFiyat": "120"
+    }
+   ]
+  },
+  {
+   "olay": "tahsilat",
+   "bugun": "2026-10-01",
+   "ad": "P1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "tutar": "5000.00"
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-05",
+   "ad": "F1",
+   "siparis": "S1",
+   "tarih": "2026-10-05",
+   "satirlar": [
+    {
+     "satir": "1",
+     "miktar": "250"
+    }
+   ],
+   "toplam": "30000.00"
+  },
+  {
+   "olay": "fatura_duzenle",
+   "bugun": "2026-10-06",
+   "fatura": "F1",
+   "taksit": {
+    "adet": 5,
+    "ilkVade": "2026-11-10",
+    "aralik": 1
+   }
+  }
+ ],
+ "9 geriye dönük fatura: kapora faturadan sonra girilmiş ama eski tarihli": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "siparis_yaz",
+   "bugun": "2026-10-01",
+   "ad": "S1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "satirlar": [
+    {
+     "satir": "1",
+     "urun": "A",
+     "miktar": "250",
+     "birimFiyat": "120"
+    }
+   ]
+  },
+  {
+   "olay": "tahsilat",
+   "bugun": "2026-10-08",
+   "ad": "P1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "tutar": "5000.00"
+  },
+  {
+   "olay": "tahsilat",
+   "bugun": "2026-10-08",
+   "ad": "P2",
+   "cari": "M1",
+   "tarih": "2026-10-07",
+   "tutar": "4000.00"
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-09",
+   "ad": "F1",
+   "siparis": "S1",
+   "tarih": "2026-10-05",
+   "satirlar": [
+    {
+     "satir": "1",
+     "miktar": "250"
+    }
+   ],
+   "toplam": "30000.00",
+   "taksit": {
+    "adet": 5,
+    "ilkVade": "2026-11-10",
+    "aralik": 1
+   }
+  }
+ ],
+ "10 aynı siparişten iki parça fatura, kapora ikisine yeter": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "siparis_yaz",
+   "bugun": "2026-10-01",
+   "ad": "S1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "satirlar": [
+    {
+     "satir": "1",
+     "urun": "A",
+     "miktar": "300",
+     "birimFiyat": "120"
+    }
+   ]
+  },
+  {
+   "olay": "tahsilat",
+   "bugun": "2026-10-01",
+   "ad": "P1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "tutar": "20000.00"
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-05",
+   "ad": "F1",
+   "siparis": "S1",
+   "tarih": "2026-10-05",
+   "satirlar": [
+    {
+     "satir": "1",
+     "miktar": "100"
+    }
+   ],
+   "toplam": "12000.00",
+   "taksit": {
+    "adet": 2,
+    "ilkVade": "2026-11-10",
+    "aralik": 1
+   }
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-06",
+   "ad": "F2",
+   "siparis": "S1",
+   "tarih": "2026-10-06",
+   "satirlar": [
+    {
+     "satir": "1",
+     "miktar": "200"
+    }
+   ],
+   "toplam": "24000.00",
+   "taksit": {
+    "adet": 2,
+    "ilkVade": "2026-11-10",
+    "aralik": 1
+   }
+  }
+ ],
+ "11 düşen avans, sonra tahsilat silinir, sonra yalnız ürün satırı değişir (toplam aynı)": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "siparis_yaz",
+   "bugun": "2026-10-01",
+   "ad": "S1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "satirlar": [
+    {
+     "satir": "1",
+     "urun": "A",
+     "miktar": "250",
+     "birimFiyat": "120"
+    }
+   ]
+  },
+  {
+   "olay": "tahsilat",
+   "bugun": "2026-10-01",
+   "ad": "P1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "tutar": "5000.00"
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-05",
+   "ad": "F1",
+   "siparis": "S1",
+   "tarih": "2026-10-05",
+   "satirlar": [
+    {
+     "satir": "1",
+     "miktar": "250"
+    }
+   ],
+   "toplam": "30000.00",
+   "taksit": {
+    "adet": 5,
+    "ilkVade": "2026-11-10",
+    "aralik": 1
+   }
+  },
+  {
+   "olay": "tahsilat_sil",
+   "bugun": "2026-10-06",
+   "tahsilat": "P1"
+  },
+  {
+   "olay": "fatura_duzenle",
+   "bugun": "2026-10-07",
+   "fatura": "F1",
+   "satirlar": [
+    {
+     "satir": "1",
+     "miktar": "125"
+    },
+    {
+     "satir": "1",
+     "miktar": "125"
+    }
+   ],
+   "toplam": "30000.00"
+  }
+ ],
+ "12 aynı gün iki taksitsiz borç, para yarısına yeter": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "borc",
+   "bugun": "2026-10-01",
+   "ad": "B1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "tutar": "1000.00"
+  },
+  {
+   "olay": "borc",
+   "bugun": "2026-10-01",
+   "ad": "B2",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "tutar": "1000.00"
+  },
+  {
+   "olay": "tahsilat",
+   "bugun": "2026-10-01",
+   "ad": "P1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "tutar": "1200.00"
+  }
+ ],
+ "13 fatura günü aynı gün kesilen iki fatura, kapora ikisine yetmez": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "siparis_yaz",
+   "bugun": "2026-10-01",
+   "ad": "S1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "satirlar": [
+    {
+     "satir": "1",
+     "urun": "A",
+     "miktar": "300",
+     "birimFiyat": "120"
+    }
+   ]
+  },
+  {
+   "olay": "tahsilat",
+   "bugun": "2026-10-01",
+   "ad": "P1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "tutar": "13000.00"
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-05",
+   "ad": "F1",
+   "siparis": "S1",
+   "tarih": "2026-10-05",
+   "satirlar": [
+    {
+     "satir": "1",
+     "miktar": "100"
+    }
+   ],
+   "toplam": "12000.00",
+   "taksit": {
+    "adet": 2,
+    "ilkVade": "2026-11-10",
+    "aralik": 1
+   }
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-05",
+   "ad": "F2",
+   "siparis": "S1",
+   "tarih": "2026-10-05",
+   "satirlar": [
+    {
+     "satir": "1",
+     "miktar": "200"
+    }
+   ],
+   "toplam": "24000.00",
+   "taksit": {
+    "adet": 2,
+    "ilkVade": "2026-11-10",
+    "aralik": 1
+   }
+  }
+ ]
+}

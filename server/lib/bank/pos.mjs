@@ -596,6 +596,7 @@ export function createPos({ store, bank, money, period, settings, audit, now, lo
         plan.push({ order: row.direction === "in" ? 3 : 4, run: () => {
           const voided = ctx.op === "restore" ? store.get("SELECT * FROM pos_sales WHERE event_id = ? AND status = 'void' AND src <> 'cancel' ORDER BY updated_at DESC, created_at DESC LIMIT 1", eventId) : null;
           if (voided && voided.pos_id === row.pos.id && Number(voided.gross_minor) === row.amount && voided.date === row.date && (voided.kind === "sale") === (row.direction === "in")) restoreSale(ctx, voided, touchedGroups);
+          else if (!voided && row.direction === "in" && undoCancelRefund(ctx, eventId, row, touchedGroups)) return;
           else if (row.direction === "in") createSale(ctx, eventId, row, meta, touchedGroups);
           else createRefund(ctx, eventId, row, meta, touchedGroups);
         } });
@@ -860,12 +861,38 @@ export function createPos({ store, bank, money, period, settings, audit, now, lo
     audit?.(ctx.user || SYSTEM_ACTOR, "bank.pos.relabeled", sale.id, { eventId: sale.event_id, previous: { authCode: sale.auth_code || "", cardLast4: sale.card_last4 || "" }, next: { authCode: meta.authCode || "", cardLast4: meta.cardLast4 || "" } });
   }
 
+  /**
+   * 2.5.8 (S-258-31 = A): "Müşteriye İade Edildi" ile silinen faturanın POS satışı geri gelince İptal İadesi kalkar, asıl satış kendi valörleriyle yeniden etkin olur. İade bankaya geçtiyse para
+   * müşteriye dönmüştür: geri yükleme nedeniyle durur. Dönüş: böyle bir satış var mıydı.
+   */
+  function undoCancelRefund(ctx, eventId, row, touched) {
+    const sale = store.get("SELECT * FROM pos_sales WHERE event_id = ? AND kind = 'sale' AND status = 'cancelled' ORDER BY updated_at DESC, created_at DESC LIMIT 1", eventId);
+    if (!sale || sale.pos_id !== row.pos.id || Number(sale.gross_minor) !== row.amount || sale.date !== row.date) return false;
+    const refunds = refundsOf(sale.id).filter(item => item.src === "cancel");
+    const paid = refunds.flatMap(refund => itemsOf(refund.id)).find(item => item.status === "settled");
+    if (paid) {
+      const voucher = store.get("SELECT no, date FROM fin_events WHERE id = ?", paid.event_id);
+      throw bad(409, `Faturanın POS tahsilatı müşteriye iade edilmiş ve iade bankadan geçmiş${voucher ? ` (${voucher.no}, ${dayText(voucher.date)})` : ""}; fatura eski hâliyle geri yüklenmez. Faturayı yeniden kaydedin ve parayı yeniden tahsil edin.`, "pos-settled", { eventNo: voucher?.no || "" });
+    }
+    assertAuthFree(sale);
+    for (const refund of refunds) {
+      voidRecord(refund, touched);
+      bank.cancelBare(refund.event_id);
+    }
+    setSale("status = 'active'", "id = ?", [], [sale.id]);
+    for (const item of itemsOf(sale.id)) if (item.status === "pending") touched.add(groupKey(sale.pos_id, item.value_date, sale.bank_account_id));
+    audit?.(ctx.user || SYSTEM_ACTOR, "bank.pos.restored", sale.id, { eventId, cancelRefund: true });
+    return true;
+  }
+  /** Geri dönen satışın provizyon numarası bu arada aynı gün, aynı POS'ta başka etkin satışa girilmiş olamaz. */
+  function assertAuthFree(sale) {
+    if (!sale.auth_code) return;
+    const twin = store.get("SELECT e.no FROM pos_sales s LEFT JOIN fin_events e ON e.id = s.event_id WHERE s.pos_id = ? AND s.auth_code = ? AND s.date = ? AND s.status = 'active' AND s.id <> ? LIMIT 1", sale.pos_id, sale.auth_code, sale.date, sale.id);
+    if (twin) throw bad(409, `${sale.auth_code} provizyon numarasıyla bu POS'ta etkin bir satış var${twin.no ? ` (${twin.no})` : ""}; geri yüklenirse aynı kart işlemi iki kez sayılır.`, "pos-auth-duplicate", { eventNo: twin.no || "" });
+  }
   /** Silinenler'den geri yükleme (§3.8): void satış asıl valörleriyle yeniden etkin; aynı provizyonla etkin satış varsa 409. */
   function restoreSale(ctx, sale, touched) {
-    if (sale.auth_code) {
-      const twin = store.get("SELECT e.no FROM pos_sales s LEFT JOIN fin_events e ON e.id = s.event_id WHERE s.pos_id = ? AND s.auth_code = ? AND s.date = ? AND s.status = 'active' AND s.id <> ? LIMIT 1", sale.pos_id, sale.auth_code, sale.date, sale.id);
-      if (twin) throw bad(409, `${sale.auth_code} provizyon numarasıyla bu POS'ta etkin bir satış var${twin.no ? ` (${twin.no})` : ""}; geri yüklenirse aynı kart işlemi iki kez sayılır.`, "pos-auth-duplicate", { eventNo: twin.no || "" });
-    }
+    assertAuthFree(sale);
     if (sale.origin_id) {
       const origin = store.get("SELECT * FROM pos_sales WHERE id = ?", sale.origin_id);
       if (!origin || origin.status !== "active") throw bad(409, "Bu POS iadesinin asıl satışı artık etkin değil; iade geri yüklenemez.", "pos-refund-origin");

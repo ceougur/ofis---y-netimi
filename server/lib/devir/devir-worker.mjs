@@ -22,6 +22,7 @@ import { devirReport } from "./report.mjs";
 import { balancesOf, floorRowsOf, isDiskFull, makeWorkCopies, measureInvariants, prepareArchive, pruneNewYear, tableCountsOf, writeOpenings } from "./apply.mjs";
 import path from "node:path";
 import { doubtfulAboveBalance, renewNewYear, returnStopsOf, sessionDiff } from "./renew.mjs";
+import { doubtfulState } from "../bank/doubtful.mjs";
 import { collectHistory, writeHistory } from "./history.mjs";
 import { createObligationInput } from "../obligation-input.mjs";
 import * as queue from "../obligation-queue.mjs";
@@ -47,6 +48,28 @@ export function degismezAdlariEkle(rows, store) {
     }
     for (const item of a.urunler || []) if (item.urun && item.urun !== "*" && item.urunAd === undefined) item.urunAd = nameOf("SELECT name FROM stock_items WHERE id = ?", item.urun);
   }
+}
+
+/**
+ * 2.5.8 ET-55 (S-258-41 = B): 128 Şüpheli Ticari Alacaklar'ı tutmayan carinin, devirle bağı boşalan (faturası yeni yıla kalem olarak geçmeyen) Kapatılacak Fatura'lı yeni yıl tahsilatları ve çekleri —
+ * iletinin çaresi: [{ cari, tur ("in" | "cheque" | "note"), no, tutarMinor, tarih, faturaNo, engel }]. engel: evrakın bağı bu hâliyle değişmez — "banka" tahsilde, "islem" tahsil / ciro edilmiş. Canlı dosyada bugün tamamı şüpheliden düşen satırın bağı farkı doğuramaz, yazılmaz. Salt okunur.
+ */
+export function bagliParalar(bozuk, plan, store) {
+  const cariler = new Set(bozuk.flatMap(row => row.ayrinti?.farklar || []).map(diff => String(diff.anahtar || "").split("|")).filter(([hesap, , cari]) => hesap === "128" && cari).map(([, , cari]) => cari));
+  if (!cariler.size) return [];
+  const { allocations } = doubtfulState(store, { parties: [...cariler] });
+  const out = [];
+  for (const bag of plan.newYear.baglar) {
+    if (bag.yeniHedef || bag.alan !== "invoice_id" || !["account_entries", "cheque_events"].includes(bag.tablo)) continue;
+    const row = bag.tablo === "account_entries"
+      ? store.get("SELECT e.id, e.account_id AS cari, a.name AS ad, 'in' AS tur, e.receipt_no AS no, e.amount AS tutar, e.date AS tarih FROM account_entries e JOIN accounts a ON a.id = e.account_id WHERE e.id = ? AND e.kind = 'in' AND e.source = '' AND e.doubtful_skip <> 1", bag.satir)
+      : store.get("SELECT e.id, c.account_id AS cari, a.name AS ad, c.instrument AS tur, c.serial_no AS no, c.amount AS tutar, v.date AS tarih, CASE WHEN EXISTS (SELECT 1 FROM cheque_collections k WHERE k.cheque_id = c.id AND k.status = 'pending') THEN 'banka' WHEN (SELECT COUNT(*) FROM cheque_events x WHERE x.cheque_id = c.id) > 1 THEN 'islem' ELSE '' END AS engel FROM cheque_events v JOIN cheques c ON c.id = v.cheque_id AND c.direction = 'in' AND c.deleted_at IS NULL JOIN accounts a ON a.id = c.account_id JOIN account_entries e ON e.source = 'cheque' AND e.kind = 'credit' AND e.account_id = c.account_id AND e.source_id = c.id WHERE v.id = ? AND v.kind = 'receive'", bag.satir);
+    if (!row || !cariler.has(row.cari)) continue;
+    const tutarMinor = Math.round(Number(row.tutar) * 100);
+    const dusen = (allocations.get(`account:${row.id}`)?.records || []).reduce((sum, item) => sum + item.minor, 0);
+    if (dusen < tutarMinor) out.push({ cari: row.ad, tur: row.tur, no: String(row.no || ""), tutarMinor, tarih: row.tarih, faturaNo: bag.arsiv?.no || "", engel: row.engel || "" });
+  }
+  return out.sort((a, b) => a.cari.localeCompare(b.cari, "tr") || (a.tarih < b.tarih ? -1 : a.tarih > b.tarih ? 1 : 0));
 }
 
 export const DEVIR_STEPS = Object.freeze(["kip", "yedek", "alan", "kopya", "plan", "arsiv", "yeni-yil", "degismez"]);
@@ -153,13 +176,14 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
     ys.floorRows = live.floorRows;
     const yeniSonuc = yeniStore.tx(() =>
       yeniStore.raw("devir.apply.yeni-yil", () => {
-        // 2.5.5 (S-KD3-3 = a): borç sırasının geçmişi budamadan ÖNCE toplanır, açılışlar yazıldıktan sonra yazılır; "Yalnız Bakiye" devrinde kalem taşınmadığı için hiç yazılmaz.
+        // 2.5.5 (S-KD3-3 = a): borç sırasının geçmişi budamadan ÖNCE toplanır, açılışlar yazıldıktan sonra yazılır.
+        // 2.5.8 ET-07 (S-258-13 = A): iki seçenekte de — "Sadece Bakiyeyi Aktar" da açık kalemleri ve taksit kartlarını taşır, yalnız özet satırı tektir (önceden geçmişi yazılmıyordu).
         const input = createObligationInput({ store: yeniStore });
-        const collected = plan.meta.secenek === "sadece-bakiye" ? null : collectHistory(yeniStore, input, job.K);
+        const collected = collectHistory(yeniStore, input, job.K);
         const budama = pruneNewYear(yeniStore, job.K, plan, { runId, at, firstAt: job.devirAni });
         if (test?.diskDolu === "budama") throw diskFull("budama");
         const yazim = writeOpenings(yeniStore, ys, { K: job.K, plan, runId, user, at, liveLock: live.lock, firstAt: job.devirAni });
-        const gecmis = collected ? writeHistory(yeniStore, { input, queue }, { K: job.K, runId, at, collected }) : { satir: 0, isaretli: 0 };
+        const gecmis = writeHistory(yeniStore, { input, queue }, { K: job.K, runId, at, collected });
         return { budama, ...yazim, gecmis };
       }),
     );
@@ -215,6 +239,7 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
     // 2.5.2 D4a TUR 6 (İş 4 (b)): bir değişmez tutmadıysa CANLI dosyanın Mutabakat Testi de ölçülür (salt okunur; yalnız bu durumda — tutan devirde ek süre yok). İleti "Mutabakat Testi'ni
     // çalıştırın" adımını yalnız canlıda da kırmızı varsa yazar. Ölçülemezse null (ileti eski adımı yazar).
     let canliMutabakat = null;
+    let bagliPara = [];
     if (degismezler.some(row => !row.ok)) {
       try {
         const liveDb = open(livePath, true);
@@ -224,6 +249,7 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
         try {
           const checks = ls.integrity.run()?.checks || [];
           canliMutabakat = { kirmizi: checks.filter(check => check.ok === false).map(check => String(check.name || check.title || check.code || "").slice(0, 160)) };
+          bagliPara = bagliParalar(bozuk, plan, liveStore);
         } finally {
           liveDb.exec("COMMIT");
           close(liveDb);
@@ -242,7 +268,7 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
       ...(canliMutabakat ? { canliMutabakat } : {}),
       sureler: timings,
     };
-    if (bozuk.length) throw stop("degismez", { degismezler: bozuk, sonuc });
+    if (bozuk.length) throw stop("degismez", { degismezler: bozuk, bagliPara, sonuc });
     report?.(raporJson);
     return sonuc;
   } finally {
@@ -347,7 +373,7 @@ export function runRenewDry({ livePath, basePath, sessionPath, workDir, job, tim
     const at = new Date(time).toISOString();
     let yenile;
     try {
-      yenile = nyStore.tx(() => nyStore.raw("devir.renew.yeni-yil", () => renewNewYear(nyStore, ns, { K: job.K, diff, oldRunId, runId, oldPlan, newPlan, user, at, firstAt: job.devirAni, eskiKartlar })));
+      yenile = nyStore.tx(() => nyStore.raw("devir.renew.yeni-yil", () => renewNewYear(nyStore, ns, { K: job.K, diff, oldRunId, runId, oldPlan, newPlan, kaynak: { once: baseStore, sonra: sessionStore }, user, at, firstAt: job.devirAni, eskiKartlar })));
     } finally {
       for (const name of ["b", "s", "n"]) nyDb.exec(`DETACH DATABASE ${name}`);
     }

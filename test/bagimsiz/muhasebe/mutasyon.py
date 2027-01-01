@@ -162,7 +162,7 @@ MUTANTLAR = [
      [("                if b and b > yk and (yk < ok or not yk):", "                if b and b > ok:")]),
     # ---- ana oturum ek maddeleri (K3 şüpheli alacak satırları, R-04 fatura geri yükleme)
     ("N28 K3: alacak satırı şüpheliden düşmez (tahsilat)",
-     [("sup, cozulme, kalan = self._supheliden_dus(k, c, t, kart_t) if uygun else ([], [], t)", "sup, cozulme, kalan = ([], [], t)")]),
+     [("sup, cozulme, kalan = self._supheliden_dus(k, c, t, kart_t, gun_ici) if uygun else ([], [], t)", "sup, cozulme, kalan = ([], [], t)")]),
     ("N29 K3: Normal Cari Hesaba İşle yok sayılır", [('uygun = not v.get("normal_cari") and not v.get("fatura")', 'uygun = not v.get("fatura")')]),
     ("N30 K3: birden çok kayıtta en yeni önce", [('for r in self.supheli.get(c, []):\n            if kalan <= 0:', 'for r in reversed(self.supheli.get(c, [])):\n            if kalan <= 0:')]),
     ("N31 K3 (c): taksit tahsilatında kart tarihi kapısı yok",
@@ -177,7 +177,7 @@ MUTANTLAR = [
     ("N37 silinen kaydedilmiş fatura geri yüklenince etkin döner", [('k.durum = "iptal"                         # kaydedilmiş', 'k.durum = "aktif"                         # kaydedilmiş')]),
     ("N38 KG-3 A: carisiz Kasa girişi de 336.90'a (onaylanan metne aykırı)", [("return CARISIZ_PASIF if kayit else CARISIZ_GELIR", "return CARISIZ_PASIF")]),
     # ---- kâhin bakımı 2 (EK-2 / EK-2B + kullanıcı kararları 05.11 21:08 ve 21:30; README R1–R21)
-    ("B01 R1 karar (1): aynı gün borç önce değil, giriş sırası", [('0 if s["b"] else 2, m.seq, m.id, i)', '2, m.seq, m.id, i)')]),
+    ("B01 R1 karar (1): aynı gün borç önce değil, giriş sırası", [('return GUN_SINIFI.get(m.tur, 3), 0 if s["b"] else 2', 'return GUN_SINIFI.get(m.tur, 3), 2')]),
     ("B02 R2 karar (2): serbest kalan bağsız ödeme KENDİ tarihinde değil bağ gününde dağılır",
      [('self.cakisma[(self.ev, y["id"])] += n', 'self._eski_serbest(x, y, n) if x is not None else None')]),
     ("B03 R3 karar (3): kilitli dönemdeki bağsız kapanış kilitten sonraki bağla geri alınır",
@@ -1015,7 +1015,7 @@ MUTANTLAR = [
     ("B234 iptalde mal fatura gününde geri girer", [('self.stok.append((k.iptal["ters"], 1,', 'self.stok.append((tarih, 1,')]),
     ("B234b alış iptalinde yalnız miktar düşer", [('None if deger is None else -deger, IPTAL_STOK_TERSI', 'None if deger is None else 0, IPTAL_STOK_TERSI')]),
     ("B235 iptalin izi kuyruğa / ekstreye girer (EK-3 E3-S1 A)", [('if m.ek.get("iptal_izi"):                 # bakım 23', 'if False:                 # bakım 23')]),
-    ("B235c devir ekstresinde iptalin izi (borç toplamı)", [('sum(s["b"] for m in arsiv.maddeler() if m.tarih <= K and not m.ek.get("iptal_izi") for s in', 'sum(s["b"] for m in arsiv.maddeler() if m.tarih <= K for s in')]),
+    ("B235c devir ekstresinde iptalin izi (toplamlar)", [('if m.tarih <= K and not m.ek.get("iptal_izi") and m.tur not in', 'if m.tarih <= K and m.tur not in')]),
     ("B235b şüpheliye al sınırı defter bakiyesinden", [('bak = d.cari_bakiyeler(tarih).get((d.cari_hesap(c), c), 0)', 'bak = d.bakiyeler(tarih).get((d.cari_hesap(c), c), 0)')]),
     ("B236 iptali yazılmış belge silinir", [('if k.tur in FATURA_TURLERI and k.durum == "iptal" and k.iptal:', 'if False:')]),
     ("B236b mahsuplu aydaki fatura silinir", [('raise Red("FATURA_SIL_KDV_MAHSUPLU", k.id)', 'pass')]),
@@ -1086,6 +1086,18 @@ MUTANTLAR = [
     ("B26G borcu silinen ödeme netleşmeyi geri almaz", [('            if x["tarih"] == self.simdi:\n                self._s95(x)', '            if False:\n                self._s95(x)')]),
     ("B25G son bilinen birim fiyat unutulur", [('.get("alis_fiyati") or bilinen.get(u)', '.get("alis_fiyati")')]),
     ("B25G2 bilinen birim fiyat devirle taşınmaz", [('yeni.devir_birim = dict(arsiv._bilinen_birim) if dg["urunler"] else dict(arsiv.devir_birim)', 'yeni.devir_birim = {}')]),
+    # ---- kâhin bakımı 27 (2.5.8; README İ27-1 … İ27-7)
+    ("B27A Al'dan önce yazılan aynı günlü ödeme yine şüpheliden düşer", [('if gun_ici and kalan == t and self._sonraki_al(k, r):', 'if False:')]),
+    ("B27B çek / senet de yeni kuralda", [('return yol in ("nakit", "havale", "pos") and', 'return yol in ("nakit", "havale", "pos", "cek", "senet") and')]),
+    ("B27C taksit kartı ödemesi de yeni kuralda", [('not k.v.get("fatura") and not k.v.get("taksit_karti") and self.donma is None', 'not k.v.get("fatura") and self.donma is None')]),
+    ("B27D sıraya bakılmaz: Al'dan sonra yazılan da şüpheliden düşmez", [('return r["tarih"] == k.tarih and rk is not None and rk.seq > k.seq', 'return r["tarih"] == k.tarih and rk is not None')]),
+    ("B27E eski kaydı kapatmış ödemenin artanı normal borca", [('if gun_ici and kalan == t and self._sonraki_al', 'if gun_ici and self._sonraki_al')]),
+    ("B27F yalnız defter düzelir, kuyrukta Al yine önce", [('            self.gun_ici[(c, k.tarih)] = min(k.seq, self.gun_ici.get((c, k.tarih), k.seq))\n', '')]),
+    ("B27G Al'dan sonra yazılan aynı günlü borç öne geçer", [(' or (s["b"] and m.tur not in GUN_SINIFI and m.seq > ilk_al[m.tarih])', '')]),
+    ("B27H aynı günkü Değersiz kuyrukta Al'dan önce kalır", [('if tur.startswith("degersiz") and tarih in ilk_al and', 'if False and')]),
+    ("B27I devir ekstresinde Al alacak sayılır", [('m.tur not in ("supheliye_al", "supheliden_cikar")', 'm.tur != "supheliden_cikar"')]),
+    ("B27J devir ekstresinde Çıkar borç sayılır", [('m.tur not in ("supheliye_al", "supheliden_cikar")', 'm.tur != "supheliye_al"')]),
+    ("B27K devir ekstresinde 128'den düşen para sayılmaz", [('for s in m.satirlar if s["h"] in (ch, "128") and s["c"] == c]', 'for s in m.satirlar if s["h"] == ch and s["c"] == c]')]),
 ]
 
 
@@ -1113,7 +1125,7 @@ def kos(src):
     tm = yukle(src)
     yukleyici = unittest.defaultTestLoader
     suite = unittest.TestSuite()
-    for sinif in (tm.Yardimci, tm.OlayMaddeleri, tm.Bakim12, tm.Bakim13, tm.Bakim14, tm.BakimKD, tm.BakimKD2, tm.BakimKD3, tm.BakimB16, tm.BakimB18, tm.BakimB20, tm.BakimB21, tm.BakimB23, tm.BakimB24, tm.BakimB25, tm.BakimB26, tm.ElleSenaryolar, tm.Rastgele, tm.DegismezDenetcileri):  # SenaryoHijyeni, Dosyalar hariç (Bakim12 / Bakim13 / Bakim14 / BakimKD / BakimKD2 / BakimKD3: bakım 12 / 13 / 14 / K-D / K-D 2 / K-D 3)
+    for sinif in (tm.Yardimci, tm.OlayMaddeleri, tm.Bakim12, tm.Bakim13, tm.Bakim14, tm.BakimKD, tm.BakimKD2, tm.BakimKD3, tm.BakimB16, tm.BakimB18, tm.BakimB20, tm.BakimB21, tm.BakimB23, tm.BakimB24, tm.BakimB25, tm.BakimB26, tm.BakimB27, tm.ElleSenaryolar, tm.Rastgele, tm.DegismezDenetcileri):  # SenaryoHijyeni, Dosyalar hariç (Bakim12 / Bakim13 / Bakim14 / BakimKD / BakimKD2 / BakimKD3: bakım 12 / 13 / 14 / K-D / K-D 2 / K-D 3)
         suite.addTests(yukleyici.loadTestsFromTestCase(sinif))
     with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
         # K-D 2: MUTASYON_HIZLI=1 ilk kırmızıda durur (failfast; ölü mutantın kırmızı test sayısı 1 görünür, sağ kalan yine bütün testleri koşar) — yüklü makinede
