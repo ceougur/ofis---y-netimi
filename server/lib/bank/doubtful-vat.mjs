@@ -193,15 +193,15 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
        FROM doubtful_receivables d WHERE account_id = ? ORDER BY date, rowid`, party);
 
   /**
-   * Devredilmiş yıllarda yazılmış Değersiz satırları: { rows, records, unread, unknown, lost }. rows: devrin geçmişinde duran satırlar (dökümleri arşivden); records: o yılların kayıtları, eskiden
-   * yeniye; unread: arşivlerden biri okunamadı ya da geçmişteki satır arşivde yok; unknown: geçmişte olmayan (2.5.4 ve öncesiyle devredilmiş) satırı bulunan yıllar, lost: o satırlar. Geçmiş
+   * Devredilmiş yıllarda yazılmış Değersiz satırları: { rows, records, unread, missing, unknown, lost }. rows: devrin geçmişinde duran satırlar (dökümleri arşivden); records: o yılların kayıtları, eskiden
+   * yeniye; unread: arşivlerden biri okunamadı ya da geçmişteki satır arşivde yok; missing: bu carinin okunamayan satırı var ya da olabilir (geçmişi bütün olan caride ilgisiz yılın arşivi sayılmaz); unknown: geçmişte olmayan (2.5.4 ve öncesiyle devredilmiş) satırı bulunan yıllar, lost: o satırlar. Geçmiş
    * bütün yılları tutuyorsa (whole) arşivler yalnız onda satır varsa açılır; tutmuyorsa devirle gelmiş kayıt sorulduğunda (carried) ya da cariye devirle borç gelmişse.
    */
   function pastOf(party, carried = false) {
     const history = hasHistory(store) ? readHistory(store, party, { tolerant: true }) : null;
     const whole = Boolean(history) && !history.lines.some(line => String(line.id).startsWith("devir-"));
     const known = new Set((history?.lines || []).filter(line => line.origin === "doubtful" && line.credit > 0).map(line => line.id));
-    const out = { rows: [], records: [], unread: false, unknown: [], lost: [] };
+    const out = { rows: [], records: [], unread: false, missing: false, unknown: [], lost: [] };
     if (!known.size && (whole || (!carried && !store.get("SELECT 1 AS found FROM account_entries WHERE account_id = ?1 AND devir_run <> '' UNION ALL SELECT 1 FROM plans WHERE account_id = ?1 AND devir_run <> '' LIMIT 1", party)))) return out;
     for (const year of closedArchives(companies, companyId, devirBaseOf(store.setting(DEVIR_YEARS_KEY, ""))).reverse()) {
       const read = withArchiveDb(year.file, db => ({ rows: rowsOf(party, db), records: recordsIn(party, db) }));
@@ -215,6 +215,7 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
       if (lost.length) out.unknown.push(year);
       out.lost.push(...lost);
     }
+    out.missing = out.rows.length < known.size || (out.unread && !whole);
     out.unread ||= out.rows.length < known.size;
     return out;
   }
@@ -286,17 +287,23 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
     }) !== false);
   }
 
-  /** Silinmiş satırın saklı payı bugün geri alınabilir mi: aynı faturaya sonradan yazılmış satırlarla birlikte faturanın tutarını ve KDV'sini aşmamalı. detail: satırın vat_detail metni. */
+  /**
+   * Silinmiş satırın saklı payı bugün geri alınabilir mi: "" alınabilir; "taken" aynı faturaya sonradan yazılmış satırlarla birlikte faturanın tutarını ya da KDV'sini aşar; "unread" geçen yılın
+   * satırları arşivden okunamadığı için bilinemez (2.5.8). detail: satırın vat_detail metni.
+   */
   function shareStillFree({ party, detail }) {
     const parts = detailOf(detail);
-    if (!parts.length) return true;
+    if (!parts.length) return "";
+    const past = pastOf(party);
+    if (past.missing) return "unread";
     const { facts } = sourcesOf(party, parts.map(({ fatura }) => ({ invoiceId: fatura })));
-    const prior = priorShares([...pastOf(party).rows, ...rowsOf(party)].map(row => row.detail));
-    return parts.every(({ fatura, tutar, pay }) => {
+    const prior = priorShares([...past.rows, ...rowsOf(party)].map(row => row.detail));
+    const free = parts.every(({ fatura, tutar, pay }) => {
       const fact = facts.get(fatura);
       const before = prior.get(fatura) || { tutar: 0, pay: 0 };
       return !fact || (before.tutar + tutar <= fact.totalMinor && before.pay + pay <= fact.vatMinor);
     });
+    return free ? "" : "taken";
   }
 
   /**

@@ -204,6 +204,31 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.6'nın GERÇEK koduyla 
         assert.deepEqual([r.vatShareMinor, r.vatShareWhy], [50000, ""], `${dosya}: kalan %10'luk faturanın`);
       });
     });
+    // 2.5.8 7-1.11/4: arşiv okunamazken geri yüklenen satırın KDV payı daha önce alınmış olabilir. Payı olmayan satır ve geçen yıl Değersiz'i olmayan cari etkilenmez.
+    it("arşiv okunamazken KDV paylı satır geri yüklenmez, nedeni yazar; paysız satır ve ilgisiz cari geri gelir", async () => {
+      const dosya = archiveFileOf(path.dirname(canli(company)), "2026");
+      const { C, did: [did] } = o.devirli["Geri Yükle"];
+      const q = p.devirli;
+      const yeni = await q.cari("Arşivle İlgisiz");
+      await q.fatura(yeni, YENI, { net: 1000, kdv: 20 });
+      const yeniKayit = await q.supheliAl(yeni, 1200, YENI);
+      const say = () => q.satirlar("SELECT COUNT(*) AS n FROM account_entries WHERE source = 'doubtful'")[0].n;
+      const arsivsiz = async f => { renameSync(dosya, `${dosya}.gizli`); try { return await f(); } finally { renameSync(`${dosya}.gizli`, dosya); } };
+      await q.degersiz(C, did, 100, YENI);
+      await q.sil2(C, did, q.satir(did));
+      await arsivsiz(() => q.geriYukle());
+      await q.sil2(C, did, q.satir(did));
+      await q.degersiz(yeni, yeniKayit, 1200, YENI, kutu);
+      await q.sil2(yeni, yeniKayit, q.satir(yeniKayit));
+      await arsivsiz(() => q.geriYukle());
+      assert.deepEqual(q.paylar(yeniKayit), [20000], "ilgisiz yılın arşivi eksikse de gelir");
+      await q.sil2(C, did, q.satir(did)); // payı 500 olan satır
+      const once = say();
+      await arsivsiz(() => assert.rejects(q.geriYukle(), /409.*geçen yılın arşivi okunamadığı için bu satırın KDV payının daha önce alınıp alınmadığı bilinemiyor\. Ne yapmalı: arşiv dosyasını yerine koyup .*Hiçbir şey kaydedilmedi\..*doubtful-vat-share-unread/));
+      assert.equal(say(), once, "satır yazılmadı");
+      await q.geriYukle();
+      assert.equal(q.paylar(did).at(-1), 50000, "arşiv yerindeyken geri gelir");
+    });
     it("ikinci devir: 2026'nın satırı 2028'de de okunur; mutabakat", { timeout: 120_000 }, async () => {
       D.gun("2028-01-05");
       await her(async q => { await q.mahsup("2027-02"); });

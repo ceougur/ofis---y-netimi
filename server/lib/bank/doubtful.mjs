@@ -1685,7 +1685,9 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
       const record = recordRow(payload.recordId, { accountId: payload.accountId });
       assertWriteOffLimit(record, payload.date, Number(payload.amountMinor), { at: payload.entry?.created_at || undefined, restoring: true });
       // 2.5.5: silindikten sonra aynı faturanın KDV payı başka satırda alındıysa ikinci kez alınmaz.
-      if (vatShare?.shareStillFree({ party: record.party, detail: payload.entry?.vat_detail }) === false) throw new HttpError(409, "Değersiz Alacak satırı geri yüklenemez: KDV payı, silindikten sonra yazılan Değersiz Alacak satırında alındı. Bu tutar için Değersiz Alacak'ı yeniden yazın; program kalan KDV payını hesaplar.", { code: "doubtful-vat-share-taken" });
+      const share = vatShare?.shareStillFree({ party: record.party, detail: payload.entry?.vat_detail });
+      if (share === "unread") throw new HttpError(409, "Değersiz Alacak satırı geri yüklenemez: geçen yılın arşivi okunamadığı için bu satırın KDV payının daha önce alınıp alınmadığı bilinemiyor. Ne yapmalı: arşiv dosyasını yerine koyup yeniden deneyin ya da Değersiz Alacak'ı KDV payı olmadan yeniden yazın. Hiçbir şey kaydedilmedi.", { code: "doubtful-vat-share-unread" });
+      if (share === "taken") throw new HttpError(409, "Değersiz Alacak satırı geri yüklenemez: KDV payı, silindikten sonra yazılan Değersiz Alacak satırında alındı. Bu tutar için Değersiz Alacak'ı yeniden yazın; program kalan KDV payını hesaplar.", { code: "doubtful-vat-share-taken" });
       const before = writeOffOutside(record);
       accounts().doubtfulEntry.reinsert(user, payload.entry);
       assertWriteOffFits(record, payload.id, Number(payload.amountMinor), before, why => new HttpError(409, `Değersiz Alacak satırı geri yüklenemez: ${why}.`, { code: "doubtful-writeoff-exceeds" }));
