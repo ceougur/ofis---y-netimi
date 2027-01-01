@@ -83,12 +83,12 @@ it("T1-63: devredilmiş yılın faturasına bağlı tahsilat geri yüklenince 's
     const p = islemler(api, sirket);
     const C = await p.cari("Ayşe Demir");
     const [f, iptal] = [await p.fatura(C, "2026-12-10", 1, { rest: "open" }, { fiyat: 1000 }), await p.fatura(C, "2026-12-10", 1, { rest: "open" }, { fiyat: 50 })];
-    // Silinen fatura: bağlı tahsilatı, sonra kendisi aynı gün silinir; hiçbir yılın dosyasında durmaz.
     const silinecek = await p.fatura(C, "2026-12-10", 1, { rest: "open" }, { fiyat: 60 });
-    const silinmis = await p.kayit(C, "in", 60, "2026-12-10", { invoiceId: silinecek.id });
+    s.gun("2027-01-04");
+    // Silinen fatura: önce bağlı tahsilatı, sonra kendisi silinir; hiçbir yılın dosyasında durmaz.
+    const silinmis = await p.kayit(C, "in", 60, "2027-01-04", { invoiceId: silinecek.id });
     await p.ok("sil", api.del(p.w(`accounts/${C}/entries/${silinmis.entryId}`)));
     await p.ok("fatura sil", api.del(p.w(`invoices/${silinecek.id}`)));
-    s.gun("2027-01-04");
     const tahsilat = await p.kayit(C, "in", 400, "2027-01-04", { invoiceId: f.id });
     const iptalli = await p.kayit(C, "in", 50, "2027-01-04", { invoiceId: iptal.id });
     for (const e of [tahsilat, iptalli]) await p.ok("sil", api.del(p.w(`accounts/${C}/entries/${e.entryId}`)));
