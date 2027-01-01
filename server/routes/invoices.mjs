@@ -3492,7 +3492,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // mahsup edilen kısımdır (önceden — K1 öncesi kural, yalnız testlerde — azalıştan geri ödeme ayrıca düşülüyordu).
     let refund = legacyClosing && returnId ? refundOf(returnId) : 0;
     // S-258-62 = A: iade kendi işinin kartından düşer (plans.cutOwnCover); o yol geçerli değilse aşağıdaki ölçüler.
-    const ownUse = returnId && !pre.past && !legacyClosing ? cutCoverOf(user, pre.row.accountId, pre.row.id, plans().coverBefore(user, pre.row.accountId, returnId), note, keptReturn) : null;
+    const before = returnId && !pre.past && !legacyClosing ? plans().coverBefore(user, pre.row.accountId, returnId) : null;
+    const ownUse = before ? cutCoverOf(user, pre.row.accountId, pre.row.id, before, note, keptReturn) : null;
     const own = keptReturn ? null : ownUse;
     // S-258-76 = A: kilit varken kart küçülmez; kilit kalkınca küçüleceği taksitler yazılır.
     const due = keptReturn ? ownUse : null;
@@ -3525,6 +3526,13 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const keptCovers = {};
     if (keptReturn) for (const planId of Object.keys(pre.coveredBy)) if ((pre.coveredBy[planId] || 0) > 0.005) keptCovers[planId] = due ? 0 : roundMoney(Math.max(0, (pre.coveredBy[planId] || 0) - (post.coveredBy[planId] || 0)));
     for (const cut of due || []) keptCovers[cut.id] = cut.cut;
+    // S-258-76 = A: borç sırası iadeyi bu işin kartına yazdıysa kart ayrıca kırpılmaz, payı da oraya yazılandan küçük olmaz (iş önceden alınmış parayla ödenmişse kapama defterinin payı eksik ya da boştur);
+    // kartın iadeden önceki Kalan'ını aşan kısım, kilit yokken de kartı küçültmez.
+    if (keptReturn && !due) for (const [planId, rows] of obligationsOf(pre.row.accountId, () => ledgerFor(pre.row.accountId))?.installments || []) {
+      const own = roundMoney([...rows.values()].reduce((sum, row) => sum + (Number(row.ownNote?.[returnId]) || 0), 0));
+      const share = own > 0.005 && before ? Math.min(own, plans().leftBefore(before, planId)) : own;
+      if (share > 0.005 && plans().isCover(planId, pre.row.accountId)) keptCovers[planId] = Math.max(keptCovers[planId] || 0, share);
+    }
     const keptIds = Object.keys(keptCovers);
     // 2.5.3 P1d — KS42-4 = A ("kart iade KAYDINA göre küçülür"): kaydın taksit dağılımı iadenin YAZILDIĞI ANDA — kilit yokken o anda kesilecek taksitler (plans.cutTargets: kartın kendi
     // tahsilatlarına göre vadesi en önce gelen açık taksitten — shrinkPlan'ın sırası; artan sondan). Kilit kalkınca kart bu taksitlerden küçülür (relockCovers → plans.shrinkTail list).
