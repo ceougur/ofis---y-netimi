@@ -1,6 +1,8 @@
 // 2.5.8 (S-258-98 = A) — yıl sonu devri 2.5.7'nin GERÇEK koduyla yapılmış dosya: tekrar durmuş, ofis aynı işi yeni yılda elle kesip Tekrarla'ya yeniden basmış. 2.5.8'de eskisi çalışmaz (her ay tek
 // taslak), program bir kez söyler. Yenisi kurulmamış, adı, aralığı, ürünü ya da açıklaması başka olan iş durmaz; hangisi olduğu belli değilse de durmaz.
 // DERS 59: eskiyi hep durduran kod → "Yalnız Kira", "İki Daire", "Dokunulmayan"; yalnız cariye bakan → "Ad Başka", "İki Araç"; fiyata bakan → "Zam"; yalnız son taslağa bakan → "Zam".
+// Dar kontrol (01.01.2027): kayıt sayısını iş sayısı sanan → "İki Daire Yeniden", "İki Daire Zincir"; yeni kayıtlardan yalnız açık olanı sayan → "İki Daire Biri Kapalı"; yalnız sayıya bakıp eşleştirmeyen →
+// "Depo ve Dükkân", "Araç Açıklamasız"; iptal edilmiş belgeyi atlayan → "Yenisi İptal", "Eskisi İptal", "Eskisi İptal Yeniden"; yıl / ay yazımını tanımayan → "Yıl Ay", "Sayıyla Ay", "Kısa Yıl", "Yalnız Dönem".
 import assert from "node:assert/strict";
 import { renameSync } from "node:fs";
 import path from "node:path";
@@ -16,7 +18,8 @@ import { ADMIN_PASSWORD, removeTestDir } from "./helpers.mjs";
 const ESKI = "v2.5.7";
 const AYAR = "invoice.repeatNotice";
 const k = (name, unitPrice, ek = {}) => ({ name, qty: 1, unitPrice, discountRate: 0, vatRate: 0, ...ek });
-/** Cari → { eski: 10 Aralık'ın belgeleri, yeni: 2027'de elle kesilenler, beklenen: 10 Mart'taki taslaklar, durur: [kalemler, yenisi sürüyor mu] }. */
+/** Cari → { eski: 10 Aralık'ın belgeleri, yeni: 2027'de elle kesilenler, beklenen: 10 Mart'taki taslaklar, durur: [kalemler, yenisi sürüyor mu] }. eskiIs / yeniIs: belge başına adımlar — T Tekrarla,
+ *  D Tekrarı Durdur, İ iptal edilip aynısı yeniden kesilir (sonraki adımlar yenisinde). */
 const ISLER = {
   Zam: { eski: [[k("Kira", 5000)]], yeni: [[k("Kira", 6000)]], beklenen: ["02-10 6000", "03-10 6000"], durur: [[["Kira"], true]] },
   "Ay Adı": { eski: [[k("Aralık 2026 Kira Bedeli (12/2026)", 5000)]], yeni: [[k("OCAK 2027 KİRA BEDELİ (01/2027)", 6000)]], beklenen: ["02-10 6000", "03-10 6000"], durur: [[["Aralık 2026 Kira Bedeli (12/2026)"], true]] },
@@ -35,6 +38,20 @@ const ISLER = {
   Dokunulmayan: { eski: [[k("Kira", 5000)]], yeni: [], beklenen: ["01-10 5000", "02-10 5000", "03-10 5000"] },
   "Ad Başka": { eski: [[k("Kira", 5000)]], yeni: [[k("Depo Bedeli", 6000)]], beklenen: ["01-10 5000", "02-10 5000", "02-10 6000", "03-10 5000", "03-10 6000"] },
   "Ürün Başka": { eski: [[k("Paket", 5000, { itemId: "A" })]], yeni: [[k("Paket", 6000, { itemId: "B" })]], beklenen: ["01-10 5000", "02-10 5000", "02-10 6000", "03-10 5000", "03-10 6000"] },
+  "Depo ve Dükkân": { eski: [[k("Kira", 3000)], [k("Kira", 5000), k("Aidat", 500)]], yeni: [[k("Kira", 3500)], [k("Kira", 6000), k("Aidat", 600)]], beklenen: ["02-10 3500", "02-10 6600", "03-10 3500", "03-10 6600"], durur: [[["Kira"], true], [["Kira", "Aidat"], true]] },
+  "Yalnız Dükkân": { eski: [[k("Kira", 3000)], [k("Kira", 5000), k("Aidat", 500)]], yeni: [[k("Kira", 6000), k("Aidat", 600)]], beklenen: ["01-10 3000", "02-10 3000", "02-10 6600", "03-10 3000", "03-10 6600"], durur: [[["Kira", "Aidat"], true]] },
+  "İki Daire Yeniden": { eski: [[k("Kira", 5000)], [k("Kira", 7000)]], yeni: [[k("Kira", 6000)]], yeniIs: ["TDT"], beklenen: ["01-10 5000", "01-10 7000", "02-10 5000", "02-10 6000", "02-10 7000", "03-10 5000", "03-10 6000", "03-10 7000"] },
+  "İki Daire Zincir": { eski: [[k("Kira", 5000)], [k("Kira", 7000)]], yeni: [[k("Kira", 6000)], [k("Kira", 6500)]], yeniIs: ["TD", "T"], beklenen: ["01-10 5000", "01-10 7000", "02-10 5000", "02-10 6500", "02-10 7000", "03-10 5000", "03-10 6500", "03-10 7000"] },
+  "İki Daire Biri Kapalı": { eski: [[k("Kira", 5000)], [k("Kira", 7000)]], yeni: [[k("Kira", 6000)], [k("Kira", 8000)]], yeniIs: ["T", "TD"], beklenen: ["02-10 6000", "03-10 6000"], durur: [[["Kira"], true], [["Kira"], false]] },
+  "Araç Açıklamasız": { eski: [[k("Araç Kirası", 5000, { description: "Plaka 1" })], [k("Araç Kirası", 5500, { description: "Plaka 2" })]], yeni: [[k("Araç Kirası", 6000)], [k("Araç Kirası", 6600, { description: "Plaka 2" })]], beklenen: ["02-10 6000", "02-10 6600", "03-10 6000", "03-10 6600"], durur: [[["Araç Kirası"], true], [["Araç Kirası"], true]] },
+  "Yenisi İptal": { eski: [[k("Kira", 5000)]], yeni: [[k("Kira", 6000)]], yeniIs: ["Tİ"], beklenen: ["02-10 6000", "03-10 6000"], durur: [[["Kira"], true]] },
+  "Eskisi İptal": { eski: [[k("Kira", 5000)]], eskiIs: ["Tİ"], yeni: [[k("Kira", 6000)]], beklenen: ["02-10 6000", "03-10 6000"], durur: [[["Kira"], true]] },
+  "Eskisi İptal Yeniden": { eski: [[k("Kira", 5000)]], eskiIs: ["TİT"], yeni: [[k("Kira", 6000)]], beklenen: ["02-10 6000", "03-10 6000"], durur: [[["Kira"], true]] },
+  "Yıl Ay": { eski: [[k("2026/12 Dönem Muhasebe Ücreti", 5000)]], yeni: [[k("2027/01 Dönem Muhasebe Ücreti", 6000)]], beklenen: ["02-10 6000", "03-10 6000"], durur: [[["2026/12 Dönem Muhasebe Ücreti"], true]] },
+  "Sayıyla Ay": { eski: [[k("12. Ay Kira Bedeli", 5000)]], yeni: [[k("1. AYI KİRA BEDELİ", 6000)]], beklenen: ["02-10 6000", "03-10 6000"], durur: [[["12. Ay Kira Bedeli"], true]] },
+  "Kısa Yıl": { eski: [[k("Kira 12/26", 5000), k("Aidat Aralık'26", 500)]], yeni: [[k("Kira 01/27", 6000), k("Aidat Ocak'27", 600)]], beklenen: ["02-10 6600", "03-10 6600"], durur: [[["Kira 12/26", "Aidat Aralık'26"], true]] },
+  "Yalnız Dönem": { eski: [[k("Aralık 2026", 5000)]], yeni: [[k("Ocak 2027", 6000)]], beklenen: ["02-10 6000", "03-10 6000"], durur: [[["Aralık 2026"], true]] },
+  "Ada Parsel": { eski: [[k("Ada 3/27 Kira", 5000)]], yeni: [[k("Ada 4/27 Kira", 6000)]], beklenen: ["01-10 5000", "02-10 5000", "02-10 6000", "03-10 5000", "03-10 6000"] },
   "8 Ocak": { eski: [[k("Kira", 5000)]], yeni: [[k("Kira", 6000)]], gun: "2027-01-08", beklenen: ["02-08 6000", "03-08 6000"], durur: [[["Kira"], true]] },
 };
 const bilinen = isler => Object.entries(isler).flatMap(([ad, is]) => (is.durur || []).map(([lines, running]) => `${ad} | ${lines.join(", ")} | ${running}`)).sort();
@@ -58,14 +75,23 @@ describe("Devri 2.5.7 ile yapılmış dosyada elle yeniden kurulan tekrar (S-258
     o.soylenen = async () => ((await o.liste()).repeatNotice?.rows || []).map(row => `${row.name} | ${row.lines.join(", ")} | ${row.running}`).sort();
     o.ayar = () => sorgu(o.dosya(), "SELECT value FROM settings WHERE key = ?", AYAR).map(row => row.value);
     o.arsiv = () => path.join(o.D.srv.app.context.companies.archiveDirFor(o.D.srv.app.context.companies.get(o.sirket), "2026"), "destekofis.sqlite");
-    o.yeniden = async gun => { for (const [ad, is] of Object.entries(isler)) if ((is.gun || "2027-01-10") === gun) for (const lines of is.yeni) { const id = await o.kes(ad, lines, gun, is.kind); if (is.ay !== 0) await o.tekrarla(id, is.ay); if (is.durdur) await o.p.yaz("durdur", `invoices/${id}/repeat-stop`); } };
+    /** Belgeyi keser, adımlarını yürütür (T Tekrarla, D Tekrarı Durdur, İ iptal + aynısı yeniden). */
+    o.yurut = async (ad, lines, gun, kind, adimlar, ay) => {
+      let id = await o.kes(ad, lines, gun, kind);
+      for (const adim of adimlar) {
+        if (adim === "T") await o.tekrarla(id, ay);
+        else if (adim === "D") await o.p.yaz("durdur", `invoices/${id}/repeat-stop`);
+        else { await o.p.iptal(id); id = await o.kes(ad, lines, gun, kind); }
+      }
+    };
+    o.yeniden = async gun => { for (const [ad, is] of Object.entries(isler)) if ((is.gun || "2027-01-10") === gun) for (const [no, lines] of is.yeni.entries()) await o.yurut(ad, lines, gun, is.kind, is.ay === 0 ? "" : is.durdur ? "TD" : is.yeniIs?.[no] || "T", is.ay); };
     await o.ac("2026-12-10", ESKI);
     o.sirket = (await o.D.ok("şirket", o.D.api.post("/api/companies", { name: "Kira", select: false }))).company.id;
     baglan();
     o.urun = { A: (await o.p.urun("Paket", { openingQty: "100", openingCash: false, openingDate: "2026-12-01" })), B: (await o.p.urun("Paket Yeni", { openingQty: "100", openingCash: false, openingDate: "2026-12-01" })) };
     for (const [ad, is] of Object.entries(isler)) {
       o.cariler[ad] = await o.p.cari(ad, is.kind === "purchase" ? "supplier" : "customer");
-      for (const lines of is.eski) await o.tekrarla(await o.kes(ad, lines, "2026-12-10", is.kind));
+      for (const [no, lines] of is.eski.entries()) await o.yurut(ad, lines, "2026-12-10", is.kind, is.eskiIs?.[no] || "T", 1);
     }
     if (devirSurumu !== ESKI) await o.ac(devirGunu, devirSurumu);
     o.D.gun(devirGunu);
@@ -83,7 +109,7 @@ describe("Devri 2.5.7 ile yapılmış dosyada elle yeniden kurulan tekrar (S-258
     await o.meta(false); // sayfanın açılıştaki okuması: karar verilir, söylenen kaybolmaz
     assert.deepEqual(await o.soylenen(), bilinen(ISLER));
     const izler = sorgu(o.dosya(), "SELECT payload_json AS p FROM audit_events WHERE type = 'invoice.repeat.stop' AND actor_name = 'Tekrarlayan Fatura'").map(row => JSON.parse(row.p));
-    assert.deepEqual(izler.map(row => row.accountName).sort(), bilinen(ISLER).map(row => row.split(" | ")[0]).sort());
+    assert.deepEqual(izler.map(row => row.accountName).sort(), [...bilinen(ISLER).map(row => row.split(" | ")[0]), "Eskisi İptal Yeniden"].sort()); // iptal edilenin de yeniden kesilenin de tekrarı durur
     o.D.gun("2027-03-10");
     assert.deepEqual(await o.taslaklar(), Object.fromEntries(Object.entries(ISLER).map(([ad, is]) => [ad, is.beklenen])));
     // Gören kullanıcı okur, kapatamaz; kapatınca herkesten gider.
@@ -112,6 +138,35 @@ describe("Devri 2.5.7 ile yapılmış dosyada elle yeniden kurulan tekrar (S-258
     await o.ac("2027-03-10");
     assert.deepEqual(await o.taslaklar(), { Kiracı: ["02-10 6000", "03-10 6000"], Komşu: ["01-10 4000", "02-10 4000", "03-10 4000"] });
     assert.deepEqual(await o.soylenen(), ["Kiracı | Kira | true"]);
+  });
+
+  it("2025 yılı 2.5.5 ile, 2026 yılı 2.5.7 ile devredilmiş: ilk devirden sonra yeniden kurulan tekrar, faturası da arşive geçse, 2025'inkinin yenisidir", { timeout: 300_000, skip: tagsAvailable(["v2.5.5"]) ? false : "v2.5.5 etiketi yok" }, async () => {
+    const isler = { Kiracı: {}, "Yine Zam": {}, Dokunulmayan: {} };
+    const yer = klasor();
+    const o = { yer };
+    acilan.push(o);
+    const ac = async (gun, surum = CURRENT) => { if (o.D) await o.D.close(); o.D = await dosyaAc(gun, { yer, surum }); o.p = islemler(o.D.srv.app, o.D.api, { adres: url => (o.sirket ? at(url, o.sirket) : url) }); };
+    const kira = (id, tutar, gun) => o.p.fatura(id, gun, { lines: [k("Kira", tutar)] });
+    const tekrarla = (id, ek = {}) => o.p.yaz("Tekrarla", `invoices/${id}/repeat`, { everyMonths: 1, ...ek });
+    await ac("2025-12-10", "v2.5.5");
+    o.sirket = (await o.D.ok("şirket", o.D.api.post("/api/companies", { name: "Kira", select: false }))).company.id;
+    o.p = islemler(o.D.srv.app, o.D.api, { adres: url => at(url, o.sirket) });
+    const cariler = {};
+    for (const ad of Object.keys(isler)) cariler[ad] = await o.p.cari(ad);
+    for (const ad of Object.keys(isler)) await tekrarla(await kira(cariler[ad], 5000, "2025-12-10"), { nextDate: "2027-01-10" }); // 2026'nın taslakları kesilmiş
+    o.D.gun("2026-12-26");
+    await devret(o.D.api, o.sirket, "2025-12-31");
+    o.D.gun("2026-12-28");
+    for (const ad of ["Kiracı", "Yine Zam"]) await tekrarla(await kira(cariler[ad], 6000, "2026-12-28"));
+    await ac("2027-01-05", ESKI);
+    await devret(o.D.api, o.sirket, "2026-12-31");
+    o.D.gun("2027-01-12");
+    await tekrarla(await kira(cariler["Yine Zam"], 6600, "2027-01-12"));
+    await ac("2027-03-28");
+    const liste = await o.p.oku("invoices/meta?open=1").then(() => o.p.oku("invoices?status=draft&limit=500"));
+    const taslaklar = ad => liste.invoices.filter(row => row.accountName === ad).map(row => `${row.issueDate.slice(5)} ${row.tryPayable}`).sort();
+    assert.deepEqual(Object.fromEntries(Object.keys(isler).map(ad => [ad, taslaklar(ad)])), { Kiracı: ["01-28 6000", "02-28 6000", "03-28 6000"], "Yine Zam": ["02-12 6600", "03-12 6600"], Dokunulmayan: ["01-10 5000", "02-10 5000", "03-10 5000"] });
+    assert.deepEqual(liste.repeatNotice.rows.map(row => `${row.name} | ${row.running}`).sort(), ["Kiracı | true", "Yine Zam | true", "Yine Zam | true"]);
   });
 
   it("devir 2.5.8 ile yapılmışsa tekrar hiç durmamıştır: işaret, durdurma ve uyarı yok", { timeout: 240_000 }, async () => {

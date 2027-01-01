@@ -79,7 +79,7 @@ describe("T2-39 — aynı günlü kalemlerin sırası program yeniden açılınc
 });
 
 describe("T1-34, T4-27 — devirden sonra taksit kartı ve Devir Raporu", () => {
-  let side, root, kartlar, rapor;
+  let side, root, kartlar, rapor, cariler;
   const now = saat("2026-11-03");
   before(async () => {
     const k = klasor();
@@ -88,6 +88,7 @@ describe("T1-34, T4-27 — devirden sonra taksit kartı ve Devir Raporu", () => 
     const p = islemler(side.api, ROOT);
     const bos = await p.cari("Hareketsiz Kart");
     const dolu = await p.cari("Tahsilatlı Kart");
+    cariler = [bos, dolu];
     kartlar = [await p.kart(bos, "2026-11-03", 300, 3, "2026-12-01"), await p.kart(dolu, "2026-11-03", 300, 3, "2026-12-01")];
     await p.karttan(dolu, 100, "2026-11-03", kartlar[1]);
     now.gun("2027-01-05");
@@ -123,6 +124,22 @@ describe("T1-34, T4-27 — devirden sonra taksit kartı ve Devir Raporu", () => 
         sayac: /data-entry-count>(\d+)</.exec(html)?.[1], satir: [...html.matchAll(/<tr data-entry=/g)].length, yazi: /Henüz hareket yok|Bu karta henüz hareket girilmedi/.test(html), cip: html.includes('data-entry-filter="in"'),
       }, beklenen, plan.name);
       assert.doesNotMatch(html, /Bu süzgeçte hareket yok/);
+    }
+  });
+  // Hangi yanlış kod geçerdi?: yalnız 0,00'lık açılışı gizleyen (kart penceresinin süzgeci) → "Tahsilatlı Kart"; devrin bütün satırlarını gizleyen → Borç / Alacak satırları ve bakiye.
+  it("cari kartında, ekstresinde ve Tüm Cari Hareketleri'nde devreden kartın tutarı boş açılış satırı yok; bakiye aynı (S-258-109 = A)", async () => {
+    const devir = [["Borç", "Devir — Borç Toplamı", 300, 0]];
+    const beklenen = [[300, devir], [200, [...devir, ["Alacak", "Devir — Alacak Toplamı", 0, 100]]]];
+    const rapor = (await must("Tüm Cari Hareketleri", side.api.get(`${W}/report-center/cari-hareketleri?preset=all`))).rows;
+    for (const [i, ad] of ["Hareketsiz Kart", "Tahsilatlı Kart"].entries()) {
+      const cari = await must(ad, side.api.get(`${W}/accounts/${cariler[i]}`));
+      const yeniYil = cari.ledger.filter(row => row.date >= "2027-01-01");
+      assert.deepEqual([cari.totals.balance, yeniYil.map(row => [row.label, row.note, row.debit, row.credit]), yeniYil.at(-1).balance], [...beklenen[i], beklenen[i][0]], ad);
+      const satirlar = rapor.filter(row => row[1] === ad && row[0] === "01.01.2027");
+      assert.deepEqual(satirlar.map(row => [row[2], row[3]]), beklenen[i][1].map(row => row.slice(0, 2)), ad);
+      const ekstre = pdfText(await indir(side.api, `${W}/accounts/${cariler[i]}/ekstre.pdf`));
+      assert.match(ekstre, /Devir — Borç Toplamı/);
+      assert.doesNotMatch(ekstre, /Açılış \(devir\)/);
     }
   });
   it("Devir Raporu'nun özetinde iç kimlik kutusu yok (ekran, PDF, Excel); eski sürümün sakladığı raporda da okunurken atılır", async () => {
@@ -310,7 +327,7 @@ describe("T2-45, T2-61, T2-77 — ekranın kendi kodu", () => {
   });
 
   /** Raporlar penceresinin gerçek kodu; istekler elle bitirilir. */
-  async function raporlar({ agir = false } = {}) {
+  async function raporlar({ agir = false, mizan = false } = {}) {
     const istek = [];
     const olay = {};
     const host = dugum();
@@ -318,9 +335,12 @@ describe("T2-45, T2-61, T2-77 — ekranın kendi kodu", () => {
     const HOF = {
       esc: value => String(value ?? ""), can: () => true, toast() {}, toastError: error => { throw error; }, formatMoney: para, formatDate: String, fullDate: value => /^\d{4}-\d\d-\d\d$/.test(value), outputButton: () => "", keepsBar: () => false,
       swapKeeping: (node, html) => { node.innerHTML = html; }, whenReady: is => is(), refresher: is => Object.assign(() => is(), { now: () => is() }), on: (ad, is) => { olay[ad] = is; }, onLedger: (kinds, is) => { olay.defter = is; }, emit() {},
-      api: url => (url.endsWith("/report-center") ? Promise.resolve({ reports: [{ id: "r", title: "R", group: "Kasa", description: "", params: ["range"], preset: "thisYear", agir }] }) : new Promise(resolve => {
-        istek.push({ url, bitir: () => { resolve({ id: "r", title: "R", headers: ["A"], types: [""], rows: [["x"]], total: 1, summary: [] }); return bekle(); } });
+      api: url => (url.endsWith("/report-center") ? Promise.resolve({ reports: ["r", ...(mizan ? ["buyuk-defter"] : [])].map(id => ({ id, title: id, group: "Kasa", description: "", params: id === "r" ? ["range"] : ["range", "glAccount"], preset: "thisYear", agir })) }) : new Promise(resolve => {
+        const sorgu = new URL(url, "http://x").searchParams;
+        const rowLinks = mizan ? [{ tur: "buyuk-defter", hesap: "120", from: sorgu.get("from"), to: sorgu.get("to") }] : undefined;
+        istek.push({ url, bitir: () => { resolve({ id: "r", title: "R", headers: ["A"], types: [""], rows: [["x"]], rowLinks, total: 1, summary: [] }); return bekle(); } });
       })),
+      overview: { openReports: (_sekme, { report }) => HOF.reportCenter.mount(host, report) },
     };
     const localStorage = { getItem: ad => depo.get(ad) ?? null, setItem: (ad, deger) => depo.set(ad, deger) };
     const document = { createElement: () => dugum(), addEventListener() {}, body: dugum() };
@@ -335,8 +355,30 @@ describe("T2-45, T2-61, T2-77 — ekranın kendi kodu", () => {
       const dugme = dugum({ hasAttribute: ad => ad === "data-rc-run" });
       host.dinler.click({ target: { closest: secici => (secici === "button, a" ? dugme : null) } });
     };
-    return { istek, olay, onIzle, hatirlanan: () => JSON.parse(depo.get("hof.rc.range.v1") || "{}").r };
+    /** Düğmeye basar, çıkan isteği bitirir; dönüş: isteğin süzgeci, Başlangıç kutusu, yanık dönem düğmesi. */
+    const bas = async dataset => {
+      host.dinler.click({ preventDefault() {}, target: { closest: secici => (secici === "button, a" ? dugum({ dataset }) : null) } });
+      await bekle();
+      await istek.at(-1).bitir();
+      const html = host.querySelector("[data-rc]").querySelector("[data-rc-main]").innerHTML;
+      const sorgu = new URL(istek.at(-1).url, "http://x");
+      return [sorgu.pathname.split("/").at(-1), sorgu.searchParams.get("preset") || "", /data-param="from" value="([^"]*)"/.exec(html)?.[1], /is-on"[^>]*data-preset="(\w+)"/.exec(html)?.[1] || ""];
+    };
+    return { istek, olay, onIzle, bas, hatirlanan: () => JSON.parse(depo.get("hof.rc.range.v1") || "{}").r };
   }
+
+  // Hangi yanlış kod geçerdi?: aralığı olduğu gibi yazan → Başlangıç "1976-01-01" (2.3.0 İz 5.2: 1976 görünmez); her zaman Tüm Zamanlar açan → Bu Yıl'dan açılan satır.
+  it("Mizan satırının Büyük Defter düğmesi dönemi taşır: Tüm Zamanlar'da Başlangıç boş ve düğme yanık; Bu Yıl'da yılın başı yazar", async () => {
+    const yil = await raporlar({ mizan: true });
+    await yil.istek[0].bitir();
+    const basi = new URL(yil.istek[0].url, "http://x").searchParams.get("from");
+    assert.match(basi, /^20\d\d-01-01$/);
+    assert.deepEqual(await yil.bas({ rcLink: "0" }), ["buyuk-defter", "", basi, ""]);
+    const hepsi = await raporlar({ mizan: true });
+    await hepsi.istek[0].bitir();
+    assert.deepEqual(await hepsi.bas({ preset: "all" }), ["r", "all", "", "all"], "ön koşul: Mizan Tüm Zamanlar'da");
+    assert.deepEqual(await hepsi.bas({ rcLink: "0" }), ["buyuk-defter", "all", "", "all"]);
+  });
 
   it("T2-77: değişmemiş tarihle Ön İzle dönem düğmesini söndürmez; değişen tarih söndürür", async () => {
     const r = await raporlar();

@@ -311,4 +311,27 @@ describe("2.5.8 — indirimli kartın borcu kalkarsa", { timeout: 300_000 }, () 
     assert.deepEqual([await bakiye(o.C), ...(await kartOf(o.k)).items.map(x => x.remaining)], [10800, 1800, 1800, 1800, 1800, 1800, 1800]);
     await p.mutabakat("silinen ve dönen indirim");
   });
+  // Hangi yanlış kod geçerdi?: yalnız bakiyenin eksiye düşüp düşmediğine bakan → müşterinin öbür borcu indirimi karşılar, bakiye 3.800 olur.
+  for (const [ad, tur, kaldir] of [
+    ["elle yazılmış borcu silinmiş", "MB", o => sil(`accounts/${o.C}/entries/${o.b}`)],
+    ["faturası silinmiş", "FMB", o => sil(`invoices/${o.f}`)],
+    ["faturası iptal edilmiş", "FMB", o => p.api.post(p.w(`invoices/${o.f}/cancel`), zorla)],
+  ]) it(`Silinenler: ${ad} kartın indirimi, müşterinin 5.000 öbür borcu varken de geri gelmez`, async () => {
+    const o = await kur(tur, { obur: 5000 });
+    const cop = p.w("x").replace("/api/workspace/x", "/api/admin/trash");
+    const geri = async ref => p.api.post(cop.replace("/trash", "/trash/restore"), { id: (await p.ok("Silinenler", p.api.get(cop))).find(row => row.ref === ref || row.id.endsWith(`:${ref}`)).id, force: true });
+    await p.ok("indirim silinir", sil(`accounts/${o.C}/entries/${o.i}`));
+    await p.ok("kart silinir", sil(`plans/${o.k}`));
+    await p.ok(ad, kaldir(o));
+    const r = await geri(o.i);
+    assert.deepEqual([r.status, r.code || r.data?.code, await bakiye(o.C)], [409, "plan-discount-left", 5000]);
+    assert.match(r.error || r.data?.error, /^Taksit indirimi geri yüklenemez: .*indirim müşterinin öbür borcundan düşerdi\. Kart Silinenler'deyse önce kartı ve borcunu geri yükleyin/);
+    if (tur === "MB") {
+      await p.ok("borç geri", geri(o.b));
+      await p.ok("kart geri", geri(o.k));
+      await p.ok("indirim geri", geri(o.i));
+      assert.deepEqual([await bakiye(o.C), ...(await kartOf(o.k)).items.map(x => x.remaining)], [15800, 1800, 1800, 1800, 1800, 1800, 1800]);
+    }
+    await p.mutabakat(ad);
+  });
 });

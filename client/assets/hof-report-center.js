@@ -668,7 +668,10 @@
   /** Satırın kaynağını açar: kayıt kendi penceresinde, hesap Büyük Defter'de (hatırlanan dönemi ve hesabı değiştirmez; dönem düğmesi yanık kalmaz). */
   function openSource(link) {
     if (!link) return null;
-    if (link.tur === LEDGER_REPORT) return open(LEDGER_REPORT, { params: { preset: "", from: link.from, to: link.to, glAccount: link.hesap } });
+    if (link.tur === LEDGER_REPORT) {
+      const all = center?.params.preset === "all"; // Tüm Zamanlar'dan açılan da Tüm Zamanlar'dır: Başlangıç boş kalır (applyRange)
+      return open(LEDGER_REPORT, { params: { preset: all ? "all" : "", from: link.from, to: link.to, glAccount: link.hesap } });
+    }
     const openers = {
       fatura: () => HOF.invoices?.openDoc(link.id),
       taksit: () => HOF.plans?.open(link.id),

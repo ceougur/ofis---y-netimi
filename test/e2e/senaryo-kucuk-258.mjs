@@ -638,6 +638,29 @@ try {
     await gor("8-liste");
   });
 
+  // Geçişli zemin Yüksek Karşıtlık'ta kalkar: altında düz renk yoksa pencerenin arkası görünür. Olağan görünümde geçiş durur.
+  await adim("9. Windows Yüksek Karşıtlık açıkken pencerelerin zemini dolu (S-258-110)", async () => {
+    const PENCERELER = {
+      Raporlar: () => void window.HOF.reportCenter.open("cari-bakiye"), "Cari Kartı": id => void window.HOF.accounts.open(id), Faturalar: () => void window.HOF.invoices.open(), Taksitler: () => void window.HOF.plans.open(),
+      Banka: () => void window.HOF.bank.open(), Stok: () => void window.HOF.stock.open(), "Çek/Senet": () => void window.HOF.cheques.open(), Teklif: () => void window.HOF.offers.open(), Kasa: () => void window.HOF.workspace.openCash(),
+    };
+    const zemin = () => page.$eval(UST, el => { const s = getComputedStyle(el.querySelector(".hof-modal")); return [/^rgb\(/.test(s.backgroundColor) ? "dolu" : s.backgroundColor, s.backgroundImage.startsWith("linear-gradient")]; });
+    const goren = {};
+    for (const [ad, ac] of Object.entries(PENCERELER)) {
+      await o.kapat();
+      await page.evaluate(ac, lale);
+      await page.waitForSelector(MODAL);
+      await page.waitForTimeout(600);
+      const olagan = await zemin();
+      await page.emulateMedia({ forcedColors: "active" });
+      goren[ad] = [olagan, (await zemin())[0]];
+      if (ad === "Cari Kartı") await shot("09-karsitlik-cari");
+      await page.emulateMedia({ forcedColors: "none" });
+    }
+    await o.kapat();
+    esit(goren, Object.fromEntries(Object.keys(PENCERELER).map(ad => [ad, [["dolu", true], "dolu"]])), "dokuz pencere");
+  });
+
   await o.kapat();
 } finally {
   await o.bitir();
