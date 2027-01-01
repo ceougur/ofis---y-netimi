@@ -89,7 +89,7 @@ export function priorShares(details) {
   return out;
 }
 
-const INVOICE_COLUMNS = "id, kind, try_vat AS vat, try_withheld AS withheld, try_payable AS payable";
+const INVOICE_COLUMNS = "id, kind, number, try_vat AS vat, try_withheld AS withheld, try_payable AS payable";
 const RETURN_KIND = "kind = 'sale_return' AND status = 'issued'";
 const ids = set => JSON.stringify([...set]);
 const IN_LIST = "IN (SELECT value FROM json_each(?))";
@@ -108,6 +108,7 @@ export const VAT_SHARE_WHY = Object.freeze({
   past: "Geçen yılın Değersiz Alacak satırları arşivden okunamadı; KDV payı ayrılamaz.",
   released: "Değersiz Alacak yazıldıktan sonra bir şüpheli alacak listeden çıkarıldığı için kalanın hangi faturadan geldiği ayrılamıyor; KDV payı yok.",
   inserted: "Değersiz Alacak yazıldıktan sonra daha eski tarihli bir şüpheli alacak ya da borç eklendiği için kalanın hangi faturadan geldiği ayrılamıyor; KDV payı yok.",
+  late: "Şüpheli alacağa alındıktan sonra vadesi daha erken bir borç eklendiği için tutarın hangi faturadan geldiği ayrılamıyor; KDV payı önerilmez, mali müşavirinize danışın.",
   noAmount: "Bu tarihle değersiz yazılabilecek tutar yok.",
 });
 const NOTE_REASON = { none: "faturadan doğmadığı", unknown: "faturası bulunamadığı", smm: "Serbest Meslek Makbuzu'ndan doğduğu", card: "sonradan taksitlendirildiği" };
@@ -249,6 +250,14 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
       return upTo.some((record, index) => (index < own && enteredAfter(record, row.at)) || (index <= own && lateDebt(record, row.at))) ? [{ row, why: "inserted" }] : [];
     });
   }
+  // 2.5.8 7-1.11/6 (S-258-28 = A): kaydın tuttuğu borçlardan biri kayıt alındıktan SONRA yazılmış ve vadesi erken olduğu için daha eski bir borcun önüne geçmiş mi.
+  function lateBefore(party, records, recordId, past, debts) {
+    const bornAt = [...past.records, ...recordsIn(party)].find(row => row.id === recordId)?.at || "";
+    const late = debt => Boolean(bornAt) && debt.at > bornAt && !String(debt.lineId).startsWith("devir-");
+    if (!debts.some(late)) return false;
+    const queue = [...holdingsOf(party, [{ id: "", date: "9999-12-31", remainingMinor: Number.MAX_SAFE_INTEGER }]).values()].flat();
+    return debts.some(debt => late(debt) && queue.slice(queue.findIndex(row => row.key === debt.key) + 1).some(row => !late(row)));
+  }
   // Kayan satır payı değiştirir mi: carinin borçları birden çok faturadaysa (ya da bir kısmı faturasızsa) ve oranları farklıysa "rate"; oranlar aynı ama satırın payı alınmışsa "taken".
   function shiftEffect(party, records, shifted) {
     const { refs, facts } = sourcesOf(party, [...holdingsOf(party, [...records, { id: "", date: "9999-12-31", remainingMinor: Number.MAX_SAFE_INTEGER }]).values()].flat());
@@ -338,6 +347,7 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
     const shifted = shiftedBy(party, past, [...past.lost, ...rows.filter(row => !fixed.has(row.recordId))], recordId, holdings);
     const shift = shifted.length ? shiftEffect(party, all, shifted) : "";
     if (shift === "rate") return closed(professional ? "professional" : shifted[0].why);
+    if (lateBefore(party, all, recordId, past, debts) && shiftEffect(party, all, []) === "rate") return closed(professional ? "professional" : "late");
     const { taken, outsideMinor } = writeOffPieces({
       pieces: debts.map((debt, index) => ({ invoice: ["", "archive"].includes(apart[index]) ? refs[index].invoice || refs[index].plan : "", key: debt.key, plan: debt.planId, minor: debt.minor })),
       written: rows.filter(row => row.recordId === recordId),
@@ -362,8 +372,10 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
     // Bütün faturalar aynı oranlıyken doğru pay tutarın payıdır; kayan satırın aldığı pay onu kesiyorsa tutar başka faturanındır.
     if (shift === "taken" && Math.abs(total - detail.reduce((sum, row) => sum + shareOf(row.fatura, row.tutar), 0)) > detail.length) return closed(shifted[0].why);
     if (!total) return closed(detail.every(row => !(facts.get(row.fatura).vatMinor > 0)) ? "noVat" : detail.some(row => shareOf(row.fatura, row.tutar) > 0) ? "done" : "tiny");
-    const note = Object.entries(other).filter(([, value]) => value > 0).map(([why, value]) => `Tutarın ${minorText(value)}'si ${NOTE_REASON[why]} için o kısma KDV payı hesaplanmadı.`).join(" ");
-    return { minor: total, detail, why: "", note, debts: debtsTaken };
+    // S-258-28 = A (ET-20): pay birden çok faturadan geliyorsa hangisinden ne kadar.
+    const from = detail.length > 1 ? `${detail.map(row => `${minorText(row.pay)}'si ${facts.get(row.fatura).number || "numarasız"}`).join(", ")} numaralı faturadan.` : "";
+    const rest = Object.entries(other).filter(([, value]) => value > 0).map(([why, value]) => `Tutarın ${minorText(value)}'si ${NOTE_REASON[why]} için o kısma KDV payı hesaplanmadı.`).join(" ");
+    return { minor: total, detail, why: "", note: [from, rest].filter(Boolean).join(" "), debts: debtsTaken };
   }
   /**
    * 2.5.8 iş 6 (S-258-27 = A) — faturadan değersiz yazılmış tutar: { rows: [{ date, recordId, past, minor }], total, left } (kuruş). rows: dökümü faturayı gösteren satırlar (geçen yılın satırı past;
