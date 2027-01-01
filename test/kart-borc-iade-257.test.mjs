@@ -63,7 +63,8 @@ const H = {
   "600 + 400 borca 500'lük kart, 600 silindi": { adim: [borc("05.09", 600, "23.05"), borc("06.09", 400, "13.05"), borcKarti("09.10", "09.10", 500, 5, "05.11"), sil("16.10", 0)], bekle: [200, 300, 400, ["overdue", 400, 0, 0, 400, ["2026-12-05 100", "2027-01-05 100", "2027-02-05 100", "2027-03-05 100"]]] },
   // Stoktan iade kartın borcunu kapatır, borcu karttan çıkarmaz: silinen / azalan borç, iadeden önceki kartla ölçülür. 900 − 100 (iade) − 300 = 500.
   "300 + 600 borç, stoktan iade 100, 300 silindi": { adim: [...ikiBorc, stokIade("05.11", 100), sil("10.11", 0)], bekle: [200, 500, 500, ["overdue", 500, 0, 0, 500, ["2027-01-01 200", "2027-02-01 300"]]] },
-  "300 + 600 borç, stoktan iade 100, 300 silindi, iade silindi": { adim: [...ikiBorc, stokIade("05.11", 100), sil("10.11", 0), stokIadeSil("12.11")], bekle: [300, 600, 600, ["overdue", 600, 0, 0, 600, ["2026-12-01 100", "2027-01-01 200", "2027-02-01 300"]]] },
+  // Beklenti 2.5.8'de değişti (S-258-77): silinen iade hiç yazılmamış gibidir, 300'ün silinmesi Aralık taksitini kapatır. 2.5.7'de iadenin geri verdiği 100 Aralık'ta kalıyordu.
+  "300 + 600 borç, stoktan iade 100, 300 silindi, iade silindi": { adim: [...ikiBorc, stokIade("05.11", 100), sil("10.11", 0), stokIadeSil("12.11")], bekle: [300, 600, 600, ["overdue", 600, 0, 0, 600, ["2027-01-01 300", "2027-02-01 300"]]] },
   "300 + 600 borç, stoktan iade 100, 300 başka cariye taşındı": { adim: [...ikiBorc, stokIade("05.11", 100), duzelt("10.11", 0, { tutar: 300, tasi: true })], bekle: [200, 500, 500, ["overdue", 500, 0, 0, 500, ["2027-01-01 200", "2027-02-01 300"]]] },
   "900 borç, stoktan iade 100, borç 600'e düşürüldü": { adim: uclu([stokIade("05.11", 100), duzelt("10.11", 0, { tutar: 600 })]), bekle: [200, 500, 500, ["overdue", 500, 0, 0, 500, ["2027-01-01 200", "2027-02-01 300"]]] },
   // Taksitlere bölünmemiş kısım geri yüklemede taksit olmaz: silinmeden önceki kart (Gecikmiş yalnız vadesi geçmiş 300).

@@ -8,6 +8,8 @@
   python3 -I test/bagimsiz/cari/uretici.py --tur c5c --tohum 3 --islem 120 > senaryo.json # bakım 31 (§43): Ödeme Hatırlatma alıcı işlevi
   python3 -I test/bagimsiz/cari/uretici.py --tur m28 --tohum 3 --islem 120 > senaryo.json # bakım 32 (§44): kilit sınırında bağ
   python3 -I test/bagimsiz/cari/uretici.py --tur k40 --tohum 3 --islem 60 > senaryo.json  # bakım 40 (§52): kilit ↔ taksitli faturanın kendi kartına iade
+  python3 -I test/bagimsiz/cari/uretici.py --tur k54 --tohum 3 --islem 60 > senaryo.json  # bakım 54 (§66): iki / üç Mevcut Borç kartı, çoğu kısmen bölünmüş
+  python3 -I test/bagimsiz/cari/uretici.py --tur k55 --tohum 3 --islem 60 > senaryo.json  # bakım 55 (§67): iki / üç iş, her işin kartı; iade, borç / kart silme ve geri alınmaları
 
 --tur s1 (24.10.2026, 2.4.5 kâhini): iki müşteri (D, E) + bir tedarikçi (S); Açılış Bakiyesi (vadeli/vadesiz, tedarikçide alacak yönlü), satış ve alış
 faturaları, elle Borç / Alacak (Vade Tarihi, Beklenen Ödeme Tarihi; ara sıra kaydın tarihinden önce ya da biçimsiz → 400 beklenir), KS7 bağsız kapatıcılar (faturasız stok
@@ -904,11 +906,232 @@ def uret_k40(tohum, islem):
     return sen
 
 
+def uret_k54(tohum, islem):
+    """Bakım 54 (§66 Y54-6 … Y54-9; girdi §3e): her bölüm YENİ bir müşteri (tohum başına en az 20): iki ya da üç iş (satış faturası ya da elle Borç), her işin KENDİ Mevcut Borç kartı; kartların
+    çoğu kısmen bölünmüş (`taksitli`), bir kısmı tamamen, ara sıra hiç bölünmemiş. Kontrol k1; Ocak 2027'de karttan ve cariden tahsilat, faturadan iade (işin malının bir kısmı), ara sıra stoktan
+    iade, ara sıra cariden alınan bir tahsilatın hemen silinmesi; kontrol k2 (Ocak'ın ortası), k3. ÜRETİLMEZ (girdi §3 KURAL YOK / SORULACAK): tek borcu iki karta bölen müşteri; kartla ilgisi olmayan borç, onun
+    silinmesi / iadesi; kartların hepsi açılmadan alınan para; işin malının tamamının iadesi; iadenin işin açık kalanını aşması; iadeden önce alınmış tahsilatın iadeden sonra silinmesi."""
+    rnd = random.Random(tohum * 5881 + 54)
+    bugun = rnd.choice(["2027-01-20", "2027-02-20", "2027-03-20", "2027-05-20"])
+    sen = {"dil": M.DIL, "ad": "rastgele-k54-%d" % tohum, "aciklama": "uretici.py --tur k54 --tohum %d --islem %d" % (tohum, islem),
+           "dayanak": "KARARLAR.md §66 (bakım 54); ders 17", "bugun": bugun, "adimlar": []}
+    adimlar, once, sonra = sen["adimlar"], [], []
+    no = [0]
+
+    def adim(liste, gun, x):
+        no[0] += 1
+        x = dict({"id": "r%03d" % no[0]}, **x)
+        liste.append((gun, x))
+        return x
+
+    for n_c in range(1, max(20, islem // 3) + 1):
+        c = "P%d" % n_c
+        adimlar.append({"id": "c-%d" % n_c, "islem": "cari_ac", "ad": c, "isim": "Rastgele K54 %d Cari %d" % (tohum, n_c), "tarih": "2026-10-01"})
+        gun = date(2026, 11, 1) + timedelta(days=rnd.randint(0, 5))
+        isler = []
+        for i in range(1, rnd.choice([2, 2, 3]) + 1):
+            adet = rnd.randint(3, 8)
+            T = adet * rnd.randint(1, 4) * 10000
+            f = rnd.random() < 0.65
+            if f:
+                adim(once, gun.isoformat(), {"islem": "fatura", "ad": "PF%d_%d" % (n_c, i), "cari": c, "tutar": tl(T), "adet": adet, "tarih": gun.isoformat()})
+            else:
+                adim(once, gun.isoformat(), {"islem": "borc", "cari": c, "tutar": tl(T), "tarih": gun.isoformat()})
+            gk = gun + timedelta(days=rnd.randint(0, 5))
+            k = {"islem": "kart_ac", "ad": "PK%d_%d" % (n_c, i), "cari": c, "tutar": tl(T), "taksit": rnd.randint(1, 4), "ilkVade": "2027-%02d-%02d" % (rnd.randint(1, 4), rnd.randint(1, 28)),
+                 "tarih": gk.isoformat(), "mevcut": True}
+            z = rnd.random()
+            if z < 0.75:
+                k["taksitli"] = tl(rnd.randint(1, T // 5000 - 1) * 5000)
+            elif z < 0.85:
+                k["taksitli"] = "0"
+            adim(once, gk.isoformat(), k)
+            isler.append({"T": T, "birim": T // adet, "adet": adet, "f": "PF%d_%d" % (n_c, i) if f else None, "k": k["ad"], "kart": 0, "iade": 0})
+            gun = gk + timedelta(days=rnd.randint(1, 6))
+        alinan, stok = 0, 0
+        g = date(2027, 1, 2)
+        for _ in range(rnd.randint(1, 5)):
+            g += timedelta(days=rnd.randint(0, 4))
+            if g > date(2027, 1, 19):
+                break
+            kalan = sum(x["T"] - x["iade"] for x in isler) - alinan - stok
+            z, x = rnd.random(), rnd.choice(isler)
+            if 0.6 <= z < 0.92:
+                x = rnd.choice([y for y in isler if y["f"]] or isler)
+            if kalan <= 0:
+                break
+            if z < 0.35:
+                enc = min(kalan, x["T"] - x["iade"] - x["kart"])
+                if enc <= 0:
+                    continue
+                t = rnd.randint(1, max(1, enc // 2500)) * 2500
+                adim(sonra, g.isoformat(), {"islem": "kart_tahsilat", "kayit": x["k"], "tutar": tl(t), "tarih": g.isoformat()})
+                alinan += t
+                x["kart"] += t
+            elif z < 0.6:
+                t = rnd.randint(1, max(1, kalan // 2500)) * 2500
+                a = adim(sonra, g.isoformat(), {"islem": "tahsilat", "cari": c, "tutar": tl(t), "tarih": g.isoformat()})
+                if rnd.random() < 0.2:
+                    adim(sonra, g.isoformat(), {"islem": "hareket_sil", "hareket": a["id"]})
+                else:
+                    alinan += t
+            elif z < 0.92:
+                en = min(x["adet"] - 1 - x["iade"] // x["birim"], (x["T"] - x["iade"] - alinan) // x["birim"])
+                if not x["f"] or stok or en < 1:
+                    continue
+                n = rnd.randint(1, en)
+                adim(sonra, g.isoformat(), {"islem": "iade", "ad": "PI%d" % (no[0] + 1), "fatura": x["f"], "adet": n, "tarih": g.isoformat()})
+                x["iade"] += n * x["birim"]
+            else:
+                t = rnd.randint(1, kalan // 5000) * 5000 if kalan >= 5000 else kalan
+                adim(sonra, g.isoformat(), {"islem": "stok_iade", "cari": c, "tutar": tl(t), "tarih": g.isoformat()})
+                stok += t
+    adimlar += [x for _g, x in sorted(once, key=lambda y: y[0])] + [{"id": "k1", "islem": "kontrol", "gecikmis": True}]
+    sonra.sort(key=lambda y: y[0])
+    orta = [x for g_, x in sonra if g_ <= "2027-01-08"]
+    adimlar += orta + [{"id": "k2", "islem": "kontrol", "gecikmis": True}] + [x for g_, x in sonra if g_ > "2027-01-08"] + [{"id": "k3", "islem": "kontrol", "gecikmis": True}]
+    return sen
+
+
+def uret_k55(tohum, islem):
+    """Bakım 55 (§67; girdi §3, §4): her bölüm YENİ bir müşteri (tohum başına en az 20): ara sıra avans, ara sıra kartsız eski bir borç; iki ya da üç iş, her işin kartı borcunun hemen ardından açılır
+    (tamamen ya da kısmen taksitli). İşlerden önce, arasında ve sonra cariden ödeme; karttan tahsilat; faturadan iade (tamamı da, işin açık borcunu aşan da); borç silme; iade iptali, borcun ve
+    kartın silinip geri yüklenmesi. ÜRETİLMEZ: tek borcu iki karta bölen müşteri (KURAL YOK); bölünmemiş kısmı ilk taksitten ÖNCE vadeli kartta karttan tahsilat ve faturadan iade (S-258-64);
+    kartlardan önce yazılmış eşit tutarlı borçlar (S-258-65); faturasız stok iadesi (S254 = C); kartsız açık borç dururken faturaya açılan kart (birden çok borcu içine alır); iadesi yazılmış işin kartından tahsilat; tahsilat almış kartın silinmesi."""
+    rnd = random.Random(tohum * 7919 + 55)
+    sen = {"dil": M.DIL, "ad": "rastgele-k55-%d" % tohum, "aciklama": "uretici.py --tur k55 --tohum %d --islem %d" % (tohum, islem),
+           "dayanak": "KARARLAR.md §67 (bakım 55); ders 17, 64", "bugun": rnd.choice(["2026-07-15", "2026-10-26", "2027-01-20", "2027-03-20"]), "adimlar": []}
+    adimlar, hepsi, no = sen["adimlar"], [], [0]
+
+    def adim(gun, x):
+        no[0] += 1
+        x = dict({"id": "r%03d" % no[0]}, **x)
+        hepsi.append((gun, x))
+        return x["id"]
+
+    for n_c in range(1, max(20, islem // 3) + 1):
+        c = "R%d" % n_c
+        adimlar.append({"id": "c-%d" % n_c, "islem": "cari_ac", "ad": c, "isim": "Rastgele K55 %d Cari %d" % (tohum, n_c), "tarih": "2026-01-02"})
+        g = date(2026, 1, 10)
+        ileri = lambda a, b: g + timedelta(days=rnd.randint(a, b))  # noqa: E731
+        isler, bakiye, kartsiz = [], [0], [False]
+
+        def ode(en_cok):
+            x = rnd.randint(1, max(1, en_cok // 2500)) * 2500
+            if 0 < x <= en_cok:
+                adim(g.isoformat(), {"islem": "tahsilat", "cari": c, "tutar": tl(x), "tarih": g.isoformat()})
+                bakiye[0] -= x
+
+        def borc(T, adet, vade=None):
+            f = rnd.random() < 0.6 and vade is None and not (isler and kartsiz[0])  # kartsız açık borç dururken faturaya açılan kart onu da içine alır (S120 / S200 / S243) — kurulmaz
+            if f:
+                adim(g.isoformat(), {"islem": "fatura", "ad": "RF%d_%d" % (n_c, len(isler)), "cari": c, "tutar": tl(T), "adet": adet, "tarih": g.isoformat()})
+                kim = None
+            else:
+                kim = adim(g.isoformat(), dict({"islem": "borc", "cari": c, "tutar": tl(T), "tarih": g.isoformat()}, **({"vade": vade} if vade else {})))
+            isler.append({"T": T, "adet": adet, "f": "RF%d_%d" % (n_c, len(isler)) if f else None, "b": kim, "k": None, "kart": 0, "iadeler": [], "var": True, "kartVar": True, "dar": False})
+            bakiye[0] += T
+            return isler[-1]
+        avans = rnd.random()
+        if avans < 0.15:
+            ode(rnd.randint(1, 6) * 10000)
+        elif avans < 0.6:
+            adet = rnd.randint(2, 6)
+            borc(adet * rnd.randint(1, 3) * 5000, adet)
+            kartsiz[0] = True
+            if rnd.random() < 0.7:
+                g = ileri(1, 5)
+                ode(bakiye[0])
+        for _ in range(rnd.choice([2, 2, 3])):
+            g = ileri(2, 6)
+            adet = rnd.randint(3, 8)
+            T = adet * rnd.randint(1, 4) * 10000 + rnd.randint(1, 3) * adet * 100
+            sinif = rnd.random()  # < 0,6 tamamen taksitli · < 0,8 bölünmemiş kısım bütün taksitlerden sonra · öbürü bölünmemiş kısım önce (dar)
+            ay, n = rnd.randint(4, 8), rnd.randint(1, 4)
+            once = max(0, -bakiye[0])
+            i = borc(T, adet, None if sinif < 0.6 else "2027-0%d-15" % rnd.randint(1, 6) if sinif < 0.8 else (None if rnd.random() < 0.5 else (g + timedelta(days=rnd.randint(0, 40))).isoformat()))
+            kart = T - once
+            if kart <= 0:
+                kartsiz[0] = True
+                continue
+            g = ileri(0, 1)
+            k = {"islem": "kart_ac", "ad": "RK%d_%d" % (n_c, len(isler)), "cari": c, "tutar": tl(kart), "taksit": n, "ilkVade": "2026-%02d-%02d" % (ay, rnd.randint(1, 28)), "mevcut": True, "tarih": g.isoformat()}
+            if sinif >= 0.6 and kart > 10000:
+                k["taksitli"] = tl(rnd.randint(1, kart // 5000 - 1) * 5000)
+                i["dar"] = sinif >= 0.8
+            adim(g.isoformat(), k)
+            i["k"], i["kartT"] = k["ad"], kart
+            if rnd.random() < 0.45 and bakiye[0] > 0:
+                g = ileri(1, 3)
+                ode(bakiye[0])
+        silinen, orta = [], None
+        for _ in range(rnd.randint(3, 8)):
+            g = ileri(1, 4)
+            if orta is None and g > date(2026, 3, 1):
+                orta = True
+            z, x = rnd.random(), rnd.choice(isler)
+            gun = g.isoformat()
+            if z < 0.2:
+                if bakiye[0] > 0:
+                    ode(bakiye[0])
+            elif z < 0.36:
+                if x["k"] and x["var"] and x["kartVar"] and not x["dar"] and not x["iadeler"]:
+                    enc = min(bakiye[0], x["kartT"] - x["kart"])
+                    if enc >= 2500:
+                        t = rnd.randint(1, enc // 2500) * 2500
+                        adim(gun, {"islem": "kart_tahsilat", "kayit": x["k"], "tutar": tl(t), "tarih": gun})
+                        x["kart"] += t
+                        bakiye[0] -= t
+            elif z < 0.66:
+                x = rnd.choice([y for y in isler if y["f"] and not y["dar"]] or [None])
+                kalan = x["adet"] - sum(n_ for _a, n_ in x["iadeler"]) if x else 0
+                if kalan > 0:
+                    n = kalan if rnd.random() < 0.4 else rnd.randint(1, kalan)
+                    ad = "RI%d" % (no[0] + 1)
+                    adim(gun, {"islem": "iade", "ad": ad, "fatura": x["f"], "adet": n, "tarih": gun})
+                    x["iadeler"].append((ad, n))
+                    bakiye[0] -= n * x["T"] // x["adet"]
+            elif z < 0.8:
+                if x["b"] and x["var"]:
+                    adim(gun, {"islem": "hareket_sil", "hareket": x["b"]})
+                    x["var"] = False
+                    bakiye[0] -= x["T"]
+                    silinen.append(("b", x))
+            elif z < 0.87:
+                if x["k"] and x["var"] and x["kartVar"] and not x["kart"]:
+                    adim(gun, {"islem": "kart_sil", "kart": x["k"], "tarih": gun})
+                    x["kartVar"] = False
+                    silinen.append(("k", x))
+            elif x["iadeler"]:
+                ad, n = x["iadeler"].pop(rnd.randrange(len(x["iadeler"])))
+                adim(gun, {"islem": "fatura_iptal", "fatura": ad})
+                bakiye[0] += n * x["T"] // x["adet"]
+            if silinen and rnd.random() < 0.4:
+                tur, x = silinen.pop(rnd.randrange(len(silinen)))
+                if tur == "b":
+                    adim(gun, {"islem": "hareket_geri_yukle", "hareket": x["b"]})
+                    x["var"] = True
+                    bakiye[0] += x["T"]
+                elif x["var"]:
+                    adim(gun, {"islem": "kart_geri_yukle", "kart": x["k"], "tarih": gun})
+                    x["kartVar"] = True
+        for tur, x in silinen:
+            if tur == "k" and x["var"]:
+                g = ileri(1, 2)
+                adim(g.isoformat(), {"islem": "kart_geri_yukle", "kart": x["k"], "tarih": g.isoformat()})
+    hepsi.sort(key=lambda y: y[0])
+    k = 0
+    for ay_ in ("2026-02-15", "2026-03-01", "2026-03-15", "9999"):
+        k += 1
+        adimlar += [x for g_, x in hepsi if g_ < ay_ and x not in adimlar] + [{"id": "k%d" % k, "islem": "kontrol", "gecikmis": True}]
+    return sen
+
+
 def main(argv):
     tohum = int(argv[argv.index("--tohum") + 1]) if "--tohum" in argv else 1
     islem = int(argv[argv.index("--islem") + 1]) if "--islem" in argv else 60
     tur = argv[argv.index("--tur") + 1] if "--tur" in argv else "ux18"
-    sen = uret_s1(tohum, islem) if tur == "s1" else uret_m2(tohum, islem) if tur == "m2" else uret_c5c(tohum, islem) if tur == "c5c" else uret_m28(tohum, islem) if tur == "m28" else uret_k40(tohum, islem) if tur == "k40" else uret(tohum, islem)
+    sen = uret_s1(tohum, islem) if tur == "s1" else uret_m2(tohum, islem) if tur == "m2" else uret_c5c(tohum, islem) if tur == "c5c" else uret_m28(tohum, islem) if tur == "m28" else uret_k54(tohum, islem) if tur == "k54" else uret_k55(tohum, islem) if tur == "k55" else uret_k40(tohum, islem) if tur == "k40" else uret(tohum, islem)
     sys.stdout.write(json.dumps(sen, ensure_ascii=False, indent=1) + "\n")
     return 0
 

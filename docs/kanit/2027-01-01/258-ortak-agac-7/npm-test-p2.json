@@ -1,0 +1,75 @@
+{
+  "ad": "258-ortak-agac-7/npm-test-p2",
+  "komut": "node tools/test-parca.mjs 2/4",
+  "commit": "4f43716fdf4549785f865884efc5d64bd95fe91d",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5796 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2027-01-01T05:09:38.167Z",
+  "sure_sn": 3089.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 3259,
+    "gecen": 3252,
+    "basarisiz": 7,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "parca": {
+    "no": 2,
+    "toplam": 4,
+    "dosya": 274,
+    "depo": 1097,
+    "ozet": "bfd4c6af6438d6627b618535fe8c4823997a6aadfc6a3f901e1b96c54c3259eb"
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 7 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.8 — toplu işlemde 200'den çok belge › silme sürerken ikinci parçadaki taslak kaydedilirse o parça sorulmadan silinmez; ne kadarının silindiği yazılır",
+      "konum": "test/toplu-200-258.test.mjs:114:3",
+      "hata": "isOwn is not defined"
+    },
+    {
+      "ad": "2.5.8 — toplu işlemde 200'den çok belge › 205 taslak kaydedilir: kalan 0, numaralar tarih sırasında, tek sonuç cümlesi; sonra üç iadesiyle birlikte silinir: önce iadeler, silme kaydında tek satır",
+      "konum": "test/toplu-200-258.test.mjs:129:3",
+      "hata": "isOwn is not defined"
+    },
+    {
+      "ad": "2.5.8 — toplu işlemde 200'den çok belge › silme kaydı seçimin tamamını yazar (parçanın değil)",
+      "konum": "test/toplu-200-258.test.mjs:159:3",
+      "hata": "isOwn is not defined"
+    },
+    {
+      "ad": "2.5.8 — toplu işlemde 200'den çok belge › ikinci parçada bağlantı koparsa kaç belgenin işlendiği tek cümlede; kalanlar seçili",
+      "konum": "test/toplu-200-258.test.mjs:176:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.8 — toplu işlemde 200'den çok belge › 420 taslağın silinmesi ikinci parçada koparsa sonucu alınamayan ile hiç gönderilmeyen ayrı yazılır; ikinci tur 220'sini de siler",
+      "konum": "test/toplu-200-258.test.mjs:295:3",
+      "hata": "isOwn is not defined"
+    },
+    {
+      "ad": "2.5.8 — toplu işlemde 200'den çok belge › ikinci parça işlendi ama yanıtı kayboldu: işlenen belge yenilenen listede seçimden düşer (kaydet, iptal, sil; Taslaklar sekmesinde de)",
+      "konum": "test/toplu-200-258.test.mjs:314:3",
+      "hata": "isOwn is not defined"
+    },
+    {
+      "ad": "2.5.8 — toplu işlemde 200'den çok belge › işlem sürerken ya da pencere açıkken süzgeç değişirse seçili bırakıldı denen belgeler seçimde kalır (kaydet, iptal, sil)",
+      "konum": "test/toplu-200-258.test.mjs:376:3",
+      "hata": "isOwn is not defined"
+    }
+  ],
+  "ham_cikti": "docs/kanit/2027-01-01/258-ortak-agac-7/npm-test-p2.log.gz",
+  "klasor": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/y8",
+  "ham_cikti_sha256": "37b19781d21c456820f5cae8a487bfd8a89e3c1d69554d214a31a24543dd0f62",
+  "ham_cikti_bayt": 1362174
+}

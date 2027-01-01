@@ -1,0 +1,12 @@
+{"ad": "e43-pesinli-faturanin-iptali",
+ "aciklama": "Peşin faturayla gider: iptalde / silmede alacak kalmaz, geri yüklenince peşin de döner",
+ "kural": ["N14"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S1", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "200", "birimFiyat": "120"}]},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "100"}], "toplam": "12000.00", "pesin": "2000.00", "bekle": {"cari": {"M1": "10000"}, "avans": {"M1": "0"}, "fatura": {"F1": {"kalan": "10000"}}}},
+  {"olay": "fatura_iptal", "bugun": "2026-10-03", "fatura": "F1", "bekle": {"cari": {"M1": "0"}, "avans": {"M1": "0"}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-04", "ad": "F2", "siparis": "S1", "tarih": "2026-10-04", "satirlar": [{"satir": "1", "miktar": "100"}], "toplam": "12000.00", "pesin": "3000.00", "taksit": {"adet": 3, "ilkVade": "2026-11-04", "aralik": 1}, "bekle": {"cari": {"M1": "9000"}, "fatura": {"F2": {"tutarlar": ["3000", "3000", "3000"]}}}},
+  {"olay": "fatura_sil", "bugun": "2026-10-05", "fatura": "F2", "bekle": {"cari": {"M1": "0"}, "avans": {"M1": "0"}}},
+  {"olay": "fatura_geri_yukle", "bugun": "2026-10-06", "fatura": "F2", "bekle": {"cari": {"M1": "9000"}, "fatura": {"F2": {"tutarlar": ["3000", "3000", "3000"], "kalanlar": ["3000", "3000", "3000"]}}}}
+ ]}

@@ -1,7 +1,7 @@
 // Ofis içi sohbet ve canlı olay kanalı uçları.
 import { HttpError, ok, readJson, sendBuffer } from "../lib/http.mjs";
 
-export function registerChatRoutes(router, { auth, chat, chatArchive, events, config }) {
+export function registerChatRoutes(router, { auth, chat, chatArchive, events, config, dataset = null }) {
   // Canlı olaylar (Server-Sent Events). Bağlantı açık kaldığı sürece yanıt bitmez.
   router.get("/api/events", async ({ req, res, url }) => {
     const user = auth.requireUser(req);
@@ -45,7 +45,7 @@ export function registerChatRoutes(router, { auth, chat, chatArchive, events, co
     const user = auth.requirePermission(req, "messages.create");
     const body = await readJson(req, { limit: 64_000 });
     if (typeof body.body !== "string") throw new HttpError(400, "Mesaj metni gerekli.");
-    ok(res, chat.send(user, params.id, { body: body.body, caseKey: body.caseKey }));
+    ok(res, chat.send(user, params.id, { body: body.body, caseKey: body.caseKey, pageOf: key => (dataset?.hasRecord?.(key) ? dataset.currentKey() : "") }));
   });
 
   router.post("/api/chat/conversations/:id/read", async ({ req, res, params }) => {

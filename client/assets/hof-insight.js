@@ -481,16 +481,22 @@
     const step = left => (left ? requestAnimationFrame(() => step(left - 1)) : resolve());
     step(count);
   });
-  const rowFor = key => [...document.querySelectorAll(".dynamic-table tbody tr")].find(row => row.dataset.hofKey === key);
+  // pick (S-258-85): aynı sekmede numarası aynı satırlardan (twins) istenen kayıt (record). Paket satırı yalnız numarasıyla yazar; istenen satır, hücreleri ikizlerinden çok o kayda uyandır.
+  const likeness = (row, record) => {
+    const values = new Set(Object.values(record).map(String));
+    return [...row.cells].filter(cell => cell.title && values.has(cell.title)).length;
+  };
+  const rowFor = (key, pick = null) =>
+    [...document.querySelectorAll(".dynamic-table tbody tr")].find(row => row.dataset.hofKey === key && (!pick || pick.twins.every(twin => twin === pick.record || likeness(row, pick.record) > likeness(row, twin))));
   // v2.0.6: paket yalnız açık sayfayı çizer; kayıt süzgeçten geçiyor ama başka sayfadaysa o sayfaya geçilir.
   const inWindow = key => Boolean(HOF.tableWindow) && HOF.tableWindow.indexOf(key) >= 0;
-  const rowViaWindow = async key => {
+  const rowViaWindow = async (key, pick = null) => {
     const win = HOF.tableWindow;
     const index = win ? win.indexOf(key) : -1;
     if (index < 0) return null;
-    const target = Math.floor(index / win.size) + 1;
+    const target = Math.floor((index + (pick?.offset || 0)) / win.size) + 1;
     if (target !== win.page) win.setPage(target);
-    return waitFor(() => rowFor(key));
+    return waitFor(() => rowFor(key, pick));
   };
   // Tablodaki kaydın kimliği: kimlikle eşleşmezse (ör. mesajda geçen dosya numarası) değerlerinde bu metni taşıyan ilk kayıt.
   const resolveKey = key => {
@@ -508,25 +514,76 @@
     }
     return check();
   }
-  // tab: kaydın bulunduğu sekme biliniyorsa (listelerden gelirken); aynı kimlik farklı sekmelerde geçebilir.
-  HOF.revealRecord = async (target, { keepSearch = false, tab = "" } = {}) => {
+  // S-258-48: bağın yazıldığı kişi (title: kartta saklı kayıt adı, "2026/40 · Can Ak") bu satırdaki mi? Satırın adının önüne sonradan Kayıt Adı ya da Dosya No gelmiş olabilir: birinin
+  // bütün parçaları öbüründe varsa aynı kişi. Numaradan başka parçası olmayan ad kimseyi göstermez.
+  const nameParts = (text, key) => String(text || "").split(" · ").map(part => part.replace(/\s+/g, " ").trim().toLocaleLowerCase("tr-TR")).filter(part => part && part !== String(key).trim().toLocaleLowerCase("tr-TR"));
+  const samePerson = (row, title, key) => {
+    const [here, wanted] = [nameParts(HOF.plans?.recordLabel?.(row), key), nameParts(title, key)];
+    return here.length > 0 && wanted.length > 0 && (wanted.every(part => here.includes(part)) || here.every(part => wanted.includes(part)));
+  };
+  /** Bağın kişisinin satırı: önce kartta saklı kayıt adıyla, yoksa carinin / kartın (tablo listesinde satırın) bugünkü adıyla — tabloda düzeltilen ad başka kişi sayılmaz. */
+  const personRow = (rows, titles, key) => titles.reduce((found, title) => found || rows.find(row => samePerson(row, title, key)), null);
+  const tabOf = row => String(row.__sheet || "").trim();
+  const INNER = /^(?:satir:|case-|serbest:)/;
+  const labelOf = (row, key) => HOF.plans?.recordLabel?.(row) || key;
+  /**
+   * Numara artık bağın kişisinde değil ya da hangi kişi için yazıldığı bilinmiyor: hangi kayıt açılacaksa adıyla sorulur. from: görevin verildiği, kaydın bugün durmadığı sekme;
+   * people: numarayı taşıyan kişiler (bağ kişiyi söylemiyorsa).
+   */
+  const askOther = (row, key, { title, from, people, bond }) => {
+    const inner = INNER.test(key); // Dosya No'suz kaydın iç kodu yazılmaz
+    const was = from ? `Bu görev “${from}” sekmesindeki ${inner ? "bir" : key} kaydına verilmişti; o sekmede artık yok.`
+      : title ? `Bu kart “${title}” kaydına bağlanmıştı; tabloda bu adla yok.`
+        : people.length > 1 ? `Bu numara birden çok kişide var: ${people.slice(0, 3).map(name => `“${name}”`).join(", ")}${people.length > 3 ? " …" : ""}.`
+          : bond === "message" ? "Bu iletideki numaranın hangi sayfadaki kayda ait olduğu yazılmamış." : "Bu görevin hangi sayfadaki kayda verildiği yazılmamış.";
+    const now = `${inner ? "Bağlı kayıt" : "Bu numara"} şimdi ${tabOf(row) ? `“${tabOf(row)}” sekmesinde ` : ""}“${labelOf(row, key)}” olarak duruyor. Açılsın mı?`;
+    const first = `İlki${tabOf(row) ? ` (“${tabOf(row)}” sekmesi)` : ""} “${labelOf(row, key)}”. Açılsın mı?`;
+    return HOF.confirm({ title: "Kayıt Başka Kişinin Olabilir", message: `${was} ${!from && !title && people.length > 1 ? first : now}`, confirmLabel: "Yine de Aç", cancelLabel: "Vazgeç" });
+  };
+  const severalPages = async () => {
+    if (!HOF.sessions?.pages?.().length) await HOF.sessions?.load?.().catch(() => null);
+    return HOF.sessions?.pages?.().length > 1;
+  };
+  // tab: kaydın bulunduğu sekme biliniyorsa (listelerden gelirken); aynı kimlik farklı sekmelerde geçebilir. title / from: askOther; names: carinin ve kartın bugünkü adı.
+  // unsure: bağda sayfa yazılmamış (2.5.6 ve öncesinin görevi, 2.5.7 ve öncesinin iletisi — bond "message"); birden çok sayfa varsa sorulur. Kişisi bilinmeyen bağda numara birden
+  // çok kişideyse sorulur (S-258-85).
+  HOF.revealRecord = async (target, { keepSearch = false, tab = "", title = "", names = [], from = "", unsure = false, bond = "" } = {}) => {
     const key = resolveKey(target);
+    const named = nameParts(title, key).length > 0;
+    const rows = (HOF.data?.rows || []).filter(row => row.__hofKey === key && (!tab || tabOf(row) === tab));
+    const people = named ? [] : [...new Set(rows.map(row => labelOf(row, key)))];
+    let pick = null;
+    if (named || from || people.length > 1 || (unsure && !INNER.test(key) && (await severalPages()))) {
+      const own = personRow(rows, [...(named ? [title] : []), ...names], key);
+      const row = own || (key === target || !(named || from) ? rows[0] : null); // numara tabloda hiç yoksa hücresinde geçtiği başka kayıt önerilmez
+      if (!row) {
+        HOF.toast("Kayıt tabloda bulunamadı; silinmiş ya da filtrelenmiş olabilir.", { type: "error" });
+        return false;
+      }
+      if (!own && !(await askOther(row, key, { title: named ? title : "", from, people, bond }))) return false;
+      tab = tabOf(row);
+      const sheet = (HOF.data?.rows || []).filter(item => tabOf(item) === tab);
+      const same = sheet.filter(item => item.__hofKey === key);
+      // Aynı kişinin birden çok satırı (aynı iş iki kez yazılmış) ikiz sayılmaz: hücreleri aynı olabilir, ilki açılır.
+      const twins = same.filter(item => item === row || (labelOf(item, key) !== labelOf(row, key) && !samePerson(item, labelOf(row, key), key)));
+      if (twins.length > 1) pick = { record: row, twins, offset: sheet.indexOf(row) - sheet.indexOf(same[0]) };
+    }
     const wanted = tab || (HOF.tabOfKey ? HOF.tabOfKey(key) : null);
     let row = null;
     const settle = () => waitFor(() => Boolean(rowFor(key)) || inWindow(key));
     if (wanted && HOF.activeTab && HOF.activeTab() && HOF.activeTab() !== wanted) {
       if (HOF.selectTab?.(wanted)) {
         await settle();
-        row = rowFor(key) || (await rowViaWindow(key));
+        row = rowFor(key, pick) || (await rowViaWindow(key, pick));
       }
-    } else row = rowFor(key) || (await rowViaWindow(key)) || (await waitFor(() => rowFor(key), 4));
+    } else row = rowFor(key, pick) || (await rowViaWindow(key, pick)) || (await waitFor(() => rowFor(key, pick), 4));
     if (!row && !keepSearch) {
       const search = document.querySelector(".search-field input");
       if (search && search.value) {
         nativeValue.call(search, "");
         search.dispatchEvent(new Event("input", { bubbles: true }));
         await settle();
-        row = rowFor(key) || (await rowViaWindow(key));
+        row = rowFor(key, pick) || (await rowViaWindow(key, pick));
       }
     }
     if (!row) {
@@ -536,7 +593,7 @@
     HOF.table?.revealRow(row);
     HOF.home?.side.select("card");
     if (!row.classList.contains("selected")) row.click();
-    HOF.flashRow(rowFor(key) || row);
+    HOF.flashRow(rowFor(key, pick) || row);
     return true;
   };
 
@@ -704,7 +761,7 @@
       const button = event.target.closest("[data-open]");
       if (!button) return;
       modal.close();
-      await HOF.revealRecord(button.dataset.open, { tab: button.dataset.tab || "" });
+      await HOF.revealRecord(button.dataset.open, { tab: button.dataset.tab || "", names: [button.querySelector("b")?.textContent || ""] });
     });
   const explainHtml = lines => (lines?.length ? `<details class="hof-explain"><summary>Nasıl hesaplandı?</summary><ul>${lines.map(line => `<li>${esc(line)}</li>`).join("")}</ul></details>` : "");
   const eyebrow = (text, key) => (multiScope() && key ? `${text} · ${key}` : text);
@@ -1228,12 +1285,13 @@
     HOF.emit("insight", insight);
     renderKpis();
     const s = analysis.sector;
+    const verified = verifiedCards(analysis);
     const details = {
       read: `${number(analysis.rowCount)} kayıt, ${number(analysis.columnCount)} kolon${analysis.tabs?.length > 1 ? `, ${number(analysis.tabs.length)} sekme` : ""} · ${number(analysis.ms)} ms`,
       types: typesSummary(analysis),
       importance: analysis.order.slice(0, 4).map(nice).join(" › "),
       sector: s.suggestion === "genel" ? "Belirgin bir sektör bulunamadı" : `${s.suggestionSector?.name} · ${LEVEL_TEXT[s.level]}`,
-      ready: `${number(verifiedCards(analysis))} özet kartı doğrulandı · veri sağlığı %${analysis.quality.score} · arama hazır`,
+      ready: `${verified ? `${number(verified)} özet kartı doğrulandı · ` : ""}veri sağlığı %${analysis.quality.score} · arama hazır`,
     };
     for (const [id] of steps) {
       setStep(id, "active");

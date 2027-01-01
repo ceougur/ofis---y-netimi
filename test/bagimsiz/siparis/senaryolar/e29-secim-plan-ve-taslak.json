@@ -1,0 +1,20 @@
+{"ad": "e29-secim-plan-ve-taslak",
+ "aciklama": "Seçim ve taksit adedi değişince düşen avans yeniden bulunur; kapora tutarı değişince kart aynen, açılan kısım fatura gününde; taslak borç yazmaz, düşen avans kaydedilince bulunur",
+ "kural": ["K7.9", "K7.7", "K7.4", "K3.3"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-09-01", "cari": "M1"},
+  {"olay": "siparis_yaz", "bugun": "2026-09-01", "ad": "S1", "cari": "M1", "tarih": "2026-09-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "250", "birimFiyat": "120"}]},
+  {"olay": "cari_ac", "bugun": "2026-09-01", "cari": "M2"},
+  {"olay": "siparis_yaz", "bugun": "2026-09-01", "ad": "S2", "cari": "M2", "tarih": "2026-09-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "250", "birimFiyat": "120"}]},
+  {"olay": "tahsilat", "bugun": "2026-10-01", "ad": "P1", "cari": "M1", "tarih": "2026-10-01", "tutar": "5000.00"},
+  {"olay": "fatura_yaz", "bugun": "2026-10-05", "ad": "F1", "siparis": "S1", "tarih": "2026-10-05", "satirlar": [{"satir": "1", "miktar": "250"}], "toplam": "30000.00", "taksit": {"adet": 5, "ilkVade": "2026-11-10", "aralik": 1}},
+  {"olay": "fatura_duzenle", "bugun": "2026-10-06", "fatura": "F1", "onceAvansiDus": false, "bekle": {"fatura": {"F1": {"dusenAvans": "0", "tutarlar": ["6000", "6000", "6000", "6000", "6000"], "kalanlar": ["1000", "6000", "6000", "6000", "6000"]}}, "cari": {"M1": "25000"}}},
+  {"olay": "fatura_duzenle", "bugun": "2026-10-06", "fatura": "F1", "onceAvansiDus": true, "bekle": {"fatura": {"F1": {"dusenAvans": "5000", "tutarlar": ["5000", "5000", "5000", "5000", "5000"]}}}},
+  {"olay": "fatura_duzenle", "bugun": "2026-10-06", "fatura": "F1", "taksit": {"adet": 4, "ilkVade": "2026-11-10", "aralik": 1}, "bekle": {"fatura": {"F1": {"dusenAvans": "5000", "tutarlar": ["6250", "6250", "6250", "6250"]}}}},
+  {"olay": "tahsilat_degistir", "bugun": "2026-10-07", "tahsilat": "P1", "tutar": "3000.00", "bekle": {"fatura": {"F1": {"dusenAvans": "5000", "dusenKisimKalan": "2000", "tutarlar": ["6250", "6250", "6250", "6250"], "kalanlar": ["6250", "6250", "6250", "6250"]}}, "cari": {"M1": "27000"}}},
+  {"olay": "fatura_duzenle", "bugun": "2026-10-07", "fatura": "F1", "taksit": {"adet": 4, "ilkVade": "2026-11-15", "aralik": 1}, "bekle": {"fatura": {"F1": {"dusenAvans": "3000", "dusenKisimKalan": "0", "tutarlar": ["6750", "6750", "6750", "6750"], "vadeler": ["2026-11-15", "2026-12-15", "2027-01-15", "2027-02-15"]}}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-07", "ad": "D1", "siparis": "S2", "tarih": "2026-10-05", "satirlar": [{"satir": "1", "miktar": "250"}], "toplam": "30000.00", "tur": "taslak", "taksit": {"adet": 5, "ilkVade": "2026-11-10", "aralik": 1}, "bekle": {"cari": {"M2": "0"}, "siparis": {"S2": {"durum": "Açık", "1": ["250", "0", "250", "250"]}}}},
+  {"olay": "tahsilat", "bugun": "2026-10-08", "ad": "P2", "cari": "M2", "tarih": "2026-10-03", "tutar": "5000.00", "bekle": {"cari": {"M2": "-5000"}, "avans": {"M2": "5000"}}},
+  {"olay": "taslagi_kaydet", "bugun": "2026-10-08", "fatura": "D1", "bekle": {"fatura": {"D1": {"durum": "Fatura", "dusenAvans": "5000", "taksitlenecek": "25000", "tutarlar": ["5000", "5000", "5000", "5000", "5000"]}}, "cari": {"M2": "25000"}, "siparis": {"S2": {"durum": "Tamamlandı"}}}},
+  {"olay": "fatura_iptal", "bugun": "2026-10-09", "fatura": "D1", "bekle": {"cari": {"M2": "-5000"}, "avans": {"M2": "5000"}, "siparis": {"S2": {"durum": "Açık"}}}}
+ ]}

@@ -163,9 +163,12 @@ try {
   list = await typeQuery(admin, "xqzv");
   ok(list.length === 0 && /sonuç yok/.test(await admin.$eval("#hof-search-panel", node => node.textContent)), "eşleşme yoksa “sonuç yok” yazar");
   await escClose(admin);
-  // Cari/kayıt adı bu kutuya girmez: tablodaki kişi adı ("Mehmet") sonuç vermez.
+  // 2.5.8 (T4-31): tablodaki kişi adı da bulunur, kendi grubunda ve en altta; Enter kaydı açar.
   list = await typeQuery(admin, "mehmet");
-  ok(list.length === 0, "tablodaki kişi adı (Mehmet) Hızlı Arama'ya girmez");
+  ok(list.length === 1 && list[0].group === "Kişi" && /Mehmet Türkoğlu/.test(list[0].label), `tablodaki kişi adı Kişi grubunda (${JSON.stringify(list)})`);
+  await admin.keyboard.press("Enter");
+  await admin.waitForFunction(() => /Türkoğlu/.test(document.querySelector(".detail-panel .detail-title")?.textContent || ""), null, { timeout: 8000 });
+  ok(true, "Enter → kaydın kartı açıldı");
   await escClose(admin);
 
   console.log("\n■ 5.5 Personel: rapor yetkisi yok → Rapor grubu gelmez; fatura yetkisi yok → Yeni Alış Faturası gelmez");

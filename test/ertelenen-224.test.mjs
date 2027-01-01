@@ -150,10 +150,11 @@ describe("2.0.24 ertelenen alanlar", () => {
       assert.equal(await aging(acc), 1500);
     });
 
-    test("çalışıyor mu: kaydedilmiş fatura silinince etkiler geri alınır; Silinenler'den etkisiz (iptal) döner", async () => {
+    test("çalışıyor mu: kaydedilmiş fatura silinince etkiler geri alınır; Silinenler'den bütün etkileriyle döner (2.5.8, S-258-31 = A)", async () => {
       const acc = await account("Sil");
       const s0 = await snapshot(acc);
       const doc = await must("satış", goodsSale(acc, d(), { cash: [{ amount: 100, method: "cash" }], rest: "open", dueDate: "2025-12-31" }, 3));
+      const s1 = await snapshot(acc);
       await must("sil", api.del(`/api/workspace/invoices/${doc.id}`));
       assert.deepEqual(await snapshot(acc), s0, "silme her şeyi geri almalı");
       const trash = await must("silinenler", api.get("/api/admin/trash"));
@@ -161,8 +162,8 @@ describe("2.0.24 ertelenen alanlar", () => {
       assert.ok(item, "Silinenler'de olmalı");
       await must("geri yükle", api.post("/api/admin/trash/restore", { id: item.id }));
       const back = await invoice(doc.id);
-      assert.equal(back.status, "cancelled");
-      assert.deepEqual(await snapshot(acc), s0, "geri yüklenen belge etkisiz");
+      assert.equal(back.status, "issued");
+      assert.deepEqual(await snapshot(acc), s1, "geri yüklenen belge hiç silinmemiş gibi");
       await integrity("sil/geri yükle");
     });
 
@@ -268,7 +269,7 @@ describe("2.0.24 ertelenen alanlar", () => {
       await integrity("tahsilli çek");
     });
 
-    test("nasıl bozarım: sil → geri yükle → geri yüklenen (iptal) belgeyi düzenle/iptal/iade → reddedilir", async () => {
+    test("nasıl bozarım: sil → geri yükle → iptal et → iptal edilmiş belgeyi düzenle/iptal/iade → reddedilir", async () => {
       const acc = await account("Geri Yükle Düzenle");
       const s0 = await snapshot(acc);
       const doc = await invoice((await must("satış", goodsSale(acc, d(), { cash: [{ amount: 100, method: "cash" }], rest: "open", dueDate: "2025-12-31" }, 2))).id);
@@ -276,6 +277,7 @@ describe("2.0.24 ertelenen alanlar", () => {
       const item = (await must("silinenler", api.get("/api/admin/trash"))).find(t => t.kind === "invoice" && JSON.stringify(t).includes(doc.number));
       await must("geri yükle", api.post("/api/admin/trash/restore", { id: item.id }));
       await refused("ikinci geri yükleme", api.post("/api/admin/trash/restore", { id: item.id }), [404, 409]);
+      await must("iptal", api.post(`/api/workspace/invoices/${doc.id}/cancel`, {}));
       await refused("iptal edilmişi düzenle", api.post(`/api/workspace/invoices/${doc.id}/edit`, { scenario: "goods_sale", accountId: acc.id, issueDate: doc.issueDate, lines: [{ itemId: goods.id, qty: 5, unitPrice: 100, vatRate: 0 }], payment: { rest: "open", dueDate: doc.issueDate } }));
       await refused("iptal edilmişi iptal", api.post(`/api/workspace/invoices/${doc.id}/cancel`, {}));
       await refused("iptal edilmişe iade", api.post("/api/workspace/invoices", { kind: "sale_return", originalId: doc.id, issueDate: d(), lines: [{ originLineId: doc.lines[0].id, qty: 1 }], payment: {} }));

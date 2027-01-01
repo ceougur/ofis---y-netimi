@@ -455,8 +455,9 @@ describe("2.5.0 Ç5-A tur 3b — carinin satırlarını kuran zincir (lib/accoun
     // 2.5.0 Ç7b tur 3b (göç 53): kart listesine YENİ alan closeRule (Kartı Kapat kuralı; açık / Borçta Kalsın kartta '') — hakem taşımadan önce yazıldı; boş değer özetten çıkarılır
     // (dolu değer — eski kurallı kapalı kart — özette kalır; bu sınıf verisinde kapalı kart yok). Davranış farkı DEĞİL (alanın kendisi test/c7b-tur3b-borcta-kalsin-250'de).
     // 2.5.7 P3: Mevcut Borç kartının kapsam özetine YENİ alanlar takes / debts (kartın hangi borçtan ne taşıdığı — Borç Yaz azalınca kart küçülür, S-256-7 = A) — hakemde yok; özetten çıkarılır.
+    // 2.5.8 S-258-62, 64: aynı özete YENİ alan sole (borcu tek başına taşıyan kart, bölünmemiş kısmının vadesi).
     // Davranış farkı DEĞİL: kuyruğun kendisi, taksitler ve defter aynı kalır.
-    const eskiAlanlar = text => { const row = JSON.parse(text); for (const [, cover] of row.kuyruk.coverage?.["[Map]"] || []) { delete cover.takes; delete cover.debts; } return JSON.stringify(row); };
+    const eskiAlanlar = text => { const row = JSON.parse(text); for (const [, cover] of row.kuyruk.coverage?.["[Map]"] || []) { delete cover.takes; delete cover.debts; delete cover.sole; } return JSON.stringify(row); };
     const differ = Object.keys(digests).filter(key => !changedByRule(key) && eskiAlanlar(digests[key]) !== eskiAlanlar(hakem.cariler[key]));
     assert.deepEqual(differ, [], `hakemden farklı çıktı (taşıma davranışı değiştirdi): ${differ.slice(0, 5).join(" · ")}`);
     const ruled = Object.keys(digests).filter(changedByRule);

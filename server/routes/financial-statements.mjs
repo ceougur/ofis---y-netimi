@@ -3,7 +3,7 @@
 //   GET /api/workspace/financial-statements/balance-sheet?date=YYYY-MM-DD                     (yoksa bugün; tur 2 — Bilanço, asOf)
 //   GET /api/workspace/financial-statements/stock-valuation?date=YYYY-MM-DD                   (yoksa bugün)
 // Yetki Ana Defter raporlarıyla AYNI: overview.view (Yönetici + Muhasebe; Personel / Avukat 403). Hesap rapor iş parçacığında (salt okunur bağlantı, tek okuma işlemi); veri tabanı yolu yoksa ya
-// da açık bir işlemin içindeyse aynı ortak işlev iş parçacığısız. Veri değişmedikçe sonuç saklanır (bağlantının değişiklik sayaçları + bugün + kilit + parametreler; en çok 8).
+// da açık bir işlemin içindeyse aynı ortak işlev iş parçacığısız. Veri değişmedikçe sonuç saklanır (bağlantının değişiklik sayaçları + bugün + kilit + parametreler; en çok 8). Rapor Merkezi'nin Defter Mutabakatı, Hesap Planı Mizanı ve Alacak Yaşlandırma sonuçları da burada saklanır (2.5.8 S-258-39).
 import { HttpError, ok, text } from "../lib/http.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { createReportRunner } from "../lib/report-runner.mjs";
@@ -30,6 +30,9 @@ export function registerFinancialStatementRoutes(router, { store, auth, ledger, 
       lastLedger = { key, data };
       return;
     }
+    // Değişiklik sayaçları (anahtarın ilk iki öğesi) yalnız ileri gider: veri değişmeden önceki sonuçlar bir daha okunmaz, bellekte tutulmaz.
+    const counters = text => text.split(",", 2).join();
+    for (const old of cache.keys()) if (counters(old) !== counters(key)) cache.delete(old);
     cache.set(key, data);
     while (cache.size > CACHE_SIZE) cache.delete(cache.keys().next().value);
   };
@@ -40,6 +43,7 @@ export function registerFinancialStatementRoutes(router, { store, auth, ledger, 
   // Süren iş paylaşılır: aynı anahtarla gelen ikinci istek (10 kullanıcı aynı anda) yeni hesap başlatmaz, süren hesabın sonucunu alır.
   const running = new Map();
   const keyOf = job => {
+    if (store.inTransaction) return ""; // kesinleşmemiş kayıtla kurulan sonuç saklanmaz: işlem geri alınırsa sayaç geri gitmez
     let counters = null;
     try {
       counters = store.changeCounters ? store.changeCounters() : null;
@@ -59,12 +63,13 @@ export function registerFinancialStatementRoutes(router, { store, auth, ledger, 
     if (job.kind === "account-ledger") return accountLedgerOf({ store, ledger: ledger(), hesap: job.hesap, cari: job.cari, from: job.from, to: job.to });
     return incomeStatementOf({ store, ledger: ledger(), from: job.from, to: job.to });
   };
-  async function compute(job) {
+  /** yerinde: hesabı burada yapan işlev (Rapor Merkezi'nin kendi raporu); verilmezse iş türünün kendi hesabı. Saklama, anahtar ve paylaşım ikisinde de aynıdır. */
+  async function compute(job, yerinde = null) {
     const key = keyOf(job);
     const known = key ? recall(job, key) : undefined;
     if (known !== undefined) return known;
     if (key && running.has(key)) return running.get(key);
-    const work = calculate(job, key);
+    const work = calculate(job, key, yerinde);
     if (!key) return work;
     running.set(key, work);
     try {
@@ -73,10 +78,10 @@ export function registerFinancialStatementRoutes(router, { store, auth, ledger, 
       running.delete(key);
     }
   }
-  async function calculate(job, key) {
+  async function calculate(job, key, yerinde) {
     let data;
     try {
-      data = runner && !store.inTransaction ? await runner.run({ dbPath, time: clock().toISOString(), job }) : inline(job);
+      data = yerinde ? yerinde() : runner && !store.inTransaction ? await runner.run({ dbPath, time: clock().toISOString(), job }) : inline(job);
     } catch (error) {
       throw asHttp(error);
     }

@@ -4,6 +4,7 @@ import { AUDIT_GROUPS, AUDIT_LABELS, CLOSED_PLAN_SQL, DELETIONS_FILTER, DELETION
 import { bookTypeLabel } from "./book-type.mjs";
 import { parseJson } from "./http.mjs";
 import { DIRECTIONS, INSTRUMENTS } from "./cheques.mjs";
+import { DOUBTFUL_REASONS } from "./doubtful-gl.mjs";
 import { INVOICE_KINDS } from "./invoice-math.mjs";
 import { canUser } from "./permissions.mjs";
 
@@ -46,12 +47,19 @@ export function globOf(term) {
   }
   return `${out}*`;
 }
-const foldText = value => String(value ?? "").toLocaleLowerCase("tr-TR").replace(/[ıi̇]/g, "i").replace(/ç/g, "c").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ö/g, "o");
+export const foldText = value => String(value ?? "").toLocaleLowerCase("tr-TR").replace(/[ıi̇]/g, "i").replace(/ç/g, "c").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ö/g, "o");
 /** "1.250,50" · "1250,5" · "1250.5" → 1250.5; tutar değilse null. */
 export function amountOf(term) {
   const raw = term.replace(/(₺|tl)$/i, "").replace(/^₺/, "");
   if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(raw) || /^\d+(,\d{1,2})?$/.test(raw)) return Number(raw.replace(/\./g, "").replace(",", "."));
   return /^\d+\.\d{1,2}$/.test(raw) ? Number(raw) : null;
+}
+// 2.5.8 S-258-57: silinen kaydın yanında kullanıcının yazdığı neden olduğu gibi, kaydın iç kodu Türkçe adıyla yazar. Stok hareketindeki kod silme nedeni değil, hareketin türüdür.
+const STOCK_RETURNS = { return: "Satıştan İade", preturn: "Alıştan İade" };
+function reasonText(type, reason) {
+  if (type === "stock.move.deleted") return STOCK_RETURNS[reason] || "";
+  if (type === "doubtful.deleted") return `Neden: ${DOUBTFUL_REASONS[reason] || reason}`;
+  return `Neden: ${type === "plan.deleted" && reason === "invoice-cancelled" ? "Fatura iptal edildi" : reason}`;
 }
 /** "26.12.2026" · "26.12" değil · "2026-12-26" → "2026-12-26"; gün değilse "". */
 export function dayOf(term) {
@@ -60,7 +68,7 @@ export function dayOf(term) {
   return iso && !Number.isNaN(Date.parse(`${iso}T00:00:00Z`)) ? iso : "";
 }
 // "1.250,50 ₺", "₺ 1.250,50" ve "1.250,50 TL" tek parçadır (para birimi ayrı sözcük sayılsa tutar bulunmaz).
-const termsOf = q => String(q || "").slice(0, NEEDLE_MAX).replace(/\p{Cc}+/gu, " ").replace(/(\d)\s+(₺|tl)(?=\s|$)/giu, "$1$2").replace(/₺\s+(?=\d)/g, "₺").split(/\s+/).filter(Boolean).slice(0, 8);
+export const termsOf = q => String(q || "").slice(0, NEEDLE_MAX).replace(/\p{Cc}+/gu, " ").replace(/(\d)\s+(₺|tl)(?=\s|$)/giu, "$1$2").replace(/₺\s+(?=\d)/g, "₺").split(/\s+/).filter(Boolean).slice(0, 8);
 /** Yerel günün başlangıç anı (ISO); after: ertesi günün başlangıcı. */
 const dayStart = (iso, after = 0) => {
   const [y, m, d] = iso.split("-").map(Number);
@@ -71,7 +79,7 @@ const dayStart = (iso, after = 0) => {
 const PARTY_NAME = "CASE WHEN json_valid(party_json) THEN json_extract(party_json, '$.name') END";
 // Adı izde yazmayan eski kayıtlar için: aranan metni taşıyan kayıtların kimlikleri.
 const NAME_SOURCES = [
-  ["accounts", ["name", "ref_no"]], ["plans", ["name", "ref_no"]], ["stock_items", ["name", "code"]], ["cheques", ["serial_no", "drawer"]], ["invoices", ["number", "paper_no", PARTY_NAME]],
+  ["accounts", ["name", "ref_no"]], ["plans", ["name", "ref_no"]], ["stock_items", ["name", "code"]], ["cheques", ["serial_no", "drawer"]], ["invoices", ["number", "paper_no", PARTY_NAME]], ["trade_docs", ["number", PARTY_NAME]],
   ["bank_accounts", ["name", "bank_name"]], ["pos_terminals", ["name"]], ["trash", ["title", "detail"], "ref"], ["case_documents", ["name", "case_title"]], ["fin_events", ["no", "description"]], ["bank_plans", ["description"]],
 ];
 const IDS_MAX = 2000;
@@ -79,17 +87,17 @@ const IDS_MAX = 2000;
 const ROW_TABLES = [["dataset_rows", "dataset_key"], ["records", "source_name"]];
 // Geçmişi görme yetkisi (audit.view) programdaki kayıtları görme yetkisi DEĞİLDİR: izde yazmayan ad, tutar ve duran kayıt ancak o bölümü görebilen kullanıcıya okunur.
 const TABLE_PERMISSIONS = {
-  invoices: "invoices.view", accounts: "accounts.view", account_entries: "accounts.view", plans: "plans.view", plan_items: "plans.view", plan_entries: "plans.view", cheques: "cheques.view",
+  invoices: "invoices.view", trade_docs: "offers.view", accounts: "accounts.view", account_entries: "accounts.view", plans: "plans.view", plan_items: "plans.view", plan_entries: "plans.view", cheques: "cheques.view",
   payments: "cash.view", cash_entries: "cash.view", stock_items: "stock.view", stock_moves: "stock.view", bank_accounts: "bank.view", bank_plans: "bank.view", fin_events: "bank.view", pos_terminals: "bank.view", users: "users.manage",
 };
-const AREAS = { "invoices.view": "Fatura", "accounts.view": "Cari", "plans.view": "Taksit", "cheques.view": "Çek / Senet", "cash.view": "Kasa", "stock.view": "Stok", "bank.view": "Banka", "users.manage": "Kullanıcılar" };
+const AREAS = { "invoices.view": "Fatura", "offers.view": "Teklif ve Sipariş", "accounts.view": "Cari", "plans.view": "Taksit", "cheques.view": "Çek / Senet", "cash.view": "Kasa", "stock.view": "Stok", "bank.view": "Banka", "users.manage": "Kullanıcılar" };
 // Silinenler'deki öğenin türü → bölümü (listede olmayan tür: kayda bağlı not, telefon, haciz ve serbest sayfa; kaydı gören herkes görür).
-const TRASH_TABLES = { invoice: "invoices", cheque: "cheques", cash: "cash_entries", payment: "payments", "account-entry": "account_entries", doubtful: "account_entries", "doubtful-provision": "account_entries", "doubtful-writeoff": "account_entries", "plan-entry": "plan_entries", "stock-move": "stock_moves" };
+const TRASH_TABLES = { invoice: "invoices", cheque: "cheques", cash: "cash_entries", payment: "payments", "account-entry": "account_entries", doubtful: "account_entries", "doubtful-provision": "account_entries", "doubtful-writeoff": "account_entries", "plan-entry": "plan_entries", "stock-move": "stock_moves", "plan-item": "plan_items", "plan-group": "plans", "invoice-offset": "invoices" };
 /** Kullanıcı bu tablonun kaydını görebilir mi (createAuditLog can). */
 export const auditSight = user => table => !TABLE_PERMISSIONS[table] || canUser(user, TABLE_PERMISSIONS[table]);
 
-/** can(table): kullanıcının görme yetkisi (auditSight); verilmezse bütün bölümler okunur (yalnız yöneticinin Destek Dosyası). rowNames(rows) ve hiddenTabs(): tablo kaydının adı ve silinen sekmeler; companyCode: geri yükleme izinin şirketi. */
-export function createAuditLog({ store, roleName = key => key, can = () => true, rowNames = () => [], hiddenTabs = () => [], companyCode = "" }) {
+/** can(table): kullanıcının görme yetkisi (auditSight); verilmezse bütün bölümler okunur (yalnız yöneticinin Destek Dosyası). rowNames(rows) ve hiddenTabs(): tablo kaydının adı ve silinen sekmeler; cardOf({ id, key }): notun, telefonun, haczin bugün durduğu kart (case-page.mjs caseCards); companyCode: geri yükleme izinin şirketi. */
+export function createAuditLog({ store, roleName = key => key, can = () => true, rowNames = () => [], hiddenTabs = () => [], cardOf = null, companyCode = "" }) {
   const known = new Map();
   const has = table => {
     if (!known.has(table)) known.set(table, can(table) && Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", table)));
@@ -250,6 +258,17 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
       out.name = p.accountName || parseJson(row?.partyJson || deleted?.party_json || "{}")?.name || nameOf("accounts", p.accountId || row?.accountId || deleted?.account_id);
       if (out.amount === undefined && (row || deleted)) out.amount = Number(row?.payable ?? deleted?.try_payable) || 0;
       out.date ||= dayText(row?.date || deleted?.issue_date);
+    } else if (/^(offer|order)\./.test(type) && type !== "offer.settings.updated") {
+      // Dövizli belgenin tutarı TL yazılmaz: adın yanında kendi para birimiyle.
+      const row = has("trade_docs") ? store.get("SELECT number, party_json AS partyJson, payable_total AS payable, currency, issue_date AS date FROM trade_docs WHERE id = ?", entityId) : null;
+      const currency = p.currency || row?.currency || "TRY";
+      const total = Number(p.payable ?? row?.payable) || 0;
+      out.kind = type.startsWith("order.") ? "Sipariş" : "Teklif";
+      out.no = String(p.number || row?.number || "");
+      out.name = p.name || parseJson(row?.partyJson || "{}")?.name || "";
+      out.amount = currency === "TRY" ? total : undefined;
+      if (currency !== "TRY") out.name = `${out.name} (${new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(total)} ${currency})`.trim();
+      out.date ||= dayText(row?.date);
     } else if (type.startsWith("plan.")) {
       out.kind = type.startsWith("plan.group.") ? "Taksit grubu" : type.startsWith("plan.item.") ? "Taksit" : type.startsWith("plan.entry.") || type === "plan.collected" || type === "plan.refunded" ? "Taksit tahsilatı" : "Taksit kartı";
       out.name = p.planName || p.name || nameOf("plans", p.planId || entityId) || p.title || "";
@@ -330,7 +349,7 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
   function detailOf(event, { count = 0 } = {}) {
     const { type, payload = {} } = event;
     const parts = [];
-    const money = /^(invoice|account|doubtful|plan|cheque|stock|cash|bank|tax)\.|^case\.payment\./.test(type);
+    const money = /^(invoice|offer|order|account|doubtful|plan|cheque|stock|cash|bank|tax)\.|^case\.payment\./.test(type);
     if (type === "user.renamed" || (type === "user.updated" && (payload.previousName || payload.previousUsername))) {
       if (payload.previousName) parts.push(`Ad: "${payload.previousName}" → "${payload.name}"`);
       if (payload.previousUsername) parts.push(`Kullanıcı adı: ${payload.previousUsername} → ${payload.username}`);
@@ -372,12 +391,15 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
     if (type === "company.reset") parts.push(payload.mode === "all" ? "Tümünü Sıfırla" : "Tüm Hareketleri Sil");
     if (type.startsWith("dataset.missing.")) parts.push(`${payload.rows} kayıt`);
     if (payload.title && !type.startsWith("case.")) parts.push(payload.title);
+    // 2.5.8 ET-19: şüpheliye alınırken aynı gün önce girilmiş tahsilata program işaret koyar (lib/bank/doubtful.mjs take).
+    if (type === "doubtful.take" && payload.normalEntries?.length) parts.push(`Aynı gün önce girilen tahsilat (${payload.normalEntries.map(row => moneyText(row.amount)).join(", ")}) Normal Cari Hesaba İşlendi`);
+    if (type === "account.entry.updated" && typeof payload.normalAuto === "boolean") parts.push(payload.normalAuto ? "Normal Cari Hesaba İşlendi" : "Şüpheli alacaktan düşüldü");
     if (payload.recipient) parts.push(`Alıcı: ${payload.recipient}`);
     if (payload.key && type.startsWith("settings.")) parts.push(payload.key);
     if (type.startsWith("system.backup") && !String(event.entityId).startsWith("backup")) parts.push(String(event.entityId || ""));
     if (type === "accounting.book_type.updated") parts.push(`${bookTypeLabel(payload.from)} → ${bookTypeLabel(payload.to)}`);
     if (/^ledger\.period\./.test(type)) parts.push(payload.lockedUntil ? `${dayText(payload.lockedUntil)} ve öncesi` : payload.previous ? `önceki kilit ${dayText(payload.previous)}` : "");
-    if (money && payload.reason && typeof payload.reason === "string" && isDeletion(type, payload)) parts.push(`Neden: ${payload.reason}`);
+    if (money && payload.reason && typeof payload.reason === "string" && isDeletion(type, payload)) parts.push(reasonText(type, payload.reason));
     if (payload.ip) parts.push(payload.ip === "uzak" ? "uzaktan bağlanan cihaz" : `IP ${payload.ip}`);
     if (type.startsWith("staff.") && Array.isArray(payload.fields) && payload.fields.length) parts.push(`Alanlar: ${payload.fields.join(", ")}`);
     return [...new Set(parts.map(part => String(part ?? "").trim()).filter(Boolean))].join(" · ");
@@ -473,6 +495,7 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
     { table: "account_entries", kind: "Cari hareketi", text: ["note"], amounts: ["amount"], days: ["date"], amount: row => row.amount, party: true, parents: [["invoices", "source_id", "invoice"], ["cheques", "source_id", "cheque"], ["stock_moves", "source_id", "stock"], ["fin_events", "source_id", "bank"]] },
     { table: "plan_entries", kind: "Taksit tahsilatı", text: ["note"], amounts: ["amount"], days: ["date"], owner: ["plans", "plan_id"], amount: row => row.amount, parents: [["cheques", "cheque_id"], ["plans", "plan_id"]] },
     { table: "plan_items", kind: "Taksit", text: ["note"], amounts: ["amount"], days: ["due_date"], owner: ["plans", "plan_id"], amount: row => row.amount, parents: [["plans", "plan_id"]] },
+    { table: "trade_docs", kind: "Teklif / sipariş", text: ["number", PARTY_NAME], amounts: ["payable_total"], days: ["issue_date"], open: "deleted_at IS NULL", name: row => [row.number, parseJson(row.party_json)?.name].filter(Boolean).join(" · ") },
   ];
   const INVOICE_BORN = ["cheques", "plans"]; // faturadan doğan çek ve taksit kartı (invoice_id): satırları faturanın da satırıdır
   const LIVE_MAX = 5; // tür başına okunan satır ve yanıttaki silme sayısı
@@ -517,7 +540,7 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
     return { state: "deleted", ...(trace ? { eventId: trace.id } : {}), text: `${liveText(spec, row)} kartıyla birlikte silindi${trace ? `: ${sentenceOf(rowOf(trace))}` : "."}` };
   }
   /** { rows, more }: more, bir türde sınırdan çok kayıt var. said: yanıtı silme izinden zaten verilmiş kayıtların kimlikleri. */
-  function liveRows(terms, said = new Set()) {
+  function liveRows(terms, said = new Set(), q = "") {
     const out = [];
     const answered = new Map();
     const gonePlans = new Set(said);
@@ -553,7 +576,75 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
         out.push(deletedPlanSentence(spec, row));
       }
     }
-    return { rows: [...out, ...tableRows(terms)], more };
+    const loose = [caseRows(terms, q), freeRows(terms)];
+    return { rows: [...out, ...tableRows(terms), ...loose.flatMap(item => item.rows)], more: more || loose.some(item => item.more) };
+  }
+  // Kayda bağlı satırlar: kaydı gören herkes kartında görür (ayrı yetkisi yoktur). Yanıtta yalnız hangi kayıtta durduğu yazar; notun metni ve telefon yazılmaz.
+  const HISTORY = "kartının İşlem Geçmişi'nde duruyor";
+  const CASE_ROWS = [
+    { table: "notes", kind: "not", column: "note", place: HISTORY },
+    { table: "case_notes", kind: "görüşme notu", column: "note", id: "''", place: "kartında duruyor" },
+    { table: "phones", kind: "telefon", column: "phone", phone: true, place: HISTORY },
+    { table: "liens", kind: "haciz", column: "title", days: ["placed_at", "expires_at"], place: HISTORY },
+  ];
+  const CASE_SCAN = 200; // tür başına bakılan satır: kartta görünmeyenler sınırı doldurmasın
+  // Telefon yazıldığı gibi saklanır: "+90 532 …", "0532 …" ve "532…" aynı numaradır; yalnız hanelerine bakılır. Yedi haneden kısası tutar ya da dosya no da olabilir.
+  const phoneDigits = q => {
+    const digits = /^[\d\s().+-]+$/.test(q) && !dayOf(q.trim()) ? q.replace(/\D/g, "") : "";
+    const bare = digits.replace(/^(?:00)?90(?=\d{10}$)|^0+/, ""); // "0001234" çek numarasıdır: sıfırsız hali sayılır
+    return bare.length < (q.includes(".") ? 10 : 7) ? "" : bare; // noktalı kısa sayı tutardır
+  };
+  const DIGITS = column => `replace(replace(replace(replace(replace(replace(${column}, ' ', ''), '-', ''), '(', ''), ')', ''), '.', ''), '+', '')`;
+  function caseRows(terms, q) {
+    const rows = [];
+    let more = false;
+    if (!cardOf) return { rows, more };
+    const phone = phoneDigits(String(q || ""));
+    for (const spec of CASE_ROWS) {
+      if (!has(spec.table) || (spec.phone && !phone)) continue;
+      const parts = spec.phone
+        ? [[`instr(${DIGITS(spec.column)}, ?) > 0`, phone]]
+        : terms.flatMap(term => {
+            const day = dayOf(term);
+            if (!day) return [[`${spec.column} GLOB ?`, globOf(term)]];
+            return spec.days ? [[`(${spec.days.map(column => `substr(${column}, 1, 10) = ?`).join(" OR ")})`, ...spec.days.map(() => day)]] : [["0"]];
+          });
+      const list = store.all(`SELECT ${spec.id || "id"} AS id, case_key AS key FROM ${spec.table} WHERE ${parts.map(([sql]) => sql).join(" AND ")} ORDER BY rowid DESC LIMIT ${CASE_SCAN + 1}`, ...parts.flatMap(([, ...values]) => values));
+      if (list.length > CASE_SCAN) more = true; // bakılmayan satır var
+      const said = new Set();
+      for (const item of list.slice(0, CASE_SCAN)) {
+        const card = cardOf(item);
+        if (!card) continue;
+        const no = /^(?:satir:|case-)/.test(card.key) ? "" : card.key;
+        const name = card.record ? String(rowNames([card.record])[0] || "") : "";
+        const label = card.record ? (no ? rowLabel(no, name) : name) : no && `${no} numaralı`;
+        const text = `${label ? `${label} ${card.record ? "kaydındaki" : "kayıttaki"}` : "Adı yazılmamış kayıttaki"} ${spec.kind} silinmedi; ${spec.place}${card.record ? "" : " (kime ait olduğu belli değil)"}.`;
+        if (said.has(text)) continue;
+        if (said.size === LIVE_MAX) {
+          more = true;
+          break;
+        }
+        said.add(text);
+        rows.push({ state: "live", text });
+      }
+    }
+    return { rows, more };
+  }
+  /** Serbest sayfanın satırı: sözcüklerin hepsi satırın hücrelerinde. Formülün kendisinde aranmaz. Silinen satır ve silinen sayfa Silinenler'dedir. */
+  function freeRows(terms) {
+    if (!has("free_rows")) return { rows: [], more: false };
+    const found = store.all(
+      `SELECT r.id, r.position, s.name, s.columns_json AS columns FROM free_rows r JOIN free_sheets s ON s.id = r.sheet_id AND s.deleted_at IS NULL
+       WHERE ${terms.map(() => "r.id IN (SELECT row_id FROM free_cells WHERE raw GLOB ? AND raw NOT GLOB '=*')").join(" AND ")} ORDER BY r.rowid DESC LIMIT ${LIVE_MAX + 1}`,
+      ...terms.map(globOf),
+    );
+    const more = found.length > LIVE_MAX;
+    const rows = found.slice(0, LIVE_MAX).map(row => {
+      const cells = new Map(store.all("SELECT col_id AS col, raw FROM free_cells WHERE row_id = ?", row.id).map(cell => [cell.col, cell.raw]));
+      const filled = (parseJson(row.columns) || []).map(column => String(cells.get(column.id) || "").trim()).filter(raw => raw && !raw.startsWith("="));
+      return { state: "live", text: `Serbest sayfa satırı ${row.name} · ${row.position + 1}. satır${filled.length ? ` (${filled.slice(0, 3).join(" · ").slice(0, 160)})` : ""} silinmedi; sayfada duruyor.` };
+    });
+    return { rows, more };
   }
   /** Tablo kaydı (dosyadan gelen ve programda eklenen): dosya no, satırın değerleri ve elle düzeltilmiş hücreler; "Kaydı Sil" ile silinen satırın yanıtı silme izindedir, silinen sekmedeki satırda sekme söylenir. */
   function tableRows(terms) {
@@ -618,7 +709,7 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
     // Serbest sayfanın sayfa, satır ve sütun izleri aynı (sayfa) kimliğindedir: tür de aynı olmalı.
     const kind = type.startsWith("free.") || type === "source.row.deleted" ? type.replace(/\.deleted$/, ".restored") : "%.restored";
     const restored = store.all(`SELECT ${COLUMNS} FROM audit_events WHERE entity_id = ? AND type LIKE ? AND rowid > ? ORDER BY rowid LIMIT 50`, type === "source.row.deleted" ? String(p.caseKey || "") : entityId, kind, seq).map(rowOf);
-    const keys = { "source.row.deleted": ["sourceName"], "source.column.hidden": ["tab"], "free.row.deleted": ["row"], "free.column.deleted": ["column"] }[type] || [];
+    const keys = { "source.row.deleted": ["sourceName"], "source.column.hidden": ["tab"], "invoice.offset.removed": ["offsetId"], "free.row.deleted": ["row"], "free.column.deleted": ["column"] }[type] || [];
     return restored.find(({ payload }) => keys.every(key => payload[key] === p[key])) || null;
   }
   /** Bulunamayan kaydı açıklayan son sıfırlama / yedekten geri yükleme (geçmişin kendisi de o anda silinmiş ya da yedektekine dönmüştür). Başka şirketin izi (001'in dosyasında durur) sayılmaz. */
@@ -649,15 +740,15 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
     }
     if (deleted.length > LIVE_MAX) answers.push({ state: "more", text: "Bu aramaya uyan başka silme de var; hepsi aşağıdaki listede (İşlem Türü: Silmeler)." });
     // Faturaları göremeyen kullanıcıya duran belgenin iptali yalnız izinden söylenir.
-    const found = liveRows(terms, new Set(deleted.map(event => event.entityId)));
+    const found = liveRows(terms, new Set(deleted.map(event => event.entityId)), q);
     const live = [...(has("invoices") ? [] : events(standing, LIVE_MAX + 1).map(cancelledSentence)), ...found.rows];
     answers.push(...live.slice(0, LIVE_SHOWN));
-    if (found.more || live.length > LIVE_SHOWN) answers.push({ state: "more", text: "Bu aramaya uyan başka kayıt da var; numara, ad ya da tutarla daraltın." });
+    if (found.more || live.length > LIVE_SHOWN) answers.push({ state: "more", text: answers.length ? "Bu aramaya uyan başka kayıt da var; numara, ad ya da tutarla daraltın." : "Bu söz çok kayıtta geçiyor, hepsine bakılamadı; aramaya bir söz daha ekleyin." });
     if (!answers.length) {
       const closed = [...new Set(LIVE.filter(spec => !can(spec.table)).map(spec => AREAS[TABLE_PERMISSIONS[spec.table]]))];
       const head = closed.length ? `Bu aramaya uyan silme izi yok; duran kayıt görebildiğiniz bölümlerde bulunamadı (görme yetkiniz olmadığı için aranmayan: ${closed.join(", ")}).` : "Bu aramaya uyan kayıt bulunamadı ve bu şirketin geçmişinde silme izi yok.";
       const elsewhere = closed.length ? "Kayıt başka şirkette ya da bir arşiv yılında olabilir." : "Kayıt başka şirkette ya da bir arşiv yılında olabilir ya da hiç kaydedilmemiştir.";
-      answers.push({ state: "none", text: `${head} ${lostSentence() || elsewhere} Personel kartı, not, telefon, haciz ve serbest sayfa satırları burada aranmaz; kendi ekranından bakın.` });
+      answers.push({ state: "none", text: `${head} ${lostSentence() || elsewhere} Telefon en az 7 hanesiyle aranır. Personel kartı, kaldırılan sekmedeki kaydın notu ve serbest sayfa satırının notu burada aranmaz; kendi ekranından bakın.` });
     }
     return { answers, found: answers[0].state !== "none" };
   }
