@@ -223,7 +223,7 @@ function buildApp(overrides, opening) {
   // yazıcıları yeni şemalı şirketteki (BS-7) gibi atlanır — writeGate ikisinin birleşimidir; schemaGate (ekran şeridi) yalnız şema kapısını anlatır.
   const archiveGate = archive && !renewMode ? Object.freeze({ code: ARCHIVE_READ_ONLY_CODE, year: String(archive.year), cutoff: String(archive.cutoff || ""), message: `${archive.year} arşivi yalnız görüntülenir; kayıt eklenemez, değiştirilemez, silinemez.`, warning: archive.warning || "", schemaAhead: Boolean(schemaGate) }) : null;
   const writeGate = schemaGate || archiveGate;
-  // Arka plan yazıcıları ve açılıştaki yazımlar düzeltme oturumunda da kapalı (oturum kopyasına yalnız kullanıcının düzeltmesi yazılır).
+  // Arka plan yazıcıları ve açılıştaki yazımlar düzeltme oturumunda da kapalı (oturum kopyasına yalnız kullanıcının düzeltmesi yazılır; tek istisna eski taksit kartlarının borcu, aşağıda nameCoverDebts).
   const quietGate = writeGate || (renewMode ? Object.freeze({ code: "devir-renew" }) : null);
   // 2.5.0 D2 (G1.1): bakım kipi ortak katmanda tek kayıt; şirket örnekleri hub'dan okur. 002+ bakımdayken bağlantı query_only (aşağıda setMaintenanceGuard).
   let maintenance = null; // ortak katmanda aşağıda (servis yöneticisi bağlantısından sonra) kurulur
