@@ -205,12 +205,12 @@
             modal.close();
             openForm(item);
           } else if (act === "delete") {
-            const yes = await HOF.confirm({ title: "Personel Kartı Silinsin mi?", message: `${item.fullName} kartı ve bütün bilgileri (TC No, IBAN, maaş, fotoğraf) kalıcı olarak silinir; geri alınamaz. Yalnız işten ayrılan çalışan için kartı silmeyin, İşten Ayrılış Tarihi yazın.`, confirmLabel: "Kartı Sil", danger: true });
+            const yes = await HOF.confirm({ title: "Personel Kartı Silinsin mi?", message: `${item.fullName} kartı ve bütün bilgileri (TC No, IBAN, maaş, fotoğraf) silinir. 30 gün içinde geri yüklenebilir, sonra kalıcı olarak silinir. Yalnız işten ayrılan çalışan için kartı silmeyin, İşten Ayrılış Tarihi yazın.`, confirmLabel: "Kartı Sil", danger: true });
             if (!yes) return;
             try {
               await HOF.api(`${STAFF}/${encodeURIComponent(item.id)}`, { method: "DELETE" });
               modal.close();
-              HOF.toast("Personel kartı silindi.", { type: "success" });
+              HOF.toast(`Personel kartı silindi; 30 gün içinde geri yüklenebilir. ${HOF.trashHint()}`, { type: "success" });
               load({ quiet: true });
             } catch (error) {
               HOF.toastError(error);

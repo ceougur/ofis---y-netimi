@@ -153,29 +153,30 @@
   padding-left: 18px;
   color: var(--do-ink-soft);
 }
-.adm-filter {
-  min-width: 220px;
-}
 .adm-detail {
   max-width: 460px;
   color: var(--do-muted);
   word-break: break-word;
 }
-/* Değişiklik Geçmişi (2.5.7 K1) */
+/* Değişiklik Geçmişi (2.5.7 K1) ve Silinenler (2.5.8): aynı süzgeç satırı */
+.adm-trash-filters,
 .adm-audit-filters {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 12px;
 }
+.adm-trash-filters .hof-field,
 .adm-audit-filters .hof-field {
   flex: 1 1 150px;
 }
 /* 300 px: dar pencerede (820 px) büyüteç simgesinin yanında ipucu yazısı kesilmeden sığar. */
+.adm-trash-filters .adm-audit-search,
 .adm-audit-filters .adm-audit-search {
   flex: 2 1 300px;
 }
 /* DERS 57: takvim simgesi kutuyu 46 px'e uzatır; komşu kutular 44 px (#adm-period-date'teki gibi). */
+.adm-trash-filters input[type="date"],
 .adm-audit-filters input[type="date"] {
   height: 44px;
 }
@@ -424,6 +425,28 @@ code {
 .adm-trash .adm-detail small {
   display: block;
   margin-top: 2px;
+}
+.adm-trash-batch [data-batch-restore] {
+  margin-top: 4px;
+}
+.adm-trash-member > td {
+  background: var(--do-surface-soft);
+}
+.adm-trash-results {
+  margin: 6px 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.adm-trash-results li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--do-border, #dfe8e2);
+}
+.adm-trash-results small {
+  display: block;
+  margin-top: 2px;
+}
+.adm-trash-results .is-failed small {
+  color: #b3473a;
 }
 .adm-trash-note {
   color: var(--do-faint, #8a9a93);

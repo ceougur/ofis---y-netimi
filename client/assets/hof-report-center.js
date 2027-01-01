@@ -401,7 +401,8 @@
     box.style.maxHeight = room >= 160 ? `${Math.floor(room)}px` : "";
     // 2.5.1 M1 küçük tur (KDV Özeti; baş mimarın ekran yürüyüşü): çok satırlı tablo altı bir bütün olarak altta sabit (satırlar üst üste binmez). Kutuda başlık ve en az iki
     // belge satırına yer kalmıyorsa (çok alçak pencere) sabitlenmez — tablonun sonunda durur, belge satırlarını örtmez.
-    if (box.matches(".is-kdv, .is-toplamli")) {
+    // Mali tabloların ve Büyük Defter'in alt satırları da bir bütündür (alçak telefonda tablo tek satıra iniyordu).
+    if (box.matches(".is-kdv, .is-toplamli, .is-mali")) {
       const foot = box.querySelector("tfoot");
       box.classList.toggle("is-foot-free", Boolean(foot) && foot.offsetHeight > box.clientHeight - 96);
     }
@@ -667,7 +668,10 @@
   /** Satırın kaynağını açar: kayıt kendi penceresinde, hesap Büyük Defter'de (hatırlanan dönemi ve hesabı değiştirmez; dönem düğmesi yanık kalmaz). */
   function openSource(link) {
     if (!link) return null;
-    if (link.tur === LEDGER_REPORT) return open(LEDGER_REPORT, { params: { preset: "", from: link.from, to: link.to, glAccount: link.hesap } });
+    if (link.tur === LEDGER_REPORT) {
+      const all = center?.params.preset === "all"; // Tüm Zamanlar'dan açılan da Tüm Zamanlar'dır: Başlangıç boş kalır (applyRange)
+      return open(LEDGER_REPORT, { params: { preset: all ? "all" : "", from: link.from, to: link.to, glAccount: link.hesap } });
+    }
     const openers = {
       fatura: () => HOF.invoices?.openDoc(link.id),
       taksit: () => HOF.plans?.open(link.id),
@@ -738,6 +742,8 @@
       renderMain({ background: quiet });
       // Defter Türü'nü bu pencereden kaydetmenin olayı raporu kendiliğinden yeniler (aşağıda); satır yazılmaz.
       if (report.agir && Date.now() - (center.ownSettingsAt || 0) >= 3000) showChanged();
+      // İlk sonuç beklenirken gelen kayıt canlı yenilemeyi tetiklemez (ekranda yenilenecek sonuç yoktu): sonuç eskiyse bir kez daha okunur.
+      else if (!report.agir && !stale && staleNow()) run({ quiet: true });
       askBookType(preview);
     } catch (error) {
       if (!center || ticket !== center.ticket) return;
@@ -774,18 +780,15 @@
     }
     if (target.hasAttribute("data-rc-run")) {
       const main = root().querySelector("[data-rc-main]");
-      const report = current();
       const range = typedRange();
       // 2.5.2 BKT-2 F1: geçersiz aralıkta istek gitmez; neden hem bildirimde hem kutunun yanında (yarım tarih önceden boş tarih sayılıp gönderiliyordu).
       if (range.state === "invalid") {
         setRangeNote(`${range.why}; rapor önceki dönemle (${periodText()}) gösteriliyor.`);
         return HOF.toast(`${range.why}.`, { type: "error" });
       }
-      // 2.5.5: ağır raporda değişmemiş tarihle Ön İzle (yalnız yeni sayılar için) dönem düğmesini söndürmez, "Bu Yıl" hatırlanır.
-      if (range.state !== "none" && !(report.agir && range.state === "same")) {
-        applyRange(range);
-        setRangeNote("");
-      }
+      // Değişmemiş tarihle Ön İzle (yalnız yeni sayılar için) dönem düğmesini söndürmez, "Bu Yıl" hatırlanır.
+      if (range.state === "ok") applyRange(range);
+      if (range.state !== "none") setRangeNote("");
       const category = main.querySelector('[data-param="category"]');
       if (category) center.params.category = category.value.trim();
       return run();

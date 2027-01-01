@@ -325,7 +325,7 @@ describe("2.4.5 madde 1–3: kaynakta kapılar", () => {
   };
 
   it("payments'a satır ekleyen her yer izinli: kapılı POST, Silinenler'den geri yükleme, eski aktarımın Geri Al'ı", () => {
-    const allowed = new Set(["server/routes/workspace.mjs POST /api/workspace/cases/:key/payments", "server/routes/trash.mjs POST /api/admin/trash/restore", "server/routes/plan-transfer.mjs POST /api/workspace/plans/imports/:id/undo"]);
+    const allowed = new Set(["server/routes/workspace.mjs POST /api/workspace/cases/:key/payments", "server/routes/trash.mjs POST /api/admin/trash/restore", "server/routes/trash.mjs POST /api/admin/trash/restore-batch", "server/routes/plan-transfer.mjs POST /api/workspace/plans/imports/:id/undo"]);
     const found = [];
     for (const file of walk(path.join(ROOT, "server"))) {
       const rel = path.relative(ROOT, file).split(path.sep).join("/");

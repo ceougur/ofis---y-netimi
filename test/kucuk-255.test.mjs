@@ -93,8 +93,10 @@ describe("E12: yetkili olduğu tek şirket silinen kullanıcı başka şirkete d
     assert.deepEqual([iki.status, iki.data.code], [409, "company-missing"]);
   });
 
-  test("E12-8 değişmeyenler: 001 + 002'ye yetkili, yetki kaydı olmayan, kutuları elle boşaltılan ve yönetici 001'i görür", async () => {
-    for (const [ad, client] of [["çift", cift.client], ["kayıtsız", kayitsiz.client], ["boş", bos.client], ["yönetici", admin]]) {
+  test("E12-8 değişmeyenler: 001 + 002'ye yetkili, yetki kaydı olmayan ve yönetici 001'i görür; kutuları elle boşaltılan hiçbir şirketi görmez (S-258-20 = A)", async () => {
+    const kutusuz = await bos.client.get("/api/workspace/accounts");
+    assert.deepEqual([kutusuz.status, kutusuz.data.code], [403, "company-none"]);
+    for (const [ad, client] of [["çift", cift.client], ["kayıtsız", kayitsiz.client], ["yönetici", admin]]) {
       const liste = await client.get("/api/workspace/accounts");
       assert.equal(liste.status, 200, `${ad}: ${liste.status}`);
       assert.equal(govde(liste).accounts.length, 2, ad);
