@@ -249,8 +249,8 @@ export function pruneArchive(store, K) {
     del("cheques", "DELETE FROM cheques WHERE issue_date > ?", K);
     // K'den sonra kapanan (tahsil / geri alma / karşılıksız) tahsile verme K'de bankada tahsildeydi (100 bin verisinde ölçüldü — >K "cheque-withdraw" maddesi, Mutabakat "kapatan olay yok").
     if (hasColumn(store, "cheque_collections", "closed_date")) out["cheque_collections.durum"] = changes(store.run("UPDATE cheque_collections SET status = 'pending', closed_date = '', close_event_id = '' WHERE status <> 'pending' AND closed_date > ?", K));
-    // Kalan evrakın durumu = K'deki son olayın vardığı durum (olay sırası tarih, yazım anı, rowid — ekranların sırası).
-    const last = column => `(SELECT e.${column} FROM cheque_events e WHERE e.cheque_id = cheques.id ORDER BY e.date DESC, e.created_at DESC, e.rowid DESC LIMIT 1)`;
+    // Kalan evrakın durumu = K'deki son olayın vardığı durum (olay sırası tarih, yazım anı, rowid — ekranların sırası; önceki devrin satırı gününün ilk olayı — plan-reader.mjs chequesAt ile aynı).
+    const last = column => `(SELECT e.${column} FROM cheque_events e WHERE e.cheque_id = cheques.id ORDER BY e.date DESC, e.kind = 'devir', e.created_at DESC, e.rowid DESC LIMIT 1)`;
     // Önceki devrin olayı bankadaki evrakta "bank" yazar; evrakın kendi durumu portföydür (bankada oluşu cheque_collections'ta).
     const lastStatus = `REPLACE(${last("to_status")}, 'bank', 'portfolio')`;
     out["cheques.durum"] = changes(store.run(

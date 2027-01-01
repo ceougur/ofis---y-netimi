@@ -265,13 +265,16 @@ export function doubtfulAt(store, K) {
   return { list, byParty, rows, parties: new Set(rows.records.map(record => record.party)) };
 }
 
-/** Evrakın K'deki durumu: K ve öncesindeki son olayın varış durumu + bankaya tahsile verilmişlik (cheque_collections). */
+/**
+ * Evrakın K'deki durumu: K ve öncesindeki son olayın varış durumu + bankaya tahsile verilmişlik (cheque_collections).
+ * Sıra tarih, yazım anı (apply.mjs ile aynı); S-258-95 = A: önceki devrin satırı gününün ilk olayıdır (devir yapılmadan 1 Ocak tarihiyle işlenmiş çek ondan sonra gelir).
+ */
 function chequesAt(store, K) {
   if (!has(store, "cheques") || !has(store, "cheque_events")) return [];
   const collections = has(store, "cheque_collections");
   const rows = store.all(
     `SELECT c.id, c.direction, c.instrument, c.amount, c.account_id AS party, c.serial_no AS serial, c.due_date AS due,
-            (SELECT e.to_status FROM cheque_events e WHERE e.cheque_id = c.id AND e.date <= ?1 ORDER BY e.date DESC, e.rowid DESC LIMIT 1) AS stateK,
+            (SELECT e.to_status FROM cheque_events e WHERE e.cheque_id = c.id AND e.date <= ?1 ORDER BY e.date DESC, e.kind = 'devir', e.created_at DESC, e.rowid DESC LIMIT 1) AS stateK,
             ${collections ? "(SELECT COUNT(*) FROM cheque_collections k WHERE k.cheque_id = c.id AND k.given_date <= ?1 AND (k.closed_date = '' OR k.closed_date > ?1))" : "0"} AS inBank,
             ${collections ? "(SELECT k.id FROM cheque_collections k WHERE k.cheque_id = c.id AND k.given_date <= ?1 AND (k.closed_date = '' OR k.closed_date > ?1) ORDER BY k.given_date DESC, k.rowid DESC LIMIT 1)" : "''"} AS collectionId
      FROM cheques c WHERE c.deleted_at IS NULL ORDER BY c.id`,
