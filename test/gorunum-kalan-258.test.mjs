@@ -1,9 +1,10 @@
-// 2.5.8 gorunum-ekran (S-258-38 = A) — görünüm turunun kalanından SUNUCUDA görülen üç satır. Ekranda ölçülenler: test/e2e/senaryo-yerlesim-258.mjs.
+// 2.5.8 gorunum-ekran (S-258-38 = A) — görünüm turunun kalanından SUNUCUDA görülen dört satır. Ekranda ölçülenler: test/e2e/senaryo-yerlesim-258.mjs.
 //   1. T1-22: stoğu zaten eksi ürünün faturası değiştirilmeden kaydedilince "Stok Eksiye Düşecek" sorulmaz; miktar artınca ya da eksiye düşecek yeni ürün eklenince sorulur.
 //   2. T2-41 / T3-22: carisi değiştirilen faturanın İKİNCİ düzenlemesinde de stok satırı kendi yerinde kalır (S-255-12 = A).
 //   3. T1-63: geçen yılın faturasına bağlı tahsilat devirden sonra geri yüklenince "silindiği için" yazmaz; gerçekten silinmiş faturada yazar.
+//   4. T2-80: geçen yıl karta sayılıp yeni yılda dönen çek devirli kartta "iade" diye okunur; "fazla" ondan doğmaz.
 // DERS 59 (hangi yanlış kod bu testi geçerdi?): 1 soruyu Düzenle'den bütünüyle kaldıran ↔ 5 Kg ve yeni ürün soruları · 2 stok satırını hep başa koyan ↔ satır ortada (giriş, FATURA, çıkış) · 3 her
-//   faturada yıl yazan ↔ silinmiş fatura.
+//   faturada yıl yazan ↔ silinmiş fatura · 4 "fazla"yı hep 0 yapan ↔ gerçekten 50 fazla alınan kart.
 import assert from "node:assert/strict";
 import { it } from "node:test";
 import { boot } from "./banka-210-ortak.mjs";
@@ -104,6 +105,42 @@ it("T1-63: devredilmiş yılın faturasına bağlı tahsilat geri yüklenince 's
     assert.match(await geri(silinmis.entryId), /Bağlı olduğu fatura silindiği için faturaya bağlanmadı/);
     const { totals } = await p.ok("cari", api.get(p.w(`accounts/${C}`)));
     assert.equal(totals.balance, 1000 - 400 - 50 - 60, "tutarlar değişmez");
+  } finally {
+    await side.server.close();
+  }
+});
+
+it("T2-80: devirli kartta dönen çek iade diye okunur, 'fazla' yazmaz; gerçek fazla yazılır", async () => {
+  const s = saat("2026-11-10");
+  const side = await boot({ now: s.now });
+  try {
+    const { api } = side;
+    const sirket = (await ok("şirket", api.post("/api/companies", { name: "Devirli" }))).company.id;
+    const p = islemler(api, sirket);
+    const musteri = async ad => {
+      const C = await p.cari(ad);
+      const f = await p.fatura(C, "2026-11-10", 3, { rest: "installments", installments: { count: 3, firstDue: "2026-12-10", everyMonths: 1 } });
+      const kart = (await p.ok("cari", api.get(p.w(`accounts/${C}`)))).plans[0].id;
+      const cek = (await p.ok("çek", api.post(p.w("cheques"), { direction: "in", instrument: "cheque", accountId: C, amount: "300", issueDate: "2026-11-10", dueDate: "2027-01-10", serialNo: `C-${ad}`, bank: "Ziraat", planId: kart }))).id;
+      return { C, f: { ...f, arsiv: `arsiv:2026:${f.id}` }, kart, cek };
+    };
+    const [tam, fazla] = [await musteri("Ayşe Demir"), await musteri("Veli Er")];
+    s.gun("2027-01-06");
+    await devret(api, sirket);
+    const oku = async ({ kart }) => {
+      const { totals: t } = await p.ok("kart", api.get(p.w(`plans/${kart}`)));
+      return { tahsil: t.paid, iade: (t.paidOut || 0) + (t.pastBounced || 0), fazla: t.extra, kalan: t.remaining };
+    };
+    s.gun("2027-01-12");
+    for (const [x, tutar, son] of [[tam, "600", 0], [fazla, "650", 50]]) {
+      assert.deepEqual(await oku(x), { tahsil: 300, iade: 0, fazla: 0, kalan: 600 }, "devirden sonra");
+      await p.ok("döndü", api.post(p.w(`cheques/${x.cek}/actions`), { action: "bounce", date: "2027-01-10" }));
+      assert.deepEqual(await oku(x), { tahsil: 0, iade: 300, fazla: 0, kalan: 900 }, "çek döndü");
+      await p.iade(x.C, x.f, "2027-01-11", 1);
+      await p.ok("tahsilat", api.post(p.w(`plans/${x.kart}/entries`), { kind: "in", amount: tutar, date: "2027-01-12", method: "cash", similarOk: true, overpay: true }));
+      const { iade, fazla: artan, kalan } = await oku(x);
+      assert.deepEqual({ iade, artan, kalan }, { iade: 300, artan: son, kalan: 0 }, `${tutar} tahsil edildi`);
+    }
   } finally {
     await side.server.close();
   }
