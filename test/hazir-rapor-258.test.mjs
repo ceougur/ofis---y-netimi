@@ -10,6 +10,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { DatabaseSync, StatementSync } from "node:sqlite";
 import { after, before, describe, it } from "node:test";
+import { setFlagsFromString } from "node:v8";
+import { runInNewContext } from "node:vm";
 import { apiOf, boot, must } from "./banka-210-ortak.mjs";
 import { acceptanceBase } from "./banka-220-pos-ortak.mjs";
 import { devret } from "./fixtures/ikiz-255-ortak.mjs";
@@ -259,6 +261,33 @@ describe("süzgeç, yetki, dosyalar, sınır", () => {
     for (const q of aylar) assert.equal((await o.ac(MIZAN, q)).hesap, 1, q);
     for (const q of aylar.slice(1)) assert.equal((await o.ac(MIZAN, q)).hesap, 0, q);
     assert.equal((await o.ac(MIZAN, aylar[0])).hesap, 1, "dokuzuncu, ilkini düşürdü");
+  });
+  it("veri değişip yeni sonuç saklanınca eski sonuç bellekten çıkar", async () => {
+    setFlagsFromString("--expose_gc");
+    const topla = runInNewContext("gc");
+    const servis = side.app.context.financialStatements;
+    const asil = servis.compute;
+    const eski = [];
+    servis.compute = async (...args) => {
+      const data = await asil(...args);
+      eski.push(new WeakRef(data));
+      return data;
+    };
+    try {
+      await yenile();
+      for (const id of [YASLANDIRMA, MUTABAKAT]) await o.ac(id);
+    } finally {
+      servis.compute = asil;
+    }
+    const kalan = async () => {
+      await new Promise(resolve => { setTimeout(resolve, 20); });
+      topla();
+      return eski.filter(ref => ref.deref()).length;
+    };
+    assert.equal(await kalan(), 2, "veri değişmeden ikisi de hazır");
+    await yenile();
+    await o.ac(MIZAN);
+    assert.equal(await kalan(), 0);
   });
   it("hesap sürerken yazma (bu bağlantı, başka bağlantı): o sonuç saklanmaz, sonraki açılış yeni rakamla", async () => {
     for (const [ad, yaz] of [

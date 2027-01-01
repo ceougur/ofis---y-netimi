@@ -30,6 +30,9 @@ export function registerFinancialStatementRoutes(router, { store, auth, ledger, 
       lastLedger = { key, data };
       return;
     }
+    // Değişiklik sayaçları (anahtarın ilk iki öğesi) yalnız ileri gider: veri değişmeden önceki sonuçlar bir daha okunmaz, bellekte tutulmaz.
+    const counters = text => text.split(",", 2).join();
+    for (const old of cache.keys()) if (counters(old) !== counters(key)) cache.delete(old);
     cache.set(key, data);
     while (cache.size > CACHE_SIZE) cache.delete(cache.keys().next().value);
   };
