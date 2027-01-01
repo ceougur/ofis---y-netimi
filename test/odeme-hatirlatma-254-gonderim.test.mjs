@@ -83,7 +83,7 @@ describe("2.5.4 oh (c) — gönderim anı ve Yine de Gönder", () => {
       const pv = await oh.onizle(liste, ek);
       return { sayi: pv.alreadySent.count, giden: pv.alreadySent.included, nedenler: Object.fromEntries(pv.people.map(p => [p.name.replace("Sayı ", ""), p.skip])), satir: pv.people.filter(p => p.sentBefore).map(p => p.name.replace("Sayı ", "")) };
     };
-    const nedenler = { "Söz": SOZ, "Şüpheli": SUPHELI, "Tedarikçi": "Tedarikçi", "Ödedi": "Gecikmiş Borç Yok", "Mesaj İstemiyor": "WhatsApp Mesajı İstemiyor", "Telefonsuz": "Telefon yok" };
+    const nedenler = { "Söz": SOZ, "Şüpheli": SUPHELI, "Tedarikçi": "Tedarikçi", "Ödedi": "Gecikmiş Borç Yok", "Mesaj İstemiyor": "WhatsApp Mesajı İstemiyor", "Telefonsuz": "Telefon Yok" };
     assert.deepEqual(await sayi(hepsi), { sayi: 2, giden: 0, nedenler: { ...nedenler, Normal: "Daha Önce Gönderildi" }, satir: ["Telefonsuz", "Normal"] });
     assert.deepEqual(await sayi(hepsi, { sendAgain: true }), { sayi: 2, giden: 1, nedenler: { ...nedenler, Normal: "" }, satir: ["Telefonsuz", "Normal"] }, "Yine de Gönder: yalnız Normal'e gider");
     const elenen = Object.fromEntries(Object.entries(nedenler).filter(([ad]) => ad !== "Telefonsuz"));

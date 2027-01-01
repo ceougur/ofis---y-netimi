@@ -111,7 +111,7 @@ describe("2.4.8 W4 — önizleme onaydan önce; gönderim onaysız başlamaz", (
       assert.equal(preview.data.data.ack.acknowledged, false);
       assert.equal(preview.data.data.total, 2);
       assert.equal(preview.data.data.sendable, 1);
-      assert.deepEqual(preview.data.data.skipped, { "Telefon yok": 1 });
+      assert.deepEqual(preview.data.data.skipped, { "Telefon Yok": 1 });
       const refused = await ctx.batch({ ...body, requestId: "w4-onaysiz-001" });
       assert.equal(refused.status, 409);
       assert.equal(refused.data.code, "whatsapp-ack-required");

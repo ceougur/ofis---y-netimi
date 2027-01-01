@@ -213,8 +213,8 @@ describe("2.5.0 WhatsApp tur 3 — S70 = A: Atlandı işe geç teslim her sırad
 // =================================================================================================================================================
 // S71 = A — içeriği ve kart telefonu silinmiş Ödeme Hatırlatma'da işteki Yine de Gönder "Telefon Yok"
 // =================================================================================================================================================
-describe("2.5.0 WhatsApp tur 3 — S71 = A: içerik + kart telefonu silinmiş Hatırlatma'da Yine de Gönder kişiyi ALMAZ (Telefon yok), iş Sonucu Belirsiz", () => {
-  it("W3T-71 işteki Yine de Gönder → 400 'Telefon yok' (bekleyen iş varken de — Zaten Kuyrukta'dan ÖNCE), iş Sonucu Belirsiz, ileti yok; telefon girilince Yine de Gönder alır, karttan gider (ilke 4)", { timeout: 120_000 }, async () => {
+describe("2.5.0 WhatsApp tur 3 — S71 = A: içerik + kart telefonu silinmiş Hatırlatma'da Yine de Gönder kişiyi ALMAZ (Telefon Yok), iş Sonucu Belirsiz", () => {
+  it("W3T-71 işteki Yine de Gönder → 400 'Telefon Yok' (bekleyen iş varken de — Zaten Kuyrukta'dan ÖNCE), iş Sonucu Belirsiz, ileti yok; telefon girilince Yine de Gönder alır, karttan gider (ilke 4)", { timeout: 120_000 }, async () => {
     const ctx = await startWa({ env: DEAD, now: NOW, whatsappTimeoutMs: 1500 });
     try {
       const yb = await ctx.account("Yasemin Belirsiz", "0549 510 61 71");
@@ -234,7 +234,7 @@ describe("2.5.0 WhatsApp tur 3 — S71 = A: içerik + kart telefonu silinmiş Ha
       const posts = ctx.messageRequests().length;
       const r = await anyway(ctx, job.id);
       assert.equal(r.status, 400, `S71: kişi alınmaz (eski davranışın B yolu: 200) — ${r.status} ${JSON.stringify(r.data).slice(0, 200)}`);
-      assert.match(String(r.data.error), /Telefon yok: 1/, "neden 'Telefon yok' — 'Zaten Kuyrukta' DEĞİL (Y20-10)");
+      assert.match(String(r.data.error), /Telefon Yok: 1/, "neden 'Telefon Yok' — 'Zaten Kuyrukta' DEĞİL (Y20-10)");
       assert.doesNotMatch(String(r.data.error), /Zaten Kuyrukta/);
       const still = ctx.store.get("SELECT state FROM wa_jobs WHERE id = ?", job.id);
       assert.equal(still.state, "uncertain", "iş Sonucu Belirsiz kalır");

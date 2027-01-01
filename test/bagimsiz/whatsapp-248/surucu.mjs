@@ -92,7 +92,7 @@ const ATLAMA = new Map([
   ["Cari Silinmiş", "silindi"],
   ["WhatsApp Mesajı İstemiyor", "istemiyor"],
   ["Pasif Cari", "pasif"],
-  ["Telefon yok", "telefonsuz"],
+  ["Telefon Yok", "telefonsuz"],
   ["Numara eksik ya da fazla haneli", "gecersiz"],
   ["Numara biçimi tanınmadı", "gecersiz"],
   ["Gecikmiş Borç Yok", "gecikmis_borc_yok"],
@@ -1777,7 +1777,8 @@ async function kos(sen, uc, secenek) {
         const hedefId = o.hedef === "asil" && !mut("S3-hedef-yok-sayilir") ? tp.batchIds[0] : tp.batchIds.at(-1);
         // S-114: kişi başına Yine de Gönder programda AYRI gönderim açar; kâhinin tek "yeniden dene" olayı zincirin bütün başarısızlarını kapsar → son işi Başarısız olan her gönderimde ayrı ayrı basılır (S22-03: ZN ve ZM).
         const basarisizlar = o.hedef === undefined && !mut("S114-yalniz-son-gonderim") ? [...new Set(g.cariler.map(c => programIsi(o.toplu, c.id)).filter(is => is?.state === "failed").map(is => db(tp.sirket).get("SELECT batch_id AS b FROM wa_jobs WHERE id = ?", is.id).b))].sort((x, y) => tp.batchIds.indexOf(x) - tp.batchIds.indexOf(y)) : [];
-        const hedefler = basarisizlar.length > 1 ? basarisizlar : [hedefId];
+        // Ekranda düğme yalnız başarısız iletisi olan gönderimde vardır: başarısız tek gönderimdeyse de oraya basılır (S71-01: son gönderim Yine de Gönder'in açtığıydı, başarısızı yoktu).
+        const hedefler = basarisizlar.length ? basarisizlar : [hedefId];
         if (hedefler.length > 1) notlar.push(`S-114: Başarısızları Yeniden Dene ${o.etiket || ""} ${hedefler.length} ayrı gönderimde basıldı`);
         for (const id of hedefler) {
           const r = await api(program.admin, "POST", ekle(`/api/workspace/whatsapp/batches/${id}/retry-failed`, tp.sirket), {});

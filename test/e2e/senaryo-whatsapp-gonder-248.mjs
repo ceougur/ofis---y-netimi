@@ -5,7 +5,7 @@
 // en üstteki pencere seçicisi (ders 39); soru pencereleri bekleyerek yanıtlanır, her yanıt günlüğe yazılır (ders 34). Beklenen sayılar PLANDAN ve girilen veriden
 // (§7a 2, 6, 8, 9, 19, 20; R3) — programın kodundan okunmaz (ders 5).
 //   G0 cariler: aynı adlı iki cari (farklı telefon), aynı telefonlu iki cari, telefonsuz, "WhatsApp Mesajı İstemiyor", pasif → 7 cari.
-//   G1 Cari listesi → Tümü → hepsini seç → WhatsApp Ekstre: iki yol görünür, Otomatik Gönder seçili; önizleme 7 / 4 gönderilecek / 3 elenen (Telefon yok 1,
+//   G1 Cari listesi → Tümü → hepsini seç → WhatsApp Ekstre: iki yol görünür, Otomatik Gönder seçili; önizleme 7 / 4 gönderilecek / 3 elenen (Telefon Yok 1,
 //      İstemiyor 1, Pasif Cari 1); aynı adlı iki satır ayrı telefonla; tahmini ücret 4 × 0,0009; onay işaretsiz → Gönder PASİF + nedeni görünür.
 //   G2 Ödeme Hatırlatma ve dönem seçenekleri (ders 11): gecikmiş borcu olmayan herkes "Gecikmiş Borç Yok", Gönder pasif + neden; Geçen Ay önizlemesi.
 //   G3 onay Tab + Boşluk ile → Gönder (4 Kişi) → onay sorusu → toplu iş ekranı; veri tabanında 1 toplu iş, 7 iş (4 bekliyor + 3 atlandı); Meta'ya henüz ileti yok.
@@ -191,7 +191,7 @@ await step("G1 Cari listesi → hepsini seç → WhatsApp Ekstre: iki yol, Otoma
   ok((await count("total")) === 7, `seçilen 7 (${await count("total")})`);
   ok((await count("sendable")) === 4, `gönderilecek 4: aynı adlı iki + aynı telefonlu iki (§7a 8) (${await count("sendable")})`);
   ok((await count("skipped")) === 3, `elenen 3 (${await count("skipped")})`);
-  ok((await skipCount("Telefon yok")) === 1 && (await skipCount("WhatsApp Mesajı İstemiyor")) === 1 && (await skipCount("Pasif Cari")) === 1, "nedenler: Telefon yok 1, WhatsApp Mesajı İstemiyor 1, Pasif Cari 1");
+  ok((await skipCount("Telefon Yok")) === 1 && (await skipCount("WhatsApp Mesajı İstemiyor")) === 1 && (await skipCount("Pasif Cari")) === 1, "nedenler: Telefon Yok 1, WhatsApp Mesajı İstemiyor 1, Pasif Cari 1");
   const sameRows = await page.$$eval(`${TOP} [data-wa-api-person]`, (rows, name) => rows.filter(row => row.cells[0].textContent.trim() === name).map(row => row.cells[1].textContent.trim()), SAME);
   ok(sameRows.length === 2 && sameRows.includes("…0001") && sameRows.includes("…0002"), `aynı adlı iki cari ayrı satırda, telefonun son haneleriyle (${sameRows.join(", ")})`);
   const cost = (await page.textContent(`${TOP} [data-wa-api-cost]`)) || "";

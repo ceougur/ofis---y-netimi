@@ -69,7 +69,7 @@ const CARI = [
   { key: "c4", name: "Ortak Telefon B", phone: "0533 200 00 00", opening: "750", e164: "+905332000000", oct: "750,00", nov: "750,00" },
   { key: "c5", name: "Sabit Hat Kişi", phone: "0212 555 01 01", opening: "100", e164: "+902125550101", oct: "100,00", nov: "100,00" },
   { key: "c6", name: "Yurt Dışı Kişi", phone: "+49 151 2345 6789", opening: "300", e164: "+4915123456789", oct: "300,00", nov: "300,00" },
-  { key: "c7", name: "Telefonsuz Kişi", phone: "", opening: "100", skip: "Telefon yok" },
+  { key: "c7", name: "Telefonsuz Kişi", phone: "", opening: "100", skip: "Telefon Yok" },
   { key: "c8", name: "İstemiyor Kişi", phone: "0534 300 00 00", opening: "100", optOut: true, skip: "WhatsApp Mesajı İstemiyor" },
   { key: "c9", name: "Pasif Kişi", phone: "0535 400 00 00", opening: "100", passive: true, skip: "Pasif Cari" },
   { key: "c10", name: "Alacaklı Kişi", phone: "0536 600 00 00", opening: "", e164: "+905366000000", oct: "300,00", nov: "300,00", credit: true },
@@ -462,7 +462,7 @@ await step("S7 Geçen Ay toplu ekstre: önizleme 10 / 7 / 3; Gönder → 7 ileti
   ok((await count("total")) === 10, `seçilen 10 (${await count("total")})`);
   ok((await count("sendable")) === 7, `gönderilecek 7: aynı adlı 2 + aynı telefonlu 2 + sabit hat + yurt dışı + alacaklı (K1, K2) (${await count("sendable")})`);
   ok((await count("skipped")) === 3, `elenen 3 (${await count("skipped")})`);
-  for (const reason of ["Telefon yok", "WhatsApp Mesajı İstemiyor", "Pasif Cari"]) ok((await skipCount(reason)) === 1, `elenme nedeni "${reason}" 1`);
+  for (const reason of ["Telefon Yok", "WhatsApp Mesajı İstemiyor", "Pasif Cari"]) ok((await skipCount(reason)) === 1, `elenme nedeni "${reason}" 1`);
   const rows = await page.$$eval(`${TOP} [data-wa-api-person]`, nodes => nodes.map(n => ({ id: n.dataset.waApiPerson, text: n.innerText.replace(/\s+/g, " ") })));
   for (const c of CARI.filter(x => x.skip)) ok(rows.find(r => r.id === ids[c.key])?.text.includes(c.skip), `${c.name}: satırda "${c.skip}"`);
   ok(/0,0063 USD/.test(await text(`${TOP} [data-wa-api-cost]`)), `tahmini ücret 7 × 0,0009 = 0,0063 USD (${await text(`${TOP} [data-wa-api-cost]`)})`);

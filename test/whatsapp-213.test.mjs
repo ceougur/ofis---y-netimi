@@ -63,7 +63,7 @@ describe("WhatsApp gönderim API'si", () => {
     assert.equal(t.balance, 1250);
     assert.match(t.statement, /Güncel bakiye: 1\.250,00 TL \(borcunuz\)/);
     assert.match(result.recipients.find(item => item.id === sabit.id).reason, /Sabit hat/);
-    assert.equal(result.recipients.find(item => item.id === bos.id).reason, "Telefon yok");
+    assert.equal(result.recipients.find(item => item.id === bos.id).reason, "Telefon Yok");
   });
   it("süzgeçteki carilerin hepsi (all) seçilebilir; seçim yoksa hata verir", async () => {
     const all = ok(await admin.post("/api/workspace/whatsapp/targets", { all: true, kind: "message", balance: "debtor" }), "hepsi");

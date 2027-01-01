@@ -51,8 +51,8 @@ describe("2.5.4 EH-3 — ülke koduyla yazılmış numara", () => {
     for (const [text, wa, reason] of [
       ["0500 111 22", "9050011122", "Numara eksik ya da fazla haneli"],
       ["+90 500 111 22", "9050011122", "Numara eksik ya da fazla haneli"],
-      ["", "", "Telefon yok"],
-      ["+", "", "Telefon yok"],
+      ["", "", "Telefon Yok"],
+      ["+", "", "Telefon Yok"],
       ["+12 345", "12345", "Numara biçimi tanınmadı"],
       ["+1234567", "1234567", "Numara biçimi tanınmadı"],
       ["+1234567890123456", "1234567890123456", "Numara biçimi tanınmadı"],

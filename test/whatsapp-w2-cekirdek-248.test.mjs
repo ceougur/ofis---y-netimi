@@ -77,7 +77,7 @@ describe("2.4.8 W2 — ön koşullar, yetki ve onay kutusu (sunucuda; §7a 28, 2
       res = await ctx.batch({ ...body, ids: [none.id] });
       assert.equal(res.status, 400);
       assert.equal(res.data.code, "whatsapp-nothing");
-      assert.deepEqual(res.data.summary.skipped, { "Telefon yok": 1 });
+      assert.deepEqual(res.data.summary.skipped, { "Telefon Yok": 1 });
       assert.equal(ctx.store.get("SELECT COUNT(*) AS n FROM wa_batches").n, 0, "hiçbir toplu iş açılmadı");
       assert.equal(ctx.messageRequests().length, 0, "Meta'ya ileti isteği gitmedi");
       res = await ctx.batch(body);
@@ -104,7 +104,7 @@ describe("2.4.8 W2 — gönderim: içerik, eleme nedenleri, durum makinesi", () 
       const preview = (await ctx.api.post(URLS.preview, { kind: "statement", ids, preset: "thisMonth" })).data.data;
       assert.equal(preview.total, 7);
       assert.equal(preview.sendable, 5);
-      assert.deepEqual(preview.skipped, { "WhatsApp Mesajı İstemiyor": 1, "Telefon yok": 1 });
+      assert.deepEqual(preview.skipped, { "WhatsApp Mesajı İstemiyor": 1, "Telefon Yok": 1 });
       assert.equal(preview.limit.limit, 250, "Meta basamağı TIER_250");
       assert.equal(ctx.messageRequests().length, 0, "önizleme ileti göndermez");
       const res = await ctx.batch({ kind: "statement", ids, preset: "thisMonth", requestId: "w2-mutlu-0001" });
@@ -141,7 +141,7 @@ describe("2.4.8 W2 — gönderim: içerik, eleme nedenleri, durum makinesi", () 
       assert.match(jobs["Ayşe Yılmaz"].wamid, /^wamid\./);
       assert.equal(jobs["Mehmet Kaya"].state, "accepted", "sabit hat elenmez (Meta karar verir)");
       assert.equal(jobs["Zeynep Ak"].reason, "WhatsApp Mesajı İstemiyor");
-      assert.equal(jobs["Ali Veli"].reason, "Telefon yok");
+      assert.equal(jobs["Ali Veli"].reason, "Telefon Yok");
       assert.equal(ayse.opaque, jobs["Ayşe Yılmaz"].id, "iş kimliği biz_opaque_callback_data'da");
       assert.deepEqual(jobs["Ayşe Yılmaz"].params, ayse.params, "ileti metni değil değişken değerleri saklanır");
       const history = (await ctx.api.get(`/api/workspace/whatsapp/history?accountId=${a.id}`)).data.data;

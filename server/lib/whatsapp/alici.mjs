@@ -128,7 +128,7 @@ export function waNumber(phone) {
     return { wa: number || digitsOf(first), valid: false, reason: "Numara biçimi tanınmadı" };
   }
   let digits = (foreign ? dropNote(first) : first).replace(/\D/g, "");
-  if (!digits) return { wa: "", valid: false, reason: "Telefon yok" };
+  if (!digits) return { wa: "", valid: false, reason: "Telefon Yok" };
   if (digits.startsWith("00")) digits = digits.slice(2);
   // Başında 0 ya da (ülke kodu yazılmamışsa) 5 olan numara yurt içidir (hane sayısı yanlış olsa bile: "eksik" diye söylenir).
   else if (digits.startsWith("0")) digits = `90${digits.slice(1)}`;

@@ -187,7 +187,7 @@ describe("2.4.9 B2 — elle toplu WhatsApp alıcı listesi kartın eleme çekird
       assert.deepEqual(data.recipients.map(r => r.id), ids.filter(id => id !== c.silinen.id && id !== "olmayan-cari-kimligi"));
       // Geçerlilik ve neden (wa.me kuralı: sabit hat / yurt içi eksik hane elenir; yurt dışı açılır; pasif ve "WhatsApp Mesajı İstemiyor" elenir).
       const beklenenNeden = {
-        olagan: "", olagan2: "", pasif: "Pasif Cari", istemiyor: "WhatsApp Mesajı İstemiyor", telefonsuz: "Telefon yok", gecersiz: "Numara biçimi tanınmadı", yurtdisi: "",
+        olagan: "", olagan2: "", pasif: "Pasif Cari", istemiyor: "WhatsApp Mesajı İstemiyor", telefonsuz: "Telefon Yok", gecersiz: "Numara biçimi tanınmadı", yurtdisi: "",
         sabit: "Sabit hat (WhatsApp cep numarası değil)", ayniA: "", ayniB: "", hareketsiz: "", ileri: "", taksitli: "", kapsayan: "", taksitTahsil: "",
       };
       for (const [anahtar, neden] of Object.entries(beklenenNeden)) {

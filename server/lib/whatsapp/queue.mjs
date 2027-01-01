@@ -152,7 +152,7 @@ const LABELS = [LABEL_DOUBTFUL, LABEL_PROMISE];
 const SKIP_SUPPLIER = "Tedarikçi";
 const SKIP_NO_OVERDUE = "Gecikmiş Borç Yok";
 const SKIP_UNREADABLE = "Gecikmiş Borç Okunamadı";
-const SKIP_NO_PHONE = "Telefon yok"; // alici.mjs'in nedeni
+const SKIP_NO_PHONE = "Telefon Yok"; // alici.mjs'in nedeni
 // Bu sürümde ilk Ödeme Hatırlatma başlatıldı mı (ilke 7.2: "bu seçimde N cari yeni" bilgi satırı o ana dek görünür); şirket ayarı.
 export const REMINDER_SCOPE_KEY = "whatsapp.reminder.scopeSeen";
 // 2.5.5 (S-255-6): reminderDebt* = Gecikmiş Borç, karşılığı girilmemiş ödemeler (Tedarikçi / Diğer carisine verilen avans) hariç — yalnız avansı olan cari "Gecikmiş Borç Yok" ile elenir.

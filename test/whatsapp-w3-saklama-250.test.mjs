@@ -370,7 +370,7 @@ describe("2.5.0 W-3 — saklama süresi (1 yıl + anonim iz) ve KVKK silme taleb
     }
   });
 
-  it("S37 = B (Ödeme Hatırlatma): silinmiş Başarısız → Yeniden Dene ve silinmiş Sonucu Belirsiz → Yine de Gönder karttan YENİ içerikle gider; kart telefonu da silindiyse 'Telefon yok'", { timeout: 120_000 }, async () => {
+  it("S37 = B (Ödeme Hatırlatma): silinmiş Başarısız → Yeniden Dene ve silinmiş Sonucu Belirsiz → Yine de Gönder karttan YENİ içerikle gider; kart telefonu da silindiyse 'Telefon Yok'", { timeout: 120_000 }, async () => {
     const ctx = await startWa({ whatsappTimeoutMs: 1500, env: DEAD, now: { time: localIso(2026, 11, 3, 10), fixed: true } });
     try {
       const f = await ctx.account("Ferda Uç", "0532 111 22 33");
@@ -394,7 +394,7 @@ describe("2.5.0 W-3 — saklama süresi (1 yıl + anonim iz) ve KVKK silme taleb
       await ok(await ctx.api.put(`/api/workspace/accounts/${t.id}`, { ...(await ok(await ctx.api.get(`/api/workspace/accounts/${t.id}`), "kart")), phone: "" }), "T telefonu sil");
       ctx.clock.advance(HOUR);
       const retried = await ok(await ctx.api.post(`${URLS.batches}/${failed.batch.id}/retry-failed`, {}), "Başarısızları Yeniden Dene");
-      assert.deepEqual(retried.summary.skipped, { "Telefon yok": 1 }, `F alınır; T 'Telefon yok' (${JSON.stringify(retried.summary.skipped)})`);
+      assert.deepEqual(retried.summary.skipped, { "Telefon Yok": 1 }, `F alınır; T 'Telefon Yok' (${JSON.stringify(retried.summary.skipped)})`);
       await ctx.drain();
       const fNew = await jobOf(ctx, retried.batch.id, f.id);
       assert.deepEqual([fNew.state, fNew.phone, fNew.params.length, Boolean(fNew.contentErased)], ["accepted", "+905321112233", 5, false], "F karttan yeni içerikle gitti");
