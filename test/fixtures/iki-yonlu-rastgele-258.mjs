@@ -72,12 +72,27 @@ export function model(hepsi) {
     }
   }
   const acik = new Map();
-  for (const yon of ["r", "p"]) {
-    const son = taraf(kayitlar, yon, { geri, giden });
-    for (const b of son.borclar) acik.set(b.borc, (acik.get(b.borc) || 0) + b.kalan);
-    for (const p of son.paralar) if (p.k.tur === "iade") acik.set(p.k, p.kalan);
-  }
+  for (const x of faturaDurumu(kayitlar, { geri, giden })) if (x.borc || x.k?.tur === "iade") acik.set(x.borc || x.k, (acik.get(x.borc || x.k) || 0) + x.kalan);
   return { acik, net: tekSira(kayitlar, { geri, giden }) };
+}
+
+/** Belgelerin kalanı: her taraf kendi parası ve iadesiyle; boşta kalan bağsız para karşı tarafın boşta kalan bağsız parasıyla aynı sıraya girer (S98 = A: avans da kalemdir, vadesi ödeme günüdür). */
+function faturaDurumu(kayitlar, { geri, giden }) {
+  const hepsi = ["r", "p"].flatMap(yon => {
+    const t = taraf(kayitlar, yon, { geri, giden, yalnizBagli: true });
+    return [...t.borclar, ...t.paralar.map(p => ({ ...p, vade: p.gun }))].map(x => ({ ...x, yon }));
+  }).sort(sirala);
+  const gelen = [];
+  const kapanir = (x, y) => (x.yon === y.yon ? Boolean(x.borc) !== Boolean(y.borc) : x.k && y.k && x.k.tur !== "iade" && y.k.tur !== "iade");
+  for (const x of hepsi) {
+    for (const y of gelen.filter(o => o.kalan > 0 && kapanir(x, o)).sort(vadeSirasi)) {
+      const pay = Math.min(x.kalan, y.kalan);
+      x.kalan -= pay;
+      y.kalan -= pay;
+    }
+    gelen.push(x);
+  }
+  return hepsi;
 }
 
 /** Takvim, kart ve Gecikmiş Borç: iki tarafın kalemleri tek sırada — borç, alış ve boşta kalan para; en eski vade önce. Borç borçla netleşmişse sonradan gelen para netleşmeyi geri alır, kendi tarafını kapatır. */
