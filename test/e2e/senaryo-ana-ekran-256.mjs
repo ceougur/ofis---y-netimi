@@ -193,8 +193,13 @@ async function yerinde(ad, sel, enAz = 1, p = page) {
   if (sayi < enAz) return ok(false, `AÇILAMADI: ${ad} — görünen ${sayi}, en az ${enAz} (${sel})`);
   return ok(!ortulu.length, `${ad}: ${sayi} görünür${ortulu.length ? `, ÖRTÜLÜ ${ortulu.slice(0, 3).join(" ; ")}` : ""}`);
 }
-const metin = (sel, p = page) => p.$eval(sel, node => (node.getClientRects().length ? node.innerText : "")).then(duz, () => null);
-const metinler = (sel, p = page) => p.$$eval(sel, nodes => nodes.filter(node => node.getClientRects().length).map(node => node.textContent)).then(list => list.map(duz));
+// Bulma ve okuma tek adımda: $eval iki adımdır, arada yeniden çizilen kutunun eski (kopmuş) düğümü "boş" okunur (şirket menüsü açılınca listesi sunucudan yenilenir).
+const metin = (sel, p = page) =>
+  p.evaluate(s => {
+    const node = document.querySelector(s);
+    return node && (node.getClientRects().length ? node.innerText : "");
+  }, sel).then(yazi => (yazi === null ? null : duz(yazi)));
+const metinler = (sel, p = page) => p.evaluate(s => [...document.querySelectorAll(s)].filter(node => node.getClientRects().length).map(node => node.textContent), sel).then(list => list.map(duz));
 const baslik = (p = page) => p.evaluate(sel => document.querySelector(sel)?.querySelector(".hof-modal-title")?.textContent.trim() || "", UST);
 async function kapat(p = page) {
   for (let i = 0; i < 6 && (await p.$(MODAL)); i += 1) {
