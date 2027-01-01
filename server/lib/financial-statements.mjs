@@ -158,11 +158,11 @@ export function estimatedCost({ entries, valuation, from, to, frozen = null }) {
 export function notFinalReasons(facts = {}) {
   const out = [];
   const add = (kod, baslik, aciklama, ayrinti) => out.push({ kod, baslik, aciklama, ...(ayrinti && ayrinti.length ? { ayrinti } : {}) });
-  if (facts.openingMinor) add("tamamlanmamis-acilis", "Tamamlanmamış Açılış", "Eşleştirilecek Açılış Bakiyeleri (519) sıfır değil; açılış bakiyeleri öz sermayeye dağıtılmadı. Yönetim › Sistem › Dönem Kilidi ve Mutabakat › Açılış Eşleştirme'den dağıtın.");
+  if (facts.openingMinor) add("tamamlanmamis-acilis", "Tamamlanmamış Açılış", "Eşleştirilecek Açılış Bakiyeleri (519) sıfır değil; açılış bakiyeleri öz sermayeye dağıtılmadı. Yıl devredilmediyse Yönetim › Sistem › Dönem Kilidi ve Mutabakat › Açılış Eşleştirme'den dağıtın.");
   if (facts.openingReview) {
     add("acilis-onay-bekliyor", "Onay Bekleyen Açılış Kaydı", `Açılış Olabilir listesinde onay bekleyen ${facts.openingReview} kayıt var; karar verilene kadar tutarları Eşleştirilecek Açılış Bakiyeleri'nde (519) durur. Yönetim › Sistem › Açılış Olabilir Kayıtlar'dan karar verin.`);
   }
-  if (facts.costEstimated) add("smm-tahmini", "Satışların Maliyeti Tahminidir", "Dönem sonu stok değerlemesi yapılmadı; satışların maliyeti dönemsel ağırlıklı ortalama alış fiyatıyla tahmin edildi. Yıl içinde giderilmez; Yıl Sonu Devri'nde kesinleşir.");
+  if (facts.costEstimated) add("smm-tahmini", "Satışların Maliyeti Tahminidir", "Dönem sonu stok değerlemesi yapılmadı; satışların maliyeti dönemsel ağırlıklı ortalama alış fiyatıyla tahmin edildi. Kesin maliyet yalnız yılın tamamı için, Yıl Sonu Devri'nde yazılır; ara dönemler tahmini kalır.");
   if (facts.reconciliation === false || facts.unbalanced > 0) {
     const parts = [];
     if (facts.unbalanced > 0) parts.push(`Dönemde borç ve alacak toplamı eşit olmayan ${facts.unbalanced} madde var.`);
@@ -183,7 +183,7 @@ export function notFinalReasons(facts = {}) {
       : "Kilitli dönemin donmuş defteri güncel kuralla türetilen defterden farklı; tablo donmuş defterdendir.";
     add("kural-farki", "Kural Değişikliği Farkı", text, facts.ruleDiff);
   }
-  if (facts.negativeStock?.length) add("eksi-stok", "Eksi Stok", "Eksi miktarlı ürünler dönem sonu stokuna 0 değerle girdi. Eksik alış faturası varsa Faturalar'dan girin.", facts.negativeStock.map(row => `${row.name} (${row.qty} ${row.unit})`.trim()));
+  if (facts.negativeStock?.length) add("eksi-stok", "Eksi Stok", "Eksi miktarlı ürünler dönem sonu stokuna 0 değerle girdi. Eksik alış faturası varsa Faturalar'dan girin; yıl devredildiyse yönetici Yıl Sonu Devri'nden Devri Yenile'yi kullanmalı.", facts.negativeStock.map(row => `${row.name} (${row.qty} ${row.unit})`.trim()));
   if (facts.clippedCost?.length) {
     add("eksi-birim-maliyet", "Eksi Birim Maliyet", "Alış iadesi alışlarından değerli olan ürünlerin birim maliyeti 0 alındı; formülün verdiği eksi değer (aşağıda) stok değerine katılmadı.", facts.clippedCost.map(row => `${row.name}: ${tlText(row.clippedMinor)}`));
   }

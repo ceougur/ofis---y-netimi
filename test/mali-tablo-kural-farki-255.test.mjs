@@ -126,7 +126,11 @@ describe("2.5.5 tablo-2 H2 — kilitsiz dosyada düzeltme fişinin ayrıntısı 
         assert.deepEqual(await at("2027-01-15"), [[...LINES[sinif], ...extra].sort(), both]);
         const january = await profitReason(api, "2027-01-01", "2027-01-15");
         assert.deepEqual([january?.ayrinti, january?.aciklama], [extra, sentence.replace("2026-000001", "2027-000001")], "Ocak: yalnız kendi fişi");
-        for (const [index, id] of [voucher.id, second.id].entries()) await must("ters kayıt", api.post(`/api/admin/ledger/vouchers/${id}/reverse`, { requestId: `t2-h2-ters-0000000${index}`, date: "2027-01-10" }));
+        const ters = (index, id) => must("ters kayıt", api.post(`/api/admin/ledger/vouchers/${id}/reverse`, { requestId: `t2-h2-ters-0000000${index}`, date: "2027-01-10" }));
+        await ters(0, voucher.id);
+        assert.deepEqual(await at("2027-01-07"), [[...LINES[sinif], ...extra].sort(), both], "iki fişten yalnız biri ters kaydedildi: öbürü için iş sürer");
+        await ters(1, second.id);
+        assert.deepEqual([(await profitReason(api, "2026-01-01", "2026-12-31"))?.ayrinti, (await profitReason(api, "2026-01-01", "2026-12-31"))?.aciklama], [own, reversed], "Gelir Tablosu da günü yazar");
         assert.deepEqual([await sheetReason(api, "2027-01-15"), await profitReason(api, "2027-01-01", "2027-01-15")], [null, null], "ters kaydedilmiş: neden yok");
         assert.deepEqual(await at("2026-12-31"), [[...LINES[sinif]].sort(), reversed], "ters kayıttan önceki günün tablosu fişi hâlâ taşır; yapılacak iş yok, günü yazılır (S-258-38 = A)");
       } finally {

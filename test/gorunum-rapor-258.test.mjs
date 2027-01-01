@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { after, before, describe, it } from "node:test";
 import vm from "node:vm";
 import { apiOf, boot, must } from "./banka-210-ortak.mjs";
@@ -181,10 +182,10 @@ describe("T2-44, T2-62 — Kesin Değil nedenleri nereye gidileceğini söyler",
   const cumle = (facts, kod) => notFinalReasons(facts).find(row => row.kod === kod)?.aciklama;
   it("her nedenin yolu", () => {
     const yol = [
-      [{ openingMinor: 1 }, "tamamlanmamis-acilis", "Yönetim › Sistem › Dönem Kilidi ve Mutabakat › Açılış Eşleştirme"],
-      [{ costEstimated: true }, "smm-tahmini", "Yıl Sonu Devri'nde kesinleşir"],
+      [{ openingMinor: 1 }, "tamamlanmamis-acilis", "Yıl devredilmediyse Yönetim › Sistem › Dönem Kilidi ve Mutabakat › Açılış Eşleştirme"],
+      [{ costEstimated: true }, "smm-tahmini", "yalnız yılın tamamı için, Yıl Sonu Devri'nde yazılır; ara dönemler tahmini kalır"],
       [{ reconciliation: false }, "defter-farki", "Raporlar › Ana Defter › Defter Mutabakatı"],
-      [{ negativeStock: [{ name: "a", qty: -1, unit: "Adet" }] }, "eksi-stok", "Faturalar'dan girin"],
+      [{ negativeStock: [{ name: "a", qty: -1, unit: "Adet" }] }, "eksi-stok", "Faturalar'dan girin; yıl devredildiyse yönetici Yıl Sonu Devri'nden Devri Yenile'yi kullanmalı"],
       [{ openYears: [2025] }, "kapanmamis-yil", "Yönetim › Yıl Sonu Devri"],
       [{ vatMonths: ["Ekim 2025"] }, "onceki-yil-kdv", "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur"],
       [{ bookType: "operating" }, "bilgi-amacli", "Fatura Ayarları › Firma Bilgisi"],
@@ -233,6 +234,17 @@ describe("T2-42, T2-43, T2-48, T2-49 — rapor merkezi ve Ödemelerin Karşılı
     const rol = await must("rol", side.api.post("/api/admin/roles", { name: "Çeksiz", permissions: ["overview.view", "accounts.view", "invoices.view", "cash.view"] }));
     const dar = apiOf(await createUser(side.server, side.api.client, { username: "ceksiz", role: (rol.role || rol).id }));
     assert.deepEqual(await satir(url => must("dar", dar.get(url))), { tur: "cari", id: musteri });
+    const silindi = gun => { // program bunu yazmaz (defter denetimi durdurur); eski dosyada kalmış olabilir
+      const db = new DatabaseSync(side.app.config.dbPath);
+      db.prepare("UPDATE cheques SET deleted_at = ? WHERE id = ?").run(gun, cekId);
+      db.close();
+    };
+    silindi("2026-11-03");
+    try {
+      assert.deepEqual(await satir(admin), { tur: "cari", id: musteri }, "evrak silinmiş: açılacak çek yok");
+    } finally {
+      silindi(null);
+    }
   });
   it("T2-48: müşteri carisinin ödemesi neden yazılamadığını söyler", async () => {
     await p.kayit(musteri, "out", 500, "2026-10-08");
@@ -283,6 +295,18 @@ describe("T2-45, T2-61, T2-77 — ekranın kendi kodu", () => {
     assert.match(kapali, /data-expense-none>Karşılığı buradan yazılabilecek ödeme yok; her ödemenin nedeni aşağıda\.</);
     assert.ok(kapali.indexOf("data-expense-none") < kapali.indexOf("data-expense-blocked"));
     assert.doesNotMatch(await ciz([odeme, { ...odeme, entryId: "f", code: "customer", reason: "Müşteri carisi" }]), /data-expense-none/);
+  });
+
+  it("T2-38: alçak pencerede mali tablonun alt satırları sabitlenmez; yer varken sabit kalır", () => {
+    const parca = kes(kaynak("hof-report-center.js"), "  function fitTable() {", "  let fitQueued = false;");
+    const serbest = (sinif, boy) => {
+      let son = null;
+      const box = { matches: secici => secici.split(", ").includes(sinif), closest: () => cerceve, nextElementSibling: null, getBoundingClientRect: () => ({ top: 0 }), style: {}, clientHeight: boy, querySelector: () => ({ offsetHeight: 120 }), classList: { toggle: (ad, acik) => { son = [ad, acik]; } } };
+      const cerceve = { getClientRects: () => [1], getBoundingClientRect: () => ({ bottom: boy }), scrollTop: 0 };
+      vm.runInNewContext(`${parca}\nfitTable();`, { root: () => ({ querySelector: () => box }), window: { innerHeight: boy }, getComputedStyle: () => ({ paddingBottom: "0" }) });
+      return son;
+    };
+    assert.deepEqual([serbest(".is-mali", 200), serbest(".is-mali", 600), serbest(".is-baska", 200)], [["is-foot-free", true], ["is-foot-free", false], null]);
   });
 
   /** Raporlar penceresinin gerçek kodu; istekler elle bitirilir. */

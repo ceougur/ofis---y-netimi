@@ -177,7 +177,7 @@ for (const bugun of ["2026-12-31", "2027-01-02"]) {
 }
 
 describe("süzgeç, yetki, dosyalar, sınır", () => {
-  const DONEM = ["from=2026-01-01&to=2026-12-31", "from=2026-11-01&to=2026-11-30"];
+  const DONEM = ["from=2026-01-01&to=2026-12-31", "from=2026-11-01&to=2026-11-30", "from=2026-01-01&to=2026-10-31"]; // sonuncu: başı ilkiyle aynı, sonu ayrı
   let side, p, o, musteri, dar, yetkisiz;
   before(async () => {
     side = await boot({ now: { time: "2026-12-26T12:00:00+03:00", fixed: true } });
@@ -197,10 +197,12 @@ describe("süzgeç, yetki, dosyalar, sınır", () => {
   const yenile = () => p.kayit(musteri, "debt", 1, "2026-12-01"); // hazır sonuç eskisin
 
   it("iki süzgeç: dönemler birbirinin sonucunu almaz; ikisi de hazır kalır", async () => {
-    const [yil, ay] = [await o.ac(MIZAN, DONEM[0]), await o.ac(MIZAN, DONEM[1])];
-    assert.deepEqual([yil.hesap, ay.hesap], [1, 1]);
-    assert.notEqual(yil.metin, ay.metin);
-    for (const [q, ilk] of [[DONEM[0], yil], [DONEM[1], ay]]) {
+    const ilkler = [];
+    for (const q of DONEM) ilkler.push(await o.ac(MIZAN, q));
+    assert.deepEqual(ilkler.map(x => x.hesap), [1, 1, 1]);
+    assert.equal(new Set(ilkler.map(x => x.metin)).size, 3);
+    for (const [i, q] of DONEM.entries()) {
+      const ilk = ilkler[i];
       const tekrar = await o.ac(MIZAN, q);
       assert.deepEqual([tekrar.hesap, tekrar.metin], [0, ilk.metin], q);
       assert.equal(ilk.metin, await o.bastan(MIZAN, q), q);
@@ -279,6 +281,22 @@ describe("süzgeç, yetki, dosyalar, sınır", () => {
       assert.equal(sonra.hesap, 1, `${ad} · ${id}: araya yazım giren sonuç saklanmadı`);
       assert.equal(sonra.metin, await o.bastan(id), `${ad} · ${id}`);
     }
+  });
+  it("gece yarısı hesabın arasına girerse eski yılın adıyla yeni yılın rakamı saklanmaz", async () => {
+    const servis = side.app.context.financialStatements;
+    const asil = servis.compute;
+    servis.compute = (...args) => { side.server.clock.set("2027-01-01T12:00:00+03:00"); return asil(...args); };
+    let arada = null;
+    try {
+      arada = await o.ac(MIZAN); // Bu Yıl: 2026 iken istendi, hesap 2027'de sürdü
+    } finally {
+      servis.compute = asil;
+    }
+    const acik = await o.ac(MIZAN, DONEM[0]);
+    side.server.clock.set("2026-12-26T12:00:00+03:00");
+    assert.match(arada.metin, /01\.01\.2026 – 31\.12\.2026/);
+    assert.match(acik.metin, /01\.01\.2026 – 31\.12\.2026/);
+    assert.equal(acik.metin, await o.bastan(MIZAN, DONEM[0]));
   });
   it("kilit sayaçtan ayrıca da anahtardadır", async () => {
     await esitSayaclarla(async () => {

@@ -3615,7 +3615,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     // 11.10.2026 hız düzeltmesi: büyük banka raporu ayrı iş parçacığında (aynı kod, salt okunur anlık görüntü); ana iş parçacığı bu sürede
     // öbür isteklere yanıt verir. İşlem içinde (yazımın ortasında) çağrılırsa yerinde hazırlanır.
     if (report.worker && offload && !inline && !store.inTransaction) return offload({ id: report.id, query, user: workerUser(user), limit, time: clock().toISOString() });
-    const built = report.hazir ? await financialStatements().compute({ kind: "report", id: report.id, ...report.hazir(query) }, () => donuk(report.build(query))) : await report.build(query, user);
+    const suzgec = report.hazir?.(query); // hesap da anahtardaki dönemi kullanır: gece yarısı araya girerse yeni yılın rakamı eski yılın adıyla saklanmaz
+    const built = suzgec ? await financialStatements().compute({ kind: "report", id: report.id, ...suzgec }, () => donuk(report.build({ ...query, ...suzgec }))) : await report.build(query, user);
     const result = canUser(user, "bank.reports") ? built : withoutBankNames(built, bankNameMask(store));
     const rows = result.rows.slice(0, MAX_ROWS);
     // 2.4.3 UX24: footers (bir ya da birden çok TOPLAM satırı); footer yalnız tek satırlık TOPLAM için (eski okurlar).

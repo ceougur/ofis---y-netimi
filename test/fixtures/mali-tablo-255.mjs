@@ -63,7 +63,8 @@ export function withoutAdded(out) {
  * Tutar, satır, sıra, öbür neden ve dipnotlar olduğu gibi kalır. 2.5.8 (S-258-38 = A): nedenlerin sonuna eklenen "nereye gidilir" sözü de ayrılır (test/gorunum-rapor-258 tutar).
  */
 const YOL_258 = [
-  " Yönetim › Sistem › Dönem Kilidi ve Mutabakat › Açılış Eşleştirme'den dağıtın.", " Yıl içinde giderilmez; Yıl Sonu Devri'nde kesinleşir.", " Eksik alış faturası varsa Faturalar'dan girin.",
+  " Yıl devredilmediyse Yönetim › Sistem › Dönem Kilidi ve Mutabakat › Açılış Eşleştirme'den dağıtın.", " Kesin maliyet yalnız yılın tamamı için, Yıl Sonu Devri'nde yazılır; ara dönemler tahmini kalır.",
+  " Eksik alış faturası varsa Faturalar'dan girin; yıl devredildiyse yönetici Yıl Sonu Devri'nden Devri Yenile'yi kullanmalı.",
   " Yönetim › Yıl Sonu Devri'nden devredin.", " Defter Türü Fatura Ayarları › Firma Bilgisi'nden seçilir.",
 ];
 const yolsuz = text => YOL_258.reduce((kalan, yol) => (kalan.endsWith(yol) ? kalan.slice(0, -yol.length) : kalan), text).replace("(Raporlar › Ana Defter › Defter Mutabakatı)", "(Defter Mutabakatı)");
