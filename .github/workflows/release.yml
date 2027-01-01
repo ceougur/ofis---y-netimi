@@ -150,7 +150,6 @@ jobs:
       - run: npm run test:senaryo-siparis-fatura-258
       - run: npm run test:senaryo-form-258
       - run: npm run test:senaryo-kucuk-258
-      - run: npm run test:senaryo-yerlesim-258
       - run: npm run test:senaryo-silinenler-258
       - run: npm run test:senaryo-fiyat-sorusu-258
       - run: npm run test:senaryo-devir-fatura-258

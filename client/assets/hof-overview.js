@@ -44,6 +44,10 @@
     const now = new Date();
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
   };
+  const clock = iso => {
+    const date = new Date(iso);
+    return Number.isNaN(date.getTime()) ? "" : `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
+  };
   // v2.0.10: ANLIK DURUM kartı yalnız yönetici ekranında (overview.card). Finans raporları (overview.view) kişiye
   // verilebilir; yalnız Raporlar penceresini açar.
   const canCard = () => HOF.can("overview.card");
@@ -316,8 +320,7 @@
     const actions = {
       report: `<button type="button" class="hof-pulse-report" data-pulse="report">${ICONS.report}<span>Rapor Al</span></button>`,
       toggle: `<button type="button" class="hof-pulse-toggle" data-pulse="toggle" aria-expanded="${collapsed ? "false" : "true"}" title="${collapsed ? "Kartı büyüt" : "Kartı küçült"}" aria-label="${collapsed ? "Anlık durum kartını büyüt" : "Anlık durum kartını küçült"}">${collapsed ? ICONS.expand : ICONS.collapse}</button>`,
-      // Bağlantı varken yazı yok (kullanıcı, 01.01.2027: kutuların yenilendiği an "duran saat" sanılıyordu); saat solda, tarihin yanında.
-      time: live ? "" : '<span class="hof-pulse-time" title="Sunucuya bağlanılamıyor; bağlantı gelince yenilenir">bağlantı bekleniyor</span>',
+      time: `<span class="hof-pulse-time" title="${live ? "Canlı: her giriş ve çıkışta kendiliğinden yenilenir" : "Sunucuya bağlanılamıyor; bağlantı gelince yenilenir"}">${live ? `canlı · ${esc(clock(data.at))}` : "bağlantı bekleniyor"}</span>`,
     };
     const onTop = renderTop(actions, collapsed);
     const columns = String(list.length || 1);
@@ -336,14 +339,14 @@
     }
     place(welcome, node);
   }
-  // 2.5.6: "Rapor Al", küçültme düğmesi ve bağlantı uyarısı üst satırda (kutularla aynı koşul, aynı data-pulse). Kap yoksa (eski ekran) false: başlıkta çizilirler.
+  // 2.5.6: "Rapor Al", küçültme düğmesi ve canlılık yazısı üst satırda (kutularla aynı koşul, aynı data-pulse). Kap yoksa (eski ekran) false: başlıkta çizilirler.
   function renderTop(actions, collapsed = false) {
     const report = HOF.home?.slot("top-report");
     const toggle = HOF.home?.slot("top-collapse");
     if (!report || !toggle) return false;
     const name = collapsed ? "Kutuları Göster" : "Kutuları Küçült";
     const toggleHtml = actions
-      ? `<button type="button" class="hof-pulse-toggle" data-pulse="toggle" aria-expanded="${!collapsed}" aria-label="${name}" title="Anlık Durum: ${name}">${collapsed ? ICONS.down : ICONS.up}<span>${name}</span></button>${actions.time}`
+      ? `<button type="button" class="hof-pulse-toggle" data-pulse="toggle" aria-expanded="${!collapsed}" aria-label="${name}" title="Anlık Durum: ${name}">${collapsed ? ICONS.down : ICONS.up}<span>${name}</span></button>${actions.time.replace('class="hof-pulse-time"', `class="hof-pulse-time${live ? "" : " is-offline"}"`)}`
       : "";
     const reportHtml = actions ? `<button type="button" class="hof-pulse-report" data-pulse="report">${shape("report", 18, 1.8)}<span>Rapor Al</span></button>` : "";
     for (const [slot, html] of [[report, reportHtml], [toggle, toggleHtml]]) {

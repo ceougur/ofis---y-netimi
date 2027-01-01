@@ -554,10 +554,6 @@ code {
   align-items: center;
   gap: 6px;
 }
-/* 2.5.8 T2-50 / T3-36: Kaydet, üstünde başlığı olan kutunun ortasına değil altına hizalanır (Dönem Kilidi ve Eksi Bakiye satırları gibi). */
-.adm-office .adm-inline {
-  align-items: end;
-}
 .adm-pencil {
   display: inline-grid;
   place-items: center;
