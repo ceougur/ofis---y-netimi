@@ -4510,11 +4510,14 @@
       if (act === "preview") {
         collect();
         const eView = { ...Object.fromEntries(["logo", "banks", "footer", "stamp"].map(key => [key, draft[`view.${key}`] ?? state.settings.eView?.[key] !== false])), stampEfatura: draft["view.stampEfatura"] ?? state.settings.eView?.stampEfatura === true };
+        target.disabled = true; // örnek hazırlanırken ikinci tık ikinci pencereyi açmasın
         try {
           const sample = await HOF.api("/api/workspace/invoices/view-preview", { method: "POST", body: { eView } });
           showViewPreview(sample);
         } catch (failure) {
           HOF.toastError(failure);
+        } finally {
+          target.disabled = false;
         }
         return;
       }
