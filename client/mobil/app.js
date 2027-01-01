@@ -162,6 +162,8 @@ function dropRow(kind,id){state.touched.delete(id);const l=state.list;if(l?.page
 // Tazelenemeyen satır işaretini korur; sonraki başarılı liste isteğinde ve dönüşte yeniden denenir. Liste isteği yoldayken beklenir: eski sayfa üstüne yazmasın.
 // Bir satır aynı anda bir kez istenir (state.reading); o sırada liste ya da işaret değiştiyse yanıttan sonra yeniden istenir. Askıda kalan istek karttan dönüşte beklenmez.
 function refreshRows(){for(const id of [...state.touched.keys()])refreshRow(id)}
+// Öbür sekmede yazılan kayıt (yazma.js): açık kart ve toplam ekranları yeniden, listede yalnız o satır okunur; rapor ekranında yazılan süzgeç silinmesin diye dokunulmaz.
+function recordChanged(kind,id){if(state.selected?.kind===kind&&state.selected.id===id)detail(kind,id);else if(!state.selected&&(state.page==='home'||state.page==='money'))load();else refreshRows()}
 async function refreshRow(id){
  const l=state.list,mark=state.touched.get(id);
  if(!mark||state.selected||!l||l.offline)return;
@@ -388,4 +390,4 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch((
 // 2.4.7 M5: kayıt girişi (yazma.js — tahsilat, ödeme, taksit tahsilatı, stok girişi); modül yüklenemezse mobil salt okunur kalır.
 // 2.4.7 gezinti B1: sunucu kapalıyken açılan sayfada modül yüklenemezse sonraki kayıt açılışında yeniden denenir (sunucu dönünce düğmeler gelir; sw.js modülleri de önbellekte tutar).
 // Tarayıcı başarısız modül isteğini belge boyunca hatırlar → yeniden denemede adres sorgu ekiyle değişir.
-let yazma=null,yazmaSozu=null,yazmaDeneme=0;const yazmaYukle=()=>yazmaSozu||(yazmaSozu=import(yazmaDeneme++?`./yazma.js?r=${yazmaDeneme}`:'./yazma.js').then(m=>{yazma=m;m.initYazma({state,path,safe,money,toast,detail,refreshRows,loggedOut,serverState});return m}).catch(()=>{yazmaSozu=null;return null}));yazmaYukle();
+let yazma=null,yazmaSozu=null,yazmaDeneme=0;const yazmaYukle=()=>yazmaSozu||(yazmaSozu=import(yazmaDeneme++?`./yazma.js?r=${yazmaDeneme}`:'./yazma.js').then(m=>{yazma=m;m.initYazma({state,path,safe,money,toast,detail,refreshRows,recordChanged,loggedOut,serverState});return m}).catch(()=>{yazmaSozu=null;return null}));yazmaYukle();

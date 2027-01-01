@@ -6,7 +6,7 @@
 //   - Tarih gönderilmez: kayıt ofis sunucusunun bugününe yazılır.
 //   - İstek kimliği form açılınca üretilir; bağlantı koparsa AYNI kimlikle yeniden gönderilir (ikinci kayıt açılmaz); 24 saati geçen belirsiz istek yeniden
 //     gönderilmez (yazma-bekleyen.js). Sunucu kapalıyken kayıt kuyruğa alınmaz.
-import { RESEND_HOURS, createBekleyenler, yenidenGonderilebilir } from "./yazma-bekleyen.js";
+import { BEKLEYEN_ANAHTARI, RESEND_HOURS, createBekleyenler, yenidenGonderilebilir } from "./yazma-bekleyen.js";
 
 const API = "/api/mobil";
 // Masaüstü formlarının soruları (hof-cari / hof-plans): Kasa / banka eksi bakiye Uyar → "Yine de Kaydet"; Benzer İşlem → "Yine de Kaydet"; taksit kartının
@@ -22,10 +22,32 @@ try {
 }
 const bekleyenler = createBekleyenler(storage);
 
-/** app.js bağlar: { state, path, safe, money, toast, detail, refreshRows, loggedOut, serverState }. */
+/** app.js bağlar: { state, path, safe, money, toast, detail, refreshRows, recordChanged, loggedOut, serverState }. */
 export function initYazma(context) {
   ctx = context;
   renderPending();
+  window.addEventListener("storage", otherTabFinished);
+}
+
+// 2.5.8 (T2-65): aynı telefonun öbür sekmesinde kayıt bitince (bekleyenlerden düşünce; "storage" yalnız öbür sekmelere gelir) bu sekmedeki rakamlar da okunur. Açık form durur.
+const recordsIn = text => {
+  try {
+    const list = JSON.parse(text || "[]");
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+};
+function otherTabFinished(event) {
+  if (event.key !== BEKLEYEN_ANAHTARI) return;
+  const waiting = new Set(recordsIn(event.newValue).map(item => item.requestId));
+  const finished = recordsIn(event.oldValue).filter(item => !waiting.has(item.requestId));
+  if (!finished.length) return;
+  renderPending();
+  for (const record of finished.filter(item => item.company === ctx.state.company)) {
+    touch(record);
+    ctx.recordChanged?.(record.kind, record.accountId);
+  }
 }
 
 // Telefonun girdiği tutar tek biçime çevrilir ("1.250,50" / "1250.50" / "1250,5" → "1250,50"): sunucu yalnız "1234,56" biçimini kabul eder (biçim dışı yuvarlanmaz).
