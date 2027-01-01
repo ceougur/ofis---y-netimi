@@ -352,7 +352,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     // 2.5.8: faturanın kartında o kısım (düşen avans) kuyruk kalanının içindedir; Kalan 0 ise kart biter.
     const ownLeft = roundMoney(ledger.totals?.remaining ?? 0);
     const unsplit = unsplitRow(plan, all.get(plan.accountId));
-    const advance = frozen ? 0 : closedOf(unsplit);
+    const advance = frozen ? 0 : unsplit?.deducted || 0;
     const unplanned = plan.coversBalance ? roundMoney(Math.max(0, (ledger.totals?.total ?? 0) - (ledger.totals?.planned ?? 0))) : 0;
     const settled = (ledger.totals?.total ?? 0) > 0.005 && remaining <= 0.005 && items.every(item => item.state === "paid") && (ownLeft <= 0.005 || unsplit || (items.length > 0 && unplanned <= 0.005) || (all.get(plan.accountId)?.coverage?.has(plan.id) && shown.remaining <= 0.005));
     if (!closed) state = settled || (ledger.returnedAll && remaining <= 0.005) ? "done" : overdue.length || lateExtras.length ? "overdue" : "active";
@@ -493,7 +493,6 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   const QUEUE_EXTRAS = [["rest", "Taksitlendirilmemiş Kalan"], ["back", "Taksit İadesi"]];
   /** 2.5.8 (S-258-44 = A): faturanın kartında taksitlere bölünmemiş kısım — düşen avansın karşılığı. Mevcut Borç kartında o kısım alttaki borçtadır (null). */
   const unsplitRow = (plan, tyk) => (plan.coversBalance && tyk && !tyk.coverage?.has(plan.id) ? tyk.installments?.get(plan.id)?.get("rest") || null : null);
-  const closedOf = row => (row ? roundMoney(Math.max(0, row.amount - row.remaining)) : 0);
   function queueExtras(plan, all, day) {
     // 2.5.0 Ç7b tur 3b: Borçta Kalsın ile kapatılmış kartın kalemleri de (kalan borçta); kalanı düşülmüş eski kapalı kartta yok.
     const map = plan.accountId && all && !waivesRemaining(plan) ? all.get(plan.accountId)?.installments.get(plan.id) : null;
@@ -1755,10 +1754,12 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         store.run(`UPDATE plans SET ${FREEZE_CLOSE}, total = ?, updated_by = ?, updated_at = ? WHERE id = ?`, total, user.id, now(), plan.id);
       }
       // 2.5.8: avansla kapanan kısım bölünmez (kapora sonraki taksitlere kaymaz).
-      const advance = plan.coversBalance && plan.accountId ? closedOf(unsplitRow(plan, queueByLedger(plan.accountId, accounts()?.detail?.(plan.accountId, user, { withRemaining: false })?.ledger))) : 0;
+      const advance = (plan.accountId && unsplitRow(plan, queueByLedger(plan.accountId, accounts()?.detail?.(plan.accountId, user, { withRemaining: false })?.ledger))?.deducted) || 0;
       if (advance > 0.005 && !(total - advance > 0.005)) throw new HttpError(409, "Kartın tamamı avansla ödendi; taksitlere bölünecek tutar yok.", { code: "plan-advance-covers" });
       const items = distributionInput(body, roundMoney(total - advance), plan.registeredOn);
       replaceItems(plan.id, items);
+      // Faturada yazılı düşen avans kartın bölünmemiş kısmıyla aynı kalır (Düzenle farkı ondan hesaplar).
+      store.run("UPDATE invoices SET payment_json = json_set(payment_json, '$.advance', ?) WHERE plan_id = ? AND payment_json LIKE '%\"deductAdvance\":true%'", advance, plan.id);
       writeOffGuard?.check();
       discounts?.check("Otomatik Dağıt kaydedilemez");
       respreadPlan(user, plan.id);

@@ -3958,7 +3958,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     undo(user, { id }, note) {
       const { coverCuts, coverCutItems, coverFreed, ownCutItems, ownCut, ownCutTail, ...rest } = parseJson(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", id)?.j, {});
       const own = Object.fromEntries([...cutPlansOf(JSON.stringify({ ownCutItems, ownCut }))].map(planId => [planId, Number(ownCut?.[planId]) || roundMoney((ownCutItems?.[planId] || []).reduce((sum, item) => sum + (Number(item?.take) || 0), 0))]));
-      for (const cuts of [{ coverCuts, coverCutItems }, { coverCuts: own, coverCutItems: ownCutItems }]) restoreCuts(user, { id, paymentJson: JSON.stringify(cuts) }, { plans: new Set() }, note);
+      for (const cuts of [{ coverCuts, coverCutItems }, { coverCuts: own, coverCutItems: Object.fromEntries(Object.keys(own).map(planId => [planId, ownCutItems?.[planId] || []])) }]) restoreCuts(user, { id, paymentJson: JSON.stringify(cuts) }, { plans: new Set() }, note);
       store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify(rest), id);
     },
     cut(user, { id, originalId, accountId, at }, note) {

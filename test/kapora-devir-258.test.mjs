@@ -3,7 +3,7 @@
 // "NASIL BOZULUR?": devirli dosyada asıl fatura arşivdedir; iade geri alınınca kapora payı son taksite yazılırsa taksitler 5.000 yerine 10.000 olur, Ocak taksiti hiç gecikmez.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { dagit, elle, g, iade, karttan, kos, once, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
+import { dagit, elle, g, iade, karttan, kos, once, tahsilat, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
 
 const kaporali = [
   tahsilat("05.12", 5000),
@@ -11,6 +11,13 @@ const kaporali = [
     const f = await p.fatura(o.C, g("10.12"), 100, { rest: "installments", installments: { count: 5, firstDue: g("10.01"), everyMonths: 1 }, deductAdvance: true });
     o.f.push(f);
     o.k.push((await p.ok("fatura", p.api.get(p.w(`invoices/${f.id}`)))).planId);
+  }),
+];
+const kutusuz = [
+  taksitliFatura("10.12", 30000, 5, "10.01"),
+  elle("11.12", async (p, o) => {
+    const { items } = await p.ok("kart", p.api.get(p.w(`plans/${o.k[0]}`)));
+    await p.ok("taksit sil", p.api.del(p.w(`plans/${o.k[0]}/items/${items.at(-1).id}`)));
   }),
 ];
 const iptal = (gun, sira = 0) => elle(gun, (p, o) => p.iptal(o.i[sira]));
@@ -24,6 +31,8 @@ const HUCRELER = {
   "devirden önceki 27.000 iade Ocak'ta iptal": { adim: [...kaporali, once(iade("03.01", 0, 27000)), oku("08.01", "iadeli"), iptal("10.01"), oku("10.01", "iptal")], beklenen: { iadeli: ["done", 3000, 0, ""], iptal: ["active", 30000, 25000, BES(0)] } },
   "Ocak'ta 27.000 iade ve iptali": { adim: [...kaporali, iade("15.01", 0, 27000), oku("15.01", "iadeli"), iptal("16.01"), oku("16.01", "iptal")], beklenen: { iadeli: ["done", 30000, 0, BES(5)], iptal: ["overdue", 30000, 25000, BES(0)] } },
   "taksitler karttan ödenince Tamamlandı": { adim: [...kaporali, karttan("15.01", 0, 20000), oku("15.01", "dört taksit"), karttan("16.01", 0, 5000), oku("16.01", "beş taksit")], beklenen: { "dört taksit": ["active", 30000, 5000, BES(4)], "beş taksit": ["done", 30000, 0, BES(5)] } },
+  // Kutusuz fatura, son taksiti silinmiş (5 × 6.000'in dördü kalmış): Ocak'ta alınan 6.000 avans değildir, Otomatik Dağıt 30.000'i böler ve ilk taksit kapanır.
+  "kutusuz fatura, Ocak'ta 6.000 ödenir, Otomatik Dağıt 30.000'i böler": { adim: [...kutusuz, tahsilat("10.01", 6000), dagit("15.01", 0, 5, "10.02"), oku("15.01", "dağıtıldı")], beklenen: { dağıtıldı: ["active", 30000, 24000, "02-10 6000/0 03-10 6000/6000 04-10 6000/6000 05-10 6000/6000 06-10 6000/6000"] } },
   "Otomatik Dağıt 25.000'i böler": { adim: [...kaporali, dagit("15.01", 0, 2, "10.02"), oku("15.01", "dağıtıldı")], beklenen: { dağıtıldı: ["active", 30000, 25000, "02-10 12500/12500 03-10 12500/12500"] } },
 };
 
