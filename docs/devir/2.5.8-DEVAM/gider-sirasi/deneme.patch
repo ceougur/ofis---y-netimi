@@ -1,0 +1,167 @@
+--- a/server/lib/expense-payment.mjs
++++ b/server/lib/expense-payment.mjs
+@@ -72,8 +72,8 @@
+    * open: alış faturası, Alacak Yaz, açılış, iade borcu (S-PG-3: ödeme önce bunları kapatır). received: cariden alınmış, geri verilmemiş para (S-255-37 = A: açık borç sayılmaz; işaretli
+    * ödeme onu kapatmaz, işaretsiz ödeme kapatır).
+    */
+-  function payableAt(accountId, date, exceptId = "") {
+-    const lines = linesOf(accountId).filter(line => line.date <= date && line.id !== exceptId && !(line.origin === "expense" && exceptId && line.sourceId === exceptId));
++  function payableAt(accountId, date, exceptId = "", given = null) {
++    const lines = (given || linesOf(accountId)).filter(line => line.date <= date && line.id !== exceptId && !(line.origin === "expense" && exceptId && line.sourceId === exceptId));
+     const settle = input().accountSettleInput(accountId, [...lines, { ...PROBE, date }], date);
+     settle.offsets = (settle.offsets || []).filter(offset => offset.date <= date);
+     const result = buildObligations(input().withExtras(settle, input().obligationExtras(accountId, null, { history: "all" }), accountId));
+@@ -158,6 +158,96 @@
+     return { id: pair.id, amount: pair.amount, createdBy: pair.createdBy, createdAt: pair.createdAt };
+   }
+ 
++  // ---------- 2.5.8 (S-258-35 = A): işaret sırası sonucu değiştirmez ----------
++  const yol = () => process.env.GS_YOL || ""; // DENEME anahtarı: "" bugünkü kod, 1 / 2 denenen yol
++  const isMarked = line => line.origin === "account" && line.kind === "out" && Boolean(line.debtFirst);
++  const early = (result, line) => spent(result, line.id, closure => isMoney(closure) && closure.born <= line.date);
++  /**
++   * Carinin işaretli ödemelerinin borca giden payı, kutular eskiden yeniye işaretlenmiş gibi (own), ve saklanan payın alınmış paraya düşen kısmı (stray). Alınmış parası olmayan caride
++   * işaretin sırası sonucu değiştirmez: null.
++   */
++  function sharesOf(accountId, { ownToo = true } = {}) {
++    const all = linesOf(accountId);
++    const marked = all.filter(isMarked);
++    if (!marked.length || !all.some(line => line.credit > 0 && (line.kind === "in" || line.origin === "cheque"))) return { own: new Map(), later: new Map(), stray: new Map(), marked: [] };
++    const queue = lines => buildObligations(input().accountInput(accountId, today(), lines, { history: "all" }));
++    const stored = queue(all);
++    const stray = new Map(marked.map(line => [line.id, early(stored, line)]));
++    const own = new Map();
++    const later = new Map(); // kutusu sonradan işaretlenen ödemenin ölçüsü (markableOf; S-PG-6: sonraki borçlara giden kısmı da gider değildir)
++    if (ownToo) {
++      const ids = new Set(marked.map(line => line.id));
++      const plainLines = all.filter(line => !(line.origin === "expense" && ids.has(line.sourceId))).map(line => {
++        if (!ids.has(line.id)) return line;
++        const { debtFirst, ...plain } = line;
++        return plain;
++      });
++      let lines = plainLines;
++      for (const line of marked) {
++        const open = Math.min(cents(line.debit), payableAt(accountId, line.date, line.id, lines).open);
++        own.set(line.id, open);
++        lines = lines.flatMap(row => (row.id !== line.id ? [row] : open > 0 ? [{ ...row, debit: open / 100, debtFirst: true }] : []));
++      }
++      lines = plainLines;
++      for (const line of marked) {
++        const result = queue(lines.map(row => (row.id === line.id ? { ...row, debtFirst: true, measure: true } : row)));
++        const open = spent(result, line.id, () => true) - early(result, line);
++        later.set(line.id, open);
++        lines = lines.flatMap(row => (row.id !== line.id ? [row] : open > 0 ? [{ ...row, debit: open / 100, debtFirst: true }] : []));
++      }
++    }
++    return { own, later, stray, marked };
++  }
++  // Baştan işaretli yazılmış, hiç düzeltilmemiş ödeme.
++  const atEntry = id => Boolean(store.get("SELECT 1 AS x FROM account_entries WHERE id = ? AND (updated_at IS NULL OR updated_at = '' OR updated_at = created_at)", id));
++  /** Değişiklikten önceki ölçü; resettle değişiklikten sonra çağrılır. */
++  const sharesBefore = (ids, tag = "") => (yol() && (!process.env.GS_TET || process.env.GS_TET.split("+").includes(tag)) ? new Map([...new Set(ids)].map(id => [id, sharesOf(id)])) : null);
++  /**
++   * marking: değişiklik bir ödemenin kutusuysa öbür işaretli ödemelerin payı ölçüdeki fark kadar değişir; başka değişiklikte yalnız alınmış paraya YENİ düşen pay gidere döner.
++   */
++  function resettle(user, before, { except = "", marking = false } = {}) {
++    const changedRows = [];
++    if (!before) return changedRows;
++    for (const [accountId, was] of before) {
++      const is = sharesOf(accountId);
++      // Öbür işaretli ödemelerin hepsi bugünkü ölçüdeyse işaretlenen ödeme de aynı ölçüden yazılır (aynı günün ödemeleri birbirinin payını değiştirmesin).
++      if (marking === "set" && is.later.has(except) && was.marked.every(line => !atEntry(line.id) && Number(rowsOf([line.id])[0]?.expenseOpen) === was.later.get(line.id))) {
++        const [row] = rowsOf([except]);
++        const openMinor = is.later.get(except);
++        if (openMinor !== Number(row.expenseOpen)) mark(user, { id: row.id, accountId: row.accountId, date: row.date, note: row.note, createdAt: row.createdAt }, { kMinor: cents(row.amount) - openMinor, openMinor, code: row.glReason, op: "mark" });
++      }
++      const lock = [period?.lockedUntil?.() || "", period?.devirBase?.() || ""].sort().at(-1);
++      for (const line of is.marked) {
++        if (line.id === except || !was.own.has(line.id) || (lock && line.date <= lock)) continue;
++        const stored = Number(rowsOf([line.id])[0].expenseOpen);
++        const byLater = Boolean(marking) && !atEntry(line.id) && stored === was.later.get(line.id);
++        let diff = byLater ? is.later.get(line.id) - stored : is.own.get(line.id) - was.own.get(line.id);
++        const strayed = (is.stray.get(line.id) || 0) - (was.stray.get(line.id) || 0);
++        if (yol() === "2" && marking) diff = 0;
++        // Azalan (kutusu sonradan işaretlenmemişse): yalnız alınmış paraya yeni düşen kısım. Artan: yalnız kutu kaldırılınca, o günkü gerçek açık borca kadar.
++        if (byLater) diff += 0;
++        else if (diff < 0 || marking !== "clear") diff = -Math.max(0, Math.min(-diff, strayed));
++        else diff = Math.max(0, Math.min(diff, payableAt(accountId, line.date, line.id).open - Number(rowsOf([line.id])[0].expenseOpen)));
++        if (!diff) continue;
++        const [row] = rowsOf([line.id]);
++        const pay = cents(row.amount);
++        const openMinor = Math.max(0, Math.min(pay, Number(row.expenseOpen) + diff));
++        if (openMinor === Number(row.expenseOpen)) continue;
++        mark(user, { id: row.id, accountId: row.accountId, date: row.date, note: row.note, createdAt: row.createdAt }, { kMinor: pay - openMinor, openMinor, code: row.glReason, op: "resplit" });
++        changedRows.push({ id: row.id, date: row.date, was: Number(row.expenseOpen), is: openMinor });
++      }
++      if (yol() === "2" && marking && except) {
++        const more = [...is.stray].filter(([id]) => id !== except).reduce((sum, [id, minor]) => sum + Math.max(0, minor - (was.stray.get(id) || 0)), 0);
++        const [row] = rowsOf([except]);
++        if (more > 0 && row && Number(row.expenseOpen) > 0) {
++          const openMinor = Math.max(0, Number(row.expenseOpen) - more);
++          mark(user, { id: row.id, accountId: row.accountId, date: row.date, note: row.note, createdAt: row.createdAt }, { kMinor: cents(row.amount) - openMinor, openMinor, code: row.glReason, op: "mark" });
++        }
++      }
++    }
++    return changedRows;
++  }
++
+   // ---------- Karşılığını Yaz (go-sozlesme.md §5) ----------
+   const isCandidate = item => item.side === "receivable" && item.kind === "payment" && (item.origin === "cheque" || (item.origin === "account" && item.lineKind === "out"));
+   const rowsOf = ids => store.all(`SELECT e.id, e.rowid AS seq, e.account_id AS accountId, e.kind, e.amount, e.date, e.note, e.source, e.invoice_id AS invoiceId, e.refund_of AS refundOf, e.created_at AS createdAt, e.gl_reason AS glReason, e.expense_open_minor AS expenseOpen, e.devir_run AS devirRun,
+@@ -289,5 +379,5 @@
+     }
+     return { written, skipped, total: total / 100 };
+   }
+-  return { payableAt, openPayableAt, openAdvanceOf, markableOf, posRefundIds, advancesOf, writePair, mark, removePair, candidates, offsetsInput, writeOffsets };
++  return { sharesBefore, resettle, payableAt, openPayableAt, openAdvanceOf, markableOf, posRefundIds, advancesOf, writePair, mark, removePair, candidates, offsetsInput, writeOffsets };
+ }
+--- a/server/routes/accounts.mjs
++++ b/server/routes/accounts.mjs
+@@ -1689,6 +1689,7 @@
+         k7.capture();
+         const cardRefund = corporateOf(input, body) && input.kind === "in";
+         const extra = {};
++        const sharesWas = expenses.sharesBefore([account.id], "post");
+         if (expense) {
+           // Gider Ödemesi (S-PG-3): önce ödeme gününün sonundaki açık borç kapanır (A), kalanı gider karşılığı olur (K). Karşılık önce yazılır; Kasa / banka / kilit reddi ikisini de geri alır.
+           const payMinor = Math.round(input.amount * 100);
+@@ -1699,6 +1700,7 @@
+         }
+         saveExpenseDefault(user, body, account, expense);
+         const entry = addEntry(user, account.id, { ...input, ...(reason ? { glReason: reason } : {}), ...extra, finRef, pos: finRef && !corporateOf(input, body) ? posMetaOf(body) : null });
++        expenses.resettle(user, sharesWas, { except: entry.id });
+         normalAfter?.(entry.id); // Ç5-A tur 3c: bağlı tahsilatın 120 payı yazımdan sonra (aşarsa 409, işlem geri alınır)
+         if (input.kind === "credit") assertCreditOverWriteOff(account.id, body);
+         audit(user, `account.entry.${input.kind}`, entry.id, { accountId: account.id, accountName: account.name, ...input, finRef, receiptNo: entry.receiptNo, ...(cardRefund ? { cardRefund: true } : {}), ...(reason ? { reason } : {}), ...(expense ? { expense: expense.code, expenseOpen: extra.expenseOpenMinor } : {}) });
+@@ -1798,6 +1800,7 @@
+       write: () => {
+         const { previous, input, finRef, k7, normalAfter, party, expense, reason, normalWas } = step;
+         k7.capture();
++        const sharesWas = expenses.sharesBefore([account.id, party.id], expense && expense.mode !== "keep" ? "mark" : input.kind === "out" ? "putpay" : "putdebt");
+         // 2.5.1 M2 tur 4 — S-DKM2T3-1 = A (28.11 04:49 UTC — KULLANICI KARARIYLA ÖNERİ UYGULANDI, 20:26 yetkisi; AYNEN: "Borç Yaz silme / düzeltmesi de aynı kuralla reddedilsin — bakiye 423,55
+         // kalır, ileti aynı dört alanlı düzende"): Değersiz Alacak satırı olan caride Borç Yaz satırının düzeltmesi (tutar düşürme, Alacak'a çevirme, başka cariye taşıma) cariyi eksiye götürüyorsa
+         // fatura iptaliyle AYNI denetim (lib/bank/doubtful.mjs writeOffBalanceGuard; işlem bakiyeyi DÜŞÜRDÜ ve sonuç EKSİ). Denetlenen eski cari (taşımada borç onun kartından çıkar).
+@@ -1834,6 +1837,7 @@
+             step.expenseWritten = { amount: roundMoney(kMinor / 100), open: roundMoney((payMinor - kMinor) / 100) };
+           }
+         }
++        expenses.resettle(user, sharesWas, { except: previous.id, marking: expense && !cariChange && expense.mode !== "keep" ? expense.mode : "" });
+         saveExpenseDefault(user, body, party, expense);
+         let dropped = false;
+         try {
+@@ -1907,6 +1911,7 @@
+         // 2.5.1 M2 tur 4 — S-DKM2T3-1 = A (AYNEN yukarıda, PUT): Borç Yaz satırının SİLİNMESİ cariyi eksiye götürüyorsa fatura iptaliyle aynı ret (bakiye 423,55 kalır).
+         // 2.5.1 M2 tur 5 — SK-64 = A (AYNEN yukarıda, PUT): Ödeme satırının (POS İadesi dahil) SİLİNMESİ de aynı ret (örnek: bakiye −76,45 iken 500'lük Ödeme silinirse −576,45 → ret, −76,45 kalır).
+         const writeOffGuard = writeOffGuardFor(account.id, previous, "delete");
++        const sharesWas = expenses.sharesBefore([account.id], previous.kind === "out" ? "delpay" : "deldebt");
+         // 2.5.5 (S-PG-1): Gider Ödemesi karşılığıyla birlikte silinir; Silinenler'de tek öğe — karşılık yükte (geri alınca aynı kimlik, tutar ve yazım anıyla döner).
+         const pair = expenses.removePair(user, { ...previous, accountId: account.id });
+         const coversNow = () => plans()?.debtCovers?.(account.id, previous.id, user);
+@@ -1914,6 +1919,7 @@
+         const coversPast = covers ? returnRecut()?.withoutLater(user, { accountId: account.id, since: previous.createdAt }, coversNow) : null;
+         const discounts = previous.kind === "debt" ? plans()?.discountGuard?.(account.id, user, { debtIds: [previous.id] }) : null;
+         store.run("DELETE FROM account_entries WHERE id = ?", previous.id);
++        expenses.resettle(user, sharesWas, { except: previous.id });
+         writeOffGuard?.check();
+         if (previous.kind === "credit") plans()?.respreadDiscount?.(user, account.id, previous.id, { removed: true });
+         let shrunk = null;

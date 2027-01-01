@@ -10,7 +10,7 @@ writeFileSync(tmp, src + `
 export { Cari };`);
 const { Cari } = await import(tmp);
 (await import("node:fs")).rmSync(tmp);
-process.env.GS_YOL = Y === "0" ? "" : Y;
+[process.env.GS_YOL, process.env.GS_TET = ""] = (Y === "0" ? "" : Y).split(":");
 const c = new Cari(); await c.open(row.p.opening);
 for (const op of row.p.ops) { const before = c.ret.length; await c.run(op); const s = await c.sonuc(); console.log(JSON.stringify(op).padEnd(90), s.bakiye / 100, JSON.stringify(s.gider), c.ret.slice(before).join()); }
 process.exit(0);

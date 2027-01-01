@@ -82,7 +82,7 @@ function plan(fam) {
 let serial = 0;
 let seriNo = 0;
 // Geriye tarihli belge: numara ile tarih sırası uyuşmalı kuralına takılmasın diye her belge ayrı seride.
-const seri = async () => { seriNo += 1; const r = await api.put("/api/workspace/invoices/settings", { series: { paper: `Q${(seriNo % 1296).toString(36).toUpperCase().padStart(2, "0")}` } }); if (r.status !== 200) throw new Error(`seri ${r.status}`); };
+const seri = async () => { seriNo += 1; const r = await api.put("/api/workspace/invoices/settings", { series: { paper: (12960 + seriNo).toString(36).toUpperCase().padStart(3, "0") } }); if (r.status !== 200) throw new Error(`seri ${r.status}`); };
 const must = (r, what) => { if (r.status !== 200 && r.status !== 201) throw new Error(`${what} ${r.status} ${JSON.stringify(r.data).slice(0, 200)}`); return r.data; };
 class Cari {
   constructor() { this.ids = new Map(); this.meta = new Map(); this.trash = []; this.ret = []; }
@@ -169,8 +169,8 @@ for (let i = Number(firstText); i < Number(firstText) + Number(countText); i += 
   const row = { i, p };
   try {
     let v = null;
-    for (const yol of ["", "1", "2"]) {
-      process.env.GS_YOL = yol;
+    for (const yol of (process.env.YOLLAR || ",1,2").split(",")) {
+      [process.env.GS_YOL, process.env.GS_TET = ""] = yol.split(":"); // "1:mark+putdebt": yol ve hangi işlemlerde çalıştığı
       const c = new Cari(); await c.open(p.opening);
       for (const op of p.ops) await c.run(op);
       if (p.locked) must(await api.put("/api/admin/period-lock", { lockedUntil: "", force: true }), "kilit kalkar");
