@@ -265,6 +265,16 @@ async function ikiKez(id, { ac = () => faturaKarti(id), izin, sayiIzin, atla, ek
     const once = await hal();
     await ac();
     await duzenleAc();
+    if (tur === "1. kayıt") {
+      // S-258-121 = A: dokunulmamış Düzenle'den Vazgeç, belgenin türü ne olursa olsun soru sormadan karta döner.
+      await page.click(`${inv} [data-act="cancel-form"]`);
+      await page.waitForTimeout(400);
+      const soru = await page.$(`${topSel} [data-answer="yes"]`);
+      ok(!soru && Boolean(await page.$(`${inv} .hof-inv-pills`)), `${tur}: dokunulmadan Vazgeç soru sormadı`);
+      if (soru) await soru.click();
+      await page.waitForSelector(`${inv} [data-act="modify"]`, { timeout: 15000 });
+      await duzenleAc();
+    }
     const goster = await kutuDenetle(tur, id, atla);
     if (ek) await ek(tur, goster);
     if (tur === "1. kayıt") await shot(`form-${id.slice(0, 16)}`);

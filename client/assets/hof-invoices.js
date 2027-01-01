@@ -879,6 +879,7 @@
       form.pay.endorse = ownEndorsed.map(item => item.id);
       HOF.toast(`Taslakta ciro için seçilmiş ${gone} evrak artık portföyde değil; ödemeyi yeniden seçin.`, { type: "info" });
     }
+    if (modify) form.openedAs = formMark(form);
     view.form = form;
     setMode("form");
     if (draft?.originalId) return attachOriginal(draft.originalId, { keepLines: true, excludeReturn: form.modifyId });
@@ -924,6 +925,7 @@
         .map(line => ({ ...lineFrom(line), originLineId: line.id, left: left.get(line.id) ?? 0, qty: keepLines && previous.has(line.id) ? previous.get(line.id) : amountText(left.get(line.id) ?? 0) }));
       if (keepLines && previous.size) form.lines = form.lines.filter(line => previous.has(line.originLineId));
       form.returnHits = null;
+      if (keepLines) form.openedAs = formMark(form);
       // Asıl fatura seçildi: arama kutusu yeniden çizimde kalkar, odak ilk iade kaleminin miktarına geçer (UX10).
       form.focusOnDraw = true;
       renderForm();
@@ -2219,6 +2221,9 @@
   });
   // Ön hesap ödeme bilgisini yalnız avansın sorulduğu formda alır: taksitli satış ve siparişten gelen fatura.
   const asksAdvance = form => form.kind === "sale" && (form.pay.rest === "installments" || Boolean(form.order));
+  // 2.5.8 (S-258-121 = A): Düzenle'yi açıp hiçbir şey değiştirmeden Vazgeç'e basana "kaydedilmedi" sorulmaz. Ölçü formun göndereceği bilgi ve satır sayılarıdır (boş eklenen satır da değişikliktir);
+  // açılıştan sonra ön hesabın doldurduğu belge türü, iade referansı ve vade (carinin vade günü) kullanıcının değişikliği değildir.
+  const formMark = form => JSON.stringify([{ ...docBody(form), profile: form.profile || "KAGIT", returnRef: form.returnRef }, { ...payBody(form), dueDate: form.pay.dueDate }, form.lines.length, form.pay.cash.length, form.pay.cheques.length]);
   // Kapatılmış kartın kapalı kalma ölçüsü (S-256-4; sunucuda ownPlanToKeep): tarih, müşteri, peşin alınan ve ödeme planı; belgenin tutarı kaydederken ayrıca karşılaştırılır.
   const planKeyOf = form => {
     const { cash, cheques, rest, installments, deductAdvance } = payBody(form);
@@ -2891,7 +2896,7 @@
     }
     if (act === "gross-from-net") return grossFromNet();
     if (act === "cancel-form") {
-      const dirty = usedLines(form).length && !form.id;
+      const dirty = form.modifyId ? formMark(form) !== form.openedAs : usedLines(form).length && !form.id;
       if (dirty && !(await HOF.confirm({ title: "Form Kapatılsın mı?", message: "Girdiğiniz bilgiler kaydedilmedi. Taslak olarak saklamak için Taslak Olarak Kaydet'i kullanın.", confirmLabel: "Kaydetmeden Kapat", danger: true }))) return;
       view.form = null;
       // Düzenle'den vazgeçen, açtığı belgenin kartına döner (taslaktaki gibi; 2.5.8 T2-62).

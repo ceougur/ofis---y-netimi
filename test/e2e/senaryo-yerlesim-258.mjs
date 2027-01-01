@@ -7,7 +7,7 @@
 //   6. T2-65 telefon (390 × 844): şirketi olmayan hesapta şirket kutusu yok; öbür sekmede girilen tahsilat bu sekmenin listesine gelir, açık form silinmez.
 //   7. Ölçüler (T1-32, T2-62, T2-50 / T3-36, T3-51): KDV Mahsup penceresinde satırlar üst üste binmez; telefonda belge no ve Taksitler sekmeleri pencereden taşmaz; Ofis Adı'nın Kaydet'i kutuyla
 //      aynı hizada biter; Mesajlar açıkken bildirim ve vade uyarısı ekranın içinde.
-//   8. T2-62: Düzenle'den Vazgeç, açılan faturanın kartına döner.
+//   8. T2-62, S-258-121: Düzenle'den Vazgeç, açılan faturanın kartına döner; değişiklik yoksa soru çıkmaz.
 //   9. T3-51 / T4-31: çok sayfalı tabloda alt satırdaki toplam hiçbir genişlikte kesilmez, yanındaki sayının üstüne binmez. T1-66: eklenen kayıt Sayfalar kutusundaki sayıya yansır.
 // DERS 59 (beklenen ↔ yanlış kod): 1 işaretli firmada düğme var ↔ düğmeyi hesaba dek saklayan · 2 cümle bir kez ↔ iki yerde bırakan · 4 ikinci dönüş de ↔ yalnız ilkini düzelten ·
 //   7 ekranın içinde VE sohbetin yazı kutusunun üstünde değil ↔ bildirimi görünmez yapan · 9 her genişlikte tam rakam ↔ yalnız 1366'yı düzelten · 6 12,34 yerinde ↔ sayfayı baştan açan.
@@ -187,6 +187,11 @@ try {
       await page.waitForSelector(`${F} .hof-inv-nextno b`);
       const [no, pencere] = [await kutu(`${F} .hof-inv-nextno b`), await kutu(`${UST} .hof-modal`)];
       ok(no.right <= pencere.right - 10 && no.left > pencere.left && (await tasan()) <= 0, `${width}: belge no pencerenin içinde (${no.left}–${no.right}, pencere ${pencere.left}–${pencere.right})`);
+      // S-258-121 = A: çok dar pencerede müşteri kutusu satırı tek başına alır, düğmeler altında; kalem araçlarının gri zemini yoktur. Geniş pencerede yan yana ve zeminli.
+      const [musteri, yeni] = [await kutu(`${F} .hof-inv-account-row > :first-child`), await kutu(`${F} .hof-inv-account-new`)];
+      const zemin = await page.$$eval(`${F} .hof-inv-line-tools, ${F} .hof-inv-line-tools span`, nodes => nodes.filter(node => getComputedStyle(node).backgroundColor !== "rgba(0, 0, 0, 0)").length);
+      if (width > 640) ok(yeni.left >= musteri.right && zemin > 0, `${width}: müşteri kutusu ile düğmeler yan yana`);
+      else ok(musteri.right - musteri.left >= width - 100 && yeni.top >= musteri.bottom && zemin === 0, `${width}: müşteri kutusu ${musteri.right - musteri.left} piksel, düğmeler altında, gri zemin yok (${zemin})`);
       await shot(`7-belge-no-${width}`);
       await o.kapat();
     }
@@ -229,12 +234,20 @@ try {
     await page.evaluate(id => void window.HOF.invoices.openDoc(id), fatura.id);
     await page.waitForSelector(`${F} [data-act="modify"]`);
     const baslik = await page.$eval(`${F} .hof-plan-title h3`, node => node.textContent);
-    await page.click(`${F} [data-act="modify"]`);
-    await page.waitForSelector(`${F} [data-lines]`);
-    await page.click(`${F} .hof-plan-back[data-act="cancel-form"]`);
-    await page.click(`${UST} [data-answer="yes"]`);
-    await page.waitForSelector(`${F} [data-act="modify"]`);
-    esit(await page.$eval(`${F} .hof-plan-title h3`, node => node.textContent), baslik, "aynı faturanın kartı");
+    // S-258-121 = A: dokunulmamış formda soru çıkmaz, not yazılmışsa çıkar; ikisinde de belgenin kartına dönülür.
+    for (const dokun of [false, true]) {
+      await page.click(`${F} [data-act="modify"]`);
+      await page.waitForSelector(`${F} [data-lines]`);
+      await page.waitForTimeout(900); // ön hesap belge türünü doldurur
+      if (dokun) await page.fill(`${F} [data-f="note"]`, "Yeni açıklama");
+      await page.click(`${F} .hof-plan-back[data-act="cancel-form"]`);
+      await page.waitForTimeout(400);
+      const soru = await page.$(`${UST} [data-answer="yes"]`);
+      esit(Boolean(soru), dokun, dokun ? "not yazılınca sorar" : "dokunulmadıysa sormaz");
+      if (soru) await soru.click();
+      await page.waitForSelector(`${F} [data-act="modify"]`);
+      esit(await page.$eval(`${F} .hof-plan-title h3`, node => node.textContent), baslik, "aynı faturanın kartı");
+    }
     await o.kapat();
   });
 

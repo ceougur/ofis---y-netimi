@@ -10861,6 +10861,13 @@ input[type="search"]::-webkit-search-cancel-button {
   .hof-inv-pills { grid-template-columns: 1fr; }
   .hof-inv-pick { grid-template-columns: 1fr; }
 }
+/* 2.5.8 (S-258-121 = A): çok dar pencerede müşteri kutusu satırı tek başına alır, düğmeler altına iner; alt alta dizilen kalem araçlarının gri zemini kalkar. */
+@media (max-width: 640px) {
+  .hof-inv-account-row { flex-wrap: wrap; }
+  .hof-inv-account-row > :first-child { flex-basis: 100%; }
+  .hof-inv-account-new, .hof-inv-account-retail { margin-top: 0; }
+  .hof-plan-section .hof-inv-line-tools, .hof-plan-section .hof-inv-line-tools span { padding: 0; border-radius: 0; background: none; }
+}
 /* ---------- Teklif ve Sipariş (2.5.8; hof-teklif.js) ---------- */
 .hof-offers-modal { width: min(1280px, 100%); height: calc(100vh - 36px); }
 .hof-offer-switch { margin: 0 0 10px; }
