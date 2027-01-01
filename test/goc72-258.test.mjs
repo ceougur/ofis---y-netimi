@@ -1,6 +1,7 @@
-// 2.5.8 göç 72 — Değersiz Alacak satırının düştüğü borçlar (account_entries.debt_detail): yalnız bir sütun, hiçbir satır doldurulmaz. Dosyalar 2.5.7'nin GERÇEK koduyla üretilir: devredilmemiş şirket,
+// 2.5.8 göç 72 — Değersiz Alacak satırının düştüğü borçlar (account_entries.debt_detail) ve şüpheli kaydın kendi borcu (doubtful_receivables.held_debts): yalnız iki sütun, hiçbir satır doldurulmaz. Dosyalar 2.5.7'nin GERÇEK koduyla üretilir: devredilmemiş şirket,
 // devredilmiş şirket (arşivi 70'te kalır) ve 2.5.7'nin yedeği. Sayılar göçten sonra 2.5.7'nin okuduğuyla aynıdır.
-// DERS 59: eski satıra tahminle döküm yazan göç → "boş" denetimi ve A / B kalanları (A 700 yerine 6.000) · arşivi göç ettiren → arşivin sürümü · sütunu okurken arşivi sormayan → devredilmiş şirketin payı.
+// DERS 59: eski satıra tahminle döküm yazan göç → "boş" denetimi ve A / B kalanları (A 700 yerine 6.000) · arşivi göç ettiren → arşivin sürümü · sütunu okurken arşivi sormayan → devredilmiş şirketin payı ·
+// kendi borcunu yalnız 2.5.8'de alınmış kayıtta bilen → Önce ve Sonra (1.200 yerine 100).
 import assert from "node:assert/strict";
 import { copyFileSync } from "node:fs";
 import path from "node:path";
@@ -17,14 +18,14 @@ import { dosyaAc, islemler, klasor } from "./fixtures/fatura-255-ortak.mjs";
 import { tagsAvailable } from "./guvenilirlik/surumler.mjs";
 import { ADMIN_PASSWORD, removeTestDir } from "./helpers.mjs";
 
-const SUTUN = [{ name: "debt_detail", type: "TEXT", notnull: 1, dflt: "''" }];
-const sutun = db => db.prepare("SELECT name, type, \"notnull\", dflt_value AS dflt FROM pragma_table_info('account_entries') WHERE name = 'debt_detail'").all().map(row => ({ ...row }));
+const SUTUN = ["debt_detail", "held_debts"].map(name => ({ name, type: "TEXT", notnull: 1, dflt: "''" }));
+const sutun = db => [["account_entries", "debt_detail"], ["doubtful_receivables", "held_debts"]].flatMap(([tablo, ad]) => db.prepare("SELECT name, type, \"notnull\", dflt_value AS dflt FROM pragma_table_info(?) WHERE name = ?").all(tablo, ad).map(row => ({ ...row })));
 const surumu = db => db.prepare("PRAGMA user_version").get().user_version;
 const dosyada = (file, is) => { const db = new DatabaseSync(file, { readOnly: true }); try { return is(db); } finally { db.close(); } };
 const sema = db => db.prepare("SELECT type, name, sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY type, name").all().map(row => JSON.stringify(row));
 
 describe("2.5.8 göç 72 — yeni dosya", () => {
-  it("tek sütun; ikinci koşu sorunsuz; 70 → 71 → 72 ile doğrudan 72 aynı düzen", () => {
+  it("iki sütun; ikinci koşu sorunsuz; 70 → 71 → 72 ile doğrudan 72 aynı düzen", () => {
     const db = new DatabaseSync(":memory:");
     const store = createStore(db);
     runMigrations(store);
@@ -75,6 +76,16 @@ describe("2.5.8 göç 72 — 2.5.7'nin gerçek dosyası", { skip: tagsAvailable(
       await p.tek.degersiz(C, await p.tek.supheliAl(C, 1200, "2026-12-10"), 1200, "2026-12-10", ek);
       eski[ad] = { C, f, line: (await p.tek.oku(`invoices/${f}`)).lines[0].id };
     }
+    // S-258-112 = A: iki kayıt da 2.5.7'de alındı. Önce: 1.200 güncellemeden önce çıkarıldı; Sonra: güncellemeden sonra, yıl kilitliyken çıkarılacak. 1.100 iki hâlde de güncellemeden sonra yazılır.
+    const cikarilan = {};
+    for (const ad of ["Önce", "Sonra"]) {
+      const C = await p.tek.cari(ad);
+      const a = await p.tek.fatura(C, "2026-12-10", { net: 1200, vade: "2026-12-11" });
+      const b = await p.tek.fatura(C, "2026-12-10", { net: 1000, kdv: 10, vade: "2027-03-15" });
+      const d = [await p.tek.supheliAl(C, 1200, "2026-12-10"), await p.tek.supheliAl(C, 1100, "2026-12-10")];
+      cikarilan[ad] = { C, a, b, d, cikar: (q, gun) => q.yaz("çıkar", `accounts/${C}/doubtful/${d[0]}/release`, { date: gun }) };
+    }
+    await cikarilan["Önce"].cikar(p.tek, "2026-12-10");
     E.gun("2027-01-02");
     for (const ay of ["2026-11", "2026-12"]) await p.devirli.mahsup(ay);
     E.gun("2027-01-05");
@@ -115,6 +126,7 @@ describe("2.5.8 göç 72 — 2.5.7'nin gerçek dosyası", { skip: tagsAvailable(
       dosyada(dosya(D, ad), db => {
         assert.ok(surumu(db) >= 72, ad);
         assert.deepEqual(sutun(db), SUTUN, ad);
+        assert.equal(db.prepare("SELECT COUNT(*) AS n FROM doubtful_receivables WHERE held_debts <> ''").get().n, 0, ad);
         assert.deepEqual(db.prepare("SELECT * FROM account_entries ORDER BY id").all().map(({ debt_detail: bos, ...row }) => { assert.equal(bos, "", ad); return row; }), eskiSatir[ad], ad);
       });
     };
@@ -129,6 +141,16 @@ describe("2.5.8 göç 72 — 2.5.7'nin gerçek dosyası", { skip: tagsAvailable(
     const did = await p.tek.supheliAl(C, 1200, "2027-01-10");
     await p.tek.degersiz(C, did, 200, "2027-01-10");
     assert.deepEqual(dosyada(dosya(D, "tek"), db => db.prepare("SELECT debt_detail AS d FROM account_entries WHERE source_id = ?").all(did).map(row => JSON.parse(row.d))), [[{ key: `inv:${f}`, invoice: f, plan: "", minor: 20000 }]]);
+    await D.ok("kilit", D.api.put(p.tek.w("").replace("/workspace/", "/admin/period-lock"), { lockedUntil: "2026-12-31", force: true }));
+    await cikarilan.Sonra.cikar(p.tek, "2027-01-10");
+    const sakli = id => dosyada(dosya(D, "tek"), db => JSON.parse(db.prepare("SELECT held_debts AS d FROM doubtful_receivables WHERE id = ?").get(id).d || "[]")).map(debt => [debt.invoice, debt.minor]);
+    for (const [ad, beklenen] of [["Önce", []], ["Sonra", [[cikarilan.Sonra.b, 110000]]]]) {
+      const { C, a, b: kdvli, d } = cikarilan[ad];
+      assert.deepEqual(sakli(d[1]), beklenen, `${ad}: çıkarma 2.5.8'deyse kaydın borcu o an saklanır`);
+      await p.tek.degersiz(C, d[1], 1100, "2027-01-10", { vatShare: true });
+      assert.deepEqual([await p.tek.acik(a, kdvli), (await p.tek.oku(`accounts/${C}`)).totals.overdueDebt, p.tek.paylar(d[1])], [[1200, 0], 1200, [10000]], ad);
+    }
+    await p.tek.mutabakat("güncellemeden sonra yazılan");
     await D.ok("geri yükle", D.api.post("/api/admin/backups/restore", { name: yedek, company: "sirket-001", confirm: "001", password: ADMIN_PASSWORD }));
     await D.close(); // 001'in yedeği program yeniden açılırken yerine konur
     D = await ac("2027-01-10");

@@ -2,11 +2,12 @@
 // A 6.000 (%20, KDV 1.000), B 5.500 (%10, KDV 500).
 //
 // NASIL BOZULUR: kutusuz satır araya girer, ilk satır silinir · öbür kayıt değersiz yazıldıktan sonra çıkarılır / silinir / geriye tarihli alınır · satır silinip geri yüklenir · kartın taksitleri
-//   yeniden dağıtılır · öbür kaydın yalnız bir kısmı değersiz (susma kuralı durur) · 2.5.7'nin yazdığı satırda döküm yok · Serbest Meslek Kazanç Defteri'nde pay yok ama döküm var.
-// DERS 59 (hangi yanlış kod geçerdi?): dökümü yazıp okumayan → 1.227,27 yerine 1.000 · kısmen yazılmış kaydı da sabitleyen → "1e" susmaz · dökümü vat_detail'e yazan → Kuruş 10 + 10 yerine 20 ·
+//   yeniden dağıtılır · öbür kayıt değersiz YAZILMADAN ÖNCE çıkarılır (S-258-112 = A) · 2.5.7'nin yazdığı satırda döküm yok · Serbest Meslek Kazanç Defteri'nde pay yok ama döküm var.
+// DERS 59 (hangi yanlış kod geçerdi?): dökümü yazıp okumayan → 1.227,27 yerine 1.000 · çıkarılan borcu açık kayda tutturan → Kısmî 318,18 yerine 0 · dökümü vat_detail'e yazan → Kuruş 10 + 10 yerine 20 ·
 //   dökümü yalnız kutu işaretliyken yazan → "5" ve Döküm hücresi · geri yüklemede taşımayan → Geri Yüklenen.
 import assert from "node:assert/strict";
 import { after, describe, it } from "node:test";
+import { ownDebts } from "../server/lib/bank/doubtful-vat.mjs";
 import { degersiz } from "./fixtures/degersiz-kdv-255-ortak.mjs";
 import { dosyaAc, klasor } from "./fixtures/fatura-255-ortak.mjs";
 import { tagsAvailable } from "./guvenilirlik/surumler.mjs";
@@ -35,6 +36,29 @@ async function kur(D, liste) {
 }
 const yaz = async (D, k, i, tutar, ek) => { await D.degersiz(k.C, k.d[i], tutar, "2026-12-10", ek); return D.satir(k.d[i]); };
 const pay = async (D, k, i, tutar) => { const r = await D.form(k.C, k.d[i], "2026-12-20", String(tutar)); return [r.vatShareMinor, r.vatShareWhy]; };
+
+describe("2.5.8 — şüpheli kaydın kendi borcu (S-258-112 = A)", () => {
+  const borc = (invoice, minor, ek = {}) => ({ key: `inv:${invoice}`, invoice, plan: "", minor, ...ek });
+  const taksit = (no, minor) => ({ key: `t${no}`, invoice: "", plan: "kart", minor });
+  const bul = (pieces, ...records) => Object.fromEntries([...ownDebts({ pieces, records: records.map(([id, minor, debts]) => ({ id, minor, debts })) })].map(([id, debts]) => [id, debts.map(debt => `${debt.key} ${debt.minor}`)]));
+  const uc = [borc("a", 1200), borc("b", 1100), borc("c", 1000)];
+  it("tutar hangi borç olduğunu belli ediyorsa bulunur, etmiyorsa boş kalır", () => {
+    assert.deepEqual(bul(uc, ["1", 1200], ["2", 1100]), { 1: ["inv:a 1200"], 2: ["inv:b 1100"] });
+    assert.deepEqual(bul(uc, ["1", 1100], ["2", 1200]), { 1: ["inv:b 1100"], 2: ["inv:a 1200"] }, "ters sıra");
+    assert.deepEqual(bul(uc, ["1", 2300]), { 1: ["inv:a 1200", "inv:b 1100"] }, "en eski iki borcun toplamı");
+    assert.deepEqual(bul(uc, ["1", 1200], ["2", 2100]), { 1: ["inv:a 1200"], 2: ["inv:b 1100", "inv:c 1000"] }, "öbür kayıttan kalanların toplamı");
+    assert.deepEqual(bul(uc, ["1", 500]), {}, "belli değil");
+    assert.deepEqual(bul(uc, ["1", 500], ["2", 1100]), { 2: ["inv:b 1100"] }, "belli olmayan öbürünü engellemez");
+    assert.deepEqual(bul([borc("a", 1200), borc("b", 1100)], ["1", 1200], ["2", 400]), { 1: ["inv:a 1200"], 2: ["inv:b 400"] }, "geriye tek borç kaldıysa kısmî tutar da belli");
+    assert.deepEqual(bul([borc("a", 900), borc("b", 900), borc("c", 900)], ["1", 900], ["2", 900]), { 1: ["inv:a 900"], 2: ["inv:b 900"] }, "aynı tutarlı aylık faturalar sırayla");
+    assert.deepEqual(bul([borc("b", 1100), taksit(1, 400), taksit(2, 400), taksit(3, 400)], ["1", 1200]), { 1: ["t1 400", "t2 400", "t3 400"] }, "kartın taksitleri tek borçtur");
+  });
+  it("saklı borç önce yerini alır: anahtarıyla, değiştiyse aynı faturayla; ödenmiş kısmı yoktur", () => {
+    assert.deepEqual(bul(uc, ["1", 1100], ["2", 1100, [borc("b", 1100)]]), { 2: ["inv:b 1100"] }, "b tutulu, 1.100 başka borca uymuyor");
+    assert.deepEqual(bul([borc("a", 300), borc("b", 1100)], ["1", 1100], ["2", 1200, [borc("a", 1200)]]), { 1: ["inv:b 1100"], 2: ["inv:a 1200"] }, "900'ü ödenmiş");
+    assert.deepEqual(bul([{ key: "line:devir-1", invoice: "a", plan: "", minor: 1200 }, borc("b", 1100)], ["1", 1100], ["2", 1200, [borc("a", 1200)]]), { 1: ["inv:b 1100"], 2: ["inv:a 1200"] }, "devirden sonra kalemin anahtarı değişir");
+  });
+});
 
 describe("2.5.8 — Değersiz satırı düştüğü borcu saklar", { concurrency: false }, () => {
   it("öbür kayıt değersiz yazılmışken çıkarma, silme, geriye tarihli kayıt payı susturmaz; kutusuz satırın borcu bilinir", { timeout: 180_000 }, async () => {
@@ -70,12 +94,49 @@ describe("2.5.8 — Değersiz satırı düştüğü borcu saklar", { concurrency
     D.gun("2026-12-20");
     for (const [kim, i, tutar, beklenen] of [["Çıkarılan", 0, 6000, 100000], ["Silinen", 0, 6000, 100000], ["Geriye Kayıt", 1, 5500, 50000], ["Bekçi", 1, 5500, 50000],
       ["Kutusuz", 0, 8500, 122727], ["Kutulu", 0, 8500, 122727], ["Geri Yüklenen", 0, 8500, 122727], ["Yalnız Kutusuz", 0, 4500, 40909]]) assert.deepEqual(await pay(D, x[kim], i, tutar), [beklenen, ""], kim); // 6.000'in 1.000'i + 2.500 × 500 ÷ 5.500
-    // Öbür kaydın yalnız bir kısmı değersizse ya da kaydın kendi borçlarının arasına borç girdiyse susma kuralı durur.
-    for (const [kim, i, tutar, neden] of [["Kısmî", 1, 3500, CIKARMA], ["Geriye Borç", 0, 5500, EKLENEN]]) {
+    // S-258-112 = A: öbür kayıt çıkarılınca kalan da kaydın kendi faturasındandır — Kısmî: 3.500 × 500 ÷ 5.500 = 318,18 (ilk 2.000 kutusuz yazılmıştı, onun payı yok).
+    assert.deepEqual(await pay(D, x["Kısmî"], 1, 3500), [31818, ""], "Kısmî");
+    await D.degersiz(x["Kısmî"].C, x["Kısmî"].d[1], 3500, "2026-12-20", kutu);
+    assert.deepEqual(await D.acik(x["Kısmî"].a, x["Kısmî"].b), [6000, 0], "Kısmî");
+    // Kaydın kendi borçlarının arasına borç girdiyse susma kuralı durur.
+    for (const [kim, i, tutar, neden] of [["Geriye Borç", 0, 5500, EKLENEN]]) {
       const [minor, why] = await pay(D, x[kim], i, tutar);
       assert.equal(minor, 0, kim);
       assert.match(why, neden, kim);
     }
+    await D.mutabakat("son");
+  });
+
+  it("öbür kayıt yazılmadan önce çıkarılmışsa pay kaydın kendi faturasındandır; çıkarılan kayıt silinince de döküm durur (S-258-112 = A)", { timeout: 120_000 }, async () => {
+    const D = await ac("2026-11-10");
+    const x = await kur(D, { Önce: [6000, 5500], Üçlü: [6000, 5500], Ters: [5500, 6000], İadeli: [6000, 5500] });
+    const sakli = k => k.d.map(id => JSON.parse(D.satirlar("SELECT held_debts AS d FROM doubtful_receivables WHERE id = ?", id)[0].d || "[]").map(debt => [debt.invoice, debt.minor]));
+    assert.deepEqual([sakli(x["Önce"]), sakli(x.Ters)], [[[[x["Önce"].a, 600000]], [[x["Önce"].b, 550000]]], [[[x.Ters.b, 550000]], [[x.Ters.a, 600000]]]], "kayıt alınırken");
+    // İadeli: 5.500'lük faturanın 2.750'si geri gelir; kaydın tutarı artık hiçbir faturaya uymaz, borcu alındığı günden bellidir.
+    const kalem = (await D.oku(`invoices/${x["İadeli"].b}`)).lines[0].id;
+    await D.yaz("iade", "invoices", { kind: "sale_return", accountId: x["İadeli"].C, originalId: x["İadeli"].b, issueDate: "2026-12-10", lines: [{ originLineId: kalem, name: "Hizmet", qty: 0.5, unitPrice: 5000, discountRate: 0, vatRate: 10 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true });
+    const cikar = (k, i, gun) => D.yaz("çıkar", `accounts/${k.C}/doubtful/${k.d[i]}/release`, { date: gun });
+    D.gun("2026-12-12");
+    await cikar(x["Önce"], 0, "2026-12-12");
+    await cikar(x.Ters, 0, "2026-12-12");
+    await cikar(x["İadeli"], 0, "2026-12-12");
+    // Üçlü: çıkarılan kayıt yeniden alınır, 3.000'lik yeni borç da şüpheliye girer; 5.500'lük kaydın borcu değişmez.
+    await cikar(x["Üçlü"], 0, "2026-12-12");
+    await D.kayit(x["Üçlü"].C, "debt", 3000, "2026-12-12", { dueDate: "2026-12-13" });
+    for (const tutar of [6000, 3000]) x["Üçlü"].d.push(await D.supheliAl(x["Üçlü"].C, tutar, "2026-12-12"));
+    D.gun("2026-12-20");
+    assert.deepEqual(await pay(D, x["Önce"], 1, 5500), [50000, ""]);
+    assert.deepEqual(await pay(D, x["Önce"], 1, 2200), [20000, ""]);
+    assert.deepEqual(await pay(D, x["Üçlü"], 1, 5500), [50000, ""]);
+    assert.deepEqual(await pay(D, x.Ters, 1, 6000), [100000, ""]);
+    assert.deepEqual(await pay(D, x["İadeli"], 1, 2750), [25000, ""]);
+    for (const [kim, i, tutar, fatura] of [["Önce", 1, 5500, "b"], ["Üçlü", 1, 5500, "b"], ["Ters", 1, 6000, "a"], ["İadeli", 1, 2750, "b"]]) {
+      await D.degersiz(x[kim].C, x[kim].d[i], tutar, "2026-12-20", kutu);
+      assert.deepEqual(dokum(D, x[kim].d[i]), [[{ key: `inv:${x[kim][fatura]}`, invoice: x[kim][fatura], plan: "", minor: tutar * 100 }]], kim);
+    }
+    await D.yaz("çıkarılan kaydı sil", `accounts/${x["Önce"].C}/doubtful/${x["Önce"].d[0]}`, undefined, "del");
+    assert.deepEqual([await D.acik(x["Önce"].a, x["Önce"].b), D.paylar(x["Önce"].d[1])], [[6000, 0], [50000]]);
+    assert.deepEqual(await D.acik(x["İadeli"].a, x["İadeli"].b), [6000, 0]);
     await D.mutabakat("son");
   });
 

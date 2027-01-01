@@ -339,12 +339,12 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
   function ownDebtsOf(party, records, rows = rowsOf(party), released = releasedIn(party)) {
     const stored = new Map([...released, ...recordsIn(party)].map(record => [record.id, record.debts]));
     const held = new Map(records.map(record => [record.id, record.remainingMinor]));
-    const all = [...new Map([...released, ...records].map(record => [record.id, record])).values()].sort((a, b) => (a.date === b.date ? 0 : a.date < b.date ? -1 : 1))
-      .map(({ id, closedMinor = 0 }) => ({ id, minor: (held.get(id) || 0) + closedMinor, debts: stored.get(id) || [] }))
-      .map(record => {
-        const own = rows.filter(row => row.recordId === record.id);
-        return record.debts.length || !own.length || !own.every(row => row.debts.length) || own.reduce((sum, row) => sum + row.minor, 0) < record.minor ? record : { ...record, debts: own.flatMap(row => row.debts) };
-      });
+    for (const { id, closedMinor } of released) held.set(id, (held.get(id) || 0) + closedMinor);
+    const all = [...new Map([...records, ...released].map(({ id, date }) => [id, date]))].sort((a, b) => (a[1] === b[1] ? 0 : a[1] < b[1] ? -1 : 1)).map(([id]) => {
+      const record = { id, minor: held.get(id), debts: stored.get(id) || [] };
+      const own = rows.filter(row => row.recordId === id);
+      return record.debts.length || !own.length || !own.every(row => row.debts.length) || own.reduce((sum, row) => sum + row.minor, 0) < record.minor ? record : { ...record, debts: own.flatMap(row => row.debts) };
+    });
     const open = [...holdingsOf(party, EVERY_DEBT).values()].flat();
     const { refs } = sourcesOf(party, open);
     return ownDebts({ pieces: open.map((debt, index) => ({ key: debt.key, invoice: refs[index].invoice || "", plan: debt.planId, minor: debt.minor })), records: all });

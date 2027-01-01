@@ -3,25 +3,30 @@
 //
 // NASIL BOZULUR: iki faturaya bölünen satır · taksitli fatura, sonradan karttan tahsilat · Mevcut Borç kartı · tahsilat satırın ya da öbür faturaya bağlı · satır silinip geri yüklenir · elle borç ·
 //   alışla netleşen cari · satır devirden sonra yazılır · ikinci devir · yıl kilidi · iki kişi aynı anda yazar · eski (dökümsüz) satır (goc72-258: sayılar 2.5.7'deki gibi).
+// S-258-112 = A (kullanıcı: "Bu sırada da kendi faturasından düşsün; program size soru sormaz"): başka bir kayıt ÖNCE şüpheliden çıkarılır, sonra değersiz yazılır; değersiz yazılmış faturaya iadenin üç adımı
+//   (satırı sil, iadeyi gir, kalanı yeniden yaz) da bu sıradır. Çıkarılan borcu açık kalan kayıt tutamaz; ters alınma sırasında, kartta, kısmî yazımda, yeni yılda ve Silinenler'den dönünce de.
 // DERS 59 (hangi yanlış kod geçerdi?): yalnız tek faturalı satırı bağlayan → İkiye Bölünen · taksitli faturayı atlayan → Taksitli · dökümü geçmişe yazmayan devir → devirli ↔ ikiz ve ikinci devir ·
+//   çıkarmadan sonraki satırı eski borçtan düşen → Önce Çıkarılan (1.200 yerine 100) · kayda alınırken en eski borcu saklayan → Ters Alınan (1.100 yerine 0) · yalnız tam tutarda bağlayan → Parça Parça ·
 //   satırın artanını kaybeden → Taksitli (karttan 200 alınınca 300) · yalnız ekrandaki Kalan'ı değiştiren → Gecikmiş 1.200 ve 900 · satırı faturanın ön ödemesi gibi kuyruğun başına alan → Kısmî.
 import assert from "node:assert/strict";
 import { after, describe, it } from "node:test";
 import { degersiz } from "./fixtures/degersiz-kdv-255-ortak.mjs";
 import { dosyaAc } from "./fixtures/fatura-255-ortak.mjs";
-import { OCAK, SUBAT, alis, borcKarti, borcYaz, devret, elle, fatura, faturaya, g, gorunum, karttan, kos, ozet, supheli, tahsilat, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
+import { OCAK, SUBAT, alis, borcKarti, borcYaz, devret, elle, fatura, faturaya, g, gorunum, iade, karttan, kos, ozet, supheli, tahsilat, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
 import { removeTestDir } from "./helpers.mjs";
 
 const kayitlari = async (p, o) => (await p.ok("şüpheli kayıtlar", p.api.get(p.w(`accounts/${o.C}/doubtful`)))).records;
-/** Tutarı verilen şüpheli kayda Değersiz Yaz / Şüpheliden Çıkar; satırı sil; Silinenler'den geri yükle. */
-const yaz = (gun, kayit, tutar) => elle(gun, async (p, o) => { const row = (await kayitlari(p, o)).find(r => r.amountMinor === kayit * 100); await p.ok(`değersiz ${tutar}`, p.api.post(p.w(`accounts/${o.C}/doubtful/${row.id}/write-off`), { amount: String(tutar), date: g(gun) })); });
-const cikar = (gun, kayit) => elle(gun, async (p, o) => { const row = (await kayitlari(p, o)).find(r => r.amountMinor === kayit * 100); await p.ok("çıkar", p.api.post(p.w(`accounts/${o.C}/doubtful/${row.id}/release`), { date: g(gun) })); });
+/** Tutarı verilen açık şüpheli kayda Değersiz Yaz / Şüpheliden Çıkar; satırı sil; Silinenler'den geri yükle. */
+const acik = async (p, o, kayit) => (await kayitlari(p, o)).find(r => r.amountMinor === kayit * 100 && r.stateKey === "open");
+const yaz = (gun, kayit, tutar) => elle(gun, async (p, o) => { const row = await acik(p, o, kayit); await p.ok(`değersiz ${tutar}`, p.api.post(p.w(`accounts/${o.C}/doubtful/${row.id}/write-off`), { amount: String(tutar), date: g(gun) })); });
+const cikar = (gun, kayit) => elle(gun, async (p, o) => { const row = await acik(p, o, kayit); await p.ok("çıkar", p.api.post(p.w(`accounts/${o.C}/doubtful/${row.id}/release`), { date: g(gun) })); });
 const sil = gun => elle(gun, async (p, o) => { const row = (await kayitlari(p, o)).find(r => r.writeOffs?.length); await p.ok("satırı sil", p.api.del(p.w(`accounts/${o.C}/doubtful/${row.id}/write-offs/${row.writeOffs[0].entryId}`))); });
-const geriYukle = gun => elle(gun, async (p, o) => {
+const geriYukle = (gun, tur = "doubtful-writeoff") => elle(gun, async (p, o) => {
   const cop = url => `/api/admin/trash${url}?hofCompany=${p.company}`;
-  const row = (await p.ok("Silinenler", p.api.get(cop("")))).find(x => x.kind === "doubtful-writeoff" && x.title === o.ad);
+  const row = (await p.ok("Silinenler", p.api.get(cop("")))).find(x => x.kind === tur && x.title === o.ad);
   await p.ok("geri yükle", p.api.post(cop("/restore"), { id: row.id }));
 });
+const kayitSil = (gun, kayit) => elle(gun, async (p, o) => { const row = await acik(p, o, kayit); await p.ok("kaydı sil", p.api.del(p.w(`accounts/${o.C}/doubtful/${row.id}`))); });
 /** Kartı sil; Mevcut Borç kartının tutarını düşür. */
 const kartSil = gun => elle(gun, async (p, o) => { await p.ok("kart sil", p.api.del(p.w(`plans/${o.k[0]}?force=1&cashForce=1`))); o.k = []; });
 const kartDusur = (gun, tutar) => elle(gun, (p, o) => p.ok("kart düşür", p.api.put(p.w(`plans/${o.k[0]}`), { total: String(tutar) })));
@@ -47,6 +52,23 @@ const hucreler = {
   "Kartı Yarım Silinen": { adim: [...kartliFatura, yaz("10.12", 1100, 600), cikar("15.12", 1200), kartSil("16.12"), tahsilat("25.01", 300)], ocak: ["700", [1200, 500]], subat: ["700", [900, 500]] },
   "Kartsız Yarım": { adim: [fatura("10.11", 1200, "15.11"), fatura("10.11", 1100, "15.04"), supheli("01.12", 1200), supheli("01.12", 1100), yaz("10.12", 1100, 600), cikar("15.12", 1200), tahsilat("25.01", 300)], ocak: ["700", [1200, 500]], subat: ["700", [900, 500]] },
   "İki Borç Yaz": { adim: [borcYaz("10.11", 1200, "15.11"), borcYaz("05.12", 1100, "15.04"), supheli("06.12", 1200), supheli("06.12", 1100), yaz("10.12", 1100, 1100), cikar("15.12", 1200)], ocak: ["1200", []], subat: ["1200", []] },
+  // S-258-112 = A: önce çıkarılır, sonra yazılır. Üç Kayıt: 1.100 ile 1.000 yazılır, 1.200 kalır. Parça Parça: 25.01'de 300 tahsilat en eski borçtan.
+  "Önce Çıkarılan": { adim: [...ikiFatura("15.04"), cikar("15.12", 1200), yaz("20.12", 1100, 1100), faturaya("25.01", 0, 600)], ocak: ["1200", [1200]], subat: ["600", [600]] },
+  "Parça Parça": { adim: [...ikiFatura("15.04"), cikar("15.12", 1200), yaz("20.12", 1100, 500), yaz("21.12", 1100, 600), tahsilat("25.01", 300)], ocak: ["1200", [1200]], subat: ["900", [900]] },
+  "Aralıkta Çıkar Ocakta Yaz": { adim: [...ikiFatura("15.04"), cikar("15.12", 1200), yaz("10.01", 1100, 1100)], ocak: ["1200", [1200]], subat: ["1200", [1200]] },
+  "Ters Alınan": { adim: [fatura("10.11", 1200, "15.11"), fatura("10.11", 1100, "15.04"), supheli("01.12", 1100), supheli("01.12", 1200), cikar("15.12", 1100), yaz("20.12", 1200, 1200)], ocak: ["0", [1100]], subat: ["0", [1100]] },
+  "Yeniden Alınan": { adim: [...ikiFatura("15.04"), cikar("15.12", 1200), supheli("18.12", 1200), yaz("20.12", 1100, 1100), cikar("21.12", 1200)], ocak: ["1200", [1200]], subat: ["1200", [1200]] },
+  "Üç Kayıt": { adim: [fatura("10.11", 1200, "15.11"), fatura("10.11", 1100, "15.04"), fatura("10.11", 1000, "20.11"), supheli("01.12", 1200), supheli("01.12", 1100), supheli("01.12", 1000), cikar("15.12", 1200), yaz("20.12", 1100, 1100), yaz("21.12", 1000, 1000)], ocak: ["1200", [1200]], subat: ["1200", [1200]] },
+  "Aynı Tutarlı": { adim: [fatura("10.11", 1000, "15.11"), fatura("10.11", 1000, "15.12"), fatura("10.11", 1000, "15.04"), supheli("16.12", 1000), elle("16.12", (p, o) => p.supheli(o.C, 1000, g("16.12"))), cikar("18.12", 1000), yaz("20.12", 1000, 1000)], ocak: ["1000", [1000, 1000]], subat: ["1000", [1000, 1000]] },
+  "Üç Adım": { adim: [...ikiFatura("15.04"), yaz("10.12", 1100, 1100), cikar("15.12", 1200), sil("20.12"), iade("20.12", 1, 550), yaz("21.12", 1100, 550)], ocak: ["1200", [1200]], subat: ["1200", [1200]] },
+  "Kartlı Önce Çıkarılan": { adim: [...kartliFatura, cikar("15.12", 1200), yaz("20.12", 1100, 1100)], ocak: ["1200 · 0,0", [1200]], subat: ["1200 · 0,0", [1200]] },
+  "Borç Kartı Önce Çıkarılan": { adim: [fatura("10.11", 1200, "15.11"), borcKarti("11.11", "11.11", 1200, 3, "15.12"), fatura("12.11", 1100, "20.11"), supheli("01.12", 1100), supheli("01.12", 1200), cikar("15.12", 1100), yaz("20.12", 1200, 1200)], ocak: ["1100 · 0,0,0", [1100]], subat: ["1100 · 0,0,0", [1100]] },
+  "Satırı Dönen": { adim: [...ikiFatura("15.04"), cikar("15.12", 1200), yaz("20.12", 1100, 1100), sil("21.12"), geriYukle("22.12"), faturaya("25.01", 0, 600)], ocak: ["1200", [1200]], subat: ["600", [600]] },
+  "Kaydı Dönen": { adim: [...ikiFatura("15.04"), kayitSil("10.12", 1100), cikar("15.12", 1200), geriYukle("18.12", "doubtful"), yaz("20.12", 1100, 1100), faturaya("25.01", 0, 600)], ocak: ["1200", [1200]], subat: ["600", [600]] },
+  "Kartlı, Ocakta Yaz": { adim: [...kartliFatura, cikar("15.12", 1200), yaz("10.01", 1100, 1100)], ocak: ["1200 · 0,0", [1200]], subat: ["1200 · 0,0", [1200]] },
+  "Borç Yaz, Ocakta Yaz": { adim: [fatura("10.11", 1200, "15.11"), borcYaz("10.11", 900, "15.04"), supheli("01.12", 1200), supheli("01.12", 900), cikar("15.12", 1200), yaz("10.01", 900, 900)], ocak: ["1200", [1200]], subat: ["1200", [1200]] },
+  "İki Borç Yaz, Ocakta Yaz": { adim: [borcYaz("10.11", 1200, "15.11"), borcYaz("05.12", 1100, "15.04"), supheli("06.12", 1200), supheli("06.12", 1100), cikar("15.12", 1200), yaz("10.01", 1100, 1100)], ocak: ["1200", []], subat: ["1200", []] },
+  "Ocakta Çıkar Ocakta Yaz": { adim: [...ikiFatura("15.04"), cikar("08.01", 1200), yaz("10.01", 1100, 1100)], ocak: ["1200", [1200]], subat: ["1200", [1200]] },
   Alışlı: { adim: [...ikiFatura("15.04"), yaz("10.12", 1100, 1100), cikar("15.12", 1200), alis("20.12", 300, "20.12")], ocak: ["900", [1200]], subat: ["900", [1200]] },
 };
 
@@ -65,14 +87,10 @@ describe("2.5.8 ET-65 — değersiz yazılan tutar kendi faturasından düşer",
         return son;
       } });
     }
-    for (const [no, h] of Object.entries(hucreler)) for (const devirli of [false, true]) {
-      const ne = `${no} · ${devirli ? "devirli" : "devredilmemiş"}`;
-      assert.deepEqual(oku(sonuc[devirli][OCAK][no]), h.ocak, `${ne} · Ocak`);
-      assert.deepEqual(oku(sonuc[devirli][SUBAT][no]), h.subat, `${ne} · Şubat`);
-      assert.deepEqual(oku(sonuc[devirli].ek[no])[1], h.subat[1], `${ne} · iki yıl sonra`);
-    }
+    const tablo = al => Object.fromEntries(Object.entries(hucreler).flatMap(([no, h]) => [false, true].map(devirli => [`${no} · ${devirli ? "devirli" : "devredilmemiş"}`, al(no, h, devirli)])));
+    assert.deepEqual(tablo((no, h, d) => [oku(sonuc[d][OCAK][no]), oku(sonuc[d][SUBAT][no]), oku(sonuc[d].ek[no])[1]]), tablo((no, h) => [h.ocak, h.subat, [...h.subat[1]]]), "20.01 · 20.02 · iki yıl sonra");
     // Yaşlandırma değersiz tutarı kendi borcundan düşer: Kasım'ın 1.200'ü 20.01'de 61–90 gün sütununda tektir (Aralık'ın borcu 31–60'ta kalırdı).
-    for (const devirli of [false, true]) for (const no of ["Mehmet", "Kartı Silinen", "Kartı Düşen", "İki Borç Yaz"]) {
+    for (const devirli of [false, true]) for (const no of ["Mehmet", "Kartı Silinen", "Kartı Düşen", "İki Borç Yaz", "Önce Çıkarılan", "Üç Adım"]) {
       assert.deepEqual(sonuc[devirli][OCAK][no]["alacak-yaslandirma"].map(row => row.slice(2, 7)), [["0,00 TL", "0,00 TL", "0,00 TL", "1.200,00 TL", "0,00 TL"]], `${no} · Yaşlandırma · ${devirli ? "devirli" : "devredilmemiş"}`);
     }
     for (const gun of [OCAK, SUBAT, "ek"]) for (const no of Object.keys(hucreler)) {
@@ -80,8 +98,8 @@ describe("2.5.8 ET-65 — değersiz yazılan tutar kendi faturasından düşer",
       assert.deepEqual(sade(sonuc.true[gun][no]), sade(sonuc.false[gun][no]), `${no} ${gun}: devirli = devredilmemiş`);
     }
     // İkiz: silinen satır hiç yazılmamış gibidir, silinip geri yüklenen satır hiç silinmemiş gibidir (kişi adı ve belge numarası dışında her okuma).
-    for (const gun of [OCAK, SUBAT, "ek"]) for (const d of [false, true]) for (const [x, y] of [["Silinen", "Hiç Yazılmayan"], ["Silinip Dönen", "Mehmet"], ["Kartı Yarım Silinen", "Kartsız Yarım"]]) {
-      if (y === "Mehmet" && gun !== OCAK) continue; // Mehmet Bey 25.01'de ayrıca ödüyor
+    for (const gun of [OCAK, SUBAT, "ek"]) for (const d of [false, true]) for (const [x, y] of [["Silinen", "Hiç Yazılmayan"], ["Silinip Dönen", "Mehmet"], ["Kartı Yarım Silinen", "Kartsız Yarım"], ["Satırı Dönen", "Önce Çıkarılan"], ["Kaydı Dönen", "Önce Çıkarılan"], ["Önce Çıkarılan", "Mehmet"]]) {
+      if (x === "Silinip Dönen" && gun !== OCAK) continue; // Mehmet Bey 25.01'de ayrıca ödüyor
       const yalin = no => { const { bakiye, gecikmis, geciken, supheli: acik, kuyrukSupheli, liste, acikFaturalar } = sonuc[d][gun][no]; return [bakiye, gecikmis, geciken, acik, kuyrukSupheli, liste, acikFaturalar.map(row => [row.vade, row.kalan])]; };
       assert.deepEqual(yalin(x), yalin(y), `${x} = ${y} · ${gun} · ${d ? "devirli" : "devredilmemiş"}`);
     }
