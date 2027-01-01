@@ -82,26 +82,10 @@
       "eksi_stok": [],
       "ekstre": {
        "C1": {
-        "Alacak Toplamı": 150000,
-        "Borç Toplamı": 150000,
+        "Alacak Toplamı": 0,
+        "Borç Toplamı": 0,
         "acik_kalemler": 1,
         "satirlar": [
-         {
-          "aciklama": "Devir — Borç Toplamı",
-          "alacak": 0,
-          "bakiye": 150000,
-          "borc": 150000,
-          "tarih": "2027-01-01",
-          "vade": null
-         },
-         {
-          "aciklama": "Devir — Alacak Toplamı",
-          "alacak": 150000,
-          "bakiye": 0,
-          "borc": 0,
-          "tarih": "2027-01-01",
-          "vade": null
-         },
          {
           "aciklama": "Devir: F2 (2026-11-20)",
           "alacak": 0,

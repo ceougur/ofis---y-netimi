@@ -35,12 +35,19 @@ evrensel sertifikası `*.destekofis.net`'i kapsar (ek ücret yok). `m.` kalır: 
 - Eşli ve şifreleme anahtarı olan cihazı bulunan HER KULLANICI için ayrı hazırlanır; içerik programın KENDİ uçlarından, o kullanıcının uzak oturumuyla (iç
   istek) alınır. Şirket erişimi (`companies.canAccess`), rol yetkisi ve lisans kuralı o uçlarda; burada tekrar edilmez (tek kaynak) → yetkisiz şirket ya da
   bölüm o kullanıcının özetine HİÇ girmez (kâhin K23).
-- Bölümler (M1 ekranları = Eylül listesi): oturum (görebildiği şirketler), Nakit Kasa, Banka (özet + hesaplar), Cari Hesaplar (en çok 500 satır + ilk 50
-  carinin ayrıntısı), Stok (500 + ilk 30 ayrıntı), Taksit özeti, Anlık Durum (yalnız yönetici). Yanıtlar M1 uçlarının biçiminde saklanır; telefon aynı
-  ekranları aynı koddan çizer, liste aramasını özetin içinde yapar.
+- Bölümler (M1 ekranları = Eylül listesi): oturum (görebildiği şirketler), Nakit Kasa, Banka (özet + hesaplar), Cari Hesaplar (BÜTÜN cariler + ilk 50
+  carinin ayrıntısı), Stok (BÜTÜN ürünler + ilk 30 ayrıntı), Taksit özeti, Anlık Durum (yalnız yönetici). Yanıtlar M1 uçlarının biçiminde saklanır; telefon
+  aynı ekranları aynı koddan çizer, liste aramasını özetin içinde yapar.
+- Liste satırı İNCEDİR (2.5.8, kullanıcı kararı S-258-18 = A; önceden en çok 500 tam satır): cari = ad, no, bakiye; ürün = ad, kod, kategori, miktar, birim.
+  Adres, vergi no, telefon ve not satırla gitmez (yalnız ayrıntısı giren ilk 50 / 30 kartta). Liste bitene dek 5.000'er okunur; okumalar arasında masaüstüne
+  sıra verilir, bu arada kayıt silinir ya da girerse (toplam değişir) baştan okunur.
 - Raporlar (parametreli), PDF/Excel çevrimdışı YOK (BAŞ MİMAR KARARI 2: her parametre birleşimini önceden üretmek boyutu ve süreyi patlatır; Eylül listesinde
   yok). Ekranda "Raporlar ofis sunucusu açıkken alınır" yazar.
-- Boyut: ofis başına tek nesne; 6 MB'ı aşarsa ayrıntılar kırpılır (liste ve bakiyeler kalır); kapıcının üst sınırı 8 MB.
+- Boyut: ofis başına tek nesne. Yüklenecek zarf 6 MB'ı aşarsa ayrıntılar kırpılır (bütün liste ve bakiyeler kalır); yine aşarsa listeler 500 satıra iner,
+  ayrıntılar geri gelir (2.5.7'deki kapsam; telefon "500 / 10.000 kayıt" yazar); o da sığmazsa ikisi birden. Kapıcının üst sınırı 8 MB. Bütün listelerin
+  sığmayacağı ilk sayfalardan belliyse kalan sayfalar hiç okunmaz. 256 KB'tan büyük zarf art arda iki kez 30 sn'lik süresinde yüklenemezse (yavaş hat)
+  bir küçük kapsam yüklenir; 2 saat sonra tam kapsam yeniden denenir. Kaba ölçü (cari = ürün sayısı, bir kullanıcı, bir şirket): 500 → 58 KB, 2.000 → 185 KB,
+  10.000 → 857 KB; 10.000 × 2 şirket × 3 kullanıcı → 5,0 MB.
 
 ## 3. Şifreleme (MASVS-CRYPTO-1/2, ASVS V6.2.1–6.2.5: yalnız standart, WebCrypto'da hazır algoritmalar)
 

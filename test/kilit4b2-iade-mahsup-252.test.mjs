@@ -139,7 +139,8 @@ async function ks356Kismi(api, side) {
 }
 const offsetRow = (ctx, id) => ({ ...ctx.store.get("SELECT CAST(ROUND(amount * 100) AS INTEGER) AS amount, date FROM invoice_offsets WHERE id = ?", id) });
 
-const ks356Want = { s1: 40000, s2: 15000, a1: 0, overdue: 55000, balance: 55000, takvim: ["invoice 2026-12-20 25000", "invoice 2027-01-30 15000"] };
+// 2.5.8 ET-57 (S-258-14 = A): kesilen 150 mahsup günüyle (17.01) takvimde de kalem — kalemler toplamı = gecikmiş 550; önceden yalnız iki fatura (400).
+const ks356Want = { s1: 40000, s2: 15000, a1: 0, overdue: 55000, balance: 55000, takvim: ["account 2027-01-17 15000", "invoice 2026-12-20 25000", "invoice 2027-01-30 15000"] };
 for (const side of ["satış", "alış"]) {
   describe(`KİLİT TUR 4b-2 — Mahsup Et tek taraflı kilitli dönemde, ${side} faturasının sayfasından girildi (S-K3-1 = A, S-KS35-6 = A — iki giriş sayfası aynı)`, () => {
     it("S-K3-1 (satış tarafı kilitli): MHF3 0, MHA 0, gecikmiş 0, bakiye 10.000 — takvimde MH kalemi yok (Borç Yaz 31.03 ufkun dışında)", { timeout: 180_000 }, async () => {

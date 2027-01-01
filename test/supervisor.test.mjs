@@ -57,6 +57,12 @@ describe("servis yöneticisi (supervisor)", () => {
     const login = await fetch(`${base}/api/auth/login`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ username: "admin", password: "Test-Admin-2026!" }) });
     assert.equal(login.status, 200);
     const cookie = login.headers.get("set-cookie").split(";")[0];
+    // 2.5.8 S-258-57: Fatura listesinde seçilen 500 belgenin adresi (18.500 harf) ağ geçidinden ve uygulamadan geçer; olağan 16 KB sınırı 431 veriyordu.
+    const secili = n => fetch(`${base}/api/workspace/invoices/toplu.pdf?ids=${Array.from({ length: n }, () => "00000000-0000-4000-8000-000000000000").join(",")}`, { headers: { cookie } });
+    assert.equal((await secili(500)).status, 404, "500 belge: istek uygulamaya ulaşır (belge yok)");
+    const fazla = await secili(501);
+    assert.equal(fazla.status, 400);
+    assert.match((await fazla.json()).error, /^Tek dosyaya en çok 500 belge alınır; 501 belge seçili\./);
     const me = await fetch(`${base}/api/auth/me`, { headers: { cookie } });
     assert.equal((await me.json()).data.username, "admin");
     const html = await fetch(`${base}/`);

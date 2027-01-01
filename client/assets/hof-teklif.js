@@ -74,6 +74,8 @@
   }
   async function open({ kind = "", id = "", create = false, account = null, fresh = false } = {}) {
     if (!canView()) return HOF.toast("Teklif ekranı, Teklifleri Görme yetkisi olan hesaplara açıktır.", { type: "error" });
+    // Dolu form açıkken Hızlı Arama'dan gelinirse önce sorulur.
+    if (modal && view.mode === "form" && modal.isDirty() && !(await HOF.closeQuestion())) return;
     if (fresh) Object.assign(view, newView());
     if (!modal) {
       modal = HOF.modal({
@@ -277,13 +279,27 @@
     ["city", "İl", 80],
   ];
   const emptyParty = () => Object.fromEntries(PARTY.map(([key]) => [key, ""]));
+  const partyKept = (form, keys) => keys.every(key => form.party[key].trim() === String(form.firstParty[key] ?? "").trim());
+  function partyBody(form) {
+    if (form.byAccount) return { accountId: form.account?.id || "", party: { contact: form.party.contact } };
+    // Carisi silinmiş teklifte alıcıya dokunulmadıysa cari bağı ve bilgiler belgede olduğu gibi kalır (gövdede yok = değişmedi).
+    if (form.deletedAccount && partyKept(form, PARTY.map(([key]) => key).filter(key => key !== "contact"))) return { party: { contact: form.party.contact } };
+    // Posta kodu ve ülkenin formda kutusu yok: adres değişmedikçe belgedeki kalır.
+    const { postalCode = "", country = "" } = partyKept(form, ["address", "district", "city"]) ? form.firstParty : {};
+    return { accountId: "", party: { ...form.party, postalCode, country } };
+  }
   const newKey = () => Math.random().toString(36).slice(2, 10);
   const blankLine = vat => ({ key: newKey(), id: "", itemId: "", itemName: "", code: "", name: "", description: "", unit: "Adet", qty: "1", unitPrice: "", discountRate: "", vatRate: String(vat ?? meta?.defaults?.vatRate ?? 20), more: false, net: null, stock: null, autoPrice: "", codeMiss: false });
-  const lineFrom = line => ({
+  /** Stok kartının satış fiyatı, formun fiyat kutusuna yazılacağı biçimde; dövizli belgede ve kartta fiyat yoksa "". */
+  const cardPriceText = (price, vatRate, { currency, included }) => (currency === "TRY" && price > 0 ? priceInput(included ? Math.round(price * (100 + Number(vatRate || 0))) / 100 : price) : "");
+  /** included: belgenin fiyatları KDV dahil mi. autoPrice: fiyat bugün de stok kartının fiyatıysa kendiliğinden gelmiş sayılır, ürün değişince yeni ürününki gelir; elle yazılmışsa kalır (S-258-67 = A). */
+  const lineFrom = (line, { currency = "TRY", included = false } = {}) => ({
     ...blankLine(line.vatRate),
     id: line.id || "",
     itemId: line.itemId || "",
     itemName: line.itemId ? line.name : "",
+    itemCode: line.itemId ? line.code || "" : "",
+    autoPrice: line.itemId && cardPriceText(line.cardPrice, line.vatRate, { currency, included }) === priceInput(line.unitPrice) ? priceInput(line.unitPrice) : "",
     code: line.code || "",
     name: line.name || "",
     description: line.description || "",
@@ -312,6 +328,8 @@
       // Sipariş her zaman caridendir; teklif elle yazılan firmaya da verilir.
       byAccount: kind === "order" || Boolean(accountId),
       party,
+      firstParty: { ...base.party },
+      deletedAccount: edit && Boolean(base.accountDeleted),
       issueDate: base.issueDate || today,
       validUntil: source ? base.validUntil || "" : days && kind === "offer" ? shiftDay(today, days) : "",
       validAuto: !source && days > 0,
@@ -323,7 +341,7 @@
       rate: base.currency && base.currency !== "TRY" && Number(base.rate) > 0 ? inputNum(base.rate) : "",
       pricesIncludeVat: source ? Boolean(base.pricesIncludeVat) : Boolean(meta.defaults.pricesIncludeVat),
       discountRate: Number(base.discountRate) ? inputNum(base.discountRate) : "",
-      lines: source?.lines?.length ? source.lines.map(lineFrom) : [blankLine()],
+      lines: source?.lines?.length ? source.lines.map(line => lineFrom(line, { currency: source.currency || "TRY", included: Boolean(source.pricesIncludeVat) })) : [blankLine()],
       allVat: "",
       calc: null,
       calcError: "",
@@ -496,11 +514,33 @@
   const hideHits = () => body()?.querySelectorAll(".hof-inv-item-hits:not([hidden])").forEach(list => (list.hidden = true));
   const askItems = async q => (await HOF.api(`${API}/items?q=${encodeURIComponent(q)}`)).items;
   const unlink = line => Object.assign(line, { itemId: "", stock: null, codeMiss: false });
+  let searchDue = -1; // yazılan adı / kodu aranan, listesi daha gelmemiş satır
+  function dropSearch() {
+    clearTimeout(itemTimer);
+    itemTicket += 1;
+    searchDue = -1;
+  }
+  // Miktar'a geçilince kutudaki "1" seçilidir (Tab'daki gibi): yazılan miktar onun yerine geçer, önüne eklenmez.
+  function focusQty(index) {
+    const box = lineInput(index, "qty");
+    box?.focus();
+    box?.select();
+  }
+  /** Enter'da imleç yanıt beklenmeden Miktar'a geçmişti; ürün bulunamadı ve henüz miktar yazılmadıysa yazılan kutuya döner. */
+  function backFromQty(index, field) {
+    const [qty, box] = [lineInput(index, "qty"), lineInput(index, field)];
+    if (!box || document.activeElement !== qty || qty.selectionStart !== 0 || qty.selectionEnd !== qty.value.length) return false;
+    box.focus();
+    box.setSelectionRange(box.value.length, box.value.length);
+    return true;
+  }
   function searchItems(index, q, anchor) {
     clearTimeout(itemTimer);
+    searchDue = index;
     itemTimer = setTimeout(async () => {
       const own = ++itemTicket;
       const items = await askItems(q).catch(() => []);
+      if (own === itemTicket) searchDue = -1;
       const list = body()?.querySelector(`[data-hits="${index}"]`);
       if (own !== itemTicket || !list || document.activeElement !== lineInput(index, anchor)) return;
       list.innerHTML =
@@ -512,16 +552,13 @@
           .join("") || `<li class="is-empty">${!q ? "Stok kartı yok." : anchor === "code" ? "Bu Stok Kodu ile ürün yok." : "Stokta bu adla ürün yok; yazdığınız ad serbest satır olur."}</li>`;
       list.dataset.items = JSON.stringify(items);
       list.dataset.anchor = anchor;
+      list.dataset.q = q;
       list.hidden = false;
       placeHits(list);
     }, 180);
   }
   // Stok fiyatı TL ve KDV hariçtir: yalnız TL belgede kendiliğinden yazılır (dövizde TL tutar döviz sanılmasın).
-  const stockPrice = (form, line) => {
-    const price = Number(line.stock?.salePrice) || 0;
-    if (form.currency !== "TRY" || !(price > 0)) return "";
-    return priceInput(form.pricesIncludeVat ? Math.round(price * (100 + Number(line.vatRate || 0))) / 100 : price);
-  };
+  const stockPrice = (form, line) => cardPriceText(Number(line.stock?.salePrice) || 0, line.vatRate, { currency: form.currency, included: form.pricesIncludeVat });
   // Programın yazdığı ve kullanıcının değiştirmediği fiyat, para birimi / KDV Dahil / KDV oranı değişince yeniden yazılır; elle yazılana dokunulmaz.
   function syncAutoPrice(form, line) {
     if (!line.stock || line.unitPrice !== line.autoPrice) return;
@@ -532,10 +569,9 @@
     const form = view.form;
     const line = form?.lines[index];
     if (!item || !line) return;
-    clearTimeout(itemTimer);
-    itemTicket += 1;
+    dropSearch();
     if (focus) document.activeElement?.blur?.();
-    Object.assign(line, { itemId: item.id, itemName: item.name, name: item.name, code: item.code || "", unit: item.unit || "Adet", codeMiss: false, stock: { kind: item.kind, available: item.available, ordered: item.ordered, salePrice: item.salePrice } });
+    Object.assign(line, { itemId: item.id, itemName: item.name, itemCode: item.code || "", name: item.name, code: item.code || "", unit: item.unit || "Adet", codeMiss: false, stock: { kind: item.kind, available: item.available, ordered: item.ordered, salePrice: item.salePrice } });
     if (!form.allVat && item.vatRate !== null && item.vatRate !== undefined && item.vatRate !== "") line.vatRate = String(item.vatRate);
     if (!line.unitPrice || line.unitPrice === line.autoPrice) {
       line.unitPrice = "";
@@ -545,21 +581,29 @@
     hideHits();
     renderLines();
     scheduleCalc(0);
-    if (focus) lineInput(index, "qty")?.focus();
+    if (focus) focusQty(index);
   }
-  // Yazılan kod / ad tek bir ürüne tam uyuyorsa o ürün seçilir (barkod + Enter, Tab ile çıkış). Kutudan çıkıldıysa odak kullanıcının gittiği yerde kalır.
+  // Yazılan kod / ad tek bir ürüne tam uyuyorsa o ürün seçilir (barkod + Enter, Tab ile çıkış). Enter'da imleç yanıt beklenmeden Miktar'a geçer (yazılan miktar koda / ada eklenmesin); kutudan
+  // çıkıldıysa odak kullanıcının gittiği yerde kalır.
+  let typedPick = "";
   async function pickTyped(index, field, typed, { leave = false } = {}) {
     const form = view.form;
     const line = form?.lines[index];
-    if (!line || !typed) return;
-    clearTimeout(itemTimer);
-    itemTicket += 1;
+    const key = `${index}|${field}|${typed}`;
+    if (!line || !typed || (leave && typedPick === key)) return; // Enter'la başlayan aynı arama sürüyor
+    dropSearch();
+    if (!leave) {
+      typedPick = key;
+      focusQty(index);
+    }
     let items;
     try {
       items = await askItems(typed);
     } catch (error) {
       if (view.form === form) line.lookupFailed = true;
       return;
+    } finally {
+      if (!leave && typedPick === key) typedPick = "";
     }
     if (view.form !== form || form.lines.indexOf(line) < 0 || line.itemId || String(line[field] || "").trim() !== typed || (field === "code" && leave && !nameFree(line))) return;
     line.lookupFailed = false;
@@ -567,16 +611,19 @@
     const same = field === "code" ? items.filter(item => item.exact) : items.filter(item => plain(item.name) === plain(typed));
     const at = form.lines.indexOf(line);
     if (same.length === 1) {
+      // Yanıt gelene kadar kullanıcı başka kutuya geçtiyse (Miktar'ı yazıyor) odak ve imleç yerinde kalır.
       const active = document.activeElement;
-      return pickItem(at, same[0], { focus: !leave || !active || active === document.body || active === lineInput(at, "name") });
+      return pickItem(at, same[0], { focus: !active || active === document.body || active === lineInput(at, "name") || (!leave && active === lineInput(at, "code")) });
     }
+    if (!leave && backFromQty(at, field)) return searchItems(at, typed, field);
     if (field !== "code") return;
-    if (!leave) return searchItems(at, typed, "code");
     line.codeMiss = !same.length;
     syncNote(at);
   }
   // Adı boş ya da önceki seçimden kalmış satırda yazılan kod ürünü belirler; kullanıcının yazdığı ad ezilmez.
   const nameFree = line => !line.name.trim() || line.name === line.itemName;
+  // Kod boşsa ya da ad elle değiştirilmeden önce seçilen ürünün koduysa yazılan ad ürünü belirler; kullanıcının yazdığı kod ezilmez.
+  const codeFree = line => !line.code.trim() || line.code.trim() === line.itemCode;
   const rememberPick = (form, promise) => {
     const all = Promise.all([form.pick, promise]).finally(() => {
       if (form.pick === all) form.pick = null;
@@ -590,8 +637,7 @@
   const usedLines = form => form.lines.filter(line => line.itemId || line.name.trim());
   const formBody = form => ({
     kind: form.kind,
-    accountId: form.byAccount ? form.account?.id || "" : "",
-    party: form.byAccount ? { contact: form.party.contact } : { ...form.party },
+    ...partyBody(form),
     issueDate: form.issueDate,
     ...(form.kind === "offer" ? { validUntil: form.validUntil } : {}),
     deliveryDate: form.deliveryDate,
@@ -660,6 +706,7 @@
     slot.innerHTML = `${esc(message)}${reload ? ' <button type="button" class="hof-link-button" data-act="reload-form">Güncel Hâlini Aç</button>' : ""}`;
     slot.scrollIntoView({ block: "nearest" });
   }
+  // Takvimde olmayan (31.11.2026) ya da yarım yazılan gün: kutu yazılanı gösterir, değeri boştur; boş tarih sayılıp kaydedilmez.
   const NUMERIC = new Set(["qty", "unitPrice", "discountRate", "rate"]);
   const HEAD = new Set(["issueDate", "validUntil", "deliveryDate", "paymentTerms", "deliveryTerms", "note", "rate", "discountRate"]);
   function cleanNumber(input) {
@@ -717,7 +764,7 @@
       line[field] = target.value;
       const typed = target.value.trim();
       if (field === "code" && typed && !line.itemId && nameFree(line)) rememberPick(form, pickTyped(index, "code", typed, { leave: true }));
-      if (field === "name" && typed && !line.itemId && !line.code.trim()) rememberPick(form, pickTyped(index, "name", typed, { leave: true }));
+      if (field === "name" && typed && !line.itemId && codeFree(line)) rememberPick(form, pickTyped(index, "name", typed, { leave: true }));
       if (field === "vatRate") {
         syncAutoPrice(form, line);
         renderLines();
@@ -771,7 +818,10 @@
       if (event.key !== "Enter") return;
       event.preventDefault();
       if (field === "code" && target.value.trim()) return void rememberPick(view.form, pickTyped(index, "code", target.value.trim()));
-      if (!list || list.hidden) return;
+      const waiting = searchDue === index && Boolean(target.value.trim());
+      if (!list || (list.hidden && !waiting)) return;
+      // Liste daha gelmediyse ya da hâlâ önceki harflerinse ilk satırı yazılan ürün değildir: tam uyan ad bağlanır, yoksa yeni liste açılır.
+      if (waiting || list.dataset.q !== target.value.trim()) return void rememberPick(view.form, pickTyped(index, "name", target.value.trim()));
       const item = list.querySelector("li.is-exact[data-item]") || list.querySelector("li[data-item]");
       if (item) return pickFromList(item);
       list.hidden = true;
@@ -808,6 +858,7 @@
       const at = Number(target.dataset.l);
       form.lines.splice(at, 1);
       if (!form.lines.length) form.lines.push(blankLine(form.allVat || undefined));
+      body()?.querySelector("[data-lines]")?.replaceChildren(); // kutular formun durumundan çizilir: silinen kaleme yazılan, sırası kayan kalemin kutusunda görünmez
       renderLines();
       lineInput(Math.min(at, form.lines.length - 1), "code")?.focus({ preventScroll: true });
       return scheduleCalc(0);
@@ -845,6 +896,14 @@
     const form = view.form;
     if (!form || form.busy) return;
     clearError();
+    const refuse = (message, focus) => {
+      showError(message);
+      focus();
+    };
+    const wrong = HOF.dateProblem(body());
+    if (wrong) return refuse(wrong.message, () => focusNode(wrong.input));
+    if (!form.issueDate) return refuse(`${names(form.kind).date}'ni yazın.`, () => focusNode(body()?.querySelector('[data-f="issueDate"]')));
+    if (form.kind === "offer" && form.byAccount && !form.account) return refuse("Müşteriyi listeden seçin; cari açmadan teklif verecekseniz “Elle Yaz”a geçin.", focusParty);
     form.busy = true;
     const button = body()?.querySelector('[data-act="save"]');
     if (button) button.disabled = true;
@@ -900,10 +959,12 @@
     setMode("card");
     renderCard();
   }
+  // S-258-72: hiç faturası olmayan siparişte düğme "Siparişi İptal Et"; adı sunucu verir (durum adının kuralı), işleyiş aynıdır.
+  const cancels = doc => doc.closeLabel === "Siparişi İptal Et";
   const pdfUrl = doc => `${API}/${encodeURIComponent(doc.id)}/belge.pdf`;
-  // Faturaya dönüştürme fatura ekranının işidir (HOF.invoices.fromOrder); yoksa düğme pasif kalır ve nedeni yazar.
-  const fromOrder = () => HOF.invoices?.fromOrder;
-  const invoiceWhy = doc => (canDo(doc, "invoice") ? (fromOrder() ? "" : "Faturaya Dönüştür: bu sürümde henüz açılmadı.") : doc.blocks?.invoice || "");
+  // Faturaya dönüştürme fatura ekranının işidir (HOF.invoices.fromOrder); yetkisi olmayanda düğme pasif kalır ve nedeni yazar.
+  const NO_INVOICE = "fatura kaydetme yetkiniz yok; yöneticinizden isteyin.";
+  const invoiceWhy = doc => (canDo(doc, "invoice") ? "" : doc.blocks?.invoice || (canManage() && !HOF.can("invoices.manage") ? `Faturaya Dönüştür: ${NO_INVOICE}` : ""));
   function renderCard() {
     const root = body();
     const doc = view.doc;
@@ -929,7 +990,7 @@
       const why = invoiceWhy(doc);
       if (manage && ["open", "partial", "unknown"].includes(doc.state)) steps.push(button("invoice", "Faturaya Dönüştür", { ghost: false, off: Boolean(why) || !canDo(doc, "invoice"), tip: why }));
       if (manage && HOF.can("accounts.collect") && doc.accountId && !doc.accountDeleted) steps.push(button("collect", "+ Tahsilat", { tip: "Kapora ya da ödeme cariye yazılır" }));
-      if (canDo(doc, "close")) steps.push(button("close", "Kalanı Kapat", { tip: "Gitmeyecek miktar için sipariş kapatılır" }));
+      if (canDo(doc, "close")) steps.push(button("close", esc(doc.closeLabel), { tip: cancels(doc) ? "Sipariş iptal edilir; Yeniden Aç ile geri alınır" : "Gitmeyecek miktar için sipariş kapatılır" }));
       if (canDo(doc, "open")) steps.push(button("open", "Yeniden Aç"));
     }
     const edits = manage ? [button("edit", "Düzenle", { off: !canDo(doc, "edit"), tip: blocks.edit }), button("copy", "Kopyala", { tip: `Aynı kalemlerle yeni ${name.one.toLocaleLowerCase("tr-TR")}` }), button("delete", "Sil", { danger: true, off: !canDo(doc, "delete"), tip: blocks.delete })] : [];
@@ -1028,17 +1089,17 @@
     if (act === "reject") return post(doc, "reject", `${number} reddedildi olarak işaretlendi.`);
     if (act === "reopen") return post(doc, "reopen", `${number} için ret geri alındı.`);
     if (act === "close") {
-      if (!(await HOF.confirm({ title: "Kalanı Kapat", message: `${number} siparişinin faturalanmamış miktarı kapatılacak; Yeniden Aç ile geri alınır. Alınan kapora müşterinin alacağı olarak durur.`, confirmLabel: "Kalanı Kapat", safeFocus: true }))) return;
-      return post(doc, "close", `${number} kapatıldı.`);
+      const what = cancels(doc) ? `${number} siparişi iptal edilecek` : `${number} siparişinin faturalanmamış miktarı kapatılacak`;
+      if (!(await HOF.confirm({ title: doc.closeLabel, message: `${what}; Yeniden Aç ile geri alınır. Alınan kapora müşterinin alacağı olarak durur.`, confirmLabel: doc.closeLabel, safeFocus: true }))) return;
+      return post(doc, "close", cancels(doc) ? `${number} iptal edildi.` : `${number} kapatıldı.`);
     }
     if (act === "open") return post(doc, "open", `${number} yeniden açıldı.`);
-    if (act === "collect") return HOF.accounts?.collect(doc.accountId, { note: `${number} siparişi için kapora` });
+    if (act === "collect") return HOF.accounts?.collect(doc.accountId, { note: `${number} siparişi için kapora`, deposit: true });
     if (act === "invoice") return toInvoice(doc.id);
     if (act === "whatsapp") return shareWhatsapp(doc, target.dataset.wa);
     if (act === "email") return shareEmail(doc);
   }
   function toInvoice(id) {
-    if (!fromOrder()) return;
     modal?.close();
     return HOF.invoices.fromOrder(id);
   }
@@ -1070,9 +1131,7 @@
   function shareEmail(doc) {
     const mail = String(doc.party?.email || "").trim();
     if (!mail) return HOF.toast(doc.accountId ? "Alıcının e-posta adresi yok; cari kartına yazıp belgeyi Düzenle ile yeniden kaydedin." : "Alıcının e-posta adresi yok; Düzenle ile yazın.", { type: "error" });
-    downloadPdf(doc);
-    window.location.href = `mailto:${encodeURIComponent(mail)}?subject=${encodeURIComponent(`${names(doc.kind).one} ${doc.number}`)}&body=${encodeURIComponent(shareText(doc, "\n\n"))}`;
-    HOF.toast("PDF indirildi; açılan e-posta penceresine ekleyip gönderin.", { type: "info", timeout: 6000 });
+    return HOF.sendMail({ to: mail, subject: `${names(doc.kind).one} ${doc.number}`, body: shareText(doc, "\n\n"), download: () => downloadPdf(doc) });
   }
 
   // ---------- Kabul ----------
@@ -1080,7 +1139,7 @@
   function acceptForm(doc) {
     const linked = Boolean(doc.accountId && !doc.accountDeleted);
     const state = { requestId: HOF.requestId(), candidates: [], canCreate: true, asked: "", choice: "", expiredOk: false, busy: false, account: null };
-    const why = fromOrder() ? "" : "Kaydet ve Hemen Faturala: faturaya dönüştürme bu sürümde henüz açılmadı.";
+    const why = HOF.can("invoices.manage") ? "" : `Kaydet ve Hemen Faturala: ${NO_INVOICE}`;
     const box = HOF.modal({
       title: "Teklif Kabul Edildi",
       eyebrow: doc.number,
@@ -1118,6 +1177,7 @@
         .map(item => option(item.id, `${item.name}${item.refNo ? ` · No ${item.refNo}` : ""}`, [item.phone, item.taxNo ? `Vergi No ${item.taxNo}` : "", item.typeLabel, (item.reasons || []).map(reason => REASONS[reason]).filter(Boolean).join(", ")].filter(Boolean).join(" · ")))
         .join("")}${state.canCreate ? option("new", "Yeni Cari Aç", "Teklifteki bilgilerle ayrı bir cari açılır") : '<small class="hof-muted">Yeni cari açmak için Cari Yönetimi yetkisi gerekir; listeden ya da aşağıdaki kutudan bir cari seçin.</small>'}`;
     }
+    const typedAccount = () => (state.account ? "" : form.querySelector("[data-acc-query]")?.value.trim() || "");
     form.querySelector("[data-cancel]").onclick = () => box.close();
     form.addEventListener("input", event => {
       error.textContent = "";
@@ -1126,7 +1186,7 @@
     form.addEventListener("change", event => {
       if (event.target.name !== "candidate") return;
       state.choice = event.target.value;
-      if (state.account) {
+      if (state.account || typedAccount()) {
         const wanted = state.choice;
         picker?.setAccount(null);
         state.choice = wanted;
@@ -1138,12 +1198,22 @@
       updatedAt: doc.updatedAt,
       orderDate: form.elements.orderDate.value,
       deliveryDate: form.elements.deliveryDate.value,
-      lines: doc.lines.map((line, index) => ({ id: line.id, qty: form.querySelector(`[data-qty="${index}"]`).value.trim() || "0" })),
+      lines: doc.lines.map((line, index) => ({ id: line.id, qty: form.querySelector(`[data-qty="${index}"]`).value.trim() })),
       ...(linked ? {} : state.account ? { accountId: state.account.id } : state.choice === "new" ? { newAccount: true, seen: state.candidates.map(item => item.id) } : state.choice ? { accountId: state.choice } : {}),
       ...(state.expiredOk ? { expiredOk: true } : {}),
     });
     async function submit(invoice) {
       if (state.busy) return;
+      const refuse = (message, node) => {
+        error.textContent = message;
+        focusNode(node);
+      };
+      const wrong = HOF.dateProblem(form);
+      if (wrong) return refuse(wrong.message, wrong.input);
+      if (!form.elements.orderDate.value) return refuse("Sipariş Tarihi'ni yazın.", form.elements.orderDate);
+      const blank = [...form.querySelectorAll("[data-qty]")].find(input => !input.value.trim());
+      if (blank) return refuse(`“${doc.lines[Number(blank.dataset.qty)].name}” için kabul edilen miktarı yazın; siparişe girmeyecekse 0 yazın.`, blank);
+      if (typedAccount()) return refuse(`“${typedAccount()}” listeden seçilmedi. Cariyi listeden seçin; ${state.choice ? "yukarıdaki işaretli seçenek geçerliyse" : "yeni cari açılacaksa"} kutuyu boşaltın.`, form.querySelector("[data-acc-query]"));
       error.textContent = "";
       if (state.candidates.length && !state.choice && !state.account) {
         error.textContent = state.canCreate ? "Listeden müşteriyi seçin ya da Yeni Cari Aç'ı işaretleyin." : "Listeden müşteriyi seçin.";

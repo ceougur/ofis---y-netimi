@@ -4,6 +4,7 @@
 // kart haritası (ledgerPlansByAccount). Bellekler ÖRNEKTE (modül düzeyinde değil — iki şirket aynı süreçte): taksit servisi kayıt anında BİR örnek kurar (bellek ömrü aynı);
 // lib/obligation-input.mjs kendi örneğini gerekince kurar (kuyruğun kendi kendine kuran yolu). İçe aktarım yalnız lib/accounts.mjs ve lib/money.mjs (lib/bank/doubtful.mjs yok — döngü yok).
 import { accountLedger } from "./accounts.mjs";
+import { writtenBy } from "./as-of.mjs";
 import { roundMoney } from "./money.mjs";
 import { oldRulePinnedPlans } from "./ledger-opening.mjs";
 
@@ -18,7 +19,7 @@ export function createAccountLines({ store }) {
               ${STOCK_REASON_SQL} AS stockReason
        FROM account_entries e LEFT JOIN users u ON u.id = e.created_by WHERE e.account_id = ? ORDER BY e.date, e.created_at, e.rowid`,
       accountId,
-    );
+    ).filter(entry => writtenBy(store, entry.createdAt, entry.sourceId));
   function entriesByAccount(scope, args) {
     const entries = new Map();
     // v2.0.22: yol ve "Kapatılacak Fatura" bağı da (Cari kartındaki defterle aynı satır; fatura kapamada kullanılır).
