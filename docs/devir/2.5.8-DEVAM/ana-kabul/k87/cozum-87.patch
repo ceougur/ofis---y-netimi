@@ -1,0 +1,253 @@
+diff --git a/server/lib/obligation-queue.mjs b/server/lib/obligation-queue.mjs
+index 4913a8bb3..803036524 100644
+--- a/server/lib/obligation-queue.mjs
++++ b/server/lib/obligation-queue.mjs
+@@ -1178,9 +1178,9 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
+     }
+   }
+   // 0: Mahsup Et — iki belgeyi birlikte kapatır.
+-  for (const offset of offsets) {
++  const applyOffset = offset => {
+     const amount = cents(offset.amount);
+-    if (!(amount > 0)) continue;
++    if (!(amount > 0)) return;
+     const a = itemByKey.get(`inv:${offset.invoiceId}`);
+     // 2.5.2 KTA-HAZIR — İş 9 (BM-D4C4-9 = A; d4c4-rapor §16 / §27): Mahsup Et satırı karşı belgeyi `counter_type = 'entry'` ile saklar (Mahsup penceresi devir kalemini
+     // Borç Yaz / Alacak Yaz satırı olarak sunar); fatura sınıfı devir kalemi ise kuyrukta `inv:<satır kimliği>` anahtarıyla kurulur (withDevir (3), BM-T2-1 = (b)) — `line:` araması
+@@ -1206,9 +1206,9 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
+         const side = free.side === "r" ? "p" : "r";
+         add({ key: `offset-cut:${offset.id}`, kind: "payment", lineId: `offset-cut:${offset.id}`, line: { id: `offset-cut:${offset.id}`, date: offset.date, label: offset.label || "Mahsup", note: offset.note || "", method: "", origin: "offset" }, sign: free.sign, side, due: false, role: { recvDue: false, recvPay: side === "r", payDue: false, payPay: side !== "r" }, amount: cut, date: offset.date, vade: offset.date, at: String(offset.createdAt || offset.date || ""), rank: sorted.length, cls: 2, born: offset.date, lockFreed: true, lockDay: lock, offsetCut: true });
+       }
+-      continue;
++      return;
+     }
+-    if (!a || !b) continue;
++    if (!a || !b) return;
+     // 2.5.2 KİLİT TUR 4b-2 — S-K3-1 = A (kullanıcı 03.12.2026 03:57 UTC, AYNEN: "sorularına önerini uygula" — "kilitten sonraki Mahsup Et alış faturasını kapatır, satış tarafının kesilen kısmı
+     // bağsız tahsilat gibi en eski açık alacağa") + S-KS35-6 = A (kullanıcı 03.12.2026 14:12 UTC, AYNEN: "ÖNERİLERİNİ UYGULA" — "S-K3-1 = A alış yönünde de simetrik"): mahsubun YALNIZ BİR
+     // tarafı kilitli dönemdeyse (tarihi ≤ L — bondLockOf, mahsubun günü) o taraf yalnız KİLİT ANINDAKİ açığını alır; kilitsiz taraf mahsubun tamamını alır; kesilen kısım kilitli tarafın
+@@ -1236,17 +1236,18 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
+         const receivable = locked.side === "r";
+         add({ key: `offset-cut:${offset.id}`, kind: "payment", lineId: `offset-cut:${offset.id}`, line: { id: `offset-cut:${offset.id}`, date: offset.date, label: offset.label || "Mahsup", note: offset.note || "", method: "", origin: "offset" }, sign: locked.sign > 0 ? -1 : 1, side: locked.side, due: false, role: { recvDue: false, recvPay: receivable, payDue: false, payPay: !receivable }, amount: cut, date: offset.date, vade: offset.date, at: String(offset.createdAt || offset.date || ""), rank: sorted.length, cls: 2, born: offset.date, lockFreed: true, lockDay: lock, offsetCut: true });
+       }
+-      continue;
++      return;
+     }
+     let take = Math.min(amount, a.left, b.left);
+     if (lock && a.date <= lock && lockCaps?.has(`off:${offset.id}`)) take = Math.min(take, linkCap({ id: `off:${offset.id}` }, a));
+     else if (lock && a.date <= lock && !lockCaps) lockLinks.push({ id: `off:${offset.id}`, targetKey: a.key, lock });
+     if (take > 0) {
++      for (const doc of [a, b]) markOnCard(doc, take);
+       close(a, payer, take, "offset");
+       close(b, payer, take, "offset");
+       lockTook(`off:${offset.id}`, a, take);
+     }
+-  }
++  };
+   // 1: faturaya bağlı ödemeler; 1c kart tahsilatı (taksitli faturanın kart tahsilatı da faturaya bağlı ödemedir); en son iadelerin asıl faturaya mahsubu (K1: "iadeler bağlı
+   // ödemelerden SONRA").
+   // §19.2 (P-2 / BULGU-1): iadenin asıl faturaya mahsubu (sıra 4) faturanın Mevcut Borç kartlarınca TUTULAN kısmına dokunmaz — tutulan = kartın ön geçişteki kapsamı (forced; kartın açıldığı
+@@ -1258,6 +1259,14 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
+   // faturanın Tahsilat Ekle'si, faturaya bağlı çek / senet / ciro) faturanın Mevcut Borç kartlarınca TUTULAN kısmına dokunmaz — tutulan = yukarıdaki ile AYNI ölçü (kartın ön geçişte tükettiği − o
+   // faturanın iadelerinin o karttan kestiği, kapasiteyle sınırlı), kesinti olsun olmasın. Ön geçiş yoksa (bağ karttan önce yazılmış) boş: davranış AYNEN.
+   const linkHolds = new Map();
++  // S-258-9 = A, S-258-62 = A: Mahsup Et'in kart dışındaki açığı aşan payı faturanın kartındaki taksitleri kapatmıştır; o pay artık kartça tutulan kısım değildir. Sayılınca sonraki iadenin payı açıkta
++  // kalıyor, müşterinin başka kartını kapatıyordu.
++  const offsetOn = new Map();
++  const markOnCard = (doc, take) => {
++    const cut = cutList.reduce((sum, row) => (row.original === doc.invoiceId ? sum + [...row.cuts.values()].reduce((a, b) => a + b, 0) : sum), 0);
++    const share = Math.min(linkHolds.get(doc.key) || 0, take - Math.max(0, doc.left - (linkHolds.get(doc.key) || 0) - cut));
++    if (share > 0) offsetOn.set(doc.key, (offsetOn.get(doc.key) || 0) + share);
++  };
+   if (forced) {
+     const cutBy = new Map();
+     for (const row of cutList) for (const [planId, value] of row.cuts) cutBy.set(`${planId}|${row.original}`, (cutBy.get(`${planId}|${row.original}`) || 0) + value);
+@@ -1290,6 +1299,10 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
+     }
+   }
+   const deferred = link => link.order === 3 && firstReturn.has(link.targetKey) && bornAt(link.from.line) > firstReturn.get(link.targetKey);
++  // S-258-9 = A: aynı sıra Mahsup Et'te de. İadeden sonra yazılmış mahsup iadeden sonra ayrılır: iade kart dışındaki açığı kapatmıştır, mahsup faturanın kendi kartından düşer. Önce ayrılınca iadenin payı
++  // açıkta kalıyor, müşterinin başka kartını kapatıyordu.
++  const lateOffset = offset => [offset.invoiceId, offset.counterType === "invoice" ? offset.counterId : ""].some(id => firstReturn.has(`inv:${id}`) && String(offset.createdAt || offset.date || "") > firstReturn.get(`inv:${id}`));
++  for (const offset of offsets) if (!lateOffset(offset)) applyOffset(offset);
+   const capped = new Set();
+   // S-258-62 = A: Mevcut Borç kartı açıldıktan sonra yazılmış, asıl faturası hiçbir kartta olmayan iade. Para, ödendiği gün sayıldığı borçta kalır; iadenin karşılıksız bıraktığı kısım iade günü serbest
+   // kalır ve o gün açık olan, vadesi önce gelen borca geçer (returnLate). Karttaki faturanın iadesi yukarıdaki kesim kayıtlarıyla.
+@@ -1358,7 +1371,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
+         continue;
+       }
+       // §19.2 (sıra 4) / §22 (sıra 3): kartça tutulan kısım. Sıra 3 bağı tutulan yüzünden kesildiyse aynı faturada sıra 4 de onu korur (iade kartın kısmını kapatmasın — kart para dışı kırpılırdı).
+-      const held = order === 4 ? Math.max(holds.get(target.key) || 0, capped.has(target.key) ? linkHolds.get(target.key) || 0 : 0) : order === 3 ? linkHolds.get(target.key) || 0 : 0;
++      const held = order === 4 ? Math.max(0, Math.max(holds.get(target.key) || 0, capped.has(target.key) ? linkHolds.get(target.key) || 0 : 0) - (offsetOn.get(target.key) || 0)) : order === 3 ? linkHolds.get(target.key) || 0 : 0;
+       const avail = Math.max(0, Math.min(target.left - held, link.from.left));
+       // Tutulan kısım yüzünden mahsup edilemeyen pay faturayı AŞAN ödeme değildir (iadenin kendi açığı — carinin avansı; bağlı ödemede kuyrukta bağsız dağılan pay).
+       const blocked = Math.min(target.left, link.from.left) - avail;
+@@ -1582,7 +1595,8 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
+     }
+   }
+   invoiceLinks(4);
+-  // §22: kartça tutulan faturada iadeden SONRA yazılmış bağlı ödemeler.
++  // §22: kartça tutulan faturada iadeden SONRA yazılmış mahsuplar ve bağlı ödemeler.
++  for (const offset of firstReturn.size ? offsets : []) if (lateOffset(offset)) applyOffset(offset);
+   if (firstReturn.size) invoiceLinks(3, { late: true });
+   // 1p: POS komisyonu yalnız bağlandığı komisyon faturasına.
+   for (const link of linkList) {
+@@ -2027,8 +2041,11 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
+   // karşılanıyorsa o kadarı avansla ödenmiş sayılır; önce bu geçişte zaten yazılmış ön ödeme (preA) kendi payını ayırır (aynı para iki kartta sayılmasın).
+   const measured = [...cards.values()].filter(row => row.kind === "cover" && row.measure).sort((a, b) => (a.at === b.at ? a.rank - b.rank : a.at < b.at ? -1 : 1));
+   for (const card of measured) {
+-    const { preA, overhang, preDebt, set } = card.measure;
+-    let claim = preA + card.leftover;
++    const { preA, overhang, preDebt, short, set } = card.measure;
++    // S-258-9 = A: kartın kendi borcundan Mahsup Et'in düştüğü pay avansla ödenmiş değildir: müşterinin başka borcuna alınmış parayla karşılanmaz.
++    const netted = [...(short || [])].reduce((sum, [key, amount]) => sum + Math.min(amount, (itemByKey.get(key)?.closures || []).reduce((part, c) => (c.mode === "offset" && !c.reverse && c.payer.at > String(card.at || "") ? part + c.amount : part), 0)), 0);
++    const owed = Math.max(0, card.leftover - netted);
++    let claim = preA + owed;
+     if (!(claim > 0) && !card.wholeShort) continue;
+     for (const target of set) {
+       if (!(claim > 0)) break;
+@@ -2037,7 +2054,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
+       target.advClaimed = (target.advClaimed || 0) + take;
+       claim -= take;
+     }
+-    let advance = Math.max(0, card.leftover - claim);
++    let advance = Math.max(0, owed - claim);
+     if (card.wholeShort) {
+       const { debt, amount, money } = card.wholeShort;
+       const spare = Math.min(amount, Math.max(0, money - (debt.advClaimed || 0)));
+diff --git a/server/routes/invoices.mjs b/server/routes/invoices.mjs
+index 0b760320e..aeff94979 100644
+--- a/server/routes/invoices.mjs
++++ b/server/routes/invoices.mjs
+@@ -2678,6 +2678,15 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+   }
+   // 2.5.5 (S-KD3-3 = a: devirli = devirsiz): asıl faturası arşivde olan iadenin kapsam durumu — aynı kapama defteri, devrin geçmişiyle birleşik girdiden (lib/devir/history.mjs mergeHistory). Geçmişi
+   // olmayan (2.5.4 ve öncesiyle devredilmiş) dosyada null: iade bugünkü gibi yazılır.
++  // İptal edilecek faturayı içine almış Mevcut Borç kartları: [kart kimliği, pay]. İptalle faturanın Mahsup Et fişleri de kalkar; kartlar o fişler yokmuş gibi okunur (tamamı mahsupla kapanmış faturanın
++  // kartı borç sırasında borçsuz görünür, yine de o işin kartıdır).
++  function coversAtCancel(row, user) {
++    const own = offset => offset.invoiceId === row.id || (offset.counterType === "invoice" && offset.counterId === row.id);
++    const input = accountSettleInput(row.accountId, ledgerFor(row.accountId), today(), { withDue: true });
++    if (!(input.offsets || []).some(own)) return plans().invoiceCovers(row.accountId, row.id, coverState(row.id)?.coveredBy, user);
++    const bare = { ...input, offsets: input.offsets.filter(offset => !own(offset)) };
++    return plans().invoiceCovers(row.accountId, row.id, settle(bare).get(row.id)?.coveredBy, user, buildObligations(withExtras(bare, obligationExtras(row.accountId), row.accountId))?.coverage);
++  }
+   function pastCoverState(accountId, archiveId) {
+     if (legacyClosing || !plans()?.shrinkPlan) return null;
+     const { devir, lines, invoices, links, chequeEvents, reversals, offsets, dueDates, today: day } = withExtras(accountSettleInput(accountId, ledgerFor(accountId), today()), obligationExtras(accountId, null, { history: "all" }), accountId);
+@@ -4428,7 +4437,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+       // 2.5.0 Ç7b tur 3 — S206 / S210 / S211 = A: faturayı içine almış Mevcut Borç kartları iptalden ÖNCE kart / bağ defterinden okunur (coverState — iadedeki okumanın aynısı);
+       // carinin açık Mevcut Borç kartı yoksa okunmaz (ders 47).
+       const saleKind = invoice.kind === "sale" || invoice.kind === "smm";
+-      const coverIds = saleKind && plans()?.hasOpenCover?.(invoice.accountId) && mayBeCovered(invoice) ? plans().invoiceCovers(invoice.accountId, invoice.id, coverState(invoice.id)?.coveredBy, user).map(([planId]) => planId) : [];
++      const coverIds = saleKind && plans()?.hasOpenCover?.(invoice.accountId) && mayBeCovered(invoice) ? coversAtCancel(invoice, user).map(([planId]) => planId) : [];
+       const cardPrices = stock()?.invoiceStock?.pricesOf(invoice.id) || [];
+       const returnAt = invoice.kind === "sale_return" ? store.get("SELECT MIN(created_at) AS at FROM account_entries WHERE source = 'invoice' AND source_id = ?", invoice.id)?.at || "" : "";
+       reverseEffects(user, invoice, touched, { force, paidCard });
+@@ -5454,7 +5463,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+   // Carinin açık Mevcut Borç kartı yoksa okunmaz (ders 47).
+   function coverCancelText(row, user) {
+     if (!(row.kind === "sale" || row.kind === "smm") || !plans()?.hasOpenCover?.(row.accountId) || !mayBeCovered(row)) return "";
+-    const shares = plans().invoiceCovers(row.accountId, row.id, coverState(row.id)?.coveredBy, user);
++    const shares = coversAtCancel(row, user);
+     return shares
+       .map(([planId, share]) => {
+         const plan = store.get("SELECT name, total, (SELECT COALESCE(SUM(CASE WHEN e.kind = 'in' THEN e.amount ELSE -e.amount END), 0) FROM plan_entries e WHERE e.plan_id = p.id) AS paid FROM plans p WHERE p.id = ? AND p.deleted_at IS NULL AND p.status = 'active' AND p.covers_balance = 1 AND p.invoice_id = ''", planId);
+diff --git a/server/routes/plans.mjs b/server/routes/plans.mjs
+index 817d6f7d3..56197e095 100644
+--- a/server/routes/plans.mjs
++++ b/server/routes/plans.mjs
+@@ -2791,9 +2791,12 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
+   }
+   // Faturayı içine almış Mevcut Borç kartları (fatura iptali, S206 = A): shares = taksitlerin faturadaki payı (kart / bağ defteri). Taksitleri faturadan artık pay taşımayan ama bölünmemiş kısmı hâlâ
+   // faturada duran kart da: [kart kimliği, pay].
+-  function invoiceCovers(accountId, invoiceId, shares, user) {
+-    const out = new Map(Object.entries(shares || {}).filter(([, value]) => Number(value) > 0.005));
+-    for (const [planId, row] of coverageNow(accountId, user) || []) if (row.wholeOn?.[`inv:${invoiceId}`] > 0.005) out.set(planId, roundMoney((Number(out.get(planId)) || 0) + row.wholeOn[`inv:${invoiceId}`]));
++  function invoiceCovers(accountId, invoiceId, shares, user, view = coverageNow(accountId, user)) {
++    const key = `inv:${invoiceId}`;
++    // Kartın hangi borcu taşıdığı borç sırasından okunur: önce açılmış kartın taksitleri daha yazılmamışsa kapama defteri o kartın faturasını sonraki işin kartında görür; o kart iptalle kapanmaz.
++    const other = planId => view?.get(planId)?.debts?.length > 0 && !view.get(planId).debts.includes(key);
++    const out = new Map(Object.entries(shares || {}).filter(([planId, value]) => Number(value) > 0.005 && !other(planId)));
++    for (const [planId, row] of view || []) if (row.wholeOn?.[key] > 0.005) out.set(planId, roundMoney((Number(out.get(planId)) || 0) + row.wholeOn[key]));
+     return [...out];
+   }
+   // Düzenlenecek faturanın kartlardaki payı (kart → shareOf); yalnız bölünmemiş kısımda duran payı varsa.
+diff --git a/test/iade-kendi-karti-258.test.mjs b/test/iade-kendi-karti-258.test.mjs
+index f3f48a5e4..cbce2af8f 100644
+--- a/test/iade-kendi-karti-258.test.mjs
++++ b/test/iade-kendi-karti-258.test.mjs
+@@ -51,6 +51,9 @@ const S_BORC = (...son) => [borc("10.09", 600, "05.11"), kart("11.09", 600, [["0
+ // P — peşinatı cari kartından alınmış, kalanı kart açılıp taksitlenmiş iş (100 peşinat, kart 600 ya da 500): peşinat kart dışında ödenmiştir, kesim kuralı aynıdır.
+ const P = is => [is("01.09", 700, "05.11"), tahsilat("02.09", 100), kart("03.09", 600, [["01.12", 100], ["01.01", 100], ["01.02", 100]])];
+ const P2 = is => [is("01.09", 600, "01.10"), tahsilat("02.09", 100), kart("03.09", 500, [["10.11", 250], ["10.12", 250]]), parcaliFatura("04.09", 400, "03.10"), kart("05.09", 400, [["20.10", 400]])];
++// T — kartı açılmış, taksitleri daha yazılmamış iş; ardından taksitli iş.
++const TAKSITSIZ = [parcaliFatura("01.09", 560, "19.12"), kart("02.09", 560, [])];
++const SONRAKI = [parcaliFatura("10.09", 370, "28.12"), kart("11.09", 370, [["20.10", 370]])];
+ const ayni = tutar => [tutar, tutar, tutar];
+ 
+ // Beklenen: [Gecikmiş Borç (26.10, 25.11, 20.01, 20.02, 12.05), bakiye, ...kart [Tutar, Alınan, Kalan]] — ELLE.
+@@ -104,6 +107,14 @@ const H = {
+   // Fatura iptal edilince serbest kalan 160'ın 40'ı, birinci işin kartından para alındıkça öbür işin kartına geçer; o kartın bölünmemiş 250'si açık kalır.
+   "fatura iptal, sonra öbür karttan 30 ve 110": { adim: [borc("03.09", 400, "18.01"), kart("04.09", 400, [["05.10", 20], ["16.10", 20]]), tahsilat("05.09", 250), parcaliFatura("06.09", 370, "06.01"), kart("07.09", 370, [["03.10", 70], ["18.10", 70]]), tahsilat("08.09", 160), borc("09.09", 500, "16.12"), kart("10.09", 500, [["16.09", 120], ["03.10", 130]]), faturaIptal("14.09", 0), karttan("20.09", 0, 30), karttan("30.09", 0, 110)], bekle: [[100, 100, 350, 350, 350], 350, [400, 400, 0], null, [500, 150, 350]] },
+   // İade kilitten / devirden sonra: geçen yılın ödemesi sayıldığı borçta kalır, kartın Tutar'ı küçülmez (S-KLDK-2 = A), Kalan'ı düşer.
++  // İlk işin kartı açılmış ama taksitleri daha yazılmamış, sonraki işin kartı 20 Ekim'e taksitli: ilk işin faturası iptal edilince yalnız ONUN kartı kapanır (kapama defteri o faturayı sonraki
++  // kartın taksitinde görür; ona bakan kod iki kartı da kapatır: Gecikmiş 0, borcun kartı yok).
++  "taksiti yazılmamış ilk iş iptal": { adim: [...TAKSITSIZ, ...SONRAKI, faturaIptal("15.09", 0)], bekle: [[370, 370, ...ayni(370)], 370, null, [370, 0, 370]] },
++  "taksiti yazılmamış ilk iş iptal, sonraki karttan 170 alınmış": { adim: [...TAKSITSIZ, ...SONRAKI, karttan("12.09", 1, 170), faturaIptal("15.09", 0)], bekle: [[200, 200, ...ayni(200)], 200, null, [370, 170, 200]] },
++  "taksiti yazılmamış ilk iş iptal, cariden 500 alınmış": { adim: [...TAKSITSIZ, ...SONRAKI, tahsilat("12.09", 500), faturaIptal("15.09", 0)], bekle: [[0, 0, ...ayni(0)], -130, null, [370, 370, 0]] },
++  "taksiti yazılmamış ilk iş iptal, sonraki kart iki borçlu": { adim: [...TAKSITSIZ, parcaliFatura("10.09", 370, "28.12"), borc("10.09", 130, "30.12"), kart("11.09", 500, [["20.10", 500]]), faturaIptal("15.09", 0)], bekle: [[500, 500, ...ayni(500)], 500, null, [500, 0, 500]] },
++  "taksiti yazılmamış ilk iş, sonraki iş iptal": { adim: [...TAKSITSIZ, ...SONRAKI, faturaIptal("15.09", 1)], bekle: [[0, 0, ...ayni(560)], 560, [560, 0, 560], null] },
++  "üç iş, ortadakinin taksiti yazılmamış, ortadaki iptal": { adim: [parcaliFatura("01.09", 470, "07.02"), kart("02.09", 470, [["14.10", 140], ["11.11", 140]]), tahsilat("03.09", 140), parcaliFatura("04.09", 560, "19.12"), kart("05.09", 560, []), tahsilat("06.09", 110), parcaliFatura("10.09", 370, "28.12"), kart("11.09", 370, [["20.10", 370]]), faturaIptal("15.09", 1)], bekle: [[370, 400, 400, 590, 590], 590, [470, 250, 220], null, [370, 0, 370]] },
+   "Ocak'ta: ikinci kartından 300, tamamı iade, iade iptal": { adim: [...O1, ...O2, karttan("15.09", 1, 300), iade("10.01", 1, 500), iadeIptal("12.01")], bekle: [[0, 0, 0, 300, 800], 800, [600, 0, 600], [500, 300, 200]] },
+   "Ocak'ta: eski işin malı iade, bölünmemiş 300'ün vadesi önce": { adim: [...eskiFatura, ...yeniIs("01.11", [["01.02", 300]]), iade("10.01", 0, 300)], bekle: [[100, 400, 100, 400, 400], 400, [600, 0, 400]] },
+   "Ocak'ta: vadesi önce, karttan 200, 200 iade": { adim: S(karttan("10.10", 0, 200), iade("10.01", 0, 200)), bekle: [[0, 100, 100, 200, 200], 200, [600, 200, 200]] },
+diff --git a/test/mahsup-ilk-taksit-258.test.mjs b/test/mahsup-ilk-taksit-258.test.mjs
+index c28dee41e..b251cfc38 100644
+--- a/test/mahsup-ilk-taksit-258.test.mjs
++++ b/test/mahsup-ilk-taksit-258.test.mjs
+@@ -3,7 +3,7 @@
+ // "NASIL BOZULUR?": mahsuptan önce / sonra karttan, seçilen taksite, cariden para alınmış · kart kısmen bölünmüş (kalanın vadesi taksitlerin önünde, arasında) · iki mahsup, biri kaldırılır · mahsuptan önce / sonra
+ //   iade · kart açılmadan önce avans · Borç Yaz'ın kartı · iki faturanın iki kartı · hangi borcun olduğu belli olmayan kartlar · şüpheli · Borçta Kalsın · yıl kilidi · devirden önce Ocak'ta mahsup · v2.5.7'nin dosyası.
+ // DERS 59 — HANGİ YANLIŞ KOD GEÇERDİ? Sondan düşen (eski) → dört yol; ödenmiş taksitin yerini de sayan → "önce karttan 200"ün dökümü; yalnız ilk mahsubun gününe bakan → "mahsup, karttan, mahsup, karttan"; seçilen taksiti kaydıran → "3. taksite 400"; bölünmemiş kısmı hep önce sayan → KISMİ;
+-//   hep sonra sayan → VADESİZ KISIM; iadenin küçülttüğünü ikinci kez düşen → İADE SONRA (KISMİ); avansı mahsuba ekleyen → AVANS; öbür faturanın kartından düşen → İKİ FATURA.
++//   hep sonra sayan → VADESİZ KISIM; iadenin küçülttüğünü ikinci kez düşen → İADE SONRA (KISMİ); avansı mahsuba ekleyen → AVANS; öbür faturanın kartından düşen → İKİ FATURA; mahsuplu işin iadesini öbür işin kartına yazan → İKİ İŞ.
+ import assert from "node:assert/strict";
+ import { mkdtempSync } from "node:fs";
+ import { tmpdir } from "node:os";
+@@ -49,6 +49,9 @@ const TAM = [["01.12", 200], ["01.01", 300], ["01.02", 400]];
+ const S = [parcaliFatura("01.11", 900, "01.12"), elleKart("02.11", 900, TAM)];
+ // Taksitlere bölünmüş 500, bölünmemiş 400 (faturanın vadesiyle).
+ const KISMI = vade => [parcaliFatura("01.11", 900, vade), elleKart("02.11", 900, [["01.12", 200], ["01.02", 300]])];
++// İki iş: 900'ün taksitleri 10 Aralık, 10 Ocak, 1 Şubat (adet = 2: son 300 bölünmemiş); 500'ün 1 Aralık ve 2 Şubat.
++const IKI_IS = (adet = 3) => [parcaliFatura("01.11", 900, "01.02"), elleKart("02.11", 900, [["10.12", 300], ["10.01", 300], ["01.02", 300]].slice(0, adet)), parcaliFatura("03.11", 500, "02.02"), elleKart("04.11", 500, [["01.12", 250], ["02.02", 250]])];
++const IKI = { gec: [250, 250, 850], ocak20: 300, bak: 850 };
+ // gec: 5 Aralık, 5 Ocak, 5 Şubat Gecikmiş; bak: bakiye; kart: taksitlerin kalanı (kart kart); dokum: ilk kartın taksitleri [Alınan, Mahsup / alış]. Hepsi ELLE.
+ const DORT = { gec: [0, 250, 650], bak: 650, kart: [[0, 250, 400]] };
+ const H = {
+@@ -96,6 +99,17 @@ const H = {
+   "iki faturanın iki kartı": { adim: [parcaliFatura("01.11", 600, "01.12"), elleKart("02.11", 600, [["10.12", 150], ["10.01", 450]]), parcaliFatura("03.11", 900, "01.12"), elleKart("04.11", 900, TAM), mahsup("05.11", 250, 1)], gec: [0, 400, 1250], bak: 1250, kart: [[150, 450], [0, 250, 400]] },
+   // İki fatura önce, kartlar sonra: hangisi hangisinin belli değil. 70, ikinci kartın 20 Aralık taksitinden (160 → 90).
+   "borcu belli olmayan iki kart": { adim: [parcaliFatura("01.11", 170, "01.03"), parcaliFatura("02.11", 410, "20.02"), elleKart("03.11", 170, [["01.12", 50], ["10.01", 50]]), elleKart("04.11", 410, [["20.12", 160]]), mahsup("08.12", 70, 1)], gec: [50, 140, 190], bak: 510, kart: [[50, 50], [90]] },
++  // İKİ İŞ: birinci işe mahsup ve iade birlikte; ikinci işin 1 Aralık taksiti öndedir, pay yanlış karta kayarsa görünür. Hepsinde birinci iş 900 − 300 − 250 = 350, ikinci iş 500.
++  "iki iş: mahsup 250, iade 300": { adim: [...IKI_IS(), mahsup("08.11", 250), iade("10.11", 0, 300)], ...IKI, kart: [[0, 50, 300], [250, 250]], ust: [0, 250], ust2: [0, 0] },
++  "iki iş: iade 300, mahsup 250": { adim: [...IKI_IS(), iade("08.11", 0, 300), mahsup("10.11", 250)], ...IKI, kart: [[50, 300], [250, 250]], ust: [0, 250], ust2: [0, 0] },
++  "iki iş: iade 200, mahsup 250, iade 100": { adim: [...IKI_IS(), iade("06.11", 0, 200), mahsup("08.11", 250), iade("10.11", 0, 100)], ...IKI, kart: [[0, 50, 300], [250, 250]], ust: [0, 250], ust2: [0, 0] },
++  "iki iş: mahsup 150, iade 300, mahsup 100": { adim: [...IKI_IS(), mahsup("06.11", 150), iade("08.11", 0, 300), mahsup("10.11", 100)], ...IKI, kart: [[0, 50, 300], [250, 250]], ust: [0, 250], ust2: [0, 0] },
++  "iki iş, kısmen bölünmüş: mahsup 250, iade 300": { adim: [...IKI_IS(2), mahsup("08.11", 250), iade("10.11", 0, 300)], ...IKI, kart: [[0, 50], [250, 250]], ust: [0, 250], ust2: [0, 0] },
++  "iki iş, kısmen bölünmüş: iade 300, mahsup 250": { adim: [...IKI_IS(2), iade("08.11", 0, 300), mahsup("10.11", 250)], ...IKI, kart: [[50], [250, 250]], ust: [0, 250], ust2: [0, 0] },
++  // Birinci işte karşılığı kalmayan 50 (250 + 700 − 900) ikinci işin ilk taksitinden düşer.
++  "iki iş: mahsup 250, iade 700": { adim: [...IKI_IS(), mahsup("08.11", 250), iade("10.11", 0, 700)], gec: [200, 200, 450], bak: 450, kart: [[0], [200, 250]] },
++  // Birinci işe ödenen 110 yalnız birinci kartta Tahsil Edilen'dir; ikinci işin 300'lük mahsubu ikinci kartta Alış'tır.
++  "iki iş, kısmen bölünmüş: birinciye tahsilat 110, ikinciye mahsup 300": { adim: [borcYaz("01.11", 300, "10.01"), elleKart("02.11", 300, [["20.12", 100]]), tahsilat("03.11", 110), parcaliFatura("04.11", 400, "20.12"), elleKart("05.11", 400, [["01.12", 250]]), mahsup("08.11", 300)], gec: [0, 100, 290], bak: 290, kart: [[0], [0]], ust: [110, 0], ust2: [0, 300] },
+   // Şüpheli 300 açık borcun önce vadesi geleninden ayrılır: Ocak 250 + Şubat 50.
+   "şüpheli 300 sonra": { adim: [...S, mahsup("05.11", 250), supheli("10.11", 300)], gec: [0, 0, 350], bak: 650, kart: [[0, 250, 400]] },
+   "Kartı Kapat, Borçta Kalsın": { adim: [...S, mahsup("05.11", 250), kartiKapat("10.12", 0)], gec: [0, 650, 650], bak: 650, kart: [[0, 250, 400]] },
+@@ -117,6 +131,7 @@ describe("2.5.8 ET-17 — Mahsup Et kartın ilk açık taksitinden düşer (devi
+     assert.deepEqual(kartlar.map(kart => kart.items.map(item => Number(item.remaining))), h.kart, "taksitlerin kalanı");
+     assert.equal(kartlar.reduce((sum, kart) => sum + Number(kart.totals.remaining), 0), h.kalan ?? h.bak, "kartların Kalan'ı = borç (S-255-9 = A)");
+     if (h.ust) assert.deepEqual([Number(kartlar[0].totals.paid), Number(kartlar[0].totals.nettedBuy)], h.ust, "kartın üstünde Tahsil Edilen, Alış");
++    if (h.ust2) assert.deepEqual([Number(kartlar[1].totals.paid), Number(kartlar[1].totals.nettedBuy)], h.ust2, "ikinci kartın üstünde Tahsil Edilen, Alış");
+     if (h.dokum) assert.deepEqual(kartlar[0].items.map(item => [Number(item.paid), Number(item.nettedBuy)]), h.dokum, "taksitlerin [Alınan, Mahsup / alış] payı");
+   });
+   it("dört yol bütün ekranlarda aynı (kart, cari, liste, Kalan)", () => {
