@@ -123,7 +123,7 @@ const anahtarDeposu = kutu => ({
 });
 let sira = 0;
 /** Telefonu açar ve girer. base: sunucunun adresi. Dönüş: ekranı okuyan ve dokunan yardımcılar; istek listesi; `ag` (isteği bekletme / koparma). */
-export async function telefonAc(base, { username = "admin", password }) {
+export async function telefonAc(base, { username = "admin", password, depo }) {
   const belge = { odak: null, dinleyen: {}, addEventListener: (tur, is) => (belge.dinleyen[tur] ||= []).push(is) };
   belge.body = new Oge(belge, "body");
   belge.body.innerHTML = /<body>([\s\S]*)<\/body>/.exec(readFileSync(new URL("../../client/mobil/index.html", import.meta.url), "utf8").replace(/<script[\s\S]*?<\/script>/g, ""))[1];
@@ -157,7 +157,7 @@ export async function telefonAc(base, { username = "admin", password }) {
     disconnect() { gozcu.hedef = null; }
   }
   const konum = { pathname: "/mobil/", search: "", hash: "", href: `${base}/mobil/`, origin: base };
-  const pencere = { crypto, scrollY: 0, scrollTo: (_, y) => { pencere.scrollY = y; }, addEventListener() {}, isSecureContext: false, location: konum, matchMedia: () => ({ matches: false }) };
+  const pencere = { crypto, scrollY: 0, scrollTo: (_, y) => { pencere.scrollY = y; }, dinleyen: {}, addEventListener: (tur, is) => (pencere.dinleyen[tur] ||= []).push(is), localStorage: depo, isSecureContext: false, location: konum, matchMedia: () => ({ matches: false }) };
   for (const [ad, deger] of Object.entries({ document: belge, window: pencere, location: konum, history: { replaceState() {} }, navigator: { userAgent: "", maxTouchPoints: 0 }, screen: { width: 390, height: 844 }, getComputedStyle: () => ({ fontSize: "16px" }), IntersectionObserver })) {
     Object.defineProperty(globalThis, ad, { value: deger, configurable: true, writable: true });
   }
