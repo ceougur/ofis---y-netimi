@@ -7,7 +7,7 @@ const kutu = (p, C, id, t, g, v) => p.ok("kutu", p.api.put(p.w(`accounts/${C}/en
 if (is === "devir") {
   const { devret } = await import(`${R}/test/fixtures/ikiz-255-ortak.mjs`);
   for (const devirli of [false, true]) for (const ters of [false, true]) {
-    const s = saat("2026-12-01"); const side = await boot({ now: s.now });
+    const s = saat("2026-12-20"); const side = await boot({ now: s.now });
     const co = (await side.api.post("/api/companies", { name: "Deneme" })).data.company.id; const p = islemler(side.api, co);
     const C = await p.cari("Ortak", "supplier"); await p.kayit(C, "in", 10000, "2026-12-01"); await p.fatura(C, "2026-12-05", 1, { rest: "open" }, { kind: "purchase", fiyat: 6000 });
     const eski = (await p.kayit(C, "out", 1000, "2026-12-10", { expense: true, expenseCode: "rent" })).entryId;
@@ -16,7 +16,7 @@ if (is === "devir") {
     for (const [id, t] of ters ? [[b, 4000], [a, 8000]] : [[a, 8000], [b, 4000]]) await kutu(p, C, id, t, "2027-01-05", true);
     const k = await p.ok("kart", p.api.get(p.w(`accounts/${C}`)));
     const r = devirli ? await p.api.put(p.w(`accounts/${C}/entries/${eski}`), { kind: "out", amount: "1000", date: "2026-12-10", method: "cash", cashForce: true, expense: false }) : { status: "-" };
-    console.log(`${devirli ? "devredilmiş" : "devredilmemiş"} · ${ters ? "yeniden eskiye" : "eskiden yeniye"}`.padEnd(40), "bakiye", k.totals.balance, "gider", [a, b].map(id => k.ledger.find(l => l.entryId === id || l.id === id)?.expense?.amount).join(" / "), devirli ? `geçen yılın kutusu: ${r.status} ${r.error || ""}`.slice(0, 200) : "");
+    console.log(`${devirli ? "devredilmiş" : "devredilmemiş"} · ${ters ? "yeniden eskiye" : "eskiden yeniye"}`.padEnd(40), "bakiye", k.totals.balance, "gider", [a, b].map(id => JSON.stringify(k.ledger.find(l => l.entryId === id || l.id === id)?.expense?.amount ?? k.ledger.find(l => String(l.entryId || l.id).includes(id))?.expense ?? null)).join(" / "), devirli ? `geçen yılın kutusu: ${r.status} ${r.error || ""}`.slice(0, 200) : "");
     await p.mutabakat("son");
   }
 } else {

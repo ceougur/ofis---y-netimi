@@ -22,7 +22,7 @@
      const queueWith = own => buildObligations(input().accountInput(accountId, today(), all.flatMap(line => (line.id === paymentId ? own(line) : [line])), { history: "all" }));
      const result = queueWith(line => [{ ...line, date, debit: payMinor / 100, debtFirst: true, measure: true }]);
      const stays = spent(result, paymentId, closure => isMoney(closure) && closure.born <= date);
-@@ -158,6 +158,68 @@
+@@ -158,6 +158,70 @@
      return { id: pair.id, amount: pair.amount, createdBy: pair.createdBy, createdAt: pair.createdAt };
    }
  
@@ -42,12 +42,14 @@
 +   * Carinin from gününden sonraki işaretli ödemelerinin borca giden payı, kutular eskiden yeniye işaretlenmiş olsaydı (kimlik → kuruş). Her ödeme kendi yazılış biçimiyle ölçülür. Cariden
 +   * alınmış para yoksa sıra sonucu değiştirmez: null (gündelik caride ek hesap yok).
 +   */
-+  function orderedShares(accountId, from) {
++  function orderedShares(accountId, from, { dated = false } = {}) {
 +    const all = linesOf(accountId);
-+    const taken = all.filter(line => line.credit > 0 && (line.kind === "in" || line.origin === "cheque")).map(line => line.date).sort()[0];
++    // Devredilmiş yılda alınmış para açılış satırlarının içinde taşınır; geri verilmemiş kalanı aynı ölçü söyler.
++    const opening = store.get("SELECT MIN(date) AS date FROM account_entries WHERE account_id = ? AND devir_run <> ''", accountId)?.date || "";
++    const taken = all.filter(line => line.credit > 0 && (line.kind === "in" || line.origin === "cheque")).map(line => line.date).concat(opening && payableAt(accountId, opening, "", all).received > 0 ? [opening] : []).sort()[0];
 +    // İadesi olan kişide ölçü bugünkü gibi kalır (1.4: kullanıcı istisna saydı).
 +    if (!taken || all.some(line => line.stockReason) || store.get("SELECT 1 AS found FROM invoices WHERE account_id = ? AND kind IN ('sale_return', 'purchase_return') AND status = 'issued'", accountId)) return null;
-+    const wanted = all.filter(line => line.origin === "account" && line.kind === "out" && line.debtFirst && line.date >= from && line.date >= taken).map(line => ({ line, by: markedBy(line.id) })).filter(({ by }) => by !== "offset");
++    const wanted = all.filter(line => line.origin === "account" && line.kind === "out" && line.debtFirst && line.date >= from && (!dated || line.date >= taken)).map(line => ({ line, by: markedBy(line.id) })).filter(({ by }) => by !== "offset");
 +    if (!wanted.length) return null;
 +    const ids = new Set(wanted.map(({ line }) => line.id));
 +    let lines = all.flatMap(line => (line.origin === "expense" && ids.has(line.sourceId) ? [] : [ids.has(line.id) ? { ...line, debtFirst: false } : line]));
@@ -65,7 +67,7 @@
 +   * Yalnız payı o güne kadar bu ölçüye uyan ödeme yeni ölçüye geçer; arada başka kaydı değişmiş olan yerinde kalır. Dönüş: değişen öbür ödemeler.
 +   */
 +  function resplit(user, accountId, from, before, { paymentId = "", sign = 0, dated = false } = {}) {
-+    const after = orderedShares(accountId, from);
++    const after = orderedShares(accountId, from, { dated });
 +    if (!after) return [];
 +    const lock = [period?.lockedUntil?.() || "", period?.devirBase?.() || ""].sort().at(-1);
 +    const rows = rowsOf([...after.keys()]);
@@ -91,7 +93,7 @@
    // ---------- Karşılığını Yaz (go-sozlesme.md §5) ----------
    const isCandidate = item => item.side === "receivable" && item.kind === "payment" && (item.origin === "cheque" || (item.origin === "account" && item.lineKind === "out"));
    const rowsOf = ids => store.all(`SELECT e.id, e.rowid AS seq, e.account_id AS accountId, e.kind, e.amount, e.date, e.note, e.source, e.invoice_id AS invoiceId, e.refund_of AS refundOf, e.created_at AS createdAt, e.gl_reason AS glReason, e.expense_open_minor AS expenseOpen, e.devir_run AS devirRun,
-@@ -289,5 +351,5 @@
+@@ -289,5 +353,5 @@
      }
      return { written, skipped, total: total / 100 };
    }
@@ -124,7 +126,7 @@
 +        // S-258-35 = A: kutu sonradan işaretlenince / kaldırılınca ya da ödenmiş borcun tarihi değişince öbür işaretli ödemelerin borca giden payı da sıraya uyar.
 +        const boxed = Boolean(expense) && expense.mode !== "keep" && !cariChange;
 +        const resplitFrom = boxed || (!cariChange && previous.kind === "credit" && input.kind === "credit" && input.date !== previous.date) ? (input.date < previous.date ? input.date : previous.date) : "";
-+        const sharesWere = resplitFrom ? expenses.orderedShares(account.id, resplitFrom) : null;
++        const sharesWere = resplitFrom ? expenses.orderedShares(account.id, resplitFrom, { dated: !boxed }) : null;
          // 2.5.1 M2 tur 4 — S-DKM2T3-1 = A (28.11 04:49 UTC — KULLANICI KARARIYLA ÖNERİ UYGULANDI, 20:26 yetkisi; AYNEN: "Borç Yaz silme / düzeltmesi de aynı kuralla reddedilsin — bakiye 423,55
          // kalır, ileti aynı dört alanlı düzende"): Değersiz Alacak satırı olan caride Borç Yaz satırının düzeltmesi (tutar düşürme, Alacak'a çevirme, başka cariye taşıma) cariyi eksiye götürüyorsa
          // fatura iptaliyle AYNI denetim (lib/bank/doubtful.mjs writeOffBalanceGuard; işlem bakiyeyi DÜŞÜRDÜ ve sonuç EKSİ). Denetlenen eski cari (taşımada borç onun kartından çıkar).
@@ -184,7 +186,7 @@
        const movesWere = moves();
 +      // S-258-35 = A: ödenmiş alış faturasının tarihi değişince de (Alacak Yaz'ın tarihiyle aynı kural; routes/accounts.mjs).
 +      const resplitFrom = existing.kind === "purchase" && doc.account.id === existing.accountId && doc.date !== existing.issueDate ? [doc.date, existing.issueDate].sort()[0] : "";
-+      const sharesWere = resplitFrom ? accounts()?.expenses?.orderedShares(existing.accountId, resplitFrom) : null;
++      const sharesWere = resplitFrom ? accounts()?.expenses?.orderedShares(existing.accountId, resplitFrom, { dated: true }) : null;
        reverseEffects(user, existing, touched, { force, edit: true, keepPlanId: keepPlan?.id || "" });
        const payment = paymentInput(body, doc, user, { previous: previousLines, keepCheques, existing, at: first?.at || "" });
        const kept = new Set(payment.cheques.map(item => item.id).filter(Boolean));
