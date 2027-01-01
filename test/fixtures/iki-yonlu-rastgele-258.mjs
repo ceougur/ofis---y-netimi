@@ -44,7 +44,8 @@ function taraf(kayitlar, yon, { acikIade = [], geri = new Map(), giden = new Map
   return { borclar, paralar: paralar.sort(sirala) };
 }
 
-/** Dönüş: { acik: her belgenin ve iadenin kalanı (Map kayıt → TL; fatura durumu), net: tek sıradaki açık kalemler }. */
+/** Dönüş: { acik: her belgenin ve iadenin kalanı (Map kayıt → TL; fatura durumu), net: tek sıradaki açık kalemler }; avanssiz: iki tarafın boşta kalan parası birbirini karşılamadan
+ * (S98 kapanmış yılın parasında uygulanmaz: devir ve yıl kilidi o günkü dağılımı tutar). */
 export function model(hepsi) {
   const kayitlar = hepsi.filter(k => !k.yok);
   const ilk = { r: taraf(kayitlar, "r"), p: taraf(kayitlar, "p") };
@@ -71,20 +72,23 @@ export function model(hepsi) {
       }
     }
   }
-  const acik = new Map();
-  for (const x of faturaDurumu(kayitlar, { geri, giden })) if (x.borc || x.k?.tur === "iade") acik.set(x.borc || x.k, (acik.get(x.borc || x.k) || 0) + x.kalan);
-  return { acik, net: tekSira(kayitlar, { geri, giden }) };
+  const kalanlar = secim => {
+    const acik = new Map();
+    for (const x of faturaDurumu(kayitlar, { geri, giden, ...secim })) if (x.borc || x.k?.tur === "iade") acik.set(x.borc || x.k, (acik.get(x.borc || x.k) || 0) + x.kalan);
+    return acik;
+  };
+  return { acik: kalanlar({}), avanssiz: kalanlar({ avansEslesir: false }), net: tekSira(kayitlar, { geri, giden }) };
 }
 
 /** Belgelerin kalanı: her taraf kendi parası ve iadesiyle; boşta kalan bağsız para karşı tarafın boşta kalan bağsız parasıyla aynı sıraya girer (S98 = A: avans da kalemdir, vadesi ödeme günüdür). */
-function faturaDurumu(kayitlar, { geri, giden }) {
+function faturaDurumu(kayitlar, { geri, giden, avansEslesir = true }) {
   const hepsi = ["r", "p"].flatMap(yon => {
     const t = taraf(kayitlar, yon, { geri, giden, yalnizBagli: true });
     return [...t.borclar, ...t.paralar.map(p => ({ ...p, vade: p.gun }))].map(x => ({ ...x, yon }));
   }).sort(sirala);
   const gelen = [];
   const cariden = x => x.k && x.k.tur !== "iade" && !x.k.karttan; // karttan alınan paranın artanı avans sayılmaz, kartın borcunda kalır
-  const kapanir = (x, y) => (x.yon === y.yon ? Boolean(x.borc) !== Boolean(y.borc) : cariden(x) && cariden(y));
+  const kapanir = (x, y) => (x.yon === y.yon ? Boolean(x.borc) !== Boolean(y.borc) : avansEslesir && cariden(x) && cariden(y));
   for (const x of hepsi) {
     for (const y of gelen.filter(o => o.kalan > 0 && kapanir(x, o)).sort(vadeSirasi)) {
       const pay = Math.min(x.kalan, y.kalan);
@@ -252,7 +256,7 @@ function surucu(p, o, x, gun) {
 
 /** Bir müşterinin ekranda gördüğü: her belgenin kalanı (Açık Faturalar + Fatura listesi), kartların Kalan'ı, bakiye, Gecikmiş, takvim; yanında modelin beklediği. */
 async function oku(p, o, ad) {
-  const { acik: beklenen, net } = model(o.defter);
+  const { acik: beklenen, avanssiz, net } = model(o.defter);
   const { headers, rows } = await p.rapor("acik-faturalar", `account=${o.C}`);
   const kalan = new Map(rows.map(row => [row[headers.indexOf("Fatura No")], Number(String(row[headers.indexOf("Kalan")]).replace(/\./g, "").replace(",", ".").replace(/[^\d.-]/g, ""))]));
   const liste = new Map((await p.ok("fatura listesi", p.api.get(p.w(`invoices?tab=all&limit=200&account=${o.C}`)))).invoices.map(row => [row.id, Number(row.open)]));
@@ -265,7 +269,7 @@ async function oku(p, o, ad) {
       const f = listede ? await p.ok("fatura", p.api.get(p.w(`invoices/${k.fatura}`))) : null;
       program = f && Number(f.ownOpen ?? f.open) + (k.kart ? Number(f.noted) || 0 : 0);
     }
-    belgeler.push({ no: k.no, yon: k.yon, kart: Boolean(k.kart || k.ikiKart), program, liste: listede && !k.kart && !k.ikiKart ? liste.get(k.fatura) : null, model: beklenen.get(k) });
+    belgeler.push({ no: k.no, yon: k.yon, kart: Boolean(k.kart || k.ikiKart), program, liste: listede && !k.kart && !k.ikiKart ? liste.get(k.fatura) : null, model: beklenen.get(k), avanssiz: avanssiz.get(k) });
   }
   const { totals } = await p.ok("cari", p.api.get(p.w(`accounts/${o.C}`)));
   const kartlar = [];

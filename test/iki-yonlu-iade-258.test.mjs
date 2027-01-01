@@ -9,6 +9,8 @@ import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
 import { DEVIR_GUNU, alis, borcKarti, cek, elle, faturaya, g, iade, karttan, kos, odeme, once, parcaliFatura, tahsilat, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
 import { diziler, yurut } from "./fixtures/iki-yonlu-rastgele-258.mjs";
+import { settleLedger } from "../server/lib/invoice-settle.mjs";
+import { buildObligations } from "../server/lib/obligation-queue.mjs";
 import { hucreKurus } from "./fixtures/para-254-ortak.mjs";
 
 const satis = (tutar = 1000, vade = "") => parcaliFatura("02.11", tutar, vade);
@@ -66,6 +68,31 @@ async function oku(p, o) {
   for (const id of o.k) kart += (await p.taksitler(id)).kalan / 100;
   return [...o.f.map(f => (o.k.length && f.kind === "sale" ? null : acik.get(f.no) || 0)), bakiye / 100, Number(gecikmis.split("/")[0]) / 100, ...(o.k.length ? [kart] : [])];
 }
+
+// Yazma yolları (kartın hedefi, iadenin kestiği kart) kapama defterini okur: aynı kural orada da (lib/invoice-settle.mjs). Aynı sayılar iki defterde, ekran olmadan.
+const satirlar = ({ tahsil = 1000, odenen = 800, bagli = false } = {}) => ({
+  invoices: [["S", "sale", 1000, ""], ["A", "purchase", 800, ""], ["SI", "sale_return", 300, "S"], ["AI", "purchase_return", 200, "A"]].map(([id, kind, payable, originalId], i) => ({ id, kind, payable, originalId, status: "issued", dueDate: `2026-11-0${i + 1}`, issuedAt: `2026-11-0${i + 1}T10:00:00` })),
+  lines: [
+    { id: "lS", origin: "invoice", kind: "debt", sourceId: "S", date: "2026-11-01", debit: 1000, credit: 0 },
+    { id: "lA", origin: "invoice", kind: "credit", sourceId: "A", date: "2026-11-02", debit: 0, credit: 800 },
+    { id: "lIn", origin: "account", kind: "in", date: "2026-11-03", debit: 0, credit: tahsil },
+    { id: "lOut", origin: "account", kind: "out", date: "2026-11-04", debit: odenen, credit: 0 },
+    { id: "lSI", origin: "invoice", kind: "credit", sourceId: "SI", date: "2026-11-05", debit: 0, credit: 300 },
+    { id: "lAI", origin: "invoice", kind: "debt", sourceId: "AI", date: "2026-11-06", debit: 200, credit: 0 },
+  ].map(line => ({ at: `${line.date}T10:00:00`, ...line })),
+  links: new Map(bagli ? [["lIn", "S"]] : []), today: "2026-11-20",
+});
+describe("2.5.8 ET-63 — kapama defteri kuyrukla aynı", () => {
+  for (const [ad, girdi, bekle] of [
+    ["sorudaki örnek", {}, [0, 0]],
+    ["1.300 tahsilat, 500 ödeme: 300 fazla, alıştan 300 açık", { tahsil: 1300, odenen: 500 }, [0, 300]],
+    ["1.050 tahsilat, 500 ödeme: 50 fazla, alıştan 150 açık", { tahsil: 1050, odenen: 500 }, [0, 150]],
+    // Satışa bağlı 1.000'i iade geri almaz: 300 iade açık kalır ve bağsız ödemeden karşılanır (25.10.2026 kararı K-b): 800 ödemenin 600'ü alışa, 200'ü iadeye.
+    ["tahsilat satışa bağlı", { bagli: true }, [0, 0]],
+  ]) it(ad, () => {
+    for (const [defter, sonuc] of [["kapama defteri", settleLedger(satirlar(girdi))], ["kuyruk", buildObligations(satirlar(girdi))]]) assert.deepEqual(["S", "A"].map(id => sonuc.invoices.get(id).open), bekle, defter);
+  });
+});
 
 describe("2.5.8 ET-63 — iki yönlü iadede ödenmiş fatura açık görünmez", { timeout: 600_000 }, () => {
   for (const devirli of [false, true]) describe(devirli ? `${DEVIR_GUNU} günü devredilmiş` : "devredilmemiş", () => {
