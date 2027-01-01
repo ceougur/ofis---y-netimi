@@ -1,7 +1,7 @@
 // 2.5.8 7-1.11/6 ve ET-20 (S-258-28 = A, kullanıcı: "Tutar önermesin, nedenini yazsın" ve "Payın hangi faturadan ne kadar geldiğini pencerede yazsın"). A 6.000 (%20, KDV 1.000), B 5.500 (%10, KDV 500); elle.
 //
 // NASIL BOZULUR: şüpheliden sonra vadesi erken / geç borç girilir · geç giren borç silinir · oranlar aynıdır · borç şüpheliden önce girilmiştir · kayıt devredilmiştir, borç yeni yılda ve yeni tarihle girilir ·
-//   ilk kayıt silinip yeniden alınır (pay iki faturadan).
+//   ilk kayıt silinip yeniden alınır (pay iki faturadan) · şüpheliden önceki fatura sonradan düzenlenir.
 // DERS 59 (hangi yanlış kod geçerdi?): sonradan girilen her borçta susan → "Geç Vade" · orana bakmayan → "Aynı Oran" · borcun yazım anına bakıp kayda girip girmediğine bakmayan → son hücre · yalnız toplam payı yazan → ET-20.
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
@@ -20,15 +20,15 @@ describe("2.5.8 — Değersiz Alacak'ın KDV payı: nedeni ve faturası", { conc
   let D;
   beforeEach(async () => { D = degersiz(await dosyaAc(FATURA)); D.tik(); });
   afterEach(async () => { await D.close(); removeTestDir(D.yer.root); });
-  const iki = async (q, C, vade, oranB = 10) => { for (const [kdv, son] of [[20, "15"], [oranB, "20"]]) await q.fatura(C, FATURA, { net: 5000, kdv, vade: `${vade}-${son}` }); };
+  const iki = async (q, C, vade, oranB = 10) => { const out = []; for (const [kdv, son] of [[20, "15"], [oranB, "20"]]) out.push(await q.fatura(C, FATURA, { net: 5000, kdv, vade: `${vade}-${son}` })); return out; };
   const sor = async (q, x, tutar, gun) => { const r = await q.form(x.C, x.did, gun, String(tutar)); return [r.vatShareMinor, r.vatShareWhy]; };
 
   it("şüpheliden sonra vadesi erken borç girilirse pay önerilmez, nedeni yazar; borç silinince öneri döner", async () => {
     const x = {};
-    for (const ad of ["Erken Vade", "Geç Vade", "Aynı Oran", "Önce Girilen"]) {
+    for (const ad of ["Erken Vade", "Geç Vade", "Aynı Oran", "Önce Girilen", "Düzenlenen Fatura", "Dönen Fatura"]) {
       x[ad] = { C: await D.cari(ad) };
       if (ad === "Önce Girilen") await D.kayit(x[ad].C, "debt", 5000, FATURA, { dueDate: FATURA });
-      await iki(D, x[ad].C, "2026-11", ad === "Aynı Oran" ? 20 : 10);
+      x[ad].f = await iki(D, x[ad].C, "2026-11", ad === "Aynı Oran" ? 20 : 10);
     }
     D.gun("2026-12-01");
     for (const [ad, k] of Object.entries(x)) k.did = await D.supheliAl(k.C, ad === "Önce Girilen" ? 16500 : ad === "Aynı Oran" ? 12000 : 11500, "2026-12-01");
@@ -37,9 +37,13 @@ describe("2.5.8 — Değersiz Alacak'ın KDV payı: nedeni ve faturası", { conc
     const gec = (await borc("Erken Vade", FATURA)).entryId;
     await borc("Geç Vade", "2026-12-04");
     await D.fatura(x["Aynı Oran"].C, FATURA, { net: 5000, kdv: 20, vade: "2026-11-12" });
+    // Şüpheliden önce kesilmiş fatura sonradan düzenlenirse geç giren borç sayılmaz.
+    await D.duzenle(x["Düzenlenen Fatura"].f[0], { note: "açıklama" });
+    await D.fiyat(x["Dönen Fatura"].f[0], 5001);
+    await D.fiyat(x["Dönen Fatura"].f[0], 5000);
     D.gun("2026-12-10");
     const oku = async () => Object.fromEntries(await Promise.all(Object.entries(x).map(async ([ad, k]) => [ad, await sor(D, k, ad === "Önce Girilen" ? 16500 : ad === "Aynı Oran" ? 12000 : 11500, "2026-12-10")])));
-    const beklenen = { "Erken Vade": [0, GEC], "Geç Vade": [150_000, ""], "Aynı Oran": [200_000, ""], "Önce Girilen": [150_000, ""] };
+    const beklenen = { "Erken Vade": [0, GEC], "Geç Vade": [150_000, ""], "Aynı Oran": [200_000, ""], "Önce Girilen": [150_000, ""], "Düzenlenen Fatura": [150_000, ""], "Dönen Fatura": [150_000, ""] };
     assert.deepEqual(await oku(), beklenen);
     await D.reddedilir(x["Erken Vade"].C, x["Erken Vade"].did, 11500, "2026-12-10", /vadesi daha erken bir borç eklendiği için/);
     await D.yaz("geç giren borcu sil", `accounts/${x["Erken Vade"].C}/entries/${gec}`, undefined, "del");

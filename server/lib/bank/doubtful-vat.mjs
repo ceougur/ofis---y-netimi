@@ -250,13 +250,11 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
       return upTo.some((record, index) => (index < own && enteredAfter(record, row.at)) || (index <= own && lateDebt(record, row.at))) ? [{ row, why: "inserted" }] : [];
     });
   }
-  // 2.5.8 7-1.11/6 (S-258-28 = A): kaydın tuttuğu borçlardan biri kayıt alındıktan SONRA yazılmış ve vadesi erken olduğu için daha eski bir borcun önüne geçmiş mi.
-  function lateBefore(party, records, recordId, past, debts) {
+  // 2.5.8 7-1.11/6 (S-258-28 = A): kaydın tuttuğu borçlardan biri kayıt alındıktan SONRA yazılmış mı. Böyle borç kayda ancak vadesi erken olup kaydın borçlarının önüne geçtiyse girer (borç azalınca
+  // kayıt da küçülür, yerine sonraki borç gelmez). Devrin satırı sayılmaz: yazıldığı an devrin anıdır.
+  function lateDebtIn(party, recordId, past, debts) {
     const bornAt = [...past.records, ...recordsIn(party)].find(row => row.id === recordId)?.at || "";
-    const late = debt => Boolean(bornAt) && debt.at > bornAt && !String(debt.lineId).startsWith("devir-");
-    if (!debts.some(late)) return false;
-    const queue = [...holdingsOf(party, [{ id: "", date: "9999-12-31", remainingMinor: Number.MAX_SAFE_INTEGER }]).values()].flat();
-    return debts.some(debt => late(debt) && queue.slice(queue.findIndex(row => row.key === debt.key) + 1).some(row => !late(row)));
+    return Boolean(bornAt) && debts.some(debt => debt.at > bornAt && !String(debt.lineId).startsWith("devir-"));
   }
   // Kayan satır payı değiştirir mi: carinin borçları birden çok faturadaysa (ya da bir kısmı faturasızsa) ve oranları farklıysa "rate"; oranlar aynı ama satırın payı alınmışsa "taken".
   function shiftEffect(party, records, shifted) {
@@ -347,7 +345,7 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
     const shifted = shiftedBy(party, past, [...past.lost, ...rows.filter(row => !fixed.has(row.recordId))], recordId, holdings);
     const shift = shifted.length ? shiftEffect(party, all, shifted) : "";
     if (shift === "rate") return closed(professional ? "professional" : shifted[0].why);
-    if (lateBefore(party, all, recordId, past, debts) && shiftEffect(party, all, []) === "rate") return closed(professional ? "professional" : "late");
+    if (lateDebtIn(party, recordId, past, debts) && shiftEffect(party, all, []) === "rate") return closed(professional ? "professional" : "late");
     const { taken, outsideMinor } = writeOffPieces({
       pieces: debts.map((debt, index) => ({ invoice: ["", "archive"].includes(apart[index]) ? refs[index].invoice || refs[index].plan : "", key: debt.key, plan: debt.planId, minor: debt.minor })),
       written: rows.filter(row => row.recordId === recordId),

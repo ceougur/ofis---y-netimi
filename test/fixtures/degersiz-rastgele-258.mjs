@@ -87,7 +87,7 @@ export function retBeklenir(o, no, yeni) {
 export async function degersizRastgele({ tohum, adet, boy = 14, degersizsiz = false, dokumler = null }) {
   const D = degersiz(await dosyaAc(gun(0)));
   const R = rng(tohum);
-  const sonuc = { adim: 0, kabul: 0, ret: {}, ikiz: 0, pencerede: 0, retFarkli: 0, ikizFark: [], pencereFark: 0, model: 0, modelDisi: 0, dokumEtkili: 0, kural: 0, kuralRet: 0, kuralFark: [], modelFark: [], dokumler: {} };
+  const sonuc = { adim: 0, kabul: 0, ret: {}, ikiz: 0, pencerede: 0, retFarkli: 0, ikizFark: [], pencereFark: [], model: 0, modelDisi: 0, dokumEtkili: 0, kural: 0, kuralRet: 0, kuralFark: [], modelFark: [], dokumler: {} };
   try {
     D.tik();
     const urun = (await D.yaz("ürün", "stock", { name: "Mal", unit: "Adet", unitPrice: "10", openingQty: "100000", openingCash: false, openingDate: gun(0) })).id;
@@ -230,7 +230,7 @@ export async function degersizRastgele({ tohum, adet, boy = 14, degersizsiz = fa
       if (!a.ciftli || a.kim !== "A") continue;
       if (a.ret.filter(r => !r.startsWith("çift")).join() !== b.ret.join() || a.ret.some(r => r.startsWith("çift"))) { sonuc.retFarkli += 1; continue; }
       const ayni = a.gorunen === b.gorunen;
-      if (a.pencere) { sonuc.pencerede += 1; if (!ayni) sonuc.pencereFark += 1; continue; }
+      if (a.pencere) { sonuc.pencerede += 1; if (!ayni) sonuc.pencereFark.push(`#${a.n} ${a.gorunen} · ikizi: ${b.gorunen} · ${a.adim.map(yaz).join(" · ")}`); continue; }
       sonuc.ikiz += 1;
       if (!ayni) sonuc.ikizFark.push(`#${a.n} ${a.gorunen} · ikizi: ${b.gorunen} · ${a.adim.map(yaz).join(" · ")}`);
     }

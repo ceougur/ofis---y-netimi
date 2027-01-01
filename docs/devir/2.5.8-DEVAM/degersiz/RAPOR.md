@@ -26,7 +26,7 @@ Beş adım da kodlandı, her biri kendi testiyle. Taban 23d041078.
 | 2.5.7'nin dosyası (canlı, devredilmiş, yedekten dönen) | – | hiçbir satır dolmaz, hiçbir sayı oynamaz |
 
 ## 3. Değişen dosyalar
-server/lib: migrations, obligation-queue (closeWriteOff, debtHomeOf), obligation-input (writeOffs), devir/history (isteğe bağlı `w`), bank/doubtful (contextOf, writeOffInvoiceGuard), bank/doubtful-vat (döküm, writtenOn, lateBefore, missing). server/routes: accounts, doubtful. `server/routes/invoices.mjs`: yalnız writeOffGuardOf + dört çağrı satırı + doubtfulHoldingsOf'un `pins`'i (ana oturumla ortak dosya). invoice-advance, plans, istemci dosyaları DEĞİŞMEDİ.
+server/lib: migrations, obligation-queue (closeWriteOff, debtHomeOf), obligation-input (writeOffs), devir/history (isteğe bağlı `w`), bank/doubtful (contextOf, writeOffInvoiceGuard), bank/doubtful-vat (döküm, writtenOn, lateDebtIn, missing). server/routes: accounts, doubtful. `server/routes/invoices.mjs`: yalnız writeOffGuardOf + dört çağrı satırı + doubtfulHoldingsOf'un `pins`'i (ana oturumla ortak dosya). invoice-advance, plans, istemci dosyaları DEĞİŞMEDİ.
 
 ## 4. Beklentisi değişen testler
 - S-258-27: supheli-degersiz-iptal-iade-m2t2 (2 hücre), -m2t3 (2), -m2t4 (1), -m2t5 (2): "başka borç varsa kabul" yerine 409; eski ölçüm, faturası kapanmış ikinci kurulumla korunur.
