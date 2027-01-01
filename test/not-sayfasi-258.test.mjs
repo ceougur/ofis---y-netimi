@@ -303,6 +303,29 @@ describe("ET-30: aynı Dosya No iki sayfada", { concurrency: false }, () => {
     } finally { await kapat(); }
   });
 
+  it("raporda kişinin adı: ikinci sütunu banka, avukat ya da yalnız Adı olan tabloda da düzeltilmiş ad yazar (S-258-106)", async () => {
+    try {
+      const ADLAR = [["Ayşe", "Yılmz"], ["Mehmet", "Kara"], ["Zeynep", "Ak"], ["Ali", "Demir"], ["Fatma", "Çelik"]];
+      // [tablo, başlıklar, satır, düzeltilen alan, yeni değer, ilk iki satırın raporda yazan kaydı]
+      const TABLOLAR = [
+        ["Banka", ["Dosya No", "Alacaklı", "Borçlu", "Tutar"], (a, i) => [`D/${i + 1}`, "Ziraat Bankası A.Ş.", a.join(" "), 100 + i], "Borçlu", "Ayşe Yılmaz", ["D/1 · Ayşe Yılmaz", "D/2 · Mehmet Kara"]],
+        ["Ad Soyad", ["Dosya No", "Adı", "Soyadı", "Durum"], (a, i) => [`E/${i + 1}`, ...a, "Açık"], "Soyadı", "Yılmaz", ["E/1 · Ayşe Yılmaz", "E/2 · Mehmet Kara"]],
+        ["Avukatlı", ["Dosya No", "Avukat", "Müvekkil"], (a, i) => [`F/${i + 1}`, i % 2 ? "Selim Er" : "Derya Us", a.join(" ")], "Müvekkil", "Ayşe Yılmaz", ["F/1 · Ayşe Yılmaz", "F/2 · Mehmet Kara"]],
+        ["Ad Başta", ["Adı", "Durum", "Soyadı"], a => [a[0], "Açık", a[1]], "Soyadı", "Yılmaz", ["Ayşe Yılmaz", "Mehmet Kara"]],
+      ];
+      for (const [ad, basliklar, satir, alan, yeni] of TABLOLAR) {
+        const sayfa = await yukle(ad, [[ad, [basliklar, ...ADLAR.map(satir)]]]);
+        const [ilk, ikinci] = side.store.all("SELECT case_key AS k FROM dataset_rows WHERE dataset_key = ? ORDER BY position", sayfa).map(row => row.k);
+        await must("düzelt", api.post(ek(`${W}/overrides`, `hofPage=${encodeURIComponent(sayfa)}`), { caseKey: ilk, field: alan, value: yeni }));
+        await notYaz(sayfa, ilk, `${ad} 1`);
+        await notYaz(sayfa, ikinci, `${ad} 2`);
+      }
+      const { rows } = await must("notlar", api.get(`${W}/report-center/notlar?preset=all`));
+      const kayitlar = Object.fromEntries(rows.map(row => [row[2], row[1]]));
+      for (const [ad, , , , , beklenen] of TABLOLAR) assert.deepEqual([kayitlar[`${ad} 1`], kayitlar[`${ad} 2`]], beklenen, ad);
+    } finally { await kapat(); }
+  });
+
   it("çok sekmeli ve tek satırlık sayfa: alacaklısı aynı banka olan iki borçlu ayrı kişidir; borçlu ile kefilin satır sırası değişse de kişi aynıdır", async () => {
     try {
       const H = ["Dosya No", "Alacaklı", "Borçlu", "Tutar"];

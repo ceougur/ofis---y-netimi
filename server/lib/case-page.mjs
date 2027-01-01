@@ -57,10 +57,12 @@ function relation(a, b, once) {
 export function peopleOf(store) {
   const once = keeper();
   return {
-    /** Satırın kişisi, ekranda yazdığı gibi; columns'tan (satırın gösterilecek hücreleri) biri zaten kişi ya da kurumsa, kişi kolonu yoksa "". */
+    /** Satırın kişisi, ekranda yazdığı gibi; kişi kolonu (Adı ile Soyadı ayrıysa ikisi de) columns'ta, satırın gösterilecek hücrelerinde zaten varsa ya da hiç yoksa "". */
     nameBeyond(page, row, columns) {
-      const layout = ownLayout(caseAt(store, page, [row], once), once);
-      return columns.some(column => layout.people.includes(column)) ? "" : personText(row.shown, layout);
+      const item = caseAt(store, page, [row], once);
+      const table = once(JSON.stringify(["table", item.place]), () => layoutOf(item.sample)); // ofisin eklediği sütun (Baba Adı) tablonun kişi kolonunun yerine geçmez
+      const layout = table.parts || table.person ? table : ownLayout(item, once);
+      return (layout.parts || [layout.person].filter(Boolean)).every(column => columns.includes(column)) ? "" : personText(row.shown, layout);
     },
     /** Numaranın bu sayfalardaki kaydı hep aynı kişinin mi (satırın yazıldığı sayfa bilinmiyorsa; Kayıt Notları ve Görevler raporu, S-258-88). places: [[sayfa, satırlar]]. */
     isOne(places) {
