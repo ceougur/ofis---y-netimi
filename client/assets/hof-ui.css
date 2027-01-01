@@ -5368,7 +5368,8 @@ body:not(.hof-free-mode) .category-bar:not(:has(> .category-tabs:not(.hof-catego
 }
 
 /* ---------- Açılır listeler (Excel/Sheets veri doğrulaması, v2.0.2) ---------- */
-.dynamic-detail-grid > .hof-has-choice .detail-value {
+.dynamic-detail-grid > .hof-has-choice .detail-value,
+.dynamic-detail-grid > .hof-has-money > .detail-value:not(.hof-money-text) {
   display: none;
 }
 .hof-choice-pill {

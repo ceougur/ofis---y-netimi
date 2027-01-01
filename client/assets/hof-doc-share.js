@@ -90,12 +90,15 @@
     const satirlar = (HOF.data?.rows || []).filter(row => row.__hofKey === key);
     return satirlar.find(row => row.__sheet === tab) || satirlar[0] || null;
   };
-  // Tablodaki yazı. Sütunun türü yalnız sonucu değiştirebilecekse aranır (büyük tabloda bütün satırlar boşuna okunmaz).
+  // Tablodaki yazı. Sütunun türü yalnız sonucu değiştirebilecekse aranır (büyük tabloda bütün satırlar boşuna okunmaz) ve tablo yenilenene kadar saklanır.
+  let turler = { at: -1, liste: new Map() };
   function tabloYazisi(ad, deger, satir) {
     if (!deger) return "";
     if (hfCell(deger, "money") === deger && hf(deger, "text") === deger) return deger;
-    const dolu = satir ? HOF.data.rows.filter(row => row.__sheet === satir.__sheet).map(row => row[ad] ?? "").filter(Boolean).map(String) : [];
-    return hfCell(deger, cT(ad, dolu));
+    if (turler.at !== HOF.data.at) turler = { at: HOF.data.at, liste: new Map() };
+    const sutun = JSON.stringify([satir ? String(satir.__sheet ?? "") : null, ad]);
+    if (!turler.liste.has(sutun)) turler.liste.set(sutun, cT(ad, satir ? HOF.data.rows.filter(row => row.__sheet === satir.__sheet).map(row => row[ad] ?? "").filter(Boolean).map(String) : []));
+    return hfCell(deger, turler.liste.get(sutun));
   }
   function kartAlanlari(selected) {
     const satir = satirOf(selected.key);
@@ -484,6 +487,6 @@
     })();
   }
 
-  HOF.docShare = { open };
+  HOF.docShare = { open, tabloYazisi };
   HOF.moneyCell = deger => hfCell(deger, "money"); // tablodaki tutar yazısı (hof-grid.js kolon genişliği)
 })();

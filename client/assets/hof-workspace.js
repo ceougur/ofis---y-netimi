@@ -395,7 +395,8 @@
       });
     },
     // onSaved(id): yalnız Görevler penceresi verir (liste yeni görevle yenilenir); kayıt kartı ve Hızlı Arama vermez.
-    async task({ onSaved } = {}) {
+    // fromCard: kaydın kendi kartından; yalnız orada kayda bağlama kutusu işaretli gelir. Görevler penceresi ve Hızlı Arama'da seçili kayıt görevle ilgisiz olabilir.
+    async task({ onSaved, fromCard = false } = {}) {
       if (!HOF.can("tasks.create")) {
         HOF.toast(`Görev atama yalnızca yönetici ve ${HOF.roleLabels.avukat.toLocaleLowerCase("tr-TR")} hesaplarında kullanılabilir.`, { type: "error" });
         return;
@@ -413,7 +414,7 @@
           { name: "assigneeId", label: "Atanacak Kişi", type: "select", options: assigneeOptions(), value: HOF.user.id },
           { name: "dueDate", label: "Son Tarih", type: "date" },
           { name: "priority", label: "Öncelik", type: "select", value: "normal", options: [{ value: "normal", label: "Normal" }, { value: "high", label: "Yüksek" }, { value: "urgent", label: "Acil" }] },
-          ...(selected ? [{ name: "linkCase", label: `Görevi "${selected.title}" kaydına bağla`, type: "checkbox", value: true }] : []),
+          ...(selected ? [{ name: "linkCase", label: `Görevi "${selected.title}" kaydına bağla`, type: "checkbox", value: fromCard }] : []),
         ],
         submitLabel: "Görevi Ata",
         onSubmit: async data => {
@@ -897,8 +898,9 @@
     const place = task.place;
     const foreign = Boolean(place) && place.session !== HOF.datasetKey;
     const row = foreign ? null : place?.tab ? (HOF.data?.rows || []).find(item => item.__hofKey === task.caseKey && String(item.__sheet || "") === place.tab) : records.get(task.caseKey);
-    const name = own ? (row && HOF.plans?.recordLabel?.(row)) || "" : task.caseKey;
     const opens = place ? !place.deleted && !place.missing && (foreign ? HOF.sessions.pages().some(page => page.key === place.session) : Boolean(row)) : Boolean(row) && (own || singlePage);
+    // Kişinin adı yalnız görevin kaydı kesinse (düğme de o zaman çıkar); yoksa bugünkü gibi Dosya No: aynı numara başka kişinin olabilir.
+    const name = (row && (own || opens) && HOF.plans?.recordLabel?.(row)) || (own ? "" : task.caseKey);
     const go = opens ? ` <button type="button" class="hof-link-button" data-go="${esc(task.caseKey)}"${place ? ` data-go-page="${esc(place.session)}" data-go-tab="${esc(place.tab || "")}" data-go-from="${esc(place.from || "")}"` : ""}>Kayda Git</button>` : "";
     return ` · ${esc(HOF.vocab.record)}${name ? ` ${esc(name)}` : ""}${place?.deleted ? " · sayfası silinmiş" : go}`;
   };
@@ -961,6 +963,7 @@
           await HOF.api(`/api/workspace/tasks/${encodeURIComponent(target.dataset.complete)}/complete`, { method: "POST" });
           HOF.toast("Görev tamamlandı.", { type: "success" });
           refreshBadges();
+          HOF.emit("task-completed", target.dataset.complete);
           render();
         } catch (error) {
           HOF.toastError(error);
@@ -1559,7 +1562,7 @@
       row = HOF.el("div", { class: "hof-case-actions", role: "toolbar", "aria-label": "Kayıt işlemleri" }, `<button type="button" class="hof-whatsapp" data-case-action="whatsapp">WhatsApp</button><button type="button" data-case-action="note" data-requires="notes.write">Not</button><button type="button" data-case-action="phone" data-requires="phones.create">Telefon</button><button type="button" data-case-action="task" data-requires="tasks.create">Görev</button><button type="button" data-case-action="lien" data-requires="liens.create">Haciz</button>`);
       row.addEventListener("click", event => {
         const action = event.target.closest("[data-case-action]")?.dataset.caseAction;
-        if (action && actions[action]) actions[action]();
+        if (action && actions[action]) actions[action](action === "task" ? { fromCard: true } : undefined);
       });
     }
     if (header.nextSibling !== row) header.after(row);
@@ -1602,6 +1605,7 @@
     const header = panel?.querySelector(".detail-header");
     const grid = panel?.querySelector(".dynamic-detail-grid");
     if (!header || !grid) return;
+    HOF.table?.paintMoney?.(); // şeridin puntosu görünen yazının boyuna göre
     const insight = HOF.insight?.();
     const roles = new Map((insight?.columns || []).map(item => [item.column, item.role]));
     const cells = [...grid.children].map(node => ({ node, column: HOF.columnOf(node.querySelector(".detail-label")), text: node.querySelector(".detail-value")?.textContent.trim() || "" }));
@@ -1616,7 +1620,7 @@
       mark(node, "homeRole", roles.get(column) || "text");
       mark(node, "homeMoney", money ? Object.keys(money).find(part => money[part] === column) || "" : "");
     }
-    const widest = money ? Math.max(...cells.filter(cell => Object.values(money).includes(cell.column)).map(cell => cell.text.length)) : 0;
+    const widest = money ? Math.max(...cells.filter(cell => Object.values(money).includes(cell.column)).map(cell => (cell.node.querySelector(".hof-money-text")?.textContent || cell.text).length)) : 0;
     mark(grid, "homeMoneySize", widest > 10 ? "long" : widest > 8 ? "mid" : "");
     const amount = part => (money ? amountIn(cells.find(cell => cell.column === money[part])?.text) : NaN);
     const [total, paid] = [amount("total"), amount("paid")];
@@ -1659,6 +1663,12 @@
   }
 
   // ---------- Canlı değişiklikler (hof-live.js) ----------
+  // Acil görevin kırmızı bildirimi görev tamamlanınca kalkar (uzunu kendiliğinden kapanmaz, tamamlanan görevi acil göstermeyi sürdürüyordu).
+  const taskToasts = new Map();
+  HOF.on("task-completed", id => {
+    taskToasts.get(id)?.remove();
+    taskToasts.delete(id);
+  });
   HOF.on("live:workspace.changed", change => {
     if (!change) return;
     if (change.kind === "task") {
@@ -1667,7 +1677,7 @@
       const mine = change.assigneeId ? change.assigneeId === HOF.user?.id : Boolean(change.assignee) && HOF.normalize(change.assignee) === HOF.normalize(HOF.user?.name || "");
       if (mine && change.priority === "urgent") {
         // Acil görev: kırmızı ve uzun süre görünen bildirim (sağ alttaki kırmızı "ACİL GÖREV" uyarısı da gelir).
-        HOF.toast(`ACİL GÖREV · ${change.actorName || "Bir kullanıcı"} size acil görev atadı: ${change.title || ""}`, { type: "error", action: { label: "Görevler", onClick: () => openTasks("mine") }, timeout: 15000 });
+        taskToasts.set(change.taskId, HOF.toast(`ACİL GÖREV · ${change.actorName || "Bir kullanıcı"} size acil görev atadı: ${change.title || ""}`, { type: "error", action: { label: "Görevler", onClick: () => openTasks("mine") }, timeout: 15000 }));
       } else if (mine) {
         HOF.toast(`${change.actorName || "Bir kullanıcı"} size görev atadı: ${change.title || ""}`, { action: { label: "Görevler", onClick: () => openTasks("mine") }, timeout: 8000 });
       }
