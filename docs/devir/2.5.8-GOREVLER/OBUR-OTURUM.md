@@ -5,6 +5,7 @@ KULLANICI (aynı sabah, AYNEN): "whatsapp özel bilgi istiyor ben yapıyım demi
 BAŞ MİMAR KARARI: ikinci iş STOK-BANKA. Özel bilgi ve canlı servis istemez, başka paketi beklemez; 2.5.7'nin Alış Fiyatı kodunu siz yazdınız.
 
 KULLANICI (31.12.2026 ~18.00 TSİ, AYNEN): "diğer oturuma düzeltme işi verme teslim ettiğinde düzeltme çıkarsa kendin yap" → teslimlerde çıkan düzeltmeyi ana oturum yazar; öbür oturuma geri gönderilmez.
+KULLANICI (01.01.2027, AYNEN): "diğer oturum işini bitirmiş ama gerçek ekranı olmadığından bakamamış. ekran işlerini bundan sonra oraya vermeyelim" → öbür oturuma ekran işi verilmez.
 
 **Tek cümle:** iki işi şimdi, kendi kopyanızda yazın; her birini yama ve notla ana oturuma teslim edin; depoya, dala, GitHub'a hiçbir şey göndermeyin.
 
