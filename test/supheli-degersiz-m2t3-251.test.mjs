@@ -29,20 +29,21 @@ async function boot() {
 let phone = 0;
 const saleBody = (accountId, price, { date = "2026-09-10", payment = { rest: "open" } } = {}) => ({ scenario: "service_sale", accountId, issueDate: date, lines: [{ name: "Hizmet", qty: 1, unitPrice: String(price), vatRate: 0 }], payment });
 // Taban T; split: Değersiz iki satır (1.000 + 2.000 @17.09 — S269); writeOff false: Değersiz yok.
-async function base(api, name, { extra = 0, advance = 0, split = false, writeOff = true } = {}) {
+async function base(api, name, { extra = 0, advance = 0, split = false, writeOff = true, bagli = "2876,45", once = null } = {}) {
   phone += 1;
   const a = await must("cari", api.post(ACC, { name, type: "customer", registeredOn: "2026-09-01", phone: `0500 256 ${String(phone).padStart(2, "0")} 01` }));
   const inv = await must("fatura", api.post(INV, saleBody(a.id, 2900)));
   await must("borç", api.post(`${ACC}/${a.id}/entries`, { kind: "debt", amount: "3400", date: "2026-09-12", note: "Borç" }));
   if (extra) await must("ek borç", api.post(`${ACC}/${a.id}/entries`, { kind: "debt", amount: String(extra), date: "2026-09-12", note: "Ek borç" }));
+  const ilk = await once?.(a, inv); // şüpheliden önceki adım
   const s = (await must("şüpheli", api.post(`${ACC}/${a.id}/doubtful`, { amount: "3000", date: "2026-09-17", reason: "lawsuit" }))).record.id;
-  await must("bağlı", api.post(`${ACC}/${a.id}/entries`, { kind: "in", amount: "2876,45", date: "2026-09-17", method: "cash", cashForce: true, similarOk: true, note: "Bağlı", invoiceId: inv.id }));
+  await must("bağlı", api.post(`${ACC}/${a.id}/entries`, { kind: "in", amount: bagli, date: "2026-09-17", method: "cash", cashForce: true, similarOk: true, note: "Bağlı", invoiceId: inv.id }));
   if (writeOff && split) {
     await must("Değersiz 1.000", api.post(`${ACC}/${a.id}/doubtful/${s}/write-off`, { amount: "1000", date: "2026-09-17" }));
     await must("Değersiz 2.000", api.post(`${ACC}/${a.id}/doubtful/${s}/write-off`, { amount: "2000", date: "2026-09-17" }));
   } else if (writeOff) await must("Değersiz", api.post(`${ACC}/${a.id}/doubtful/${s}/write-off`, { amount: "3000", date: "2026-09-17" }));
   if (advance) await must("avans", api.post(`${ACC}/${a.id}/entries`, { kind: "in", amount: String(advance), date: "2026-10-05", method: "cash", cashForce: true, similarOk: true, note: "Avans" }));
-  return { a, inv, s };
+  return { a, inv, s, ilk };
 }
 const balanceOf = async (api, party) => (await must("kart", api.get(`${ACC}/${party}`))).totals.balance;
 const payableOf = (store, id) => Number(store.get("SELECT payable_total AS p FROM invoices WHERE id = ?", id).p);
@@ -119,11 +120,14 @@ describe("2.5.1 M2 tur 3 — S-M2T2-1 = A: Değersiz satırı olan caride eksiye
     // Elle: T (+ ek borç 2.000) + Değersiz (2.423,55) − kısmi iade 0,5 adet = 1.450 (973,55) − avans 3.000 (05.10) = −2.026,45; iade Düzenle 0,5 → 0,25 adet (1.450 → 725): −2.026,45 + 725 = −1.301,45.
     const { server, api, store } = await boot();
     try {
-      const b = await base(api, "M2T3 İade Küçült", { extra: 2000 });
-      const detail = await must("fatura ayrıntısı", api.get(`${INV}/${b.inv.id}`));
-      const line = (detail.lines || detail.invoice?.lines || [])[0];
-      const body = qty => ({ kind: "sale_return", accountId: b.a.id, originalId: b.inv.id, issueDate: "2026-10-01", lines: [{ originLineId: line.id, qty }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true });
-      const half = await must("kısmi iade", api.post(INV, body(0.5)));
+      // 2.5.8 S-258-27 = A: faturadan değersiz yazılmış tutarın altına inen iade / iptal / tutar düşürme başka borç varken de durur (test/degersiz-iade-258). Kısmi iade bu yüzden Değersiz'den önce yazılır, faturanın kalanı (1.450) ödenir; bakiyeler aynı.
+      let body;
+      const b = await base(api, "M2T3 İade Küçült", { extra: "573,55", bagli: "1450", once: async (a, inv) => {
+        const line = (await must("fatura ayrıntısı", api.get(`${INV}/${inv.id}`))).lines[0];
+        body = qty => ({ kind: "sale_return", accountId: a.id, originalId: inv.id, issueDate: "2026-09-11", lines: [{ originLineId: line.id, qty }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true });
+        return must("kısmi iade", api.post(INV, body(0.5)));
+      } });
+      const half = b.ilk;
       assert.equal(await balanceOf(api, b.a.id), 973.55);
       await must("avans", api.post(`${ACC}/${b.a.id}/entries`, { kind: "in", amount: "3000", date: "2026-10-05", method: "cash", cashForce: true, similarOk: true, note: "Avans" }));
       assert.equal(await balanceOf(api, b.a.id), -2026.45);
@@ -199,11 +203,15 @@ describe("2.5.1 M2 tur 3 — S-M2T2-2 = A: Değersiz'den sonra fatura TUTARININ 
       await must("artış", api.post(`${INV}/${up.inv.id}/edit`, saleBody(up.a.id, 3000)));
       assert.equal(payableOf(store, up.inv.id), 3000);
       assert.equal(await balanceOf(api, up.a.id), 523.55);
-      const down = await base(api, "M2T3 Artıda Kalan Azalış", { extra: 2000 });
-      assert.equal(await balanceOf(api, down.a.id), 2423.55);
+      // 2.5.8 S-258-27 = A: faturadan değersiz yazılmış tutarın altına inen iade / iptal / tutar düşürme başka borç varken de durur (test/degersiz-iade-258). Faturanın 23,55'i değersizken ret; kapanmış faturada (bağlı 2.900) kabul.
+      const yazili = await base(api, "M2T3 Değersizi Olan Azalış", { extra: 2000 });
+      const ret = await api.post(`${INV}/${yazili.inv.id}/edit`, saleBody(yazili.a.id, 2000));
+      assert.deepEqual([ret.status, ret.code, await balanceOf(api, yazili.a.id)], [409, "doubtful-writeoff-invoice", 2423.55], ret.error);
+      const down = await base(api, "M2T3 Artıda Kalan Azalış", { extra: 2000, bagli: "2900" });
+      assert.equal(await balanceOf(api, down.a.id), 2400);
       await must("azalış", api.post(`${INV}/${down.inv.id}/edit`, saleBody(down.a.id, 2000)));
       assert.equal(payableOf(store, down.inv.id), 2000);
-      assert.equal(await balanceOf(api, down.a.id), 1523.55);
+      assert.equal(await balanceOf(api, down.a.id), 1500);
       assert.equal((await integrityOf(api)).ok, true);
     } finally {
       server.close();
