@@ -134,4 +134,39 @@ describe("2.5.8 — özet yüklenirken girilen kayıt, ardından bilgisayar kapa
     assert.deepEqual(await kapanis("LIS-KAPANIS-BIR-258"), [900, 900, 1]);
     assert.deepEqual(await kapanis("LIS-KAPANIS-YOK-258", { internet: false }), [900, 1000, 1]);
   });
+
+  // S-258-85/3 = A: akşam internet yokken kapanan ofisin son hâli ertesi açılışta, kimse kayıt girmeden yüklenir. Hangi yanlış kod geçerdi?: her açılışta yükleyen kod; ikinci
+  // satır (internet varken kapandı → ertesi gün yükleme yok) ve üçüncü açılış (işaret kalkmış) onu düşürür.
+  it("internet yokken kapandı: ertesi açılışta ilk turda yüklenir, sonraki açılışta yinelenmez", async () => {
+    const asil = globalThis.fetch;
+    for (const [aksamInternet, beklenen] of [[false, [1000, 1, 900, 0]], [true, [900, 0, 900, 0]]]) {
+      const ofis = await ofisAc(`LIS-ERTESI-${aksamInternet ? "VAR" : "YOK"}-258`);
+      let internet = aksamInternet;
+      let yukleme = 0;
+      const ertesiGun = async () => {
+        const sync = await ofis.ctx.yenidenAc();
+        [internet, yukleme] = [true, 0];
+        ofis.ilerle(14 * 60 * 60_000);
+        await sync.tick();
+        await sync.idle();
+        return yukleme;
+      };
+      try {
+        await ofis.tahsilat(100);
+        globalThis.fetch = async (adres, secenek = {}) => {
+          if (String(adres).startsWith(ofis.ctx.kapi.base) && /ozet/.test(adres) && (secenek.method || "GET") !== "GET") {
+            yukleme += 1;
+            if (!internet) throw new TypeError("fetch failed");
+          }
+          return asil(adres, secenek);
+        };
+        await ofis.ctx.server.app.close();
+        const aksam = await ofis.ozette();
+        assert.deepEqual([aksam, await ertesiGun(), await ofis.ozette(), await ertesiGun()], beklenen, aksamInternet ? "internet vardı" : "internet yoktu");
+      } finally {
+        globalThis.fetch = asil;
+        await ofis.ctx.close();
+      }
+    }
+  });
 });

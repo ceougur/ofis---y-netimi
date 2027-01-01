@@ -861,7 +861,7 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
         : { tablo: link.table, satir: link.rowId, alan: link.field, tarih: link.date, eskiHedef: target, yeniHedef: "", tur: "arsiv-basvurusu", arsiv, ...offset, ...(bagsiz ? { bagsiz } : {}) };
     });
   const offsetPlan = reservations.map(row => ({ kimlik: `devir-${year}-mahsup-${row.mahsup}`, mahsup: row.mahsup, cari: row.cari, tarih: row.tarih, belgeler: [...row.belgeler].sort(cmp), karsi: row.karsi, tutarMinor: row.tutarMinor, tur: row.tur }));
-  const repeats = [...(facts.repeats || [])].sort((a, b) => cmp(a.id, b.id)).map(row => ({ tekrar: row.id, sablon: row.templateId, sablonNo: row.templateNumber || "", sonrakiTarih: row.nextDate || "", taslakKimlik: `devir-${year}-sablon-${row.templateId}` }));
+  const repeats = [...(facts.repeats || [])].sort((a, b) => cmp(a.id, b.id)).map(row => ({ tekrar: row.id, sablon: row.templateId, sablonNo: row.templateNumber || "", sonrakiTarih: row.nextDate || "" }));
   const prune = [...(facts.counts || [])].sort((a, b) => cmp(a.table, b.table));
   // ---------- Ön izleme sayıları (tasarım §3.3) — hepsi yukarıdaki listelerden SAYILIR ----------
   const sumOf = (list, field) => list.reduce((sum, row) => sum + (row[field] || 0), 0);

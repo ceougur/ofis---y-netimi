@@ -33,8 +33,8 @@ async function api(path,body){
   return data.data;
 }
 const path=(p)=>p+(p.includes('?')?'&':'?')+'company='+encodeURIComponent(state.company);
-function setAuth(auth){state.user=auth.user;state.companies=auth.companies||[];state.company=state.companies.some(c=>c.id===state.company)?state.company:(auth.company||state.companies[0]?.id||'');$('login').classList.add('hidden');$('app').classList.remove('hidden');$('company').innerHTML=state.companies.map(c=>`<option value="${safe(c.id)}">${safe(c.name||c.code||c.id)}</option>`).join('');$('company').value=state.company;const name=field(state.user,'name','username')||'Kullanıcı';$('side-username').textContent=name;$('side-avatar').textContent=String(name).slice(0,1).toLocaleUpperCase('tr-TR');$('side-role').textContent=field(state.user,'roleLabel')||'Kullanıcı'}
-function loggedOut(){hakNotu('');ozet.leave();showPanel('login-form');state.user=null;state.requestGeneration++;state.selected=null;state.list=null;clearTimeout(state.searchTimer);state.reportCatalog=[];state.reportSelected=null;state.reportResult=null;state.reportChosenAccount=null;$('content').innerHTML='';$('app').classList.add('hidden');$('login').classList.remove('hidden')}
+function setAuth(auth){state.user=auth.user;state.companies=auth.companies||[];state.company=state.companies.some(c=>c.id===state.company)?state.company:(auth.company||state.companies[0]?.id||'');$('login').classList.add('hidden');$('app').classList.remove('hidden');$('company').innerHTML=state.companies.map(c=>`<option value="${safe(c.id)}">${safe(c.name||c.code||c.id)}</option>`).join('');$('company').value=state.company;const name=field(state.user,'name','username')||'Kullanıcı';$('side-username').textContent=name;$('side-avatar').textContent=String(name).slice(0,1).toLocaleUpperCase('tr-TR');$('side-role').textContent=field(state.user,'roleLabel')||'Kullanıcı';yazma?.renderPending()}
+function loggedOut(){hakNotu('');ozet.leave();showPanel('login-form');state.user=null;state.requestGeneration++;state.selected=null;state.list=null;clearTimeout(state.searchTimer);state.reportCatalog=[];state.reportSelected=null;state.reportResult=null;state.reportChosenAccount=null;$('content').innerHTML='';$('app').classList.add('hidden');$('login').classList.remove('hidden');yazma?.renderPending()}
 function heading(title,desc,actions=''){return `<div class="section-heading"><div><span class="eyebrow">DESTEKOFİS MOBİL</span><h1>${safe(title)}</h1><p>${safe(desc)}</p></div>${actions}</div>`}
 function blank(msg){return `<div class="card empty"><span class="empty-icon">◎</span>${safe(msg)}</div>`}
 const BACK='<button class="btn page-back" data-action="back">← Listeye Dön</button>';
@@ -328,7 +328,7 @@ async function downloadAccountStatement(id){
 }
 // 2.4.8 L1: mobil kullanım hakkının uyarısı her girişte (bitişe 7 gün kala "Lisansınız N gün sonra bitiyor." / hoşgörüde "Lisansınız bitti; mobil kullanım hakkınız N gün sonra sona erecek.").
 function hakNotu(ileti){const el=$('license-banner');if(!el)return;el.textContent=ileti||'';el.classList.toggle('hidden',!ileti)}
-async function startSession(){const auth=await api('/session');setAuth(auth);hakNotu(auth.mobilHak?.ileti||'');state.mobilHak=auth.mobilHak||null;state.writesEnabled=auth.writesEnabled===true;state.writes=auth.writes||{};setPage('home')}
+async function startSession(){const auth=await api('/session');setAuth(auth);hakNotu(auth.mobilHak?.ileti||'');state.mobilHak=auth.mobilHak||null;state.writesEnabled=auth.writesEnabled===true&&!ozet.aktif();state.writes=auth.writes||{};setPage('home')}
 // ---------- 2.4.7 M2: cihaz anahtarı, eşleme ve imzalı giriş ----------
 const KEY_DB='destekofis-mobil',KEY_STORE='cihaz';
 function keyDb(){return new Promise((resolve,reject)=>{const r=indexedDB.open(KEY_DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(KEY_STORE);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}

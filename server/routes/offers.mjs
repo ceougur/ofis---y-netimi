@@ -112,9 +112,9 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
     const manage = canUser(user, "offers.manage");
     const party = parseJson(row.partyJson, {});
     const accountAlive = !row.accountId || accounts().exists(row.accountId);
-    const items = new Map(store.all("SELECT id, sale_price AS price, deleted_at AS deletedAt FROM stock_items WHERE id IN (SELECT item_id FROM trade_doc_lines WHERE doc_id = ?)", row.id).map(item => [item.id, item]));
-    // cardPrice: ürünün bugünkü satış fiyatı — formda ürün değişince kendiliğinden gelmiş fiyat yeni ürününkiyle değişir, elle yazılan kalır (S-258-67).
-    let lines = linesOf(row.id).map(({ docId, ...line }) => ({ ...line, itemDeleted: Boolean(items.get(line.itemId)?.deletedAt), ...(items.has(line.itemId) ? { cardPrice: Number(items.get(line.itemId).price) || 0 } : {}) }));
+    const items = new Map(store.all("SELECT id, sale_price AS price, vat_rate AS vat, deleted_at AS deletedAt FROM stock_items WHERE id IN (SELECT item_id FROM trade_doc_lines WHERE doc_id = ?)", row.id).map(item => [item.id, item]));
+    // cardPrice, cardVat: ürünün bugünkü satış fiyatı ve KDV oranı — formda ürün değişince kendiliğinden gelmiş olan yeni ürününkiyle değişir, elle yazılan kalır (S-258-67, 83).
+    let lines = linesOf(row.id).map(({ docId, ...line }) => ({ ...line, itemDeleted: Boolean(items.get(line.itemId)?.deletedAt), ...(items.has(line.itemId) ? { cardPrice: Number(items.get(line.itemId).price) || 0, cardVat: items.get(line.itemId).vat } : {}) }));
     const totals = totalsOf(lines, Boolean(row.vatIncluded));
     const isOrder = row.kind === "order";
     const blocks = { edit: "", delete: "", accept: "", invoice: "" };

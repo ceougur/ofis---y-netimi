@@ -34,6 +34,10 @@ const K2 = [["05.10", 300], ["07.11", 200]];
 const birinci = [parcaliFatura("01.09", 600, "01.10"), kart("02.09", 600, K1)];
 const ikinci = [parcaliFatura("10.09", 500, "02.10"), kart("11.09", 500, K2)];
 const ikinciBorc = [borc("10.09", 500, "02.10"), kart("11.09", 500, K2)];
+// İkinci iş iki karta bölünmüş (S-258-87): 300 (5 Ekim) ve 200 (7 Kasım); sonuç tek kartlı hâliyle aynıdır.
+const IKI_KART = [kart("11.09", 300, [["05.10", 300]]), kart("12.09", 200, [["07.11", 200]])];
+const ikinciIki = [parcaliFatura("10.09", 500, "02.10"), ...IKI_KART];
+const ikinciBorcIki = [borc("10.09", 500, "02.10"), ...IKI_KART];
 const yuz = gun => tahsilat(gun, 100);
 // O — aynı iki iş, taksitleri yeni yılda (iade devirden sonra).
 const O1 = [parcaliFatura("01.09", 600, "01.10"), kart("02.09", 600, [["10.02", 300], ["10.04", 300]])];
@@ -51,6 +55,9 @@ const S_BORC = (...son) => [borc("10.09", 600, "05.11"), kart("11.09", 600, [["0
 // P — peşinatı cari kartından alınmış, kalanı kart açılıp taksitlenmiş iş (100 peşinat, kart 600 ya da 500): peşinat kart dışında ödenmiştir, kesim kuralı aynıdır.
 const P = is => [is("01.09", 700, "05.11"), tahsilat("02.09", 100), kart("03.09", 600, [["01.12", 100], ["01.01", 100], ["01.02", 100]])];
 const P2 = is => [is("01.09", 600, "01.10"), tahsilat("02.09", 100), kart("03.09", 500, [["10.11", 250], ["10.12", 250]]), parcaliFatura("04.09", 400, "03.10"), kart("05.09", 400, [["20.10", 400]])];
+// T — kartı açılmış, taksitleri daha yazılmamış iş; ardından taksitli iş.
+const TAKSITSIZ = [parcaliFatura("01.09", 560, "19.12"), kart("02.09", 560, [])];
+const SONRAKI = [parcaliFatura("10.09", 370, "28.12"), kart("11.09", 370, [["20.10", 370]])];
 const ayni = tutar => [tutar, tutar, tutar];
 
 // Beklenen: [Gecikmiş Borç (26.10, 25.11, 20.01, 20.02, 12.05), bakiye, ...kart [Tutar, Alınan, Kalan]] — ELLE.
@@ -76,6 +83,17 @@ const H = {
   "100 önce, ikinci fatura Düzenle ile 100": { adim: [...birinci, yuz("05.09"), ...ikinci, faturaAzalt("20.09", 1, "10.09", 100, "02.10")], bekle: [[200, 600, ...ayni(600)], 600, [600, 100, 500], [100, 0, 100]] },
   "ikinci kartından 300, fatura Düzenle ile 100": { adim: [...birinci, ...ikinci, karttan("15.09", 1, 300), faturaAzalt("20.09", 1, "10.09", 100, "02.10")], bekle: [[100, 400, ...ayni(400)], 400, [600, 200, 400], [100, 100, 0]] },
   "ikinci kartından 300, fatura iptal": { adim: [...birinci, ...ikinci, karttan("15.09", 1, 300), faturaIptal("20.09", 1)], bekle: [[0, 300, ...ayni(300)], 300, [600, 300, 300], null] },
+  // İkinci iş iki kartta: kesim kartların taksitlerini tek liste gibi, vadesi önce gelenden dolaşır.
+  "iki kart: 100 ödenir, 400 iade": { adim: [...birinci, ...ikinciIki, karttan("15.09", 1, 100), iade("20.09", 1, 400)], bekle: [[300, 600, ...ayni(600)], 600, [600, 0, 600], [100, 100, 0], [0, 0, 0]] },
+  "iki kart: 300 ödenir, malın tamamı iade": { adim: [...birinci, ...ikinciIki, karttan("15.09", 1, 300), iade("20.09", 1, 500)], bekle: [[0, 300, ...ayni(300)], 300, [600, 300, 300], [0, 0, 0], [0, 0, 0]] },
+  "iki kart: 300 ödenir, 400 iade": { adim: [...birinci, ...ikinciIki, karttan("15.09", 1, 300), iade("20.09", 1, 400)], bekle: [[100, 400, ...ayni(400)], 400, [600, 200, 400], [100, 100, 0], [0, 0, 0]] },
+  "iki kart: 300 ödenir, tamamı iade, iade iptal": { adim: [...birinci, ...ikinciIki, karttan("15.09", 1, 300), iade("20.09", 1, 500), iadeIptal("21.09")], bekle: [[300, 800, ...ayni(800)], 800, [600, 0, 600], [300, 300, 0], [200, 0, 200]] },
+  "iki kart: 2. karttan 100, 200 iade": { adim: [...birinci, ...ikinciIki, karttan("15.09", 2, 100), iade("20.09", 1, 200)], bekle: [[400, 800, ...ayni(800)], 800, [600, 0, 600], [100, 0, 100], [200, 100, 100]] },
+  "iki kart: 300 ödenir, fatura Düzenle ile 100": { adim: [...birinci, ...ikinciIki, karttan("15.09", 1, 300), faturaAzalt("20.09", 1, "10.09", 100, "02.10")], bekle: [[100, 400, ...ayni(400)], 400, [600, 200, 400], [100, 100, 0], [0, 0, 0]] },
+  "iki kart: 300 ödenir, borç Düzenle ile 100": { adim: [...birinci, ...ikinciBorcIki, karttan("15.09", 1, 300), borcAzalt("20.09", 0, 100)], bekle: [[100, 400, ...ayni(400)], 400, [600, 200, 400], [100, 100, 0], [0, 0, 0]] },
+  "iki kart: 300 ödenir, borç silinir": { adim: [...birinci, ...ikinciBorcIki, karttan("15.09", 1, 300), borcSil("20.09", 0)], bekle: [[0, 300, ...ayni(300)], 300, [600, 300, 300], null, null] },
+  "iki kart: 300 ödenir, borç silinir, geri yüklenir": { adim: [...birinci, ...ikinciBorcIki, karttan("15.09", 1, 300), borcSil("20.09", 0), borcGeri("21.09", 0)], bekle: [[300, 800, ...ayni(800)], 800, [600, 0, 600], [300, 300, 0], [200, 0, 200]] },
+  "iki kart, ilkinin 200'ü bölünmemiş: 250 iade": { adim: [parcaliFatura("10.09", 500, "02.10"), kart("11.09", 300, [["01.12", 100]]), kart("12.09", 200, [["07.11", 200]]), iade("20.09", 0, 250)], bekle: [[0, 150, 250, 250, 250], 250, [100, 0, 100], [150, 0, 150]] },
   // İlgisiz eski iş geri gelir, silinir, azaltılır: yeni işin kartının taksiti kesilmez, serbest kalan para vadesi önce gelene geçer.
   "eski işin malı iade, bölünmemiş 300'ün vadesi önce": { adim: [...eskiFatura, ...yeniIs("01.11", [["01.02", 300]]), iade("20.09", 0, 300)], bekle: [[0, 100, 100, 400, 400], 400, [600, 200, 400]] },
   "eski işin malı iade, bölünmemiş 300'ün vadesi sonra": { adim: [...eskiFatura, ...yeniIs("01.05", [["01.12", 300]]), iade("20.09", 0, 300)], bekle: [[0, 0, 100, 100, 400], 400, [600, 200, 400]] },
@@ -104,6 +122,14 @@ const H = {
   // Fatura iptal edilince serbest kalan 160'ın 40'ı, birinci işin kartından para alındıkça öbür işin kartına geçer; o kartın bölünmemiş 250'si açık kalır.
   "fatura iptal, sonra öbür karttan 30 ve 110": { adim: [borc("03.09", 400, "18.01"), kart("04.09", 400, [["05.10", 20], ["16.10", 20]]), tahsilat("05.09", 250), parcaliFatura("06.09", 370, "06.01"), kart("07.09", 370, [["03.10", 70], ["18.10", 70]]), tahsilat("08.09", 160), borc("09.09", 500, "16.12"), kart("10.09", 500, [["16.09", 120], ["03.10", 130]]), faturaIptal("14.09", 0), karttan("20.09", 0, 30), karttan("30.09", 0, 110)], bekle: [[100, 100, 350, 350, 350], 350, [400, 400, 0], null, [500, 150, 350]] },
   // İade kilitten / devirden sonra: geçen yılın ödemesi sayıldığı borçta kalır, kartın Tutar'ı küçülmez (S-KLDK-2 = A), Kalan'ı düşer.
+  // İlk işin kartı açılmış ama taksitleri daha yazılmamış, sonraki işin kartı 20 Ekim'e taksitli: ilk işin faturası iptal edilince yalnız ONUN kartı kapanır (kapama defteri o faturayı sonraki
+  // kartın taksitinde görür; ona bakan kod iki kartı da kapatır: Gecikmiş 0, borcun kartı yok).
+  "taksiti yazılmamış ilk iş iptal": { adim: [...TAKSITSIZ, ...SONRAKI, faturaIptal("15.09", 0)], bekle: [[370, 370, ...ayni(370)], 370, null, [370, 0, 370]] },
+  "taksiti yazılmamış ilk iş iptal, sonraki karttan 170 alınmış": { adim: [...TAKSITSIZ, ...SONRAKI, karttan("12.09", 1, 170), faturaIptal("15.09", 0)], bekle: [[200, 200, ...ayni(200)], 200, null, [370, 170, 200]] },
+  "taksiti yazılmamış ilk iş iptal, cariden 500 alınmış": { adim: [...TAKSITSIZ, ...SONRAKI, tahsilat("12.09", 500), faturaIptal("15.09", 0)], bekle: [[0, 0, ...ayni(0)], -130, null, [370, 370, 0]] },
+  "taksiti yazılmamış ilk iş iptal, sonraki kart iki borçlu": { adim: [...TAKSITSIZ, parcaliFatura("10.09", 370, "28.12"), borc("10.09", 130, "30.12"), kart("11.09", 500, [["20.10", 500]]), faturaIptal("15.09", 0)], bekle: [[500, 500, ...ayni(500)], 500, null, [500, 0, 500]] },
+  "taksiti yazılmamış ilk iş, sonraki iş iptal": { adim: [...TAKSITSIZ, ...SONRAKI, faturaIptal("15.09", 1)], bekle: [[0, 0, ...ayni(560)], 560, [560, 0, 560], null] },
+  "üç iş, ortadakinin taksiti yazılmamış, ortadaki iptal": { adim: [parcaliFatura("01.09", 470, "07.02"), kart("02.09", 470, [["14.10", 140], ["11.11", 140]]), tahsilat("03.09", 140), parcaliFatura("04.09", 560, "19.12"), kart("05.09", 560, []), tahsilat("06.09", 110), parcaliFatura("10.09", 370, "28.12"), kart("11.09", 370, [["20.10", 370]]), faturaIptal("15.09", 1)], bekle: [[370, 400, 400, 590, 590], 590, [470, 250, 220], null, [370, 0, 370]] },
   "Ocak'ta: ikinci kartından 300, tamamı iade, iade iptal": { adim: [...O1, ...O2, karttan("15.09", 1, 300), iade("10.01", 1, 500), iadeIptal("12.01")], bekle: [[0, 0, 0, 300, 800], 800, [600, 0, 600], [500, 300, 200]] },
   "Ocak'ta: eski işin malı iade, bölünmemiş 300'ün vadesi önce": { adim: [...eskiFatura, ...yeniIs("01.11", [["01.02", 300]]), iade("10.01", 0, 300)], bekle: [[100, 400, 100, 400, 400], 400, [600, 0, 400]] },
   "Ocak'ta: vadesi önce, karttan 200, 200 iade": { adim: S(karttan("10.10", 0, 200), iade("10.01", 0, 200)), bekle: [[0, 100, 100, 200, 200], 200, [600, 200, 200]] },

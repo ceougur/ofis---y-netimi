@@ -1178,9 +1178,9 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     }
   }
   // 0: Mahsup Et — iki belgeyi birlikte kapatır.
-  for (const offset of offsets) {
+  const applyOffset = offset => {
     const amount = cents(offset.amount);
-    if (!(amount > 0)) continue;
+    if (!(amount > 0)) return;
     const a = itemByKey.get(`inv:${offset.invoiceId}`);
     // 2.5.2 KTA-HAZIR — İş 9 (BM-D4C4-9 = A; d4c4-rapor §16 / §27): Mahsup Et satırı karşı belgeyi `counter_type = 'entry'` ile saklar (Mahsup penceresi devir kalemini
     // Borç Yaz / Alacak Yaz satırı olarak sunar); fatura sınıfı devir kalemi ise kuyrukta `inv:<satır kimliği>` anahtarıyla kurulur (withDevir (3), BM-T2-1 = (b)) — `line:` araması
@@ -1206,9 +1206,9 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
         const side = free.side === "r" ? "p" : "r";
         add({ key: `offset-cut:${offset.id}`, kind: "payment", lineId: `offset-cut:${offset.id}`, line: { id: `offset-cut:${offset.id}`, date: offset.date, label: offset.label || "Mahsup", note: offset.note || "", method: "", origin: "offset" }, sign: free.sign, side, due: false, role: { recvDue: false, recvPay: side === "r", payDue: false, payPay: side !== "r" }, amount: cut, date: offset.date, vade: offset.date, at: String(offset.createdAt || offset.date || ""), rank: sorted.length, cls: 2, born: offset.date, lockFreed: true, lockDay: lock, offsetCut: true });
       }
-      continue;
+      return;
     }
-    if (!a || !b) continue;
+    if (!a || !b) return;
     // 2.5.2 KİLİT TUR 4b-2 — S-K3-1 = A (kullanıcı 03.12.2026 03:57 UTC, AYNEN: "sorularına önerini uygula" — "kilitten sonraki Mahsup Et alış faturasını kapatır, satış tarafının kesilen kısmı
     // bağsız tahsilat gibi en eski açık alacağa") + S-KS35-6 = A (kullanıcı 03.12.2026 14:12 UTC, AYNEN: "ÖNERİLERİNİ UYGULA" — "S-K3-1 = A alış yönünde de simetrik"): mahsubun YALNIZ BİR
     // tarafı kilitli dönemdeyse (tarihi ≤ L — bondLockOf, mahsubun günü) o taraf yalnız KİLİT ANINDAKİ açığını alır; kilitsiz taraf mahsubun tamamını alır; kesilen kısım kilitli tarafın
@@ -1236,17 +1236,18 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
         const receivable = locked.side === "r";
         add({ key: `offset-cut:${offset.id}`, kind: "payment", lineId: `offset-cut:${offset.id}`, line: { id: `offset-cut:${offset.id}`, date: offset.date, label: offset.label || "Mahsup", note: offset.note || "", method: "", origin: "offset" }, sign: locked.sign > 0 ? -1 : 1, side: locked.side, due: false, role: { recvDue: false, recvPay: receivable, payDue: false, payPay: !receivable }, amount: cut, date: offset.date, vade: offset.date, at: String(offset.createdAt || offset.date || ""), rank: sorted.length, cls: 2, born: offset.date, lockFreed: true, lockDay: lock, offsetCut: true });
       }
-      continue;
+      return;
     }
     let take = Math.min(amount, a.left, b.left);
     if (lock && a.date <= lock && lockCaps?.has(`off:${offset.id}`)) take = Math.min(take, linkCap({ id: `off:${offset.id}` }, a));
     else if (lock && a.date <= lock && !lockCaps) lockLinks.push({ id: `off:${offset.id}`, targetKey: a.key, lock });
     if (take > 0) {
+      for (const doc of [a, b]) markOnCard(doc, take);
       close(a, payer, take, "offset");
       close(b, payer, take, "offset");
       lockTook(`off:${offset.id}`, a, take);
     }
-  }
+  };
   // 1: faturaya bağlı ödemeler; 1c kart tahsilatı (taksitli faturanın kart tahsilatı da faturaya bağlı ödemedir); en son iadelerin asıl faturaya mahsubu (K1: "iadeler bağlı
   // ödemelerden SONRA").
   // §19.2 (P-2 / BULGU-1): iadenin asıl faturaya mahsubu (sıra 4) faturanın Mevcut Borç kartlarınca TUTULAN kısmına dokunmaz — tutulan = kartın ön geçişteki kapsamı (forced; kartın açıldığı
@@ -1258,6 +1259,14 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   // faturanın Tahsilat Ekle'si, faturaya bağlı çek / senet / ciro) faturanın Mevcut Borç kartlarınca TUTULAN kısmına dokunmaz — tutulan = yukarıdaki ile AYNI ölçü (kartın ön geçişte tükettiği − o
   // faturanın iadelerinin o karttan kestiği, kapasiteyle sınırlı), kesinti olsun olmasın. Ön geçiş yoksa (bağ karttan önce yazılmış) boş: davranış AYNEN.
   const linkHolds = new Map();
+  // S-258-9 = A, S-258-62 = A: Mahsup Et'in kart dışındaki açığı aşan payı faturanın kartındaki taksitleri kapatmıştır; o pay artık kartça tutulan kısım değildir. Sayılınca sonraki iadenin payı açıkta
+  // kalıyor, müşterinin başka kartını kapatıyordu.
+  const offsetOn = new Map();
+  const markOnCard = (doc, take) => {
+    const cut = cutList.reduce((sum, row) => (row.original === doc.invoiceId ? sum + [...row.cuts.values()].reduce((a, b) => a + b, 0) : sum), 0);
+    const share = Math.min(linkHolds.get(doc.key) || 0, take - Math.max(0, doc.left - (linkHolds.get(doc.key) || 0) - cut));
+    if (share > 0) offsetOn.set(doc.key, (offsetOn.get(doc.key) || 0) + share);
+  };
   if (forced) {
     const cutBy = new Map();
     for (const row of cutList) for (const [planId, value] of row.cuts) cutBy.set(`${planId}|${row.original}`, (cutBy.get(`${planId}|${row.original}`) || 0) + value);
@@ -1290,6 +1299,10 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     }
   }
   const deferred = link => link.order === 3 && firstReturn.has(link.targetKey) && bornAt(link.from.line) > firstReturn.get(link.targetKey);
+  // S-258-9 = A: aynı sıra Mahsup Et'te de. İadeden sonra yazılmış mahsup iadeden sonra ayrılır: iade kart dışındaki açığı kapatmıştır, mahsup faturanın kendi kartından düşer. Önce ayrılınca iadenin payı
+  // açıkta kalıyor, müşterinin başka kartını kapatıyordu.
+  const lateOffset = offset => [offset.invoiceId, offset.counterType === "invoice" ? offset.counterId : ""].some(id => firstReturn.has(`inv:${id}`) && String(offset.createdAt || offset.date || "") > firstReturn.get(`inv:${id}`));
+  for (const offset of offsets) if (!lateOffset(offset)) applyOffset(offset);
   const capped = new Set();
   // S-258-62 = A: Mevcut Borç kartı açıldıktan sonra yazılmış, asıl faturası hiçbir kartta olmayan iade. Para, ödendiği gün sayıldığı borçta kalır; iadenin karşılıksız bıraktığı kısım iade günü serbest
   // kalır ve o gün açık olan, vadesi önce gelen borca geçer (returnLate). Karttaki faturanın iadesi yukarıdaki kesim kayıtlarıyla.
@@ -1310,6 +1323,16 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     const card = target ? cards.get(byId.get(target.invoiceId)?.planId || "") : null;
     return card && card.kind === "own" && card.invoiceId === target.invoiceId ? card : null;
   };
+  // S-258-76 = A: faturanın kendi kartı yoksa, yalnız o faturayı içine almış Mevcut Borç kartları. Kilit yokken iade onları keser (S-258-62 = A; routes/plans.mjs cutOwnCover), kilitten sonra gelen iade
+  // aynı taksitleri kapatır. Kartlardan biri başka borç da taşıyorsa boş: iadenin artanı bağsız dağılır.
+  const ownCoversOf = target => {
+    const holders = [...(target ? forced || [] : [])].map(([planId, plan]) => ({ card: cards.get(planId), guess: plan.guess, keys: new Set([...plan.entries.map(entry => entry.key), ...(plan.whole?.keys() || [])]) })).filter(({ card, keys }) => card?.kind === "cover" && keys.has(target.key));
+    return holders.some(({ guess, keys }) => guess || keys.size > 1) ? [] : holders.map(({ card }) => card);
+  };
+  const ownCardsOf = (link, target) => {
+    const own = ownCardOf(link, target);
+    return own ? [own] : ownCoversOf(target);
+  };
   // Uzantı bağının sınırı: taksitin kilit anındaki açığı = tutar − kilit gününe kadar bağsız kapanan (ölçüm; S-T4-1 = A) − bu geçişte kilit duyarlı bağların aldığı. linkCap'in "kilit duyarlı
   // OLMAYAN kapatıcılar" payı (caps.fixed) burada DÜŞÜLMEZ: kart taksitini sıra 4'ten önce kapatan kilit duyarsız kapatıcılar (kilitten önceki kart tahsilatı) bu geçişte de taksitin
   // Kalan'ında zaten düşülüdür (free), sıra 4'ten sonra taksiti kapatan kilit duyarsız kapatıcı yoktur (geç sıra 3 / POS komisyonu faturaya, bağsız dağılım "auto"); ölçüm geçişindeki payı ise
@@ -1320,9 +1343,8 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     if (closedByL === null) return 0; // ölçüm geçişi: bağ serbest
     return Math.max(0, inst.amount - closedByL - (inst.lockTaken || 0));
   };
-  const ownReturnLinks = (link, card, lock) => {
-    if (!card) return;
-    const ordered = [...card.installments].sort(s2);
+  const ownReturnLinks = (link, own, lock) => {
+    const ordered = own.flatMap(card => card.installments).sort(s2);
     if (!lockCaps && !link.ownLockPushed) for (const inst of ordered) lockLinks.push({ id: `${link.id}:${inst.key}`, targetKey: inst.key, lock });
     // 2.5.3 P1: kayıtlı iadenin kaydındaki taksiti kartta artık YOKSA (Otomatik Dağıt / taksit silme yeni taksitler yazdı) o kısım kaydı olmayan iade gibi en eski açıktan (heldMissing).
     let cap = link.heldDone ? link.heldMissing || 0 : Infinity;
@@ -1348,7 +1370,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       if (!target && order === 4 && link.archive) {
         // Devirli dosyada K'de kapanmış faturaya iade ('' + arşiv başvurusu): kapatılacak kalem YOK; yalnız uzantı (aynı kural ve ölçü — aşağıdaki sıra 4 dalı).
         const lock = link.lockable && returnWrittenLocked(link, { date: originDay }) ? bondLock(link.from.date) : "";
-        if (lock && originDay <= lock && link.writeLock === undefined && (!link.heldDone || link.heldMissing > 0)) ownReturnLinks(link, ownCardOf(link, null), lock);
+        if (lock && originDay <= lock && link.writeLock === undefined && (!link.heldDone || link.heldMissing > 0)) ownReturnLinks(link, ownCardsOf(link, null), lock);
         continue;
       }
       if (!target || target === link.from) continue;
@@ -1358,7 +1380,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
         continue;
       }
       // §19.2 (sıra 4) / §22 (sıra 3): kartça tutulan kısım. Sıra 3 bağı tutulan yüzünden kesildiyse aynı faturada sıra 4 de onu korur (iade kartın kısmını kapatmasın — kart para dışı kırpılırdı).
-      const held = order === 4 ? Math.max(holds.get(target.key) || 0, capped.has(target.key) ? linkHolds.get(target.key) || 0 : 0) : order === 3 ? linkHolds.get(target.key) || 0 : 0;
+      const held = order === 4 ? Math.max(0, Math.max(holds.get(target.key) || 0, capped.has(target.key) ? linkHolds.get(target.key) || 0 : 0) - (offsetOn.get(target.key) || 0)) : order === 3 ? linkHolds.get(target.key) || 0 : 0;
       const avail = Math.max(0, Math.min(target.left - held, link.from.left));
       // Tutulan kısım yüzünden mahsup edilemeyen pay faturayı AŞAN ödeme değildir (iadenin kendi açığı — carinin avansı; bağlı ödemede kuyrukta bağsız dağılan pay).
       const blocked = Math.min(target.left, link.from.left) - avail;
@@ -1379,7 +1401,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       // giren iade (işaretli — returnBondGate işaret 1 → writeLock yok; asıl fatura ≤ L; güncel kilit zinciri — yukarıdaki `lock`) faturanın kalemi kapandıktan sonra faturanın KENDİ
       // kartının açık taksitlerini kapatır (ownReturnLinks). Kart küçülmediği için (routes/invoices.mjs ownTarget) iadenin kart kısmı kaleme sığmıyordu: müşterinin daha eski açık
       // borcu varsa önce o kapanıyor, faturada hayalet açık taksit kalıyordu (K2: gecikmiş 1.000 → 700; B2: 700 → 400).
-      if (order === 4 && lock && originDay <= lock && link.writeLock === undefined && (!link.heldDone || link.heldMissing > 0)) ownReturnLinks(link, ownCardOf(link, target), lock);
+      if (order === 4 && lock && originDay <= lock && link.writeLock === undefined && (!link.heldDone || link.heldMissing > 0)) ownReturnLinks(link, ownCardsOf(link, target), lock);
       // 2.5.1 KİLİT PAKETİ TUR 2 — BM (d) (karar 28 = A "program bunu KAYITTA yazar"): faturaya bağlı ödemenin (sıra 3) kilit sınırıyla KESİLEN kısmı hem ödeme satırında hem bağlanan
       // faturada izlenir (yalnız sınırlı geçişte — ölçüm geçişi bağı serbest bırakır; kesinti = alabileceği − aldığı).
       if (order === 3 && take < avail && lockCaps?.get(link.id) !== null && lockCaps?.has(link.id)) {
@@ -1582,7 +1604,8 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     }
   }
   invoiceLinks(4);
-  // §22: kartça tutulan faturada iadeden SONRA yazılmış bağlı ödemeler.
+  // §22: kartça tutulan faturada iadeden SONRA yazılmış mahsuplar ve bağlı ödemeler.
+  for (const offset of firstReturn.size ? offsets : []) if (lateOffset(offset)) applyOffset(offset);
   if (firstReturn.size) invoiceLinks(3, { late: true });
   // 1p: POS komisyonu yalnız bağlandığı komisyon faturasına.
   for (const link of linkList) {
@@ -1681,8 +1704,9 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     // tabanın davranışını o kısımda sürdürür (ayrı kural yazılmadı; sayılar tur 2b-2 raporunda). Elle borcu hiç olmayan caride kart böylece boş kalmaz.
     // 2.5.8 (S-258-66 = A): kartın hangi borcun kartı olduğu, bölünmemiş kısmı dahil tutarıyla aranır. Belli değilse (birden çok borç açık, biri tek başına tutmuyor) seçim 2.5.7'deki gibi yalnız
     // taksitlerin toplamıyladır ve bölünmemiş kısım hiçbir borçta tutulmaz: sonraki kartların payı ve kartların Kalan toplamı kaymaz. O borçlara dokunan sonraki kart da belli sayılmaz.
-    const choose = total => chooseCover({ card: coverOf(card), cap: total, openDebt, candidates, items, get: coverGet, room: cutBack });
-    const byTotal = choose(cap + Math.max(0, card.coverGross - card.coverTotal));
+    const full = cap + Math.max(0, card.coverGross - card.coverTotal);
+    const choose = total => chooseCover({ card: coverOf(card), cap: total, full, openDebt, candidates, items, get: coverGet, room: cutBack });
+    const byTotal = choose(full);
     const pick = byTotal.sure ? byTotal : choose(cap);
     const chosen = pick.chosen;
     let advanceSet = null;
@@ -2645,10 +2669,12 @@ function assemble(input, side, net) {
     return Object.keys(extra).length ? extra : null;
   };
   const installments = new Map();
+  const deductedBy = new Map(invoices.filter(invoice => invoice.planId && invoice.deducted > 0).map(invoice => [invoice.planId, invoice.deducted]));
   for (const card of net.cards.values()) {
     const map = new Map();
     const cutRows = new Map(); // taksitin kırpılmış, Alacak Yaz / alışın kapatmadığı payı (kuruş)
     const trimmed = trimShares(card);
+    const loose = []; // sınıftaki kartın taksitleri: [satır, kart seçilmeden alınan paranın kapattığı pay (kuruş)]
     for (const inst of card.installments) {
       const byAccount = inst.closures.filter(c => !c.reverse && c.mode !== "linked").reduce((sum, c) => sum + c.amount, 0);
       // collected (Ç5-B kapanış düzeltmesi, S129 = A): taksitin TAHSİL EDİLEN kısmı — kart tahsilatı (bağlı) + kart seçilmeden gelen bağsız ödemenin payı (tahsilat, evrak,
@@ -2687,7 +2713,10 @@ function assemble(input, side, net) {
       // S-258-7 = A: taksitten düşen indirimler (cari satırı → TL); nettedNote'un içindedir, ekranda kendi adıyla (İndirim).
       let discounts = null;
       for (const c of input.discounts ? inst.closures : []) if (!c.reverse && input.discounts.has(String(c.payer?.line?.id))) (discounts ||= {})[c.payer.line.id] = roundMoney((discounts[c.payer.line.id] || 0) + tl(c.amount));
-      map.set(inst.itemId || "rest", { remaining: tl(inst.left), doubtful: tl(held.get(inst.key) || 0), paid: tl(inst.amount - inst.left), collected: tl(collected), returned: tl(returned), byAccount: tl(byAccount), amount: tl(inst.amount), vade: inst.vade, seq: inst.seq || 0, ...(byNote ? { byNote } : {}), ...(discounts ? { discounts } : {}), ...(nettedNote > 0 ? { nettedNote: tl(nettedNote) } : {}), ...(nettedBuy > 0 ? { nettedBuy: tl(nettedBuy) } : {}) });
+      // S-258-51 = A: faturanın kartında bölünmemiş kısmın düşen avansla kapanan payı (fatura kutuluysa); sonradan alınan para avans değildir.
+      const deducted = inst.itemId ? 0 : Math.min(inst.amount - inst.left, Math.round((Number(deductedBy.get(card.planId)) || 0) * 100));
+      map.set(inst.itemId || "rest", { ...(deducted > 0 ? { deducted: tl(deducted) } : {}), remaining: tl(inst.left), doubtful: tl(held.get(inst.key) || 0), paid: tl(inst.amount - inst.left), collected: tl(collected), returned: tl(returned), byAccount: tl(byAccount), amount: tl(inst.amount), vade: inst.vade, seq: inst.seq || 0, ...(byNote ? { byNote } : {}), ...(discounts ? { discounts } : {}), ...(nettedNote > 0 ? { nettedNote: tl(nettedNote) } : {}), ...(nettedBuy > 0 ? { nettedBuy: tl(nettedBuy) } : {}) });
+      if (inClass && inst.itemId) loose.push([map.get(inst.itemId), inst.closures.reduce((sum, c) => (!c.reverse && c.mode !== "linked" && typeOf(c.payer) === "tahsilat" ? sum + c.amount : sum), 0)]);
     }
     // Sınıftaki kartın (iade kilitli yılın satışına yazılmış; kart küçülmez) yalnız bölünmemiş kısmı burada okunur: taksitlerinin payı yukarıda, kapatan para aşağıda ayrılır.
     const extra = card.kind === "cover" && (!inCover(card) || unplannedOf(card) > 0) ? coverShares(card, map, cutRows, inCover(card) ? null : input.stockCuts) : null;
@@ -2697,6 +2726,14 @@ function assemble(input, side, net) {
     // taşıdığı borcun parayla kapanan kısmı, S101) kartın 'Tahsil Edilen'idir: kuyruk o kısmı kartın kapasitesinden kırptığında (EK-2B 32) yukarıda İade ile Kapanan'a sayılan tutarın o kadarı
     // taksitlerin sırasıyla (vadesi önce gelenden) tahsil edilene aktarılır. Kapama, kalan, gecikmiş DEĞİŞMEZ — YALNIZ GÖSTERİM; sınıf dışında AYNEN.
     if (keptCoverPlans.has(card.planId)) {
+      // S-258-76 = A: iade kartın taksitlerini kuyrukta kart seçilmeden alınan paradan önce kapatır; satırlarda o para, alındığı günkü gibi, vadesi önce gelen taksitin Ödenen'inde kalır (S-258-62 = A:
+      // "ödenen para önce vadesi gelenden düşsün"), iade sonrakilerde. Taksitlerin kalanı ve toplamlar değişmez — YALNIZ GÖSTERİM.
+      let free = loose.reduce((sum, [, paid]) => sum + paid, 0);
+      for (const [row, paid] of loose) {
+        const take = Math.min(free, paid + Math.round(row.returned * 100));
+        for (const [field, sign] of [["collected", 1], ["byAccount", 1], ["returned", -1]]) row[field] = tl(Math.round(row[field] * 100) + sign * (take - paid));
+        free -= take;
+      }
       let money = 0;
       for (const originalId of keptCoverOriginals.get(card.planId) || []) {
         const doc = net.itemByKey.get(`inv:${originalId}`);

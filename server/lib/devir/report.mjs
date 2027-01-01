@@ -367,7 +367,7 @@ export function devirReport(plan, preflight = null, { companyLabel = "", measure
   open("listeler", "Listeler");
   const itemTexts = new Map(plan.newYear.cariler.flatMap(row => (row.satirlar || []).map(line => [line.kimlik, line.aciklama])));
   for (const link of plan.newYear.baglar) textRow(link.tur === "arsiv-basvurusu" ? "Bağı Arşiv Başvurusuna Çevrilen Ödeme" : "Bağı Açık Kaleme Yönelen Ödeme", `${tableName(link.tablo)} (${dayText(link.tarih)}) → ${link.tur === "arsiv-basvurusu" ? `${link.arsiv.yil} Arşivi ${link.arsiv.no || "Numarasız Belge"} (${dayText(link.arsiv.tarih)})` : itemTexts.get(link.yeniHedef) || CARRIED_ITEM}`);
-  for (const item of plan.newYear.sablonlar) textRow("Taşınan Tekrarlayan Fatura Şablonu", `${item.sablonNo || "Numarasız Şablon"} — sonraki ${dayText(item.sonrakiTarih)}`);
+  for (const item of plan.newYear.sablonlar) textRow("Yeni Yılda Süren Tekrarlayan Fatura", `${item.sablonNo || "Numarasız Fatura"} — sonraki ${dayText(item.sonrakiTarih)}`);
   const { teklif = 0, siparis = 0 } = plan.newYear.teklifSiparis || {};
   if (teklif || siparis) textRow("Yeni Yıla Geçen Teklif ve Sipariş", `${[teklif && `${count(teklif)} teklif`, siparis && `${count(siparis)} sipariş`].filter(Boolean).join(", ")} — kendi numarasıyla arşivde de yeni yılda da durur`);
   for (const item of plan.newYear.stok.filter(stock => stock.eksi)) textRow("Eksi Stokla Devreden Ürün", `${item.ad}: ${String(item.miktar).replace(".", ",")} ${item.birim} (değer 0)`);

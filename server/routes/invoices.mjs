@@ -627,7 +627,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // 2.5.8 Siparişten fatura (lib/invoice-order.mjs): bağ satırda, kalan denetimi yazma işleminin içinde.
   const orderLinks = createInvoiceOrder({ store, offers, renewing: () => Boolean(period?.oturum) });
 
-  const advanceFor = createInvoiceAdvance({ store });
+  const { advanceFor, creditFor } = createInvoiceAdvance({ store });
 
   // ---------- Okuma ----------
   const INVOICE_SQL = `SELECT i.id, i.kind, i.scenario, i.status, i.series, i.year, i.seq, i.number, i.ettn, i.issue_date AS issueDate, i.issue_time AS issueTime, i.account_id AS accountId,
@@ -1410,9 +1410,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // Düzenle'den ÖNCE okunur (kapama defteri), yeni etkilerden sonra fark kadar karar (4) ile küçülür. Küçülebilecek kart yoksa okunmaz (ders 47).
       // Yalnız AZALTMADA (tutar düştü ya da cari değişti — borç bu cariden çıktı): Düzenle'de eklenen peşin ödeme kartı küçültmez (ödemedir, iade değil); tutarı düşmeyen Düzenle kapsam okumaz (ders 47).
       const decrease = doc.account?.id && doc.account.id !== existing.accountId ? Number(existing.tryPayable) || 0 : roundMoney((Number(existing.tryPayable) || 0) - c2(doc.money.payable));
-      const coverPre = (existing.kind === "sale" || existing.kind === "smm") && !existing.planId && decrease > 0.005 && plans()?.hasShrinkableCover?.(existing.accountId) ? coverState(existing.id) : null;
-      const coverShares = coverPre ? plans().invoiceShares(existing.accountId, existing.id, user) : null;
-      const coverWas = coverPre ? plans().coverBefore(user, existing.accountId) : null;
+      const coversNow = () => ({ pre: coverState(existing.id), shares: plans().invoiceShares(existing.accountId, existing.id, user), was: plans().coverBefore(user, existing.accountId) });
+      const covers = (existing.kind === "sale" || existing.kind === "smm") && !existing.planId && decrease > 0.005 && plans()?.hasShrinkableCover?.(existing.accountId) ? coversNow() : null;
       // 2.5.1 M2 tur 2 — S-DKM2-2 = A: satıştan iadenin Düzenle'si (iade büyüdü) cariyi Değersiz Alacak satırı varken eksiye götürüyorsa 409; öncesi Düzenle'den önceki bakiye.
       // 2.5.1 M2 tur 3 — S-M2T2-2 = A ("iade gibi reddedilsin (S241 = A ile tutarlı)"): borç yönlü belgenin (satış faturası, SMM, alıştan iade) Düzenle'si TUTARI düşürüyorsa ya da cari değişiyorsa
       // (borç bu cariden çıkar) aynı denetim — eski cari için. Tutarı düşmeyen Düzenle denetlenmez: aynı Düzenle'de eklenen peşin tahsilat bir tahsilattır (sıradan tahsilat da reddedilmez).
@@ -1431,6 +1430,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
             ? writeOffBalanceGuard(store, existing.accountId, { action: "edit", kind: "purchase" })
             : null;
       const discounts = decrease > 0.005 ? plans()?.discountGuard?.(existing.accountId, user) : null;
+      if (existing.planId && doc.date > existing.issueDate) plans()?.assertDiscountDay?.(existing.planId, doc.date);
       // BULGU-2 (§19.6): faturanın KENDİ kartı açık, tahsilatsız ve yeni ödeme planı kayıtlıyla aynıysa kart kaldırılıp yeniden kurulmaz (writeIssued karar verir).
       const keepPlan = ownPlanToKeep(existing);
       const oldCard = existing.planId ? store.get("SELECT ref_no AS refNo, name, note, phone, group_id AS groupId, subgroup_id AS subgroupId, case_key AS caseKey, case_source AS caseSource, case_title AS caseTitle FROM plans WHERE id = ? AND invoice_id = ? AND deleted_at IS NULL", existing.planId, existing.id) : null;
@@ -1442,7 +1442,11 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // anı (issued_at) kullanılmaz: önceki sürümde düzenlenip sırası kaymış fatura kendiliğinden yer değiştirmesin. Cari değiştiyse cari satırları yeni caride sona yazılır, stok yerinde kalır.
       const oldEndorsed = new Set(store.all("SELECT cheque_id AS id FROM cheque_events WHERE invoice_id = ? AND kind = 'endorse'", existing.id).map(item => item.id));
       const firstMove = store.get("SELECT created_at AS at, created_by AS by FROM account_entries WHERE source = 'invoice' AND source_id = ? ORDER BY created_at, rowid LIMIT 1", existing.id) || null;
+      // S-258-77: faturadan sonra iade yazılmışsa azalışın karttaki payı o iadeler yokken ölçülür; kart önce azalış kadar, sonra iadelerle küçülür.
+      const coversPast = covers ? returnRecut()?.withoutLater(user, { accountId: existing.accountId, since: firstMove?.at || "" }, coversNow) : null;
       const first = doc.account.id === existing.accountId ? firstMove : null;
+      const moves = () => JSON.stringify(store.all("SELECT account_id AS a, kind AS k, date AS d, SUM(amount) AS n FROM account_entries WHERE source = 'invoice' AND source_id = ? GROUP BY account_id, kind, date ORDER BY account_id, kind, date", existing.id));
+      const movesWere = moves();
       reverseEffects(user, existing, touched, { force, edit: true, keepPlanId: keepPlan?.id || "" });
       const payment = paymentInput(body, doc, user, { previous: previousLines, keepCheques, existing, at: first?.at || "" });
       const kept = new Set(payment.cheques.map(item => item.id).filter(Boolean));
@@ -1464,10 +1468,14 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // açık durur: S242 = A); cari değişince ya da fatura taksitliye dönünce kayıtlar düşer (BİLİNEN SINIR §20.1). Yeni azalış kaydı kart payının azalışı ölçüldükten SONRA eklenir
       // (ölçüm önceki kayıtlarla — iade kaydının ölçümüyle aynı sıra).
       const keepCuts = editCutsFor(existing, doc, decrease);
-      if (coverPre && (Object.keys(coverPre.coveredBy).length || coverShares.size)) {
-        const cut = shrinkCoversByEdit(user, coverPre, touched, `Fatura düzenlendi ${existing.number}`, decrease, coverShares, coverWas);
-        if (keepCuts && (Object.keys(cut.cuts).length || keepCuts.length)) putEditCuts(existing.id, [...keepCuts, { at: now(), date: today(), amount: roundMoney(decrease), ...cut }]);
-      } else if (keepCuts?.length && decrease > 0.005) putEditCuts(existing.id, [...keepCuts, { at: now(), date: today(), amount: roundMoney(decrease), cuts: {}, items: {} }]);
+      const shrink = past => {
+        const { pre: coverPre, shares, was } = (past ? coversPast.value : covers) || {};
+        if (coverPre && (Object.keys(coverPre.coveredBy).length || shares.size)) {
+          const cut = shrinkCoversByEdit(user, coverPre, touched, `Fatura düzenlendi ${existing.number}`, decrease, shares, was);
+          if (keepCuts && (Object.keys(cut.cuts).length || keepCuts.length)) putEditCuts(existing.id, [...keepCuts, { at: now(), date: today(), amount: roundMoney(decrease), ...cut }]);
+        } else if (keepCuts?.length && decrease > 0.005) putEditCuts(existing.id, [...keepCuts, { at: now(), date: today(), amount: roundMoney(decrease), cuts: {}, items: {} }]);
+      };
+      if (!coversPast) shrink(false);
       // Son durum denetimi — stok: düzenleme bir ürünü eksiye düşürdüyse (ya da eksiyi büyüttüyse) sorulur.
       if (!force.stock) {
         for (const [itemId, was] of stockBefore) {
@@ -1503,6 +1511,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       if (fallen.length || settled.length) stock().invoiceStock.refreshPrices([...fallen, ...settled], { traced: true });
       writeOffGuard?.check();
       discounts?.check("Fatura düzenlenemez", { debt: doc.account.id === existing.accountId ? c2(doc.money.payable) : undefined });
+      // S-258-77, 91: tutarı, günü, peşini ya da carisi değişen eski faturadan sonra yazılmış iadeler ve indirimler yeniden paylaştırılır (düzeltilen iadede yukarıda paylaştırıldı).
+      if (!recut && firstMove && moves() !== movesWere) for (const id of new Set([existing.accountId, doc.account.id])) for (const planId of returnRecut()?.settleAfter(user, id, firstMove.at, `Fatura düzenlendi ${existing.number}`, "", id === existing.accountId && coversPast ? shrink : null) || []) touched.plans.add(planId);
       return written;
     } });
     k7.prime(result);
@@ -1653,13 +1663,14 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const returnable = lines.map(line => ({ id: line.id, left: Math.max(0, Math.round((line.qty - (returned.get(line.id) || 0)) * 1000) / 1000) }));
     const shaped = shape(row, state);
     const fromOrder = orderLinks.viewOf(row, lines);
-    // Satırdaki ürünün stok kartındaki bugünkü fiyatı: formda ürün değişince kendiliğinden gelmiş fiyat yeni ürününkiyle değişir, elle yazılan kalır (S-258-67).
-    const cardPrices = new Map(store.all(`SELECT id, ${kind?.side === "purchase" ? "unit_price" : "sale_price"} AS price FROM stock_items WHERE id IN (SELECT item_id FROM invoice_lines WHERE invoice_id = ?)`, row.id).map(item => [item.id, Number(item.price) || 0]));
+    // Satırdaki ürünün stok kartındaki bugünkü fiyatı ve KDV oranı: formda ürün değişince kendiliğinden gelmiş olan yeni ürününkiyle değişir, elle yazılan kalır (S-258-67, 83).
+    const cards = new Map(store.all(`SELECT id, ${kind?.side === "purchase" ? "unit_price" : "sale_price"} AS price, vat_rate AS vat FROM stock_items WHERE id IN (SELECT item_id FROM invoice_lines WHERE invoice_id = ?)`, row.id).map(item => [item.id, { cardPrice: Number(item.price) || 0, cardVat: item.vat }]));
     // 2.5.2 KTA-IADE (b): asıl faturası devredilmiş yılda (arşivde) olan iade — kartta ve e-Belge'de (BillingReference) asıl belgenin numarası / tarihi arşiv başvurusundan.
     if (kind?.return && !row.originalNumber) {
       const ref = archiveRefOfReturn(row.id, row.originalId);
       if (ref) Object.assign(shaped, { originalId: archiveInvoiceToken(ref.year, ref.id), originalNumber: ref.no || "", originalDate: ref.date || "", originalArchiveYear: String(ref.year) });
     }
+    const repeat = repeatOf(row.id);
     return {
       ...shaped,
       closers: numberedClosers(returnInstallmentClosers(row, shaped.closers), row.id),
@@ -1697,7 +1708,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       amountInWords: amountInWords(row.payableTotal, row.currency),
       byRate: vatBreakdown(lines),
       ...(fromOrder ? { order: fromOrder.order } : {}),
-      lines: lines.map(line => ({ ...line, ...(cardPrices.has(line.itemId) ? { cardPrice: cardPrices.get(line.itemId) } : {}), ...(fromOrder?.links.has(line.id) ? { orderLineId: fromOrder.links.get(line.id) } : {}), goods: Boolean(line.goods), returned: returned.get(line.id) || 0, expenseLabel: EXPENSES[line.expenseCode]?.label || "" })),
+      lines: lines.map(line => ({ ...line, ...(cards.get(line.itemId) || {}), ...(fromOrder?.links.has(line.id) ? { orderLineId: fromOrder.links.get(line.id) } : {}), goods: Boolean(line.goods), returned: returned.get(line.id) || 0, expenseLabel: EXPENSES[line.expenseCode]?.label || "" })),
       returnable,
       returns,
       cheques: linkedCheques.map(cheque => ({ id: cheque.id, direction: cheque.direction, instrument: cheque.instrument, instrumentLabel: cheque.instrumentLabel, serialNo: cheque.serialNo, bank: cheque.bank, amount: cheque.amount, dueDate: cheque.dueDate, status: cheque.status, statusLabel: cheque.statusLabel, endorsed: cheque.invoiceId !== row.id, accountId: cheque.accountId })),
@@ -1733,8 +1744,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       canReturn: manage && row.status === "issued" && !kind?.return && row.kind !== "smm" && returnable.some(item => item.left > 0) && !bankFee,
       // v2.0.17: pasif düğmenin nedeni ekranda yazılı (yalnız title değil).
       returnBlock: row.status !== "issued" ? "" : bankFee ? bankFeeText(bankFee) : kind?.return ? "" : row.kind === "smm" ? "Serbest meslek makbuzundan iade belgesi olmaz; yanlışsa iptal edin." : returnable.some(item => item.left > 0) ? "" : "İade edilebilecek kalem kalmadı; faturanın tamamı iade edildi.",
-      repeat: repeatOf(row.id),
-      canRepeat: manage && row.status === "issued" && !kind?.return,
+      repeat,
+      canRepeat: manage && !kind?.return && (row.status === "issued" || Boolean(repeat)),
       canSend: edocEnabled && manage && row.status === "issued" && sendsDoc(row) && (row.profile !== "KAGIT" || row.eStatus === "withdrawn") && !paperReceiptBlockOf(row) && E_SENDABLE.has(row.eStatus || "none") && !sendBlockOf(row) && !buyerBlockOf(row) && !testSeriesInLive(row),
       canWithdraw: edocEnabled && manage && row.status === "issued" && row.eStatus === "waiting",
       sendBlock: edocEnabled ? paperReceiptBlockOf(row) || sendBlockOf(row) || buyerBlockOf(row) || (testSeriesInLive(row) ? TEST_LIVE_TEXT(row.number) : "") : "",
@@ -2683,6 +2694,15 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   }
   // 2.5.5 (S-KD3-3 = a: devirli = devirsiz): asıl faturası arşivde olan iadenin kapsam durumu — aynı kapama defteri, devrin geçmişiyle birleşik girdiden (lib/devir/history.mjs mergeHistory). Geçmişi
   // olmayan (2.5.4 ve öncesiyle devredilmiş) dosyada null: iade bugünkü gibi yazılır.
+  // İptal edilecek faturayı içine almış Mevcut Borç kartları: [kart kimliği, pay]. İptalle faturanın Mahsup Et fişleri de kalkar; kartlar o fişler yokmuş gibi okunur (tamamı mahsupla kapanmış faturanın
+  // kartı borç sırasında borçsuz görünür, yine de o işin kartıdır).
+  function coversAtCancel(row, user) {
+    const own = offset => offset.invoiceId === row.id || (offset.counterType === "invoice" && offset.counterId === row.id);
+    const input = accountSettleInput(row.accountId, ledgerFor(row.accountId), today(), { withDue: true });
+    if (!(input.offsets || []).some(own)) return plans().invoiceCovers(row.accountId, row.id, coverState(row.id)?.coveredBy, user);
+    const bare = { ...input, offsets: input.offsets.filter(offset => !own(offset)) };
+    return plans().invoiceCovers(row.accountId, row.id, settle(bare).get(row.id)?.coveredBy, user, buildObligations(withExtras(bare, obligationExtras(row.accountId), row.accountId))?.coverage);
+  }
   function pastCoverState(accountId, archiveId) {
     if (legacyClosing || !plans()?.shrinkPlan) return null;
     const { devir, lines, invoices, links, chequeEvents, reversals, offsets, dueDates, today: day } = withExtras(accountSettleInput(accountId, ledgerFor(accountId), today()), obligationExtras(accountId, null, { history: "all" }), accountId);
@@ -2702,7 +2722,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // Yeniden hesapta kural: işaret true VE güncel kilit zinciri hâlâ kapsıyor (kilit kalkınca / geri alınınca kural düşer — KS35-1 = A, 4b-3 #12).
   const LOCK_AWARE = "lockAwareReturn";
   // İadenin taksit kartlarında yaptığı kesimin kaydı (payment_json alanları; 2.5.5 G7: iadenin yalnız açıklaması düzeltilince aynen taşınır).
-  const RETURN_CUT_FIELDS = [LOCK_AWARE, "coverCuts", "coverCutItems", "ownCutItems", "ownCut", "ownCutTail", "keptCovers", "keptCoverItems", "keptCut", "keptSplits", "heldCutItems", "coverFreed"];
+  const RETURN_CUT_FIELDS = [LOCK_AWARE, "coverCuts", "coverCutItems", "ownCutItems", "ownCut", "ownCutTail", "keptCovers", "keptCoverItems", "keptFreed", "keptCut", "keptSplits", "heldCutItems", "coverFreed"];
   const returnCutsOf = json => Object.fromEntries(Object.entries(parseJson(json, {})).filter(([key]) => RETURN_CUT_FIELDS.includes(key)));
   const hasCuts = (json, ...keys) => {
     const payment = parseJson(json, {});
@@ -3315,6 +3335,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       delete next.coverCuts;
       delete next.coverCutItems;
       delete next.keptCut;
+      // Kartın ödenmiş kısmından düşen pay yalnız kart küçükken okunur (S-258-76 = A).
+      if (covered) delete next.coverFreed;
+      else if (payment.keptFreed) next.coverFreed = payment.keptFreed;
       if (Object.keys(cuts).length) Object.assign(next, { coverCuts: cuts, coverCutItems: items });
       if (Object.keys(keptCut).length) next.keptCut = keptCut;
       store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify(next), row.id);
@@ -3469,12 +3492,16 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // mahsup edilen kısımdır (önceden — K1 öncesi kural, yalnız testlerde — azalıştan geri ödeme ayrıca düşülüyordu).
     let refund = legacyClosing && returnId ? refundOf(returnId) : 0;
     // S-258-62 = A: iade kendi işinin kartından düşer (plans.cutOwnCover); o yol geçerli değilse aşağıdaki ölçüler.
-    const own = returnId && !keptReturn && !pre.past && !legacyClosing ? cutCoverOf(user, pre.row.accountId, pre.row.id, plans().coverBefore(user, pre.row.accountId, returnId), note) : null;
-    if (own) {
-      cuts[own.id] = own.cut;
-      cutItems[own.id] = own.items;
-      touched.plans.add(own.id);
+    const ownUse = returnId && !pre.past && !legacyClosing ? cutCoverOf(user, pre.row.accountId, pre.row.id, plans().coverBefore(user, pre.row.accountId, returnId), note, keptReturn) : null;
+    const own = keptReturn ? null : ownUse;
+    // S-258-76 = A: kilit varken kart küçülmez; kilit kalkınca küçüleceği taksitler yazılır.
+    const due = keptReturn ? ownUse : null;
+    for (const cut of own || []) {
+      cuts[cut.id] = cut.cut;
+      cutItems[cut.id] = cut.items;
+      touched.plans.add(cut.id);
     }
+    const freed = freedCuts(own);
     for (const planId of keptReturn || own ? [] : Object.keys(pre.coveredBy)) {
       let delta = roundMoney((pre.coveredBy[planId] || 0) - (post.coveredBy[planId] || 0));
       const offset = Math.min(refund, Math.max(0, delta));
@@ -3496,12 +3523,13 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // 2.5.3 P1c — KS42-4 = A (KULLANICI 12.12.2026 10:43 UTC, AYNEN: "1A 2A 3A 4A" — "kilitliyken yazılmış iade, kilit kalkınca kart iade KAYDINA göre küçülür"): kayıt kart başına iadenin o
     // karttaki payı (kapsamın bu iadeyle azalışı — kilit yokken shrinkPlan'ın keseceği tutar); kilit kalkınca kart bu kadar küçülür (relockCovers).
     const keptCovers = {};
-    if (keptReturn) for (const planId of Object.keys(pre.coveredBy)) if ((pre.coveredBy[planId] || 0) > 0.005) keptCovers[planId] = roundMoney(Math.max(0, (pre.coveredBy[planId] || 0) - (post.coveredBy[planId] || 0)));
+    if (keptReturn) for (const planId of Object.keys(pre.coveredBy)) if ((pre.coveredBy[planId] || 0) > 0.005) keptCovers[planId] = due ? 0 : roundMoney(Math.max(0, (pre.coveredBy[planId] || 0) - (post.coveredBy[planId] || 0)));
+    for (const cut of due || []) keptCovers[cut.id] = cut.cut;
     const keptIds = Object.keys(keptCovers);
     // 2.5.3 P1d — KS42-4 = A ("kart iade KAYDINA göre küçülür"): kaydın taksit dağılımı iadenin YAZILDIĞI ANDA — kilit yokken o anda kesilecek taksitler (plans.cutTargets: kartın kendi
     // tahsilatlarına göre vadesi en önce gelen açık taksitten — shrinkPlan'ın sırası; artan sondan). Kilit kalkınca kart bu taksitlerden küçülür (relockCovers → plans.shrinkTail list).
-    const keptCoverItems = {};
-    if (keptIds.length && plans()?.cutTargets) {
+    const keptCoverItems = Object.fromEntries((due || []).map(cut => [cut.id, cut.items]));
+    if (!due && keptIds.length && plans()?.cutTargets) {
       for (const planId of keptIds) {
         if (!(keptCovers[planId] > 0.005)) continue;
         keptCoverItems[planId] = plans().cutTargets(planId, keptCovers[planId]).map(({ item, take }) => ({ id: item.id, seq: Number(item.seq) || 0, dueDate: String(item.dueDate || ""), note: item.note || "", take: roundMoney(take) }));
@@ -3515,7 +3543,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (returnId && ownCut > ownLog.reduce((sum, item) => sum + item.take, 0) + 0.005) store.run("UPDATE invoices SET payment_json = json_set(payment_json, '$.ownCut', json(?)) WHERE id = ?", JSON.stringify({ [pre.row.planId]: ownCut }), returnId);
     // Kapsayan kartın az önceki kesintisi de önce yazılır: kuyruk kartın iadeden önceki büyüklüğünü bu kayıttan okur.
     if (returnId && Object.keys(cuts).length) store.run("UPDATE invoices SET payment_json = json_set(payment_json, '$.coverCuts', json(?)) WHERE id = ?", JSON.stringify(cuts), returnId);
-    if (!own && plans()?.trimCovers) {
+    if (!ownUse && plans()?.trimCovers) {
       const done = roundMoney(ownLog.reduce((sum, item) => sum + item.take, 0) + Object.values(cuts).reduce((sum, value) => sum + value, 0));
       const amount = Number(returnId ? store.get("SELECT try_payable AS amount FROM invoices WHERE id = ?", returnId)?.amount : 0) || 0;
       for (const plan of plans().trimCovers(pre.row.accountId, user, note, { ...(returnId ? { returnId, originalId: pre.row.id, limit: Math.max(0, roundMoney(amount - done)) } : {}), ...(keptIds.length ? { keep: keptIds, keepShare: keptCovers } : {}) })) {
@@ -3528,12 +3556,15 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const payment = parseJson(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", returnId)?.j, {});
       const hadKept = payment.keptCovers !== undefined;
       if (Object.keys(cuts).length || ownItems || keptIds.length || hadKept) {
-        const next = { ...payment, ...(Object.keys(cuts).length ? { coverCuts: cuts, coverCutItems: cutItems } : {}), ...(own?.freed > 0.005 ? { coverFreed: { [own.id]: own.freed } } : {}), ...(ownItems ? { ownCutItems: ownItems } : {}) };
+        const next = { ...payment, ...(Object.keys(cuts).length ? { coverCuts: cuts, coverCutItems: cutItems } : {}), ...(freed ? { coverFreed: freed } : {}), ...(ownItems ? { ownCutItems: ownItems } : {}) };
         if (keptIds.length) next.keptCovers = keptCovers;
         else delete next.keptCovers;
         // 2.5.3 P1d: kaydın dağılımı keptCovers'la birlikte; Düzenle yeni yazım anıdır (undoReturnCuts eski kesintileri — kilit kalkınca yapılan dahil — geri büyüttü): keptCut düşer.
         if (Object.keys(keptCoverItems).length) next.keptCoverItems = keptCoverItems;
         else delete next.keptCoverItems;
+        const keptFreed = freedCuts(due);
+        if (keptFreed) next.keptFreed = keptFreed;
+        else delete next.keptFreed;
         delete next.keptCut;
         store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify(next), returnId);
       }
@@ -3715,14 +3746,20 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // carinin borcundan büyük kalan kartlar iadedeki gibi kırpılır (trimCovers). Kesim kaydı yazılmaz (iade belgesi yok; artırma kartı büyütmez — SK-42 (b) bugünkü davranış).
   // limit: faturanın azalan tutarı — kart payındaki azalış onu aşamaz (Düzenle'deki öbür değişiklik — ör. eklenen peşin — kartı küçültmez).
   // S241 = A (§20.1): dönüş — kesilen tutar ve taksitler kart kart (iade belgesinin coverCuts / coverCutItems'ı gibi; çağıran faturanın editCuts kaydına yazar).
-  // S-258-62 = A: faturanın borcu before.change kadar azaldı — fatura tek bir Mevcut Borç kartındaysa o kart küçülür (plans.cutOwnCover); değilse null.
-  const cutCoverOf = (user, accountId, invoiceId, before, note) => (before?.view ? plans().cutOwnCover(user, accountId, before, { key: `inv:${invoiceId}`, amount: before.change, note }) : null);
+  // S-258-62 = A: faturanın borcu before.change kadar azaldı — fatura Mevcut Borç kartındaysa o kart (bölünmüşse kartlar) küçülür (plans.cutOwnCover); değilse null.
+  const cutCoverOf = (user, accountId, invoiceId, before, note, dry = false) => (before?.view ? plans().cutOwnCover(user, accountId, before, { key: `inv:${invoiceId}`, amount: before.change, note, dry }) : null);
+  // Kartların ödenmiş kısmından kesilen pay: { [kart]: TL }; yoksa null.
+  const freedCuts = own => {
+    const list = (own || []).filter(cut => cut.freed > 0.005);
+    return list.length ? Object.fromEntries(list.map(cut => [cut.id, cut.freed])) : null;
+  };
   function shrinkCoversByEdit(user, pre, touched, note, limit, shares, before) {
     const out = { cuts: {}, items: {} };
     const own = cutCoverOf(user, pre.row.accountId, pre.row.id, { ...before, change: limit }, note);
     if (own) {
-      touched.plans.add(own.id);
-      return { cuts: { [own.id]: own.cut }, items: { [own.id]: own.items }, ...(own.freed > 0.005 ? { freed: { [own.id]: own.freed } } : {}) };
+      for (const cut of own) touched.plans.add(cut.id);
+      const freed = freedCuts(own);
+      return { cuts: Object.fromEntries(own.map(cut => [cut.id, cut.cut])), items: Object.fromEntries(own.map(cut => [cut.id, cut.items])), ...(freed ? { freed } : {}) };
     }
     const post = coverState(pre.row.id);
     if (!post) return out;
@@ -3928,7 +3965,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     undo(user, { id }, note) {
       const { coverCuts, coverCutItems, coverFreed, ownCutItems, ownCut, ownCutTail, ...rest } = parseJson(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", id)?.j, {});
       const own = Object.fromEntries([...cutPlansOf(JSON.stringify({ ownCutItems, ownCut }))].map(planId => [planId, Number(ownCut?.[planId]) || roundMoney((ownCutItems?.[planId] || []).reduce((sum, item) => sum + (Number(item?.take) || 0), 0))]));
-      for (const cuts of [{ coverCuts, coverCutItems }, { coverCuts: own, coverCutItems: ownCutItems }]) restoreCuts(user, { id, paymentJson: JSON.stringify(cuts) }, { plans: new Set() }, note);
+      for (const cuts of [{ coverCuts, coverCutItems }, { coverCuts: own, coverCutItems: Object.fromEntries(Object.keys(own).map(planId => [planId, ownCutItems?.[planId] || []])) }]) restoreCuts(user, { id, paymentJson: JSON.stringify(cuts) }, { plans: new Set() }, note);
       store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify(rest), id);
     },
     cut(user, { id, originalId, accountId, at }, note) {
@@ -4199,7 +4236,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         if (payment.advance > 0) plans().growForInvoice(user, planId, payment.advance, payment.rest, "Önce Avansı Düş", { unplanned: payment.advance });
         store.run("UPDATE invoices SET plan_id = ? WHERE id = ?", planId, invoiceId);
         touched.plans.add(planId);
-        if (edit?.planId && doc.account.id === edit.accountId) plans().carryDiscounts?.(user, edit.planId, planId);
+        const discounted = edit && doc.account.id === edit.accountId ? edit.planId || plans().lastDiscountedCard?.(invoiceId) : "";
+        if (discounted) plans().carryDiscounts?.(user, discounted, planId);
       }
       // Satıştan iade: müşterinin borcu düştü; taksitlendirilmiş borç kalandan büyük kalmasın (kart küçülür).
       // v2.0.24: asıl faturayı taksitlendiren kart küçülür (kendi kartı / kapsayan Mevcut Borç kartı). Carinin bakiyesine
@@ -4455,9 +4493,13 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // 2.5.0 Ç7b tur 3 — S206 / S210 / S211 = A: faturayı içine almış Mevcut Borç kartları iptalden ÖNCE kart / bağ defterinden okunur (coverState — iadedeki okumanın aynısı);
       // carinin açık Mevcut Borç kartı yoksa okunmaz (ders 47).
       const saleKind = invoice.kind === "sale" || invoice.kind === "smm";
-      const coverIds = saleKind && plans()?.hasOpenCover?.(invoice.accountId) && mayBeCovered(invoice) ? plans().invoiceCovers(invoice.accountId, invoice.id, coverState(invoice.id)?.coveredBy, user).map(([planId]) => planId) : [];
+      const covered = saleKind && Boolean(plans()?.hasOpenCover?.(invoice.accountId));
+      const coversNow = () => (covered && mayBeCovered(invoice) ? coversAtCancel(invoice, user).map(([planId]) => planId) : []);
+      const coverIds = coversNow();
       const cardPrices = stock()?.invoiceStock?.pricesOf(invoice.id) || [];
-      const returnAt = invoice.kind === "sale_return" ? store.get("SELECT MIN(created_at) AS at FROM account_entries WHERE source = 'invoice' AND source_id = ?", invoice.id)?.at || "" : "";
+      const writtenAt = store.get("SELECT MIN(created_at) AS at FROM account_entries WHERE source = 'invoice' AND source_id = ?", invoice.id)?.at || "";
+      // S-258-77: faturadan sonra iade yazılmışsa kartlar önce faturanın iptaliyle kapanır / küçülür (ölçü o iadeler yokken), sonra iadeler keser.
+      const coversPast = covered ? returnRecut()?.withoutLater(user, { accountId: invoice.accountId, since: writtenAt }, coversNow) : null;
       reverseEffects(user, invoice, touched, { force, paidCard });
       const stamp = now();
       store.run("UPDATE invoices SET status = 'cancelled', cancel_date = ?, cancelled_by = ?, cancelled_at = ?, cancel_reason = ?, updated_by = ?, updated_at = ? WHERE id = ?", cancelDate, user.id, stamp, limited(reason, 300, "İptal nedeni"), user.id, stamp, invoice.id);
@@ -4465,12 +4507,15 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       if (cardPrices.length) stock().invoiceStock.refreshPrices(cardPrices);
       // 2.5.0 Ç7b tur 3 — S206 = A / S210 = A / S211 = A (+ karar (4); docs/erp/C7B-FATURA-TASARIM.md §16.4, §16.8): faturayı içine almış Mevcut Borç kartı KAPANIR (kartta başka borç
       // da varsa o borç kendi vadesiyle carinin kuyruğuna döner; tahsilatı avans); öbür kartlar borçtan büyük kalırsa küçülür (fazlası avans), borcu kalmayan kapanır.
-      if (saleKind && plans()?.settleCoverOnCancel) for (const planId of plans().settleCoverOnCancel(user, invoice.accountId, `Fatura iptali ${invoice.number || ""}`.trim(), { coverIds })) touched.plans.add(planId);
+      const settleCovers = past => {
+        for (const planId of plans().settleCoverOnCancel(user, invoice.accountId, `Fatura iptali ${invoice.number || ""}`.trim(), { coverIds: past ? coversPast.value : coverIds })) touched.plans.add(planId);
+      };
+      if (saleKind && plans()?.settleCoverOnCancel && !coversPast) settleCovers(false);
       // İade iptali: asıl faturanın taksit kartı iadeyle küçüldüyse geri büyür (müşteri borcu yine taksitlerde izlenir).
       if (invoice.kind === "sale_return" && plans()?.shrinkPlan) {
         undoReturnCuts(user, invoice, touched, `İade iptali ${invoice.number}`, { ownWithoutRecord: true });
         // S-258-68 = A: iptal edilen iadeden sonraki iadeler taksitlere yeniden paylaştırılır.
-        const later = returnRecut()?.recutLater(user, { accountId: invoice.accountId, since: returnAt, note: `İade iptali ${invoice.number}`, grown: touched.grown });
+        const later = returnRecut()?.recutLater(user, { accountId: invoice.accountId, since: writtenAt, note: `İade iptali ${invoice.number}`, grown: touched.grown });
         for (const planId of later?.cards || []) touched.plans.add(planId);
         plans().settleGrown?.(user, invoice.accountId, later?.grown || touched.grown, `İade iptali ${invoice.number}`);
       }
@@ -4496,6 +4541,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // 2.5.1 M2 tur 2 — S-DKM2-2 = A: iptal cariyi Değersiz Alacak yüzünden eksiye düşürüyorsa 409 (önizlemede de — e-Arşiv iptali entegratöre gitmeden önce).
       writeOffGuard?.check();
       discounts?.check(silent ? "Fatura silinemez" : "Fatura iptal edilemez");
+      if (invoice.kind !== "sale_return") for (const planId of returnRecut()?.settleAfter(user, invoice.accountId, writtenAt, `Fatura iptali ${invoice.number}`, "", coversPast ? settleCovers : null) || []) touched.plans.add(planId);
       if (dryRun) throw DRY_RUN;
       return invoice;
       } });
@@ -4669,7 +4715,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       edocEnabled,
       settings: { efatura: edocEnabled && s.efatura, earsiv: edocEnabled && s.earsiv, esmm: esmmEnabled && s.esmm, defaults: s.defaults, series: s.series, sellerReady: sellerProblems("KAGIT", s).length === 0 && Boolean(s.seller.name), sellerName: s.seller.name, integrator: edocEnabled ? { ...integratorSummary(s), portal: portalState(s, user) } : null, draftUpload: edocEnabled && s.eOptions.draftUpload === true },
       today: today(),
-      repeated: repeated.length,
+      repeated: repeated.made.length,
+      ...(repeated.stopped ? { repeatStopped: repeated.stopped } : {}),
+      ...(repeated.unread ? { repeatUnread: repeated.unread } : {}),
       lockedUntil: period?.lockedUntil?.() || "",
       canManage: canUser(user, "invoices.manage"),
       canSettings: canUser(user, "invoices.settings"),
@@ -4789,20 +4837,37 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   });
   // ---------- Tekrarlayan fatura ----------
   const REPEAT_SQL = "SELECT id, template_id AS templateId, every_months AS everyMonths, next_date AS nextDate, until_date AS untilDate, active, made, last_invoice_id AS lastInvoiceId FROM invoice_repeats";
-  const repeatOf = templateId => store.get(`${REPEAT_SQL} WHERE template_id = ? AND active = 1 ORDER BY created_at DESC LIMIT 1`, templateId) || null;
-  // Günü gelen tekrarlar için taslak hazırlar (en çok 12 dönem geriye). Deftere yazmaz; kullanıcı Taslaklar'dan keser.
+  // Yıl devredildiyse tekrarlanan fatura arşivdedir: tekrar, hazırladığı son belgede görünür ve oradan durdurulur.
+  const repeatOf = invoiceId =>
+    store.get(`${REPEAT_SQL} WHERE active = 1 AND (template_id = ?1 OR (last_invoice_id = ?1 AND NOT EXISTS (SELECT 1 FROM invoices t WHERE t.id = template_id))) ORDER BY template_id = ?1 DESC, created_at DESC LIMIT 1`, invoiceId) || null;
+  const stopRepeats = invoiceId => store.run("UPDATE invoice_repeats SET active = 0, updated_at = ? WHERE active = 1 AND (template_id = ? OR id = ?)", now(), invoiceId, repeatOf(invoiceId)?.id || "");
+  /** Tekrarlanan fatura ve kalemleri: bu dosyadan ya da devredilmiş yılların arşivinden. Arşiv açılamıyorsa { unread: yıl }, fatura yoksa null. */
+  function repeatTemplate(id) {
+    const row = store.get(`${INVOICE_SQL} WHERE i.id = ?`, id);
+    if (row) return { ...row, lines: linesOf(id) };
+    for (const entry of laterArchives()) {
+      const found = readArchiveInvoice(entry, id, { invoiceSql: INVOICE_SQL, lineSql: LINE_SQL });
+      if (found === null) return { unread: entry.year };
+      if (found) return { ...found.row, lines: found.lines };
+    }
+    return null;
+  }
+  // Günü gelen tekrarlar için taslak hazırlar (en çok 12 dönem geriye). Deftere yazmaz; kullanıcı Taslaklar'dan keser. stopped: duran tekrar sayısı; unread: arşivi açılamayan yıl (tekrar bekler).
   function runRepeats() {
     const day = today();
     const made = [];
+    let stopped = 0;
+    let unread = "";
     for (const rep of store.all(`${REPEAT_SQL} WHERE active = 1 AND next_date <= ?`, day)) {
-      const template = store.get(`${INVOICE_SQL} WHERE i.id = ?`, rep.templateId);
-      if (!template || template.status === "draft") continue;
+      const template = repeatTemplate(rep.templateId);
+      if (template?.unread) unread = template.unread;
+      if (!template || template.unread || template.status === "draft") continue;
       const system = { id: store.get("SELECT created_by AS id FROM invoice_repeats WHERE id = ?", rep.id).id, display_name: "Tekrarlayan Fatura", role: "admin", permissions: [] };
       let next = rep.nextDate;
       let count = 0;
       try {
         while (next <= day && count < 12 && (!rep.untilDate || next <= rep.untilDate)) {
-          const lines = linesOf(template.id).map(line => ({ itemId: line.itemId, name: line.name, code: line.code, description: line.description, unit: line.unit, qty: line.qty, unitPrice: line.unitPrice, discountRate: line.discountRate, vatRate: line.vatRate, withholdingCode: line.withholdingCode, exemptionCode: line.exemptionCode, expenseCode: savedExpense(line) }));
+          const lines = template.lines.map(line => ({ itemId: line.itemId, name: line.name, code: line.code, description: line.description, unit: line.unit, qty: line.qty, unitPrice: line.unitPrice, discountRate: line.discountRate, vatRate: line.vatRate, withholdingCode: line.withholdingCode, exemptionCode: line.exemptionCode, expenseCode: savedExpense(line) }));
           const doc = documentInput({ kind: template.kind, scenario: template.scenario, accountId: template.accountId, issueDate: next, issueTime: template.issueTime, currency: template.currency, rate: template.rate, pricesIncludeVat: Boolean(template.pricesIncludeVat), discountRate: template.discountRate, stoppageRate: template.stoppageRate, note: template.note, lines, status: "draft" }, { mode: "draft" });
           doc.paymentDraft = { rest: "open" };
           const id = writeDraft(system, doc);
@@ -4813,17 +4878,18 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         }
         if (rep.untilDate && next > rep.untilDate) store.run("UPDATE invoice_repeats SET active = 0, updated_at = ? WHERE id = ?", now(), rep.id);
       } catch {
-        // Şablonun carisi silinmiş ya da kalem artık geçersizse tekrar durur; kart üstünde görünür.
+        // Faturanın carisi silinmişse ya da kalemi artık geçersizse tekrar durur; kullanıcıya söylenir.
         store.run("UPDATE invoice_repeats SET active = 0, updated_at = ? WHERE id = ?", now(), rep.id);
+        stopped += 1;
       }
     }
-    return made;
+    return { made, stopped, unread };
   }
   const safeRepeats = () => {
     try {
       return runRepeats();
     } catch {
-      return [];
+      return { made: [], stopped: 0, unread: "" };
     }
   };
   router.post("/api/workspace/invoices/:id/repeat", async ({ req, res, params }) => {
@@ -4838,11 +4904,11 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const untilDate = text(body.untilDate);
     if (untilDate && (!validDate(untilDate) || untilDate < nextDate)) fail400("Bitiş tarihi ilk tekrar tarihinden önce olamaz.", "untilDate");
     store.tx(() => {
-      store.run("UPDATE invoice_repeats SET active = 0, updated_at = ? WHERE template_id = ? AND active = 1", now(), row.id);
+      stopRepeats(row.id);
       store.run("INSERT INTO invoice_repeats (id, template_id, every_months, next_date, until_date, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)", newId("irep"), row.id, every, nextDate, untilDate, user.id, now());
       audit(user, "invoice.repeat.set", row.id, { every, nextDate, untilDate });
     });
-    const made = safeRepeats();
+    const { made } = safeRepeats();
     publish(user, { kind: "invoices", invoiceId: row.id });
     ok(res, { ...detail(row.id, user), repeatMade: made.length });
   });
@@ -4850,7 +4916,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const user = requireManage(req);
     const row = invoiceRow(params.id);
     store.tx(() => {
-      store.run("UPDATE invoice_repeats SET active = 0, updated_at = ? WHERE template_id = ? AND active = 1", now(), row.id);
+      stopRepeats(row.id);
       audit(user, "invoice.repeat.stop", row.id, {});
     });
     publish(user, { kind: "invoices", invoiceId: row.id });
@@ -4954,6 +5020,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // Alıcı denetimi bir kez (partyProblems = partyIssues'un metinleri; kayıt ve gönderim denetimi aynı fonksiyondan).
     const orderForm = orderLinks.formView(doc, editedId);
     const advance = advanceView(user, body, doc, editedId);
+    // S-258-92: "Kalanın Tamamını …" düğmesine basılınca sorulur.
+    const credit = body.askCredit && doc.account.id && ["sale", "smm", "purchase"].includes(doc.kind) ? creditFor({ accountId: doc.account.id, payable: doc.kind === "purchase", exceptId: edited?.id || "", ownCheques: edited ? ownCheques(edited.id).map(item => item.id) : [] }) : 0;
     const buyerIssues = doc.profile === "KAGIT" ? [] : partyIssues(doc.party, { profile: buyerProfileOf(doc.profile), role: "buyer", payable: c2(doc.money.payable) });
     ok(res, {
       kind: doc.kind,
@@ -4970,6 +5038,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       try: { net: c2(doc.money.net), vat: c2(doc.money.vat), withheld: c2(doc.money.withheld), stoppage: c2(doc.money.stoppage), payable: c2(doc.money.payable) },
       amountInWords: amountInWords(c2(t.payable), doc.currency),
       ...(advance ? { advance } : {}),
+      ...(credit > 0 ? { credit } : {}),
       party: doc.party,
       partyProblems: buyerIssues.map(issue => issue.text),
       // 2.4.4 (uzman UX9): sorunların cari kartındaki alanları — fatura formu "Cariyi Düzenle"de bunları zorunlu işaretler (denetimin kendisi değişmez).
@@ -5484,7 +5553,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // Carinin açık Mevcut Borç kartı yoksa okunmaz (ders 47).
   function coverCancelText(row, user) {
     if (!(row.kind === "sale" || row.kind === "smm") || !plans()?.hasOpenCover?.(row.accountId) || !mayBeCovered(row)) return "";
-    const shares = plans().invoiceCovers(row.accountId, row.id, coverState(row.id)?.coveredBy, user);
+    const shares = coversAtCancel(row, user);
     return shares
       .map(([planId, share]) => {
         const plan = store.get("SELECT name, total, (SELECT COALESCE(SUM(CASE WHEN e.kind = 'in' THEN e.amount ELSE -e.amount END), 0) FROM plan_entries e WHERE e.plan_id = p.id) AS paid FROM plans p WHERE p.id = ? AND p.deleted_at IS NULL AND p.status = 'active' AND p.covers_balance = 1 AND p.invoice_id = ''", planId);
@@ -5803,10 +5872,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const offset = store.get(`${OFFSET_SQL} WHERE id = ? AND (invoice_id = ? OR (counter_type = 'invoice' AND counter_id = ?))`, limited(offsetId, 120, "Mahsup"), row.id, row.id);
     if (!offset) throw new HttpError(404, "Mahsup fişi bulunamadı; kaldırılmış olabilir.");
     period?.assertOpen(offset.date, "Bu mahsup");
-    store.tx(() => {
+    const cards = store.tx(() => {
       store.run("DELETE FROM invoice_offsets WHERE id = ?", offset.id);
       audit(user, "invoice.offset.removed", row.id, { number: row.number, offsetId: offset.id, amount: offset.amount, counterType: offset.counterType, counterId: offset.counterId });
+      return returnRecut()?.settleAfter(user, row.accountId, offset.createdAt, `Mahsup kaldırıldı ${row.number}`) || [];
     });
+    for (const planId of cards) publish(user, { kind: "plans", planId });
     publish(user, { kind: "invoices", invoiceId: row.id, accountId: row.accountId });
     publish(user, { kind: "accounts", accountId: row.accountId });
   }
@@ -7370,5 +7441,5 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     doc.paymentDraft = {};
     return writeDraft(user, doc);
   }
-  return { returnCuts, pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, searchItems, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
+  return { prepareRepeats: safeRepeats, returnCuts, pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, searchItems, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
 }

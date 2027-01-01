@@ -26,6 +26,8 @@ const accountOf = async (api, id) => (await must("cari", api.get(`/api/workspace
 const duesOf = async (api, person) => (await must("takvim", api.get("/api/workspace/dues"))).items.filter(item => item.person === person).map(item => `${item.source} ${item.dueDate} ${kurus(item.amount)}`).sort();
 
 // ---------------------------------------------------------------- S-KLDK-2 (iade) ----------------------------------------------------------------
+// 2.5.8'DE DEĞİŞTİ (S-258-76 = A: "Yeni yılda da kendi işinin kartından düşsün"): iade SKF2'yi değil SKF'nin kartını kapatır; sonuç kilitsiz satırla aynıdır. Kartın Tutar'ı kilitliyken küçülmez (600), kilit
+// varken bağlanan TAHSİLAT ve Mahsup Et kuralı (S-KLDK-2'nin tahsilat çizgisi, S-K3-1) değişmez. Aşağıdaki iki satır ve ders 59 notları 2.5.7'ye kadarki kuralı anlatır.
 // SKF 01.12 900 · Mevcut Borç kartı 02.12 600 (3 × 200, ilk vade 01.02.2027) · 10.12 bağsız 300 · kilit 31.12 · SKF2 05.01 300 · 10.01 SKF'ye bağlı iade 300 (1 satır × 300). Bugün 15.01.2027.
 // Kilit anında SKF'nin GÖSTERİLEN açığı (kartın almadığı 300) bağsız 300 ile kapanmış → iade 0 alır, 300 bağsız gibi en eski açık borca: SKF2 (05.01; kartın ilk taksiti 01.02).
 // Ders 59 — hangi yanlış kod geçerdi: "iade faturayı yine kapatır" → SKF2 300 (kırmızı); "iade kartın taksitine gider" → kart ödenen 300 (kırmızı); SKF2'nin günü (05.01) kartın ilk
@@ -53,14 +55,14 @@ async function kldk2Read(ctx, ids) {
   return { skf2: await invOpen(ctx.api, ids.SKF2), cardTotal: kurus(card.total ?? card.totals?.total), cardPaid: kurus(card.totals?.paid), cardLeft: kurus(card.totals?.remaining), overdue: kurus(totals.overdueDebt), balance: kurus(totals.balance) };
 }
 const KLDK2 = [
-  ["kilitli 31.12 (S-KLDK-2 = A): iade 0 alır, 300 bağsız gibi SKF2'ye", {}, null, { skf2: 0, cardTotal: 60000, cardPaid: 0, cardLeft: 60000, overdue: 0, balance: 60000 }],
-  ["kilit İLERİ 12.01 (iadenin günü de kilitli; L = 31.12 — S-T4-1-K = A) → kural sürer", {}, "2027-01-12", { skf2: 0, cardTotal: 60000, cardPaid: 0, cardLeft: 60000, overdue: 0, balance: 60000 }],
+  ["kilitli 31.12 (S-258-76 = A): iade kendi işinin kartından düşer, SKF2 açık kalır", {}, null, { skf2: 30000, cardTotal: 60000, cardPaid: 30000, cardLeft: 30000, overdue: 30000, balance: 60000 }],
+  ["kilit İLERİ 12.01 (iadenin günü de kilitli; L = 31.12 — S-T4-1-K = A) → aynı", {}, "2027-01-12", { skf2: 30000, cardTotal: 60000, cardPaid: 30000, cardLeft: 30000, overdue: 30000, balance: 60000 }],
   ["DEĞİŞMEZ — kilit kaldırıldı (KS35-1 = A, kilitsiz eşdeğer): iade faturayı kapatır, bağsız karta", {}, "", { skf2: 30000, cardTotal: 60000, cardPaid: 30000, cardLeft: 30000, overdue: 30000, balance: 60000 }],
   // Kilitten önce yazılan iade kartı yazma yolunda 300'e küçültür (S234 — iade kaydı; bugünkü davranış, taban ile AYNI).
   ["DEĞİŞMEZ — iade kilitten ÖNCE (20.12; L yok): bugünkü bağ (kart yazma yolunda 300'e küçülür)", { iadeOnce: true }, null, { skf2: 30000, cardTotal: 30000, cardPaid: 0, cardLeft: 30000, overdue: 30000, balance: 60000 }],
 ];
 
-describe("KİLİT TUR 4b-2 — S-KLDK-2 = A: kilitten sonraki iade kilitli dönemdeki faturanın kilit anındaki kapanışını yeniden açmaz", () => {
+describe("KİLİT TUR 4b-2 — S-KLDK-2 / S-258-76 = A: kilitten sonraki iade kendi işinin kartından düşer", () => {
   for (const [name, options, lockAfter, want] of KLDK2) {
     it(name, { timeout: 180_000 }, async () => {
       const ctx = await boot({ now: "2027-01-15T09:00:00" });

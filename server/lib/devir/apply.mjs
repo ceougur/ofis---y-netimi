@@ -865,7 +865,7 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
     }
   }
   const otherSubledger = (ny.digerAltDefter || []).filter(row => !paymentOpenings.includes(row));
-  for (const [tur, list] of [["vergi", has(store, "vat_openings") ? [] : ny.vergi], ["diger-alt-defter", otherSubledger], ["sablon", ny.sablonlar]]) {
+  for (const [tur, list] of [["vergi", has(store, "vat_openings") ? [] : ny.vergi], ["diger-alt-defter", otherSubledger]]) {
     // 2.5.2 D4b tur 2: tutar da (kuruş, mutlak toplam) — takas şartı (routes/devir.mjs unwrittenMoney) ve iletisi.
     if (list?.length) skipped.push({ tur, adet: list.length, minor: list.reduce((sum, row) => sum + Math.abs(Number(row.minor ?? row.tutarMinor) || 0), 0), neden: tur === "vergi" ? "goc-g3" : "tur-2" });
   }

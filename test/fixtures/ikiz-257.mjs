@@ -61,7 +61,7 @@ const ASIL = { iade: "fatura", "nakit-iade": "pesin-taksitli", "alis-iade": "ali
 const SIPARISTEN = ["siparis-fatura", "siparis-taslak"];
 
 /** Rastgele dizi: { adim, hedef: hedefin sırası, geri: geri almadan önce yürüyen son adımın sırası }. Tutarlar kuruş (stokta miktar 0,01 adımlı); k: kaç gün önce. */
-export function diziUret(R, yol) {
+export function diziUret(R, yol, { iadeli = 0 } = {}) {
   const { hazir, hedef: tur, geri: geriAdi } = YOLLAR[yol];
   const enCokKart = R.chance(0.6) ? 1 : 3;
   const tutar = () => R.int(5, 150) * 1000 + (R.chance(0.6) ? R.int(0, 99) * 10 : 0);
@@ -100,6 +100,7 @@ export function diziUret(R, yol) {
     return x;
   };
   const rastgele = () => {
+    if (iadeli && say("kart") && R.chance(iadeli)) return ekle("stok-iade");
     if (yol.startsWith("siparis") && R.chance(0.35)) return ekle(R.chance(0.3) ? "siparis" : R.chance(0.8) ? "siparis-fatura" : "siparis-taslak");
     const z = R.int(1, 100);
     if ((z <= 40 && say("kart") < enCokKart) || !say("kart")) return ekle("kart");
@@ -265,7 +266,7 @@ const tohumOf = (tohum, no) => (Math.imul(tohum, 1_000_003) + no * 7919) >>> 0;
  * yapılmaz) · uretilen: hazır dizi (en küçük örneği yeniden koşmak için).
  * Dönüş: { dizi, ayni, fark, istisna, istisnaOteki, ret, retler, yol: { ad: { dizi, ayni, fark, istisna, ret } }, ornek: [{ no, yol, fark, adim, a, b }] }.
  */
-export async function ikizKos({ tohum = 1, adet = 40, yollar = Object.keys(YOLLAR), boz = "", uretilen = null, log = () => {} } = {}) {
+export async function ikizKos({ tohum = 1, adet = 40, yollar = Object.keys(YOLLAR), boz = "", uretilen = null, iadeli = 0, log = () => {} } = {}) {
   const say = () => ({ dizi: 0, ayni: 0, fark: 0, istisna: 0, ret: 0 });
   const rapor = { tohum, ...say(), istisnaOteki: 0, retler: {}, yol: {}, ornek: [] };
   let A = null;
@@ -291,7 +292,7 @@ export async function ikizKos({ tohum = 1, adet = 40, yollar = Object.keys(YOLLA
       }
       const R = rng(tohumOf(tohum, no));
       R.next();
-      const dizi = uretilen?.[no] || diziUret(R, yollar[no % yollar.length]);
+      const dizi = uretilen?.[no] || diziUret(R, yollar[no % yollar.length], { iadeli });
       const y = (rapor.yol[dizi.yol] ||= say());
       const art = ad => { rapor[ad] += 1; y[ad] += 1; };
       art("dizi");

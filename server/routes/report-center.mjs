@@ -310,9 +310,14 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       return {};
     }
   };
-  // Kayıt anahtarı → okunur ad (tablodaki satırın ilk iki anlamlı değeri; tahsilat/taksit kaydındaki ad önce).
+  // Kayıt anahtarı ve yazıldığı sayfa → okunur ad (tablodaki satırın ilk iki anlamlı değeri; tahsilat/taksit kaydındaki ad önce). Aynı Dosya No iki sayfada iki ayrı kişinin olabilir
+  // (S-258-88 = A; karttaki kural lib/case-page.mjs): ad, yazıldığı sayfadaki kişininkidir; sayfası bilinmeyen satırda adlar ayrıysa numara ve "kime ait olduğu belli değil".
   function caseTitles(keys) {
-    const out = new Map();
+    const pages = new Map();
+    const put = (row, name) => {
+      if (!pages.has(row.key)) pages.set(row.key, new Map());
+      if (!pages.get(row.key).has(row.datasetKey)) pages.get(row.key).set(row.datasetKey, name);
+    };
     const wanted = [...new Set(keys.filter(Boolean))];
     for (let index = 0; index < wanted.length; index += 400) {
       const chunk = wanted.slice(index, index + 400);
@@ -321,10 +326,10 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       // Kullanıcının yazdığı Kayıt Adı (2.5.4) önce gelir.
       const names = dataset?.recordNames ? dataset.recordNames(rows) : [];
       rows.forEach((row, at) => {
-        if (names[at] && !out.has(row.key)) out.set(row.key, names[at]);
+        if (names[at]) put(row, names[at]);
       });
       for (const row of rows) {
-        if (out.has(row.key)) continue;
+        if (pages.get(row.key)?.has(row.datasetKey)) continue;
         const { values } = row;
         const parts = [];
         for (const [column, value] of Object.entries(values)) {
@@ -334,10 +339,17 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           parts.push(textValue.length > 40 ? `${textValue.slice(0, 38)}…` : textValue);
           if (parts.length === 2) break;
         }
-        if (parts.length) out.set(row.key, parts.join(" · "));
+        if (parts.length) put(row, parts.join(" · "));
       }
     }
-    return key => out.get(key) || (String(key || "").startsWith("satir:") ? "" : String(key || ""));
+    return (key, page = "") => {
+      const number = String(key || "").startsWith("satir:") ? "" : String(key || "");
+      const own = pages.get(key);
+      if (!own) return number;
+      if (own.has(page)) return own.get(page);
+      const names = new Set(own.values());
+      return names.size === 1 && !page ? [...names][0] : [number, "kime ait olduğu belli değil"].filter(Boolean).join(" · ");
+    };
   }
   // Finans Raporları kart adını taşır; yalnız Banka Raporları yetkisi olan kişi Taksit Kartlarını Görme yetkisi yoksa adı görmez.
   const shapeFor = user => {
@@ -3223,10 +3235,10 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const range = rangeOf(query, "thisYear");
         // KTA-POS2 (S-KTAPOS-2 = A; göç 67): devrin bekleyen POS izi (kayıt tahsilatı, devir_role 'pos') yeni yılın tahsilatı değil — ≤K kayıt tahsilatları gibi raporda yok.
         const list = store.all(
-          `SELECT p.date, p.amount, p.note, p.case_key AS caseKey, p.case_title AS caseTitle, COALESCE(u.display_name, '') AS actorName, p.created_at AS createdAt, '' AS refNo FROM payments p LEFT JOIN users u ON u.id = p.created_by
+          `SELECT p.date, p.amount, p.note, p.case_key AS caseKey, p.case_title AS caseTitle, COALESCE(u.display_name, '') AS actorName, p.created_at AS createdAt, '' AS refNo, '' AS page FROM payments p LEFT JOIN users u ON u.id = p.created_by
            WHERE (? = '' OR p.date >= ?) AND (? = '' OR p.date <= ?)${store.all("PRAGMA table_info(payments)").some(column => column.name === "devir_role") ? " AND p.devir_role = ''" : ""}
            UNION ALL
-           SELECT e.date, e.amount, e.note, a.case_key AS caseKey, a.case_title AS caseTitle, COALESCE(u.display_name, '') AS actorName, e.created_at AS createdAt, CASE WHEN a.ref_no <> '' THEN a.ref_no ELSE '—' END AS refNo
+           SELECT e.date, e.amount, e.note, a.case_key AS caseKey, a.case_title AS caseTitle, COALESCE(u.display_name, '') AS actorName, e.created_at AS createdAt, CASE WHEN a.ref_no <> '' THEN a.ref_no ELSE '—' END AS refNo, a.case_source AS page
            FROM account_entries e JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL AND a.case_key <> '' LEFT JOIN users u ON u.id = e.created_by
            WHERE e.kind = 'in' AND (? = '' OR e.date >= ?) AND (? = '' OR e.date <= ?)
            ORDER BY 1, 7`,
@@ -3238,7 +3250,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           subtitle: rangeText(range),
           headers: ["Tarih", "Kayıt", "Tutar", "Açıklama", "Giren"],
           types: ["", "", "money", "", ""],
-          rows: list.map(row => [dayText(row.date), `${row.caseTitle || title(row.caseKey)}${row.refNo ? ` · Cari No ${row.refNo}` : ""}`, money(row.amount), row.note, row.actorName]),
+          rows: list.map(row => [dayText(row.date), `${row.caseTitle || title(row.caseKey, row.page)}${row.refNo ? ` · Cari No ${row.refNo}` : ""}`, money(row.amount), row.note, row.actorName]),
           summary: [["Tahsilat", String(list.length)], ["Toplam", money(total)]],
         };
       },
@@ -3253,12 +3265,13 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       build(query) {
         const range = rangeOf(query, "thisYear");
         const list = store.all(
-          `SELECT n.note, n.case_key AS caseKey, n.created_at AS createdAt, COALESCE(u.display_name, '') AS actorName FROM notes n LEFT JOIN users u ON u.id = n.created_by
+          `SELECT n.note, n.case_key AS caseKey, n.created_at AS createdAt, COALESCE(u.display_name, '') AS actorName,
+             (SELECT json_extract(a.payload_json, '$.caseSource') FROM audit_events a WHERE a.entity_id = n.id AND a.type = 'case.note.created') AS page FROM notes n LEFT JOIN users u ON u.id = n.created_by
            WHERE (? = '' OR substr(n.created_at, 1, 10) >= ?) AND (? = '' OR substr(n.created_at, 1, 10) <= ?) ORDER BY n.created_at`,
           range.from, range.from, range.to, range.to,
         );
         const title = caseTitles(list.map(row => row.caseKey));
-        return { subtitle: rangeText(range), headers: ["Zaman", "Kayıt", "Not", "Yazan"], types: ["", "", "", ""], rows: list.map(row => [stamp(row.createdAt), title(row.caseKey), row.note, row.actorName]), summary: [["Not", String(list.length)]] };
+        return { subtitle: rangeText(range), headers: ["Zaman", "Kayıt", "Not", "Yazan"], types: ["", "", "", ""], rows: list.map(row => [stamp(row.createdAt), title(row.caseKey, row.page || ""), row.note, row.actorName]), summary: [["Not", String(list.length)]] };
       },
     },
     {
@@ -3270,7 +3283,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       build(query) {
         const status = ["open", "done", "all"].includes(query.taskStatus) ? query.taskStatus : "all";
         const list = store.all(
-          `SELECT t.title, t.case_key AS caseKey, t.assignee, t.due_date AS dueDate, t.priority, t.status, t.created_at AS createdAt, t.completed_at AS completedAt, COALESCE(u.display_name, '') AS actorName
+          `SELECT t.title, t.case_key AS caseKey, t.case_source AS page, t.assignee, t.due_date AS dueDate, t.priority, t.status, t.created_at AS createdAt, t.completed_at AS completedAt, COALESCE(u.display_name, '') AS actorName
            FROM tasks t LEFT JOIN users u ON u.id = t.created_by ORDER BY (t.status = 'open') DESC, t.due_date, t.created_at`,
         ).filter(row => status === "all" || (status === "open" ? row.status === "open" : row.status !== "open"));
         const title = caseTitles(list.map(row => row.caseKey));
@@ -3278,7 +3291,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           subtitle: { all: "Tüm görevler", open: "Açık görevler", done: "Tamamlananlar" }[status],
           headers: ["Görev", "Kayıt", "Atanan", "Son Tarih", "Öncelik", "Durum", "Oluşturan", "Oluşturma", "Tamamlanma"],
           types: ["", "", "", "", "", "", "", "", ""],
-          rows: list.map(row => [row.title, title(row.caseKey), row.assignee, dayText(String(row.dueDate || "").slice(0, 10)), PRIORITY[row.priority] || row.priority, TASK_STATUS[row.status] || row.status, row.actorName, stamp(row.createdAt), stamp(row.completedAt)]),
+          rows: list.map(row => [row.title, title(row.caseKey, row.page), row.assignee, dayText(String(row.dueDate || "").slice(0, 10)), PRIORITY[row.priority] || row.priority, TASK_STATUS[row.status] || row.status, row.actorName, stamp(row.createdAt), stamp(row.completedAt)]),
           summary: [["Görev", String(list.length)], ["Açık", String(list.filter(row => row.status === "open").length)]],
         };
       },

@@ -637,7 +637,7 @@ function buildApp(overrides, opening) {
   // Tablodan taksit kartına aktarma (v2.0.8): "/api/workspace/plans/from-table" ve "/imports" kalıpları kartın
   // "/api/workspace/plans/:id" kalıbından önce kaydedilir (yönlendirici ilk eşleşeni seçer).
   context.planTransfer = registerPlanTransfer(router, { ...context, plans: () => context.plans, accounts: () => context.accounts });
-  context.plans = registerPlanRoutes(router, { ...context, accounts: () => context.accounts, cheques: () => context.cheques, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module });
+  context.plans = registerPlanRoutes(router, { ...context, returnRecut: () => context.returnRecut, accounts: () => context.accounts, cheques: () => context.cheques, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module });
   context.accounts = registerAccountRoutes(router, { ...context, stock: () => context.stock, returnRecut: () => context.returnRecut, offers: () => context.offers, plans: () => context.plans, cheques: () => context.cheques, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module, doubtful: () => context.doubtful });
   // Şüpheli Ticari Alacaklar (2.3.0 İz 1; plan §3.11b): cari kartının 128/129 işlemleri; cari servisine (bakiye, Değersiz Alacak satırı) istek anında ulaşır.
   context.doubtful = registerDoubtfulRoutes(router, { ...context, accounts: () => context.accounts, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module });
@@ -647,7 +647,7 @@ function buildApp(overrides, opening) {
   context.stock = registerStockRoutes(router, { ...context, offers: () => context.offers, returnRecut: () => context.returnRecut, accounts: () => context.accounts, plans: () => context.plans, bankModule: () => context.bankAccounts?.module,
     archives: () => archiveYearsOf(companies, companyId), canAsk: () => !quietGate && !inMaintenance() });
   // Çek / Senet (v2.0.7): cari ve taksit defterine bağlı; Kasa tahsil/ödeme olaylarını okur.
-  context.cheques = registerChequeRoutes(router, { ...context, accounts: () => context.accounts, plans: () => context.plans, bankModule: () => context.bankAccounts?.module });
+  context.cheques = registerChequeRoutes(router, { ...context, returnRecut: () => context.returnRecut, accounts: () => context.accounts, plans: () => context.plans, bankModule: () => context.bankAccounts?.module });
   // Fatura (v2.0.15): belge birincil kayıt; stok, cari, Kasa (peşin), çek/senet ve taksit (vadeli) aynı işlemde yazılır.
   context.invoices = registerInvoiceRoutes(router, { ...context, offers: () => context.offers, returnRecut: () => context.returnRecut, accounts: () => context.accounts, stock: () => context.stock, plans: () => context.plans, cheques: () => context.cheques, bankModule: () => context.bankAccounts?.module });
   // 2.5.8 Teklif ve Sipariş: para, stok ve defter yazmaz; kabulde cari açar (routes/offers.mjs).

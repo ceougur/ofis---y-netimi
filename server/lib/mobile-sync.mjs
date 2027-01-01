@@ -46,6 +46,9 @@ export const OZET_KURALLARI = Object.freeze({
   kapanisMs: 5_000, // kapanışta son yükleme için en çok bekleme
 });
 
+// Kapanışta yüklenemeyen değişikliğin zamanı (2.5.8 S-258-85): ertesi açılışın ilk turunda yüklenir. meta.%: geri yüklemede canlıdan kalır.
+const BEKLEYEN_AYARI = "meta.mobile.bekleyen";
+
 // Yazma isteğinin türü: güvenlik (hemen), veri (zamanlı) ya da yok sayılır (giriş/çıkış, mobil oturum).
 export function yazmaTuru(method, pathname) {
   if (method === "GET" || method === "HEAD" || !pathname.startsWith("/api/")) return null;
@@ -127,6 +130,7 @@ export function createMobileSync({ store, license, mobileRemote, dispatch, clock
   let ofis = null;
   let hazir = null;
   const durum = { son: null, kayit: null, kirliIlk: null, kirliSon: null, sonraki: null, veriGun: "", veriSayisi: 0, sonVeri: 0, sonKayitImzasi: "", lisansRet: null, kayitHatasi: null, bekleyenGuvenlik: false, kapsam: 0, kapsamBitis: 0, aski: 0 }; // kapsam: hattın taşıyabildiği ilk KIRPMALAR sırası (kapsamBitis'e dek) · aski: art arda zaman aşımı
+  if (enabled) durum.kirliIlk = durum.kirliSon = Number(store.setting(BEKLEYEN_AYARI, "")) || null;
   let kuyruk = Promise.resolve();
   let tur = null;
   let kapali = false;
@@ -376,6 +380,7 @@ export function createMobileSync({ store, license, mobileRemote, dispatch, clock
       // 2.5.8 (S-258-67, bulgu 34): yükleme sürerken girilen kaydın işareti kalır (sonraki turda ya da kapanışta yüklenir); önceden o da siliniyordu.
       durum.kirliIlk = durum.sonraki;
       if (durum.sonraki === null) durum.kirliSon = null;
+      store.run("DELETE FROM settings WHERE key = ?", BEKLEYEN_AYARI);
       durum.aski = 0;
       if (!hatKapsami) durum.kapsam = 0;
       return sonucYaz({ ok: true, data: { sira, cihaz: liste.length, kullanici: kullanicilar.length, bayt: zarf.length } });
@@ -596,6 +601,8 @@ export function createMobileSync({ store, license, mobileRemote, dispatch, clock
       const sonHali = async () => bekliyor() && (await sirala("kapanis")).ok && bekliyor() && sirala("kapanis");
       await Promise.race([sonHali(), sure]);
       await Promise.race([kuyruk, new Promise(resolve => setTimeout(resolve, OZET_KURALLARI.kapanisMs).unref?.())]);
+      // Yüklenemedi (internet yok, süre yetmedi): işaret yalnız bellekte kalsaydı telefon, ofiste yeni kayıt girilene dek eski özeti gösterirdi.
+      if (durum.kirliIlk !== null && canWrite() && cihazlar().some(d => d.encKey)) store.setSetting(BEKLEYEN_AYARI, String(durum.kirliIlk));
       kapali = true;
     },
   };
