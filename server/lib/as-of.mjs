@@ -20,6 +20,17 @@ export function asOf(store, view, read) {
 
 export const viewingPast = store => views.has(store);
 
+const GREW = "SELECT COALESCE(json_extract(payload_json, '$.before.payable'), json_extract(payload_json, '$.previous.amount')) AS amount FROM audit_events WHERE entity_id = ? AND created_at > ? AND type IN ('invoice.edited', 'stock.move.updated', 'account.entry.updated') ORDER BY rowid LIMIT 1";
+/**
+ * Borcun o andaki tutarı. Sonradan büyütülmüş borç o anda küçüktü: artan kısım iadenin ölçüsüne girmez (S-258-113 = A). Sonradan azaltılmış borç bugünkü tutarıyla okunur: düzeltilen kayıt
+ * baştan bu hâliyle yazılmış gibidir (S-258-77 = A).
+ */
+export function amountThen(store, { id, kind, amount, sourceId }) {
+  const view = views.get(store);
+  const was = view?.until && kind === "debt" ? store.get(GREW, sourceId || id, view.until) : null;
+  return was && Number(was.amount) < Number(amount) ? Number(was.amount) : amount;
+}
+
 /** Satır o anda yazılmış mıydı? at: satırın yazım anı; ref: satırı yazan belge. */
 export function writtenBy(store, at, ref = "") {
   const view = views.get(store);
