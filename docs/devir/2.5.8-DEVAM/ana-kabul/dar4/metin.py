@@ -7,6 +7,7 @@ from pathlib import Path
 KOK = Path(__file__).resolve().parents[5]
 BELGE = "\n".join((KOK / f"docs/devir/2.5.8-SORULAR{ek}.md").read_text(encoding="utf8") for ek in ("", "-2", "-3", "-4", "-5", "-6"))
 YENI, ESKI = sys.argv[1:3]
+ONCEKI = sys.argv[3] if len(sys.argv) > 3 else ""  # düzeltmeden hemen önceki ağaç (yalnız "kapora")
 KART_C = "b8af4acbc..44427feb4"
 TEKLIF_FATURA = "14c952281..66d33a28d"
 PLAN = (KOK / "docs/devir/2.5.8-TEKLIF-PLANI.md").read_text(encoding="utf8")
@@ -75,6 +76,21 @@ PAKETLER = {
             "SORULDU, bulgu değildir: 80 (dar pencere) · 83 (KDV'si boş ürün).",
         ],
         bak="İNSAN HIZINDA YAZIM (tuş arası 300–800 ms) ve yavaş yanıt: formun her alanında odak ve rakamlar kalıyor mu · kalan: parça parça, Düzenle, iptal, sil, geri yükle, iade, iki kişi aynı anda, taslaklar, yıl sonundan sonra (arşiv), Devri Yenile · kapora: eski borçlu, taksitli, gecikmiş müşteri; fatura gününden önce / aynı gün / sonra alınan para; peşin + kapora; kaporanın silinmesi, düzeltilmesi; fatura tutarı artar / azalır; iade, indirim, Mahsup Et ile birlikte; kartların Kalan toplamı = borç; Gecikmiş doğru mu · siparişi OLMAYAN faturada hiçbir şey değişmemiş mi (kart, yanıt, PDF) · dövizli, KDV dahil, iskontolu sipariş · Kopyala ve Tekrarla bağı taşımamalı · düğmenin adı ile durumun adı, cari ve ürün silme engelinin söylediği yol · e-posta: konu, adres, uzun metin, adresi olmayan cari"),
+    "kapora": dict(
+        baslik="Kaporalı taksitli fatura (ikinci ve son düzeltme) ve Mahsup Et edilen kartın Tahsil Edilen'i",
+        fark=["698365434", "a43dd81ef"],
+        sorular=[9, 44, 45, 54, 55, 56], isler="\"Önce Avansı Düş\" ile taksitlenen faturanın iadesi, iadenin iptali / silinmesi / düzeltilmesi, dönem kilidi, Otomatik Dağıt, biten kartın durumu, formdaki avans cümlesi · Mahsup Et edilen kartta \"Tahsil Edilen\"",
+        kurallar=["3", "9", "10", "11"],
+        yorum=[
+            "Kapora sayılan para, fatura tarihine kadar (o gün dahil) alınmış paradır. Kartın Toplam'ı faturanın toplamıdır; taksitlere yalnız kalanı bölünür; düşen kısım, vadesi aynı güne denk gelse de, ilk taksitten önce kapanır.",
+            "İade geri alınınca (iptal, silme, düzeltme; dönem kilidi kalkıp yeniden konunca) kart hiç iade yazılmamış gibi olur: taksitlere bölünmemiş kapora payı da kendi yerine döner.",
+            "Kaporalı kartın bütün taksitleri ödenince kart Tamamlandı olur.",
+            "Kartta \"Kartın ₺… kısmı avansla ödendi; taksitler kalan ₺… içindir.\" yazar. Otomatik Dağıt yalnız kalanı böler; kalan yoksa bölmez ve nedenini yazar.",
+            "Siparişten açık hesap faturada yazan avans tutarı, kaydedilince gerçekten düşen tutardır (vadesi önce gelen eski borç öndedir).",
+            "Mahsup Et edilen kartta \"Tahsil Edilen\" yalnız alınan paradır. Yalnız gösterimdir; kapama sırası, Kalan ve Gecikmiş Borç değişmez.",
+            "BİLİNİYOR, kullanıcıya soruldu ya da soruluyor, bulgu değildir: yıl devrinden / kilitten sonra gelen iadenin hangi karttan düştüğü · yanlış ödeme silinince sonraki faturasız iadenin yeri · eski faturası açık müşterinin yeni taksit kartı · karttan kalanından fazla para · taksitleri yazılmamış işin iptali, Mahsup Et'le kapanmış faturanın iptali, aynı işe Mahsup Et + iade, borcu iki karta bölünmüş işin iadesi · faturanın yalnız bir kısmı taksitliyken Mahsup Et · taksit indiriminin uç hâlleri (bölünmemiş kart, indirimden önceki kaydın silinmesi, taksitsiz kaydedilip yeniden taksitlendirme, indirimin gününün / tutarının düzeltilmesi) · \"Kalanın Tamamını Tahsil Et\" düğmesinin kaporayı ikinci kez yazması · geçen yıl alınıp eski borca sayılan kaporada bilgi cümlesinin çıkmaması · devirden önce yazılmış iki iadeden birincisinin yeni yılda iptali.",
+        ],
+        bak="ölçü 1: açık kartların Kalan toplamı = borç; ölçü 2: Alınan'ların toplamı alınan parayı aşmaz; ölçü 3: geri alınan işlem hiç yapılmamış gibi (ikiz); ölçü 4: devirli = devirsiz · kaporalı fatura: kısmi / tam iade, iki iade, birincisi ya da ikincisi iptal, iade düzelt, iade sil + geri yükle, nakit geri ödemeli iade; kapora kadar, kaporadan büyük, taksitlerin tamamından büyük iade; iade + taksit tahsilatı, taksit tahsilatı + iade; fatura tutarını artır / azalt, iadeli faturayı düzelt; peşin + kapora + taksit; çekli kapora · kapora satırının silinmesi, azaltılması, geri yüklenmesi · dönem kilidi: konması, kaldırılması, yeniden konması; kilit altında iade ve iptali; yıl sonu devri, Devri Yenile · Otomatik Dağıt, + Taksit, taksit silme, Toplam'ı düzeltme, Kartı Kapat / Yeniden Aç · kaporalı karta indirim, Mahsup Et, Alacak Yaz · kutunun işaretsiz olduğu ve hiç siparişi olmayan taksitli faturada hiçbir sayı değişmemiş mi (önceki ağaçla karşılaştırın) · Mahsup Et: iki iş, tahsilat önce / sonra, mahsup tam / kısmi, mahsubun kaldırılması, iade, indirim; 2.5.7'deki sayıyla karşılaştırma"),
     "yetki": dict(
         baslik="Taksit Kartlarını Görme yetkisi, boş şirket kutusu, iki sayfada aynı Dosya No",
         fark=["6dbd8391f..e429f81cf"],
@@ -107,12 +123,14 @@ def soru(no):
 
 
 for paket, p in PAKETLER.items():
+    if (paket == "kapora") != bool(ONCEKI):
+        continue
     fark = []
     for f in p["fark"]:
         fark.append(f"- `git -C {YENI} diff {f.replace('..', ' ')} -- server client bulut`" if ".." in f else f"- `git -C {YENI} show --format=%h {f} -- server client bulut`")
     b = [f"# BAĞIMSIZ KONTROL — {paket}: {p['baslik']}", "", "Önce `ORTAK.md` (aynı klasör) okunur ve uygulanır.", "",
          f"- YENİ ağaç: `{YENI}` (içinde sürümün öbür paketleri de var; onlar bu incelemenin konusu değildir. Bir hata yalnız öbür paketle birlikteyken çıkıyorsa yine bulgudur.)",
-         f"- ESKİ ağaç: `{ESKI}` (müşterideki 2.5.7)", "", "## FARK (bu paketin bütün kodu; test dosyalarını da aynı aralıkta `-- test` ile okuyun)", *fark, "",
+         f"- ESKİ ağaç: `{ESKI}` (müşterideki 2.5.7)", *([f"- ÖNCEKİ ağaç: `{ONCEKI}` (bu düzeltmeden hemen önceki hâl; 2.5.7'de kapora kutusu yoktur, kaporalı fatura bu ağaçla karşılaştırılır)"] if ONCEKI else []), "", "## FARK (bu paketin bütün kodu; test dosyalarını da aynı aralıkta `-- test` ile okuyun)", *fark, "",
          "## BU PAKETTEKİ SATIRLAR", "- " + p["isler"], "", "## BAKILACAK YERLER (yön verir, sınırlamaz)", "- " + p["bak"], ""]
     if p.get("kurallar"):
         satirlar = {s.split("|")[1].strip(): s for s in PLAN[PLAN.index("## 3. Kurallar"):PLAN.index("## 4. ")].split("\n") if s.startswith("| ")}
