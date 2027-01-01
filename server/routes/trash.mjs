@@ -60,6 +60,8 @@ const TRASH_NOTES = {
   "invoice-offset": "Aynı gün ve tutarla yeniden kurulur; iki belgenin ödenme durumu yeniden hesaplanır.",
 };
 const DOUBTFUL_KINDS = new Set(["doubtful", "doubtful-provision", "doubtful-writeoff"]);
+// Hepsini Geri Yükle isteğinin en çok belgesi: bin belge 30 saniyelik istek sınırını aşardı.
+const RESTORE_CHUNK = 200;
 // İşlem geçmişi satırları (routes/workspace.mjs HISTORY ile aynı tablolar): aynı kimlikle, silinmeden önceki haliyle geri eklenir.
 const HISTORY_KINDS = {
   note: {
@@ -285,18 +287,21 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
   });
 
   // 2.5.8 (S-258-32 = A): "Hepsini Geri Yükle" — birlikte silinen belgeler silmenin TERSİ sırayla, her biri kendi işleminde. Dönebilen döner; dönemeyen Silinenler'de kalır, nedeni yanıttadır.
-  // Soru isteyen (stok, Kasa, banka eksiye; siparişte kalandan fazla) belge onaysız dönmez: ekran soruyu bir kez toplu sorar ve onayla yeniden gönderir, yalnız kalanlar denenir.
+  // Soru isteyen (stok, Kasa, banka eksiye; siparişte kalandan fazla; kartı eski hâline dönemeyen) belge onaysız dönmez: ekran soruyu bir kez toplu sorar ve onayla yeniden gönderir, yalnız kalanlar denenir.
+  // İstek başına en çok RESTORE_CHUNK belge (toplu silme gibi): next, ekranın kalanları isterken before diye vereceği sıradır.
   router.post("/api/admin/trash/restore-batch", async ({ req, res }) => {
     const user = auth.requirePermission(req, "records.delete");
     const body = await readJson(req);
     const batch = text(body?.id).replace(/^batch:/, "");
-    const members = batch ? collect(user).filter(item => item.batch === batch).sort((a, b) => b.seq - a.seq) : [];
-    if (!members.length) throw new HttpError(404, "Birlikte silinen bu belgeler zaten geri yüklenmiş.");
-    const { orderForce, stockForce, cashForce, negativeOk } = body;
+    const before = Number(body?.before) || Infinity;
+    const waiting = batch ? collect(user).filter(item => item.batch === batch && item.seq < before).sort((a, b) => b.seq - a.seq) : [];
+    if (!waiting.length && before === Infinity) throw new HttpError(404, "Birlikte silinen bu belgeler zaten geri yüklenmiş.");
+    const members = waiting.slice(0, RESTORE_CHUNK);
+    const { orderForce, stockForce, cashForce, negativeOk, cardForce } = body;
     const results = [];
     for (const item of members) {
       const one = { id: item.id, title: item.title, detail: item.detail };
-      const request = { orderForce, stockForce, cashForce, negativeOk, id: item.id };
+      const request = { orderForce, stockForce, cashForce, negativeOk, cardForce, id: item.id };
       try {
         const { message } = restoringCash(store, () => restoreItem(user, request, data => data), { expected: expectedOf(request) });
         results.push({ ...one, ok: true, message });
@@ -309,7 +314,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
       await new Promise(resolve => setImmediate(resolve));
     }
     const restored = results.filter(item => item.ok).length;
-    ok(res, { results, restored, failed: results.length - restored });
+    ok(res, { results, restored, failed: results.length - restored, next: waiting.length > members.length ? members.at(-1).seq : 0 });
   });
 
   // Birleşik tur 8 (DK-B7 ORTA-1; BAŞ MİMAR KARARI 13.11 09:54): geri yüklenecek öğenin silinirkenki nakit satırı özeti (lib/cash-opening.mjs recordingHidden / lib/trash.mjs).
@@ -645,7 +650,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
       message = stock.restoreMove(user, item, payload, { force: banking.forced(body), banking });
     } else if (item.kind === "invoice" && invoices?.restoreDeleted) {
       // 2.5.8 (S-258-31 = A): silinen kaydedilmiş fatura bütün etkileriyle döner; etkileri saklanmamış eski silme ve iptal edilmişken silinen belge "İptal Edildi" döner.
-      message = invoices.restoreDeleted(user, item, payload, { orderOk: body.orderForce === true, stockOk: body.stockForce === true, cashOk: body.cashForce === true, negativeOk: banking.forced(body) });
+      message = invoices.restoreDeleted(user, item, payload, { orderOk: body.orderForce === true, stockOk: body.stockForce === true, cashOk: body.cashForce === true, negativeOk: banking.forced(body), cardOk: body.cardForce === true });
     } else if (item.kind === "free-row" || item.kind === "free-column") {
       const sheet = store.get("SELECT deleted_at FROM free_sheets WHERE id = ?", payload.sheetId);
       if (!sheet) throw new HttpError(409, "Satırın sayfası artık yok; geri yüklenemez.");

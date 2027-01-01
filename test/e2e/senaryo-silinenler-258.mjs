@@ -223,6 +223,38 @@ try {
     esit(Math.round((await bakiye()) * 100), Math.round((once + 300 - 20 + 9) * 100), "cari bakiyesi");
     esit(store.get("SELECT group_concat(status) AS s FROM invoices WHERE id IN (?, ?)", stoklu.id, duz.id).s, "issued,issued", "iki satış kaydedilmiş döndü");
   });
+  // Karttaki iki faturadan biri bilerek silinmiş kalır: öbürü dönerken kart sorulur (S-258-31 = A). Vazgeç hiçbir şey yazmaz; onayla fatura açık hesap döner, kart kapalı kalır.
+  await adim("7b. Kartı eski hâline dönemeyen fatura", async () => {
+    const C = (await must("cari", api.post(`${W}/accounts`, { name: "Hasan Kartlı", type: "customer" }))).id;
+    const belge = (gun, tutar) => must("fatura", api.post(`${W}/invoices`, { kind: "sale", accountId: C, issueDate: gun, lines: [{ name: "Hizmet", qty: 1, unitPrice: tutar, vatRate: 0 }], payment: { rest: "open" }, force: true }));
+    const [f, g] = [await belge("2026-11-10", 900), await belge("2026-11-10", 600)];
+    await must("kart", api.post(`${W}/plans`, { name: "Vitrin", registeredOn: "2026-11-10", total: "1500", accountId: C, mode: "auto", count: "3", firstDue: "2026-12-15", everyMonths: 1, coversBalance: true }));
+    for (const { id } of [f, g]) await must("fatura sil", api.del(`${W}/invoices/${id}?force=1`));
+    const durum = async () => { const { totals, plans } = await must("cari", api.get(`${W}/accounts/${C}`)); return [totals.balance, plans.map(plan => plan.status).join()]; };
+    await o.page.reload({ waitUntil: "load" });
+    await ac(o.page);
+    const satir = o.page.locator("#adm-trash tr[data-id]", { hasText: f.number });
+    const sor = async () => {
+      await satir.getByRole("button", { name: "Geri Yükle" }).click();
+      const pencere = o.page.locator(".hof-modal", { hasText: "Yine de geri yüklensin mi?" });
+      await pencere.waitFor({ timeout: 15000 });
+      return pencere;
+    };
+    const soru = await sor();
+    const metin = (await soru.innerText()).replace(/\s+/g, " ");
+    ok(metin.includes("Taksit Kartı") && metin.includes(`Satış Faturası ${f.number}: “Vitrin” taksit kartı eski hâline dönemiyor.`) && metin.includes("önce onu geri yükleyin") && metin.includes("açık hesap olarak durur"), `soru: ${metin}`);
+    await o.page.waitForTimeout(400); // pencere açılışı bitsin
+    await shot("7b-kart-sorusu");
+    await soru.getByRole("button", { name: "Vazgeç" }).click();
+    await soru.waitFor({ state: "detached", timeout: 15000 });
+    await o.page.waitForTimeout(300);
+    esit(JSON.stringify(await durum()), JSON.stringify([0, "closed"]), "vazgeçince hiçbir şey dönmedi");
+    await (await sor()).getByRole("button", { name: "Yine de Geri Yükle" }).click();
+    await satir.waitFor({ state: "detached", timeout: 15000 });
+    await o.page.getByText("taksit kartı bugünkü hâliyle kaldı; fatura açık hesap olarak duruyor").waitFor({ timeout: 15000 });
+    await shot("7b-dondu");
+    esit(JSON.stringify(await durum()), JSON.stringify([900, "closed"]), "fatura açık hesap döndü, kart kapalı");
+  });
   await adim("8. Yeni türler: satır, silme sözü, geri yükleme", async () => {
     const kart = (await must("kart", api.post(`${W}/plans`, { name: "Duran Kart", total: "300", registeredOn: "2026-11-01", mode: "auto", count: "3", firstDue: "2026-12-15", everyMonths: 1 }))).id;
     const taksit = store.get("SELECT id FROM plan_items WHERE plan_id = ? ORDER BY due_date LIMIT 1", kart).id;

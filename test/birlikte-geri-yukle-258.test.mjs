@@ -121,6 +121,60 @@ describe("15/2 — birlikte silinenler tek satırda, birlikte geri yüklenir", (
   });
 });
 
+describe("15/2 — kart sorusu ve çok belge", () => {
+  it("kartın taksitlendirdiği üç faturadan biri dönemiyorsa kart sorulur; onayla öbür ikisi de açık hesap döner", { timeout: 60_000 }, async () => {
+    const P = await dosya();
+    try {
+      const K = await P.cari("Hasan Demir");
+      const I = await P.urun("Masa");
+      await P.stok(I, 20, 5, "2026-09-01");
+      await P.hareket(K, "debt", 500, "2026-09-10");
+      const belgeler = [await P.fatura(K, "2026-10-01", [mal(I, 9, 100)]), await P.fatura(K, "2026-10-02", [hizmet(1, 600)]), await P.fatura(K, "2026-10-03", [hizmet(1, 400)])];
+      await P.kart(K, "2026-10-04", 2400, 4, "2026-10-15", true);
+      await topluSil(P, belgeler);
+      await P.ok("ürün sil", P.api.del(`${W}stock/${I}?force=1`));
+      const grup = (await sayfa(P, "&q=Hasan")).rows.find(row => row.members);
+      const kodlar = ({ data }) => data.results.map(item => item.code || (item.ok ? "döndü" : "?")).sort();
+      assert.deepEqual(kodlar(await hepsi(P, grup.id)), ["döndü", "invoice-restore-card", "invoice-restore-item"]);
+      assert.deepEqual(kodlar(await hepsi(P, grup.id, { cardForce: true })), ["döndü", "invoice-restore-item"]);
+      // Ürünü silinmiş 900 kalır; 500 borç, 600 ve 400 açık hesap, kart (S206 = A) kapalı.
+      assert.deepEqual([await P.bakiye(K), await P.kartlar(K)], [150000, ["0/0/0 closed"]]);
+      await P.ok("ürün", P.geri(I));
+      assert.equal((await P.geri(belgeler[0].id)).code, undefined, "ürün gelince sonuncusu sorusuz döner");
+      assert.equal(await P.bakiye(K), 240000);
+      await P.mutabakat("kart sorusu");
+    } finally {
+      await P.kapat();
+    }
+  });
+  it("205 belgede ilk istek en yeni 200'ü, next ile istenen ikincisi kalan 5'i dener; dönemeyen yeniden denenmez, sayısı doğrudur", { timeout: 110_000 }, async () => {
+    const P = await dosya();
+    try {
+      const C = await P.cari("Ali");
+      const D = await P.cari("Tedarikçi", "supplier");
+      // İlk silinen alış, en son denenen parçadadır; numarası yeniden kullanıldığı için dönemez. En yeni belge de dönemez: next ondan sonrasını verir.
+      const eski = await P.fatura(D, "2026-10-09", [hizmet(1, 10)], {}, { kind: "purchase", number: "P-1" });
+      const yeni = await P.fatura(D, "2026-10-09", [hizmet(1, 10)], {}, { kind: "purchase", number: "P-2" });
+      const taslaklar = [];
+      for (let i = 0; i < 203; i += 1) taslaklar.push(await P.fatura(C, "2026-10-01", [hizmet(1, 10)], {}, { status: "draft" }));
+      // Ekran silerken de 200'lük parçalarla gönderir; hepsi tek silmedir.
+      const { batch } = await topluSil(P, [eski, ...taslaklar.slice(0, 199)]);
+      await topluSil(P, [...taslaklar.slice(199), yeni], { batch });
+      for (const number of ["P-1", "P-2"]) await P.fatura(D, "2026-10-10", [hizmet(1, 11)], {}, { kind: "purchase", number });
+      const [grup] = (await sayfa(P)).rows;
+      assert.equal(grup.members.length, 205);
+      const ilk = (await hepsi(P, grup.id)).data;
+      assert.deepEqual([ilk.results.length, ilk.restored, ilk.failed, ilk.next > 0], [200, 199, 1, true]);
+      const son = (await hepsi(P, grup.id, { before: ilk.next })).data;
+      assert.deepEqual([son.results.length, son.restored, son.failed, son.next], [5, 4, 1, 0]);
+      assert.deepEqual((await sayfa(P)).rows[0].members.map(item => item.title).sort(), [ilk, son].flatMap(part => part.results.filter(item => !item.ok)).map(item => item.title).sort());
+      assert.deepEqual((await hepsi(P, grup.id, { before: 1 })).data.results, [], "kalanı biten istek hata değildir");
+    } finally {
+      await P.kapat();
+    }
+  });
+});
+
 describe("15/2 — Kasa sorusu ve hız", () => {
   it("nakit iadeli alışlar: Kasa sorusu onaylanınca hepsi; 5.000 silinmiş satırda liste 1 saniyenin altında", async () => {
     const P = await dosya();

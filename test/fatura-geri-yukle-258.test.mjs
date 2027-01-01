@@ -10,6 +10,7 @@ import { dosya, dokum, farklar, hizmet, mal, ret, W } from "./fixtures/kurtarma-
 const taksitli = (count, firstDue, cash = []) => ({ cash, rest: "installments", installments: { count, firstDue, everyMonths: 1 } });
 const nakit = amount => ({ cash: [{ amount, method: "cash" }] });
 const hesap = P => P.ok("hesap", P.api.post(`${W}bank/accounts`, { bankName: "Örnek", name: "Ana", kind: "demand", currency: "TRY", usePos: true, opening: { date: "2026-09-01", amount: "5000", confirmed: true } })).then(row => row.id);
+const durum = async (P, id) => { const { paid, open } = await P.ok("fatura", P.api.get(`${W}invoices/${id}`)); return { odenen: paid, acik: open }; };
 const pos = (P, bankAccountId) => P.ok("POS", P.api.post(`${W}bank/pos`, { name: "Mağaza POS", bankAccountId, kind: "physical", providerKind: "bank", tax: "bsmv_incl", valorRule: "business", valorDays: 2, installmentPayout: "monthly", provisionDays: 0, refundCommission: "none", validFrom: "2026-01-01", rates: [{ installments: 1, rate: "2,5" }] })).then(row => row.id);
 
 /** Fatura türleri: kur → silinecek belgenin kimliği. */
@@ -188,7 +189,7 @@ describe("15/1 — silinmişken yapılan iş", () => {
       return { Ali: C };
     });
   });
-  it("bağlı tahsilat arada başka faturaya bağlanmış: fatura döner, o bağ kurulmaz ve söylenir; mahsubun karşı belgesi silinmişse de", { timeout: 60_000 }, async () => {
+  it("bağlı tahsilat arada başka faturaya bağlanmış: fatura döner, o bağ kurulmaz ve söylenir; karşı belgesi de silinmiş mahsup onu bekler", { timeout: 60_000 }, async () => {
     const P = await dosya();
     try {
       const C = await P.cari("İkisi", "both");
@@ -201,28 +202,159 @@ describe("15/1 — silinmişken yapılan iş", () => {
       await P.ok("düzelt", P.api.put(`${W}accounts/${C}/entries/${e}`, { kind: "in", amount: "300", date: "2026-10-10", method: "cash", invoiceId: g.id, similarOk: true }));
       await P.faturaSil(a.id);
       const { message } = await P.ok("geri yükle", P.geri(f.id));
-      assert.match(message, /Bu faturaya bağlı 1 tahsilat \/ ödeme ve 1 mahsup bu arada değiştiği için bağı kurulmadı/);
+      assert.match(message, /hiç silinmemiş gibi\. Alış Faturası A2 ile mahsubu, o da geri yüklenince kurulur\. Bu faturaya bağlı 1 tahsilat \/ ödeme bu arada değiştiği için bağı kurulmadı/);
       assert.equal(P.store.get("SELECT invoice_id AS i FROM account_entries WHERE id = ?", e).i, g.id, "yeni bağ durur");
       assert.equal(await P.bakiye(C), 110000);
+      await P.ok("karşı belge", P.geri(a.id));
+      assert.deepEqual(await durum(P, f.id), { odenen: 300, acik: 600 }, "mahsup karşı belgeyle birlikte kuruldu");
       await P.mutabakat("bağsız dönen");
     } finally {
       await P.kapat();
     }
   });
-  it("kart arada düzenlenmiş: fatura dönmez, kartın adı yazılır; kart görmeyen kişiye ad yazılmaz", { timeout: 60_000 }, async () => {
+});
+
+// Faturayı içine almış Mevcut Borç kartı eski hâline dönemiyorsa fatura sorularak döner; kart bugünkü hâliyle kalır. HANGİ YANLIŞ KOD GEÇERDİ (ders 59)? Yalnız soran: onaydan sonra ikiz okunur. Kartı her
+// durumda bırakan: kart dönebiliyorsa onay verilse de döner.
+describe("15/1 — faturanın Mevcut Borç kartı eski hâline dönemiyor", () => {
+  const SORU = /^Satış Faturası FIS\d+: “Kart” taksit kartı eski hâline dönemiyor\. Kartın taksitlendirdiği başka bir borç, .* önce onu geri yükleyin\. Fatura şimdi dönerse açık hesap olarak durur, kart bugünkü hâliyle kalır\.$/;
+  const KALDI = /geri geldi\. “Kart” taksit kartı bugünkü hâliyle kaldı; fatura açık hesap olarak duruyor\.$/;
+  const P_ = async is => {
     const P = await dosya();
     try {
+      await is(P);
+    } finally {
+      await P.kapat();
+    }
+  };
+  const bak = async (P, C) => ({ bakiye: await P.bakiye(C), kartlar: await P.kartlar(C), mizan: await P.mizan() });
+
+  it("karttaki öbür fatura da bilerek silinmiş: sorulur, onaylanınca döner; sonuç o fatura hiç silinmeyip öbürünün silindiği dosyadır", { timeout: 60_000 }, async () => {
+    const sonuc = [];
+    for (const silinir of [true, false]) await P_(async P => {
       const C = await P.cari("Ali");
-      await P.hareket(C, "debt", 300, "2026-09-20");
       const f = await P.fatura(C, "2026-10-01", [hizmet(1, 900)]);
-      const kart = await P.kart(C, "2026-10-02", 900, 3, "2026-10-15", true);
-      await P.taksit(kart, 300, "2026-10-15");
+      const g = await P.fatura(C, "2026-10-02", [hizmet(1, 600)]);
+      await P.kart(C, "2026-10-03", 1500, 3, "2026-10-15", true);
+      if (silinir) await P.faturaSil(f.id);
+      await P.faturaSil(g.id);
+      if (silinir) {
+        await ret(P, "kart sığmıyor", () => P.geri(f.id), "invoice-restore-card", [SORU]);
+        const kartsiz = await P.kisi("kartsiz", ["records.delete", "invoices.manage"], ["plans.view"]);
+        await ret(P, "kart görmeyen", () => P.geri(f.id, {}, kartsiz), "invoice-restore-card", [/^Satış Faturası FIS\d+: carinin taksit kartı eski hâline dönemiyor\./]);
+        assert.match((await P.ok("onay", P.geri(f.id, { cardForce: true }))).message, KALDI);
+      }
+      await P.mutabakat("kart kapalı");
+      sonuc.push({ ...(await bak(P, C)), fatura: await durum(P, f.id) });
+    });
+    assert.deepEqual(sonuc[0], sonuc[1]);
+    assert.deepEqual([sonuc[1].bakiye, sonuc[1].fatura, sonuc[1].kartlar], [90000, { odenen: 0, acik: 900 }, ["0/0/0 closed"]]);
+  });
+  it("öbür fatura önce geri yüklenirse soru çıkmaz: dosya silinmeden önceki dosyadır", { timeout: 60_000 }, () => P_(async P => {
+    const C = await P.cari("Ali");
+    const f = await P.fatura(C, "2026-10-01", [hizmet(1, 900)]);
+    const g = await P.fatura(C, "2026-10-02", [hizmet(1, 600)]);
+    await P.kart(C, "2026-10-03", 1500, 3, "2026-10-15", true);
+    const once = P.dokum();
+    await P.faturaSil(f.id);
+    await P.faturaSil(g.id);
+    await P.ok("öbür fatura", P.geri(g.id));
+    assert.match((await P.ok("fatura", P.geri(f.id, { cardForce: true }))).message, /hiç silinmemiş gibi\.$/, "onay verilse de dönebilen kart döner");
+    assert.deepEqual(farklar(once, P.dokum()), []);
+  }));
+  it("kapanan kart da silinmiş: soruda kart önce gelsin denir; kart gelince fatura bütünüyle döner", { timeout: 60_000 }, () => P_(async P => {
+    const C = await P.cari("Ali");
+    const f = await P.fatura(C, "2026-10-01", [hizmet(1, 900)]);
+    const kart = await P.kart(C, "2026-10-03", 900, 3, "2026-10-15", true);
+    const once = P.dokum();
+    await P.faturaSil(f.id);
+    await P.ok("kart sil", P.api.del(`${W}plans/${kart}`));
+    await ret(P, "kart silinmiş", () => P.geri(f.id), "invoice-restore-card", [SORU]);
+    await P.ok("kart", P.geri(kart));
+    await P.ok("fatura", P.geri(f.id));
+    assert.deepEqual(farklar(once, P.dokum()), []);
+  }));
+  it("kalan borca yeni kart açılmış: onaylanınca fatura açık hesap döner, yeni kart olduğu gibi kalır; kendi taksitli faturası sorulmaz", { timeout: 60_000 }, () => P_(async P => {
+    const C = await P.cari("Ali");
+    await P.hareket(C, "debt", 600, "2026-09-20");
+    const f = await P.fatura(C, "2026-10-01", [hizmet(1, 900)]);
+    await P.kart(C, "2026-10-03", 1500, 3, "2026-10-15", true);
+    const t = await P.fatura(C, "2026-10-04", [hizmet(1, 300)], taksitli(3, "2026-10-15"));
+    await P.faturaSil(f.id);
+    await P.faturaSil(t.id);
+    await P.kart(C, "2026-10-20", 600, 2, "2026-11-15", true);
+    await ret(P, "yeni kart", () => P.geri(f.id), "invoice-restore-card", [SORU]);
+    assert.match((await P.ok("onay", P.geri(f.id, { cardForce: true }))).message, KALDI);
+    assert.match((await P.ok("taksitli", P.geri(t.id))).message, /hiç silinmemiş gibi\.$/);
+    assert.deepEqual([await P.bakiye(C), (await P.kartlar(C)).sort(), await durum(P, f.id)], [180000, ["0/0/0 closed", "30000/0/30000 active", "60000/0/60000 active"], { odenen: 0, acik: 900 }]);
+    await P.mutabakat("yeni kart");
+  }));
+  it("iade, küçülttüğü kartın taksitleri elle değişmişse dönmez; ne yapılacağı yazar", { timeout: 60_000 }, () => P_(async P => {
+    const C = await P.cari("Ali");
+    const f = await P.fatura(C, "2026-10-01", [hizmet(9, 100)]);
+    const kart = await P.kart(C, "2026-10-02", 900, 3, "2026-10-15", true);
+    const r = await P.iade(f, "2026-10-05", 2);
+    await P.faturaSil(r.id);
+    const taksitler = (await P.ok("kart", P.api.get(`${W}plans/${kart}`))).items;
+    for (const [i, amount] of [[0, "200"], [1, "400"]]) await P.ok("taksit düzelt", P.api.put(`${W}plans/${kart}/items/${taksitler[i].id}`, { dueDate: taksitler[i].dueDate, amount, note: "" }));
+    const neden = [/^Satıştan İade Faturası IAD\d+ geri yüklenmez: küçülttüğü “Kart” taksit kartı eski hâline dönemiyor\. .* Gelmeyecekse iadeyi asıl faturadan yeniden girin\.$/];
+    await ret(P, "iade", () => P.geri(r.id), "invoice-restore-changed", neden);
+    await ret(P, "iade, onayla", () => P.geri(r.id, { cardForce: true }), "invoice-restore-changed", neden);
+  }));
+});
+
+// Mahsup iki belgenindir: biri dönerken öbürü de Silinenler'deyse onun kaydına geçer; yerini bağlı para almışsa kurulmaz ve söylenir.
+describe("15/1 — mahsuplu fatura", () => {
+  const kur = async P => {
+    const C = await P.cari("İkisi", "both");
+    const f = await P.fatura(C, "2026-10-02", [hizmet(1, 500)]);
+    const a = await P.fatura(C, "2026-10-03", [hizmet(1, 300)], {}, { kind: "purchase", number: "A2" });
+    await P.ok("mahsup", P.api.post(`${W}invoices/${f.id}/offsets`, { counterType: "invoice", counterId: a.id, amount: "300", date: "2026-10-05" }));
+    return { C, f, a };
+  };
+  it("iki belgesi de tek tek silinir, hangi sırayla dönerse dönsün dosya silinmeden önceki dosyadır", { timeout: 60_000 }, async () => {
+    const P = await dosya();
+    try {
+      const { f, a } = await kur(P);
+      const once = P.dokum();
+      for (const [sil, don] of [["fa", "fa"], ["fa", "af"], ["af", "af"], ["af", "fa"], ["fa", "fFaf"]]) {
+        const belge = { f: f.id, a: a.id };
+        for (const x of sil) await P.faturaSil(belge[x]);
+        // F: dönen satış yeniden silinir (mahsup öbürünün kaydında kalır).
+        for (const x of don) if (x === "F") await P.faturaSil(f.id); else await P.ok(`geri ${x}`, P.geri(belge[x]));
+        assert.deepEqual(farklar(once, P.dokum()), [], `silme ${sil}, dönüş ${don}`);
+      }
+      await P.mutabakat("mahsup");
+    } finally {
+      await P.kapat();
+    }
+  });
+  for (const yol of ["senet", "nakit"]) it(`karşı alış arada bağlı ${yol} ile ödenmiş: mahsup kurulmaz ve söylenir, bağlı ödeme faturasında kalır`, { timeout: 60_000 }, async () => {
+    const P = await dosya();
+    try {
+      await P.kasa("in", 1000, "2026-09-01");
+      const { C, f, a } = await kur(P);
       await P.faturaSil(f.id);
-      const { id: taksit } = P.store.get("SELECT id FROM plan_items WHERE plan_id = ? LIMIT 1", kart) || {};
-      P.store.raw("sınama: karta dokunulmuş", () => P.store.tx(() => P.store.run("UPDATE plan_items SET amount = amount - 1 WHERE id = ?", taksit)));
-      await ret(P, "kart değişmiş", () => P.geri(f.id), "invoice-restore-changed", [/^Belge silindikten sonra “Kart” taksit kartı değişti\. Hiçbir kayıt değişmedi; belge Silinenler'de kalır\.$/]);
-      const kartsiz = await P.kisi("kartsiz", ["records.delete", "invoices.manage"], ["plans.view"]);
-      await ret(P, "kart değişmiş, kart görmeyen", () => P.geri(f.id, {}, kartsiz), "invoice-restore-changed", [/^Belge silindikten sonra carinin taksit kartı değişti\./]);
+      if (yol === "senet") await P.cek(C, 300, "S1", { direction: "out", instrument: "note", issueDate: "2026-10-10", invoiceId: a.id });
+      else await P.hareket(C, "out", 300, "2026-10-10", { invoiceId: a.id });
+      assert.match((await P.ok("geri yükle", P.geri(f.id))).message, /Bu faturaya bağlı 1 mahsup bu arada değiştiği için bağı kurulmadı/);
+      assert.deepEqual([await durum(P, f.id), await durum(P, a.id)], [{ odenen: 0, acik: 500 }, { odenen: 300, acik: 0 }]);
+      assert.equal(P.store.get("SELECT COUNT(*) AS n FROM invoice_offsets").n, 0);
+      await P.mutabakat(yol);
+    } finally {
+      await P.kapat();
+    }
+  });
+  it("karşı satışa bağlı çek karşılıksız çıkmışsa satışın yeri açılmıştır: mahsup kurulur", { timeout: 60_000 }, async () => {
+    const P = await dosya();
+    try {
+      const { C, f, a } = await kur(P);
+      await P.faturaSil(a.id);
+      const cek = await P.cek(C, 500, "C2", { issueDate: "2026-10-10", dueDate: "2026-10-20", invoiceId: f.id });
+      await P.ok("karşılıksız", P.api.post(`${W}cheques/${cek}/actions`, { action: "bounce", date: "2026-10-21" }));
+      assert.match((await P.ok("geri yükle", P.geri(a.id))).message, /hiç silinmemiş gibi\.$/);
+      assert.deepEqual([await durum(P, f.id), await durum(P, a.id)], [{ odenen: 300, acik: 200 }, { odenen: 300, acik: 0 }]);
+      await P.mutabakat("karşılıksız");
     } finally {
       await P.kapat();
     }

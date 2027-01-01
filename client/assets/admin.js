@@ -792,10 +792,11 @@
     trashPage = Number(button.dataset.page);
     loadTrash();
   });
-  // Geri yüklemenin soruları (her biri en çok bir kez, art arda da çıkabilir): siparişte kalandan fazla (2.5.8 kural 6), stok eksiye, Kasa eksiye (2.5.8, S-258-31 = A) ve banka hesabı eksiye
+  // Geri yüklemenin soruları (her biri en çok bir kez, art arda da çıkabilir): siparişte kalandan fazla (2.5.8 kural 6), stok eksiye, Kasa eksiye, eski hâline dönemeyen taksit kartı (2.5.8, S-258-31 = A) ve banka hesabı eksiye
   // (Yargıç K2, plan §3.9 K7; Hakem K5: cash-negative + accountId). Engelle (cash-blocked), pasif hesap ve yetki engeli sorulmaz; nedeni bildirilir.
   const RESTORE_ASKS = [
     { flag: "orderForce", title: "Siparişten Fazla", why: "siparişte kalandan fazlasını yazıyor", when: data => data.code === "order-exceeds" },
+    { flag: "cardForce", title: "Taksit Kartı", why: "taksit kartı eski hâline dönmüyordu", when: data => data.code === "invoice-restore-card" },
     { flag: "stockForce", title: "Eksi Stok", why: "stok eksiye düşecekti", when: data => data.code === "stock-negative" },
     { flag: "cashForce", title: "Eksi Bakiye", why: "bakiye eksiye düşecekti", when: data => data.code === "cash-negative" && !data.accountId },
     { flag: "negativeOk", title: "Eksi Bakiye", why: "işlem banka hesabının bakiyesini eksiye düşürüyor", when: data => data.code === "cash-negative" && data.accountId },
@@ -821,9 +822,12 @@
     const flags = {};
     const done = [];
     for (;;) {
-      const result = await HOF.api("/api/admin/trash/restore-batch", { method: "POST", body: { id, ...flags, ...(flags.cashForce && !flags.negativeOk ? { negativeOk: false } : {}) } });
-      done.push(...result.results.filter(item => item.ok));
-      const failed = result.results.filter(item => !item.ok);
+      const failed = [];
+      for (let before = 0, more = true; more; more = before > 0) {
+        const result = await HOF.api("/api/admin/trash/restore-batch", { method: "POST", body: { id, ...flags, ...(flags.cashForce && !flags.negativeOk ? { negativeOk: false } : {}), ...(before ? { before } : {}) } });
+        for (const item of result.results) (item.ok ? done : failed).push(item);
+        before = result.next;
+      }
       const askOf = item => RESTORE_ASKS.find(ask => !flags[ask.flag] && ask.when(item));
       const asked = failed.filter(askOf);
       const go =

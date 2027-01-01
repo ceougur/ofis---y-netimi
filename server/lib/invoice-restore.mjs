@@ -1,7 +1,7 @@
 // 2.5.8 (S-258-31 = A) — silinen kaydedilmiş fatura bütün etkileriyle döner. Silme, kendi işleminde değiştirdiği satırların önceki ve sonraki hâlini Silinenler'deki kayda yazar (capture);
 // geri yükleme aynı satırları yerine koyar (apply). Sonuç hesaplanmaz, okunur: belge hiç silinmemiş gibi olur.
 //   SIKI: taksit kartı, çek / senet ve iadelerin kart kaydı. Silmenin bıraktığı hâlde değilse geri yükleme durur (o arada yapılan iş ezilmez); nedeni ve kartın adı söylenir.
-//   GEVŞEK: bağlar (Kapatılacak Fatura, mahsup). O arada değiştiyse fatura bağsız döner ve söylenir.
+//   GEVŞEK: bağlar (Kapatılacak Fatura, mahsup). O arada değiştiyse fatura bağsız döner ve söylenir; mahsubun karşı belgesi de Silinenler'deyse mahsup o belgenin kaydına geçer.
 import { HttpError, parseJson } from "./http.mjs";
 import { roundMoney } from "./money.mjs";
 
@@ -28,6 +28,9 @@ export function createInvoiceRestore({ store, bank, audit }) {
     const plan = store.get("SELECT total, status, deleted_at AS gone FROM plans WHERE id = ?", id);
     return plan ? `${roundMoney(plan.total)}|${plan.status}|${plan.gone ? 1 : 0}|${store.all("SELECT id, amount FROM plan_items WHERE plan_id = ? ORDER BY id", id).map(item => `${item.id}=${roundMoney(item.amount)}`).join(";")}` : "";
   };
+
+  // Kart satırının kartı.
+  const cardOf = row => (row.table === "plans" ? row.id : (row.before || row.added || {}).plan_id || store.get(`SELECT plan_id AS id FROM ${row.table} WHERE id = ?`, row.id)?.id || "");
 
   /** Silmeden ÖNCE çağrılır; dönen işlev silmenin etkileri yazıldıktan sonra (aynı işlemde) yükü verir. invoice: { id, accountId }. */
   function watch({ id, accountId }) {
@@ -56,7 +59,7 @@ export function createInvoiceRestore({ store, bank, audit }) {
         for (const row of added) rows.push({ table, id: row.id, added: clean(row) });
       }
       if (!issued) return null;
-      const cards = new Set(rows.filter(row => CARD_TABLES.has(row.table)).map(row => (row.table === "plans" ? row.id : (row.before || row.added || {}).plan_id || store.get(`SELECT plan_id AS id FROM ${row.table} WHERE id = ?`, row.id)?.id)).filter(Boolean));
+      const cards = new Set(rows.filter(row => CARD_TABLES.has(row.table)).map(cardOf).filter(Boolean));
       const traces = [];
       const freed = {};
       for (const row of store.all(`SELECT type, entity_id AS id, payload_json AS json FROM audit_events WHERE rowid > ? AND type IN ('${CUTS}', '${SPREAD}', 'plan.trimmed', 'plan.grown') ORDER BY rowid`, start)) {
@@ -96,10 +99,11 @@ export function createInvoiceRestore({ store, bank, audit }) {
   const wasChanged = what => new HttpError(409, `${what} Hiçbir kayıt değişmedi; belge Silinenler'de kalır.`, { code: "invoice-restore-changed" });
 
   /**
-   * Belgenin kartlar dışındaki etkileri (stok, cari, çek, bağlar). fits(offset): mahsup iki belgeye de sığıyor mu. Dönüş: kurulamayan bağlar { entries, offsets } ve düşen banka bağının nedeni.
+   * Belgenin kartlar dışındaki etkileri (stok, cari, çek, bağlar). fits(offset): mahsup iki belgeye de sığıyor mu; handOver(offset, rowid): sığmayan mahsup, karşı belgesi de Silinenler'deyse onun
+   * kaydına geçer → o belgenin adı. Dönüş: kurulamayan bağlar { entries, offsets, waiting: mahsubu bekleten belgelerin adları } ve düşen banka bağının nedeni.
    */
-  function applyRecords(effects, { fits = () => true } = {}) {
-    const lost = { entries: 0, offsets: 0, dropped: "" };
+  function applyRecords(effects, { fits = () => true, handOver = () => "" } = {}) {
+    const lost = { entries: 0, offsets: 0, waiting: [], dropped: "" };
     for (const table of TABLES.filter(name => name !== "invoices" && !CARD_TABLES.has(name))) {
       for (const item of effects.rows.filter(row => row.table === table)) {
         const live = liveOf(item);
@@ -111,7 +115,9 @@ export function createInvoiceRestore({ store, bank, audit }) {
           if (live) throw wasChanged("Belgenin bir hareketi zaten var.");
           const row = { ...item.before };
           if (table === "invoice_offsets" && !fits(row)) {
-            lost.offsets += 1;
+            const other = handOver(row, item.rowid);
+            if (other) lost.waiting.push(other);
+            else lost.offsets += 1;
             continue;
           }
           if (row.fin_ref) {
@@ -134,8 +140,16 @@ export function createInvoiceRestore({ store, bank, audit }) {
     return lost;
   }
 
-  /** Taksit kartları ve iadelerin kart kaydı. Dönüş: { grown: büyüyen kartlar [{ id, grow }], cards: yeniden açılan / büyüyen kartlar }. nameOf(kartlar): iletinin kart adları. */
-  function applyCards(user, effects, note, nameOf) {
+  /**
+   * Taksit kartları ve iadelerin kart kaydı. Dönüş: { grown: büyüyen kartlar [{ id, grow }], cards: yeniden açılan / büyüyen kartlar }. nameOf(kartlar): iletinin kart adları.
+   * onlyCard: yalnız bu kart (belgenin kendi taksit kartı; '' = hiçbiri) yerine konur, öbür kartlar ve iadelerin kart kaydı bugünkü hâliyle kalır.
+   */
+  function applyCards(user, full, note, nameOf, onlyCard = null) {
+    const effects = onlyCard === null ? full : {
+      ...full, traces: [], carried: [], freed: {},
+      cards: Object.fromEntries(Object.entries(full.cards || {}).filter(([id]) => id === onlyCard)),
+      rows: full.rows.filter(row => onlyCard && CARD_TABLES.has(row.table) && cardOf(row) === onlyCard),
+    };
     const changed = changedCards(effects);
     if (changed.length) throw wasChanged(`Belge silindikten sonra ${nameOf(changed)} değişti.`);
     const totals = new Map(Object.keys(effects.cards || {}).map(id => [id, store.get("SELECT total, status, deleted_at AS gone FROM plans WHERE id = ?", id)]));

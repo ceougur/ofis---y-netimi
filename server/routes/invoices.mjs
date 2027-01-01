@@ -5598,24 +5598,48 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       if (Number(line.qty) > left + 1e-9) throw refuse(`“${line.name}” için iade edilebilecek miktar ${String(Math.max(0, left)).replace(".", ",")} ${origin.unit} kaldı, bu iadede ${String(line.qty).replace(".", ",")} ${origin.unit} var.`, "Sonradan girilen iadeyi silin ya da iptal edin, sonra yeniden deneyin.", "return-exceeds");
     }
   }
-  // Silinen mahsup, iki belgenin de onu taşıyacak yeri varsa döner: belgenin tutarı − öbür mahsupları − iadeleri − faturaya bağlı para.
-  const sumOf = (sql, ...args) => Number(store.get(sql, ...args)?.n) || 0;
-  function offsetRoom(type, id, exceptId) {
-    const used = sumOf("SELECT SUM(amount) AS n FROM invoice_offsets WHERE id <> ?3 AND ((counter_type = ?1 AND counter_id = ?2) OR (?1 = 'invoice' AND invoice_id = ?2))", type, id, exceptId);
-    if (type === "entry") return roundMoney(sumOf("SELECT amount AS n FROM account_entries WHERE id = ? AND kind IN ('credit', 'debt')", id) - used);
-    const doc = store.get("SELECT try_payable AS amount FROM invoices WHERE id = ? AND status = 'issued' AND plan_id = ''", id);
-    if (!doc) return 0;
-    const returned = sumOf("SELECT SUM(try_payable) AS n FROM invoices WHERE original_id = ? AND status = 'issued'", id);
-    const paid = sumOf("SELECT SUM(amount) AS n FROM account_entries WHERE kind IN ('in', 'out') AND (invoice_id = ?1 OR (source = 'invoice' AND source_id = ?1))", id);
-    return roundMoney(doc.amount - used - returned - paid);
+  // Silinen mahsup, iki belgenin de onu taşıyacak yeri varsa döner. Yer: belgenin tutarı − öbür mahsupları − iadeleri − ona bağlı para ve evrak (karşılıksız çıkan sayılmaz). Belge ve bağlar borç
+  // sırasının girdisinden okunur: geçen yılın belgesi de tam tutarıyladır (S-258-13, S-258-57 = A). Bağsız para sayılmaz, mahsup kurulunca yeniden dağılır.
+  function offsetRoom(input, id) {
+    const is = value => value === id || value === sourceOf(id);
+    const doc = input.invoices.find(item => is(item.id));
+    const line = input.lines.find(item => is(item.id));
+    if (doc ? doc.status !== "issued" || doc.planId : !line) return 0;
+    const sum = (list, of) => list.reduce((total, item) => total + Number(of(item)), 0);
+    const isDebit = doc ? ["sale", "smm"].includes(doc.kind) : line.debit > 0;
+    const bounced = new Set(input.reversals.values());
+    const used = sum(input.offsets.filter(item => is(item.invoiceId) || is(item.counterId)), item => item.amount);
+    const returned = sum(input.invoices.filter(item => is(item.originalId) && item.status === "issued"), item => item.payable);
+    const paid = sum(input.lines.filter(item => is(input.links.get(item.id)) && !bounced.has(item.id)), item => (isDebit ? item.credit : item.debit) || 0);
+    return roundMoney((doc ? doc.payable : line.debit || line.credit) - used - returned - paid);
   }
-  const offsetFits = offset => offset.amount <= Math.min(offsetRoom("invoice", offset.invoice_id, offset.id), offsetRoom(offset.counter_type, offset.counter_id, offset.id)) + 0.004;
+  function offsetFitter(accountId) {
+    let input = null;
+    return offset => {
+      input ||= withExtras(accountSettleInput(accountId, ledgerFor(accountId), today()), obligationExtras(accountId, null, { history: "all" }), accountId);
+      const fits = offset.amount <= Math.min(offsetRoom(input, offset.invoice_id), offsetRoom(input, offset.counter_id)) + 0.004;
+      if (!fits) return false;
+      input.offsets.push({ invoiceId: offset.invoice_id, counterId: offset.counter_id, amount: offset.amount });
+      if (offset.counter_type === "entry") openReopened(store, bank, accountId, offset.counter_id, { userId: offset.created_by, at: now(), lock: period?.lockedUntil?.() || "" });
+      return true;
+    };
+  }
+  /** Mahsubun iki faturası da silinmişse ilk dönen faturada kurulamaz: öbürünün Silinenler'deki kaydına geçer, o da dönünce kurulur. Dönüş: bekleten belgenin adı ya da "". */
+  function handOffsetOver(offset, rowid) {
+    const missing = [offset.invoice_id, ...(offset.counter_type === "invoice" ? [offset.counter_id] : [])].find(id => !store.get("SELECT 1 AS found FROM invoices WHERE id = ?", id));
+    const other = missing ? store.get("SELECT id, title, payload_json AS json FROM trash WHERE kind = 'invoice' AND ref = ? AND restored_at IS NULL", missing) : null;
+    const payload = parseJson(other?.json, null);
+    if (!hasEffects(payload)) return "";
+    payload.effects.rows.push({ table: "invoice_offsets", id: offset.id, rowid, before: offset });
+    store.run("UPDATE trash SET payload_json = ? WHERE id = ?", JSON.stringify(payload), other.id);
+    return other.title;
+  }
   function restoreLinks(payload, row) {
     const stamp = now();
     if (payload.inbox?.id) store.run("UPDATE einvoice_inbox SET state = ?, invoice_id = ?, updated_at = ? WHERE id = ? AND invoice_id = ''", payload.inbox.state || "imported", row.id, stamp, payload.inbox.id);
     for (const id of payload.repeats || []) store.run("UPDATE invoice_repeats SET active = 1, updated_at = ? WHERE id = ? AND template_id = ?", stamp, id, row.id);
   }
-  function restoreDeleted(user, item, payload, { orderOk = false, stockOk = false, cashOk = false, negativeOk = false } = {}) {
+  function restoreDeleted(user, item, payload, { orderOk = false, stockOk = false, cashOk = false, negativeOk = false, cardOk = false } = {}) {
     const raw = payload?.invoice;
     if (!raw?.id) throw new HttpError(409, "Belgenin bilgisi eksik; geri yüklenemez.");
     if (store.get("SELECT 1 AS found FROM invoices WHERE id = ?", raw.id)) throw new HttpError(409, "Bu belge zaten geri yüklenmiş.");
@@ -5672,12 +5696,14 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       publish(user, { kind: "invoices", invoiceId: row.id, accountId: row.account_id });
       return `${label} ${row.number || ""} geri geldi (${row.status === "draft" ? "taslak" : "iptal edilmiş, etkisiz"}).${orderText}`;
     }
-    const lost = restoreEffects(user, item, { row, lines, effects, label, write, done, stockOk, cashOk, negativeOk });
+    const lost = restoreEffects(user, item, { row, lines, effects, label, write, done, stockOk, cashOk, negativeOk, cardOk });
     const bonds = [lost.entries ? `${lost.entries} tahsilat / ödeme` : "", lost.offsets ? `${lost.offsets} mahsup` : ""].filter(Boolean).join(" ve ");
-    return `${label} ${row.number || ""} geri geldi: bütün etkileriyle, hiç silinmemiş gibi.${bonds ? ` Bu faturaya bağlı ${bonds} bu arada değiştiği için bağı kurulmadı; gerekiyorsa faturadan yeniden bağlayın.` : ""}${lost.dropped ? ` ${bank.droppedText(lost.dropped)}` : ""}${orderText}`;
+    const how = lost.cards ? `. ${lost.cards} bugünkü hâliyle kaldı; fatura açık hesap olarak duruyor.` : ": bütün etkileriyle, hiç silinmemiş gibi.";
+    const waiting = lost.waiting.length ? ` ${[...new Set(lost.waiting)].join(", ")} ile mahsubu, o da geri yüklenince kurulur.` : "";
+    return `${label} ${row.number || ""} geri geldi${how}${waiting}${bonds ? ` Bu faturaya bağlı ${bonds} bu arada değiştiği için bağı kurulmadı; gerekiyorsa faturadan yeniden bağlayın.` : ""}${lost.dropped ? ` ${bank.droppedText(lost.dropped)}` : ""}${orderText}`;
   }
   // Etkilerin yazımı (tek işlem): belge → stok, cari, çek → taksit kartları. Silinmişken yazılmış iadeler kartı ondan SONRA yeniden keser (S-258-68 = A, S-258-77 = A).
-  function restoreEffects(user, item, { row, lines, effects, label, write, done, stockOk, cashOk, negativeOk }) {
+  function restoreEffects(user, item, { row, lines, effects, label, write, done, stockOk, cashOk, negativeOk, cardOk }) {
     const accountId = row.account_id;
     const note = `${label} geri yüklendi ${row.number || ""}`.trim();
     const own = effects.rows.filter(entry => entry.before).map(entry => ({ table: entry.table, ...entry.before }));
@@ -5692,23 +5718,41 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       cash?.guardRemove?.(money.map(entry => ({ kind: entry.kind === "in" ? "out" : "in", amount: entry.amount, method: entry.method, date: entry.date })), cashOk, `${label} geri gelince`);
       const levels = stock()?.invoiceStock?.levels?.(items);
       write();
-      lost = effectsLog.applyRecords(effects, { fits: offsetFits });
+      lost = effectsLog.applyRecords(effects, { fits: offsetFitter(accountId), handOver: handOffsetOver });
       stock()?.invoiceStock?.assertLevels?.(items, levels, stockOk);
       for (const { itemId } of stock()?.invoiceStock?.pricesOf(row.id) || []) stock().invoiceStock.restorePrice(itemId, row.id);
-      const grown = [];
-      let back = null;
-      const change = past => {
-        grown.length = 0;
-        back = effectsLog.applyCards(user, effects, note, ids => cardNames(user, ids));
-        if (!past) grown.push(...back.grown);
-      };
-      const touchedCards = Object.keys(effects.cards || {}).length > 0;
-      const later = returnRecut()?.recutLater(user, { accountId, since: item.deleted_at, note, grown, away: touchedCards ? "" : item.deleted_at, fromFirst: true, change });
-      if (!back) change(false);
-      back.keepFreed();
-      plans()?.settleGrown?.(user, accountId, later?.grown || grown, note);
-      for (const planId of later?.cards || []) touched.plans.add(planId);
-      for (const planId of back.cards) plans()?.assertRestoredFits?.(planId, user);
+      const touchedCards = Object.keys(effects.cards || {});
+      // onlyCard: effectsLog.applyCards.
+      const putCards = (onlyCard = null) => store.tx(() => {
+        const grown = [];
+        let back = null;
+        const change = past => {
+          grown.length = 0;
+          back = effectsLog.applyCards(user, effects, note, ids => cardNames(user, ids), onlyCard);
+          if (!past) grown.push(...back.grown);
+        };
+        const later = returnRecut()?.recutLater(user, { accountId, since: item.deleted_at, note, grown, away: touchedCards.length ? "" : item.deleted_at, fromFirst: true, change });
+        if (!back) change(false);
+        back.keepFreed();
+        plans()?.settleGrown?.(user, accountId, later?.grown || grown, note);
+        for (const planId of back.cards) plans()?.assertRestoredFits?.(planId, user);
+        return later?.cards || [];
+      });
+      // Faturayı içine almış Mevcut Borç kartı eski hâline dönemiyorsa (içindeki başka borç artık yok, kart değişti ya da silindi) fatura bir kez sorularak kartsız döner: silinmeseydi ve o borç gitseydi de
+      // kart kapanırdı (S206 = A). Belgenin kendi taksit kartı ve iadenin kestiği kart sorulmaz, onsuz dönmez.
+      const covers = touchedCards.filter(planId => planId !== row.plan_id);
+      try {
+        for (const planId of putCards()) touched.plans.add(planId);
+      } catch (error) {
+        if (!covers.length || !(error instanceof HttpError) || !["cover-exceeds", "invoice-restore-changed"].includes(error.extra?.code)) throw error;
+        const names = cardNames(user, covers);
+        const title = `${label} ${row.number || ""}`.trim();
+        const why = "Kartın taksitlendirdiği başka bir borç, bir taksit ya da kartın kendisi bu arada silinmiş veya değişmiş; o da geri gelecekse önce onu geri yükleyin.";
+        if (INVOICE_KINDS[row.kind]?.return) throw new HttpError(409, `${title} geri yüklenmez: küçülttüğü ${names} eski hâline dönemiyor. ${why} Gelmeyecekse iadeyi asıl faturadan yeniden girin.`, { code: "invoice-restore-changed" });
+        if (!cardOk) throw new HttpError(409, `${title}: ${names} eski hâline dönemiyor. ${why} Fatura şimdi dönerse açık hesap olarak durur, kart bugünkü hâliyle kalır.`, { code: "invoice-restore-card" });
+        for (const planId of putCards(row.plan_id || "")) touched.plans.add(planId);
+        lost.cards = names;
+      }
       writeOffGuard?.check();
       done();
       return { id: row.id };
@@ -6157,11 +6201,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   }
   /** Kaldırılan mahsup Silinenler'den geri kurulur: Mahsup Et'in denetimleriyle, kendi günü ve yazım anıyla. */
   function restoreOffset(user, item, { offset, rowid }) {
+    // Devredilmiş ya da kilitli yılın mahsubunda neden dönemdir (faturası da arşivdedir).
+    period?.restoreDate(offset.date, "Bu mahsup");
     const gone = id => store.get("SELECT title FROM trash WHERE kind = 'invoice' AND ref = ? AND restored_at IS NULL", id)?.title;
     for (const id of [offset.invoice_id, ...(offset.counter_type === "invoice" ? [offset.counter_id] : [])])
       if (!store.get("SELECT 1 AS found FROM invoices WHERE id = ?", id)) throw new HttpError(409, `Mahsup geri yüklenmedi: ${gone(id) ? `${gone(id)} silinmiş. Önce faturayı geri yükleyin.` : "mahsubun faturası artık yok."}`, { code: "offset-restore" });
     const row = invoiceRow(offset.invoice_id);
-    period?.restoreDate(offset.date, "Bu mahsup");
     try {
       assertOffset(user, row, { counterType: offset.counter_type, counterId: offset.counter_id, amount: offset.amount, date: offset.date });
     } catch (error) {
