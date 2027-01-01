@@ -20,60 +20,89 @@ const nameKey = (value, day = "") =>
 const differs = (a, b) => Boolean(a && b && a !== b);
 /** Aynı kalem: ad aynı; ürün ve açıklama iki tarafta da yazılıysa onlar da aynı. Fiyat, adet ve KDV bakılmaz (zam). Adı yalnız dönem olan ("Aralık 2026") iki kalem de aynıdır. */
 const sameLine = (a, b, docA, docB) => nameKey(a.name, docA.issueDate) === nameKey(b.name, docB.issueDate) && !differs(a.itemId, b.itemId) && !differs(nameKey(a.description, docA.issueDate), nameKey(b.description, docB.issueDate));
+/** Bire bir aynı kalem: boş ürün ya da açıklama da yalnız boşla aynıdır. */
+const sameText = (a, b, docA, docB) => sameLine(a, b, docA, docB) && (a.itemId || "") === (b.itemId || "") && nameKey(a.description, docA.issueDate) === nameKey(b.description, docB.issueDate);
+/** docs'un bütün kalemlerine lines'tan (doc'un kalemleri) ayrı ayrı birer kalem: [lines'taki kalem, …] docs sırasıyla; biri açıkta kalırsa null. */
+function assign(docs, lines, doc, same) {
+  const want = docs.flatMap(from => from.lines.map(line => ({ line, from })));
+  const holder = new Map();
+  const place = (row, seen) => lines.some(line => {
+    if (seen.has(line) || !same(row.line, line, row.from, doc)) return false;
+    seen.add(line);
+    if (holder.has(line) && !place(holder.get(line), seen)) return false;
+    holder.set(line, row);
+    return true;
+  });
+  if (!want.every(row => place(row, new Set()))) return null;
+  const given = new Map([...holder].map(([line, row]) => [row, line]));
+  return want.map(row => given.get(row));
+}
 const sameTerms = (a, b) => a.doc.accountId === b.doc.accountId && a.doc.kind === b.doc.kind && a.everyMonths === b.everyMonths;
 /** later, old'un her kalemini taşır (aynı cari, tür ve aralık). */
-function covers(later, old) {
-  if (!sameTerms(later, old)) return false;
-  const left = [...later.doc.lines];
-  return old.doc.lines.every(line => {
-    const at = left.findIndex(other => sameLine(line, other, old.doc, later.doc));
-    return at >= 0 && left.splice(at, 1).length > 0;
-  });
-}
-const direct = (later, old) => Boolean(old.lastInvoiceId) && old.lastInvoiceId === later.templateId; // eskinin hazırladığı son belgeden kurulmuş
-const exact = (later, old) => later.doc.lines.length === old.doc.lines.length && covers(later, old);
-/** Art arda kayıtları tek işte toplar: durdurulup (ya da faturası iptal edilip) yeniden kurulan tekrar yeni bir iş değildir. rows kayıt sırasıyla. Dönüş: [[kayıt, …], …]. */
+const covers = (later, old) => sameTerms(later, old) && Boolean(assign([old.doc], later.doc.lines, later.doc, sameLine));
+/** Eskinin hazırladığı son belgeden kurulmuş; o belge başka cariye ya da türe çevrilmemiş. */
+const direct = (later, old) => Boolean(old.lastInvoiceId) && old.lastInvoiceId === later.templateId && old.doc.accountId === later.doc.accountId && old.doc.kind === later.doc.kind;
+/**
+ * Art arda kayıtları tek işte toplar: durdurulup (ya da faturası iptal edilip) yeniden kurulan tekrar yeni bir iş değildir; süren tekrarın hazırladığı belgeye yeniden Tekrarla denmesi de. rows kayıt
+ * sırasıyla. Dönüş: [[kayıt, …], …].
+ */
 function jobsOf(rows) {
   const jobs = [];
   for (const row of rows) {
-    const last = job => job[job.length - 1];
-    const job = jobs.findLast(list => (last(list).active ? last(list).doc.status === "cancelled" : last(list).updatedAt <= row.createdAt) && (row.templateId === last(list).templateId || direct(row, last(list)) || covers(row, last(list))));
+    const job = jobs.findLast(list => {
+      const last = list[list.length - 1];
+      if (last.active && last.doc.status !== "cancelled") return (direct(row, last) || row.preparedAt > last.createdAt) && covers(row, last);
+      return (last.active || last.updatedAt <= row.createdAt) && (row.templateId === last.templateId || direct(row, last) || covers(row, last));
+    });
     if (job) job.push(row);
     else jobs.push([row]);
   }
   return jobs;
 }
 /**
- * Yenisi kurulmuş eski tekrarlar: [{ old, by, running }]. rows (kayıt sırasıyla): { id, templateId, lastInvoiceId, everyMonths, active, createdAt, updatedAt, since, doc: { accountId, kind, status,
- * issueDate, lines } }; since: faturasını arşive ayıran devrin anı (faturası bu dosyadaysa ""). Eski ile yenisi bire bir eşleşir: önce eskinin son belgesinden kurulan, sonra kalemleri aynı
- * olan, sonra eskinin bütün kalemlerini taşıyan. Aynı ada uyan eski sayısı yeniden çoksa (iki dairenin yalnız biri yenilenmiş, ikisinin de adı "Kira") hangisi olduğu belli değildir: hiçbiri durmaz.
+ * Yenisi kurulmuş eski tekrarlar: [{ old, by, running }]. rows (kayıt sırasıyla): { id, templateId, lastInvoiceId, everyMonths, active, createdAt, updatedAt, since, preparedAt, doc: { accountId, kind,
+ * status, issueDate, lines } }; since: faturasını arşive ayıran devrin anı (faturası bu dosyadaysa ""); preparedAt: faturasının taslağını bir tekrar hazırladıysa o an. Önce eskinin son belgesinden
+ * kurulan, sonra kalemleri (önce bire bir, sonra boş açıklamaya bakmadan) aynı olan, sonra eskinin bütün kalemlerini taşıyan. Yeninin her kalemi bir eskiyi karşılar: iki iş tek faturada
+ * birleştirildiyse ikisi de durur. Aynı kaleme uyan eski sayısı çoksa (iki dairenin yalnız biri yenilenmiş, ikisinin de adı "Kira") hangisi olduğu belli değildir: hiçbiri durmaz.
  */
 export function renewedRepeats(rows) {
   const jobs = jobsOf(rows.filter(row => row.since && row.active)).map(list => ({ list, old: list[list.length - 1] }));
   const first = jobs.reduce((min, { old }) => (!min || old.since < min ? old.since : min), "");
-  const later = jobsOf(rows.filter(row => row.createdAt > first)).map(list => ({ list, by: list.find(row => row.active) || list[list.length - 1] }));
+  const later = jobsOf(rows.filter(row => row.createdAt > first)).map(list => {
+    const by = list.find(row => row.active) || list[list.length - 1];
+    return { list, by, left: by.doc.lines };
+  });
   const found = new Map(); // eski iş → yenisi
-  const taken = new Set();
-  const pair = (job, item) => {
+  const fit = (item, olds, same) => assign(olds.map(({ old }) => old.doc), item.left, item.by.doc, same);
+  const pair = (job, item, lines) => {
     found.set(job, item);
-    taken.add(item);
+    item.left = item.left.filter(line => !lines.includes(line));
   };
   for (const job of jobs) {
-    const item = later.find(row => !taken.has(row) && row.by.createdAt > job.old.since && row.list.some(rep => direct(rep, job.old)));
-    if (item) pair(job, item);
+    const item = later.find(row => row.left.length && row.by.createdAt > job.old.since && row.list.some(rep => direct(rep, job.old)));
+    if (item) pair(job, item, fit(item, [job], sameLine) || item.left);
   }
   const groups = new Map();
   const keyOf = row => `${row.doc.accountId}|${row.doc.kind}|${row.everyMonths}`;
   for (const job of jobs) groups.set(keyOf(job.old), [...(groups.get(keyOf(job.old)) || []), job]);
   for (const [key, group] of groups) {
     const items = later.filter(item => keyOf(item.by) === key);
-    for (const same of [exact, covers]) {
+    for (const [same, whole] of [[sameText, true], [sameLine, true], [sameText, false], [sameLine, false]]) {
+      const fits = (item, job) => item.by.createdAt > job.old.since && (!whole || (item.left.length === item.by.doc.lines.length && item.left.length === job.old.doc.lines.length)) && Boolean(fit(item, [job], same));
       for (;;) {
-        const open = group.filter(job => !found.has(job)).map(job => ({ job, own: items.filter(item => !taken.has(item) && item.by.createdAt > job.old.since && same(item.by, job.old)) }));
+        const open = group.filter(job => !found.has(job)).map(job => ({ job, own: items.filter(item => fits(item, job)) }));
+        const wants = (line, item, job) => job.old.doc.lines.some(row => same(row, line, job.old.doc, item.by.doc));
+        const rivals = row => open.filter(other => other !== row && row.own.some(item => other.own.includes(item) && item.left.some(line => wants(line, item, row.job) && wants(line, item, other.job))));
         const claims = item => open.filter(row => row.own.includes(item)).length;
-        const sure = open.find(({ own }) => own.length && own.length >= open.filter(row => row.own.some(item => own.includes(item))).length);
+        // Yeri belli eski: yenisi rakiplerinden çok ya da rakipleriyle birlikte aynı yeniye sığıyor.
+        const sure = open.find(row => {
+          const others = rivals(row);
+          const sole = row.own.length > others.length;
+          const item = sole ? row.own.reduce((best, other) => (claims(other) < claims(best) ? other : best)) : row.own.find(other => fit(other, [row, ...others].map(({ job }) => job), same));
+          if (item) pair(row.job, item, fit(item, (sole ? [row] : [row, ...others]).map(({ job }) => job), same).slice(0, row.job.old.doc.lines.length));
+          return Boolean(item);
+        });
         if (!sure) break;
-        pair(sure.job, sure.own.reduce((best, item) => (claims(item) < claims(best) ? item : best)));
       }
     }
   }

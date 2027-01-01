@@ -44,6 +44,12 @@ const ISLER = {
   "İki Daire Zincir": { eski: [[k("Kira", 5000)], [k("Kira", 7000)]], yeni: [[k("Kira", 6000)], [k("Kira", 6500)]], yeniIs: ["TD", "T"], beklenen: ["01-10 5000", "01-10 7000", "02-10 5000", "02-10 6500", "02-10 7000", "03-10 5000", "03-10 6500", "03-10 7000"] },
   "İki Daire Biri Kapalı": { eski: [[k("Kira", 5000)], [k("Kira", 7000)]], yeni: [[k("Kira", 6000)], [k("Kira", 8000)]], yeniIs: ["T", "TD"], beklenen: ["02-10 6000", "03-10 6000"], durur: [[["Kira"], true], [["Kira"], false]] },
   "Araç Açıklamasız": { eski: [[k("Araç Kirası", 5000, { description: "Plaka 1" })], [k("Araç Kirası", 5500, { description: "Plaka 2" })]], yeni: [[k("Araç Kirası", 6000)], [k("Araç Kirası", 6600, { description: "Plaka 2" })]], beklenen: ["02-10 6000", "02-10 6600", "03-10 6000", "03-10 6600"], durur: [[["Araç Kirası"], true], [["Araç Kirası"], true]] },
+  // S-258-130 = A: iki iş tek faturada birleşmiş; açıklaması bire bir aynı olan; ikisi de "Kira" olan iki işin yalnız biri birleşik faturada (öbürü bellidir).
+  Birleşik: { eski: [[k("Kira", 5000)], [k("Aidat", 500)]], yeni: [[k("Kira", 6000), k("Aidat", 600)]], beklenen: ["02-10 6600", "03-10 6600"], durur: [[["Kira"], true], [["Aidat"], true]] },
+  "Birleşik İki Kira": { eski: [[k("Kira", 5000)], [k("Kira", 7000)]], yeni: [[k("Kira", 6000), k("Kira", 8000)]], beklenen: ["02-10 14000", "03-10 14000"], durur: [[["Kira"], true], [["Kira"], true]] },
+  "Birleşik Belirsiz": { eski: [[k("Kira", 5000)], [k("Kira", 7000)], [k("Aidat", 500)]], yeni: [[k("Kira", 6000), k("Aidat", 600)]], beklenen: ["01-10 5000", "01-10 7000", "02-10 5000", "02-10 6600", "02-10 7000", "03-10 5000", "03-10 6600", "03-10 7000"], durur: [[["Aidat"], true]] },
+  "Plaka Belli": { eski: [[k("Araç Kirası", 5000)], [k("Araç Kirası", 5500, { description: "Plaka 2" })]], yeni: [[k("Araç Kirası", 6000, { description: "Plaka 2" })]], beklenen: ["01-10 5000", "02-10 5000", "02-10 6000", "03-10 5000", "03-10 6000"], durur: [[["Araç Kirası"], true]] },
+  "Plaka Birleşik": { eski: [[k("Araç Kirası", 5000)], [k("Araç Kirası", 5500, { description: "Plaka 2" })]], yeni: [[k("Araç Kirası", 6000, { description: "Plaka 2" }), k("Sigorta", 400)]], beklenen: ["01-10 5000", "02-10 5000", "02-10 6400", "03-10 5000", "03-10 6400"], durur: [[["Araç Kirası"], true]] },
   "Yenisi İptal": { eski: [[k("Kira", 5000)]], yeni: [[k("Kira", 6000)]], yeniIs: ["Tİ"], beklenen: ["02-10 6000", "03-10 6000"], durur: [[["Kira"], true]] },
   "Eskisi İptal": { eski: [[k("Kira", 5000)]], eskiIs: ["Tİ"], yeni: [[k("Kira", 6000)]], beklenen: ["02-10 6000", "03-10 6000"], durur: [[["Kira"], true]] },
   "Eskisi İptal Yeniden": { eski: [[k("Kira", 5000)]], eskiIs: ["TİT"], yeni: [[k("Kira", 6000)]], beklenen: ["02-10 6000", "03-10 6000"], durur: [[["Kira"], true]] },
@@ -138,6 +144,35 @@ describe("Devri 2.5.7 ile yapılmış dosyada elle yeniden kurulan tekrar (S-258
     await o.ac("2027-03-10");
     assert.deepEqual(await o.taslaklar(), { Kiracı: ["02-10 6000", "03-10 6000"], Komşu: ["01-10 4000", "02-10 4000", "03-10 4000"] });
     assert.deepEqual(await o.soylenen(), ["Kiracı | Kira | true"]);
+  });
+
+  // Zincir: yenisinin taslağı kesilip ona da Tekrarla denmiş (kayıt iki, iş bir). Zincir Geç: arada yenisi bir taslak daha hazırlamış. Ahmet: eskinin taslağı başka carinin faturası yapılmış.
+  it("süren yenisinin taslağına yeniden Tekrarla denmesi ikinci bir iş değildir; taslağı başka carinin faturasına çevrilen iş sürer", { timeout: 300_000 }, async () => {
+    const kira = [[k("Kira", 5000)], [k("Kira", 7000)]];
+    const isler = { Zincir: { eski: kira, yeni: [[k("Kira", 6000)]] }, "Zincir Geç": { eski: kira, yeni: [[k("Kira", 6000)]] }, "Zincir Tek": { eski: [[k("Kira", 5000)]], yeni: [[k("Kira", 6000)]] }, Ahmet: { eski: [[k("Kira", 5000)]], yeni: [] }, Mehmet: { eski: [], yeni: [] }, "İki Taslak": { eski: kira, yeni: [] }, Katma: { eski: [[k("Kira", 5000)], [k("Aidat", 500)]], yeni: [] } };
+    const o = await ofis(isler, { devirGunu: "2027-01-15", taslaktan: true });
+    const cevir = async (ad, tutar, lines, gun, yeni = ad) => {
+      const taslak = (await o.liste()).invoices.find(row => row.accountName === ad && row.tryPayable === tutar && row.issueDate === gun);
+      assert.ok(taslak, `${ad} ${gun} ${tutar}`);
+      await o.p.yaz("taslağı kes", `invoices/${taslak.id}/issue`, { kind: "sale", accountId: o.cariler[yeni], issueDate: gun, lines, payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true });
+      return taslak.id;
+    };
+    await o.tekrarla(await cevir("Ahmet", 5000, [k("Danışmanlık", 9000)], "2027-01-10", "Mehmet"));
+    for (const [tutar, yeni] of [[5000, 6000], [7000, 8000]]) await o.tekrarla(await cevir("İki Taslak", tutar, [k("Kira", yeni)], "2027-01-10"));
+    await o.tekrarla(await cevir("Katma", 5000, [k("Kira", 6000), k("Aidat", 600)], "2027-01-10"));
+    for (const ad of ["Zincir", "Zincir Geç", "Zincir Tek"]) await o.tekrarla(await o.kes(ad, [k("Kira", 6000)], "2027-01-15"));
+    o.D.gun("2027-02-15");
+    await o.meta();
+    const gec = await cevir("Zincir Geç", 6000, [k("Kira", 6500)], "2027-02-15");
+    for (const ad of ["Zincir", "Zincir Tek"]) await o.tekrarla(await cevir(ad, 6000, [k("Kira", 6500)], "2027-02-15"));
+    o.D.gun("2027-03-16");
+    await o.meta();
+    await o.tekrarla(gec);
+    await o.ac("2027-03-20");
+    const taslaklar = await o.taslaklar();
+    const ikisi = ["01-10 5000", "01-10 7000", "02-10 5000", "02-10 7000", "03-10 5000", "03-10 7000", "03-15 6000", "03-15 6500"];
+    assert.deepEqual(taslaklar, { Zincir: ikisi, "Zincir Geç": ikisi, "Zincir Tek": ["01-10 5000", "03-15 6000", "03-15 6500"], Ahmet: ["02-10 5000", "03-10 5000"], Mehmet: ["02-10 9000", "03-10 9000"], "İki Taslak": ["02-10 6000", "02-10 8000", "03-10 6000", "03-10 8000"], Katma: ["01-10 500", "02-10 6600", "03-10 6600"] });
+    assert.deepEqual(await o.soylenen(), ["Katma | Aidat | true", "Katma | Kira | true", "Zincir Tek | Kira | true", "İki Taslak | Kira | true", "İki Taslak | Kira | true"].sort());
   });
 
   it("2025 yılı 2.5.5 ile, 2026 yılı 2.5.7 ile devredilmiş: ilk devirden sonra yeniden kurulan tekrar, faturası da arşive geçse, 2025'inkinin yenisidir", { timeout: 300_000, skip: tagsAvailable(["v2.5.5"]) ? false : "v2.5.5 etiketi yok" }, async () => {

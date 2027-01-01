@@ -4940,11 +4940,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   function retireRenewed() {
     if (!parseJson(store.setting(REPEAT_NOTICE_KEY, ""), null)?.check) return "";
     const momentOf = new Map(devirYearsOfSetting(store.setting(DEVIR_YEARS_KEY, "")).map(row => [row.year, row.first || row.at]));
+    const preparedAt = id => store.get("SELECT created_at AS at FROM audit_events WHERE type = 'invoice.draft.created' AND entity_id = ? AND actor_name = ?", id, repeatUser("").display_name)?.at || "";
     const rows = [];
     for (const rep of store.all("SELECT id, template_id AS templateId, last_invoice_id AS lastInvoiceId, every_months AS everyMonths, active, created_by AS createdBy, created_at AS createdAt, updated_at AS updatedAt FROM invoice_repeats ORDER BY created_at, rowid")) {
       const doc = repeatTemplate(rep.templateId);
       if (doc?.unread) return doc.unread;
-      if (doc && (doc.status === "issued" || (rep.active && doc.status !== "draft"))) rows.push({ ...rep, doc, since: doc.year ? momentOf.get(doc.year) || "" : "" });
+      if (doc && (doc.status === "issued" || (rep.active && doc.status !== "draft"))) rows.push({ ...rep, doc, since: doc.year ? momentOf.get(doc.year) || "" : "", preparedAt: preparedAt(rep.templateId) });
     }
     const renewed = renewedRepeats(rows);
     store.tx(() => {
