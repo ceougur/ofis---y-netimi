@@ -12,7 +12,7 @@ import { dueList, groupFlows, isAllTimeStart, presetRange, projection, trialBala
 import { HttpError, limited, ok, sendBuffer, text } from "../lib/http.mjs";
 import { foldText } from "../lib/insight/validators.mjs";
 import { roundMoney } from "../lib/money.mjs";
-import { canUser } from "../lib/permissions.mjs";
+import { canUser, seesPlans } from "../lib/permissions.mjs";
 import { dayText, isoDay } from "../lib/plans.mjs";
 import { archiveYearsOf } from "../lib/devir/archive-invoices.mjs";
 import { devirOpenInvoiceItems, withOriginalPayables } from "../lib/devir/open-items.mjs";
@@ -678,7 +678,7 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
     }
     if ((sources.has("cheque") || sources.has("note")) && cheques()?.flows) for (const flow of cheques().flows({ expected: true })) if (sources.has(flow.source)) items.push(flow);
     if (sources.has("invoice") && invoices()?.openItems) for (const item of invoices().openItems(day, { net: true, withoutDoubtful: true })) items.push(invoiceFlow(item));
-    if (sources.has("cash")) items.push(...aheadFlows(day, { bank: canSeeBank(user) }));
+    if (sources.has("cash")) items.push(...aheadFlows(day, { bank: canSeeBank(user) }).map(item => (item.ref.type !== "plan" || canUser(user, "overview.view") || seesPlans(user) ? item : { ...item, party: "", ref: { type: "cash" } })));
     // 2.3.0 İz 3.3: planlı banka işlemleri kendi tarihinde (planlı transfer yönsüz ve tutarsız kalem: adında tutar ve iki hesap).
     if (sources.has("bank")) items.push(...bankPlanFlows());
     // 2.4.5 madde 6 (K6.3): carinin vadeli / sözlü borç kayıtları — zil ve takvimle aynı kalemler (routes/accounts.mjs openDueItems; ufuk raporun aralığı).

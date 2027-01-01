@@ -450,7 +450,7 @@ try {
   // S-255-12 = A (2.5.5): düzenlenen fatura yerinde kalır; bağsız 90 ilk faturada durur.
   await step(A, "aynı gün aynı vadeli iki faturadan ilki, bağsız tahsilat onda", () => ikiKez(F.sira1));
   await step(A, "portföyden ciro: çek formda görünür", () =>
-    ikiKez(F.ciro, { ek: (tur, kutu) => ok(!/PRT-1/.test(kutu.odemeYazi) && /1\.200,00/.test(kutu.kalanYazi), `${tur}: BİLİNEN, 2.5.5'te düzelir: ciro edilen çek (PRT-1, 250,25) formda görünmüyor, kalan 949,75 yerine 1.200,00: '${kutu.odemeYazi.slice(0, 160)}'`) }));
+    ikiKez(F.ciro, { ek: (tur, kutu) => ok(/PRT-1/.test(kutu.odemeYazi) && /949,75/.test(kutu.kalanYazi), `${tur}: S-258-16 = A: ciro edilen çek (PRT-1, 250,25) formda işaretli, kalan 949,75: '${kutu.odemeYazi.slice(0, 160)}'`) }));
 
   await step(A, "stoğu zaten eksi olan ürün: değişiklik yokken 'Stok Eksiye Düşecek' sorulmaz", () => ikiKez(F.eksi, { bilinenSoru: /Stok Eksiye Düşecek/ }));
 
@@ -487,13 +487,14 @@ try {
     ok(now === 80, `kurulum: son alış 80 (06.10); düzenlenen alış 60 (04.10): ${now}`);
     await ikiKez(F.eskiAlis);
   });
-  await step(D, "carinin adresi değişti: kesilmiş belgenin alıcı bilgisi", async () => {
+  await step(D, "carinin adresi değişti: Düzenle ile kaydedilen belge adresi karttan alır", async () => {
     tick();
     await must("cari düzelt", api.put(`${W}/accounts/${C.degisen}`, { name: "Değişen Müşteri", type: "customer", address: "Yeni Adres 99", city: "İzmir" }));
     const eski = JSON.parse(row("SELECT party_json AS p FROM invoices WHERE id = ?", F.degisen).p);
     const yeni = row("SELECT address, city FROM accounts WHERE id = ?", C.degisen);
     ok(eski.address === "Eski Adres 1" && yeni.address === "Yeni Adres 99", `kurulum: belgede '${eski.address}', cari kartında '${yeni.address}'`);
-    await ikiKez(F.degisen);
+    // S-258-48 = A: vergi no'su olmayan müşteride de Düzenle ile kaydedilen belge adı ve adresi karttan alır (2.5.7'de eski adres kalırdı).
+    await ikiKez(F.degisen, { ilk: { neden: "S-258-48 = A: belgenin adı ve adresi cari kartından yenilenir", db: [/^invoices\.party_json: .*"address":"Eski Adres 1","city":"Ankara".* → .*"address":"Yeni Adres 99","city":"İzmir"/] } });
   });
   await step(D, "ürünün alış fiyatı değişti: eski satışın maliyeti", async () => {
     const urunRow = await must("ürün", api.get(`${W}/stock/${kg}`));

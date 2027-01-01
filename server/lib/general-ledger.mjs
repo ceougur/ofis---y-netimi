@@ -9,7 +9,7 @@
 //
 // Hesap planı: Tekdüzen Hesap Planı'nın ilgili hesapları.
 import { DOCUMENT_GL, documentGl, mainOfSub } from "./cheque-gl.mjs";
-import { DOUBTFUL_CHART, DOUBTFUL_GL, applyDoubtfulToJournal, doubtfulKeepOf } from "./doubtful-gl.mjs";
+import { DOUBTFUL_CHART, DOUBTFUL_GL, SKIP_LATER, applyDoubtfulToJournal, doubtfulKeepOf } from "./doubtful-gl.mjs";
 import { roundMoney } from "./money.mjs";
 import { waivedOf, waivesRemaining } from "./accounts.mjs";
 import { OPENING_ROLES, effectiveGl } from "./bank/voucher.mjs";
@@ -616,6 +616,7 @@ export function journal(rows) {
       const n = out.length;
       post(id, row.date, "Cari tahsilat", row.note, moneyOf(row), control, row.amount);
       if (out.length > n && doubtfulKeepOf(row)) out[out.length - 1].doubtful = { skip: true };
+      else if (out.length > n && Number(row.doubtfulSkip) === SKIP_LATER) out[out.length - 1].doubtful = { early: true };
     } else if (row.kind === "out") post(id, row.date, "Cari ödeme", row.note, control, moneyOf(row), row.amount);
   }
   for (const group of devirNet.values()) {

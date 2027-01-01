@@ -143,6 +143,21 @@ describe("kaydet ve düzenle", () => {
     await dene({ kind: "fatura" }, /teklif ya da sipariş/);
     assert.equal(say(), once);
   });
+  it("boşaltılan belge tarihi bugün sayılmaz: yeni belge açılmaz, kayıtlı teklifin tarihi ve geçerliliği durur", async () => {
+    const say = () => k.store.get("SELECT COUNT(*) AS n FROM trade_docs").n;
+    const t = await k.teklif({ issueDate: "2027-01-02", validUntil: "2027-01-20" });
+    const once = say();
+    for (const issueDate of ["", null, "2027-02-30"]) {
+      hata(await k.admin.post(T, { kind: "offer", party: { name: "Tarihsiz" }, issueDate, lines: [{ name: "Kapı", qty: 1, unitPrice: 1, vatRate: 20 }] }), 400, "offer-invalid", /Teklif tarihi geçerli bir tarih değil/);
+      hata(await k.admin.put(`${T}/${t.id}`, { ...form(t), issueDate }), 400, "offer-invalid", /Teklif tarihi geçerli bir tarih değil/);
+    }
+    assert.equal(say(), once);
+    // Gövdede hiç olmayan tarih: yenide bugün, düzenlemede kayıtlı tarih.
+    const { issueDate: atilan, ...tarihsiz } = form(t);
+    const sonra = bekle(await k.admin.put(`${T}/${t.id}`, { ...tarihsiz, note: "not" }));
+    assert.deepEqual([atilan, sonra.issueDate, sonra.validUntil, sonra.note], ["2027-01-02", "2027-01-02", "2027-01-20", "not"]);
+    assert.equal(bekle(await k.admin.post(T, { kind: "offer", party: { name: "Bugün" }, lines: [{ name: "Kapı", qty: 1, unitPrice: 1, vatRate: 20 }] })).issueDate, "2027-01-10");
+  });
 });
 
 describe("teklifsiz sipariş ve kalan", () => {

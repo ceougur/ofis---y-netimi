@@ -344,7 +344,7 @@ function paymentText(invoice) {
   if ((p.endorse || []).length) parts.push(`${p.endorse.length} çek cirosu`);
   // 2.4.4 (MM7): makbuz tahsilat için düzenlenir (VUK 236); "kalan vadeli / taksit" fatura dilidir — makbuzda yalnız alınan tahsilat yazar.
   if (invoice.kind === "smm") return parts.length ? `Tahsilat: ${parts.join(" · ")}` : "";
-  if (p.mode === "installments" && p.installments) parts.push(`kalan ${p.installments.count} taksit (ilk vade ${dayText(p.installments.firstDue)})`);
+  if (p.mode === "installments" && p.installments && !(p.advance > 0 && p.advance >= p.rest - 0.005)) parts.push(`kalan ${p.installments.count} taksit (ilk vade ${dayText(p.installments.firstDue)})`);
   else if (p.mode === "open" && invoice.dueDate) parts.push(`kalan vadeli (vade ${dayText(invoice.dueDate)})`);
   return parts.length ? `Ödeme: ${parts.join(" · ")}` : "";
 }

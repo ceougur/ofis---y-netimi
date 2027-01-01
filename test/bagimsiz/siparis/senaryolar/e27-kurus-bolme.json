@@ -1,0 +1,12 @@
+{"ad": "e27-kurus-bolme",
+ "aciklama": "Son dışındaki taksitler eşit, kuruş farkı sonda; toplam kuruşu kuruşuna",
+ "kural": ["K7.8"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M2"},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S1", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "250.001", "birimFiyat": "120"}]},
+  {"olay": "fatura_yaz", "bugun": "2026-10-05", "ad": "F1", "siparis": "S1", "tarih": "2026-10-05", "satirlar": [{"satir": "1", "miktar": "250.001"}], "toplam": "30000.12", "taksit": {"adet": 7, "ilkVade": "2026-11-10", "aralik": 1}, "bekle": {"fatura": {"F1": {"taksitlenecek": "30000.12", "tutarlar": ["4285.73", "4285.73", "4285.73", "4285.73", "4285.73", "4285.73", "4285.74"]}}, "cari": {"M1": "30000.12"}}},
+  {"olay": "tahsilat", "bugun": "2026-10-05", "ad": "P1", "cari": "M1", "tarih": "2026-10-05", "tutar": "5000.00", "bekle": {"cari": {"M1": "25000.12"}, "fatura": {"F1": {"dusenAvans": "0", "kalanlar": ["0", "3571.46", "4285.73", "4285.73", "4285.73", "4285.73", "4285.74"]}}}},
+  {"olay": "taksit_karti", "bugun": "2026-10-05", "ad": "TK1", "cari": "M2", "tarih": "2026-10-05", "tutar": "10000.00", "taksit": {"adet": 3, "ilkVade": "2026-11-10", "aralik": 2}},
+  {"olay": "tahsilat", "bugun": "2026-12-01", "ad": "P2", "cari": "M2", "tarih": "2026-12-01", "tutar": "9999.99", "bekle": {"borc": {"TK1": ["0", "0", "0.01"]}}}
+ ]}

@@ -1018,14 +1018,16 @@ await step("F5 kutusuna dokunmadan Notu Kaydet, öbür bilgisayarın notunu ezme
   // (d) yanıt beklenirken başka kayda geçilir: pencere kaydın adını yazar, artık durmayan kutudan söz etmez; geçilen kaydın kutusuna dokunulmaz.
   await Aninki("F5-10d");
   let pencere = "";
+  // S-258-16 = A: açık kayıt başkasıyken başlık "Bu Kaydın" demez.
+  const OBUR = ".hof-modal-backdrop.is-visible:has(:text-is('Kaydın Notu Değişti'))";
   await gec(b, async () => {
     await b.fill(KUTU, "Merkez F5-10d +B");
     await b.click("button:has-text('Notu Kaydet')");
     await b.evaluate(() => window.HOF.revealRecord("2026/22"));
-    await b.waitForSelector(DEGISTI, { timeout: 8000 });
-    pencere = tek(await b.textContent(`${DEGISTI} .hof-modal-text`));
+    await b.waitForSelector(OBUR, { timeout: 8000 });
+    pencere = tek(await b.textContent(`${OBUR} .hof-modal-text`));
     await shot(b, "f5-baska-kayit");
-    await b.click(`${DEGISTI} [data-answer="no"]`);
+    await b.click(`${OBUR} [data-answer="no"]`);
     await uyu(600);
   });
   ok(/^“[^”]*(Ece Koç|2026\/21)[^”]*” kaydının notu siz açtıktan sonra değişti/.test(pencere) && /Vazgeçerseniz yazınız kaydedilmez\.$/.test(pencere), `F5-10d pencere kaydı adıyla söyler: ${pencere.slice(0, 330)}`);

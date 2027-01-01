@@ -659,7 +659,16 @@ describe("2.4.9 B1 — createApp açılışı yarıda düşünce dosya açık ka
         c.close();
       }
     }],
-    ["WhatsApp gönderim defteri meta sayfası bozuk (ilk okuma düşer)", WA_LEDGER_FILE, file => corruptTable(file, "meta")],
+    // 2.5.8 (KULLANICI KARARI S-258-23 = A): BOZUK WhatsApp kaydı açılışı artık düşürmez (test/whatsapp-bozuk-kayit-258.test.mjs); düşüren yol uyumsuz şemadır.
+    ["WhatsApp gönderim defteri uyumsuz şema (hazır sorgu düşer)", WA_LEDGER_FILE, file => {
+      for (const suffix of ["", "-wal", "-shm"]) rmSync(file + suffix, { force: true });
+      const c = new DatabaseSync(file);
+      try {
+        c.exec("CREATE TABLE meta (x TEXT)");
+      } finally {
+        c.close();
+      }
+    }],
   ]) {
     it(`T11 hub açılışında ${label} → createApp fırlatır; defter ve 001 dosyası serbest; defter kalkınca açılır`, { timeout: 120_000 }, async () => {
       const root = mkdtempSync(path.join(tmpdir(), "b1-t11d-"));

@@ -1,0 +1,378 @@
+{
+ "ad": "s243-b27-devir-ekstresi-supheli-toplamda-yok",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "arsiv:0": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tyk": []
+    },
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "devir_tabani": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [
+    {
+     "K": "2026-12-31",
+     "degismezler": {
+      "arsiv_153_dss": [],
+      "arsiv_6_7_sifir": [],
+      "g_eslesme": [],
+      "hareket_sayisi": [],
+      "kapanis_acilis": [],
+      "m12_k_oncesi_satir": [],
+      "m13_ayri": [],
+      "m27_net_satir": [],
+      "m2_gecikmis_ayni": [],
+      "m3_tek_satir": [],
+      "m4_m6_kapanis": [],
+      "m5_miktar": [],
+      "modul_defter_arsiv": [],
+      "modul_esitligi": [],
+      "tek_acilis_fisi": [],
+      "yeni_gt_sifir": []
+     },
+     "id": "devir-2026-1"
+    }
+   ],
+   "raporlar": {
+    "devir": {
+     "K": "2026-12-31",
+     "acilis": {
+      "N13": {
+       "519": 1030000,
+       "590": -1030000
+      },
+      "acik_kalemler": [
+       {
+        "belge_tarihi": "2026-03-01",
+        "cari": "C1",
+        "k": "fatura:F1",
+        "kalan": 55000,
+        "tur": "fatura",
+        "vade": "2026-03-31"
+       },
+       {
+        "belge_tarihi": "2026-03-01",
+        "cari": "C2",
+        "k": "fatura:F2",
+        "kalan": 355000,
+        "tur": "fatura",
+        "vade": "2026-03-31"
+       },
+       {
+        "belge_tarihi": "2026-03-01",
+        "cari": "C3",
+        "k": "fatura:F3",
+        "kalan": 260000,
+        "tur": "fatura",
+        "vade": "2026-03-31"
+       }
+      ],
+      "cariler": {
+       "C1": {
+        "acilis": 0,
+        "bakiye": 55000
+       },
+       "C2": {
+        "acilis": 0,
+        "bakiye": 355000
+       },
+       "C3": {
+        "acilis": 0,
+        "bakiye": 260000
+       }
+      },
+      "eksi_stok": [],
+      "ekstre": {
+       "C1": {
+        "Alacak Toplamı": 55000,
+        "Borç Toplamı": 55000,
+        "acik_kalemler": 1,
+        "satirlar": [
+         {
+          "aciklama": "Devir — Borç Toplamı",
+          "alacak": 0,
+          "bakiye": 55000,
+          "borc": 55000,
+          "tarih": "2027-01-01",
+          "vade": null
+         },
+         {
+          "aciklama": "Devir — Alacak Toplamı",
+          "alacak": 55000,
+          "bakiye": 0,
+          "borc": 0,
+          "tarih": "2027-01-01",
+          "vade": null
+         },
+         {
+          "aciklama": "Devir: F1 (2026-03-01)",
+          "alacak": 0,
+          "bakiye": 55000,
+          "borc": 55000,
+          "tarih": "2027-01-01",
+          "vade": "2026-03-31"
+         }
+        ]
+       },
+       "C2": {
+        "Alacak Toplamı": 5000,
+        "Borç Toplamı": 5000,
+        "acik_kalemler": 1,
+        "satirlar": [
+         {
+          "aciklama": "Devir — Borç Toplamı",
+          "alacak": 0,
+          "bakiye": 5000,
+          "borc": 5000,
+          "tarih": "2027-01-01",
+          "vade": null
+         },
+         {
+          "aciklama": "Devir — Alacak Toplamı",
+          "alacak": 5000,
+          "bakiye": 0,
+          "borc": 0,
+          "tarih": "2027-01-01",
+          "vade": null
+         },
+         {
+          "aciklama": "Devir: F2 (2026-03-01)",
+          "alacak": 0,
+          "bakiye": 355000,
+          "borc": 355000,
+          "tarih": "2027-01-01",
+          "vade": "2026-03-31"
+         }
+        ]
+       },
+       "C3": {
+        "Alacak Toplamı": 0,
+        "Borç Toplamı": 0,
+        "acik_kalemler": 1,
+        "satirlar": [
+         {
+          "aciklama": "Devir: F3 (2026-03-01)",
+          "alacak": 0,
+          "bakiye": 260000,
+          "borc": 260000,
+          "tarih": "2027-01-01",
+          "vade": "2026-03-31"
+         }
+        ]
+       }
+      },
+      "ekstre_cariler": [
+       "C1",
+       "C2",
+       "C3"
+      ],
+      "kartlar": {},
+      "stok": {},
+      "supheli": {
+       "C1": {
+        "kalemler": [
+         {
+          "k": "fatura:F1",
+          "kalan": 250000,
+          "tarih": "2026-03-01",
+          "vade": "2026-03-31"
+         }
+        ],
+        "tutar": 250000
+       },
+       "C3": {
+        "kalemler": [
+         {
+          "k": "fatura:F3",
+          "kalan": 100000,
+          "tarih": "2026-03-01",
+          "vade": "2026-03-31"
+         }
+        ],
+        "tutar": 100000
+       }
+      }
+     },
+     "arsiv_kapanis": {
+      "100": 10000,
+      "120|C1": 55000,
+      "120|C2": 355000,
+      "120|C3": 260000,
+      "128|C1": 250000,
+      "128|C3": 100000,
+      "590": -1030000
+     },
+     "degismezler": {
+      "arsiv_153_dss": [],
+      "arsiv_6_7_sifir": [],
+      "g_eslesme": [],
+      "hareket_sayisi": [],
+      "kapanis_acilis": [],
+      "m12_k_oncesi_satir": [],
+      "m13_ayri": [],
+      "m27_net_satir": [],
+      "m2_gecikmis_ayni": [],
+      "m3_tek_satir": [],
+      "m4_m6_kapanis": [],
+      "m5_miktar": [],
+      "modul_defter_arsiv": [],
+      "modul_esitligi": [],
+      "tek_acilis_fisi": [],
+      "yeni_gt_sifir": []
+     },
+     "kapanis": {
+      "DSS": 0,
+      "N01": {
+       "2026": 0
+      },
+      "R": {
+       "2026": 1030000
+      },
+      "onceki_yil": {},
+      "sonuc": 1030000
+     },
+     "s19_devir": [],
+     "secenek": "borc_alacak",
+     "yeni_acilis": {
+      "100": 10000,
+      "120|C1": 55000,
+      "120|C2": 355000,
+      "120|C3": 260000,
+      "128|C1": 250000,
+      "128|C3": 100000,
+      "590": -1030000
+     }
+    },
+    "g1": {
+     "cari": "C1",
+     "detay": [
+      {
+       "kalan": 55000,
+       "kalem": "fatura:F1",
+       "vade": "2026-03-31"
+      }
+     ],
+     "gecikmis": 55000,
+     "supheli": 180000,
+     "tarih": "2027-01-11"
+    },
+    "mz": {
+     "ana": {
+      "100": {
+       "alacak": 0,
+       "bakiye": 150000,
+       "borc": 150000,
+       "devir": 0
+      },
+      "120": {
+       "alacak": 70000,
+       "bakiye": 600000,
+       "borc": 670000,
+       "devir": 0
+      },
+      "128": {
+       "alacak": 70000,
+       "bakiye": 280000,
+       "borc": 350000,
+       "devir": 0
+      },
+      "519": {
+       "alacak": 1030000,
+       "bakiye": 0,
+       "borc": 1030000,
+       "devir": 0
+      },
+      "590": {
+       "alacak": 1030000,
+       "bakiye": -1030000,
+       "borc": 0,
+       "devir": 0
+      }
+     },
+     "bas": "2027-01-01",
+     "satirlar": {
+      "100": {
+       "alacak": 0,
+       "bakiye": 150000,
+       "borc": 150000,
+       "devir": 0
+      },
+      "120|C1": {
+       "alacak": 0,
+       "bakiye": 55000,
+       "borc": 55000,
+       "devir": 0
+      },
+      "120|C2": {
+       "alacak": 70000,
+       "bakiye": 285000,
+       "borc": 355000,
+       "devir": 0
+      },
+      "120|C3": {
+       "alacak": 0,
+       "bakiye": 260000,
+       "borc": 260000,
+       "devir": 0
+      },
+      "128|C1": {
+       "alacak": 70000,
+       "bakiye": 180000,
+       "borc": 250000,
+       "devir": 0
+      },
+      "128|C3": {
+       "alacak": 0,
+       "bakiye": 100000,
+       "borc": 100000,
+       "devir": 0
+      },
+      "519": {
+       "alacak": 1030000,
+       "bakiye": 0,
+       "borc": 1030000,
+       "devir": 0
+      },
+      "590": {
+       "alacak": 1030000,
+       "bakiye": -1030000,
+       "borc": 0,
+       "devir": 0
+      }
+     },
+     "son": "2027-01-31",
+     "toplam": {
+      "alacak": 2200000,
+      "bakiye": 0,
+      "borc": 2200000,
+      "devir": 0
+     }
+    }
+   },
+   "redler": []
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

@@ -45,12 +45,13 @@ import { HttpError, isRemoteRequest, limited, ok, readJson, text } from "../lib/
 import { roundMoney } from "../lib/money.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { createWhatsappConnection, summaryOf } from "../lib/whatsapp/connection.mjs";
-import { createEmbeddedSignup, requestOrigin } from "../lib/whatsapp/embedded.mjs";
+import { createEmbeddedSignup, exchangeToken, requestOrigin } from "../lib/whatsapp/embedded.mjs";
 import { createWaQueue } from "../lib/whatsapp/queue.mjs";
 import { createReportHeader } from "../lib/report-header.mjs";
 import { waNumber, waPresetRange as presetRange } from "../lib/whatsapp/alici.mjs";
+import { WA_LEDGER_BROKEN } from "../lib/whatsapp/defter.mjs";
 import { registerWhatsappTemplateRoutes } from "./whatsapp-sablon.mjs";
-import { canUser } from "../lib/permissions.mjs";
+import { canUser, seesPlans } from "../lib/permissions.mjs";
 
 const MAX_TARGETS = 5000;
 const pad = value => String(value).padStart(2, "0");
@@ -125,6 +126,8 @@ export function registerWhatsappRoutes(router, { store, auth, audit, accounts = 
     const office = store.setting("office.name", "") || "";
     const sent = lastSends(ids);
     const recipients = [];
+    // Taksit Kartlarını Görme yetkisi olmayanın hazırladığı ileti, bastığı Cari Ekstre PDF'iyle aynıdır: kart adı ve sıradaki taksit yazmaz; satırlar, bakiye ve vadesi geçen kalır (S-258-19).
+    const cards = seesPlans(user);
     for (const id of ids) {
       let account;
       // 2.4.9 B2-1 (ders 47): kartın eleme çekirdeği (accounts.waFacts — detail ile aynı accountRow / plans().forAccount / entriesOf / accountLedger, aynı girdi;
@@ -141,7 +144,7 @@ export function registerWhatsappRoutes(router, { store, auth, audit, accounts = 
       // KARAR S-PC A (30.10.2026, 5 dk yetkisi): Otomatik Gönder'deki gibi pasif cari de elenir; neden adı kuyrukla aynı (lib/whatsapp/queue.mjs eligibility sırası).
       else if (account.status === "passive") Object.assign(phone, { valid: false, reason: "Pasif Cari" });
       const plans = (account.plans || []).filter(plan => plan.status === "active");
-      const next = plans.map(plan => plan.next).filter(Boolean).sort((a, b) => (a.dueDate < b.dueDate ? -1 : 1))[0] || null;
+      const next = !cards ? null : plans.map(plan => plan.next).filter(Boolean).sort((a, b) => (a.dueDate < b.dueDate ? -1 : 1))[0] || null;
       // 2.5.4 oh (ilke 3.5): gecikmiş = cari kartındaki Gecikmiş Borç (Ödeme Hatırlatma ile aynı kaynak); 2.5.5 (S-255-6, S-255-14): karşılığı girilmemiş ödeme hariç. Tedarikçiye "Vadesi geçen" yazılmaz (OH-3 = A).
       const overdue = account.type === "supplier" ? { count: 0, amount: 0 } : { count: account.totals.reminderDebtCount || 0, amount: roundMoney(account.totals.reminderDebt || 0) };
       // 2.5.3 P1b — BM-253-P345E-WA (ÖNERİYİ UYGULA, öneri A): devirli dosyada devrin taksit kartına yazdığı AÇILIŞ satırı (tutarı 0 — devrin net payı; para hareketi değil) {Son Ödeme}
@@ -160,15 +163,15 @@ export function registerWhatsappRoutes(router, { store, auth, audit, accounts = 
         optOut: Number(account.waOptOut) === 1,
         passive: account.status === "passive",
         balance: account.totals.balance,
-        next: next ? { dueDate: next.dueDate, amount: roundMoney(next.remaining ?? next.amount ?? 0) } : null,
+        ...(cards ? { next: next ? { dueDate: next.dueDate, amount: roundMoney(next.remaining ?? next.amount ?? 0) } : null } : {}),
         overdue,
         lastPayment: last ? { date: last.date, amount: last.credit } : null,
         lastSend: sent.get(account.id) || null,
-        statement: kind === "statement" ? statementText({ office, account, lines: account.ledger || [], range, next, overdue }) : "",
+        statement: kind === "statement" ? statementText({ office, account, lines: (cards ? account.ledger : service.cardFreeLines(account)) || [], range, next, overdue }) : "",
       });
     }
     audit(user, "whatsapp.prepared", "batch", { kind, count: recipients.length, valid: recipients.filter(item => item.valid).length });
-    ok(res, { kind, office, range, today: today(), recipients });
+    ok(res, { kind, office, range, today: today(), recipients, ...(cards ? {} : { plansHidden: true }) });
   });
 
   router.post("/api/workspace/whatsapp/log", async ({ req, res }) => {
@@ -187,7 +190,7 @@ export function registerWhatsappRoutes(router, { store, auth, audit, accounts = 
   });
 
   router.get("/api/workspace/whatsapp/history", async ({ req, res, url }) => {
-    auth.requirePermission(req, "accounts.view");
+    const user = auth.requirePermission(req, "accounts.view");
     const accountId = limited(url.searchParams.get("accountId"), 120, "Cari");
     const manual = store.all(
       `SELECT s.id, s.kind, s.status, s.body, s.created_at AS at, COALESCE(u.display_name, '') AS actorName FROM message_sends s LEFT JOIN users u ON u.id = s.created_by
@@ -196,7 +199,7 @@ export function registerWhatsappRoutes(router, { store, auth, audit, accounts = 
     );
     // 2.4.8 W2: cari kartı geçmişi iki yolu birleştirir (plan §6 W2): elle (wa.me, message_sends) + otomatik (WhatsApp Business API, wa_jobs; channel "api").
     const automatic = queue ? queue.historyOf(accountId) : [];
-    ok(res, [...manual.map(row => ({ ...row, channel: "manual" })), ...automatic].sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0)).slice(0, 20));
+    ok(res, [...manual.map(row => ({ ...row, ...(seesPlans(user) ? {} : { body: "" }), channel: "manual" })), ...automatic].sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0)).slice(0, 20));
   });
 
   // ---------- 2.4.8 W1: WhatsApp Business API bağlantısı ----------
@@ -246,9 +249,26 @@ export function registerWhatsappRoutes(router, { store, auth, audit, accounts = 
     }
     return false;
   }
-  const connection = createWhatsappConnection({ store, config, audit, now: clock, onChange: summary => whatsapp?.registry?.set(companyId, summary), hooks: whatsapp?.ledger || null, publicUrl: () => mobileRemote?.publicUrl?.() || "", sharedWaba });
   const writable = () => !license || license.writable();
-  const view = () => connection.view({ writable: writable() });
+  // 2.5.8: "WhatsApp'ı Bağla" belirtecinin yenilenmesi kapıcı üzerinden (lib/whatsapp/connection.mjs renewIfDue; bakım turu ve Bağlantıyı Sına).
+  const renewal = { available: () => Boolean(mobileSyncOf()?.enabled?.()), writable, exchange: token => exchangeToken(mobileSyncOf(), token), log };
+  const connection = createWhatsappConnection({ store, config, audit, now: clock, onChange: summary => whatsapp?.registry?.set(companyId, summary), hooks: whatsapp?.ledger || null, publicUrl: () => mobileRemote?.publicUrl?.() || "", sharedWaba, renewal });
+  const view = () => ({ ...connection.view({ writable: writable() }), ...(whatsapp?.ledger?.broken ? { recordBroken: WA_LEDGER_BROKEN } : {}) });
+  // 2.5.8 (KULLANICI KARARI S-258-23 = A): Bozuk Kaydı Kenara Al. Adres /api/admin/ altında: salt okunur lisansta da açık (yalnız onarım; ileti göndermez).
+  router.post("/api/admin/whatsapp/set-aside", async ({ req, res }) => {
+    const user = auth.requirePermission(req, "system.manage");
+    if (whatsapp?.ledger?.broken) {
+      let file;
+      try {
+        file = whatsapp.setAsideLedger();
+      } catch (error) {
+        log?.error?.("Bozuk WhatsApp gönderim kaydı kenara alınamadı", error);
+        throw new HttpError(503, "Bozuk kayıt kenara alınamadı: dosyayı başka bir program kullanıyor ya da diskte yer yok. Diskte yer olduğunu denetleyip programı kapatıp açın ve yeniden deneyin.", { code: "whatsapp-ledger-aside" });
+      }
+      audit(user, "whatsapp.ledger.set_aside", "whatsapp", { file });
+    }
+    ok(res, view());
+  });
   router.get("/api/workspace/whatsapp/connection", async ({ req, res }) => {
     auth.requirePermission(req, "system.manage");
     ok(res, view());
@@ -356,7 +376,9 @@ export function registerWhatsappRoutes(router, { store, auth, audit, accounts = 
     const stored = templates?.view?.() || null;
     const items = Object.fromEntries((stored?.items || []).map(item => [item.kind, { name: item.name, usable: Boolean(item.usable), statusLabel: item.statusLabel || "" }]));
     const tested = Boolean(conn.lastTest?.ok);
-    const linkBlock = !conn.graphAvailable
+    const linkBlock = whatsapp?.ledger?.broken
+      ? WA_LEDGER_BROKEN
+      : !conn.graphAvailable
       ? "Bu kurulumda WhatsApp Business API adresi tanımlı değil; Meta'ya bağlanılamaz."
       : !conn.tokenUsable
         ? "Kayıtlı erişim belirteci bu bilgisayarda açılamıyor; yönetici Yönetim → WhatsApp'ta belirteci yeniden girmeli."
@@ -378,7 +400,7 @@ export function registerWhatsappRoutes(router, { store, auth, audit, accounts = 
     if (queue && canSend) {
       out.ack = queue.ackView();
       out.active = queue.list({ limit: 20 }).filter(batch => ["running", "paused"].includes(batch.state)).map(batch => ({ id: batch.id, kindLabel: batch.kindLabel, stateLabel: batch.stateLabel, total: batch.total, createdAt: batch.createdAt }));
-      out.stats = queue.monthStats("");
+      out.stats = whatsapp.ledger.broken ? null : queue.monthStats("");
     }
     ok(res, out);
   });
@@ -463,6 +485,7 @@ export function registerWhatsappRoutes(router, { store, auth, audit, accounts = 
   });
   router.get("/api/workspace/whatsapp/stats", async ({ req, res, url }) => {
     sendUser(req);
+    if (whatsapp.ledger.broken) throw new HttpError(409, "Bu ay gönderilen ileti sayısı bilinmiyor: WhatsApp gönderim kaydı okunamıyor.", { code: "whatsapp-ledger-broken" });
     ok(res, queue.monthStats(url.searchParams.get("month") || ""));
   });
   // 2.5.0 W-3 (KULLANICI KARARI S-W3 + S30–S32, S35–S38, S42; docs/erp/W3-SAKLAMA-TASARIM.md): KVKK silme talebi — carinin WhatsApp gönderim kayıtlarındaki ileti içeriği,
