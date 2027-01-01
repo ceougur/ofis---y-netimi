@@ -1,7 +1,7 @@
 # Kâhin bakımı 3 (2.5.8) — girdi: taksitte pazarlık indirimi, Mahsup Et'in taksiti, silinen iadeden sonrakiler, Değersiz yazılan tutarın faturası, susulacak kutular
 
 OKUMA KURALI: burada yalnız kullanıcının kararları, kullanıcıya gösterilen örnekler ve baş mimar yorumları var; programın dosyası, alan adı ya da çıktısı yok. Örnekteki sayı kullanıcıya soruda gösterilen sayıdır; "Sonucu VERİLMEYENLER"i siz ELLE hesaplarsınız.
-Cari kâhini 1–5, 7 ve 8'i, muhasebe kâhini 1 (son satırı), 6, 6b, 6c, 8i ve 8m'yi işler. Bir madde eski bir kuralınızla çelişiyorsa ikisini yan yana yazıp o maddeyi atlayın.
+Cari kâhini 1–5, 7, 8 ve 9'u, muhasebe kâhini 1 (son satırı), 6, 6b, 6c, 8i, 8m, 9b, 9c ve 9f'yi işler. Bölüm 9, 5 ve 6'nın bazı örneklerini DEĞİŞTİRİR: çelişen yerde 9 geçerlidir. Bir madde eski bir kuralınızla çelişiyorsa ikisini yan yana yazıp o maddeyi atlayın.
 
 ## 1. Taksitte pazarlık indirimi — S-258-7 = A (31.12.2026)
 AYNEN: "Kartta İndirim düğmesi olsun. Toplam 12.000 kalır, yanında 1.200 indirim ayrı yazar; Kalan ve müşterinin borcu 8.800 olur. İndirimi ister beş taksite bölersiniz, ister son taksitten düşersiniz; tahsilat penceresi de indirimli taksiti (1.760) önerir. Silinince kart eski hâline döner."
@@ -169,3 +169,56 @@ Sonucu VERİLMEYEN: 8d'nin örneğinde kart açıldıktan sonra 600'lük fatura 
 
 ### 8p. Bu bakımda KURULMAYANLAR
 S-258-98 (tekrarlayan fatura), S-258-103 (telefon) ve S-258-106 (rapordaki ad) para kuralı değildir. S-258-105: yıl sonu devri bir önceki sürümle yapılmış dosya (geçici; kurulmaz).
+
+## 9. 01.01.2027 öğleden sonraki ve akşamki yanıtlar
+### 9a. Borcun türü (BAŞ MİMAR YORUMU)
+Bu bölümdeki kurallar borcun türüne bakmaz: fatura, Borç Yaz ve stoktan açık hesap satış aynıdır. Ayrı örnek kurulmaz.
+
+### 9b. Şüpheliden çıkarıldıktan sonra yazılan Değersiz — S-258-112 = A (5'in eki)
+AYNEN: "Bu sırada da kendi faturasından düşsün; program size soru sormaz."
+Mehmet Bey'in şüphelideki iki faturası: 1.200 (vadesi 15 Kasım) ve 1.100 (vadesi 15 Şubat, KDV'si 100). 1.200 şüpheliden çıkarıldı; SONRA 1.100 Değersiz yazıldı: Gecikmiş 1.200, KDV payı 100.
+BAŞ MİMAR YORUMU: çıkarılan borcu, açık kalan başka şüpheli kayıt tutamaz. Kayıttan sonra taksite bölünen borç da o kaydın borcudur.
+
+### 9c. Tutarı bir faturaya eşit şüpheli kayıt — S-258-120 = A (5 ve 6'yı değiştirir)
+AYNEN: "Son bir tur. Şüpheliye alınan tutar bir faturanın açığına kuruşu kuruşuna eşitse Değersiz yazılınca hep o faturadan düşsün; KDV de onun KDV'si olsun. Program soru sormaz. Güncellemeden sonra yazdıklarınızda geçerli olur."
+Vadesi geçmiş iki fatura: 1.200 (KDV'si 200) ve 1.100 (KDV'si 100). Yalnız 1.100'lük şüpheliye alındı, sonra Değersiz yazıldı: 1.200'lüğün açığı 1.200, 1.100'lüğün 0; KDV payı 100.
+6'nın iki örneği değişir (kullanıcıya gösterildi): (b) kaydı silinip yeniden alınan 6.000 için öneri 583,33 değil 1.000, öbür kayıtta 917 değil 500 (toplam yine 1.500); (a) şüpheliden sonra eski tarihli borç girildiyse susmaz, 1.500 önerir.
+BAŞ MİMAR YORUMU: tutar hem tek faturaya hem en eski borçların toplamına eşitse tek fatura seçilir; birkaç faturanın toplamına kuruşu kuruşuna eşit kayıt da bellidir; kayıttan SONRA kesilen eşit tutarlı fatura kaydın sayılmaz; çıkarılmış kayıt, borcunu sonra alınan kayda karşı tutmaz. Tutar hiçbir faturaya ya da toplama eşit değilse eski kural: en eski borç.
+BÖYLE KALAN (kullanıcıya gösterildi): kayıt şüphelide BEKLERKEN Gecikmiş eskisi gibi hesaplanır (açık şüpheli kayıt en eski borcu tutar): vadesi gelmemiş 1.100 şüpheliye alınmışken Gecikmiş 1.200 değil 100.
+KURULMAZ: ikisinin de tutarı hiçbir faturaya eşit olmayan iki kayıt · 2.5.8'den önce yazılmış Değersiz satırı · iki kayıt şüphelideyken faturadan girilen iade.
+Sonucu VERİLMEYENLER: (1) aynı tutarda iki fatura (1.100 ve 1.100, vadeleri 15 Kasım ve 15 Şubat), yalnız biri şüpheliye alınıp Değersiz yazıldı. (2) 1.200, 1.100 ve 2.300'lük üç fatura; 2.300 şüpheliye alınıp Değersiz yazıldı. (3) 1.100'lük fatura şüpheliye alındıktan sonra 1.100'lük yeni fatura kesildi, sonra Değersiz yazıldı.
+
+### 9d. Karttaki iki borçtan biri sonradan büyürse — S-258-113 = A
+AYNEN: "İkisi de düzelsin: artan kısım faturanın kendi vadesiyle dursun, geri alınca kart eski hâline dönsün."
+500'lük (vadesi 20 Ekim) ve 600'lük (vadesi 15 Aralık) iki fatura bir kartta: 5 Kasım 550, 5 Ocak 550. (1) İlk fatura 750'ye çıkarıldı: 26 Ekim'de Gecikmiş 250. (2) 500'e geri alındı: taksitler 550 ve 550, 25 Kasım'da Gecikmiş 550.
+BAŞ MİMAR YORUMU: geri alınan kayıttan sonraki iadenin yeniden paylaştırılması (8c) borcun BÜYÜMESİ için değildir.
+KURULMAZ: aynı faturada art arda düzeltme ya da artırılmış faturaya iade (S245 = C) · karttan önce yazılmış Mahsup Et · iade varken iki ayrı borcun büyüyüp birinin geri alınması.
+
+### 9e. Yıl kapandıktan sonra önce para, sonra mal iadesi — S-258-114 = A (8b'nin eki; YALNIZ birinci örnek)
+AYNEN: "Yalnız birincisi düzelsin, tek tur; başka sayıyı bozarsa geri alınır. Öbür ikisi uç durum, böyle kalsın."
+1. iş 600: 5 Aralık 300, 15 Şubat 300. 2. iş 500: 5 Şubat 250, 10 Nisan 250. Yıl kilitli (ya da devredilmiş). 10 Ocak'ta cariden 300 ödeme, 15 Ocak'ta 1. işten 300'lük mal iadesi: 7 Şubat'ta Gecikmiş 250.
+BAŞ MİMAR YORUMU: iade yazılmadan ÖNCE kaydedilmiş para, o an hangi taksiti kapattıysa orada kalır; iade kendi işinin kalan taksitini kapatır. Ölçü kayıt anıdır; para, Alacak Yaz, stoktan iade ve başka iadenin artanı aynı sayılır.
+KURULMAZ (kullanıcı "böyle kalsın" dedi): bir kısmı taksite bölünmemiş satışın kilitli yıldaki iadesi · yarısı karttan yarısı cariden ödenmiş taksitin işinden kilitli yılda iade.
+
+### 9f. Stoktan satışın Değersizi ve mal iadesi — S-258-116 = A (5 ve 8i'nin eki)
+AYNEN: "Stokta da dursun ve aynı yolu yazsın."
+Stoktan 1.200'lük açık hesap satış Değersiz yazıldı; müşterinin ayrıca 5.000 borcu var. Malın yarısı stok kartından Müşteri İadesi girilmek istendi: kabul edilmez, borç 5.000 kalır.
+BAŞ MİMAR YORUMU: iade önce değersiz yazılmamış satıştan sayılır; değersiz yazılmamış kısma sığan iade serbesttir.
+
+### 9g. Taksit indirimi faturada da kendi taksitlerinden düşer — S-258-118 = A (3'ün eki)
+AYNEN: "Son bir tur. İndirim, faturada da kendi taksitlerinden düşsün; yeni fatura "Ödendi" görünsün."
+(1) 1.200'lük taksitli satış, kartta 200 İndirim, kalan 1.000 ödendi. Sonra 5.000'lik satış, 5.000 alındı: borç 0, Gecikmiş 0, iki faturanın da açığı 0. (2) 200 indirimli karta 1.500 ödenmiş; 5.000'lik yeni faturanın açığı 4.500.
+
+### 9h. Böyle kalanlar: KURULMAZ
+- S-258-115 = C: aynı gün iki taksitli satış, her birine ayrı kapora, kaporalardan biri silinip iki kart yeniden taksitlendirilirse.
+- S-258-119 = C: taksit kartıyla AYNI GÜN Alacak Yaz girilmiş, sonra borç büyütülmüşse (ertesi gün girilirse kural 9d'dir).
+- Bir işin iki kartından biri stoktan iadeyle sıfırlanmış, sonra para alınıp faturadan iade girilmişse (S-258-100 = A: "bundan sonra çıkan yeni uç durum düzeltilmez, yazılır").
+
+### 9i. Mizanda carinin tek hesabı (yalnız cari kâhini; kural kitabı G-2, AYNEN)
+"Her cari tek hesapta izlenir (muavin boyutu = cari kimliği): Müşteri → 120 Alıcılar, Tedarikçi → 320 Satıcılar, Diğer → 336 Diğer Çeşitli Borçlar" — hem satış hem alış yapılan caride de satış, alış, ödeme ve tahsilat türünün hesabındadır. Cari kâhini bugün satışı hep 120'ye, alışı hep 320'ye yazıyor; iki yönlü caride mizan bu yüzden ayrılıyordu.
+
+### 9j. Hem alınan hem satılan cari — S-258-122 ve S-258-123
+YANIT BEKLENİYOR (01.01.2027 22.14 TSİ'de soruldu). Yanıttan sonra, kod donmadan önce burası yazılır; yazılmadan bakım BAŞLAMAZ.
+
+### 9k. Gider Ödemesi'nin sırası — S-258-35 = A
+AYNEN: "İkinci adımda düzelsin: hangi sırayla işaretlerseniz işaretleyin aynı sonuç çıksın. Çözümünü yazmadan önce size gösteririm." Çözüm kullanıcıya gösterilip onaylandıktan sonra burası yazılır.
