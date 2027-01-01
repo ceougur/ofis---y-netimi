@@ -448,14 +448,15 @@ describe("2.5.1 M2 tur 4 — ORTA-1: değişmez (i)'nin Silinenler taraması diz
       const inv = await must("fatura", api.post(INV, saleBody(a.id, 2900)));
       await must("borç", api.post(`${ACC}/${a.id}/entries`, { kind: "debt", amount: "6400", date: "2026-09-12", note: "Borç" }));
       const s = (await must("şüpheli", api.post(`${ACC}/${a.id}/doubtful`, { amount: "3000", date: "2026-09-17", reason: "lawsuit" }))).record.id;
-      await must("bağlı", api.post(`${ACC}/${a.id}/entries`, pay("2876,45", "2026-09-17", inv.id)));
+      // 2.5.8 S-258-27 = A: faturadan değersiz yazılmış tutarın altına inen iade / iptal / tutar düşürme başka borç varken de durur (test/degersiz-iade-258). Bağlı 2.900: fatura kapalı, silinebilir.
+      await must("bağlı", api.post(`${ACC}/${a.id}/entries`, pay("2900", "2026-09-17", inv.id)));
       await must("Değersiz 1.000", api.post(`${ACC}/${a.id}/doubtful/${s}/write-off`, { amount: "1000", date: "2026-09-17" }));
-      assert.equal(await balanceOf(api, a.id), 5423.55);
+      assert.equal(await balanceOf(api, a.id), 5400);
       const s2 = (await must("S2", api.post(`${ACC}/${a.id}/doubtful`, { amount: "1000", date: "2026-10-01", reason: "lawsuit" }))).record.id;
       await must("faturayı sil", api.del(`${INV}/${inv.id}`));
-      assert.equal(await balanceOf(api, a.id), 2523.55);
+      assert.equal(await balanceOf(api, a.id), 2500);
       await must("Değersiz 100", api.post(`${ACC}/${a.id}/doubtful/${s2}/write-off`, { amount: "100", date: TODAY }));
-      assert.equal(await balanceOf(api, a.id), 2423.55);
+      assert.equal(await balanceOf(api, a.id), 2400);
       const fast = D.writeOffInvariantProblems(store, { parties: [a.id] });
       assert.deepEqual(fast, []);
       D.WRITE_OFF_TEST.fullTrash = true;

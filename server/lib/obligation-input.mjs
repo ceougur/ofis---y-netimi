@@ -134,8 +134,21 @@ export function createObligationInput({ store }) {
     // 2.5.0 Ç7b tur 3b (S205 = A): Borçta Kalsın ile kapatılmış kartın kalemleri kapanışın ertesi günü vadeli (lib/accounts.mjs keptDueSql — üç sorguda aynı ifade). Sıra kalemin
     // kendi vadesiyle (değişmedi).
     const scheduleOf = groupBy(store.all(`SELECT i.plan_id AS planId, ${keptDueSql("p", "i.due_date")} AS dueDate, i.amount FROM plan_items i LEFT JOIN plans p ON p.id = i.plan_id ORDER BY i.due_date`), "planId");
-    return { invoicesOf, baseLinks, planned, eventsOf, offsetsOf, planTotals, scheduleOf };
+    const writeOffsOf = writeOffDebts().reduce((map, row) => map.set(row.accountId, [...(map.get(row.accountId) || []), row]), new Map());
+    return { invoicesOf, baseLinks, planned, eventsOf, offsetsOf, planTotals, scheduleOf, writeOffsOf };
   }
+  // S-258-50 = A: Değersiz Alacak satırının düştüğü borçlar (account_entries.debt_detail, göç 72). Dolu satır borç sırasında önce o borçları kapatır; boş satır (2.5.7 ve öncesi) haritada yoktur, bugünkü
+  // gibi vadesi en önce geleni kapatır. Sütun yoksa (eski arşiv, göç öncesi kopya) boş.
+  let debtColumn = false;
+  function writeOffDebts(accountId = "") {
+    debtColumn ||= Boolean(store.get("SELECT 1 AS found FROM pragma_table_info('account_entries') WHERE name = 'debt_detail'"));
+    if (!debtColumn) return [];
+    return store.all(`SELECT id, account_id AS accountId, debt_detail AS debts FROM account_entries WHERE ${accountId ? "account_id = ? AND +source" : "source"} = 'doubtful' AND debt_detail <> ''`, ...(accountId ? [accountId] : []));
+  }
+  const writeOffMap = rows => {
+    const writeOffs = new Map((rows || []).map(row => [row.id, parseJson(row.debts, [])]).filter(([, debts]) => Array.isArray(debts) && debts.length));
+    return writeOffs.size ? { writeOffs } : {}; // dolu satırı olmayan carinin girdisi değişmez
+  };
   function batchSettleInput(accountId, lines, tables, day) {
     const links = new Map(tables.baseLinks.get(accountId) || []);
     const chequeEvents = new Map();
@@ -143,7 +156,7 @@ export function createObligationInput({ store }) {
     chequeLinks(tables.eventsOf.get(accountId) || [], tables.planned, links, chequeEvents, reversals);
     const offsets = (tables.offsetsOf.get(accountId) || []).map(({ accountId: _, ...offset }) => ({ ...offset, label: offsetLabel(offset) }));
     const invoices = (tables.invoicesOf.get(accountId) || []).map(({ accountId: _, ...item }) => (item.planId ? { ...item, planTotal: tables.planTotals.get(item.planId) || 0, schedule: (tables.scheduleOf.get(item.planId) || []).map(({ planId: __, ...row }) => row) } : item));
-    return { lines: withoutExpensePairs(lines), invoices, links, chequeEvents, reversals, offsets, today: day };
+    return { lines: withoutExpensePairs(lines), invoices, links, chequeEvents, reversals, offsets, ...writeOffMap(tables.writeOffsOf.get(accountId)), today: day };
   }
   // Veri tabanı işleminin içinde (yazmalar henüz kesinleşmemiş, geri alınabilir) önbellek ne okunur ne yazılır: geri
   // alınan işlemin durumu saklanıp sonra gösterilmesin (total_changes() geri alınca azalmaz).
@@ -446,7 +459,7 @@ export function createObligationInput({ store }) {
       plansById.set(invoice.id, { planTotal: Number(plan?.total) || 0, schedule });
     }
     const dueDates = withDue ? new Map(store.all("SELECT id, due_date AS dueDate FROM account_entries WHERE account_id = ? AND +source = '' AND kind IN ('debt', 'credit') AND due_date <> ''", accountId).map(row => [row.id, row.dueDate])) : null;
-    return { lines: withoutExpensePairs(ledger), invoices: all.map(item => ({ ...item, ...(plansById.get(item.id) || {}) })), links, chequeEvents, reversals, offsets, today: day, ...(dueDates ? { dueDates } : {}) };
+    return { lines: withoutExpensePairs(ledger), invoices: all.map(item => ({ ...item, ...(plansById.get(item.id) || {}) })), links, chequeEvents, reversals, offsets, ...writeOffMap(ledger.some(line => line.origin === "doubtful") ? writeOffDebts(accountId) : []), today: day, ...(dueDates ? { dueDates } : {}) };
   }
   // 2.5.0 Ç5-A tur 3b (§18.11 (4)): carinin SATIRLARI da modülün kendisinden (lib/account-lines.mjs — routes/accounts.mjs allLedgers'ın satır kuralı, routes/plans.mjs'in kart haritası;
   // servis ağacı yok). Taşıma değil: yalnız taşınan parçaları bağlar. Eski "satırlar parametreyle" yolları (accountSettleInput / batchSettleInput) AYNEN kalır.

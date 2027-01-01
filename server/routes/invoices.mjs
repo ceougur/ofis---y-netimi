@@ -44,7 +44,8 @@ import { parseAmount, roundMoney } from "../lib/money.mjs";
 import { METHODS, METHODS_IN, METHODS_OUT, methodLabel, methodInput } from "../lib/pay-method.mjs";
 import { bankForm, negativeConfirmed } from "../lib/bank/module-ref.mjs";
 import { posMetaOf } from "../lib/bank/pos.mjs";
-import { doubtfulState, ledgerBalanceMinor, writeOffBalanceGuard } from "../lib/bank/doubtful.mjs";
+import { doubtfulState, ledgerBalanceMinor, writeOffBalanceGuard, writeOffInvoiceGuard } from "../lib/bank/doubtful.mjs";
+import { createDoubtfulVat } from "../lib/bank/doubtful-vat.mjs";
 import { canUser, seesPlans } from "../lib/permissions.mjs";
 import { assertRowVersion } from "../lib/row-version.mjs";
 import { createSecretBox } from "../lib/secret-box.mjs";
@@ -1084,12 +1085,19 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   }
   /**
    * Carinin şüpheli kayıtlarının tuttuğu borçlar, Değersiz satırları yazılmamış sayılarak (Değersiz Alacak'ın KDV payı okur — lib/bank/doubtful-vat.mjs; yazılmış satırın hangi faturadan
-   * düştüğü kendi dökümündedir). records: [{ id, date, remainingMinor: kalan + yazılmış Değersiz }]. Dönüş: Map(kayıt → borçlar) — lib/obligation-queue.mjs doubtfulHoldings.
+   * düştüğü kendi dökümündedir). records: [{ id, date, remainingMinor: kalan + yazılmış Değersiz }]; pins: yerinde duran saklı borçlar. Dönüş: Map(kayıt → borçlar) — lib/obligation-queue.mjs doubtfulHoldings.
    * Satırlar geçmişle birleşimden (withExtras) SONRA süzülür: devredilmiş yılın Değersiz satırı da yazılmamış sayılır.
    */
-  function doubtfulHoldingsOf(accountId, records) {
+  function doubtfulHoldingsOf(accountId, records, pins = []) {
     const input = withExtras(accountSettleInput(accountId, ledgerFor(accountId), today()), obligationExtras(accountId, new Map([[accountId, records]])), accountId);
-    return doubtfulHoldings({ ...input, lines: input.lines.filter(line => line.origin !== "doubtful") });
+    return doubtfulHoldings({ ...input, lines: input.lines.filter(line => line.origin !== "doubtful") }, pins);
+  }
+  // Değersiz satırı olan caride fatura küçülürken iki ölçü: carinin bakiyesi (S-DKM2-2) ve faturanın kendi kalanı (2.5.8 S-258-27 = A). Değersiz satırı yoksa null, hiçbir şey okunmaz.
+  const vatOf = createDoubtfulVat({ store, companies, companyId, holdingsOf: doubtfulHoldingsOf });
+  function writeOffGuardOf(party, invoiceId, action) {
+    const balance = writeOffBalanceGuard(store, party, { action });
+    const own = balance && invoiceId ? writeOffInvoiceGuard(store, party, invoiceId, { action, writtenOn: vatOf.writtenOn }) : null;
+    return balance && { check: () => (balance.check(), own?.check()) };
   }
   // 2.4.5 madde 6 → 2.5.0 Ç5-B: carinin elle Borç / Alacak, açılış, stok ve karşılıksız satırlarının Kalan'ı — TYK'nın NET görünümünden (G1; karar (5)).
   // Dönüş: defter satırı kimliği → { side, remaining, covered } (TL).
@@ -1413,9 +1421,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // (borç bu cariden çıkar) aynı denetim — eski cari için. Tutarı düşmeyen Düzenle denetlenmez: aynı Düzenle'de eklenen peşin tahsilat bir tahsilattır (sıradan tahsilat da reddedilmez).
       // Kural ve ileti lib/bank/doubtful.mjs writeOffBalanceGuard. Hiçbir şey yazılmadan ÖNCE çağrılır (öncesi Düzenle'den önceki bakiye).
       const writeOffGuard = existing.kind === "sale_return"
-        ? writeOffBalanceGuard(store, existing.accountId, { action: "return" })
+        ? writeOffGuardOf(existing.accountId, doc.original?.id, "return")
         : INVOICE_KINDS[existing.kind]?.party === "debt" && decrease > 0.005
-          ? writeOffBalanceGuard(store, existing.accountId, { action: "edit" })
+          ? writeOffGuardOf(existing.accountId, existing.id, "edit")
           // 2.5.1 M2 tur 5 — SK-64 = A (28.11 06:13 UTC — KULLANICI KARARIYLA ÖNERİ UYGULANDI, 20:26 yetkisi; AYNEN: "… Alacak Yaz tutarının artırılması cariyi eksiye götürüyorsa … reddedilsin …
           // Öneri A: Değersiz'li caride eksiye götüren her kayıt değişikliği tek kural."): alacak yönlü belgenin (Alış Faturası) Düzenle'si AYNI caride tutarı ARTIRIYORSA aynı denetim (S-M2T2-2'nin
           // ayna yolu — Satıştan İade yukarıda). Cari değişimi eski cariden alacağı çıkarır (yükseltir) — denetlenmez.
@@ -4017,7 +4025,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       period?.assertOpen(doc.date, "Fatura");
       orderLinks.assertWrite(doc, { edited: edit?.id || "", selfId: invoiceId, confirmed: force.order === true });
       // 2.5.1 M2 tur 2 — S-DKM2-2 = A: yeni satıştan iade cariyi Değersiz Alacak yüzünden eksiye düşürüyorsa 409 (Düzenle'de denetim editInvoice'ta — öncesi Düzenle'den önceki bakiye).
-      const writeOffGuard = !edit && doc.kind === "sale_return" ? writeOffBalanceGuard(store, doc.account.id, { action: "return" }) : null;
+      const writeOffGuard = !edit && doc.kind === "sale_return" ? writeOffGuardOf(doc.account.id, doc.original?.id, "return") : null;
       // v2.0.24: iadeden önce asıl faturanın açığı ve onu kapsayan kartlar (düzenlemede eski iade geri alınmadan önce).
       const before = pre !== undefined ? pre : doc.kind === "sale_return" ? originalStateOf(doc.original, doc.account.id) : null;
       ensureNewItems(user, doc, invoiceId, touched);
@@ -4480,7 +4488,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         period?.assertOpen(cancelDate, "Fatura iptali");
       }
       // 2.5.1 M2 tur 2 — S-DKM2-2 = A (iptal de iade de reddedilir; kural ve ileti lib/bank/doubtful.mjs writeOffBalanceGuard): Değersiz Alacak satırı olan caride iptal öncesi bakiye.
-      const writeOffGuard = force?.copy === true ? null : writeOffBalanceGuard(store, invoice.accountId, { action: "cancel" });
+      const writeOffGuard = force?.copy === true ? null : writeOffGuardOf(invoice.accountId, invoice.id, "cancel");
       const discounts = force?.copy === true ? null : plans()?.discountGuard?.(invoice.accountId, user);
       // 2.5.0 Ç5-A tur 2 — S160 = A: iptal (ve iptali çağıran silme, e-Belge iptali, Banka'dan Ters Kaydet) aşağıda bu faturaya bağlı tahsilatların bağını düşürür; bağlı
       // tahsilat (cari hareketi 'in' ya da Kapatılacak Fatura ile bağlanmış alınan evrak) kilitli dönemdeyse 409 — kilitli defter sessizce değişmez (yönetici kilidi açar).
