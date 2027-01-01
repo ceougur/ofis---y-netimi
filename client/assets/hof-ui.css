@@ -382,7 +382,7 @@ html.hof-auth-required #root {
   padding: 28px;
   border: 1px solid var(--do-border);
   border-radius: 22px;
-  background: linear-gradient(160deg, #fff 60%, #f5faf6);
+  background: linear-gradient(160deg, #fff 60%, #f5faf6) #fff; /* alttaki düz renk: Windows Yüksek Karşıtlık geçişli zemini kaldırır, pencerenin arkası görünmesin (S-258-110) */
   box-shadow: var(--do-shadow-strong);
   color: var(--do-ink);
   transform: translateY(8px) scale(0.99);
@@ -1016,6 +1016,13 @@ body:has(.hof-modal-backdrop.is-visible) .hof-toasts:has(.hof-toast-long:not(.is
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+/* Alış Fiyatı Yanlış Kalmış Ürünler (2.5.8 ET-64): fiyat başlıkları sayıların üstünde, seçim yazısı tablodan ayrı. */
+[data-price-table] th.num {
+  text-align: right;
+}
+[data-price-table] + .hof-modal-text {
+  margin-top: 12px;
+}
 /* Toplu silme penceresinin belge listesi (2.5.7 S-257-1) */
 .hof-bulk-list {
   /* Ekrana göre: 1100 x 700'de de Vazgeç ve Sil kaydırmadan görünür (liste dışındaki satırlar 526 px). */
@@ -1424,6 +1431,12 @@ html:not(.hof-can-audit-view) [data-requires="audit.view"] {
 body.hof-chat-open .hof-toasts {
   right: calc(min(420px, 100vw) + 18px);
 }
+/* 2.5.8 T3-51: Mesajlar açıkken bildirim soldan taşmaz. Yanında yer varsa daralır; yoksa (≤ 767) telefondaki gibi Mesajlar'ın üstünde, yazı kutusunun yukarısında durur. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  body.hof-chat-open:where(:not(:has(.hof-modal-backdrop.is-visible))) .hof-toasts {
+    width: min(380px, calc(100vw - 420px - 36px));
+  }
+}
 .hof-chat-head {
   display: flex;
   align-items: center;
@@ -1767,6 +1780,8 @@ body.hof-chat-open .hof-toasts {
   .hof-chat {
     width: 100vw;
   }
+}
+@media (max-width: 767px) {
   body.hof-chat-open .hof-toasts {
     right: 18px;
     bottom: 96px;
@@ -3696,6 +3711,15 @@ html.hof-no-haciz .filter-strip { display: none !important; }
   background: var(--do-surface-soft);
   outline: none;
 }
+.hof-company-report {
+  align-items: center;
+}
+.hof-company-report > span {
+  margin-right: auto;
+  padding: 0 2px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
 .hof-session-note {
   margin: 4px 8px 2px;
   color: var(--do-faint);
@@ -5139,6 +5163,11 @@ body.hof-notice-open .hof-toasts { bottom: calc(18px + var(--hof-notice-space, 1
   .hof-notices { right: 10px; bottom: 10px; width: calc(100vw - 20px); }
   body.hof-notice-open .hof-toasts { bottom: calc(10px + var(--hof-notice-space, 172px)); }
 }
+/* 2.5.8 T3-51: dar ekranda Mesajlar açıkken vade uyarısı da soldan taşmaz; Mesajlar'ın üstünde, yazı kutusunun yukarısında durur, kısa bildirim onun üstünde kalır. */
+@media (max-width: 767px) {
+  body.hof-chat-open .hof-notices { right: 18px; bottom: 96px; width: min(312px, calc(100vw - 36px)); }
+  body.hof-chat-open.hof-notice-open .hof-toasts { bottom: calc(96px + var(--hof-notice-space, 172px)); }
+}
 /* "Gerçekleştirildi" (v2.0.2) */
 .hof-notice-actions button.is-done { border-color: #9cc5ad; background: var(--do-accent-soft); color: var(--do-accent-hover); }
 .hof-notice-actions button.is-done:first-child { border-color: var(--do-accent); background: var(--do-accent); color: #fff; }
@@ -5352,7 +5381,8 @@ body:not(.hof-free-mode) .category-bar:not(:has(> .category-tabs:not(.hof-catego
 }
 
 /* ---------- Açılır listeler (Excel/Sheets veri doğrulaması, v2.0.2) ---------- */
-.dynamic-detail-grid > .hof-has-choice .detail-value {
+.dynamic-detail-grid > .hof-has-choice .detail-value,
+.dynamic-detail-grid > .hof-has-money > .detail-value:not(.hof-money-text) {
   display: none;
 }
 .hof-choice-pill {
@@ -7054,6 +7084,11 @@ body.hof-dense .dynamic-table th {
 .hof-plan-note .hof-empty {
   padding: 0;
   text-align: left;
+}
+/* 2.5.8 T2-50 / T3-36: telefonda "Tümü" düğmesi pencerenin dışına taşıyordu; sığmayan düğme alt satıra iner. */
+@media (max-width: 640px) {
+  .hof-plans-modal .hof-cash-bar .hof-tabs { flex-wrap: wrap; }
+  .hof-plans-modal .hof-cash-bar .hof-tabs button { white-space: nowrap; }
 }
 .hof-plans-modal .hof-plan-section {
   display: flex;
@@ -8970,6 +9005,16 @@ button.hof-source-card:focus-visible {
   background: var(--do-ink);
   content: "";
 }
+.hof-rc-table.is-mali.is-foot-free tfoot {
+  position: relative;
+  bottom: auto;
+}
+/* Yüksek karşıtlık: zemin rengi silinir; çizgi zeminle çizildiği için sistem yazı rengini alır. */
+@media (forced-colors: active) {
+  .hof-rc-table.is-mali tfoot::before {
+    background: CanvasText;
+  }
+}
 .hof-rc-table td.hof-rc-link,
 .hof-rc-table th.hof-rc-link {
   width: 1%;
@@ -10665,6 +10710,12 @@ input[type="search"]::-webkit-search-cancel-button {
 .hof-inv-more-head { margin: 4px 0 10px; }
 .hof-inv-more-head summary { cursor: pointer; color: var(--do-accent); font: 700 12.5px var(--do-font); }
 .hof-inv-nextno { display: grid; justify-items: end; gap: 2px; }
+/* 2.5.8 T2-62 (S-258-80 = A): uzun başlık belge no'yu sağdan dışarı itiyordu. Başlık daralır, numara yerinde kalır; telefonda numara başlığın altında, solda (Teklif penceresindeki gibi). */
+.hof-plan-head:has(> .hof-inv-nextno) { grid-template-columns: minmax(0, 1fr) auto; }
+@media (max-width: 640px) {
+  .hof-plan-head:has(> .hof-inv-nextno) { grid-template-columns: minmax(0, 1fr); }
+  .hof-plan-head > .hof-inv-nextno { justify-items: start; }
+}
 .hof-inv-nextno span { color: var(--do-muted); font: 700 11px var(--do-font); }
 .hof-inv-nextno b { font: 800 16px/1 var(--do-display); color: var(--do-ink); letter-spacing: 0.02em; }
 .hof-inv-lines-wrap .hof-plan-section { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
@@ -10730,6 +10781,11 @@ input[type="search"]::-webkit-search-cancel-button {
 .hof-inv-rest > p { margin: 0 0 6px; }
 .hof-inv-rest .hof-rep-check { margin-right: 14px; }
 .hof-inv-rest small { color: var(--do-faint); }
+.hof-inv-advance { margin: 10px 0 0; padding: 9px 12px; border-radius: 10px; background: #eef1f6; color: #3f5270; }
+.hof-inv-advance p { margin: 0 0 6px; }
+.hof-inv-advance p:last-child { margin: 0; }
+.hof-inv-advance small { display: block; margin-top: 4px; color: inherit; }
+.hof-inv-order-line { display: block; }
 .hof-inv-rest.is-done { color: #2d6a4b; font-weight: 800; }
 .hof-inv-endorse { display: grid; gap: 6px; margin: 6px 0; padding: 8px; border: 1px dashed var(--do-border-strong); border-radius: 10px; }
 .hof-inv-paylist { margin: 0 0 8px; padding-left: 18px; color: var(--do-ink-soft); font: 550 13px/1.6 var(--do-font); }
@@ -10823,7 +10879,7 @@ input[type="search"]::-webkit-search-cancel-button {
 .hof-offer-party-fields { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 14px; }
 .hof-offer-party-fields .hof-offer-wide { grid-column: span 2; }
 .hof-offer-party > small { display: block; margin: 0 0 4px; font: 500 11.5px/1.4 var(--do-font); }
-.hof-offer-lines { min-width: 960px; }
+.hof-offer-lines { min-width: 1046px; }
 .hof-offer-lines td { vertical-align: top; padding-top: 6px; padding-bottom: 6px; }
 .hof-offer-lines input, .hof-offer-lines select { width: 100%; min-width: 0; height: 32px; padding: 0 8px; border: 1px solid var(--do-border-strong); border-radius: 8px; background: #fff; color: var(--do-ink); font: 600 12.5px var(--do-font); }
 .hof-offer-lines input.num { text-align: right; }
@@ -10838,7 +10894,7 @@ input[type="search"]::-webkit-search-cancel-button {
 .hof-offer-lines .hof-offer-price { width: 116px; }
 .hof-offer-lines .hof-offer-disc { width: 64px; }
 .hof-offer-lines .hof-offer-vat { width: 100px; }
-.hof-offer-lines .hof-offer-vat select { padding-right: 22px; }
+.hof-offer-lines .hof-offer-vat select { min-width: 84px; padding-right: 22px; }
 .hof-offer-lines td.hof-offer-net { width: 120px; padding-top: 13px; font-weight: 700; white-space: nowrap; }
 .hof-offer-lines .hof-offer-act { width: 64px; white-space: nowrap; }
 .hof-offer-desc { display: grid; gap: 3px; margin-top: 6px; color: var(--do-muted); font: 700 10.5px var(--do-font); }
@@ -11715,6 +11771,19 @@ input[type="search"]::-webkit-search-cancel-button {
 .hof-bank-preview-line:empty {
   display: none;
 }
+/* 2.5.8 ET-K4: kart borcundan fazla ödeme yazısı; önizleme satırıyla aynı kutu, uyarı renginde. */
+.hof-bank-card-over {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--do-radius-small);
+  background: var(--do-warn-soft);
+  color: var(--do-warn);
+  font: 700 13px var(--do-font);
+}
+.hof-bank-card-over[hidden] {
+  display: none;
+}
 /* Mobil (§8.12): 720 px'te tablolar karta döner; yatay kaydırma yok. */
 @media (max-width: 720px) {
   .hof-bank-table thead {
@@ -12047,6 +12116,9 @@ input[type="search"]::-webkit-search-cancel-button {
 /* 2.4.3 MM3: Vergi Ödemesi ve KDV Mahsup Fişi (hof-tax.js) */
 .hof-tax-warn { margin: 6px 0; color: var(--do-warn); font-weight: 700; }
 .hof-tax-h3 { margin: 18px 0 6px; font: 700 13px var(--do-font); }
+/* 2.5.8 T1-32 (S-258-80 = A): bu pencerede açıklama satırları kutudan, tablodan ve düğmeden SONRA gelir; genel sınıfların eksi üst boşluğu onları öndekinin altına sokuyordu. */
+[data-vat-root] > .hof-modal-text { margin-top: 10px; }
+[data-vat-root] > .hof-edit-meta { margin-top: 8px; }
 /* 2.5.1 aday UI turu (UI-3): "Mahsup Edilen Aylar" tablosu 820 px'lik pencereye sığmıyordu — "Mahsuptan Sonra Değişti" rozeti tek satırda tabloyu taşırıyor,
    en yeni mahsubun "Geri Al" düğmesi yalnız yana kaydırınca görünüyordu. Bu tabloda tutar başlıkları ve Durum rozeti satıra kırılır; tutarlar tek satırda kalır. */
 [data-vat-root] .hof-tax-h3 + .hof-rep-table th.num {

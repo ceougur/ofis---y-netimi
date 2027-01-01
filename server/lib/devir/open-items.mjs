@@ -19,9 +19,10 @@
 // ile verir (Açık Faturalar); Genel Bakış ve Alacak Yaşlandırma iadeyi okumaz — varsayılan (returns verilmezse) bu yüzden AYNEN (iade kalemi dönmez).
 // BİLİNEN SINIR (AYNEN): "Devirli dosyada iade belgesinin Fatura Tutarı devredilen (açık) tutardır; belgenin asıl toplamı arşiv yılındadır."
 
+import { INVOICE_KINDS } from "../invoice-math.mjs";
 import { withArchiveDb } from "./archive-invoices.mjs";
 import { doubtfulPieceOf } from "./doubtful-piece.mjs";
-import { documentRowIds, hasHistory, historyRows, readHistories } from "./history.mjs";
+import { documentRowIds, hasHistory, historyRows, readHistories, sourceOf } from "./history.mjs";
 
 const DEVIR_INVOICE_ITEM = "devir-____-kalem-inv:%";
 /**
@@ -91,13 +92,14 @@ function netStatesOf(obligations, withoutDoubtful) {
   return out;
 }
 
-/** 31.12'de kapalıyken yeni yılda yeniden açılan belgelerin satırı veri tabanında yoktur: geçmişten (yalnız gösterim; bağ hedefi değildir). */
-function reopenedRows(store, states, rows, returns) {
+/** 31.12'de kapalıyken yeni yılda açık duran belgelerin satırı veri tabanında yoktur: geçmişten. accountId: states TEK carinin durumuysa (devirSideOf) o cari. */
+function reopenedRows(store, states, rows, returns, accountId = "") {
   const known = new Set(rows.map(row => row.id));
-  const open = state => state?.accountId && cents(state.remaining) > cents(state.covered);
+  const ownerOf = state => accountId || state?.accountId;
+  const open = state => state && ownerOf(state) && cents(state.remaining) > cents(state.covered);
   // Açık eski kalemlerin çoğu fatura değildir (binlerce hareket): kalemler tek tek değil, carinin geçmişindeki belgelerden aranır.
   const accounts = new Set();
-  for (const [id, state] of states || []) if (open(state) && !accounts.has(state.accountId) && !known.has(id) && KALEM_ROW.test(id)) accounts.add(state.accountId);
+  for (const [id, state] of states || []) if (open(state) && !accounts.has(ownerOf(state)) && !known.has(id) && KALEM_ROW.test(id)) accounts.add(ownerOf(state));
   if (!accounts.size) return [];
   const wanted = [];
   for (const [accountId, history] of readHistories(store, accounts)) if (history) for (const id of documentRowIds(history)) if (!known.has(id) && open(states.get(id))) wanted.push({ id, accountId });
@@ -108,26 +110,92 @@ function reopenedRows(store, states, rows, returns) {
   return found.filter(row => !written.has(row.id) && people.has(row.accountId)).map(row => ({ ...row, accountName: people.get(row.accountId).name, phone: people.get(row.accountId).phone }));
 }
 /**
+ * 2.5.8 (A24; S-KD3-3 = a): carinin satırı yazılmamış açık eski faturaları — Kapatılacak Fatura ve Mahsup Et'te seçilir. states: carinin devirSideOf sonucu. Taksitli fatura kendi kartından kapanır,
+ * listeye girmez. Dönüş: historyRows satırları.
+ */
+export const reopenedOf = (store, accountId, states) => (states && hasHistory(store) ? reopenedRows(store, states, [], false, accountId).filter(row => !row.planned) : []);
+const isManual = line => line.origin === "account" && (line.kind === "debt" || line.kind === "credit");
+/**
+ * 2.5.8 (ET-47 (b); S-258-13 = A): geçen yılların elle yazılmış Alacak Yaz / Borç Yaz'ları, 31.12'de başka belgeye netleşmiş kısımlarıyla: [{ id: devir kalemi, kind, amount: tutar − eski mahsupları,
+ * date: hareket günü }]. Geçmişi olmayan devirde (Sadece Bakiyeyi Aktar) boş.
+ */
+export function pastManualEntries(store, accountId, kind) {
+  const history = hasHistory(store) ? readHistories(store, [accountId]).get(accountId) : null;
+  if (!history) return [];
+  const used = new Map();
+  for (const offset of history.offsets) if (offset.counterType === "entry") used.set(offset.counterId, (used.get(offset.counterId) || 0) + cents(offset.amount));
+  return history.lines.filter(line => isManual(line) && line.kind === kind)
+    .map(line => ({ id: `devir-${history.year}-kalem-line:${line.id}`, kind, amount: (cents(line.debit || line.credit) - (used.get(line.id) || 0)) / 100, date: line.date }));
+}
+/**
+ * Mahsubun geçen yıldaki belgesi, devredilmemiş dosyadaki adıyla (S-258-57 = A): "Alış A-12", "Alacak Yaz 10.12.2026"; başka kalemde ve geçmişi olmayan devirde "". field: mahsubun belgeyi tutan sütunu —
+ * devirde satırı yazılmamış (31.12'de kapanmış) belgede boştur, kimlik arşiv başvurusundadır.
+ */
+export function pastCounterName(store, offsetId, field = "counter_id") {
+  const row = hasHistory(store) ? store.get(`SELECT account_id AS accountId, ${field} AS id FROM invoice_offsets WHERE id = ?`, offsetId) : null;
+  const past = row && (!row.id || KALEM_ROW.test(row.id)) ? readHistories(store, [row.accountId]).get(row.accountId) : null;
+  if (!past) return "";
+  const source = sourceOf(row.id) || store.get("SELECT archive_id AS id FROM archive_refs WHERE src_table = 'invoice_offsets' AND src_id = ? AND field = ?", offsetId, field)?.id || "";
+  const doc = past.invoices.find(invoice => invoice.id === source);
+  if (doc) return `${INVOICE_KINDS[doc.kind].short} ${past.numbers.get(source) || ""}`.trim();
+  const line = past.lines.find(item => item.id === source && isManual(item));
+  return line ? `${line.kind === "credit" ? "Alacak Yaz" : "Borç Yaz"} ${line.date.split("-").reverse().join(".")}` : "";
+}
+/** Carinin (until verildiyse o güne kadarki) satır mahsupları, belgenin asıl kimliğiyle (devir kaleminde eski satırınki; Devri Yenile'nin boşalttığı bağda arşiv başvurusunki): Map(kimlik → TL). */
+export function entryOffsets(store, accountId, until = "") {
+  const refs = Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'archive_refs'"));
+  const out = new Map();
+  for (const { id, total } of store.all(
+    `SELECT ${refs ? "COALESCE(NULLIF(o.counter_id, ''), (SELECT r.archive_id FROM archive_refs r WHERE r.src_table = 'invoice_offsets' AND r.src_id = o.id AND r.field = 'counter_id'), '')" : "o.counter_id"} AS id, SUM(o.amount) AS total
+     FROM invoice_offsets o WHERE o.counter_type = 'entry' AND o.account_id = ? AND o.date <= ? GROUP BY 1`,
+    accountId,
+    until || "9999-12-31",
+  )) out.set(sourceOf(id), (cents(out.get(sourceOf(id))) + cents(total)) / 100);
+  return out;
+}
+const devirDayOf = id => `${Number(id.slice(6, 10)) + 1}-01-01`;
+/** Devir kaleminin satırını devir mi yazdı: belge seçilince yazılan satır (openReopened) devrin yazım anını taşımaz. */
+export const writtenByDevir = row => row.createdAt === `${devirDayOf(row.id)}T00:00:00.000Z`;
+/**
+ * Seçilen belgenin devir kalemini 0,00 TL ile yazar (tamamı şüpheliye alınmış faturanın kalemi gibi — S-MSUX-1 = A; tutarı devrin toplam satırındadır, bakiye ve defter değişmez). Bağı / mahsubu yazan
+ * işlemin içinde çağrılır; satır varsa ya da belge devir kalemi değilse bir şey yapmaz. Kilitli döneme satır girmez: gün, Dönem Kilidi'nin ertesi günüdür.
+ */
+export function openReopened(store, bank, accountId, id, { userId, at, lock = "" }) {
+  if (!/^devir-\d{4}-kalem-(?:inv|line):/.test(String(id || "")) || store.get("SELECT 1 AS found FROM account_entries WHERE id = ?", id)) return;
+  const row = historyRows(store, [{ id, accountId }]).get(id);
+  if (!row) return;
+  const day = devirDayOf(id);
+  const free = lock >= day ? new Date(Date.parse(`${lock}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10) : day;
+  store.run(
+    `INSERT INTO account_entries (id, account_id, kind, amount, date, note, source, source_id, due_date, expected_date, is_opening, created_by, created_at, devir_run, devir_role)
+     SELECT ?, ?, ?, 0, ?, ?, '', '', ?, ?, 0, ?, ?, run_id, '' FROM devir_history WHERE account_id = ? ORDER BY year DESC LIMIT 1`,
+    id, accountId, row.kind, free, row.note, row.dueDate, row.expectedDate, userId, at, accountId,
+  );
+  bank.assertWrittenNonMoney("account_entries", id);
+}
+/**
  * Devir fatura kalemleri, invoices().openItems satır biçiminde ({ id, number, kind, side, accountId, accountName, phone, dueDate, issueDate, payable, open, state, days, devirKalemi }).
  * entryStates: () => Map(satır kimliği → { side, remaining, covered }) — yalnız kalem varsa çağrılır (tek borç sırası bir kez kurulur).
  * obligations: () => Map(cari → tek borç sırasının sonucu) — verilirse entryStates yerine kalemin NET kalanı (netStatesOf); withoutDoubtful: şüpheliye alınmış kısım hariç (openItems ile aynı ad).
- * Kalanı 0 olan kalem dönmez. Silinmiş carinin kalemi dönmez (fatura listesi gibi).
+ * Kalanı 0 olan kalem dönmez. Silinmiş carinin kalemi dönmez (fatura listesi gibi). accountId: yalnız o cari (entryStates o carinin devirSideOf durumu olabilir).
  */
-export function devirOpenInvoiceItems(store, day, { entryStates, obligations = null, withoutDoubtful = false, returns = false } = {}) {
+export function devirOpenInvoiceItems(store, day, { entryStates, obligations = null, withoutDoubtful = false, returns = false, accountId = "" } = {}) {
   const invoiceItems = hasDevirInvoiceItems(store);
   const returnItems = returns === true && hasDevirReturnItems(store);
   const history = hasHistory(store);
   if (!invoiceItems && !returnItems && !history) return [];
   const pick = "SELECT e.id, e.account_id AS accountId, e.kind, e.amount, e.note, e.due_date AS dueDate, e.date, a.name AS accountName, a.phone AS phone FROM account_entries e JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL";
-  const rows = invoiceItems ? store.all(`${pick} WHERE e.devir_run <> '' AND e.id LIKE ? ORDER BY e.due_date, e.id`, DEVIR_INVOICE_ITEM) : [];
-  if (returnItems) rows.push(...store.all(`${pick} WHERE e.devir_run <> '' AND e.id LIKE ? AND e.note LIKE 'Devir: % İade (%' ORDER BY e.due_date, e.id`, DEVIR_LINE_ITEM).filter(row => RETURN_NOTE.test(String(row.note || ""))));
+  const own = accountId ? " AND e.account_id = ?" : "";
+  const args = accountId ? [accountId] : [];
+  const rows = invoiceItems ? store.all(`${pick} WHERE e.devir_run <> '' AND e.id LIKE ?${own} ORDER BY e.due_date, e.id`, DEVIR_INVOICE_ITEM, ...args) : [];
+  if (returnItems) rows.push(...store.all(`${pick} WHERE e.devir_run <> '' AND e.id LIKE ? AND e.note LIKE 'Devir: % İade (%'${own} ORDER BY e.due_date, e.id`, DEVIR_LINE_ITEM, ...args).filter(row => RETURN_NOTE.test(String(row.note || ""))));
   if (!rows.length && !history) return [];
   const states = obligations ? netStatesOf(obligations(), withoutDoubtful) : typeof entryStates === "function" ? entryStates() : entryStates;
   // 2.5.2 KTA-IADE (a) — S-KTAH-1 = A (devirli = devirsiz; karşı yönlü iki belge birbirini yalnız Mahsup Et ile kapatır): Kalan tek borç sırasının FATURA DURUMU geçişinden (devirsiz faturanın
   // açığını veren geçiş — routes/invoices.mjs attachDevirSide); önceden NET geçişten (entries) okunuyordu: aynı carinin yeni yıldaki açık alış faturası devir satış kaleminin
   // Kalan'ını düşürüyordu (devirsiz 1.200 / devirli 600). Harita yoksa (eski çağıran) NET geçiş — bugünkü davranış.
   const sideStates = (states && DEVIR_SIDE.get(states)?.()) || null;
-  if (history) rows.push(...reopenedRows(store, sideStates || states, rows, returns === true));
+  if (history) rows.push(...reopenedRows(store, sideStates || states, rows, returns === true, accountId));
   const out = [];
   for (const row of rows) {
     const state = sideStates?.get ? sideStates.get(row.id) || null : states?.get ? states.get(row.id) : null;
@@ -263,4 +331,74 @@ export function withOriginalPayables(items, archives = []) {
     if (!(payableMinor >= openMinor)) return item;
     return { ...item, payable: payableMinor / 100, state: item.days < 0 ? "overdue" : openMinor < payableMinor ? "partial" : "open" };
   });
+}
+
+/**
+ * 2.5.8 (ET-02; S-258-13 = A): Faturalar listesinin sayacağı, geçen yıllardan devreden AÇIK belgeler — listede satırları yoktur (belge arşivde): devir kalemleri ve faturası arşivde kalan taksit kartları.
+ * obligationsOf(cari): tek borç sırasının sonucu; sideOf: devirSideOf; entryStates: devirOpenInvoiceItems'a verilen harita. accountId: yalnız o cari.
+ * Dönüş: [{ source: arşivdeki kimlik, line: iade belgesinin cari satırı mı, kind, planned, accountName, number, issueDate, open, covered, state }] — state Faturalar listesinin ödeme durumuyla aynı adlar.
+ */
+export function carriedInvoices(store, day, { entryStates, obligationsOf, sideOf, accountId = "" }) {
+  const out = devirOpenInvoiceItems(store, day, { entryStates, returns: true, accountId }).map(item => {
+    const [, , form, source] = KALEM_ID.exec(item.id);
+    const covered = Number(sideOf(obligationsOf(item.accountId))?.get(item.id)?.covered) || 0;
+    return { ...item, source, line: form === "line", planned: false, covered, state: item.isReturn ? "return" : item.state };
+  });
+  let cards = [];
+  try {
+    cards = store.all(
+      `SELECT p.id AS planId, p.account_id AS accountId, a.name AS accountName, r.doc_no AS number, r.doc_date AS issueDate, r.archive_id AS source FROM archive_refs r
+        JOIN plans p ON p.id = r.src_id AND p.deleted_at IS NULL JOIN accounts a ON a.id = p.account_id AND a.deleted_at IS NULL
+        WHERE r.src_table = 'plans' AND r.field = 'invoice_id' AND r.archive_id <> ''${accountId ? " AND p.account_id = ?" : ""}`,
+      ...(accountId ? [accountId] : []),
+    );
+  } catch {
+    // arşiv başvurusu tablosu yok (göç öncesi kopya)
+  }
+  for (const card of cards) {
+    // "back": karttan geri ödenen paranın borcu — faturanın değil, carinin borcudur (lib/obligation-queue.mjs taksit dökümü).
+    const queue = obligationsOf(card.accountId);
+    const items = [...(queue?.installments?.get(card.planId) || [])].filter(([id]) => id !== "back").map(([, row]) => row);
+    const own = queue?.cardOpen?.get(card.planId);
+    const open = own ? cents(own.open) : items.reduce((sum, row) => sum + cents(row.remaining), 0);
+    if (!(open > 0)) continue;
+    const late = own ? own.late : items.some(row => cents(row.remaining) > 0 && row.vade < day);
+    out.push({ ...card, kind: "sale", line: false, planned: true, open: open / 100, covered: 0, state: late ? "overdue" : "installment" });
+  }
+  return out;
+}
+const faceKey = (line, source) => `${line ? 1 : 0}|${source}`;
+// ETTN rastgele harf ve rakamdır: kısa bir sayı ("93") ilgisiz faturada da geçer. İlk öbeği (8 hane) ya da fazlası yazılınca aranır.
+export const searchableEttn = (ettn, needle) => (String(needle).length < 8 ? "" : ettn || "");
+/**
+ * Devreden belgelerin arşivdeki yüzü: { get(belge) → { payable, profile, text, hit } ya da null (belgenin arşivi açılamadı) }. needle: kalem adında / kodunda aranan (küçük harf). Belge her arşivde
+ * toplu aranır: ikinci devirde geçmişten okunan kalemin kimliği belgenin değil, son devrin yılını taşır.
+ */
+export function archivedFaces(items, archives, needle = "") {
+  const out = new Map();
+  const like = `%${needle}%`;
+  for (const { file } of archives) {
+    for (const line of [false, true]) {
+      const ids = items.filter(item => item.line === line && !out.has(faceKey(line, item.source))).map(item => item.source);
+      if (!ids.length) continue;
+      const rows = withArchiveDb(file, db =>
+        db.all(
+          `SELECT ${line ? "e.id" : "i.id"} AS id, i.try_payable AS payable, i.profile, i.party_json AS party, i.note, i.order_no AS orderNo, i.despatch_no AS despatchNo, i.paper_no AS paperNo, i.ettn, COALESCE(a.tax_no, '') AS taxNo,
+            EXISTS (SELECT 1 FROM invoice_lines l WHERE l.invoice_id = i.id AND (lower(l.name) LIKE ? OR lower(l.code) LIKE ?)) AS hit
+            FROM invoices i LEFT JOIN accounts a ON a.id = i.account_id ${line ? "JOIN account_entries e ON e.source = 'invoice' AND e.source_id = i.id " : ""}WHERE ${line ? "e.id" : "i.id"} IN (SELECT value FROM json_each(?))`,
+          like, like, JSON.stringify(ids),
+        ),
+      );
+      for (const row of rows || []) {
+        let party = "";
+        try {
+          party = JSON.parse(row.party || "{}").name || "";
+        } catch {
+          // alıcı bilgisi okunamadı
+        }
+        out.set(faceKey(line, row.id), { payable: Number(row.payable) || 0, profile: row.profile || "", text: [party, row.taxNo, row.note, row.orderNo, row.despatchNo, row.paperNo, searchableEttn(row.ettn, needle)].join(" "), hit: row.hit === 1 });
+      }
+    }
+  }
+  return { get: item => out.get(faceKey(item.line, item.source)) || null };
 }

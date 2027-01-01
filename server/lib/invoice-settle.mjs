@@ -52,7 +52,7 @@
 // para karşı tarafın AÇIK iadelerini ve kendi tarafının yükümlülüklerini TEK sırada, en eskiden kapatır (K-b; önceden açık iade yalnız artan parayla).
 // Kural cari türüne bakmaz (K-f). Cari bakiye, Kasa ve yevmiye değişmez.
 import { roundMoney } from "./money.mjs";
-import { chooseCover, s2, withEditCuts } from "./cover-scope.mjs";
+import { chooseCover, debtIdOf, s2, withEditCuts } from "./cover-scope.mjs";
 
 const cents = value => Math.round((Number(value) || 0) * 100);
 const RECEIVABLE = new Set(["sale", "smm"]);
@@ -312,7 +312,7 @@ function settleLedgerOnce({ lines, invoices, links = new Map(), chequeEvents = n
   // (artanı genel sıraya düşer); kapsanan kısım en eski borç sırasında atlanır; karttan sonra doğan borç kapsanmaz.
   const coverPlans = lines
     .filter(line => line.origin === "plan" && line.kind === "plan" && line.covers && line.planId && !planOwner.has(line.planId) && cents(line.coverTotal) > 0)
-    .map(line => ({ planId: line.planId, at: String(line.at || line.date || ""), total: cents(line.coverTotal), sale: line.coverSale || "", gross: cents(line.coverGross ?? line.coverTotal), source: line.coverSource || "" }))
+    .map(line => ({ planId: line.planId, at: String(line.at || line.date || ""), total: cents(line.coverTotal), sale: line.coverSale || "", debt: line.coverDebt, gross: cents(line.coverGross ?? line.coverTotal), source: line.coverSource || "" }))
     .sort((a, b) => a.at.localeCompare(b.at));
   const coverIds = new Set(coverPlans.map(plan => plan.planId));
   // Borcun doğduğu an: fatura için kaydedildiği an (düzenleme ve taslak süresi değiştirmez), öbürleri için satırın kaydı.
@@ -572,11 +572,15 @@ function settleLedgerOnce({ lines, invoices, links = new Map(), chequeEvents = n
   // Önceki kural (v2.0.23 newestFirst: en yeni doğan borçtan) — satışla açılan kartta sonuç aynıdır (satış en yeni borçtur).
   const coverKind = line => (line.origin === "invoice" ? (RETURNS.has(kindOf(line)) ? "note" : "invoice") : line.origin === "account" && (line.kind === "debt" || line.kind === "credit") ? "entry" : line.origin === "cheque" && chequeEvents.get(line.id) === "bounce" ? "bounce" : line.origin === "stock" ? "stock" : "due");
   const COVER_DEBTS = new Set(["invoice", "entry", "stock", "bounce"]);
+  const wholeHeld = new Map(); // 2.5.8: kartın taksitlere bölünmemiş kısmının durduğu pay (kalem → kuruş)
+  const guessed = new Set(); // S-258-66 = A: borcu belli olmayan kartın gördüğü borçlar (kuyruktaki guessed ile aynı)
   const coverGet = {
-    left: item => item.free,
+    left: item => item.free - (wholeHeld.get(item.lineId) || 0),
+    guessed: item => guessed.has(item.lineId),
     elle: item => item.line.origin === "account" && item.line.kind === "debt" && cents(item.line.debit) > 0,
     stockSale: item => item.line.origin === "stock" && cents(item.line.debit) > 0 && !item.line.stockReason,
     debt: item => !item.planned && !item.pseudo && !item.refundOf && cents(item.line.debit) > 0 && COVER_DEBTS.has(coverKind(item.line)),
+    id: item => debtIdOf(item.invoiceId || item.lineId),
     sourceId: item => item.line.sourceId,
     recorded: item => item.bornAt,
     rank: item => rank.get(item.line.id) ?? -1,
@@ -603,7 +607,10 @@ function settleLedgerOnce({ lines, invoices, links = new Map(), chequeEvents = n
     }
     for (const value of books.values()) if (value > 0) other += value;
     const openDebt = candidates.reduce((sum, item) => sum + item.free, 0) + other;
-    return chooseCover({ card: plan, cap: plan.total, openDebt, candidates, items: obligations, get: coverGet }).chosen;
+    const full = Math.max(plan.total, plan.gross);
+    const choose = total => chooseCover({ card: plan, cap: total, full, openDebt, candidates, items: obligations, get: coverGet });
+    const byTotal = choose(full);
+    return { chosen: (byTotal.sure ? byTotal : choose(plan.total)).chosen, candidates, sure: byTotal.sure };
   };
   const other = { receivable: "payable", payable: "receivable" };
   // Kapamanın geçişleri (kapsam döngüsü ve son kapama AYNI kuralla — 2.4.6 B1: kart anındaki kapsam da bağsız geri ödemeyi görür):
@@ -662,11 +669,22 @@ function settleLedgerOnce({ lines, invoices, links = new Map(), chequeEvents = n
     // 2.4.6: iadeye bağlı ve bağsız geri ödeme kapsamda da aynı kuralla bölünür (kartın açıldığı ana kadarki satırlarla; geri ödeme borç değildir, kapsanmaz).
     // 2.5.0 İzleyen tur 2 (§20.2): hangi borcun karta girdiği Tek Yükümlülük Kuyruğu'yla AYNI seçimle (lib/cover-scope.mjs chooseCover — S110 / S120; açık borç kart tutarını aşmıyorsa
     // bütün açık borç s2 sırasıyla). Önceden en YENİ borçtan (newestFirst) — kuyruk başka kalemi seçiyordu.
-    for (const item of coverChoice(plan, passes(known, knownOffsets, coverage, false).receivable.obligations, known)) {
-      if (rest <= 0) break;
-      const take = Math.min(item.free, rest);
-      parts.set(item.lineId, (parts.get(item.lineId) || 0) + take);
+    const { chosen, candidates, sure } = coverChoice(plan, passes(known, knownOffsets, coverage, false).receivable.obligations, known);
+    const taken = item => parts.get(item.lineId) || 0;
+    for (const reserved of [item => wholeHeld.get(item.lineId) || 0, () => 0]) for (const item of chosen) {
+      const take = Math.min(item.free - taken(item) - reserved(item), rest);
+      if (!(take > 0)) continue;
+      parts.set(item.lineId, taken(item) + take);
       rest -= take;
+    }
+    // Kartın taksitlere bölünmemiş kısmının durduğu borç (kuyruktaki wholeHeld ile aynı): sonraki kart önce ondan artanı alır. Kartın borcu belli değilse tutulmaz.
+    if (!sure) for (const item of candidates) guessed.add(item.lineId);
+    let whole = sure ? Math.max(0, plan.gross - plan.total) : 0;
+    for (const item of whole > 0 ? new Set([...chosen, ...candidates]) : []) {
+      const take = Math.min(whole, item.free - taken(item) - (wholeHeld.get(item.lineId) || 0));
+      if (!(take > 0)) continue;
+      wholeHeld.set(item.lineId, (wholeHeld.get(item.lineId) || 0) + take);
+      whole -= take;
     }
     coverage.set(plan.planId, parts);
   }

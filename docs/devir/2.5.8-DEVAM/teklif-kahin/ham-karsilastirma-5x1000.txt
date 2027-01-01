@@ -1,0 +1,54 @@
+tohum 1: 1000 dizi, 62814 olay, fark 388
+tohum 2: 1000 dizi, 62865 olay, fark 412
+tohum 3: 1000 dizi, 62747 olay, fark 444
+tohum 4: 1000 dizi, 62601 olay, fark 396
+tohum 5: 1000 dizi, 62717 olay, fark 383
+{'dizi': 5000, 'üreticinin almadığı deneme': 9072, 'olay': 313744, 'sonuc kabul': 243908, 'karşılaştırılan değer': 29573957, 'sonuc red': 69836, 'susulan bölüm: iade kapora kapsamının dışında': 37063, 'null ilk model': 555635, 'FARK': 2023, 'susulan bölüm: yenileme çalışması sürüyor': 27826, 'susulan bölüm: taksit payının yuvarlanması (SORU 9)': 15046, 'susulan bölüm: peşini olan faturanın iptali / silinmesi: peşin paranın yeri (SORU 14)': 8182, 'null ikinci model': 240}
+
+== neden:fatura_yaz  ×970  ilk: 100010
+   (58, 'neden', ('fatura_yaz',), ['yenileme'], ['yenileme', 'siparis_kapali'], [])
+    {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M3"}
+    {"olay": "teklif_yaz", "bugun": "2026-10-07", "ad": "T1", "cari": "M3", "tarih": "2026-10-04", "gecerlilik": null, "satirlar": [{"satir": "1", "urun": "B", "miktar": "13", "birimFiyat": "720"}, {"satir": "2", "urun": "D", "miktar": "43", "birimFiyat": "480"}]}
+    {"olay": "teklif_kabul", "bugun": "2026-10-08", "teklif": "T1", "siparis": "S1", "tarih": "2026-10-08", "miktarlar": {"1": "13", "2": "43"}}
+    {"olay": "yil_sonu_devri", "bugun": "2027-01-02", "kesim": "2026-12-31"}
+    {"olay": "kalani_kapat", "bugun": "2027-01-10", "siparis": "S1"}
+    {"olay": "yenileme_baslat", "bugun": "2027-01-15"}
+    {"olay": "yenileme_bitir", "bugun": "2027-01-15"}
+    {"olay": "yenileme_baslat", "bugun": "2027-01-21"}
+    {"olay": "fatura_yaz", "bugun": "2027-01-21", "ad": "F12", "siparis": "S1", "tarih": "2027-01-21", "satirlar": [{"satir": "1", "miktar": "1"}], "toplam": "720.00", "onay": true}
+
+== neden:teklif_kabul  ×658  ilk: 100011
+   (47, 'neden', ('teklif_kabul',), ['siparise_donmus'], ['bos_kabul', 'siparise_donmus'], [])
+    {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M2"}
+    {"olay": "teklif_yaz", "bugun": "2026-10-13", "ad": "T1", "cari": "M2", "tarih": "2026-10-13", "gecerlilik": "2026-10-21", "satirlar": [{"satir": "1", "urun": "A", "miktar": "3", "birimFiyat": "240"}, {"satir": "2", "urun": "D", "miktar": "4", "birimFiyat": "240"}]}
+    {"olay": "teklif_kabul", "bugun": "2026-11-03", "onay": true, "teklif": "T1", "siparis": "S5", "tarih": "2026-11-03"}
+    {"olay": "teklif_kabul", "bugun": "2027-02-19", "teklif": "T1", "siparis": "S13", "tarih": "2027-02-19", "miktarlar": {"1": "0", "2": "0"}}
+
+== neden:siparis_duzenle  ×286  ilk: 100004
+   (28, 'neden', ('siparis_duzenle',), ['siparis_kapali'], ['cari_degistirilemez', 'siparis_kapali'], [])
+    {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M2"}
+    {"olay": "siparis_yaz", "bugun": "2026-10-19", "ad": "S1", "cari": "M2", "tarih": "2026-10-19", "satirlar": [{"satir": "1", "urun": "C", "miktar": "7", "birimFiyat": "120"}, {"satir": "2", "urun": "C", "miktar": "1.645", "birimFiyat": "600"}]}
+    {"olay": "fatura_yaz", "bugun": "2026-11-23", "ad": "F9", "tarih": "2026-11-23", "siparis": "S1", "satirlar": [{"satir": "1", "miktar": "1.75"}, {"satir": "2", "miktar": "1.097"}], "toplam": "868.20", "tur": "taslak"}
+    {"olay": "kalani_kapat", "bugun": "2026-11-23", "siparis": "S1"}
+    {"olay": "siparis_duzenle", "bugun": "2026-11-23", "siparis": "S1", "cari": "M1"}
+
+== neden:taslagi_kaydet  ×76  ilk: 100000
+   (28, 'neden', ('taslagi_kaydet',), ['siparis_kapali'], ['siparis_kapali', 'fazla_onayi'], [])
+    {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"}
+    {"olay": "siparis_yaz", "bugun": "2026-10-19", "ad": "S1", "cari": "M1", "tarih": "2026-10-19", "satirlar": [{"satir": "1", "urun": "D", "miktar": "6.5", "birimFiyat": "480"}, {"satir": "2", "urun": null, "miktar": "27", "birimFiyat": "600"}, {"satir": "3", "urun": null, "miktar": "6.979", "birimFiyat": "840"}]}
+    {"olay": "fatura_yaz", "bugun": "2026-10-27", "onay": true, "ad": "F5", "tarih": "2026-10-27", "siparis": "S1", "satirlar": [{"satir": "1", "miktar": "20.001"}, {"satir": "2", "miktar": "27"}, {"satir": "3", "miktar": "76.5"}], "toplam": "90060.48", "tur": "taslak", "vade": "2026-11-21"}
+    {"olay": "kalani_kapat", "bugun": "2026-11-05", "siparis": "S1"}
+    {"olay": "taslagi_kaydet", "bugun": "2026-11-22", "fatura": "F5"}
+
+== neden:fatura_kopyala  ×33  ilk: 100059
+   (61, 'neden', ('fatura_kopyala',), ['siparis_kapali'], ['siparis_kapali', 'fazla_onayi'], [])
+    {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M2"}
+    {"olay": "siparis_yaz", "bugun": "2026-10-24", "ad": "S1", "cari": "M2", "tarih": "2026-10-24", "satirlar": [{"satir": "1", "urun": "D", "miktar": "14.25", "birimFiyat": "120"}, {"satir": "2", "urun": "C", "miktar": "17.25", "birimFiyat": "960"}, {"satir": "3", "urun": null, "miktar": "19.187", "birimFiyat": "120"}]}
+    {"olay": "fatura_yaz", "bugun": "2026-11-10", "onay": true, "ad": "F11", "tarih": "2026-11-10", "siparis": "S1", "satirlar": [{"satir": "1", "miktar": "16.674"}, {"satir": "2", "miktar": "17.25"}], "toplam": "18560.88", "tur": "fatura", "taksit": {"adet": 3, "ilkVade": "2026-12-14", "aralik": 1}, "onceAvansiDus": false}
+    {"olay": "yil_sonu_devri", "bugun": "2027-01-02", "kesim": "2026-12-31"}
+    {"olay": "yenileme_baslat", "bugun": "2027-01-23"}
+    {"olay": "fatura_iptal", "bugun": "2027-01-23", "fatura": "F11"}
+    {"olay": "yenileme_bitir", "bugun": "2027-01-23"}
+    {"olay": "kalani_kapat", "bugun": "2027-01-30", "siparis": "S1"}
+    {"olay": "fatura_kopyala", "bugun": "2027-02-02", "fatura": "F11", "ad": "F19", "tarih": "2027-02-02", "taksit": {"adet": 2, "ilkVade": "2027-02-18", "aralik": 1}, "onceAvansiDus": false}
+cikis 1

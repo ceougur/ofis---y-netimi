@@ -1,0 +1,50 @@
+{
+  "ad": "258-ortak-agac-8/npm-test-p4",
+  "komut": "node tools/test-parca.mjs 4/4",
+  "commit": "d858a4f74d0d9db44f06e1c19196086daf6e4c18",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v5796 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2027-01-01T10:28:36.010Z",
+  "sure_sn": 2132.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 3240,
+    "gecen": 3238,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "parca": {
+    "no": 4,
+    "toplam": 4,
+    "dosya": 277,
+    "depo": 1110,
+    "ozet": "61fd3a1d8cc6642da1f662e24838a35e2608898cb73d428a714ec4348980d914"
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Takvim kalemi kaynağı — ortak yardımcının düğmeleri (pil kartı = zil = Vade Takip) › tablodaki kayıt (madde 3): Tahsilat Gir kaydın carisine — tutar ve tablo borcu YOK, kişi/telefon/not var; Ödendi Say ve Söz İptal var",
+      "konum": "test/takvim-pil-kaynak.test.mjs:207:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "Takvim kalemi kaynağı — ortak yardımcının düğmeleri (pil kartı = zil = Vade Takip) › öbür sayfanın tablo kalemi: tahsilat o sayfada; Kayda Git sayfa adıyla o sayfaya geçer; Ödendi Say çalışır",
+      "konum": "test/takvim-pil-kaynak.test.mjs:230:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "docs/kanit/2027-01-01/258-ortak-agac-8/npm-test-p4.log.gz",
+  "klasor": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/y8",
+  "ham_cikti_sha256": "2a6e6170335000341d387300d153d7f2210b60b384ce2d75a6e9c6b5b12ed503",
+  "ham_cikti_bayt": 1367008
+}

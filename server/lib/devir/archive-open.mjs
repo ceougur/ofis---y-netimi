@@ -4,7 +4,7 @@
 //   - şema < programın son göçü: ARŞİVİN GÖÇÜ, İKİ AŞAMALI (2.5.0 D2 tur 2 — dar kontrol ORTA-1; aşağıda migrateArchive): göç öncesi kopya
 //     (goc-oncesi-v<eski>.sqlite, yalnız en sonuncusu) → göç ÇALIŞMA KOPYASINDA (goc-calisma.sqlite) → kopyanın özeti kayda BEKLEYEN özet (pendingSha256) →
 //     kopya asıl dosyanın adına taşınır → kayıt kesinleşir (yeni sha256; önceki özet previousSha256'da). Asıl dosya taşımaya kadar değişmez.
-//     Göç ancak bütünlük TUTARSA yapılır: değişmiş dosya güncel sürüme taşınmaz (409 archive-changed; Devir Yedekleri'nden dönülür).
+//     Göç ancak bütünlük TUTARSA yapılır: değişmiş dosya güncel sürüme taşınmaz (409 archive-changed).
 //   - şema = son göç: dokunulmaz.
 //   - şema > son göç (daha yeni sürümün arşivi; BS-7 kapısı arşive de): göç YOK, salt okunur açılır, şema uyarısı.
 // Taşımadan sonra kesilen göç: dosyanın özeti kaydın bekleyen özetini tutar → değişmiş SAYILMAZ, kayıt kesinleştirilir (açılışta ve Doğrula'da aynı kural —
@@ -20,10 +20,12 @@ import { LATEST_VERSION, runMigrations } from "../migrations.mjs";
 import { MIGRATION_WORK_FILE, PRE_MIGRATION_PREFIX, archiveDirOf, archiveFileOf, archiveSideFile, clearEmptySideFiles, hashFile, readArchiveFacts } from "./archives.mjs";
 
 const label = company => `${company.code} · ${company.name}`;
+// S-258-96 = A: programda arşivi geri yükleyen bir düğme yok; ileti doğru yolu söyler (iade ve sipariş iletileri de bunu kullanır).
+export const ARCHIVE_HELP = "Destek ekibini arayın; arşiv devir yedeğinde duruyor.";
 // 2.5.0 D2 tur 3: değişmiş arşivin nedeni (iletide; yan dosya varsa adıyla).
 const changedReason = (file, side) => (side ? `yanında işlenmemiş günlük dosyası var: ${path.basename(file)}${side}` : "bütünlük özeti tutmuyor");
 const changedArchive = (company, entry, file, side = "") =>
-  new HttpError(409, `“${label(company)}” şirketinin ${entry.year} arşivi devirden sonra değişmiş görünüyor (${changedReason(file, side)}); programın bu sürümüne taşınmadı. Yönetici Devir Yedekleri'nden geri yükleyebilir.`, { code: "archive-changed", ...(side ? { side } : {}) });
+  new HttpError(409, `“${label(company)}” şirketinin ${entry.year} arşivi devirden sonra değişmiş görünüyor (${changedReason(file, side)}); programın bu sürümüne taşınmadı. ${ARCHIVE_HELP}`, { code: "archive-changed", ...(side ? { side } : {}) });
 
 /**
  * Bütünlük durumu: { state: "ok" | "changed" | "recovered", pending?, side?, sha256, size } — önbellek: anahtar → { size, mtimeMs, sha256 }.
@@ -181,13 +183,13 @@ export async function prepareArchive({ company, entry, registry, log = null, now
   const companyDataDir = registry.dirsOf(company).dataDir;
   const dir = archiveDirOf(companyDataDir, entry.year);
   const file = archiveFileOf(companyDataDir, entry.year);
-  if (!existsSync(file)) throw new HttpError(503, `“${label(company)}” şirketinin ${entry.year} arşivinin dosyası bulunamadı (silinmiş ya da taşınmış olabilir). Yönetici Yönetim → Yedekler → Devir Yedekleri'nden geri yükleyebilir.`, { code: "archive-missing" });
+  if (!existsSync(file)) throw new HttpError(503, `“${label(company)}” şirketinin ${entry.year} arşivinin dosyası bulunamadı (silinmiş ya da taşınmış olabilir). ${ARCHIVE_HELP}`, { code: "archive-missing" });
   const facts = readArchiveFacts(file);
   if (!facts) {
     // 2.5.0 D2 tur 3: yarıda kalmış yazımın günlüğü (-journal) yanındaysa salt okunur bağlantı dosyayı okuyamaz (geri alma yazım ister) — değişmiş arşivdir, dokunulmaz.
     const side = archiveSideFile(file);
     if (side) throw changedArchive(company, entry, file, side);
-    throw new HttpError(503, `“${label(company)}” şirketinin ${entry.year} arşivi açılamadı (dosya bozuk olabilir). Yönetici Devir Yedekleri'nden geri yükleyebilir.`, { code: "archive-unreadable" });
+    throw new HttpError(503, `“${label(company)}” şirketinin ${entry.year} arşivi açılamadı (dosya bozuk olabilir). ${ARCHIVE_HELP}`, { code: "archive-unreadable" });
   }
   const integrity = await verifyArchive({ file, entry, cache, key });
   // 2.5.0 D2 tur 2 (dar kontrol ORTA-2): özet alınırken şirket bakıma girdiyse arşive ve kayda hiçbir şey yazılmaz.

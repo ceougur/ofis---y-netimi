@@ -442,10 +442,37 @@ def calistir(ctx):
                         prg_k[ckey(c["cari"])].append(kalem_metin((s_.get("belge") or {}).get("tarih"), s_.get("vade"), kalan))
                         sinif = s_.get("kalemSinifi")
                         prg_tur[ckey(c["cari"])][("iade" if iade_kalemi(s_) else "odeme" if s_.get("rol") == "odeme" else sinif)] += 1
+                # SÜRÜCÜ BAKIMI 15 (2.5.8, kâhin bakımı 27 — s244): kâhin Şüpheliden Çıkar'la dönen tutarı aynı faturanın AYRI açık kalemi yazar (M13 / J-06); programda (ekran, ekstre,
+                # PDF) bir fatura tek satırdır. Yalnız Şüpheliden Çıkar geçen caride ve YALNIZ kâhin tarafında aynı kalemin (kimlik, gün, vade, tür) parçaları toplanır: program faturayı
+                # ikiye bölerse ya da parçaların toplamı tutmazsa fark olarak kalır.
+                cikar_cari = {o.get("cari") for o in S["olaylar"] if o.get("tur") == "supheliden_cikar"}
+
+                def kalem_parcalari(liste):
+                    toplu = {}
+                    for x_ in liste or []:
+                        k_ = (x_.get("cari"), x_.get("k"), x_.get("belge_tarihi"), x_.get("vade"), x_.get("tur"), None if x_.get("cari") in cikar_cari and x_.get("k") else len(toplu))
+                        if k_ in toplu:
+                            toplu[k_]["kalan"] += x_.get("kalan") or 0
+                        else:
+                            toplu[k_] = dict(x_)
+                    return list(toplu.values())
+
+                def ekstre_parcalari(c_, liste):
+                    if c_ not in cikar_cari:
+                        return list(liste or [])
+                    toplu = []
+                    for x_ in liste or []:
+                        son = toplu[-1] if toplu else None
+                        if son and str(x_.get("aciklama") or "").startswith("Devir: ") and all(son.get(a_) == x_.get(a_) for a_ in ("aciklama", "tarih", "vade")):
+                            son.update(borc=(son.get("borc") or 0) + (x_.get("borc") or 0), alacak=(son.get("alacak") or 0) + (x_.get("alacak") or 0), bakiye=x_.get("bakiye"))
+                        else:
+                            toplu.append(dict(x_))
+                    return toplu
+                kah_kalemler = kalem_parcalari(kah.get("acilis", {}).get("acik_kalemler"))
                 kah_k = defaultdict(list)
                 kah_tur = defaultdict(Counter)
                 TUR = {"fatura": "fatura", "borc_yaz": "elle", "acilis": "elle", "kart_kalani": "kart-kalani", "odeme": "odeme", "karsiliksiz": "karsiliksiz"}
-                for x in kah.get("acilis", {}).get("acik_kalemler") or []:
+                for x in kah_kalemler:
                     kah_k[x["cari"]].append(kalem_metin(x.get("belge_tarihi"), x.get("vade"), x.get("kalan")))
                     kah_tur[x["cari"]][TUR.get(x.get("tur"), x.get("tur"))] += 1
                 for c in sorted(set(prg_k) | set(kah_k)):
@@ -477,7 +504,8 @@ def calistir(ctx):
                     ktop = {k: v for k, v in ktop.items() if v}
                     ptop = {k: v for k, v in ptop.items() if v}
                     ekle("ekstre_toplam", c, dict(sorted(ptop.items())), dict(sorted(ktop.items())))
-                    ekle("ekstre_acik_kalem_sayisi", c, (pc.get(c) or {}).get("acikKalemSayisi", 0), kx.get("acik_kalemler", 0))
+                    k_satirlar = ekstre_parcalari(c, kx.get("satirlar"))
+                    ekle("ekstre_acik_kalem_sayisi", c, (pc.get(c) or {}).get("acikKalemSayisi", 0), kx.get("acik_kalemler", 0) - (len(kx.get("satirlar") or []) - len(k_satirlar)))
                     bak = 0
                     ps = []
                     for s_ in satirlar:
@@ -485,7 +513,7 @@ def calistir(ctx):
                         a_ = int(s_.get("tutarMinor") or 0) if s_.get("yon") == "credit" else 0
                         bak += b_ - a_
                         ps.append([s_.get("tarih"), b_, a_, s_.get("vade") or None, bak])
-                    ks = [[x.get("tarih"), x.get("borc"), x.get("alacak"), x.get("vade") or None, x.get("bakiye")] for x in kx.get("satirlar") or []]
+                    ks = [[x.get("tarih"), x.get("borc"), x.get("alacak"), x.get("vade") or None, x.get("bakiye")] for x in k_satirlar]
                     ekle("ekstre_satirlar", c, ps, ks)
                     # açıklama: programın belge numarası → kâhin kimliği, gün GG.AA.YYYY → ISO (eşleme §0.3)
                     # Fatura dışı kalemde belge adı iki tarafta farklı dilde (kâhin kendi kayıt kimliği "BY1" / "TK2", program kayıt türü "Borç Yaz" / "Taksit Kartı Kalanı") →
@@ -500,7 +528,7 @@ def calistir(ctx):
                             b_ = (fno.get(belge) or fno.get(belge.split(" ", 1)[0])) if program_tarafi else (belge if belge in faturalar else None)
                             return f"Devir: {b_ or '<kayıt>'} ({gun_iso(tarih)})"
                         return m
-                    ekle("ekstre_aciklama", c, [acik(s_.get("aciklama"), True) for s_ in satirlar], [acik(x.get("aciklama"), False) for x in kx.get("satirlar") or []])
+                    ekle("ekstre_aciklama", c, [acik(s_.get("aciklama"), True) for s_ in satirlar], [acik(x.get("aciklama"), False) for x in k_satirlar])
 
                 # ---- taksit kartları (KD8: kapalı / ödenmiş / S15 dahil hepsi yeni yılda)
                 pk = {}

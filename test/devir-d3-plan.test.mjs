@@ -303,8 +303,8 @@ describe("D3 devir planı — ÖRNEK B (elle): şüpheli, kartlar, stok, KDV dö
     need();
     const plan = planModule.buildDevirPlan(FACTS_B());
     const c5 = plan.newYear.cariler.find(r => r.cari === "C5");
-    // CH muavini (M3): ≤K borç 1.000,00, alacak 400,00 (şüpheliye aktarma CH'yi alacaklandırır) → Borç Toplamı 1.000 − 600 = 400,00; Alacak Toplamı 400 − 0 = 400,00.
-    assert.deepEqual(c5.satirlar.map(r => [r.tur, r.yon, r.tutarMinor, r.vade]), [["borc-toplami", "debt", 40000, ""], ["alacak-toplami", "credit", 40000, ""], ["acik-kalem", "debt", 60000, "2026-04-01"]]);
+    // Gerçek hareket: borç 1.000,00 (600,00'ı açık kalem, 400,00'ı şüpheli satırında), alacak yok → özet satır yazılmaz (2.5.8 ET-03, S-258-13 = A; önceden şüpheliye aktarma sayılıyor, 400 / 400 yazılıyordu).
+    assert.deepEqual(c5.satirlar.map(r => [r.tur, r.yon, r.tutarMinor, r.vade]), [["acik-kalem", "debt", 60000, "2026-04-01"]]);
     assert.deepEqual([c5.kBakiyeMinor, c5.supheliMinor, c5.karsilikMinor], [60000, 40000, 10000]);
     assert.deepEqual(plan.newYear.supheli.map(r => [r.kayit, r.cari, r.kalanMinor, r.karsilikMinor, r.tarih, r.kayitTarihi]), [["D1", "C5", 40000, 10000, "2027-01-01", "2026-09-01"]]);
   });

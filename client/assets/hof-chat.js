@@ -53,7 +53,9 @@
   const colorFor = id => COLORS[[...String(id || "")].reduce((total, char) => total + char.charCodeAt(0), 0) % COLORS.length];
   const avatar = (id, name, online) => `<span class="hof-chat-avatar" style="background:${colorFor(id)}" aria-hidden="true">${esc(HOF.initials(name))}${online === undefined ? "" : `<i class="${online ? "is-online" : ""}"></i>`}</span>`;
   const officeAvatar = () => `<span class="hof-chat-avatar hof-chat-avatar-office" aria-hidden="true">✦</span>`;
-  const linkify = text => esc(text).replace(CASE_PATTERN, key => `<button type="button" class="hof-chat-case" data-case="${key}">${key}</button>`);
+  // data-page: iletiyi yazanın sayfası (yalnız iletinin kendi kaydı için bilinir).
+  const pageAttr = (message, key) => (message.caseSource && message.caseKey === key ? ` data-page="${esc(message.caseSource)}"` : "");
+  const linkify = message => esc(message.body).replace(CASE_PATTERN, key => `<button type="button" class="hof-chat-case" data-case="${key}"${pageAttr(message, key)}>${key}</button>`);
 
   // ---------- Veri ----------
   const me = () => state.summary?.me || HOF.user?.id;
@@ -307,8 +309,8 @@
   function messageHtml(message, previous, conversation) {
     const mine = message.senderId === me();
     const showName = !mine && conversation.kind === "office" && previous?.senderId !== message.senderId;
-    const extraCase = message.caseKey && !String(message.body).includes(message.caseKey) ? `<button type="button" class="hof-chat-case" data-case="${esc(message.caseKey)}">📎 ${esc(message.caseKey)}</button>` : "";
-    return `<div class="hof-chat-msg${mine ? " is-mine" : ""}" data-id="${esc(message.id)}">${showName ? `<span class="hof-chat-sender">${esc(message.senderName)}</span>` : ""}<div class="hof-chat-bubble"><p>${linkify(message.body)}</p>${extraCase}<time datetime="${esc(message.createdAt)}">${esc(timeFormat.format(new Date(message.createdAt)))}</time></div></div>`;
+    const extraCase = message.caseKey && !String(message.body).includes(message.caseKey) ? `<button type="button" class="hof-chat-case" data-case="${esc(message.caseKey)}"${pageAttr(message, message.caseKey)}>📎 ${esc(message.caseKey)}</button>` : "";
+    return `<div class="hof-chat-msg${mine ? " is-mine" : ""}" data-id="${esc(message.id)}">${showName ? `<span class="hof-chat-sender">${esc(message.senderName)}</span>` : ""}<div class="hof-chat-bubble"><p>${linkify(message)}</p>${extraCase}<time datetime="${esc(message.createdAt)}">${esc(timeFormat.format(new Date(message.createdAt)))}</time></div></div>`;
   }
 
   function messagesHtml(thread, conversation) {
@@ -420,9 +422,10 @@
   }
 
   // ---------- Dosyaya git ----------
-  // Mesajdaki kayda gider: kayıt başka bir sekmedeyse o sekme açılır (HOF.revealRecord, hof-insight.js).
-  async function revealCase(key) {
-    const shown = HOF.revealRecord ? await HOF.revealRecord(key) : false;
+  // Mesajdaki kayda gider: kayıt başka bir sekmedeyse o sekme, başka sayfadaysa o sayfa açılır; sayfası bilinmiyorsa sorulur (HOF.revealRecord, hof-insight.js).
+  async function revealCase(key, page = "") {
+    if (page && page !== HOF.datasetKey && HOF.sessions?.select) return HOF.sessions.select(page, { reveal: { caseKey: key, gone: "İletinin yazıldığı sayfa silinmiş." } });
+    const shown = HOF.revealRecord ? await HOF.revealRecord(key, { unsure: !page, bond: "message" }) : false;
     if (shown && window.innerWidth < 1100) close();
   }
 
@@ -457,7 +460,7 @@
       document.body.appendChild(link);
       link.click();
       link.remove();
-    } else if (target.dataset.case) revealCase(target.dataset.case);
+    } else if (target.dataset.case) revealCase(target.dataset.case, target.dataset.page);
     else if (target.dataset.conversation) openThread(target.dataset.conversation);
     else if (target.dataset.user) openUser(target.dataset.user);
   }

@@ -1,0 +1,198 @@
+$ python3 -I sayim.py --tohum 1-5 --dizi 1000 --islem 60 (taban ba48221f7)
+5000 dizi, 383129 olay
+
+kural | dizi | olay
+G8 alıcısı yalnız yazılmış teklif | 3357 | 5518
+G8 carisiz teklifin kabulünde var olan cari seçilir | 1308 | 1463
+G8 carisiz teklifin kabulünde cari AÇILIR | 248 | 254
+G9 carisiz sipariş red | 1840 | 2355
+G9 olmayan cariyle sipariş red | 1835 | 2327
+G15 Süresi Doldu görünen teklif | 4740 | 211706
+G15 onaysız kabul red | 3783 | 8600
+G15 onayla kabul | 2640 | 3329
+G15 son gün (günün kendisi) kabul | 217 | 221
+G15 geçerlilik düzenlenir | 919 | 1049
+G16 ret | 1488 | 1693
+G16 reddedilmişi kabul red | 590 | 1429
+G16 reddedilmişi değiştirme red | 292 | 337
+G16 ret geri alma | 359 | 367
+G17 dönmüş teklifi değiştirme red | 1466 | 1934
+G17 dönmüş teklifi silme red | 822 | 952
+G17 dönmüş teklifi ret red | 799 | 928
+G17 ikinci kabul red | 2344 | 6989
+G17 Kabul Edildi, Siparişi Yok | 922 | 9546
+G17 yeniden kabul | 322 | 343
+G18 azaltarak kabul | 670 | 691
+G18 sıfıra inen satır | 489 | 499
+G18 artırma red | 541 | 578
+G18 boş kabul red | 453 | 475
+G21 fazla faturalanmış satır (kalan 0) | 3314 | 96392
+G22 taslakta miktarı olan sipariş | 3777 | 91368
+G22 taslağın kaydı | 3067 | 4586
+G23 bağlı faturanın iptali | 3084 | 4911
+G23 bağlı faturanın silinmesi | 3640 | 6944
+G23 bağlı faturanın geri yüklenmesi | 1791 | 2358
+G24 bağlı satırın miktarı değişir | 2843 | 5480
+G24 bağlı satır silinir | 828 | 895
+G24 bağsız satır eklenir | 759 | 835
+G25 iade | 1292 | 1630
+G25 iade iptali | 359 | 383
+G26 kopya bağsız | 1468 | 1764
+G26 tekrar bağsız | 419 | 440
+G26 iptalin kopyası bağlı | 417 | 465
+G26 ürünü değişen satır kopar | 413 | 433
+G26 birimi değişen satır kopar | 175 | 180
+G28 fatura fazla red | 3916 | 7880
+G28 fatura tam sınırda, sorusuz | 4267 | 9328
+G28 fatura: taslaklar sayılmadığı için sorusuz | 875 | 1061
+G29 taslak fazla red (öbür taslak yüzünden) | 360 | 409
+G30 düzenlemede artan red | 1279 | 1550
+G30 fazlası olan satır artmadan sorusuz | 614 | 812
+G31 geri yüklemede fazla red | 825 | 1157
+G32 aynı satır bir faturada iki kez | 3925 | 9282
+G32 karışık sipariş red | 973 | 1261
+G32 bağlı faturanın carisi red | 300 | 311
+G35 Açık | 5000 | 263361
+G35 Kısmen Faturalandı | 4767 | 178429
+G35 Tamamlandı | 3819 | 111720
+G35 Kapatıldı | 1594 | 40506
+G35 İptal Edildi | 2473 | 77365
+G35 Tamamlandı'da Kalanı Kapat red | 812 | 1004
+G35 Yeniden Aç | 1114 | 1215
+G36 kapalıdan fatura red | 644 | 915
+G36 kapalıdan taslak red | 332 | 413
+G36 kapalının taslağını kaydetme red | 640 | 1040
+G36 kapalıyı düzenleme red | 1311 | 2096
+G36 kapalıda fatura düzenleme | 699 | 1191
+G36 kapalıda fatura iptali | 378 | 413
+G36 kapalıda fatura silme | 1055 | 1452
+G36 kapalıda fatura geri yükleme | 424 | 473
+G36 kapalıda düzenlemede fazla red | 367 | 404
+G37 sipariş düzenleme kabul | 4375 | 11036
+G37 faturalananın altına red | 1100 | 1338
+G37 tam faturalanana indirme | 174 | 178
+G37 faturalı satırı silme red | 633 | 722
+G37 yalnız taslaktaki satırı silme red | 86 | 88
+G37 faturalı siparişin carisi red | 549 | 592
+G37 faturasız siparişin carisi değişir | 739 | 802
+G37 para birimi red | 1408 | 1692
+G38 faturalı siparişi silme red | 704 | 766
+G38 yalnız taslağı olanı silme red | 285 | 294
+G38 iptal / silinmiş faturalı sipariş silinir | 801 | 891
+G38 sipariş geri yükleme | 771 | 836
+G38 başka sipariş yaşarken geri yükleme red | 239 | 276
+G38 siparişi silinmiş faturanın geri yüklenmesi red | 260 | 384
+G39 aynı ürün iki siparişte | 4442 | 163927
+G39 kapalı sipariş Siparişte'den düşer | 3184 | 4500
+G42 yeni yılda sıra 1'den | 4776 | 7870
+G42 belge yılı yazıldığı yıldan başka | 1226 | 1402
+G42 tarih başka yıla düzeltilir | 670 | 715
+G42 silinen numaradan sonra yeni belge | 1487 | 3219
+G45 eski yıl faturalı siparişe yeni yılda fatura | 1829 | 2756
+G46 yenilemede teklif / sipariş red | 3256 | 7053
+G46 yenilemede siparişten fatura red | 1557 | 2048
+G46 yenilemede iptal yeni yılın kalanını değiştirir | 2079 | 2796
+G51 geriye dönük tahsilat | 4776 | 15087
+G51 geriye dönük borç | 2848 | 4265
+G51 avans sonraki borca gider | 4293 | 17265
+G51 aynı gün borç ve tahsilat | 2703 | 15779
+G51 günü gelmemiş taksit kapanır | 3745 | 7973
+G51 eşit vade, belge tarihi ayrı | 1962 | 8136
+G52 siparişten taksitli, dokunulmamış (işaretli) | 3935 | 7478
+G52 siparişten, işaret kaldırılmış | 1638 | 1965
+G52 siparişsiz taksitli, dokunulmamış (işaretsiz) | 3859 | 7767
+G52 siparişsiz, işaretlenmiş | 2533 | 3823
+G53 işaretsiz, elde avans varken | 1955 | 2739
+G54 düşen avans > 0 | 2423 | 3879
+G54 peşin + düşen avans birlikte | 352 | 368
+G55 eski borç kaporanın bir kısmını alır | 879 | 968
+G55 eski borç kaporanın hepsini alır, düşmez | 2508 | 4300
+G55 süren kart kaporayı alır | 809 | 1225
+G55 fatura tarihinden sonra alınmış para var | 170 | 177
+G55 kapora fatura GÜNÜ alınmış | 126 | 134
+G55 geriye dönük tarihli taksitli fatura | 2977 | 4408
+G55 siparişten ikinci taksitli faturaya da avans düşer | 162 | 197
+G56 düşen kısım yeniden açılır | 570 | 5336
+G57 taksitlenecek 0, kart yok | 1924 | 3564
+G57 kuruş farkı son taksitte | 3842 | 8813
+G57 ilk vade fatura günü | 3159 | 6146
+G58 toplam değişir, düşen avans değişir | 431 | 509
+G58 toplam değişir, düşen avans aynı | 1259 | 1640
+G58 peşin değişir | 634 | 692
+G58 plan değişir | 1235 | 1454
+G58 seçim değişir | 694 | 742
+G58 hiçbiri değişmez, tanım başka sayı verirdi: AYNEN | 67 | 69
+G58 yalnız fatura tarihi değişir | 1217 | 1469
+G58 taksitli taslağın kaydında avans düşer | 280 | 300
+N1 siparişi silinmiş teklif düzenlenir | 174 | 184
+N1 siparişi silinmiş teklif silinir | 90 | 93
+N1 siparişi silinmiş teklif reddedilir | 109 | 110
+N1 siparişi silinmiş teklifte süre sorusu | 182 | 211
+N2 reddedilmiş teklif silinir | 166 | 167
+N3 gecerlilik_once red | 1486 | 1754
+N3 bugün geçmiş, sipariş tarihi geçmemiş | 97 | 98
+N4 tamamlanmış sipariş artırılır | 498 | 524
+N5 faturalı satırın ürünü / birimi red | 779 | 878
+N5 geri yüklenen faturada satır bağsız döner | 343 | 358
+N6 fazla faturalanmış satır dururken düzenleme | 543 | 625
+N6 azaltma red | 300 | 335
+N7 kapalının taslağını düzenleme red | 556 | 1036
+N7 kapalının taslağı silinir | 866 | 1124
+N7 kapalının taslağı geri yüklenir | 271 | 292
+N7 silinmiş taslakta fazla red | 263 | 331
+N9 kapanmis_yil: fatura | 1789 | 2444
+N9 kapanmis_yil: tahsilat | 657 | 698
+N9 kapanmis_yil: borç | 359 | 375
+N9 kesim_oncesi_taslak | 3248 | 3248
+N10 yenilemede fatura silinir | 1762 | 2403
+N10 yenilemede fatura geri yüklenir | 1272 | 1545
+N10 yenilemede miktar azaltılır | 2162 | 4441
+N10 yenilemede siparişsiz fatura | 1835 | 2357
+N10 yenilemede tahsilat / borç | 2996 | 6029
+N10 yenilemede taslağı kaydetme red | 271 | 306
+N11 iptal_edilmis: düzenleme | 79 | 79
+N11 iptal_edilmis: silme | 79 | 81
+N11 iptal_edilmis: tekrar | 75 | 77
+N11 zaten_iptal | 75 | 77
+N11 taslak_iptal | 952 | 1132
+N11 iade_var | 708 | 1960
+N11 kopya bağsız: siparişi silinmiş | 363 | 391
+N11 kopya bağsız: carisi değişmiş | 174 | 198
+N11 kopyada satır bağsız: karşılığı kalmamış | 301 | 338
+N12 yeni fatura red | 1925 | 2706
+N12 taslağın kaydı red | 2975 | 5782
+N12 düzenleme red | 1278 | 1503
+N12 geri yükleme red | 454 | 841
+N12 taslağın tarihi değişip kaydı | 1946 | 2441
+N13 fatura red | 1072 | 1339
+N13 taslağın kaydı red | 222 | 292
+N13 borç red | 283 | 295
+N13 ilk vade önceki taslak yazılır | 208 | 212
+N13 tarih vadenin ötesine red | 491 | 540
+N14 peşinli fatura iptal / silinir | 1847 | 2458
+N14 peşinli fatura geri yüklenir | 550 | 615
+N15 payın kesirli olduğu bölme | 2818 | 5112
+N16 29–31 vadesi kısa aya düşer | 2855 | 5821
+N17 odeme_sayilmis | 606 | 704
+N17 sonradan taksitleme, seçim işaretli gelir | 274 | 277
+N17 sonradan taksitleme, seçim işaretsiz gelir | 470 | 483
+N17 taksitsize dönüş | 677 | 709
+N18 yalnız tarih: tanım başka sayı verirdi | 62 | 68
+N18 geri yükleme: tanım başka sayı verirdi | 241 | 261
+N18 carisi değişen taksitli fatura | 512 | 552
+N19 ilk vade fatura günü, düşen avans > 0 | 237 | 297
+N20 vadesi ve günü eşit iki borç belgesi yarım kapanır | 1064 | 3058
+N21 bekleyen avans aynı gün birden çok belgeye, vade sırası ters | 2080 | 3760
+N22 aynı günde kardeşi olan borç / fatura düzenlenir | 1533 | 2206
+N22 taslak, yazıldığından sonraki sırada kaydedilir | 272 | 284
+N22 carisi değişen fatura sona girer | 853 | 948
+N23 birden çok neden birlikte | 4384 | 13055
+
+üreticinin diziye almadığı (modelin sustuğu) denemeler: 395
+     188  iadeli carinin faturasına para sayılmış mı (kapsam dışı)   [fatura_duzenle 188]
+     150  teklifi sonradan reddedilmiş ya da silinmiş siparişi geri yükleme (SORU 2)   [siparis_geri_yukle 150]
+      35  bütün satırları siparişten kopmuş fatura sonradan taksitlenirken seçimin geliş hâli (SORU 4)   [fatura_duzenle 35]
+      22  siparişin carisi değiştikten sonra silinmiş faturasını geri yükleme (SORU 1)   [fatura_geri_yukle 22]
+
+olay türü: borc kabul 16233, borc red 263, borc_degistir kabul 2080, borc_degistir red 237, borc_sil kabul 1248, borc_sil red 136, cari_ac kabul 15000, fatura_duzenle kabul 30317, fatura_duzenle red 8575, fatura_geri_yukle kabul 5116, fatura_geri_yukle red 2524, fatura_iptal kabul 8929, fatura_iptal red 1836, fatura_kopyala kabul 5098, fatura_kopyala red 605, fatura_sil kabul 13858, fatura_sil red 481, fatura_yaz kabul 54983, fatura_yaz red 18692, iade kabul 1630, iade_iptal kabul 383, iade_iptal red 9, kalani_kapat kabul 4500, kalani_kapat red 1787, ret_geri_al kabul 367, ret_geri_al red 2617, siparis_duzenle kabul 11036, siparis_duzenle red 7258, siparis_geri_yukle kabul 836, siparis_geri_yukle red 276, siparis_sil kabul 2607, siparis_sil red 1060, siparis_yaz kabul 18421, siparis_yaz red 5645, tahsilat kabul 27797, tahsilat red 310, tahsilat_degistir kabul 2971, tahsilat_degistir red 195, tahsilat_sil kabul 2945, tahsilat_sil red 193, taksit_karti kabul 3001, taslagi_kaydet kabul 4586, taslagi_kaydet red 7056, teklif_duzenle kabul 3201, teklif_duzenle red 3240, teklif_geri_yukle kabul 367, teklif_kabul kabul 7047, teklif_kabul red 14166, teklif_reddet kabul 1693, teklif_reddet red 1323, teklif_sil kabul 1885, teklif_sil red 1170, teklif_yaz kabul 22196, teklif_yaz red 2205, yeniden_ac kabul 1215, yeniden_ac red 3222, yenileme_baslat kabul 9127, yenileme_bitir kabul 9127, yil_sonu_devri kabul 5000, yil_sonu_devri red 3248
+çıkış 0

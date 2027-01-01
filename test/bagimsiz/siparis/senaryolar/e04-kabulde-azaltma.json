@@ -1,0 +1,14 @@
+{"ad": "e04-kabulde-azaltma",
+ "aciklama": "Kabulde miktar düşer, artmaz; sıfıra inen satır girmez; hepsi sıfırsa red; teklifin aslı değişmez",
+ "kural": ["K2.4"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "teklif_yaz", "bugun": "2026-10-01", "ad": "T1", "cari": "M1", "tarih": "2026-10-01", "gecerlilik": null, "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}, {"satir": "2", "urun": "B", "miktar": "5.5", "birimFiyat": "120"}, {"satir": "3", "urun": null, "miktar": "1", "birimFiyat": "120"}]},
+  {"olay": "teklif_kabul", "bugun": "2026-10-02", "teklif": "T1", "siparis": "S1", "tarih": "2026-10-02", "miktarlar": {"1": "100.001"}, "bekle": {"sonuc": "red", "neden": "miktar_artisi", "teklif": {"T1": "Bekliyor"}}},
+  {"olay": "teklif_kabul", "bugun": "2026-10-02", "teklif": "T1", "siparis": "S1", "tarih": "2026-10-02", "miktarlar": {"1": "0", "2": "0", "3": "0"}, "bekle": {"sonuc": "red", "neden": "bos_kabul"}},
+  {"olay": "teklif_kabul", "bugun": "2026-10-02", "teklif": "T1", "siparis": "S1", "tarih": "2026-10-02", "miktarlar": {"1": "60.25", "2": "0"}, "bekle": {"siparis": {"S1": {"1": ["60.25", "0", "0", "60.25"], "3": ["1", "0", "0", "1"]}}, "sipariste": {"A": "60.25"}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "60.25"}, {"satir": "3", "miktar": "1"}], "toplam": "7350.00", "bekle": {"siparis": {"S1": {"durum": "Tamamlandı"}}}},
+  {"olay": "fatura_iptal", "bugun": "2026-10-03", "fatura": "F1"},
+  {"olay": "siparis_sil", "bugun": "2026-10-03", "siparis": "S1"},
+  {"olay": "teklif_kabul", "bugun": "2026-10-03", "teklif": "T1", "siparis": "S2", "tarih": "2026-10-03", "miktarlar": {"1": "100"}, "bekle": {"siparis": {"S2": {"1": ["100", "0", "0", "100"], "2": ["5.5", "0", "0", "5.5"], "3": ["1", "0", "0", "1"]}}, "sipariste": {"A": "100", "B": "5.5"}}}
+ ]}

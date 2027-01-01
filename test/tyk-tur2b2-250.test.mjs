@@ -231,12 +231,13 @@ describe("Ç5-B tur 2b-2 — S110 / S120 / S122 (kartın taşıdığı borç) ve
     assert.deepEqual(inst(r, "M"), [0, 300, 300], "kart kalanı 600");
     assert.equal(r.overdue("2026-04-10").amount, once.overdue("2026-04-10").amount - 300, "gecikmiş yalnız ödenen taksit kadar düşer");
   });
-  it("S120 öbür örnekler: elle 900 + F 600, kart 600 ⇒ elle 600 kartta, açık elle 300 + F 600; kart 500 ⇒ elle 500 kartta, açık elle 400 + F 600", () => {
-    for (const [total, rest] of [[600, 300], [500, 400]]) {
+  // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.8 S-258-81 ve 107 = A): kartın tutarı tek açık faturaya eşitse kart o faturanındır (önceden elle borcun 600'ü kartın içindeydi, fatura ayrıca isteniyordu).
+  it("S120 öbür örnekler: elle 900 + F 600, kart 600 ⇒ kart faturanın, açık elle 900; kart 500 ⇒ elle 500 kartta, açık elle 400 + F 600", () => {
+    for (const [total, rest, invoice] of [[600, 900, 0], [500, 400, 600]]) {
       const docs = [sale("F", "2026-03-05", 600, "2026-03-05")];
       const sched = new Map([["M", [{ id: "m1", seq: 1, dueDate: "2026-04-05", amount: total / 2 }, { id: "m2", seq: 2, dueDate: "2026-05-05", amount: total / 2 }]]]);
       const r = build({ docs, lines: [borc("X", "2026-03-01", 900), kart("M", "2026-03-10", total)], schedules: sched, today: "2026-04-10" });
-      assert.deepEqual([left(r, "X"), r.invoiceNet.get("F").remaining], [rest, 600], `kart ${total}`);
+      assert.deepEqual([left(r, "X"), r.invoiceNet.get("F").remaining], [rest, invoice], `kart ${total}`);
     }
   });
   it("Tablodan Aktar / Excel kartı (coverSource 'transfer') S110 / S120'ye GİRMEZ — eski kural (vade sırası): F 600 kartın içinde, elle borcun 300'ü", () => {

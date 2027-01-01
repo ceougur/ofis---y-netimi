@@ -21,7 +21,7 @@ ve çelişirse O geçer. Bölüm bulma: satır numarası değil kural numarası 
 | Excel kartı (KG-5), günü ve önceden ödeneni | K-D 2 KD2-4 (Kayıt Tarihi) | Bakım 8 W16'nın yerine geçti; bakım 16 İ16-10, İ16-16; bakım 17 İ17-8; bakım 19 İ19-5; bakım 14 İ9 |
 | Karşılıksız evrak | Bakım 2 R20; bakım 3 T1 – T8 | Bakım 4 Y10 – Y12; bakım 5 Z1, Z2 |
 | Carisiz evrak | Bakım 8 W6 – W9 | Bakım 8 Q2 (carisiz alınan evrakın karşılıksızı) |
-| Şüpheli alacak (128), 120 / 128 payı | Model kapsamı "Şüpheli caride alacak satırları"; bakım 2 R14 | Bakım 4 Y1 – Y7; bakım 5 Z5 – Z7; bakım 6 X1 – X6; bakım 12 Ş13 – Ş15; bakım 13 Ü12 – Ü14, Ü20 |
+| Şüpheli alacak (128), 120 / 128 payı | Model kapsamı "Şüpheli caride alacak satırları"; bakım 2 R14 | Bakım 4 Y1 – Y7; bakım 5 Z5 – Z7; bakım 6 X1 – X6; bakım 12 Ş13 – Ş15; bakım 13 Ü12 – Ü14, Ü20; **bakım 27 İ27-1 – İ27-5** (aynı gün Al'dan ÖNCE yazılmış faturasız nakit / havale / POS o kaydı kapatmaz; "aynı gün: al → … → alacak satırı" sırası öbür alacak satırlarında sürer) |
 | **Değersiz Alacak: kısmi yazım, KDV payı** | **Bakım 23 İ23-12** | **Bakım 24 İ24-4** (Mevcut Borç kartının içindeki faturada pay 0) |
 | **Alacak Yaz'ın nedeni (611 / 770.90)** | **Bakım 23 İ23-10** | — |
 | Gider türü ve hesabı | Bakım 2 R17; bakım 13 Ü3 | Bakım 23 İ23-11 (Diğer Giderler → 770; boş tür AÇIK SORU); **bakım 24 İ24-1** (soru kapandı: alan yazılmazsa 770; gerçekten boş tür 770.90, dilde yok) |
@@ -42,7 +42,7 @@ ve çelişirse O geçer. Bölüm bulma: satır numarası değil kural numarası 
 | **Kural Farkı'nın Bilanço / Gelir Tablosu'ndaki yeri** | **Bakım 23 İ23-15** | **Bakım 25 İ25-3** ("Kural Farkı Düzeltildi" bilgi satırı) |
 | **Biten ayın mahsupsuz KDV'si (bilgi satırı)** | Bakım 2 (EK-2 34) | **Bakım 25 İ25-4** (ayın son günü dahil) |
 | Cari türü değişikliği | K-D KD21 | Bakım 16 İ16-17; bakım 17 İ17-5 |
-| Devir: açık kalemler, cari satırı, açılış | Bakım 2 R7, R10 – R12; K-D KD5, KD6, KD11 | K-D 3 KD3-12; bakım 17 İ17-7; bakım 20 İ20-5, İ20-6; bakım 22 İ22-5 |
+| Devir: açık kalemler, cari satırı, açılış | Bakım 2 R7, R10 – R12; K-D KD5, KD6, KD11 | K-D 3 KD3-12; bakım 17 İ17-7; bakım 20 İ20-5, İ20-6; bakım 22 İ22-5; **bakım 27 İ27-6, İ27-7** (Borç / Alacak Toplamı: 120 + 128, Al ve Şüpheliden Çıkar sayılmaz) |
 | Devir: stok, POS, kredi, evrak, 590 / 591 | K-D KD1, KD2, KD12, KD13; K-D 3 KD3-7, KD3-8 | Bakım 16 İ16-5 – İ16-8; bakım 17 İ17-13; **bakım 24 İ24-5** (fiyatı hiç olmayan ürün); **bakım 25 İ25-7** (son bilinen birim fiyat) |
 | **İkinci ve üçüncü yıl devri: geçmiş yılların kârı / zararı** | K-D KD2; EK-1 M4, EK-2 26 (R11) | **Bakım 24 İ24-6** (kural aynı; üçüncü yıl, zarar + kâr, sonucu 0 olan yıl) |
 | Devir neden durdu (redler), ikinci devir | K-D 2 KD2-5, KD2-7 | Bakım 16 İ16-1; bakım 20 İ20-3 |
@@ -3599,3 +3599,57 @@ Sıra: bu bölüm → elle beklenenler (model değişmeden commit) → model →
 - **BAŞ MİMAR KARARI GEREKİYOR — S95 = A'nın tam metni.** Örnek 8 "S95 tahsilatta da işler" okumasıyla hesaplandı: A 5.000, gider 3.000, 45.000 borcumuz. S95 yalnız ödemeyi kapsıyorsa A 0, gider 8.000, 50.000 borcumuz. Teyit gp15, gp15k, gp15v ile iki birim testini etkiler; rastgele tohumların 56 ödemesinde iki okuma aynı A'yı verir.
 - **BİLİNEN SINIR:** açık kalem ve gecikmiş raporları S95'i işaretsiz ödeme ve tahsilata uygulamaz (bakım 25'teki gibi); yalnız ölçü uygular.
 - **DENENMEYEN:** tam mutasyon, ölçünün cari kâhiniyle karşılaştırması, programla karşılaştırma (ana oturum).
+
+## Kâhin bakımı 27 / K-D 15 (2.5.8)
+31.12.2026; kodu görmeyen ajan; iki konu: aynı gün ödeme ve şüpheli alacak (S-258-11 = A), devirden sonraki ekstrenin iki toplam satırı (S-258-13 = A, üçüncü satır). Girdi: `docs/devir/2.5.8-GOREVLER/T3-kahin-bakim-1-girdi.md` bölüm 1 ve 2.
+
+### Kural başına yorum (İ27-1 … İ27-7; önce yorum, sonra kod — ders 40; bu bölüm KODDAN ÖNCE commit'lendi)
+Al = Şüpheli Alacağa Al, Ö = carinin kartından faturasız alınan para (nakit, havale, POS).
+
+| # | Girdi (kararın sözü) | Modelde bugün | Kâhin yorumu (ne değişir) | Etkilenen | Okuma |
+|---|---|---|---|---|---|
+| İ27-1 | §1 "Şüpheli 400, gecikmiş 0 olsun"; yorum: "'Önce' aynı günün içindeki yazım sırasıdır" | Gün sırası yazımdan bağımsız: al → karşılık → değersiz → alacak satırı; sabahki 100 şüpheliden düşer (300 / 100) | Al'dan ÖNCE yazılmış aynı günlü Ö o kaydı kapatmaz: 128'e değil 120'ye yazılır, kuyrukta Al'dan önce normal borcu kendi sırasıyla (vadesi ilk gelen) kapatır; Al kalan açık borçlardan alır | s52 C3 (10.10); yeni s240, s241, s242 | tek |
+| İ27-2 | §1 "Şüpheliye aldıktan sonra gelen ödeme bugünkü gibi" | Şüpheliden düşer | Zaten böyle; aynı gün birden çok Al varsa sıra yazım sırası (Ö1, A1, Ö2, A2: Ö1 hiçbirini, Ö2 A1'i kapatır) | yeni s240 C2, s241 C3 | tek |
+| İ27-3 | §1 "Aynı gün taksit kartından ya da çekle alınan parada bugünkü sonuç sürer"; yorum: faturalı ödeme ve eski şüpheli kaydı kapatmış ödemenin artanı "AYNEN sürer" | Gün sırası | DEĞİŞMEZ: taksit kartı, çek / senet, faturaya bağlı para, Kredi Kartına İade, Alacak Yaz, iade. Ö'nün bir kısmı daha eski (başka gün ya da aynı gün önce yazılmış) kaydı kapattıysa artanı eski kuralla yeni kayda gider | senaryo yok (çek: s240 C3; öbürleri birim testi) | tek |
+| İ27-4 | §1 SK-55 = C ile birlikte (faturalı → faturasız → Al) | Üçü de Al'dan sonra sayılır | Faturasız olan İ27-1 ile Al'dan önce; faturalı olan S14 / S25 kuralıyla Al'dan SONRA ölçülür (payı değişmez) | yeni s241 C2 | tek |
+| İ27-5 | §1 Değersiz sınırı, defter, İKİZ | Sınır = o kaydın kalanı | Kural aynı; kalan büyüdüğü için sınır büyür. Al silinirse Ö kendi hâlinde kalır; geri yüklenirse yazım sırası (kayıt numarası) korunduğundan sonuç aynı | s240 C1, s241 C1, s242 C1 | tek |
+| İ27-6 | §2 "Borç 3.600, Alacak 1.250"; yorum: Al ve Şüpheliden Çıkar "borç ya da alacak SAYMAZ"; Değersiz sayılır | İki toplam satırı yalnız 120'nin borç ve alacak toplamı: Al alacak, Çıkar borç sayılıyor; 128'den düşen tahsilat ve Değersiz hiç sayılmıyor | Toplamlar 120 ve 128 birlikte, Al ve Çıkar maddeleri HARİÇ; açık kalemlerle birlikte açık şüpheli tutar da Borç Toplamı'ndan düşülür. İkisi 0 ise satır yazılmaz. Net (Devir Bakiyesi), açık kalem satırları, defter AYNEN | şüpheli kaydı olan bütün `borc_alacak` devirleri (s27, s50, s128, s204a, s227, s232, s237, rastgele-1, -3, -7); yeni s243, s244 | tek |
+| İ27-7 | §2 "Borcunun TAMAMI şüphelide olan caride … bugünkü kuralınız AYNEN sürer" | 120 bakiyesi 0 ve açık kalemi yoksa ekstre satırı yok | DEĞİŞMEZ | birim testi | — (kullanıcıya SORULACAK) |
+
+Aynı gün yazılmış borç: İ27-1'in işlediği günde o günün borçları da yazım sırasıyla girer (Al'dan önce yazılan borç Ö'ye ve Al'a açıktır, sonra yazılan değildir); Ö yoksa eski gün sırası AYNEN.
+2.4.9 kuralıyla donmuş dönem türetmesinde İ27-1 uygulanmaz (eski sürümün defteridir).
+
+**Örnek 3'ün elle hesabı** (1.000 borç önceki aydan; hepsi aynı gün): 150 nakit → normal 850; 250 havale → normal 600; Al 600 → şüpheli 600, normal 0; 80 nakit → şüpheli 520; Değersiz 520 → şüpheli 0. Gecikmiş 850 / 600 / 0 / 0 / 0, bakiye 850 / 600 / 600 / 520 / 0. Hiçbiri REDDEDİLMEZ; 520,01 yazılsaydı reddedilirdi.
+**Örnek 4:** 500 − 100 (önceki gün) − 100 (bugün) = 300 → şüpheli 300, gecikmiş 0, bakiye 300.
+**Ekstre örneği 1:** 120 = 3.600 − 50 − 3.000 = 550; 128 = 3.000 − 500 = 2.500. Alacak Toplamı = 50 + 500 = 550; Borç Toplamı = 3.600 − 550 (açık) − 2.500 (açık şüpheli) = 550. Yeni yılın ekstresi: Borç 550 + 550 + 2.500 = 3.600, Alacak 550 + 700 = 1.250, bakiye 2.350.
+**Ekstre örneği 2 (ikiz):** açık 3.550; toplamlar 50 / 50; Borç 50 + 3.550 = 3.600, Alacak 50 + 700 = 750, bakiye 2.850. Fark yalnız 500 (değersiz yazılan).
+
+Sıra: bu bölüm → elle beklenenler (model değişmeden commit) → model → öz test → mutant → eski kâhin kırmızısı → fark → dizin.
+
+### Kaynaklar ve bağımsızlık (bakım 27)
+- Okunan: `CLAUDE.md` (oturum bağlamında), görev metni, girdinin bölüm 1 ve 2'si (bölüm 3 aynı dosyada göründü, kullanılmadı), bu README'nin dizini, şüpheli alacak ve bakım 26 bölümleri; `model.py`, `senaryolar_elle.py`, `test_model.py`, `mutasyon.py`nin gereken yerleri, `uret_beklenen.py`.
+- Okunmayan: `server/`, `client/`, `bulut/`, `packaging/`, `tools/`, programın testleri, muhasebe sürücüsü, öbür kâhinler, iş listeleri, öbür `docs/devir/**`, `docs/kanit/`. Program koşulmadı.
+
+### Kod sırasında netleşen (bakım 27; tablo değiştirilmedi)
+- İ27-6'nın "etkilenen" listesi geniş yazılmıştı. Beklenen dosyası değişenler: s27, s50, s204a, s232. s128, s227, s237, rastgele-1, -3, -7 DEĞİŞMEDİ: şüpheli kayıt devirden önce tahsilat / Değersiz ile tamamen kapanmış (iki yol aynı toplam), Al devirden sonra ya da borcun tamamı şüphelide.
+- s244 C2: Şüpheliden Çıkar'la dönen 700 ekstrede ayrı açık kalem satırıdır (eski kural, M13); ilk yazılışta tek satır beklenmişti, modelin ilk koşusundan SONRA düzeltildi. Beklenen yalnız iki toplam satırıdır.
+- s52 C3: o günkü normal borcun tamamını taksitlendiren kart 3.000 → 2.500 (yeni kuralda normal borç 2.500).
+- Kuyruk ile defter ayrı yoldan aynı sonucu verir (`tyk` değişmezi): Al'dan önceki ödeme kuyrukta da Al'dan önce işlenir; o Al'ın aynı günlü Değersiz'i Al'dan sonraya alınır.
+
+### Senaryolar (bakım 27) ve ders 59 — "hangi yanlış kod bu testi geçerdi?" (ayrıntı senaryo yorumlarında)
+| Senaryo | Konu | Yakalanan yanlış kod | Tek başına yakalamadığı |
+|---|---|---|---|
+| s240 | örnek 1, 2; çek | eski gün sırası; yazım sırasına bakmayan; çeki de kapsayan | kuyrukta Al'ı önce işleyen (tek borç) → s241 |
+| s241 | iki fatura, Al'ı sil / geri yükle, SK-55, aynı gün iki Al, borç da aynı gün | yalnız defteri düzelten (F1 300 / F2 200) | geri yüklemede kaydı sona atan (Al zaten sonda) |
+| s242 | örnek 3 adım adım, sınırlar; örnek 4 | Değersiz sınırını eski kalandan okuyan; aynı günkü Değersiz'i Al'dan önce işleyen | — |
+| s243 | ekstre örneği, ikizi, yalnız Al | Al'ı sayan; Değersiz'i saymayan | Çıkar'ı sayan → s244 |
+| s244 | Çıkar, ikinci devir, K günü ödeme + Al | Çıkar'ı sayan; açılıştan gelen şüpheliyi Al sayan | — |
+
+### SÜRÜCÜ İÇİN (bakım 27)
+- Yeni işlem türü, rapor adı, red kodu, çıktı alanı YOK. Devir ekstresinin iki toplam satırı değişti; kâhin açık şüpheli tutarı ekstre satırı olarak değil ayrı verir (`acilis.supheli`). Programın yeni yıl ekstresindeki toplam Borç = kâhinin ekstre borç satırları + açık şüpheli tutar + yeni yılın borçları (örnek: 550 + 550 + 2.500 = 3.600).
+- Aynı günlü işlemlerde YAZIM sırası sonucu belirler: s240, s241, s242, s244, s52'de olaylar dosyadaki sırayla gönderilmeli.
+
+### KULLANICIYA SORULMALI / DENENMEYEN / BİLİNEN SINIRLAR (bakım 27)
+- **KULLANICIYA SORULMALI — güncellemeden önce kilitlenmiş ay.** Haziran'da aynı gün 100 ödeme + 400 şüpheli yazıldı, Haziran kilitlendi, sonra program güncellendi. (A, öneri) yeni kural o aya da işler: şüpheli 300 → 400, normal 100 → 0; toplam borç, KDV, kâr aynı. (B) kilitli ay eski hâliyle kalır: 300 / 100, sonraki aylar da oradan sürer. (C) uç durum, böyle kalsın (bilinen sınır). Kâhin bugün A gibi hesaplar.
+- **SONRAKİ SÜRÜME (önceden var, kural değişmedi):** (1) borç ile Al aynı gün yazılıp Al'dan önce ödeme YOKSA kâhinin kuyruğu şüpheliyi 0 sayar, `tyk` değişmezi kırmızı olur (defter doğru); senaryoda borç Al'dan önceki güne yazılmalı. (2) aynı gün Al → ödeme → TUTARSIZ Değersiz: kâhin ödemeyi saymadan kaydın tamamını yazar (600, 520 değil); senaryoda tutar verilmeli.
+- **DENENMEYEN:** tam mutasyon (568 mutant), İstanbul saatinde rastgele ve eski birim testleri, donmuş 2.4.9 döneminde aynı gün ödeme + Al, aynı gün taksit kartı açılışı + ödeme + Al, programla karşılaştırma (ana oturum).

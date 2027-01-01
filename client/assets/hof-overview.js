@@ -44,10 +44,6 @@
     const now = new Date();
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
   };
-  const clock = iso => {
-    const date = new Date(iso);
-    return Number.isNaN(date.getTime()) ? "" : `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
-  };
   // v2.0.10: ANLIK DURUM kartı yalnız yönetici ekranında (overview.card). Finans raporları (overview.view) kişiye
   // verilebilir; yalnız Raporlar penceresini açar.
   const canCard = () => HOF.can("overview.card");
@@ -114,16 +110,18 @@
     const out = [];
     if (HOF.can("invoices.view")) {
       const label = HOF.uiLabel?.("side.invoices", "Fatura") || "Fatura";
-      const t = extra.open?.totals;
+      // Geçen yıldan devreden açık faturanın listede satırı yoktur (belge arşivde); sayısı ve tutarı ayrı gelir.
+      const carried = extra.open?.carried || { count: 0, open: 0, overdue: 0 };
+      const t = extra.open?.totals && { open: extra.open.totals.open + carried.open, overdue: extra.open.totals.overdue + carried.overdue, count: extra.open.total + carried.count };
       out.push(
         t
           ? {
               id: "invoices",
               label,
-              badge: extra.invoices?.total,
+              badge: extra.invoices && extra.invoices.total + (extra.invoices.carried?.count || 0),
               value: moneyHtml(t.open, { compact: true }),
-              sub: `${extra.open.total ? "Açık satış faturası" : "Açık satış faturası yok"}${t.overdue > 0.005 ? `<br>${flag(`${shortMoney(t.overdue)} vadesi geçmiş`, true)}` : ""}`,
-              title: `Ödenmemiş ${count(extra.open.total)} satış faturasının kalanı ${money(t.open)}; vadesi geçmiş ${money(t.overdue)}. ${label} penceresindeki Açık Bakiye ve Vadesi Geçmiş ile aynıdır (taksitli faturalar dahil).`,
+              sub: `${t.count ? "Açık satış faturası" : "Açık satış faturası yok"}${t.overdue > 0.005 ? `<br>${flag(`${shortMoney(t.overdue)} vadesi geçmiş`, true)}` : ""}`,
+              title: `Ödenmemiş ${count(t.count)} satış faturasının kalanı ${money(t.open)}; vadesi geçmiş ${money(t.overdue)}. ${label} penceresindeki Açık Bakiye ve Vadesi Geçmiş ile aynıdır (taksitli${carried.count ? " ve geçen yıldan devreden" : ""} faturalar dahil).`,
             }
           : waiting("invoices", label, extra.open),
       );
@@ -318,7 +316,8 @@
     const actions = {
       report: `<button type="button" class="hof-pulse-report" data-pulse="report">${ICONS.report}<span>Rapor Al</span></button>`,
       toggle: `<button type="button" class="hof-pulse-toggle" data-pulse="toggle" aria-expanded="${collapsed ? "false" : "true"}" title="${collapsed ? "Kartı büyüt" : "Kartı küçült"}" aria-label="${collapsed ? "Anlık durum kartını büyüt" : "Anlık durum kartını küçült"}">${collapsed ? ICONS.expand : ICONS.collapse}</button>`,
-      time: `<span class="hof-pulse-time" title="${live ? "Canlı: her giriş ve çıkışta kendiliğinden yenilenir" : "Sunucuya bağlanılamıyor; bağlantı gelince yenilenir"}">${live ? `canlı · ${esc(clock(data.at))}` : "bağlantı bekleniyor"}</span>`,
+      // Bağlantı varken yazı yok (kullanıcı, 01.01.2027: kutuların yenilendiği an "duran saat" sanılıyordu); saat solda, tarihin yanında.
+      time: live ? "" : '<span class="hof-pulse-time" title="Sunucuya bağlanılamıyor; bağlantı gelince yenilenir">bağlantı bekleniyor</span>',
     };
     const onTop = renderTop(actions, collapsed);
     const columns = String(list.length || 1);
@@ -337,14 +336,14 @@
     }
     place(welcome, node);
   }
-  // 2.5.6: "Rapor Al", küçültme düğmesi ve canlılık yazısı üst satırda (kutularla aynı koşul, aynı data-pulse). Kap yoksa (eski ekran) false: başlıkta çizilirler.
+  // 2.5.6: "Rapor Al", küçültme düğmesi ve bağlantı uyarısı üst satırda (kutularla aynı koşul, aynı data-pulse). Kap yoksa (eski ekran) false: başlıkta çizilirler.
   function renderTop(actions, collapsed = false) {
     const report = HOF.home?.slot("top-report");
     const toggle = HOF.home?.slot("top-collapse");
     if (!report || !toggle) return false;
     const name = collapsed ? "Kutuları Göster" : "Kutuları Küçült";
     const toggleHtml = actions
-      ? `<button type="button" class="hof-pulse-toggle" data-pulse="toggle" aria-expanded="${!collapsed}" aria-label="${name}" title="Anlık Durum: ${name}">${collapsed ? ICONS.down : ICONS.up}<span>${name}</span></button>${actions.time.replace('class="hof-pulse-time"', `class="hof-pulse-time${live ? "" : " is-offline"}"`)}`
+      ? `<button type="button" class="hof-pulse-toggle" data-pulse="toggle" aria-expanded="${!collapsed}" aria-label="${name}" title="Anlık Durum: ${name}">${collapsed ? ICONS.down : ICONS.up}<span>${name}</span></button>${actions.time}`
       : "";
     const reportHtml = actions ? `<button type="button" class="hof-pulse-report" data-pulse="report">${shape("report", 18, 1.8)}<span>Rapor Al</span></button>` : "";
     for (const [slot, html] of [[report, reportHtml], [toggle, toggleHtml]]) {
@@ -889,7 +888,8 @@
         { label: "Ödenecek (verilen)", html: moneyHtml(sum.out.open.amount), help: `${sum.out.open.count} evrak`, tone: "is-out" },
         { label: "Vadesi Geçmiş", html: moneyHtml(sum.in.overdue.amount + sum.out.overdue.amount), help: `${sum.in.overdue.count + sum.out.overdue.count} evrak`, tone: sum.in.overdue.count + sum.out.overdue.count ? "is-bad" : "" },
         { label: "7 Gün İçinde", html: moneyHtml(sum.in.today.amount + sum.in.soon.amount + sum.out.today.amount + sum.out.soon.amount), help: "bugün dahil" },
-        { label: "Listelenen", html: moneyHtml(d.listed.amount), help: `${d.listed.count} evrak` },
+        // Alınanla verilen birbirine eklenmez (S-258-16).
+        d.listed.in && d.listed.out ? { label: "Listelenen", html: `${d.listed.count} evrak`, help: `alınan ${money(d.listed.in)} · verilen ${money(d.listed.out)}` } : { label: "Listelenen", html: moneyHtml(d.listed.amount), help: `${d.listed.count} evrak` },
       ])}
       <div class="hof-rep-table"><table class="hof-table"><thead><tr><th>Vade</th><th>Evrak</th><th>No / Banka</th><th>Kimden / Kime</th><th>Durum</th><th class="num">Tutar</th></tr></thead><tbody>${rows || '<tr><td colspan="6" class="hof-empty">Bu süzgeçte evrak yok.</td></tr>'}</tbody></table></div>
       ${d.hasMore ? `<p class="hof-rep-note">Ekranda ilk ${d.cheques.length.toLocaleString("tr-TR")} evrak; tamamı PDF ve Excel'de.</p>` : ""}`;
@@ -929,7 +929,7 @@
     if (ref.type === "record" && ref.key) {
       if (ref.current === false) return HOF.toast(`Bu kayıt “${ref.sessionName || "başka bir"}” sayfasında. ${HOF.home ? "Tablonun başındaki sayfa düğmesinden" : "Ortadaki sayfa şeridinden"} o sayfayı açıp bakın.`, { type: "info" });
       report?.modal?.close();
-      return HOF.revealRecord?.(ref.key);
+      return HOF.revealRecord?.(ref.key, { tab: ref.tab || "", names: [ref.person] });
     }
   }
   function onReportClick(event) {
