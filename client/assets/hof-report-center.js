@@ -401,8 +401,9 @@
     box.style.maxHeight = room >= 160 ? `${Math.floor(room)}px` : "";
     // 2.5.1 M1 küçük tur (KDV Özeti; baş mimarın ekran yürüyüşü): çok satırlı tablo altı bir bütün olarak altta sabit (satırlar üst üste binmez). Kutuda başlık ve en az iki
     // belge satırına yer kalmıyorsa (çok alçak pencere) sabitlenmez — tablonun sonunda durur, belge satırlarını örtmez.
-    // Mali tabloların ve Büyük Defter'in alt satırları da bir bütündür (alçak telefonda tablo tek satıra iniyordu).
-    if (box.matches(".is-kdv, .is-toplamli, .is-mali")) {
+    // Mali tabloların ve Büyük Defter'in alt satırları telefonda bir bütündür (tablo tek satıra iniyordu); geniş ekranda toplam her zaman altta görünür.
+    if (box.matches(".is-mali") && window.innerWidth > 720) box.classList.remove("is-foot-free");
+    else if (box.matches(".is-kdv, .is-toplamli, .is-mali")) {
       const foot = box.querySelector("tfoot");
       box.classList.toggle("is-foot-free", Boolean(foot) && foot.offsetHeight > box.clientHeight - 96);
     }

@@ -270,22 +270,23 @@ bolum("G1", "Faturadan tahsilat: POS, borç bilgisi", async o => {
   await o.hareket(d.id, { kind: "credit", amount: "100", method: undefined });
   await s.tahsilatAc(f6.id);
   esit(await s.deger(`${form} input[name="amount"]`), "400", "[G1-6] kutu faturanın açığı");
+  const aciklama = kim => kim.metin(`${form} label:has(input[name="amount"]) small`); // 2.5.8: borç cümlesi tutar kutusunun altında
   const cumle = "Müşterinin borcu ₺300,00, ₺100,00'yi Mahsup Et ile bu faturadan düşebilirsiniz.";
-  icinde(await s.pencereMetni(), cumle, "[G1-6] cümle (nakit)");
+  icinde(await aciklama(s), cumle, "[G1-6] cümle (nakit)");
   await s.cek("borc-bilgisi");
   for (const yol of ["card", "bank"]) {
     await s.sec(`${form} select[name="method"]`, yol);
-    icinde(await s.pencereMetni(), cumle, `[G1-6] cümle durur (${yol})`);
+    icinde(await aciklama(s), cumle, `[G1-6] cümle durur (${yol})`);
   }
   await s.kapatHepsi();
   await o.hareket(d.id, { kind: "credit", amount: "400", method: undefined });
   await s.tahsilatAc(f6.id);
-  icinde(await s.pencereMetni(), "Müşterinin borcu yok, ₺400,00'yi Mahsup Et ile bu faturadan düşebilirsiniz.", "[G1-7] borç yok");
+  icinde(await aciklama(s), "Müşterinin borcu yok, ₺400,00'yi Mahsup Et ile bu faturadan düşebilirsiniz.", "[G1-7] borç yok");
   await s.kapatHepsi();
   // Mahsup edemeyen kullanıcı: borç bilgisi var, yapamayacağı iş ve ₺0,00 yazmaz.
   const tahsildar = await o.kullanici("tahsildar", "personel", { add: ["accounts.collect", "invoices.view"], remove: ["accounts.manage", "invoices.manage"] });
   await tahsildar.tahsilatAc(f6.id);
-  const metin = await tahsildar.pencereMetni();
+  const metin = await aciklama(tahsildar);
   ok(metin.includes("Müşterinin borcu yok.") && !metin.includes("Mahsup Et"), `[G1-7] mahsup yetkisi olmayan: ${metin.slice(0, 260)}`);
   await tahsildar.kapatHepsi();
 });
