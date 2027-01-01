@@ -186,6 +186,7 @@ try {
     // Silindikten sonra: aynı alış numarası yeniden girildi, stok başka satışla azaldı.
     await belge({ name: "Hizmet", qty: 1, unitPrice: 20 }, { kind: "purchase", number: "AL-9" });
     await belge({ itemId: vida.id, qty: 9, unitPrice: 1 });
+    await o.page.reload({ waitUntil: "load" });
     await ac(o.page);
     const ilk = (await satirlar(o.page))[0];
     ok(ilk.includes("3 belge birlikte silindi") && ilk.includes("Satış Faturası: 2 belge, ₺4.080,00") && ilk.includes("Alış Faturası: 1 belge, ₺300,00"), ilk);
@@ -233,6 +234,7 @@ try {
     await must("hesap sil", api.del(`${W}/bank/accounts/${hesap}`));
     const kisi = await must("personel", api.post(`${W}/staff`, { fullName: "Zehra Çalışkan", position: "Muhasebe" }));
     await must("personel sil", api.del(`${W}/staff/${kisi.id}`));
+    await o.page.reload({ waitUntil: "load" });
     await ac(o.page);
     await shot("8-yeni-turler");
     for (const [ad, tur, not] of [["Zehra Çalışkan", "Personel Kartı", "30 gün saklanır"], ["Örnek · Kapanan", "Banka Hesabı", "açılış bakiyesi aynı gün ve tutarla"], ["Yıldız Sitesi", "Taksit Grubu", "geri döner"], ["1. taksit · 100,00 TL", "Taksit", "bağlı tahsilatlar"]]) {

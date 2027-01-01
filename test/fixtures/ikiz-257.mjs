@@ -53,8 +53,8 @@ export const YOLLAR = {
   "nakit-iade-sil-geri": { hazir: "nakit-iade", hedef: "nakit-iade-siler", geri: "geri-yukle" },
   "siparis-fatura-sil-geri": { hazir: "siparis-fatura", hedef: "siparis-fatura-siler", geri: "geri-yukle" },
   // 2.5.8 (S-258-34 = A): silinen tek taksit ve kaldırılan mahsup.
-  "tek-taksit-sil-geri": { hazir: "kart", hedef: "tek-taksit-siler", geri: "geri-yukle" },
-  "mahsup-kaldir-geri": { hazir: "mahsup", hedef: "mahsup-kaldir", geri: "geri-yukle" },
+  "tek-taksit-sil-geri": { hazir: "kart", hedef: "tek-taksit-siler", geri: "geri-yukle", ayrinti: "taksit" },
+  "mahsup-kaldir-geri": { hazir: "mahsup", hedef: "mahsup-kaldir", geri: "geri-yukle", ayrinti: "mahsup" },
   // 2.5.8 Siparişten fatura: açık hesap ya da "Önce Avansı Düş" ile taksitli; geri alınınca siparişin kalanı da ikiziyle aynıdır (iade kalanı hiç değiştirmez).
   "siparis-fatura-iptal": { hazir: "siparis", hedef: "siparis-fatura", geri: "fatura-iptal" },
   "siparis-fatura-sil": { hazir: "siparis", hedef: "siparis-fatura", geri: "fatura-sil" },
@@ -288,7 +288,8 @@ async function taraf({ now, company = "" }) {
   };
   T.yap = (o, x, gun) => adimlar[x.a](o, x, gun);
   T.geriAl = (ad, id, o) => geriler[ad](id, o);
-  T.oku = async (o, geriAlinan = "") => {
+  // ayrinti: bakiyeyi ve kartın dört sayısını değiştirmeyen geri almada bakılan yer — "taksit" kartların taksitleri, "mahsup" faturaların ödenme durumu.
+  T.oku = async (o, geriAlinan = "", ayrinti = "") => {
     const d = await ok("cari oku", api.get(w(`accounts/${o.C}`)));
     // Taksitli faturanın kendi kartı da okunur; geri alınan faturanınki ikizde hiç yoktur, okunmaz.
     const kart = [...o.kart, ...o.belge.filter(b => b.kart && b.id !== geriAlinan).map(b => b.kart)].map(id => {
@@ -297,7 +298,10 @@ async function taraf({ now, company = "" }) {
     });
     const siparis = [];
     for (const { id } of o.siparis) siparis.push((await ok("sipariş oku", api.get(w(`offers/${id}`)))).lines.map(l => `kalan ${l.remaining} taslak ${l.draft} fazla ${l.over}`).join());
-    return { bakiye: kurus(d.totals.balance), gecikmis: kurus(d.totals.overdueDebt), kart, ...(siparis.length ? { siparis } : {}) };
+    const ek = [];
+    if (ayrinti === "taksit") for (const id of o.kart) ek.push((await ok("kart oku", api.get(w(`plans/${id}`)))).items.map(t => [t.dueDate, kurus(t.amount), kurus(t.paid)].join("/")).join());
+    if (ayrinti === "mahsup") ek.push(...(await ok("faturalar", api.get(w(`invoices?accountId=${o.C}`)))).invoices.map(f => [f.kind, kurus(f.tryPayable), kurus(f.paid), kurus(f.open), f.payState].join("/")).sort());
+    return { bakiye: kurus(d.totals.balance), ...(ek.length ? { ayrinti: ek } : {}), gecikmis: kurus(d.totals.overdueDebt), kart, ...(siparis.length ? { siparis } : {}) };
   };
   /** Bütün dosya: { "kasa cash": kuruş, "stok": miktar, "defter 120": kuruş … }. */
   T.dosya = async () => {
@@ -401,11 +405,11 @@ export async function ikizKos({ tohum = 1, adet = 40, yollar = Object.keys(YOLLA
         rapor.retler[`${dizi.yol} ${ret}`] = (rapor.retler[`${dizi.yol} ${ret}`] || 0) + 1;
         continue;
       }
-      const [oa, ob] = [await A.oku(a, a.kimlik[dizi.hedef]), await B.oku(b)];
+      const [oa, ob] = [await A.oku(a, a.kimlik[dizi.hedef], YOLLAR[dizi.yol].ayrinti), await B.oku(b, "", YOLLAR[dizi.yol].ayrinti)];
       const kapanan = a.kart.map((id, i) => icinde.includes(id) && oa.kart[i].endsWith("/closed"));
       const kararli = kapanan.some(Boolean); // S206 / S210 / S211 = A
       const kartFarki = oa.kart.join() !== ob.kart.join();
-      const fark = tekYanli ? (kararli ? [] : [tekYanli]) : [oa.bakiye !== ob.bakiye && "bakiye", !kararli && oa.gecikmis !== ob.gecikmis && "Gecikmiş Borç", !kararli && kartFarki && "kart", String(oa.siparis) !== String(ob.siparis) && "kalan", ...Object.keys(dosya)].filter(Boolean);
+      const fark = tekYanli ? (kararli ? [] : [tekYanli]) : [oa.bakiye !== ob.bakiye && "bakiye", !kararli && oa.gecikmis !== ob.gecikmis && "Gecikmiş Borç", !kararli && kartFarki && "kart", String(oa.siparis) !== String(ob.siparis) && "kalan", String(oa.ayrinti) !== String(ob.ayrinti) && "taksit ya da ödenme durumu", ...Object.keys(dosya)].filter(Boolean);
       if (fark.length) {
         art("fark");
         const satir = { no: no + 1, yol: dizi.yol, fark, dosya, adim: yaz(dizi), a: oa, b: ob, dizi };
@@ -470,7 +474,7 @@ export async function ikizDevir({ yollar }) {
       const x = { a: hedef, t: 7350, k: "2027-01-12", p: ["kart-sil", "tek-taksit-siler"].includes(hedef) ? son("kart") : 0, i: 1, c: hedef === "cek-sil" ? son("cek") : 0, f: 0, s: 0, avans: true, h: son("tahsilat"), n: 2, ilk: "2027-01-15", pesin: 2000, nakit: 7350, vade: "2027-02-15" };
       const id = await A.yap(A.O[yol], x, gun);
       await A.geriAl(geri, id, A.O[yol]);
-      sonuc.push({ yol, a: await A.oku(A.O[yol], id), b: await B.oku(B.O[yol]) });
+      sonuc.push({ yol, a: await A.oku(A.O[yol], id, YOLLAR[yol].ayrinti), b: await B.oku(B.O[yol], "", YOLLAR[yol].ayrinti) });
     }
     return { sonuc, once, dosya: farkOf(await A.dosya(), await B.dosya()) };
   } finally {
