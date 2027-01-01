@@ -21,10 +21,12 @@ export function createReturnRecut({ store, audit, plans, sources }) {
     return cards;
   }
   function changedByHand(ids, since) {
-    const rows = store.all(`SELECT entity_id AS id, type, payload_json AS json FROM audit_events WHERE created_at > ? AND type IN (${BY_HAND.map(() => "?").join(", ")})`, since, ...BY_HAND);
+    const rows = store.all(`SELECT rowid AS seq, entity_id AS id, type, payload_json AS json FROM audit_events WHERE created_at > ? AND type IN (${BY_HAND.map(() => "?").join(", ")})`, since, ...BY_HAND);
     return rows.some(row => {
       const { planId = "", previous, total, reason = "" } = JSON.parse(row.json || "{}");
       // reason: kartı programın kapattığı / yeniden açtığı kayıt; Kartı Düzelt'te yoktur.
+      // Silinip Silinenler'den geri gelen taksit hiç silinmemiş gibidir (S-258-34 = A).
+      if (row.type === "plan.item.deleted" && store.get("SELECT 1 AS found FROM audit_events WHERE entity_id = ? AND type = 'plan.item.restored' AND rowid > ?", row.id, row.seq)) return false;
       if (row.type === "plan.updated") return ids.includes(row.id) && !reason && Math.abs((Number(previous?.total) || 0) - (Number(total) || 0)) > 0.005;
       return ids.includes(row.id) || ids.includes(planId);
     });
