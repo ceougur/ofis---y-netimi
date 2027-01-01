@@ -256,9 +256,7 @@
       box?.remove();
       return;
     }
-    // 2.5.8 (T3-50): satırsız sayfadan dönünce React başlığı ve alanları panelin sonuna ekler; kutu başlığın üstünde kaldıysa yeniden yerine konur.
-    const aboveHeader = box && box.compareDocumentPosition(panel.querySelector(".detail-header")) & Node.DOCUMENT_POSITION_FOLLOWING;
-    if (box && box.dataset.key === selected.key && !aboveHeader) return;
+    if (box && box.dataset.key === selected.key) return;
     box?.remove();
     box = HOF.el("div", { class: "hof-flag-box", "data-hof-ui": "", "data-key": selected.key });
     box.innerHTML = `<b>⚠ Bu kayıt içeri alınırken işaretlendi:</b> <span>${HOF.esc(row.__hofFlag)}</span><small>Kayıt takvime, son tarih uyarılarına ve göstergelere girmez. Değerleri düzeltin; doğruysa <b>Sorun Yok</b> deyin.</small>${HOF.can("records.edit") ? '<button type="button" class="hof-button hof-button-small" data-unflag>Sorun Yok</button>' : ""}`;

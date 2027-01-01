@@ -144,7 +144,7 @@ describe("T1-37 — Hangi Taksite: seçilenin tam yazısı kapalı kutudan da ok
 });
 
 describe("T3-50 / T4-31 — satırsız sayfadan dönünce kart alanları Belgeler'in üstünde kalır", () => {
-  /** Kartın paneli: yalnız kardeş sırası. React'in işi aynen: alanları kaldırır, yeniden çizince yerine koyacağı kardeşi olmadığından SONA ekler. */
+  /** Kartın paneli: yalnız kardeş sırası. React'in işi tarayıcıda okunduğu gibi: ilk çocuk (başlık ya da boş yazı) yerinde ad değiştirir; alanlar ve düğmeler kaldırılır, yeniden çizince SONA eklenir. */
   function kur({ isaretli = [] } = {}) {
     const tasinan = [];
     class Dugum {
@@ -168,7 +168,14 @@ describe("T3-50 / T4-31 — satırsız sayfadan dönünce kart alanları Belgele
       setAttribute() {}
     }
     const panel = new Dugum("detail-panel");
-    const react = adlar => { for (const ad of ["detail-header", "dynamic-detail-grid", "detail-actions", "empty-state"]) panel.querySelector(`.${ad}`)?.kopar(); for (const ad of adlar) panel.appendChild(new Dugum(ad)); };
+    panel.appendChild(new Dugum("empty-state"));
+    const react = secili => {
+      panel.cocuk.find(node => ["detail-header", "empty-state"].includes(node.ad)).ad = secili ? "detail-header" : "empty-state";
+      for (const ad of ["dynamic-detail-grid", "detail-actions"]) {
+        panel.querySelector(`.${ad}`)?.kopar();
+        if (secili) panel.appendChild(new Dugum(ad));
+      }
+    };
     let anahtar = "";
     const HOF = {
       detailPanel: () => panel, selectedCase: () => (panel.querySelector(".detail-header") ? { key: anahtar, panel } : null), el: (_, oz) => { const dugum = new Dugum(oz.id || oz.class); if (oz["data-key"]) dugum.dataset.key = oz["data-key"]; return dugum; }, data: { rows: isaretli.map(key => ({ __hofKey: key, __hofFlag: "Tarih okunamadı" })) }, esc, home: null, can: () => true, modules: {},
@@ -193,8 +200,8 @@ describe("T3-50 / T4-31 — satırsız sayfadan dönünce kart alanları Belgele
     };
     return {
       tasinan, sira: () => panel.cocuk.map(node => node.ad), bul: ad => panel.querySelector(`.${ad}`),
-      sec: key => { const ayni = Boolean(anahtar) && panel.querySelector(".detail-header"); anahtar = key; if (!ayni) react(["detail-header", "dynamic-detail-grid", "detail-actions"]); ciz(); },
-      bosSayfa: () => { react(["empty-state"]); ciz(); },
+      sec: key => { const ayni = Boolean(anahtar) && panel.querySelector(".detail-header"); anahtar = key; if (!ayni) react(true); ciz(); },
+      bosSayfa: () => { react(false); ciz(); },
     };
   }
   const DOGRU = ["detail-header", "hof-case-actions", "dynamic-detail-grid", "detail-actions", "hof-documents", "hof-activity"];
