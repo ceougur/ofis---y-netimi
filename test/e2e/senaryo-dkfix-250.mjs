@@ -8,6 +8,8 @@
 //   C) S235 = B: aynı, Düzenle'de Açık Hesap (Vadeli) seçilir → onayda "Bu faturanın kapatılmış taksit kartı kaldırılır; kalan borç faturanın vadesiyle açık hesapta izlenir." → Vazgeç
 //      (kayıt yok — kart kapalı kalır).
 //   D) Denetim: kartı AÇIK taksitli faturada Düzenle onayında bu cümleler YOK.
+//   F–H) 2.5.8 (G24): açık kartın taksitine elle vade ve açıklama verilmiş; ödeme planı ya da fatura tarihi değişince onay "elle verdiğiniz vade, tutar ve açıklamalar silinir" der,
+//      yalnız miktar değişince ya da hiçbir şey değişmeyince demez.
 // Çıkış: "N geçti, M kaldı".
 import fs from "node:fs";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -20,7 +22,7 @@ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = process.env.DEPO ? path.resolve(process.env.DEPO) : path.resolve(HERE, "..", "..");
 const imp = rel => import(pathToFileURL(path.join(ROOT, rel)).href);
-const { installPageClock, ADMIN_PASSWORD } = await imp("test/helpers.mjs");
+const { installPageClock, moveClock, ADMIN_PASSWORD } = await imp("test/helpers.mjs");
 const { CURRENT, bootVersion } = await imp("test/guvenilirlik/surumler.mjs");
 
 const OUT = process.env.EKRAN_DIR || path.join(HERE, "artifacts", "senaryo-dkfix-250");
@@ -125,7 +127,7 @@ async function openPlanCard(planId, status = "all") {
 // Düzenle → kalan ödeme (rest: "installments" Taksitlendir / "open" Açık Hesap (Vadeli) — tıklanır) → Değişiklikleri Kaydet → onay metni. answer: "yes" (kaydet) / "no" (Vazgeç).
 // GÖZLEM (önceden var — v2.4.9'dan): kaydedilmiş taksitli faturanın Düzenle formu kalan ödemeyi 'Açık Hesap (Vadeli)' seçili açar (istemcinin payFrom'u payment.rest === "installments"
 // arar; kaydedilmiş belgede rest tutardır, mode "installments"). Açılıştaki seçim `opened` olarak döner.
-async function modifyAsk(id, { rest = "", count = "", answer = "yes" } = {}) {
+async function modifyAsk(id, { rest = "", count = "", qty = "", date = "", answer = "yes" } = {}) {
   await openInvoiceCard(id);
   await page.click(`${inv} [data-act="modify"]`);
   await page.waitForSelector(`${inv} [data-act="issue"]`, { timeout: 15000 });
@@ -137,6 +139,11 @@ async function modifyAsk(id, { rest = "", count = "", answer = "yes" } = {}) {
   }
   if (count) {
     await page.fill(`${inv} [data-payf="installments.count"]`, count);
+    await page.keyboard.press("Tab");
+    await human();
+  }
+  for (const [field, value] of [["qty", qty], ["issueDate", date]]) if (value) {
+    await page.fill(`${inv} [data-f="${field}"]`, value);
     await page.keyboard.press("Tab");
     await human();
   }
@@ -281,6 +288,69 @@ try {
     await answer();
     console.log(`    GÖZLEM: açılışta seçili '${opened}'; kayıttan sonra faturanın kartı '${planOf(f) || "(yok)"}', eski kart ${JSON.stringify(planRow(p))}, bakiye ${(await totals(E)).balance}`);
     await shot("gozlem-acik-kart-duzenle-sonrasi");
+  });
+
+  // 2.5.8 (G24): elle dokunulmuş açık kart. touch: ikinci taksit 25.11'e alınır, "söz verdi" yazılır.
+  const itemsOf = id => app.store.all("SELECT due_date AS d, amount AS a, note AS n FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq", id).map(row => `${row.d} ${row.a}${row.n ? ` ${row.n}` : ""}`).join(" | ");
+  const touch = async (planId, no, body) => (tick(), must("taksit", api.put(`${W}/plans/${planId}/items/${(await must("kart", api.get(`${W}/plans/${planId}`))).items[no - 1].id}`, body)));
+  const SPLIT = "Bu faturanın taksitleri yeni ödeme planına göre eşit bölünür; taksitlere elle verdiğiniz vade, tutar ve açıklamalar silinir.";
+  const GONE = "Bu faturanın taksit kartı kaldırılır; taksitlere elle verdiğiniz vade, tutar ve açıklamalar silinir.";
+  const LOST = "elle verdiğiniz";
+
+  await step("F) G24 — elle vade ve açıklama verilmiş açık kart: değişiklik yokken ve yalnız miktar değişince cümle yok; taksit sayısı değişince var", async () => {
+    const F = await acc("Ekran Elle Vade Müşterisi");
+    const f = await goods(F, "2026-10-08", 3, { rest: "installments", installments: { count: 3, firstDue: "2026-10-12" } });
+    const p = planOf(f);
+    await touch(p, 2, { dueDate: "2026-11-25", note: "söz verdi" });
+    const ayni = await modifyAsk(f, { answer: "no" });
+    ok(/Değişiklikler Kaydedilsin mi\?/.test(ayni.ask) && !ayni.ask.includes(LOST), `değişiklik yokken cümle yok: ${ayni.ask.slice(0, 300)}`);
+    await ayni.answer();
+    const miktar = await modifyAsk(f, { qty: "4" });
+    ok(/1\.200,00/.test(miktar.ask) && !miktar.ask.includes(LOST), `yalnız miktar 3 → 4: cümle yok: ${miktar.ask.slice(0, 300)}`);
+    await miktar.answer();
+    ok(planOf(f) === p && itemsOf(p) === "2026-10-12 300 | 2026-11-25 300 söz verdi | 2026-12-12 600", `elle verilen vade ve açıklama duruyor (veri tabanı): ${itemsOf(p)}`);
+    const { ask, answer } = await modifyAsk(f, { count: "4" });
+    ok(ask.includes(SPLIT) && !ask.includes(GONE), `onayda: "${SPLIT}" — ${ask.slice(0, 420)}`);
+    for (const [width, height] of [[1366, 768], [390, 844], [1440, 1000]]) {
+      await page.setViewportSize({ width, height });
+      await human();
+      await shot(`g24-taksit-sayisi-onayi-${width}`);
+    }
+    await answer();
+    ok(planOf(f) !== p && itemsOf(planOf(f)) === "2026-10-12 300 | 2026-11-12 300 | 2026-12-12 300 | 2027-01-12 300", `kaydedince söylendiği gibi yeniden bölündü (veri tabanı): ${itemsOf(planOf(f))}`);
+    ok((await totals(F)).balance === 1200, "bakiye 1.200");
+    const sonra = await modifyAsk(f, { count: "5", answer: "no" });
+    ok(!sonra.ask.includes(LOST), `yeni kartta elle dokunulmadı: cümle yok: ${sonra.ask.slice(0, 300)}`);
+    await sonra.answer();
+  });
+
+  await step("G) G24 — Açık Hesap seçilince onay kartın kaldırılacağını ve elle verilenlerin silineceğini söyler; Vazgeç → kart durur", async () => {
+    const G = await acc("Ekran Elle Vade Açık Hesap");
+    const f = await goods(G, "2026-10-08", 3, { rest: "installments", installments: { count: 3, firstDue: "2026-10-12" } });
+    const p = planOf(f);
+    await touch(p, 2, { dueDate: "2026-11-25", note: "söz verdi" });
+    const { ask, answer } = await modifyAsk(f, { rest: "open", answer: "no" });
+    ok(ask.includes(GONE) && !ask.includes(SPLIT), `onayda: "${GONE}" — ${ask.slice(0, 420)}`);
+    await shot("g24-acik-hesap-onayi");
+    await answer();
+    ok(planRow(p).status === "active" && !planRow(p).deletedAt && itemsOf(p).includes("2026-11-25 300 söz verdi"), "Vazgeç: kart ve elle verilen vade durdu (veri tabanı)");
+  });
+
+  await step("H) G24 — fatura tarihi öne alınmış taksitin ilerisine alınınca onay söyler", async () => {
+    const H = await acc("Ekran Erken Vade");
+    const f = await goods(H, "2026-10-08", 3, { rest: "installments", installments: { count: 3, firstDue: "2026-10-12" } });
+    await touch(planOf(f), 1, { dueDate: "2026-10-09" });
+    await closeAll();
+    await moveClock(app.config.now, page, "2026-10-10T12:00:00+03:00");
+    await page.reload();
+    await page.waitForSelector("#hof-sidecard", { timeout: 60000 });
+    const once = await modifyAsk(f, { date: "2026-10-09", answer: "no" });
+    ok(!once.ask.includes(LOST), `tarih en erken taksitle aynı gün: cümle yok: ${once.ask.slice(0, 300)}`);
+    await once.answer();
+    const { ask, answer } = await modifyAsk(f, { date: "2026-10-10" });
+    ok(ask.includes(SPLIT), `onayda: "${SPLIT}" — ${ask.slice(0, 420)}`);
+    await answer();
+    ok(itemsOf(planOf(f)) === "2026-10-12 300 | 2026-11-12 300 | 2026-12-12 300", `kaydedince yeniden bölündü (veri tabanı): ${itemsOf(planOf(f))}`);
   });
 
   const integrity = await must("Mutabakat Testi", api.get(`${W}/ledger/integrity`));

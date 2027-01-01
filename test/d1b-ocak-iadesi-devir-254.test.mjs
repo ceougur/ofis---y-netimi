@@ -9,7 +9,8 @@
 //   Mahsup Et'in tek arşiv tarafını tanımayan Mutabakat: MH1 (karşı fatura), MH2 (fatura), MH3 (Alacak Yaz); başvurusuz boş bağı da doğru sayan Mutabakat: MH'nin son adımı.
 // ÜÇÜNCÜ TUR (bağımsız kontrolün bulgusu; kullanıcı kararı S-254-D1B-FREN = A): çevrilen bağın künyesini devrin satırı olarak yazan kod İLK yenilemeyi geçer, İKİNCİSİNDE künyeyi siler — Z8 (Mutabakat kırmızı,
 //   yenileme durur), Z7, Z10, Z11 (künye sessizce kaybolur). Bu yüzden yenileme ÜST ÜSTE ÜÇ KEZ koşar ve her birinden sonra bütün sayılar + künyeler okunur.
-// BİLİNEN SINIR (2.5.2'den beri): böyle bir iade devirden SONRA iptal edilirse bakiye ve gecikmiş doğru, tutar karta değil açık faturaya döner — burada sınanmaz.
+// 2.5.8 (S-258-13 = A, ET-05): böyle bir iade devirden SONRA iptal edilir ya da düzeltilirse kesilen taksit eski yerine döner — son bölüm. Hangi yanlış kod geçerdi? Büyümeyi son taksite yazan: A
+//   (20.01'de Gecikmiş 0); değiştirilmeden kaydedilen iadeyi hem kesilmiş hem tutulan sayan: N (sınır 300); kesim kaydını silmeyen: C (kart 1.200); düzeltilen iadeyi kartta tutmayan: B ve W'nun sınırı (900 tahsilat geçer, müşteri 100 alacaklı görünür); bölünmemiş kısmı unutan: P.
 import assert from "node:assert/strict";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -18,6 +19,7 @@ import { DatabaseSync } from "node:sqlite";
 import { after, before, describe, it } from "node:test";
 import { boot } from "./banka-210-ortak.mjs";
 import { bitir, read, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
+import { DEVIR_GUNU as IKIZ_GUNU, OCAK, SUBAT, dagit, devret, elle, gorunum, iade as ikizIadesi, karttan, kartiKapat, kos as ikizKos, once as devirdenOnce, parcaliFatura, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
 import { takas } from "./fixtures/devir-d4b2-ortak.mjs";
 import { liveOf } from "./fixtures/devir-d4c1-ortak.mjs";
 import { acik, hucreKurus, islemler, saat, taksit } from "./fixtures/para-254-ortak.mjs";
@@ -396,5 +398,105 @@ describe("2.5.4 D1b — kilitli Aralık belgesiyle Ocak'ta yapılan Mahsup Et: d
   it("başvurusu silinmiş boş bağ Mutabakat'ta kırmızı kalır", () => {
     assert.equal(devirli.silinen, 1, "ön koşul: mahsubun tek arşiv başvurusu vardı");
     assert.equal(devirli.kirmizi.length, 1, JSON.stringify(devirli.kirmizi));
+  });
+});
+
+// 2.5.8 ET-05: iki dosyada aynı adımlar — biri 05.01'de 31.12'ye kilitlenir (ikiz), öbürü devredilir. Satış 900 = 3 × 300 (01.12; vade 10.01 / 10.02 / 10.03), iade Ocak'ın ilk günlerinde.
+describe("2.5.8 ET-05 — devirden önce yazılmış Ocak iadesi devirden sonra iptal edilir ya da düzeltilir: devirli = kilitli ikiz", () => {
+  const satis = taksitliFatura("01.12", 900, 3, "10.01");
+  const iadeAl = (gun, tutar) => devirdenOnce(ikizIadesi(gun, 0, tutar));
+  const iptal = (gun, sira = 0) => elle(gun, (p, o) => p.iptal(o.i[sira]));
+  const duzelt = (gun, tutar) => elle(gun, (p, o) => p.ok("iade düzenle", p.api.post(p.w(`invoices/${o.i[0]}/edit`), {
+    kind: "sale_return", accountId: o.C, originalId: o.f[0].arsiv || o.f[0].id, issueDate: "2027-01-04", lines: [{ originLineId: o.f[0].line, name: "Hizmet", qty: tutar / 10, unitPrice: 10, discountRate: 0, vatRate: 0 }],
+    payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true, cashForce: true,
+  })));
+  const taksitSil = no => devirdenOnce(elle("20.12", async (p, o) => {
+    const { items } = await p.ok("kart", p.api.get(p.w(`plans/${o.k[0]}`)));
+    await p.ok("taksit sil", p.api.del(p.w(`plans/${o.k[0]}/items/${items[no - 1].id}`)));
+  }));
+  const borcKarti = devirdenOnce(elle("02.12", async (p, o) => { o.k.push(await p.borcKarti(o.C, "2026-12-02", 900, 3, "2027-01-10")); }));
+  /** Karttan tahsilat dener; yanıt o.yanit'a yazılır. */
+  const dene = (gun, tutar) => elle(gun, async (p, o) => {
+    const res = await p.api.post(p.w(`plans/${o.k[0]}/entries`), { kind: "in", amount: String(tutar), method: "cash", date: "2027-01-14", similarOk: true, cashForce: true });
+    (o.yanit ||= []).push(res.status === 200 ? "alındı" : `${res.status} ${res.code} ${/kalan[^\d]*([\d.,]+)/i.exec(res.error || "")?.[1] || res.error}`);
+  });
+  // bekle: [20.01, 20.02] → [bakiye, Gecikmiş, kart kalanı, açık fatura adedi] (TL, elle).
+  const TAM = [[900, 300, 900, 0], [900, 600, 900, 0]];
+  const YUZ = [[800, 200, 800, 0], [800, 500, 800, 0]];
+  const H = {
+    A: { ad: "300 iade, iptal", adim: [satis, iadeAl("04.01", 300), iptal("12.01")], bekle: TAM },
+    G: { ad: "malın tamamı iade, iptal", adim: [satis, iadeAl("04.01", 900), iptal("12.01")], bekle: TAM },
+    B: { ad: "300 iade 100'e düzeltilir", adim: [satis, iadeAl("04.01", 300), duzelt("12.01", 100)], bekle: YUZ },
+    C: { ad: "düzelt, sonra iptal: kart bir kez büyür", adim: [satis, iadeAl("04.01", 300), duzelt("12.01", 100), iptal("13.01")], bekle: TAM },
+    D: { ad: "iki iade, yazılış sırasıyla iptal", adim: [satis, iadeAl("03.01", 200), iadeAl("04.01", 300), iptal("12.01", 0), iptal("13.01", 1)], bekle: TAM },
+    E: { ad: "iki iade, ters sırada iptal", adim: [satis, iadeAl("03.01", 200), iadeAl("04.01", 300), iptal("12.01", 1), iptal("13.01", 0)], bekle: TAM },
+    E1: { ad: "iki iadenin yalnız biri iptal", adim: [satis, iadeAl("03.01", 200), iadeAl("04.01", 300), iptal("12.01", 1)], bekle: [[700, 100, 700, 0], [700, 400, 700, 0]] },
+    L: { ad: "karttan 400 alınmıştı", adim: [satis, devirdenOnce(karttan("20.12", 0, 400)), iadeAl("04.01", 300), iptal("12.01")], bekle: [[500, 0, 500, 0], [500, 200, 500, 0]] },
+    K: { ad: "kart arada kapatılmış (Borçta Kalsın)", adim: [satis, iadeAl("04.01", 300), kartiKapat("08.01", 0), iptal("12.01")], bekle: [[900, 900, 900, 0], [900, 900, 900, 0]] },
+    M: { ad: "kart arada yeniden dağıtılmış (2 × 300; 20.01, 20.02): 300 eski vadesiyle geri gelir", adim: [satis, iadeAl("04.01", 300), dagit("08.01", 0, 2, "20.01"), iptal("12.01")], bekle: TAM },
+    T: { ad: "devirden sonra 200'lük ikinci iade; ilki iptal", adim: [satis, iadeAl("04.01", 300), ikizIadesi("08.01", 0, 200), iptal("12.01", 0)], bekle: [[700, 300, 700, 0], [700, 400, 700, 0]] },
+    // İadeden önceki kart: 300 (10.01), 300 (10.02), bölünmemiş 300 (faturanın gününden beri açık) → 20.01'de 600; iadenin bölünmemiş kısımdan kestiği 100 de oraya döner.
+    P: { ad: "son taksit silinmiş (300 bölünmemiş), 700 iade, iptal", adim: [satis, taksitSil(3), iadeAl("04.01", 700), iptal("12.01")], bekle: [[900, 600, 900, 0], [900, 900, 900, 0]] },
+    W: { ad: "Mevcut Borç kartında 300 iade 100'e düzeltilir", adim: [parcaliFatura("01.12", 900), borcKarti, iadeAl("04.01", 300), duzelt("12.01", 100)], bekle: YUZ },
+    W1: { ad: "Mevcut Borç kartında iptal", adim: [parcaliFatura("01.12", 900), borcKarti, iadeAl("04.01", 300), iptal("12.01")], bekle: TAM },
+    S: { ad: "düzeltilen iadeden sonra karttan 900 alınmaz, 800 alınır", adim: [satis, iadeAl("04.01", 300), duzelt("12.01", 100), dene("14.01", 900), dene("14.01", 800)], bekle: [[0, 0, 0, 0], [0, 0, 0, 0]], yanit: ["409 plan-overpay 800,00", "alındı"] },
+    N: { ad: "iade değiştirilmeden kaydedilir: kart 600 kalır, 700 alınmaz, 600 alınır", adim: [satis, iadeAl("04.01", 300), duzelt("12.01", 300), dene("14.01", 700), dene("14.01", 600)], bekle: [[0, 0, 0, 0], [0, 0, 0, 0]], yanit: ["409 plan-overpay 600,00", "alındı"] },
+    N1: { ad: "değiştirilmeden kaydedilen iade iptal edilir", adim: [satis, iadeAl("04.01", 300), duzelt("12.01", 300), iptal("13.01")], bekle: TAM },
+    // Karttan 500 alınmış, iki 400'lük iade: ikincisi karta sığmaz (kart 500'de dolu); ilki geri alınınca açılan yeri ikincisi alır — müşterinin borcu yokken karttan tahsilat alınmaz.
+    R1: { ad: "karta sığmayan ikinci iade varken ilki 300'e düzeltilir: karttan 100 alınmaz", adim: [satis, devirdenOnce(karttan("20.12", 0, 500)), iadeAl("04.01", 400), iadeAl("04.01", 400), duzelt("12.01", 300), dene("14.01", 100)], bekle: [[-300, 0, 0, 0], [-300, 0, 0, 0]], yanit: ["409 plan-paid 0,00"] },
+    R2: { ad: "aynısı, ilki iptal", adim: [satis, devirdenOnce(karttan("20.12", 0, 500)), iadeAl("04.01", 400), iadeAl("04.01", 400), iptal("12.01", 0), dene("14.01", 100)], bekle: [[0, 0, 0, 0], [0, 0, 0, 0]], yanit: ["409 plan-paid 0,00"] },
+    R3: { ad: "aynısı, ikisi de iptal: kart 900, kalan 400 son taksitte (10.02)", adim: [satis, devirdenOnce(karttan("20.12", 0, 500)), iadeAl("04.01", 400), iadeAl("04.01", 400), iptal("12.01", 0), iptal("13.01", 1)], bekle: [[400, 0, 400, 0], [400, 400, 400, 0]] },
+    R4: { ad: "aynısı, önce sığmayan iptal: ilkinin iptalinde her taksit eski yerine", adim: [satis, devirdenOnce(karttan("20.12", 0, 500)), iadeAl("04.01", 400), iadeAl("04.01", 400), iptal("12.01", 1), iptal("13.01", 0)], bekle: [[400, 0, 400, 0], [400, 100, 400, 0]] },
+    SW: { ad: "Mevcut Borç kartında 100'e düzeltilen iadeden sonra karttan 900 alınmaz, 800 alınır", adim: [parcaliFatura("01.12", 900), borcKarti, iadeAl("04.01", 300), duzelt("12.01", 100), dene("14.01", 900), dene("14.01", 800)], bekle: [[0, 0, 0, 0], [0, 0, 0, 0]], yanit: ["409 plan-overpay 800,00", "alındı"] },
+  };
+  const okunur = v => [v.bakiye / 100, v.gecikmis / 100, v.kartlar.reduce((sum, kart) => sum + kart.kalan, 0) / 100, v.acikFaturalar.length];
+  const hepsi = (gorulen, nolar = Object.keys(H)) => Object.fromEntries(nolar.map(no => [no, okunur(gorulen[no])]));
+  // İkinci bölüm: Devri Yenile iki kez; sonra 2027'nin taksitli satışı ve Ocak 2028'in iadesi, ikinci devir, iptal, 2027'nin yenilenmesi.
+  const surdur = devirli => async ({ p, O, side, company, s }) => {
+    const out = { yanit: Object.fromEntries(Object.entries(O).map(([no, o]) => [no, o.yanit])) };
+    const oku = async ad => { out[ad] = hepsi(await gorunum(p, O, { raporlu: false })); await p.mutabakat(ad); };
+    const yenile = async (yil = undefined) => { const son = await bitir(side.api, await yenileBaslat(side.api, company, yil)); assert.equal(son.state, "done", `Devri Yenile: ${JSON.stringify(son.nedenler || son).slice(0, 600)}`); };
+    await oku("önce");
+    for (const ad of ["yenile 1", "yenile 2"]) { if (devirli) await yenile(); await oku(ad); }
+    s.gun("2027-12-01");
+    for (const o of Object.values(O)) o.yeni = await p.fatura(o.C, "2027-12-01", 90, { cash: [], rest: "installments", installments: { count: 3, firstDue: "2028-01-10", everyMonths: 1 } }, { fiyat: 10 });
+    for (const o of Object.values(O)) o.k.push((await p.ok("fatura", p.api.get(p.w(`invoices/${o.yeni.id}`)))).planId);
+    s.gun("2028-01-04");
+    for (const o of Object.values(O)) o.sonIade = await p.iade(o.C, o.yeni, "2028-01-04", 30);
+    s.gun("2028-01-05");
+    if (devirli) await devret(side.api, company, "2027-12-31");
+    else await p.kilit("2027-12-31");
+    s.gun("2028-01-12");
+    for (const o of Object.values(O)) await p.iptal(o.sonIade);
+    s.gun("2028-01-20");
+    await oku("ikinci devir");
+    if (devirli) await yenile(2027);
+    await oku("ikinci devir yenilendi");
+    return out;
+  };
+  let ikiz;
+  let devirli;
+  before(async () => {
+    const kosu = secim => ikizKos({ devirli: secim, hucreler: H, okumalar: [OCAK, SUBAT], raporlu: false, sonra: surdur(secim) });
+    ikiz = await kosu(false);
+    devirli = await kosu(true);
+  }, { timeout: 900_000 });
+  assert.equal(IKIZ_GUNU, DEVIR_GUNU);
+  for (const [no, h] of Object.entries(H)) {
+    it(`(${no}) ${h.ad}`, () => {
+      for (const [ad, r] of [["ikiz", ikiz], ["devirli", devirli]]) {
+        assert.deepEqual([OCAK, SUBAT].map(gun => okunur(r[gun][no])), h.bekle, `${ad} ↔ elle: ${JSON.stringify(r[OCAK][no].kartlar)}`);
+        assert.deepEqual(r.ek.yanit[no], h.yanit, `${ad}: karttan tahsilatın yanıtı`);
+      }
+      // Mevcut Borç kartında düzeltilen iade kartta "iade" olarak durur (devirden sonra yazılan iade gibi): Toplam 900, Kalan aynı. Faturanın kendi kartında Toplam da aynıdır.
+      if (!["W", "SW"].includes(no)) assert.deepEqual([OCAK, SUBAT].map(gun => devirli[gun][no].kartlar.map(kart => kart.toplam)), [OCAK, SUBAT].map(gun => ikiz[gun][no].kartlar.map(kart => kart.toplam)), "kartın Toplam'ı");
+      assert.deepEqual([OCAK, SUBAT].map(gun => devirli[gun][no].kartlar.map(kart => kart.satirlar.map(satir => satir.split("→")[1]).filter(Number))), [OCAK, SUBAT].map(gun => ikiz[gun][no].kartlar.map(kart => kart.satirlar.map(satir => satir.split("→")[1]).filter(Number))), "taksitlerin kalanı");
+    });
+  }
+  it("Devri Yenile iki kez, ikinci devir ve onun Ocak iadesinin iptali: her sayı ikizle aynı", () => {
+    for (const ad of ["önce", "yenile 1", "yenile 2", "ikinci devir", "ikinci devir yenilendi"]) assert.deepEqual(devirli.ek[ad], ikiz.ek[ad], ad);
+    assert.deepEqual(devirli.ek["yenile 2"].A, [900, 600, 900, 0]);
+    // İki satış da 900; 2028'inkinin yalnız 10.01.2028 taksiti geldi.
+    assert.deepEqual(devirli.ek["ikinci devir yenilendi"].A, [1800, 1200, 1800, 0]);
   });
 });

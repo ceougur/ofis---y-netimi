@@ -136,6 +136,13 @@
       HOF.toastError(error);
     }
   }
+  // S-258-20: Birleşik Rapor yetkisi (Finans Raporları) olan ve birden çok şirket gören kişiye, Yönetim'e girmeden; seçili şirketi değiştirmez.
+  // Arşivde yok: rapor her şirketin çalışma yılını okur.
+  function reportHtml() {
+    if (HOF.archiveYear || !(state.companies.length > 1) || !HOF.can("overview.view")) return "";
+    const out = kind => HOF.outputButton({ kind, what: "Birleşik Rapor", href: `/api/companies/report.${kind}${kind === "pdf" ? "?inline=1" : ""}`, attrs: `${kind === "pdf" ? 'target="_blank" rel="noopener" ' : ""}data-company-report` });
+    return `<div class="hof-session-foot hof-company-report"><span>Birleşik Rapor</span>${out("pdf")}${out("xlsx")}</div>`;
+  }
   function menuHtml() {
     const rows = state.companies
       .map(
@@ -150,6 +157,7 @@
       .join("");
     return `<p class="hof-session-menu-title">Şirketler</p>
       <ul class="hof-session-list" role="menu">${rows}</ul>
+      ${reportHtml()}
       ${canManage() ? `<div class="hof-session-foot">${limitReason() ? "" : '<button type="button" class="hof-session-new" data-new>+ Yeni Şirket</button>'}<a class="hof-session-manage" href="/admin.html#companies" data-manage>Şirketleri Yönet</a></div>` : ""}
       <p class="hof-session-note">Her şirketin verisi ayrıdır; seçim yalnızca sizin ekranınızı değiştirir.</p>`;
   }
@@ -283,7 +291,8 @@
     const before = current()?.id;
     load().then(data => {
       if (data && before && data.current !== before) {
-        sessionStorage.setItem("hof-flash", "Çalıştığınız şirket yönetici tarafından kaldırıldı ya da yetkiniz değişti; ilk şirkete geçildi.");
+        // S-258-20: şirketi kalmayan kişide sayfa "Şirket Yetkisi Yok" ile açılır; geçilen şirket yoktur.
+        if (data.companies.length) sessionStorage.setItem("hof-flash", "Çalıştığınız şirket yönetici tarafından kaldırıldı ya da yetkiniz değişti; ilk şirkete geçildi.");
         location.reload();
       }
     }, () => {});

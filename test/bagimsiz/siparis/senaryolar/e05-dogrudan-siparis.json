@@ -1,0 +1,10 @@
+{"ad": "e05-dogrudan-siparis",
+ "aciklama": "Teklifsiz siparişte cari zorunlu ve var olan caridir; sipariş borç yazmaz",
+ "kural": ["K1.2", "K1.3"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S1", "cari": null, "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}], "bekle": {"sonuc": "red", "neden": "cari_zorunlu"}},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S1", "cari": "YOK", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}], "bekle": {"sonuc": "red", "neden": "cari_yok"}},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S1", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}], "bekle": {"siparis": {"S1": {"durum": "Açık", "1": ["100", "0", "0", "100"]}}, "no": {"S1": "2026/1"}, "cari": {"M1": "0"}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "10"}], "toplam": "1200.00", "bekle": {"cari": {"M1": "1200"}}}
+ ]}

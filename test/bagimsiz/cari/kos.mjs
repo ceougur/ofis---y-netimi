@@ -222,6 +222,11 @@ async function kos(senaryo) {
     if (e) ids.hareket[ad] = { cari: cariAd, id: e.id };
     else hatalar.push(`${ad}: carinin hareketlerinde bulunamadı (kimlik okunamadı)`);
   };
+  const aySonra = (gun, ay) => {
+    const [y, m, d] = gun.split("-").map(Number);
+    const son = new Date(Date.UTC(y, m - 1 + ay + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(y, m - 1 + ay, Math.min(d, son))).toISOString().slice(0, 10);
+  };
   const copBul = async (tur, ref) => {
     const cop = (await api("GET", "/api/admin/trash")).data;
     return (Array.isArray(cop) ? cop : cop?.items || []).find(x => x.kind === tur && (x.ref === ref || JSON.stringify(x).includes(ref)));
@@ -606,7 +611,22 @@ async function kos(senaryo) {
           // tedarikçiye de olsa yükümlülük) kind "out", reason yok. Mal kartı ilk kullanımda açılır.
           if (!ids.mal) ids.mal = (await api("POST", "/api/workspace/stock", { kind: "goods", code: `KAHIN-MAL${ids.malSilinen ? `-${ids.malSilinen + 1}` : ""}`, name: "Kâhin Malı", unit: "Adet", openingQty: "100000", salePrice: "100" })).data?.id;
           const neden = { stok_iade: { kind: "in", reason: "return" }, alis_iade: { kind: "out", reason: "preturn" }, stok_satis_hesap: { kind: "out" } }[a.islem];
-          durum(a, await api("POST", `/api/workspace/stock/${ids.mal}/moves`, { ...neden, qty: "1", unitPrice: tlMetin(kurusOf(a.tutar)), pay: "account", accountId: ids.cari[a.cari], date: t }));
+          const r = await api("POST", `/api/workspace/stock/${ids.mal}/moves`, { ...neden, qty: "1", unitPrice: tlMetin(kurusOf(a.tutar)), pay: "account", accountId: ids.cari[a.cari], date: t });
+          durum(a, r);
+          (ids.stokHareketi ||= {})[a.id] = r.data?.moveId;
+          break;
+        }
+        case "stok_iade_sil": {
+          // 2.5.8 bakım 55 eşlemesi (§67): faturasız iadenin satırı ürünün hareketlerinden silinir — DELETE /api/workspace/stock/:id/moves/:moveId
+          const moveId = ids.stokHareketi?.[a.iade];
+          if (!moveId) hatalar.push(`${a.id}: ${a.iade} adımının stok hareketi bilinmiyor`);
+          durum(a, await api("DELETE", `/api/workspace/stock/${ids.mal}/moves/${moveId}?cashForce=1&force=1`));
+          break;
+        }
+        case "stok_iade_geri_yukle": {
+          const moveId = ids.stokHareketi?.[a.iade];
+          const kalem = await copBul("stock-move", moveId);
+          durum(a, await api("POST", "/api/admin/trash/restore", { id: kalem?.id || `stock-move:${moveId}`, cashForce: true, force: true }));
           break;
         }
         case "stok_satis_taksit": {
@@ -662,6 +682,14 @@ async function kos(senaryo) {
           const alAdimi = senaryo.adimlar.find(x => x.islem === "supheli_al" && x.ad === a.supheli);
           if (alAdimi && P[`adim:${alAdimi.id}:durum`] === "ok" && !sp.id) hatalar.push(`${a.id}: silinecek şüpheli kaydın kimliği okunamadı (${a.supheli})`);
           durum(a, await api("DELETE", `/api/workspace/accounts/${ids.cari[sp.cari]}/doubtful/${encodeURIComponent(sp.id || "yok")}`));
+          break;
+        }
+        case "supheli_geri_yukle": {
+          // 2.5.8 bakım 54 eşlemesi (§66 Y54-5): silinen şüpheli kayıt — Silinenler › Geri Yükle
+          const sp = ids.supheli?.[a.supheli] || {};
+          const kalem = await copBul("doubtful", sp.id);
+          if (!kalem) hatalar.push(`${a.id}: silinen şüpheli kayıt Silinenler'de bulunamadı (${a.supheli})`);
+          durum(a, await api("POST", "/api/admin/trash/restore", { id: kalem?.id || `doubtful:${sp.id}`, cashForce: true }));
           break;
         }
         case "mahsup": {
@@ -765,12 +793,47 @@ async function kos(senaryo) {
           // coversBalance: true} (test çağrı satırları); kart kimliği yanıttan
           const ad = senaryo.adimlar.find(x => x.islem === "cari_ac" && x.ad === a.cari)?.isim;
           // 2.4.9 (C1.5 S2 A): tutarı sıfır kart — "Taksit kurulmadı" (gövde yalnız toplam; taksit bölümü yok — yoklama 2)
-          const r = kurusOf(a.tutar) === 0
+          // 2.5.8 bakım 55 eşlemesi (§67 'SÜRÜCÜ İÇİN'): `taksitler` — kart `tutar` kadar açılır, taksitler vadesi ve tutarıyla tek tek eklenir ("+ Taksit"); toplamları azsa kalan bölünmemiştir.
+          // 2.5.8 bakım 54 eşlemesi (KARARLAR.md §66 'SÜRÜCÜ İÇİN'): `taksitli` — kart `tutar` kadar açılır, yalnız bu kadarı taksitlere bölünür ("0" = hiç). Taksit Planı'nda "Elle" + kartta "+ Taksit".
+          const elle = a.taksitler || null;
+          const bolunen = elle ? elle.reduce((q, [, tutar]) => q + kurusOf(tutar), 0) : "taksitli" in a ? kurusOf(a.taksitli) : null;
+          const r = bolunen !== null
+            ? await api("POST", "/api/workspace/plans", { name: ad, registeredOn: t, total: tlMetin(kurusOf(a.tutar)), accountId: ids.cari[a.cari], mode: "manual", coversBalance: a.mevcut !== false })
+            : kurusOf(a.tutar) === 0
             ? await api("POST", "/api/workspace/plans", { name: ad, registeredOn: t, total: "0", accountId: ids.cari[a.cari] })
             : await api("POST", "/api/workspace/plans", { name: ad, registeredOn: t, total: tlMetin(kurusOf(a.tutar)),
               accountId: ids.cari[a.cari], mode: "auto", count: String(a.taksit || 1), firstDue: a.ilkVade, coversBalance: a.mevcut !== false });
           durum(a, r);
           ids.kart[a.ad] = { id: r.data?.id ?? r.data?.plan?.id, cari: a.cari };
+          if (elle && r.status === 200) {
+            for (const [vade, tutar] of elle) {
+              const tr = await api("POST", `/api/workspace/plans/${ids.kart[a.ad].id}/items`, { dueDate: vade, amount: tlMetin(kurusOf(tutar)) });
+              if (tr.status !== 200) hatalar.push(`${a.id}: ${vade} taksiti eklenemedi (${tr.status} ${tr.data?.error || ""})`);
+            }
+          } else if (bolunen && r.status === 200) {
+            const adet = a.taksit || 1;
+            if (bolunen % adet) hatalar.push(`${a.id}: ${a.taksitli} ${adet} taksite eşit bölünmüyor`);
+            for (let i = 0; i < adet; i++) {
+              const tr = await api("POST", `/api/workspace/plans/${ids.kart[a.ad].id}/items`, { dueDate: aySonra(a.ilkVade, i), amount: tlMetin(bolunen / adet) });
+              if (tr.status !== 200) hatalar.push(`${a.id}: ${i + 1}. taksit eklenemedi (${tr.status} ${tr.data?.error || ""})`);
+            }
+          }
+          break;
+        }
+        case "taksit_azalt": {
+          // 2.5.8 bakım 54 eşlemesi (§66 Y54-7): faturanın kendi kartında son taksitler silinir, gerekirse son kalan küçültülür (taksitlerin toplamı `taksitli` olur)
+          const pid = (await api("GET", `/api/workspace/invoices/${ids.fatura[a.fatura]}`)).data?.planId;
+          const items = (await api("GET", `/api/workspace/plans/${pid}`)).data?.items || [];
+          let fazla = items.reduce((q, it) => q + kurus(it.amount), 0) - kurusOf(a.taksitli);
+          let r = { status: 0, data: { error: "azaltılacak taksit yok" } };
+          for (const it of [...items].reverse()) {
+            if (fazla <= 0) break;
+            const tutar = kurus(it.amount);
+            r = fazla >= tutar ? await api("DELETE", `/api/workspace/plans/${pid}/items/${it.id}`) : await api("PUT", `/api/workspace/plans/${pid}/items/${it.id}`, { amount: tlMetin(tutar - fazla) });
+            if (r.status !== 200) break;
+            fazla -= Math.min(fazla, tutar);
+          }
+          durum(a, r);
           break;
         }
         case "kart_tahsilat": {
@@ -1130,6 +1193,8 @@ async function kos(senaryo) {
             if (!d) continue;
             Object.assign(P, { [`${k}:kart:${ad}:toplam`]: kurus(d?.totals?.total), [`${k}:kart:${ad}:odenen`]: kurus(d?.totals?.paid), [`${k}:kart:${ad}:kalan`]: kurus(d?.totals?.remaining), [`${k}:kart:${ad}:mevcutBorc`]: Boolean(d?.coversBalance) });
             (d?.items || []).forEach((it, i) => (P[`${k}:kart:${ad}:taksit${i + 1}:odenen`] = kurus(it.paid)));
+            // 2.5.8 bakım 54 (§66): taksitlere bölünmemiş kısmın ödeneni = Tahsil Edilen − taksitlerin Ödenen toplamı
+            P[`${k}:kart:${ad}:bolunmemis:odenen`] = kurus(d?.totals?.paid) - (d?.items || []).reduce((q, it) => q + kurus(it.paid), 0);
             // bakım 24 (§36 Y24-1; girdi §2 "kart kapalıyken (`status` 'closed') de `remaining` kartın güncel kalanı"): Kartı Kapat / Yeniden Aç görmüş kartın durumu
             if (ids.kapatilan?.has(ad)) P[`${k}:kart:${ad}:kapali`] = d.status === "closed" ? true : d.status === "active" ? false : `durum:${d.status}`;
             ham[`${k}:kart:${ad}`] = { status: d.status, closedAt: d.closedAt, total: d.totals?.total, remaining: d.totals?.remaining, items: (d.items || []).map(it => [it.dueDate, it.planDueDate, it.amount, it.paid]) }; // ders 38
@@ -1152,6 +1217,15 @@ async function kos(senaryo) {
             P[`${k}:kart:fatura:${fad}:toplam`] = kurus(pr.data.totals?.total);
             P[`${k}:kart:fatura:${fad}:kalan`] = kurus(pr.data.totals?.remaining);
             ham[`${k}:kart:fatura:${fad}`] = { status: pr.data.status, total: pr.data.totals?.total, remaining: pr.data.totals?.remaining, items: (pr.data.items || []).map(it => [it.dueDate, it.planDueDate, it.amount, it.paid]) };
+          }
+          if (senaryo.adimlar.some(x => "taksitli" in x)) {
+            // 2.5.8 bakım 54 (§66 Y54-9): carinin açık kartlarının (faturanın kendi kartı dahil) Kalan toplamı — listeden, Kalan her kartın kendi ayrıntısından
+            const toplamlar = {};
+            for (const x of (await api("GET", "/api/workspace/plans?status=all")).data?.plans || []) {
+              if (x.status !== "active" || !x.accountId) continue;
+              toplamlar[x.accountId] = (toplamlar[x.accountId] || 0) + kurus((await api("GET", `/api/workspace/plans/${x.id}`)).data?.totals?.remaining);
+            }
+            for (const [ad, id] of Object.entries(ids.cari)) P[`${k}:cari:${ad}:kartKalanToplam`] = toplamlar[id] || 0;
           }
           P[`${k}:kasa`] = kurus((await api("GET", "/api/workspace/cash")).data?.totals?.balance);
           const led = await api("GET", "/api/workspace/ledger");

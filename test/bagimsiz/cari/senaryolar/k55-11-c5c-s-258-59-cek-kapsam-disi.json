@@ -1,0 +1,147 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k55-11-c5c-s-258-59-cek-kapsam-disi",
+ "aciklama": "2.5.8 bakım 55 (KARARLAR §67 Y55-1'in sınırı): aynı gün önce yazılmış faturaya bağlı ÇEK S-258-59'un konusu değildir, §42 Y30-1 (S-M2-1 = B) AYNEN. WA: 2.900'lük faturaya bir gün önce 50 nakit, 2.876,45'lik bağlı çekten şüpheliye 2.850 düşer (faturanın kalan açığı), sınır 150. WB: 50 nakit aynı gün çekten sonra, pay iki okumada farklı (2.850 / 2.876,45), Değersiz 125 birinde kabul birinde ret — SK-55, susulur. Beklenenler ELLE.",
+ "dayanak": "KARARLAR §67 Y55-1, §42 Y30-1, §31 Y20-1",
+ "bugun": "2026-10-15",
+ "adimlar": [
+  {
+   "id": "c-wa",
+   "islem": "cari_ac",
+   "ad": "WA",
+   "isim": "Bakım55 WA",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f-wa",
+   "islem": "fatura",
+   "ad": "FWA",
+   "cari": "WA",
+   "tur": "satis",
+   "tutar": "2900",
+   "tarih": "2026-09-10"
+  },
+  {
+   "id": "b-wa",
+   "islem": "borc",
+   "cari": "WA",
+   "tutar": "3400",
+   "tarih": "2026-09-12"
+  },
+  {
+   "id": "n-wa",
+   "islem": "tahsilat",
+   "cari": "WA",
+   "tutar": "50",
+   "tarih": "2026-09-16"
+  },
+  {
+   "id": "e-wa",
+   "islem": "evrak",
+   "ad": "EWA",
+   "cari": "WA",
+   "tur": "cek",
+   "tutar": "2876,45",
+   "tarih": "2026-09-17",
+   "fatura": "FWA"
+  },
+  {
+   "id": "s-wa",
+   "islem": "supheli_al",
+   "ad": "SWA",
+   "cari": "WA",
+   "tutar": "3000",
+   "tarih": "2026-09-17"
+  },
+  {
+   "id": "c-wb",
+   "islem": "cari_ac",
+   "ad": "WB",
+   "isim": "Bakım55 WB",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f-wb",
+   "islem": "fatura",
+   "ad": "FWB",
+   "cari": "WB",
+   "tur": "satis",
+   "tutar": "2900",
+   "tarih": "2026-09-10"
+  },
+  {
+   "id": "b-wb",
+   "islem": "borc",
+   "cari": "WB",
+   "tutar": "3400",
+   "tarih": "2026-09-12"
+  },
+  {
+   "id": "e-wb",
+   "islem": "evrak",
+   "ad": "EWB",
+   "cari": "WB",
+   "tur": "cek",
+   "tutar": "2876,45",
+   "tarih": "2026-09-17",
+   "fatura": "FWB"
+  },
+  {
+   "id": "n-wb",
+   "islem": "tahsilat",
+   "cari": "WB",
+   "tutar": "50",
+   "tarih": "2026-09-17"
+  },
+  {
+   "id": "s-wb",
+   "islem": "supheli_al",
+   "ad": "SWB",
+   "cari": "WB",
+   "tutar": "3000",
+   "tarih": "2026-09-17"
+  },
+  {
+   "id": "wa1",
+   "islem": "degersiz",
+   "supheli": "SWA",
+   "tutar": "150,01",
+   "tarih": "2026-09-18"
+  },
+  {
+   "id": "wa2",
+   "islem": "degersiz",
+   "supheli": "SWA",
+   "tutar": "150",
+   "tarih": "2026-09-18"
+  },
+  {
+   "id": "wb1",
+   "islem": "degersiz",
+   "supheli": "SWB",
+   "tutar": "125",
+   "tarih": "2026-09-18"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol"
+  }
+ ],
+ "elleBeklenen": {
+  "adim:e-wa:durum": "ok",
+  "adim:s-wa:durum": "ok",
+  "adim:wa1:durum": "ret",
+  "adim:wa1:kod": "doubtful-writeoff-exceeds",
+  "adim:wa2:durum": "ok",
+  "k1:cari:WA:bakiye": 322355
+ },
+ "elleYok": [
+  "adim:wb1:durum"
+ ],
+ "elleBelirsiz": [
+  [
+   "cari WB",
+   "SK-55"
+  ]
+ ]
+}
