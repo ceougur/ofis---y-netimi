@@ -1886,6 +1886,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     if (wrote) changed(user, { planId: plan.id });
     ok(res, writeView(plan.id, user));
   });
+  const otherItems = (planId, itemId) => store.all("SELECT id, amount FROM plan_items WHERE plan_id = ? AND id <> ? ORDER BY id", planId, itemId).map(item => `${item.id}=${roundMoney(item.amount)}`).join(";");
   router.delete("/api/workspace/plans/:id/items/:itemId", async ({ req, res, params }) => {
     const user = auth.requirePermission(req, "plans.manage");
     const plan = planRow(params.id);
@@ -1900,7 +1901,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         ref: previous.id,
         title: plan.name,
         detail: `${no ? `${itemText(no)} · ` : ""}${tl(previous.amount)} · vade ${previous.dueDate.split("-").reverse().join(".")}`,
-        payload: { row, rowid, entries, total: plan.total, sum: roundMoney(store.get("SELECT SUM(amount) AS sum FROM plan_items WHERE plan_id = ?", plan.id).sum) },
+        payload: { row, rowid, entries, total: plan.total, sum: roundMoney(store.get("SELECT SUM(amount) AS sum FROM plan_items WHERE plan_id = ?", plan.id).sum), others: otherItems(plan.id, previous.id), trace: store.get("SELECT COALESCE(MAX(rowid), 0) AS seq FROM audit_events").seq },
         user,
       });
       store.run("UPDATE plan_entries SET item_id = NULL WHERE item_id = ?", previous.id);
@@ -1912,12 +1913,15 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   });
 
   /** Silinenler'den geri yükleme (2.5.8, S-258-34 = A): aynı vade, tutar ve açıklama; hâlâ bağsız duran tahsilatları yeniden bağlanır. */
-  function restoreItem(user, item, { row, rowid, entries = [], total = 0, sum = 0 }) {
+  function restoreItem(user, item, { row, rowid, entries = [], total = 0, sum = 0, others = "", trace = 0 }) {
     const plan = store.get("SELECT id, name, total, deleted_at AS deletedAt FROM plans WHERE id = ?", row.plan_id);
     if (!plan) throw new HttpError(409, "Taksit geri yüklenmedi: taksit kartı artık yok.", { code: "plan-item-restore" });
     if (plan.deletedAt) throw new HttpError(409, `Taksit geri yüklenmedi: “${plan.name}” taksit kartı silinmiş. Önce kartı geri yükleyin.`, { code: "plan-item-restore" });
     // İadesi silinince ya da iptal edilince kart, silinen taksitle birlikte kendiliğinden eski taksitlerine büyümüş olabilir.
     if (store.get("SELECT 1 AS found FROM plan_items WHERE id = ?", row.id)) throw new HttpError(409, `Taksit geri yüklenmedi: “${plan.name}” kartında zaten duruyor (iade geri alınınca kartın taksitleri yeniden kuruldu).`, { code: "plan-item-restore" });
+    // İadenin kestiği taksit silinmişken iade geri alındıysa kart öbür taksitlere büyümüştür: kesik taksit eklenirse vadelerin payı iade hiç yapılmamış karttan ayrılırdı.
+    if (otherItems(plan.id, row.id) !== others && store.get("SELECT 1 AS found FROM audit_events WHERE rowid > ? AND type = 'plan.grown' AND entity_id = ? LIMIT 1", trace, plan.id))
+      throw new HttpError(409, `Taksit geri yüklenmedi: silindikten sonra bir iade geri alındı ve “${plan.name}” kartının taksitleri yeniden kuruldu. Gerekiyorsa kartın taksitlerini elle düzeltin.`, { code: "plan-item-restore" });
     const left = store.get("SELECT COALESCE(SUM(amount), 0) AS amount, COUNT(*) AS n FROM plan_items WHERE plan_id = ?", plan.id);
     // Taksitleri kart tutarını zaten aşan (elle yazılmış) kart, tutarı değişmediyse silmeden önceki toplamına kadar döner.
     const room = roundMoney(plan.total) === roundMoney(total) ? Math.max(roundMoney(total), sum) : roundMoney(plan.total);
