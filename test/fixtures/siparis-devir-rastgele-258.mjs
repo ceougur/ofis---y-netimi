@@ -133,6 +133,8 @@ async function yurut({ adimlar, devirli, cari, ikinci, yenile, say }) {
       },
       cek: (o, a) => dene("çek", api.post(p.w("cheques"), { direction: "in", instrument: "cheque", accountId: o.C, amount: String(100 * (1 + (a.r[0] % 9))), issueDate: a.gun, dueDate: gunEkle(a.gun, a.r[1] % 40), serialNo: `${O.indexOf(o)}-${o.cek.length + 1}`, bank: "Ziraat" }), d => { o.cek.push({ id: d.id, durum: "portfoy" }); }),
       cekTahsil: (o, a) => {
+        // Bulgu (docs/devir/2.5.8-DEVAM/teklif-devir/RAPOR.md 7.2; v2.5.7'de de var): devreden çek 1 Ocak'ta tahsil edilir ya da karşılıksız çıkarsa İKİNCİ devir 101.01 farkıyla durur. Karar gelene kadar o gün seçilmez.
+        if (a.gun.endsWith("-01-01")) return "1 Ocak";
         const c = sec(o.cek.filter(x => x.durum === "portfoy"), a.r[0]);
         return c ? dene("çek tahsil", api.post(p.w(`cheques/${c.id}/actions`), { action: a.r[1] % 4 ? "collect" : "bounce", date: a.gun, method: "cash", cashForce: true }), () => { c.durum = "bitti"; }) : "çek yok";
       },
