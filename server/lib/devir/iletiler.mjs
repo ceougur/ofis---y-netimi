@@ -247,11 +247,11 @@ const fileSize = bytes => {
   if (value >= 1024 ** 3) return `${MONEY.format(value / 1024 ** 3)} GB`;
   return `${MONEY.format(value / 1024 ** 2)} MB`;
 };
-// Devrin, Geri Al'ın ve Yenile'nin ZORUNLU yedeği alınamadı: adım, yedeği yazanın nedenine göre (devir-backups.mjs writeFailure); neden bilinmiyorsa iki sık neden birlikte.
+// Devrin, Geri Al'ın ve Yenile'nin ZORUNLU yedeği alınamadı: adım, yedeği yazanın nedenine göre (devir-backups.mjs writeFailure); neden bilinmiyorsa sık nedenler birlikte.
 const zorunluYedekAdimi = why => {
   if (/yer kalmadı/.test(why)) return "Yedeklerin bulunduğu diskte yer açın";
   if (/çok uzun/.test(why)) return "Şirketin adı çok uzunsa Yönetim › Şirketler'den kısaltın; programın yedek klasörüne yazabildiğini denetleyin";
-  return "Yedeklerin bulunduğu diskte yer açın ve dosyaları kullanan başka program (virüs tarayıcısı, eşitleme) varsa kapatın";
+  return "Yedeklerin bulunduğu diskte yer açın, yedek klasörünün salt okunur olmadığını denetleyin ve dosyaları kullanan başka program (virüs tarayıcısı, eşitleme) varsa kapatın";
 };
 const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
   "on-izleme-gerekli": () => ({
