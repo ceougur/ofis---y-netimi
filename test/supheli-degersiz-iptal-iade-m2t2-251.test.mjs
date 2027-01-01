@@ -35,21 +35,22 @@ async function boot() {
 }
 let phone = 0;
 // Taban T (+ isteğe bağlı ek borç); fatura iki satır 2 × 1.450 (kısmi iade için).
-async function base(api, name, { extra = 0 } = {}) {
+// bagli: faturaya bağlı tahsilat — 2900 ise fatura kapanır, Değersiz satırı yalnız borçtan düşer. iade: şüpheliden ÖNCE yazılan iade adedi.
+async function base(api, name, { extra = 0, bagli = "2876,45", iade = 0 } = {}) {
   phone += 1;
   const a = await must("cari", api.post(ACC, { name, type: "customer", registeredOn: "2026-09-01", phone: `0500 253 ${String(phone).padStart(2, "0")} 01` }));
   const inv = await must("fatura", api.post(INV, { scenario: "service_sale", accountId: a.id, issueDate: "2026-09-10", lines: [{ name: "Hizmet", qty: 2, unitPrice: "1450", vatRate: 0 }], payment: { rest: "open" } }));
   await must("borç", api.post(`${ACC}/${a.id}/entries`, { kind: "debt", amount: "3400", date: "2026-09-12", note: "Borç" }));
   if (extra) await must("ek borç", api.post(`${ACC}/${a.id}/entries`, { kind: "debt", amount: String(extra), date: "2026-09-12", note: "Ek borç" }));
+  const line = (await must("fatura ayrıntısı", api.get(`${INV}/${inv.id}`))).lines[0];
+  const half = iade ? await must("iade", api.post(INV, returnBody({ a, inv, lineId: line.id }, iade, "2026-09-11"))) : null;
   const s = (await must("şüpheli", api.post(`${ACC}/${a.id}/doubtful`, { amount: "3000", date: "2026-09-17", reason: "lawsuit" }))).record.id;
-  await must("bağlı", api.post(`${ACC}/${a.id}/entries`, { kind: "in", amount: "2876,45", date: "2026-09-17", method: "cash", cashForce: true, similarOk: true, note: "Bağlı", invoiceId: inv.id }));
+  await must("bağlı", api.post(`${ACC}/${a.id}/entries`, { kind: "in", amount: bagli, date: "2026-09-17", method: "cash", cashForce: true, similarOk: true, note: "Bağlı", invoiceId: inv.id }));
   await must("Değersiz", api.post(`${ACC}/${a.id}/doubtful/${s}/write-off`, { amount: "3000", date: "2026-09-17" }));
-  const detail = await must("fatura ayrıntısı", api.get(`${INV}/${inv.id}`));
-  const line = (detail.lines || detail.invoice?.lines || [])[0];
-  return { a, inv, s, lineId: line?.id };
+  return { a, inv, s, half, lineId: line.id };
 }
 const balanceOf = async (api, party) => (await must("kart", api.get(`${ACC}/${party}`))).totals.balance;
-const returnBody = (b, qty) => ({ kind: "sale_return", accountId: b.a.id, originalId: b.inv.id, issueDate: "2026-10-01", lines: [{ originLineId: b.lineId, qty }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true });
+const returnBody = (b, qty, issueDate = "2026-10-01") => ({ kind: "sale_return", accountId: b.a.id, originalId: b.inv.id, issueDate, lines: [{ originLineId: b.lineId, qty }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true });
 const fourParts = (error, { what, after, could }) => {
   assert.match(error, new RegExp(`^${what}: bu caride 17\\.09\\.2026 tarihli 3\\.000,00 TL Değersiz Alacak satırı var`), error);
   assert.ok(error.includes(`sonra cari ${after} TL alacaklı (eksi bakiye) olurdu`), error);
@@ -106,14 +107,18 @@ describe("2.5.1 M2 tur 2 — S-DKM2-2 = A: Değersiz'den sonra iptal de iade de 
   it("iade cariyi eksiye düşürmüyorsa kabul; iadenin Düzenle'si eksiye düşürünce 409 (öncesi Düzenle'den önceki bakiye)", async () => {
     const { server, api, store } = await boot();
     try {
-      const b = await base(api, "M2T2 İade Düzenle", { extra: 2000 });
-      assert.equal(await balanceOf(api, b.a.id), 2423.55);
-      const half = await must("kısmi iade", api.post(INV, returnBody(b, 1)));
+      // 2.5.8 S-258-27 = A: faturadan değersiz yazılmış tutarın altına inen iade / iptal / tutar düşürme başka borç varken de durur (test/degersiz-iade-258). Faturanın 23,55'i değersiz:
+      const yazili = await base(api, "M2T2 İade", { extra: 2000 });
+      const ret = await api.post(INV, returnBody(yazili, 1));
+      assert.deepEqual([ret.status, ret.code, await balanceOf(api, yazili.a.id)], [409, "doubtful-writeoff-invoice", 2423.55], ret.error);
+      // İade Değersiz'den önce yazılmış, faturanın kalanı (1.450) ödenmişse fatura kapalıdır, satır yalnız borçtan düşer: eksiye götüren Düzenle eski kuralla durur.
+      const b = await base(api, "M2T2 İade Düzenle", { extra: "573,55", bagli: "1450", iade: 1 });
+      const { half } = b;
       assert.equal(await balanceOf(api, b.a.id), 973.55);
-      const r = await api.post(`${INV}/${half.id}/edit`, returnBody(b, 2));
+      const r = await api.post(`${INV}/${half.id}/edit`, returnBody(b, 2, "2026-09-11"));
       assert.equal(r.status, 409, JSON.stringify(r.data).slice(0, 400));
       assert.equal(r.code, "doubtful-writeoff-balance", r.error);
-      fourParts(r.error, { what: "İade faturası kaydedilemez", after: "476,45", could: "100,00" });
+      fourParts(r.error, { what: "İade faturası kaydedilemez", after: "476,45", could: "2.523,55" }); // elle: 3.973,55 borç − 1.450 tahsilat
       assert.equal(await balanceOf(api, b.a.id), 973.55);
       assert.equal(Number(store.get("SELECT payable_total AS p FROM invoices WHERE id = ?", half.id)?.p ?? 1450), 1450);
       assert.equal((await integrityOf(api)).ok, true);
@@ -124,10 +129,14 @@ describe("2.5.1 M2 tur 2 — S-DKM2-2 = A: Değersiz'den sonra iptal de iade de 
   it("iptal cariyi eksiye düşürmüyorsa kabul ve Mutabakat yeşil (bağı kopan tahsilat değişmez (i)'de 'sonradan değişmiş')", async () => {
     const { server, api, store } = await boot();
     try {
-      const b = await base(api, "M2T2 İptal Artı", { extra: 3000 });
-      assert.equal(await balanceOf(api, b.a.id), 3423.55);
+      // 2.5.8 S-258-27 = A: faturadan değersiz yazılmış tutarın altına inen iade / iptal / tutar düşürme başka borç varken de durur (test/degersiz-iade-258). Kapanmış faturanın (bağlı 2.900) iptali kabul.
+      const yazili = await base(api, "M2T2 İptal", { extra: 3000 });
+      const ret = await api.post(`${INV}/${yazili.inv.id}/cancel`, { reason: "Hatalı" });
+      assert.deepEqual([ret.status, ret.code, await balanceOf(api, yazili.a.id)], [409, "doubtful-writeoff-invoice", 3423.55], ret.error);
+      const b = await base(api, "M2T2 İptal Artı", { extra: 3000, bagli: "2900" });
+      assert.equal(await balanceOf(api, b.a.id), 3400);
       await must("iptal", api.post(`${INV}/${b.inv.id}/cancel`, { reason: "Hatalı" }));
-      assert.equal(await balanceOf(api, b.a.id), 523.55);
+      assert.equal(await balanceOf(api, b.a.id), 500);
       assert.deepEqual(doubtfulLib.doubtfulProblems(store, { parties: [b.a.id] }).map(item => item.sample), []);
       const integrity = await integrityOf(api);
       assert.equal(integrity.ok, true, JSON.stringify(integrity.failures).slice(0, 600));

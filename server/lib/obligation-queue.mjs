@@ -2004,10 +2004,26 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       }
     }
   };
+  // S-258-50 = A: değersiz yazılan tutar kendi borcundan düşer: önce satırın sakladığı borç, o borç kalmadıysa (taksitler yeniden dağıtılmış) aynı faturanın ya da kartın öbür kalemi. Artanı (borç arada
+  // ödenmiş) ve dökümü boş satır bugünkü gibi vadesi en önce gelene gider.
+  const closeWriteOff = (item, against, debts) => {
+    const open = [...against].sort(s2);
+    for (const debt of debts) {
+      let rest = debt.minor;
+      for (const fits of [other => other.key === debt.key, other => debtHomeOf(other, debt)]) for (const other of open) {
+        const take = fits(other) && !(mode === "side" && other.linkedOnly) ? Math.min(item.left, rest, other.left) : 0;
+        if (!(take > 0)) continue;
+        close(other, item, take, "auto", item.born > other.born ? item.born : other.born);
+        other.closures.at(-1).own = true;
+        rest -= take;
+      }
+    }
+  };
   function meet(item, lists, against) {
     if (against.length) {
       const discount = discountOf(item);
       if (discount) closeDiscount(item, against, discount);
+      if (item.line?.origin === "doubtful") closeWriteOff(item, against, input.writeOffs?.get(String(item.line.id)) || []);
       if (mode === "net" && item.due && item.sign < 0) against.sort((a, b) => (isPurchaseReturn(a) === isPurchaseReturn(b) ? s2(a, b) : isPurchaseReturn(a) ? -1 : 1));
       else against.sort(s2);
       for (const other of against) {
@@ -2150,12 +2166,26 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   return { mode, items, itemByKey, cards, lockLinks, ownCoverRest };
 }
 
+// Değersiz satırının sakladığı borç (account_entries.debt_detail: { key, invoice, plan, minor }) bugünkü kalemin aynı faturası ya da aynı kartı mı (2.5.8).
+const debtHomeOf = (item, debt) => Boolean((debt.plan && debt.plan === item.planId) || (debt.invoice && debt.invoice === String(item.invoiceId || (String(item.key).startsWith("inv:") ? item.key : "")).split(":").at(-1)));
+
 // M13 (S3): açık şüpheli kayıtların kalanı, kayıt gününe kadar doğmuş açık borç kalemlerinden S2 sırasıyla şüpheli kuyruğuna (yetmezse sonrakilerden). assemble ve doubtfulBefore'un TEK kuralı.
 // Dönüş: held (kalem anahtarı → kuruş), amount (Σ), byRecord (kalem anahtarı → [{ recordId, minor }] — 2.5.0 Ç5-A tur 3c, K-1 (b); kayıt kimliği girdide `id` varsa).
 // 2.5.4 (S-254-IKI-SUPHELI = A): devreden kalem kayda KENDİ belge günüyle girer (`holdDay`; yalnız carinin bütün günleri kesinse — withDevir), devrin günüyle değil. Yoksa iki şüpheli kaydı olan caride
 // ilk kayıt, kendisinden sonra kesilmiş ve vadesi önce gelen faturayı da tutuyordu: Gecikmiş 1.500 yerine 0. Devirsiz dosyada `holdDay` yoktur, davranış aynıdır.
-function holdDoubtful(net, doubtfulRecords = []) {
+// pins (2.5.8; yalnız doubtfulHoldings): tamamı değersiz yazılmış kayıtların saklı borçları — yerinde durur, başka kayıt onu tutamaz. Borç artık yoksa (ödenmiş, iade edilmiş) yok sayılır.
+function holdDoubtful(net, doubtfulRecords = [], pins = []) {
   const held = new Map();
+  for (const pin of pins) {
+    let rest = pin.minor;
+    for (const fits of [item => item.key === pin.key, item => debtHomeOf(item, pin)]) for (const item of net.items) {
+      if (!(rest > 0) || item.sign < 0 || !fits(item)) continue;
+      const take = Math.min(rest, item.left - (held.get(item.key) || 0));
+      if (!(take > 0)) continue;
+      held.set(item.key, (held.get(item.key) || 0) + take);
+      rest -= take;
+    }
+  }
   const byRecord = new Map();
   let amount = 0;
   const openDebit = net.items.filter(item => item.sign > 0 && item.left > 0).sort(s2);
@@ -2186,10 +2216,10 @@ function holdDoubtful(net, doubtfulRecords = []) {
  * 2.5.5 (S-MMI-5 = A): carinin şüpheli kayıtlarının tuttuğu borçlar, kayıt kayıt — holdDoubtful'un dökümü (net görünüm; buildObligations ile aynı ön geçişler). Değersiz Alacak'ın KDV payı
  * okur (lib/bank/doubtful-vat.mjs). Dönüş: Map(kayıt kimliği → [{ key, lineId, invoiceId, planId, at: yazıldığı an, minor }]), borçlar kapama sırasıyla (S2).
  */
-export function doubtfulHoldings(given) {
+export function doubtfulHoldings(given, pins = []) {
   const input = withDevir(withPosRefunds(withEditCuts(given)));
   const net = runQueue(input, "net", implicitRefunds(input));
-  const { byRecord } = holdDoubtful(net, input.doubtfulRecords || []);
+  const { byRecord } = holdDoubtful(net, input.doubtfulRecords || [], pins);
   const out = new Map();
   for (const { key, lineId = "", invoiceId = "", planId = "", at = "" } of net.items.filter(item => byRecord.has(item.key)).sort(s2)) {
     for (const { recordId, minor } of byRecord.get(key)) {
@@ -2268,7 +2298,7 @@ function assemble(input, side, net) {
   const { invoices = [], today = "", doubtfulRecords = [] } = input;
   const byId = new Map(invoices.map(invoice => [invoice.id, invoice]));
   const tl = minor => roundMoney(minor / 100);
-  const closerOf = (closure, mode = closure.mode) => {
+  const closerOf = (closure, mode = closure.own ? "linked" : closure.mode) => {
     const line = closure.payer?.line || {};
     return { id: line.id || closure.payer?.lineId || "", date: line.date || closure.date || "", label: line.label || "", note: line.note || "", method: line.method || "", amount: tl(closure.amount), mode };
   };

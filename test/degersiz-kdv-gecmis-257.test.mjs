@@ -3,6 +3,8 @@
 // NASIL BOZULUR: ödenmiş başka oranlı fatura / ödenmiş Borç Yaz / küçük fatura (kuruş yuvarlaması) · aynı günlü iki kayıttan ilki kapanmış · çıkarılıp yeniden alınmış kayıt · iki devir · arşiv
 //   okunamıyor · silinmiş satır geri yüklenirken geçen yıl alınmış pay · Değersiz'den sonra şüpheliden çıkarma, geriye tarihli kayıt / borç ve geri yükleme (satır başka borca kayar) · önce çıkarılmış kaydın sonradan silinmesi (kaymaz).
 // DERS 59 (beklenen ↔ yanlış kod): İlk Kayıt Kapanmış 500 ↔ 0 (kayıt sırası arşivden okunmuyor) · Ödenmiş Fatura 1.000 ↔ 0 (susan eski kod) · Arşiv 0 ↔ 227,27 (okunamayan yılı "satır yok" sayan) ·
+//   2.5.8 (8. iş) — BEKLENTİ BİLEREK DEĞİŞTİ: bu kodun yazdığı satır düştüğü borcu saklar; susan Çıkarılan, Çıkarılan Kutulu, Silinen Kayıt 1.000, Geriye Kayıt 500, Aradayken Yazılan 583,33. 2.5.6'nın yazdığı
+//   satırda döküm yoktur: o dosyada susma olduğu gibi.
 //   Geriye Kayıt 0 ↔ 916,67 · Geriye Borç 0 ↔ 878,78 · Aradayken Yazılan 0 ↔ 1.000 · Çıkarılıp Silinen 583,33 ↔ 0 (boş yere susan) · Çıkarılan 0 ↔ 583,33, kutulu 83,33, aynı oranlı 500 · Geri Yükle ret ↔ 1.000'lik KDV'den 1.500 pay.
 import assert from "node:assert/strict";
 import { renameSync, writeFileSync } from "node:fs";
@@ -159,20 +161,22 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.6'nın GERÇEK koduyla 
       await sorulur("Kapanmış Borç", 0, 5500, YENI, [50000, ""]);
     });
     it("Değersiz'den sonra, ondan önceki kayıt çıkarılmış ya da silinmişse pay önerilmez, nedeni yazılır; sırası bozulmayan kayıtta pay doğru", async () => {
-      for (const kim of ["Çıkarılan", "Çıkarılan Kutulu", "Çıkarılan Aynı Oran", "Silinen Kayıt"]) await sorulur(kim, 0, 6000, YENI, [0, CIKARMA]);
+      for (const kim of ["Çıkarılan", "Çıkarılan Kutulu", "Silinen Kayıt"]) await sorulur(kim, 0, 6000, YENI, surum ? [0, CIKARMA] : [100000, ""]);
+      await sorulur("Çıkarılan Aynı Oran", 0, 6000, YENI, [0, CIKARMA]); // öbür kaydın yalnız bir kısmı değersiz
       await sorulur("Ters Sıra", 1, 5500, YENI, [50000, ""]);
       for (const kim of ["Önceki Kayıt", "Aynı Oran, Kutusuz"]) await sorulur(kim, 0, 6000, YENI, [100000, ""]);
       await sorulur("Aynı Oran, Kutulu", 0, 4000, YENI, [66667, ""]); // sıra kaydı ama bütün borçlar %20: 4.000 × 1.000 ÷ 6.000
-      await her((q, x) => q.reddedilir(x["Çıkarılan"].C, x["Çıkarılan"].did[0], 6000, YENI, /listeden çıkarıldığı için/));
+      await her((q, x) => q.reddedilir(x["Çıkarılan Aynı Oran"].C, x["Çıkarılan Aynı Oran"].did[0], 6000, YENI, /listeden çıkarıldığı için/));
     });
     it("Değersiz'den sonra sırada öne giren kayıt ya da borç varsa pay önerilmez; sona giren kayıt, borç ve sırayı bozmayan silme susturmaz", async () => {
-      for (const [kim, i, tutar] of [["Geriye Kayıt", 1, 5500], ["Geriye Borç", 0, 5500], ["Aradayken Yazılan", 0, 6000]]) await sorulur(kim, i, tutar, YENI, [0, EKLENEN]);
+      for (const [kim, i, tutar, pay] of [["Geriye Kayıt", 1, 5500, 50000], ["Aradayken Yazılan", 0, 6000, 58333]]) await sorulur(kim, i, tutar, YENI, surum ? [0, EKLENEN] : [pay, ""]); // 500 × 1.000 ÷ 6.000 + 500
+      await sorulur("Geriye Borç", 0, 5500, YENI, [0, EKLENEN]);
       await sorulur("Sonraki Kayıt", 1, 5500, YENI, [50000, ""]);
       await sorulur("Sonraki Kayda Borç", 1, 10500, YENI, [50000, ""]); // 5.000 Borç Yaz + 5.500 fatura
       await sorulur("Geriye Borç, Sonraki Vade", 0, 5500, YENI, [50000, ""]);
       await sorulur("Çıkarılıp Silinen", 1, 3500, YENI, [58333, ""]); // 3.500 × 1.000 ÷ 6.000
       await sorulur("Silinip Dönen", 0, 6000, YENI, [100000, ""]);
-      await her((q, x) => q.reddedilir(x["Geriye Kayıt"].C, x["Geriye Kayıt"].did[1], 5500, YENI, /daha eski tarihli bir şüpheli alacak ya da borç eklendiği için/));
+      await her((q, x) => q.reddedilir(x["Geriye Borç"].C, x["Geriye Borç"].did[0], 5500, YENI, /daha eski tarihli bir şüpheli alacak ya da borç eklendiği için/));
     });
     it("arşiv dosyası yok ya da bozuk: geçen yıl Değersiz yazılmış müşteride pay önerilmez", async () => {
       const dosya = archiveFileOf(path.dirname(canli(company)), "2026");
@@ -200,6 +204,31 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.6'nın GERÇEK koduyla 
         assert.deepEqual([r.vatShareMinor, r.vatShareWhy], [50000, ""], `${dosya}: kalan %10'luk faturanın`);
       });
     });
+    // 2.5.8 7-1.11/4: arşiv okunamazken geri yüklenen satırın KDV payı daha önce alınmış olabilir. Payı olmayan satır ve geçen yıl Değersiz'i olmayan cari etkilenmez.
+    it("arşiv okunamazken KDV paylı satır geri yüklenmez, nedeni yazar; paysız satır ve ilgisiz cari geri gelir", async () => {
+      const dosya = archiveFileOf(path.dirname(canli(company)), "2026");
+      const { C, did: [did] } = o.devirli["Geri Yükle"];
+      const q = p.devirli;
+      const yeni = await q.cari("Arşivle İlgisiz");
+      await q.fatura(yeni, YENI, { net: 1000, kdv: 20 });
+      const yeniKayit = await q.supheliAl(yeni, 1200, YENI);
+      const say = () => q.satirlar("SELECT COUNT(*) AS n FROM account_entries WHERE source = 'doubtful'")[0].n;
+      const arsivsiz = async f => { renameSync(dosya, `${dosya}.gizli`); try { return await f(); } finally { renameSync(`${dosya}.gizli`, dosya); } };
+      await q.degersiz(C, did, 100, YENI);
+      await q.sil2(C, did, q.satir(did));
+      await arsivsiz(() => q.geriYukle());
+      await q.sil2(C, did, q.satir(did));
+      await q.degersiz(yeni, yeniKayit, 1200, YENI, kutu);
+      await q.sil2(yeni, yeniKayit, q.satir(yeniKayit));
+      await arsivsiz(() => q.geriYukle());
+      assert.deepEqual(q.paylar(yeniKayit), [20000], "ilgisiz yılın arşivi eksikse de gelir");
+      await q.sil2(C, did, q.satir(did)); // payı 500 olan satır
+      const once = say();
+      await arsivsiz(() => assert.rejects(q.geriYukle(), /409.*geçen yılın arşivi okunamadığı için bu satırın KDV payının daha önce alınıp alınmadığı bilinemiyor\. Ne yapmalı: arşiv dosyasını yerine koyup .*Hiçbir şey kaydedilmedi\..*doubtful-vat-share-unread/));
+      assert.equal(say(), once, "satır yazılmadı");
+      await q.geriYukle();
+      assert.equal(q.paylar(did).at(-1), 50000, "arşiv yerindeyken geri gelir");
+    });
     it("ikinci devir: 2026'nın satırı 2028'de de okunur; mutabakat", { timeout: 120_000 }, async () => {
       D.gun("2028-01-05");
       await her(async q => { await q.mahsup("2027-02"); });
@@ -207,7 +236,7 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.6'nın GERÇEK koduyla 
       D.gun("2028-02-21");
       await sorulur("İki Devir", 0, 6000, "2028-02-21", [100000, ""]);
       await sorulur("Ödenmiş Fatura", 0, 6000, "2028-02-21", [100000, ""]);
-      await sorulur("Çıkarılan", 0, 6000, "2028-02-21", [0, CIKARMA]);
+      await sorulur("Çıkarılan", 0, 6000, "2028-02-21", surum ? [0, CIKARMA] : [100000, ""]);
       // Geçen yıllarda Değersiz'i olmayan müşteride ilgisiz yılın arşivi eksikse de pay hesaplanır.
       const eski = archiveFileOf(path.dirname(canli(company)), "2026");
       renameSync(eski, `${eski}.gizli`);
