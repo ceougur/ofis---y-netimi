@@ -2461,17 +2461,17 @@ function holdDoubtful(net, doubtfulRecords = [], pins = []) {
 
 /**
  * 2.5.5 (S-MMI-5 = A): carinin şüpheli kayıtlarının tuttuğu borçlar, kayıt kayıt — holdDoubtful'un dökümü (net görünüm; buildObligations ile aynı ön geçişler). Değersiz Alacak'ın KDV payı
- * okur (lib/bank/doubtful-vat.mjs). Dönüş: Map(kayıt kimliği → [{ key, lineId, invoiceId, planId, at: yazıldığı an, minor, own }]), borçlar kapama sırasıyla (S2); kaydın kendi borçları (own) önce.
+ * okur (lib/bank/doubtful-vat.mjs). Dönüş: Map(kayıt kimliği → [{ key, lineId, invoiceId, planId, at: yazıldığı an, day: günü, minor, own }]), borçlar kapama sırasıyla (S2); kaydın kendi borçları (own) önce.
  */
 export function doubtfulHoldings(given, pins = []) {
   const input = withDevir(withPosRefunds(withEditCuts(given)));
   const { net } = bothQueues(input, implicitRefunds(input));
   const { byRecord } = holdDoubtful(net, input.doubtfulRecords || [], pins);
   const out = new Map();
-  for (const { key, lineId = "", invoiceId = "", planId = "", at = "" } of net.items.filter(item => byRecord.has(item.key)).sort(s2)) {
+  for (const { key, lineId = "", invoiceId = "", planId = "", at = "", holdDay, born = "" } of net.items.filter(item => byRecord.has(item.key)).sort(s2)) {
     for (const { recordId, minor, own = false } of byRecord.get(key)) {
       if (!out.has(recordId)) out.set(recordId, []);
-      out.get(recordId).push({ key, lineId, invoiceId, planId, at, minor, own });
+      out.get(recordId).push({ key, lineId, invoiceId, planId, at, day: holdDay ?? born, minor, own });
     }
   }
   for (const debts of out.values()) debts.sort((a, b) => b.own - a.own);

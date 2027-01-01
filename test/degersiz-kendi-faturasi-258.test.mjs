@@ -7,7 +7,9 @@
 //   (satırı sil, iadeyi gir, kalanı yeniden yaz) da bu sıradır. Çıkarılan borcu açık kalan kayıt tutamaz; ters alınma sırasında, kartta, kısmî yazımda, yeni yılda ve Silinenler'den dönünce de.
 // S-258-120 = A (kullanıcı: "Şüpheliye alınan tutar bir faturanın açığına kuruşu kuruşuna eşitse Değersiz yazılınca hep o faturadan düşsün"): başka kayıt çıkarılmasa da, tek kayıtta da. Tutar hem tek faturaya hem en
 //   eski birkaç borcun toplamına eşitse fatura kazanır; çıkarılıp yeniden alınan kayıt yine kendi faturasındandır; araya eski tarihli borç girse de değişmez; kayıttan sonra kesilen eşit tutarlı fatura aranmaz.
-// DERS 59 (hangi yanlış kod geçerdi?): yalnız çıkarmadan sonra bakan → Tek Kayıt (1.200 yerine 100) · toplamı öne alan → Toplamı da Tutan (1.100 yerine 0) · çıkarılmış kaydın borcunu sonra alınana kapatan → Yine
+// S-258-128 = A (kullanıcı: "Üçü de düzelsin, tek tur"): geçmiş tarihle girilen kayıt, o günden sonra kesilmiş eşit tutarlı faturayı kendinin saymaz; yarısı değersiz yazılıp çıkarılan faturanın kalanı yeniden
+//   alınınca yine kendi faturasındandır (yazılan kısım geri dönmez). Üçüncüsü test/degersiz-stok-iade-258.test.mjs'te.
+// DERS 59 (hangi yanlış kod geçerdi?): yalnız yazım anına bakan → Geçmiş Tarihli Kayıt (0 yerine 1.320) · çıkarılan kaydın bütününü geri veren → Yarısı Yazılıp Çıkarılan (1.200 yerine 700) · yalnız çıkarmadan sonra bakan → Tek Kayıt (1.200 yerine 100) · toplamı öne alan → Toplamı da Tutan (1.100 yerine 0) · çıkarılmış kaydın borcunu sonra alınana kapatan → Yine
 //   Kendi Faturası (1.200 yerine 100) · yalnız tek faturalı satırı bağlayan → İkiye Bölünen · taksitli faturayı atlayan → Taksitli · dökümü geçmişe yazmayan devir → devirli ↔ ikiz ve ikinci devir ·
 //   çıkarmadan sonraki satırı eski borçtan düşen → Önce Çıkarılan (1.200 yerine 100) · kayda alınırken en eski borcu saklayan → Ters Alınan (1.100 yerine 0) · yalnız tam tutarda bağlayan → Parça Parça · kayıttan sonra kesilen faturayı
 //   kaydın sayan → Sonradan Eşit Fatura (700 yerine 1.700) · satırın artanını kaybeden → Taksitli (karttan 200 alınınca 300) · yalnız ekrandaki Kalan'ı değiştiren → Gecikmiş 1.200 ve 900 · satırı faturanın ön ödemesi gibi kuyruğun başına alan → Kısmî.
@@ -87,6 +89,9 @@ const hucreler = {
   // Kayıt alınırken tutar hiçbir faturaya uymuyordu; sonradan kesilen eşit tutarlı fatura kaydın değildir (o gün yoktu): satır, duran borçlardan vadesi ilk gelenden düşer.
   "Sonradan Eşit Fatura": { adim: [fatura("10.11", 1200, "15.11"), fatura("10.11", 500, "20.11"), supheli("01.12", 1000), fatura("05.12", 1000, "15.04"), yaz("10.12", 1000, 1000), faturaya("25.01", 1, 300)], ocak: ["700", [1000, 500, 200]], subat: ["400", [1000, 200, 200]] },
   "İki Kayıt, İade": { adim: [...ikiFatura("15.04"), iade("05.12", 1, 550), yaz("10.12", 1100, 550), cikar("15.12", 1200), cikar("16.12", 1100)], ocak: ["1200", [1200]], subat: ["1200", [1200]] },
+  "Geçmiş Tarihli Kayıt": { adim: [fatura("10.11", 720, "15.11"), fatura("10.11", 600, "16.11"), fatura("10.12", 1320, "15.04"), elle("15.12", (p, o) => p.supheli(o.C, 1320, g("20.11"))), yaz("20.12", 1320, 1320)], ocak: ["0", [1320]], subat: ["0", [1320]] },
+  "Yarısı Yazılıp Çıkarılan": { adim: [fatura("10.11", 1200, "15.11"), fatura("10.11", 1100, "15.04"), supheli("01.12", 1100), yaz("05.12", 1100, 600), cikar("10.12", 1100), supheli("15.12", 500), yaz("20.12", 500, 500)], ocak: ["1200", [1200]], subat: ["1200", [1200]] },
+  "Yarısı Yazılıp Çıkarılan, Ocakta Yaz": { adim: [fatura("10.11", 1200, "15.11"), fatura("10.11", 1100, "15.04"), supheli("01.12", 1100), yaz("05.12", 1100, 600), cikar("10.12", 1100), supheli("15.12", 500), yaz("10.01", 500, 500)], ocak: ["1200", [1200]], subat: ["1200", [1200]] },
   Alışlı: { adim: [...ikiFatura("15.04"), yaz("10.12", 1100, 1100), cikar("15.12", 1200), alis("20.12", 300, "20.12")], ocak: ["900", [1200]], subat: ["900", [1200]] },
 };
 
@@ -120,6 +125,34 @@ describe("2.5.8 ET-65 — değersiz yazılan tutar kendi faturasından düşer",
       if (x === "Silinip Dönen" && gun !== OCAK) continue; // Mehmet Bey 25.01'de ayrıca ödüyor
       const yalin = no => { const { bakiye, gecikmis, geciken, supheli: acik, kuyrukSupheli, liste, acikFaturalar } = sonuc[d][gun][no]; return [bakiye, gecikmis, geciken, acik, kuyrukSupheli, liste, acikFaturalar.map(row => [row.vade, row.kalan])]; };
       assert.deepEqual(yalin(x), yalin(y), `${x} = ${y} · ${gun} · ${d ? "devirli" : "devredilmemiş"}`);
+    }
+  });
+
+  it("KDV payı da kendi faturalarının: geçmiş tarihli kayıtta 220, yarısı yazılıp çıkarılanda 54,55 + 45,45 (S-258-128)", { timeout: 120_000 }, async () => {
+    const D = degersiz(await dosyaAc("2026-11-10"));
+    try {
+      D.tik();
+      const [icra, yarim] = [await D.cari("İcradaki"), await D.cari("Yarım")];
+      const kes = (C, net, kdv, vade, gun = "2026-11-10") => D.fatura(C, gun, { net, kdv, vade });
+      const pay = async (C, did, tutar, gun) => { const { vatShareMinor } = await D.form(C, did, gun, tutar); await D.yaz("değersiz", `accounts/${C}/doubtful/${did}/write-off`, { amount: String(tutar), date: gun, vatShare: true }); return vatShareMinor; };
+      const f = [await kes(icra, 600, 20, "2026-11-15"), await kes(icra, 500, 20, "2026-11-16")];
+      const y = [await kes(yarim, 1000, 20, "2026-11-15"), await kes(yarim, 1000, 10, "2027-02-15")];
+      D.gun("2026-12-01");
+      const ilk = await D.supheliAl(yarim, 1100, "2026-12-01");
+      D.gun("2026-12-05");
+      const paylar = [await pay(yarim, ilk, 600, "2026-12-05")];
+      D.gun("2026-12-10");
+      f.push(await kes(icra, 1200, 10, "2027-02-15", "2026-12-10"));
+      await D.yaz("çıkar", `accounts/${yarim}/doubtful/${ilk}/release`, { date: "2026-12-10" });
+      D.gun("2026-12-15");
+      const [kalan, icrada] = [await D.supheliAl(yarim, 500, "2026-12-15"), await D.supheliAl(icra, 1320, "2026-11-20")];
+      D.gun("2026-12-20");
+      paylar.push(await pay(yarim, kalan, 500, "2026-12-20"), await pay(icra, icrada, 1320, "2026-12-20"));
+      assert.deepEqual([paylar, await D.acik(...y), await D.acik(...f)], [[5455, 4545, 22000], [1200, 0], [0, 0, 1320]]);
+      await D.mutabakat("KDV payı");
+    } finally {
+      await D.close();
+      removeTestDir(D.yer.root);
     }
   });
 

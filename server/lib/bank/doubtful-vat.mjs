@@ -74,9 +74,9 @@ export function writeOffPieces({ pieces = [], written = [], minor }) {
 }
 
 /**
- * Şüpheli kayıtların kendi borçları (saf; S-258-112, S-258-120 = A). pieces: carinin bütün açık borçları, sırayla [{ key, invoice, plan, minor, at: yazıldığı an }]; records: kayıtlar, sırayla [{ id, minor, at,
+ * Şüpheli kayıtların kendi borçları (saf; S-258-112, S-258-120 = A). pieces: carinin bütün açık borçları, sırayla [{ key, invoice, plan, minor, at: yazıldığı an, day: belge günü }]; records: kayıtlar, sırayla [{ id, minor, at, date,
  * debts: bilinen borçları }]. Borcu bilinmeyen kayıtta borç ancak tutar onu belli ediyorsa bulunur: öbür kayıtların tutmadığı borçlarda tek faturanın (kartın) açığı ya da en eski borçların toplamı kuruşu kuruşuna o
- * tutarsa (ikisi de tutuyorsa fatura), ya da açık tek borç varsa. Kayıttan sonra yazılmış borç (at) aranmaz: kayıt alınırken yoktu. Dönüş: Map(kayıt → [{ key, invoice, plan, minor }]); belli
+ * tutarsa (ikisi de tutuyorsa fatura), ya da açık tek borç varsa. Kayıttan sonra yazılmış (at) ya da kaydın gününden sonra kesilmiş (day; geçmiş tarihle girilen kayıt) borç aranmaz: kayıt alınırken yoktu. Dönüş: Map(kayıt → [{ key, invoice, plan, minor }]); belli
  * olmayan kayıt haritada yoktur.
  */
 export function ownDebts({ pieces = [], records = [] }) {
@@ -101,9 +101,9 @@ export function ownDebts({ pieces = [], records = [] }) {
     out.set(id, debts);
     for (const debt of debts) take(places.filter(index => sameDebtHome(debt, pieces[index])), take(places.filter(index => pieces[index].key === debt.key), debt.minor).rest);
   }
-  for (const { id, minor, at = "\uffff" } of records) {
+  for (const { id, minor, at = "\uffff", date = "\uffff" } of records) {
     if (out.has(id) || !(minor > 0)) continue;
-    const open = places.filter(index => left[index] > 0 && !(pieces[index].at > at));
+    const open = places.filter(index => left[index] > 0 && !(pieces[index].at > at) && !(pieces[index].day > date));
     const homes = new Map();
     for (const index of open) {
       const home = pieces[index].invoice || pieces[index].plan || pieces[index].key;
@@ -135,7 +135,7 @@ export function priorShares(details) {
   return out;
 }
 
-const INVOICE_COLUMNS = "id, kind, number, try_vat AS vat, try_withheld AS withheld, try_payable AS payable, COALESCE(NULLIF(issued_at, ''), created_at) AS at";
+const INVOICE_COLUMNS = "id, kind, number, try_vat AS vat, try_withheld AS withheld, try_payable AS payable, COALESCE(NULLIF(issued_at, ''), created_at) AS at, issue_date AS day";
 const RETURN_KIND = "kind = 'sale_return' AND status = 'issued'";
 const ids = set => JSON.stringify([...set]);
 const IN_LIST = "IN (SELECT value FROM json_each(?))";
@@ -343,20 +343,24 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
     const held = new Map(records.map(record => [record.id, record.remainingMinor]));
     for (const { id, closedMinor } of released) held.set(id, (held.get(id) || 0) + closedMinor);
     const all = [...new Map([...records, ...released].map(({ id, date }) => [id, date]))].sort((a, b) => (a[1] === b[1] ? 0 : a[1] < b[1] ? -1 : 1)).map(([id]) => {
-      const record = { id, minor: held.get(id), at: known.get(id).at, debts: known.get(id).debts || [] };
+      const record = { id, minor: held.get(id), at: known.get(id).at, date: known.get(id).date, debts: known.get(id).debts || [] };
       const own = rows.filter(row => row.recordId === id);
       return record.debts.length || !own.length || !own.every(row => row.debts.length) || own.reduce((sum, row) => sum + row.minor, 0) < record.minor ? record : { ...record, debts: own.flatMap(row => row.debts) };
     });
     const open = [...holdingsOf(party, EVERY_DEBT).values()].flat();
     const { refs, facts } = sourcesOf(party, open);
     // Borcun doğduğu an: faturada faturanın kesildiği an (sonradan taksitlendirilse de); Mevcut Borç kartı önceden duran borcu bölüştürür, devrin satırı devrin anını taşır — ikisinde aranmaz.
-    const bornAt = (debt, ref) => facts.get(ref.invoice)?.at || (ref.covers || ref.unknown || debt.lineId.startsWith("devir-") ? "" : debt.at);
-    const pieces = open.map((debt, index) => ({ key: debt.key, invoice: refs[index].invoice || "", plan: debt.planId, minor: debt.minor, at: bornAt(debt, refs[index]) }));
-    // Çıkarılmış kayıt borcunu yalnız kendisi listedeyken alınmış kayıtlara karşı tutar; sonra alınan kayıt o borcu alabilir.
+    const bornAs = (debt, ref) => facts.get(ref.invoice) || (ref.covers || ref.unknown || debt.lineId.startsWith("devir-") ? { at: "", day: "" } : debt);
+    const pieces = open.map((debt, index) => ({ key: debt.key, invoice: refs[index].invoice || "", plan: debt.planId, minor: debt.minor, at: bornAs(debt, refs[index]).at, day: bornAs(debt, refs[index]).day }));
+    // Çıkarılmış kayıt borcunu yalnız kendisi listedeyken alınmış kayıtlara karşı tutar; sonra alınan kayıt o borcu alabilir. Çıkarılmadan önce değersiz yazılmış kısım geri dönmez (S-258-128 = A).
+    const writtenPart = id => {
+      const debts = rows.filter(row => row.recordId === id).flatMap(row => row.debts);
+      return debts.length ? [{ id, debts }] : [];
+    };
     const views = new Map();
     const viewOf = id => {
       const gone = new Set(released.filter(record => record.left <= (known.get(id).at ?? "\uffff")).map(record => record.id));
-      if (!views.has(gone.size)) views.set(gone.size, ownDebts({ pieces, records: all.filter(record => !gone.has(record.id)) }));
+      if (!views.has(gone.size)) views.set(gone.size, ownDebts({ pieces, records: all.flatMap(record => (gone.has(record.id) ? writtenPart(record.id) : [record])) }));
       return views.get(gone.size);
     };
     return new Map(all.flatMap(({ id }) => (viewOf(id).has(id) ? [[id, viewOf(id).get(id)]] : [])));
@@ -510,7 +514,8 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
       return {
         rows,
         total: [...sourcesOf(party, debtIds.map(invoiceId => ({ invoiceId }))).facts.values()][0]?.totalMinor || toMinor(Number(plain?.amount) || 0),
-        left: open.reduce((sum, debt, index) => (isOn({ key: debt.key, invoice: refs[index].invoice, plan: refs[index].plan }) ? sum + debt.minor : sum), 0),
+        // Geçen yıl kapanmış borç sırada yoktur: değersiz yazılmış kısmı, o yılın satırlarıdır.
+        left: open.reduce((sum, debt, index) => (isOn({ key: debt.key, invoice: refs[index].invoice, plan: refs[index].plan }) ? sum + debt.minor : sum), 0) || rows.reduce((sum, row) => (row.past ? sum + row.minor : sum), 0),
       };
     };
   }

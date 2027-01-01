@@ -1049,7 +1049,8 @@ function pastDropOf(store, lines) {
  * tahsilat da düşülmüş açık. Çağrı writeOffBalanceGuard gibidir (önce kurulur, yazımlardan sonra check). writtenOn: lib/bank/doubtful-vat.mjs. Son devirden ESKİ yılın satırı silinemez
  * (Devri Yenile yalnız son yılı açar): çıkmaz olmasın diye sayılmaz, işlem eskisi gibi kabul edilir.
  * S-258-99 = A: faturasız borçta (Borç Yaz, cariye verilen para ve stok satışı satırı, Yeni Borç kartı) da aynı kural. kind: cari hareketinin türü ("out": ödeme).
- * S-258-116 = A: stoktan müşteri iadesinde de (debtIds yerine ürün, writtenOn yerine returnedOn).
+ * S-258-116 = A: stoktan müşteri iadesinde de (debtIds yerine ürün, writtenOn yerine returnedOn). O iade satışa bağlı değildir, tutarı carinin en eski borcundan düşebilir: satışın açığı yerinde dursa da
+ * iade kadar azalmış sayılır (S-258-128 = A).
  */
 export function writeOffDebtGuard(store, party, debtIds, { action = "cancel", kind = "", writtenOn }) {
   const read = () => {
@@ -1062,7 +1063,8 @@ export function writeOffDebtGuard(store, party, debtIds, { action = "cancel", ki
   return {
     check() {
       const { lines, total, left, written } = read();
-      const room = left < before.left ? Math.min(total, left) : total;
+      const back = action.startsWith("stock-return") ? before.left - (before.total - total) : total;
+      const room = Math.max(0, Math.min(total, back, left < before.left ? left : total));
       if (total >= before.total || written <= room) return;
       const fatura = ["bu faturanın", "faturadan", "Faturanın"];
       const borc = ["bu borcun", "borçtan", "Borcun"];
