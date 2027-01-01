@@ -410,7 +410,8 @@ class Kaynak:
     # eski: göç verisi (yedekten gelen eski sürüm kaydı; KG-16 "göçte" — README W1); s51: Silinenler'den carinin başka açılışı varken geri alınan açılış (W10)
     # s210: bakım 14 (S210 / S211 = A; README İ2 / İ3) — içine aldığı fatura İPTAL edildiği için KAPANAN Mevcut Borç kartı (iptal anında bir kez)
     # ilk_kilit / cekildi: bakım 17 (README İ17-2; S-K4B3-2 = B): devrin K kilidine çektiği (kilide_cek) kaydın ASIL yazılış kilidi — iade küçültmesinin ölçüsü
-    __slots__ = ("id", "tur", "tarih", "seq", "v", "durum", "devir", "kilit", "geri", "eski", "s51", "s210", "ilk_kilit", "cekildi", "iptal")
+    __slots__ = ("id", "tur", "tarih", "seq", "v", "durum", "devir", "kilit", "geri", "eski", "s51", "s210", "ilk_kilit", "cekildi", "iptal",
+                 "onceki_surum", "kural_kalkti")
 
     def __init__(self, id, tur, tarih, seq, v, devir=None):
         self.id, self.tur, self.tarih, self.seq, self.v, self.devir = id, tur, tarih, seq, v, devir
@@ -420,6 +421,8 @@ class Kaynak:
         self.s210 = False
         self.ilk_kilit, self.cekildi = None, False
         self.iptal = None                    # bakım 23 — S-MMI-1 = A (README İ23-1): deftere yazılan iptal {"gun", "ters", "seq"}; None = iptal yok ya da eski sürümün izsiz iptali
+        self.onceki_surum = False            # bakım 28 — S-258-63 = A (README İ28-6): önceki sürümde yazılmış kayıt (yedekten / göçten önce) — aynı gün kuralı işlemez
+        self.kural_kalkti = False            # bakım 28 (README İ28-7): tutarı düzeltilince şüpheliye alınmayan borca sığmayan ödeme — aynı gün kuralı o ödemede kalktı
 
 
 class Madde:
@@ -468,7 +471,7 @@ class Gecis:
         self.evrak, self.pos, self.supheli, self.kart, self.yoldaki = {}, {}, {}, {}, {}
         self.uyarilar, self.acilis_olabilir = [], []
         self.kg16 = {}                       # S47 / S51 (README W2, W3, W10): aday kimliği → {cari, yon, tutar, tarih, seq, onay}
-        self.gun_ici = {}                    # bakım 27 — S-258-11 = A (README İ27-1): (cari, gün) → o gün Al'dan önce yazılmış faturasız ödemelerden ilkinin yazım sırası
+        self.gun_ici = {}                    # bakım 27 — S-258-11 = A (README İ27-1): (cari, gün) → o gün Al'dan önce yazılmış ödemelerden ilkinin yazım sırası
         self.gun_ici_odeme = set()           # bakım 27: Al'dan önce yazıldığı için kuyrukta Al'dan önce sayılan ödemeler (kaynak kimliği)
         self.supheli_olay = []               # (tarih, seq, cari, "tahsil" | "degersiz", tutar, kayıt, hedef) — şüpheli kuyruğu (M13, K3; S14 hedef)
         # S14 A (README Y1–Y5): şüpheli caride faturaya bağlı çek / senet → plan {tahsilat: [(kayıt, tutar)]} (Dosya.gecis yakınsatır), adaylar ölçülür
@@ -524,9 +527,10 @@ class Gecis:
         return r["tarih"] == k.tarih and rk is not None and rk.seq > k.seq
 
     def _gun_ici_mi(self, k, yol):
-        """Bakım 27 — S-258-11 = A'nın kapsamı (README İ27-1, İ27-3): carinin kartından faturasız nakit / havale / POS. Taksit kartı, çek / senet, faturaya bağlı para, Kredi
-        Kartına İade eski gün sırasında; donmuş 2.4.9 türetmesi de."""
-        return yol in ("nakit", "havale", "pos") and not k.v.get("fatura") and not k.v.get("taksit_karti") and self.donma is None
+        """Bakım 27 — S-258-11 = A (README İ27-1, İ27-3) + bakım 28 — S-258-59 = A (README İ28-1): carinin kartından nakit / havale / POS, faturaya bağlı ya da değil. Taksit
+        kartı, çek / senet, Kredi Kartına İade eski gün sırasında; donmuş 2.4.9 türetmesi, önceki sürümün kaydı (İ28-6) ve kuralı kalkmış ödeme (İ28-7) de."""
+        return (yol in ("nakit", "havale", "pos") and not k.v.get("taksit_karti") and self.donma is None and not k.onceki_surum
+                and not k.kural_kalkti)
 
     def _supheliden_dus(self, k, c, t, kart_tarihi=None, gun_ici=False):
         """K3: carinin alacak satırı kayıt tarihinden sonra geldiyse ÖNCE şüpheli tutardan düşer (A 128; en eski kayıt önce; aşan A 120).
@@ -537,7 +541,7 @@ class Gecis:
                 break
             if r["kalan"] <= 0 or r["tarih"] > k.tarih or (kart_tarihi is not None and kart_tarihi > r["tarih"]):
                 continue
-            if gun_ici and kalan == t and self._sonraki_al(k, r):     # bakım 27 (README İ27-1); daha eski kaydı kısmen kapatmış ödemenin artanı eski kuralda (İ27-3)
+            if gun_ici and self._sonraki_al(k, r):     # bakım 27 (README İ27-1); bakım 28 (İ28-2): daha eski kaydı kısmen kapatmış ödemenin artanı da
                 continue
             kalan -= self._kayittan_dus(k, c, r, min(kalan, r["kalan"]), sat, cozulme)
         return sat, cozulme, kalan
@@ -553,13 +557,13 @@ class Gecis:
             cozulme.append(fazla)
         return n
 
-    def _s14_aday_mi(self, k, c, yol):
+    def _s14_aday_mi(self, k, c, yol, gun_ici=False):
         """S14 A (README Y1) + S25 (c) A (README Z7) + S39 A (README X1): faturaya bağlı çek / senet / nakit / havale / POS / Kredi Kartına İade, carinin
-        tahsilat günü açık şüpheli kaydı var."""
+        tahsilat günü açık şüpheli kaydı var (bakım 28, README İ28-1: aynı gün sonra yazılmış kayıt sayılmaz)."""
         return bool(k.v.get("fatura")) and yol in S14_YOLLARI and any(
-            r["kalan"] > 0 and r["tarih"] <= k.tarih for r in self.supheli.get(c, []))
+            r["kalan"] > 0 and r["tarih"] <= k.tarih and not (gun_ici and self._sonraki_al(k, r)) for r in self.supheli.get(c, []))
 
-    def _s14_dus(self, k, c, t):
+    def _s14_dus(self, k, c, t, gun_ici=False):
         """S14 A (README Y2–Y4) + S25 (a), (b) A (README Z5, Z6): bağlı faturanın şüpheli kuyruğundaki kısmı kadar ÖNCE A 128 — o kalemi TAŞIYAN kayıttan
         (plan: Dosya.gecis'in yakınsattığı tahsilat anı ölçümü); kalan A 120: bağ faturanın 120'deki kısmını kapatır, faturanın açık kısmını aşan fazlası
         carinin BAĞSIZ alacağıdır (TYK'da kendi gününde açık borçlara, yoksa avans; SUPHELI_NORMAL_ASIM'e girmez — Model._s14_normal)."""
@@ -571,7 +575,7 @@ class Gecis:
                 for r in self.supheli.get(c, []):
                     if n <= 0 or kalan <= 0:
                         break
-                    if r["kalan"] > 0 and r["tarih"] <= k.tarih:
+                    if r["kalan"] > 0 and r["tarih"] <= k.tarih and not (gun_ici and self._sonraki_al(k, r)):
                         x = self._kayittan_dus(k, c, r, min(n, kalan, r["kalan"]), sat, cozulme, hedef)
                         n -= x
                         kalan -= x
@@ -920,14 +924,14 @@ class Gecis:
                 kart_t = kt["tarih"]
         gun_ici = self._gun_ici_mi(k, yol)
         sup, cozulme, kalan = self._supheliden_dus(k, c, t, kart_t, gun_ici) if uygun else ([], [], t)
-        if gun_ici and not sup and any(self._sonraki_al(k, r) for r in self.supheli.get(c, [])):
+        if gun_ici and any(self._sonraki_al(k, r) for r in self.supheli.get(c, [])):
             self.gun_ici_odeme.add(k.id)
             self.gun_ici[(c, k.tarih)] = min(k.seq, self.gun_ici.get((c, k.tarih), k.seq))
-        if not uygun and self.donma is not None and k.tarih <= self.donma and self._s14_aday_mi(k, c, yol):
+        if not uygun and self.donma is not None and k.tarih <= self.donma and self._s14_aday_mi(k, c, yol, gun_ici):
             raise AssertionError(f"senaryo hatası: A7 s93 — 2.4.9 kuralıyla donan dönemde şüpheli caride faturaya bağlı tahsilat ({k.id}); kâhinin 2.4.9 S14 türetmesi "
                                  "eski sürümün gerçek koduyla doğrulanmadı — kâhin susar (README bakım 13 Ü17)")
-        if not uygun and self._s14_aday_mi(k, c, yol):    # S14 A: bağlı çek / senet bağlı faturanın durduğu hesaptan (README Y1–Y4)
-            sup, cozulme, kalan = self._s14_dus(k, c, t)
+        if not uygun and self._s14_aday_mi(k, c, yol, gun_ici):    # S14 A: bağlı çek / senet bağlı faturanın durduğu hesaptan (README Y1–Y4)
+            sup, cozulme, kalan = self._s14_dus(k, c, t, gun_ici)
         self.madde(k, k.tarih, 1, [oy] + sup + ([Al(self.ch(c), kalan, c, k="tahsilat:" + k.id, tur="tahsilat", link=link)] if kalan else []))
         self.m(k, k.tarih, ("cari", c), -t)
         self._cozulmeler(k, c, cozulme)
@@ -3021,7 +3025,7 @@ class Dosya:
                 if mm.kaynak == gk and (ss["e"] or {}).get("k") == "odeme:" + gk:
                     azalt[(mm.id, ii)] = azalt.get((mm.id, ii), 0) + s["a"]
                     break
-        # bakım 27 — S-258-11 = A (README İ27-1): Al'dan önce yazılmış faturasız ödemesi olan günde o ödemeler, onlardan sonra yazılan Al'lar ve ilk Al'dan sonra yazılan borçlar
+        # bakım 27 — S-258-11 = A (README İ27-1), bakım 28 — S-258-59 = A (İ28-1, İ28-2): Al'dan önce yazılmış ödemesi olan günde o ödemeler (şüpheli payı ve S14 ölçümüyle), onlardan sonra yazılan Al'lar ve ilk Al'dan sonra yazılan borçlar
         # YAZIM sırasıyla (1.5; önceki borçlardan sonra); o Al'ların Değersiz'i 1.7; öbür alacak satırları eski yerinde (2)
         al_sirasi = {m.kaynak: m.seq for m, _, s in satirlar if (s["e"] or {}).get("tur") == "supheli_transfer"}
         ilk_al = {}
@@ -3034,6 +3038,10 @@ class Dosya:
                 if m.kaynak in g.gun_ici_odeme or (m.kaynak in al_sirasi and m.seq >= ilk_al[m.tarih]) or (s["b"] and m.tur not in GUN_SINIFI and m.seq > ilk_al[m.tarih]):
                     return 3, 1.5
             return GUN_SINIFI.get(m.tur, 3), 0 if s["b"] else 2
+        gi_seq = {self.kaynaklar[x].seq for x in g.gun_ici_odeme}     # bakım 28 (README İ28-1, İ28-2): ödemenin şüpheli olayı ve S14 ölçümü de ödemenin yerinde
+
+        def odeme_yeri(tarih, seq):
+            return (3, 1.5) if tarih in ilk_al and seq in gi_seq else (3, 2)
         olaylar = []
         for m, i, s in satirlar:
             if (m.id, i) in cikar:
@@ -3063,13 +3071,13 @@ class Dosya:
                 olaylar.append(((tarih, 1, 3, 2, seq, "", -1), "mahsup", (k1, k2, tut, kid)))
         for (tarih, seq, cc, tur, tut, kayit, hedef) in g.supheli_olay:
             if cc == c and tarih <= t:
-                yer = (GUN_SINIFI["degersiz_yaz"], 2) if tur.startswith("degersiz") else (3, 2)
+                yer = (GUN_SINIFI["degersiz_yaz"], 2) if tur.startswith("degersiz") else odeme_yeri(tarih, seq)
                 if tur.startswith("degersiz") and tarih in ilk_al and al_sirasi.get(kayit, -1) >= ilk_al[tarih]:
                     yer = (3, 1.7)                    # bakım 27 (README İ27-1)
                 olaylar.append(((tarih, 1, *yer, seq, "", -1), "supheli", (tur, tut, kayit, hedef)))
         for (tarih, seq, cc, tid, hedef, tut) in g.s14_aday:   # S14 (README Y2): tahsilat anı ölçümü, o tahsilatın şüpheli kapamasından ÖNCE
             if cc == c and tarih <= t:
-                olaylar.append(((tarih, 1, 3, 2, seq, "", -2), "s14", (tid, hedef, tut)))
+                olaylar.append(((tarih, 1, *odeme_yeri(tarih, seq), seq, "", -2), "s14", (tid, hedef, tut)))
         olaylar.sort(key=lambda x: (x[0][0], SINIF_SIRASI[x[0][1]]) + x[0][2:])
         return olaylar, susulan
 
@@ -3728,6 +3736,8 @@ class Model:
         if tur not in ("kasa_acilis", "devir_kasa") and not yedek:
             self._kasa_acilis_oncesi(d, tarih, lambda dd: dd.kaynak_ekle(tur, tarih, copy.deepcopy(v), o.get("id")).id)
         k = d.kaynak_ekle(tur, tarih, v, o.get("id"), geri=yedek)
+        k.onceki_surum = yedek or d.guncelleme_bekliyor     # bakım 28 — S-258-63 = A (README İ28-6)
+        d.degisti()
         k.eski = yedek                                # KG-16 "göçte" / S47 "eski kayıt" (README W1)
         c = v.get("cari")
         if (c in self.tanim["cariler"] and any(x.tur == "supheliye_al" and x.durum == "aktif" and x.v.get("cari") == c for x in d.kaynaklar.values())
@@ -4008,6 +4018,26 @@ class Model:
             self._gider_duzelt_denetle(d, k, dg)
         self._duzelt(k, dg)
         d.degisti()
+        if k.tur == "tahsilat":
+            self._gun_ici_sigar(d, k)
+
+    @staticmethod
+    def _gun_ici_sigar(d, k):
+        """Bakım 28 (README İ28-7): düzeltilen ödeme, aynı gün kendinden sonra yazılmış her Şüpheli Alacağa Al'ın ardından (yazım sırasıyla) carinin 120'sini eksiye düşürüyorsa
+        aynı gün kuralı O ödemede kalkar; eşitlik sığar. Normal Cari Hesaba İşle seçili ödeme hep 120'dedir (S85 sınırı)."""
+        k.kural_kalkti = False
+        d.degisti()
+        c, g = k.v.get("cari"), d.gecis()
+        al = {x.id for x in d.kaynaklar.values() if x.tur == "supheliye_al" and x.durum == "aktif" and x.v["cari"] == c and x.tarih == k.tarih and x.seq > k.seq}
+        if not al or k.v.get("normal_cari") or not g._gun_ici_mi(k, k.v["yol"]):
+            return
+        ch, bak = d.cari_hesap(c), 0
+        for m in sorted((m for m in d.maddeler() if m.tarih <= k.tarih and not m.ek.get("iptal_izi")), key=lambda m: (m.tarih, SINIF_SIRASI[m.sinif], m.seq, m.id)):
+            bak += sum(s["b"] - s["a"] for s in m.satirlar if s["h"] == ch and s["c"] == c)
+            if m.kaynak in al and bak < 0:
+                k.kural_kalkti = True
+                d.degisti()
+                return
 
     def _gider_duzelt_denetle(self, d, k, dg):
         """Bakım 15 (README İ15-1 (c); G6, S-PG-8 = A): işaretli ödemenin düzeltmesi — tutar değişince A SABİT (K' = max(0, P' − A)); `gider_odemesi: false` karşılığı kaldırır.
@@ -4910,12 +4940,13 @@ class Model:
             for x in ayri:
                 out["acik_kalemler"].append({"cari": c, "k": x["k"], "tur": x["tur"], "kalan": isaret(x), "vade": x["vade"],
                                              "belge_tarihi": x["tarih"]})
-            if not ch_bal and not hr["kalemler"]:     # M12: bakiyesi 0 ve açık kalemsiz → satır yok
-                continue
+            tamami = not ch_bal and not hr["kalemler"]
+            if tamami and not (secenek == "borc_alacak" and bal.get(("128", c), 0)):     # M12: bakiyesi 0 ve açık kalemsiz → satır yok
+                continue                              # bakım 28 — S-258-60 = A (README İ28-9): borcunun tamamı şüphelide olan caride iki toplam satırı aşağıda
             if ch_bal:                                # K-D 3 S-T5-1 = A: bakiyesi 0 caride defterde madde yok (M3: net 0); ekstre / Devir Raporu satırları aşağıda
                 ekle("devir_cari", {"cari": c, "tutar": ch_bal, "kalemler": kalemler})   # M3: defterde tek satır
-            out["cariler"][c] = {"bakiye": ch_bal, "acilis": artik}
-            out["ekstre_cariler"].append(c)
+            if not tamami:
+                out["cariler"][c] = {"bakiye": ch_bal, "acilis": artik}
             # bakım 23 — S-255-2 = A (README İ23-4): devir ekstresi de cari görünümüdür — iptal edilen faturanın iki maddesi toplamlara girmez
             # bakım 27 — S-258-13 = A, üçüncü satır (README İ27-6): toplamlar 120 + 128; Şüpheli Alacağa Al ve Şüpheliden Çıkar tutarın yalnız yerini değiştirir, SAYILMAZ
             hs = [s for m in arsiv.maddeler() if m.tarih <= K and not m.ek.get("iptal_izi") and m.tur not in ("supheliye_al", "supheliden_cikar")
@@ -4943,6 +4974,9 @@ class Model:
             for x in ayri:                            # açık kalemler vade sırasıyla (eşitse belge tarihi); asıl belge açıklamada
                 no = x["k"].split(":", 1)[1] if x["k"] and ":" in x["k"] else x["k"]
                 yaz(f"Devir: {no} ({x['tarih']})", x["kalan"] if x["taraf"] == "b" else 0, x["kalan"] if x["taraf"] == "a" else 0, x["vade"])
+            if tamami and not satir:                  # bakım 28 (README İ28-9): kapanmış kalem de yok → cari ekstrede yok
+                continue
+            out["ekstre_cariler"].append(c)
             out["ekstre"][c] = dict(ozet, acik_kalemler=len(ayri), satirlar=satir)
         for anah, v in sorted(mod.items(), key=lambda x: str(x[0])):
             if anah[0] == "banka":

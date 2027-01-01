@@ -2802,19 +2802,21 @@ class BakimB27(unittest.TestCase):
             self.assertEqual(self.sayi([self.B, self.AL, od]), (10000, 30000, 10000, 30000), ek)
 
     def test_kapsam_disi_eski_kural(self):
-        # taksit kartı, çek, senet, faturaya bağlı havale, Alacak Yaz: aynı gün önce yazılsa da şüpheliden düşer → 100 / 300
+        # taksit kartı, çek, senet, Kredi Kartına İade, faturaya bağlı çek, Alacak Yaz (faturaya bağlı havale bakım 28'de çıktı — S-258-59 = A): aynı gün önce yazılsa da şüpheliden düşer → 100 / 300
         F = o("satis_faturasi", "2026-04-01", id="F", cari="C1", M=50000, K=0)
         kart = o("taksit_karti", "2026-04-02", id="TK", cari="C1", kaynak="mevcut_borc", toplam=50000, taksitler=[{"vade": "2026-04-20", "tutar": 50000}])
+        FK = [dict(F, M=40000), o("odeme", "2026-04-02", cari="C1", yol="kart", kart="KK1", tutar=10000)]     # Kredi Kartına İade ancak kartla ödeme varsa; borç yine 50000
         T = {"cari": "C1", "tutar": 10000}
         for bas, od in (([self.B, kart], o("tahsilat", "2026-05-05", yol="nakit", taksit_karti="TK", **T)), ([self.B], o("tahsilat", "2026-05-05", yol="cek", evrak="CK", **T)),
-                        ([self.B], o("tahsilat", "2026-05-05", yol="senet", evrak="SN", **T)), ([F], o("tahsilat", "2026-05-05", yol="havale", banka="B1", fatura="F", **T)),
+                        ([self.B], o("tahsilat", "2026-05-05", yol="senet", evrak="SN", **T)), ([F], o("tahsilat", "2026-05-05", yol="cek", evrak="CK", fatura="F", **T)), (FK, o("tahsilat", "2026-05-05", yol="kart", kart="KK1", fatura="F", **T)),
                         ([self.B], o("alacak_yaz", "2026-05-05", aciklama="İndirim", **T))):
             self.assertEqual(self.sayi(bas + [od, self.AL]), (10000, 30000, 10000, 30000), od)
 
     def test_eski_kaydi_kismen_kapatan_odemenin_artani(self):
-        # SORULACAK — eski kural AYNEN: 1.000 borç; 01.05 Al 200; 05.05 ödeme 300, sonra Al 400. Ödeme S1'in 200'ünü kapatır, artanı 100 S2'ye → şüpheli 300, normal 1.000 − 200 − 400 = 400
+        # 1.000 borç; 01.05 Al 200; 05.05 ödeme 300, sonra Al 400. Ödeme S1'in 200'ünü kapatır, artanı 100. ESKİ (bakım 27): S2'ye → şüpheli 300, normal 400.
+        # YENİ — S-258-59 = A (bakım 28, İ28-2): artan normal borca → şüpheli 400, normal 1.000 − 200 − 100 − 400 = 300
         r = [E._b27("B", "C1", 100000), E._al27("S1", "C1", 20000, "2026-05-01"), E._nk27("P", "2026-05-05", "C1", 30000), self.AL]
-        self.assertEqual(self.sayi(r), (40000, 30000, 40000, 30000))
+        self.assertEqual(self.sayi(r), (30000, 40000, 30000, 40000))
 
     def test_al_dan_sonra_yazilan_ayni_gun_borcu(self):
         # 500 borcun vadesi 30.06. 05.05: 100 ödeme, Al 400, sonra 300 yeni borç (vadesi bugün). Yeni borç ne ödemeyle kapanır ne şüpheliye geçer: 06.05'te gecikmiş 300, şüpheli 400
@@ -2834,10 +2836,65 @@ class BakimB27(unittest.TestCase):
         self.assertEqual(ekstre("C2", 70000), (360000, 75000, 285000))
 
     def test_borcunun_tamami_suphelide_satir_yok(self):
-        # SORULACAK — bugünkü kural AYNEN: 1.000 borcun 300'ü ödendi, kalan 700 şüpheliye → 120 0, açık kalem yok → devir ekstresinde cari yok; 128 700 ayrı taşınır
+        # 1.000 borcun 300'ü ödendi, kalan 700 şüpheliye → 120 0, açık kalem yok. ESKİ (bakım 27, İ27-7): devir ekstresinde cari yok.
+        # YENİ — S-258-60 = A (bakım 28, İ28-9): 30000 / 30000 yazılır; 128 700 ayrı taşınır. "Sadece Bakiyeyi Aktar"da toplam satırı olmadığından yine yok
         r = self.kos([E._b27("B", "C1", 100000), E._nk27("P", "2026-04-05", "C1", 30000), E._al27("S", "C1", 70000), o("devir", K="2026-12-31", ad="devir")])["raporlar"]["devir"]
-        self.assertNotIn("C1", r["acilis"]["ekstre"])
+        self.assertEqual({a: r["acilis"]["ekstre"]["C1"][a] for a in ("Borç Toplamı", "Alacak Toplamı")}, {"Borç Toplamı": 30000, "Alacak Toplamı": 30000})
         self.assertEqual(r["acilis"]["supheli"]["C1"]["tutar"], 70000)
+        r = self.kos([E._b27("B", "C1", 100000), E._nk27("P", "2026-04-05", "C1", 30000), E._al27("S", "C1", 70000),
+                      o("devir", K="2026-12-31", secenek="sadece_bakiye", ad="devir")])["raporlar"]["devir"]
+        self.assertNotIn("C1", r["acilis"]["ekstre"])
+
+
+class BakimB28(unittest.TestCase):
+    """Kâhin bakımı 28 / K-D 16 (README İ28-1 … İ28-9). Beklenenler ELLE (kuruş)."""
+    kos, sayi, Z, B, AL = BakimB23.kos, BakimB27.sayi, BakimB27.Z, BakimB27.B, BakimB27.AL
+    F = o("satis_faturasi", "2026-04-01", id="F", cari="C1", M=50000, K=0)
+
+    def od(self, **ek):
+        return o("tahsilat", "2026-05-05", id="P", cari="C1", tutar=10000, fatura="F", **ek)
+
+    def test_bagli_uc_yol_ve_pesin(self):
+        # önce ödeme → 0 / 400; sonra ödeme → 100 / 300 (eski kural)
+        for ek in ({"yol": "nakit"}, {"yol": "havale", "banka": "B1"}, {"yol": "pos", "pos": "POS1", "valor": "2026-05-06"}, {"yol": "nakit", "fatura_odemesi": True}):
+            self.assertEqual(self.sayi([self.F, self.od(**ek), self.AL]), (0, 40000, 0, 40000), ek)
+        self.assertEqual(self.sayi([self.F, self.AL, self.od(yol="nakit")]), (10000, 30000, 10000, 30000))
+
+    def test_onceki_surumde_yazilmis_odeme_eski_kuralda(self):
+        # S-258-63 = A ("Eskiler olduğu gibi kalsın"): bağsız ve bağlı → 100 / 300
+        for od in (dict(self.od(yol="nakit"), yedekten=True), dict(E._nk27("P", "2026-05-05", "C1", 10000), yedekten=True)):
+            self.assertEqual(self.sayi([self.F, od, self.AL]), (10000, 30000, 10000, 30000), od)
+
+    def test_goctan_once_yazilmis_odeme_eski_kuralda(self):
+        # 2.4.9'da yazılıp 2.4.9 kilidinden SONRAKİ günde duran ödeme + Al; ardından göç: bağsız ödemede donma yok, yine 100 / 300. Göçten sonra yazılan aynı dizi 0 / 400
+        for once, bek in ((True, (10000, 30000, 10000, 30000)), (False, (0, 40000, 0, 40000))):
+            goc, iki = o("donem_kilitle", "2026-04-30", kural="2.4.9"), [E._nk27("P", "2026-05-05", "C1", 10000), self.AL]
+            self.assertEqual(self.sayi([self.B] + (iki + [goc] if once else [goc] + iki)), bek)
+
+    def test_normal_cari_secili_duzeltme_siniri_aynen(self):
+        # S85 AYNEN: Normal Cari Hesaba İşle seçili ödeme her zaman 120'ye yazılır; yer 100 iken 101'e çıkarılamaz
+        r = self.kos([self.B, dict(E._nk27("P", "2026-05-05", "C1", 10000), normal_cari=True), self.AL, o("duzenle", kaynak="P", degisiklik={"tutar": 10001})] + self.Z)
+        self.assertEqual((self.sayi(None, r), [x["kod"] for x in r["redler"]]), ((0, 40000, 0, 40000), ["SUPHELI_NORMAL_ASIM"]))
+
+    def test_duzeltmede_sonradan_yazilan_borc_yer_acmaz(self):
+        # 500 borç; Ö 100; Al 400; aynı gün 300 yeni borç. Ö 150: Al anındaki yer 100 → sığmaz → eski kural: 128 = 400 − 150 = 250, normal 100 + 300 = 400
+        for bas, ek in ((self.B, {}), (self.F, {"fatura": "F"})):
+            r = [bas, dict(E._nk27("P", "2026-05-05", "C1", 10000), **ek), self.AL, E._b27("B2", "C1", 30000, "2026-05-05"), o("duzenle", kaynak="P", degisiklik={"tutar": 15000})]
+            self.assertEqual(self.sayi(r), (40000, 25000, 40000, 25000), ek)
+
+    def test_baska_gunden_alinan_odeme_eski_borcu_kapatir(self):
+        # bağsız 400: önceki ayın şüphelisi 300 + artan 100; Al'dan sonra gelen 60 yeni kayıttan → 340 / 0
+        r = [E._b27("B0", "C1", 30000, "2026-03-01"), E._al27("S0", "C1", 30000, "2026-04-01"), E._b27("B", "C1", 50000, "2026-05-01"), E._nk27("P", "2026-05-05", "C1", 40000), self.AL,
+             E._nk27("P2", "2026-05-05", "C1", 6000)]
+        self.assertEqual(self.sayi(r), (0, 34000, 0, 34000))
+
+    def test_artan_hangi_faturayi_kapatir(self):
+        # geçen ayın şüphelisi 300 (B0). FA 300 (vade 10.04), FB 500 (vade 30.06). 05.05: bağsız 400 (300'ü B0'dan, artan 100 vadesi ilk gelen FA'dan → FA 200), Al 400 = FA 200 + FB 200.
+        # Açık Faturalar (şüpheli kısım dahil): FA 200, FB 500; 06.05 gecikmiş 0 (normal FB 300, vadesi gelmedi), şüpheli 400. Al'ı önce işleyen kod FA 300, FB 400 verir
+        r = self.kos([E._b27("B0", "C1", 30000, "2026-03-01"), E._al27("S0", "C1", 30000, "2026-03-15"), dict(self.F, id="FA", M=30000, vade="2026-04-10"),
+                      dict(self.F, id="FB", vade="2026-06-30"), E._nk27("P", "2026-05-05", "C1", 40000), self.AL, E.R("af", "acik_faturalar", cari="C1", tarih="2026-05-06")] + self.Z)
+        self.assertEqual(self.sayi(None, r), (30000, 40000, 0, 40000))
+        self.assertEqual({x["fatura"]: x["kalan"] for x in r["raporlar"]["af"]}, {"FA": 20000, "FB": 50000})
 
 
 class Dosyalar(unittest.TestCase):

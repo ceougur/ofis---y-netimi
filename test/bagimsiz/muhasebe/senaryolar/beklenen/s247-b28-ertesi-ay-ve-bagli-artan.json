@@ -1,0 +1,163 @@
+{
+ "ad": "s247-b28-ertesi-ay-ve-bagli-artan",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "a1": {
+     "cari": "C1",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 40000,
+     "tarih": "2026-05-06"
+    },
+    "a2": {
+     "cari": "C1",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 40000,
+     "tarih": "2026-06-05"
+    },
+    "a3": {
+     "cari": "C1",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 35000,
+     "tarih": "2026-06-11"
+    },
+    "a4": {
+     "cari": "C1",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 35000,
+     "tarih": "2026-07-05"
+    },
+    "b1": {
+     "cari": "C2",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 70000,
+     "tarih": "2026-05-06"
+    },
+    "c1": {
+     "cari": "C3",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 20000,
+     "tarih": "2026-05-06"
+    },
+    "mz": {
+     "ana": {
+      "100": {
+       "alacak": 0,
+       "bakiye": 75000,
+       "borc": 75000,
+       "devir": 0
+      },
+      "120": {
+       "alacak": 200000,
+       "bakiye": 0,
+       "borc": 200000,
+       "devir": 0
+      },
+      "128": {
+       "alacak": 45000,
+       "bakiye": 125000,
+       "borc": 170000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 200000,
+       "bakiye": -200000,
+       "borc": 0,
+       "devir": 0
+      }
+     },
+     "bas": "2026-01-01",
+     "satirlar": {
+      "100": {
+       "alacak": 0,
+       "bakiye": 75000,
+       "borc": 75000,
+       "devir": 0
+      },
+      "120|C1": {
+       "alacak": 50000,
+       "bakiye": 0,
+       "borc": 50000,
+       "devir": 0
+      },
+      "120|C2": {
+       "alacak": 100000,
+       "bakiye": 0,
+       "borc": 100000,
+       "devir": 0
+      },
+      "120|C3": {
+       "alacak": 50000,
+       "bakiye": 0,
+       "borc": 50000,
+       "devir": 0
+      },
+      "128|C1": {
+       "alacak": 5000,
+       "bakiye": 35000,
+       "borc": 40000,
+       "devir": 0
+      },
+      "128|C2": {
+       "alacak": 20000,
+       "bakiye": 70000,
+       "borc": 90000,
+       "devir": 0
+      },
+      "128|C3": {
+       "alacak": 20000,
+       "bakiye": 20000,
+       "borc": 40000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 200000,
+       "bakiye": -200000,
+       "borc": 0,
+       "devir": 0
+      }
+     },
+     "son": "2026-07-31",
+     "toplam": {
+      "alacak": 445000,
+      "bakiye": 0,
+      "borc": 445000,
+      "devir": 0
+     }
+    }
+   },
+   "redler": [
+    {
+     "kod": "DEGERSIZ_FAZLA",
+     "neden": "35001 > şüpheli kalan 35000",
+     "olay": 12,
+     "tur": "degersiz_yaz"
+    }
+   ]
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

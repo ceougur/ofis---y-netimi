@@ -1,5 +1,5 @@
 {
- "aciklama": "Bakım 27: aynı gün önce yazılan ödeme vadesi ilk gelen borcu kapatır, Al kalandan alır; Al silinip geri yüklenince ikiz; faturalı ödeme eski kuralda; aynı gün iki Al.",
+ "aciklama": "Bakım 27: aynı gün önce yazılan ödeme vadesi ilk gelen borcu kapatır, Al kalandan alır; Al silinip geri yüklenince ikiz; faturalı ödeme de aynı kuralda (bakım 28); aynı gün iki Al.",
  "ad": "s241-b27-ayni-gun-kalemler-ikiz-iki-kayit",
  "bankalar": {
   "B1": {
@@ -90,15 +90,15 @@
    "g1s/supheli": 0,
    "g1y/gecikmis": 0,
    "g1y/supheli": 30000,
-   "g2/gecikmis": 10000,
-   "g2/supheli": 20000,
+   "g2/gecikmis": 0,
+   "g2/supheli": 30000,
    "g3/gecikmis": 0,
    "g3/supheli": 35000,
    "mz/satirlar/120|C1/bakiye": 20000,
-   "mz/satirlar/120|C2/bakiye": 10000,
+   "mz/satirlar/120|C2/bakiye": 0,
    "mz/satirlar/120|C3/bakiye": 0,
    "mz/satirlar/128|C1/bakiye": 30000,
-   "mz/satirlar/128|C2/bakiye": 20000,
+   "mz/satirlar/128|C2/bakiye": 30000,
    "mz/satirlar/128|C3/bakiye": 35000,
    "redler": []
   }
