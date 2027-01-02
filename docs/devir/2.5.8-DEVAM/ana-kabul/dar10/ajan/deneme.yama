@@ -1,0 +1,40 @@
+--- /tmp/claude-0/s/464153500745/scratchpad/kabul258/rapor4/server/lib/expense-payment.mjs	2027-01-02 05:24:05.645255524 +0000
++++ /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar10/gider-sirasi/deneme/server/lib/expense-payment.mjs	2027-01-02 06:02:01.264269791 +0000
+@@ -178,7 +178,7 @@
+    */
+   function orderedShares(accountId, keep, { wanted = null, withoutId = "" } = {}) {
+     const own = wanted ? wanted.id || NEW_PAYMENT.id : "";
+-    const stored = linesOf(accountId).filter(line => !withoutId || (line.id !== withoutId && !(line.origin === "expense" && line.sourceId === withoutId)));
++    const stored = linesOf(accountId).filter(line => withoutId === "*" ? !(line.origin === "account" && line.kind === "out" && !line.debtFirst) : !withoutId || (line.id !== withoutId && !(line.origin === "expense" && line.sourceId === withoutId)));
+     const all = !wanted ? stored : [...stored.filter(line => !(line.origin === "expense" && line.sourceId === own)), ...(wanted.id ? [] : [NEW_PAYMENT])].map(line => (line.id === own ? { ...line, date: wanted.date, debit: wanted.payMinor / 100, debtFirst: wanted.on } : line));
+     // Devredilmiş yılda alınmış para açılış satırlarının içinde taşınır; geri verilmemiş kalanını aynı ölçü söyler.
+     const opening = store.get("SELECT MIN(date) AS date FROM account_entries WHERE account_id = ? AND devir_run <> ''", accountId)?.date || "";
+@@ -209,7 +209,7 @@
+   function sharesBefore(accountId, unmarkedId = "") {
+     const stored = new Map(store.all("SELECT id, expense_open_minor AS open FROM account_entries WHERE account_id = ? AND expense_open_minor >= 0", accountId).map(row => [row.id, Number(row.open)]));
+     const keep = id => stored.get(id);
+-    return [orderedShares(accountId, keep), unmarkedId ? orderedShares(accountId, keep, { withoutId: unmarkedId }) : null];
++    return [orderedShares(accountId, keep), unmarkedId ? orderedShares(accountId, keep, { withoutId: unmarkedId }) : null, unmarkedId ? orderedShares(accountId, keep, { withoutId: "*" }) : null];
+   }
+   /** Son gider izi; not ya da tür düzeltmesi ("update") payı değiştirmez, sayılmaz. */
+   const lastShareOp = id => opsOf(id).find(op => op !== "update");
+@@ -227,7 +227,7 @@
+       const row = rows.get(id);
+       if (id === paymentId || !row) return own || !row ? next : Number(row.expenseOpen);
+       const was = Number(row.expenseOpen);
+-      const moves = next !== was && before.some(shares => shares?.get(id) === was) && !(lock && row.date <= lock) && !(undo && lastShareOp(id) !== "resplit") && (by === "create" ? (next - was) * sign > 0 : undo || alone() !== was);
++      const moves = next !== was && before.some(shares => shares?.get(id) === was) && !(lock && row.date <= lock) && !(undo && lastShareOp(id) !== "resplit") && (by === "create" ? (next - was) * sign > 0 || (sign > 0 && !undo && others.length > 0) : undo || alone() !== was);
+       if (moves) others.push({ row, was, next });
+       return moves ? next : was;
+     }, { wanted });
+--- /tmp/claude-0/s/464153500745/scratchpad/kabul258/rapor4/server/routes/accounts.mjs	2027-01-02 05:24:05.645255524 +0000
++++ /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar10/gider-sirasi/deneme/server/routes/accounts.mjs	2027-01-02 06:02:01.263885617 +0000
+@@ -1700,7 +1700,7 @@
+         }
+         saveExpenseDefault(user, body, account, expense);
+         const entry = addEntry(user, account.id, { ...input, ...(reason ? { glReason: reason } : {}), ...extra, finRef, pos: finRef && !corporateOf(input, body) ? posMetaOf(body) : null });
+-        if (expense) expenses.resplit(user, account.id, sharesWere, { paymentId: entry.id, sign: -1 }); // S-258-136 = A: geriye tarihli işaretli ödeme
++        if (expense) { const own = expenses.resplit(user, account.id, sharesWere, { paymentId: entry.id, own: true, restored: true, sign: -1 }); if (own !== null) expenseWritten = { amount: roundMoney(input.amount - own / 100), open: roundMoney(own / 100) }; } // S-258-136 = A: geriye tarihli işaretli ödeme
+         normalAfter?.(entry.id); // Ç5-A tur 3c: bağlı tahsilatın 120 payı yazımdan sonra (aşarsa 409, işlem geri alınır)
+         if (input.kind === "credit") assertCreditOverWriteOff(account.id, body);
+         audit(user, `account.entry.${input.kind}`, entry.id, { accountId: account.id, accountName: account.name, ...input, finRef, receiptNo: entry.receiptNo, ...(cardRefund ? { cardRefund: true } : {}), ...(reason ? { reason } : {}), ...(expense ? { expense: expense.code, expenseOpen: extra.expenseOpenMinor } : {}) });

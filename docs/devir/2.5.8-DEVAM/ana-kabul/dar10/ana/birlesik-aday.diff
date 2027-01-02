@@ -1,0 +1,404 @@
+diff --git a/server/lib/expense-payment.mjs b/server/lib/expense-payment.mjs
+index 05527bfd5..dbd53bc53 100644
+--- a/server/lib/expense-payment.mjs
++++ b/server/lib/expense-payment.mjs
+@@ -14,6 +14,7 @@ const cents = value => Math.round((Number(value) || 0) * 100);
+ const PROBE = Object.freeze({ id: "expense-probe", origin: "account", kind: "out", at: "9999-12-31T23:59:59.999Z", label: "", note: "", method: "cash", sourceId: "", debit: 1e12, credit: 0, debtFirst: true, measure: true });
+ // Ön izlemedeki yeni ödeme (yazılmaz): günün son kaydı, gerçek satır gibi.
+ const NEW_PAYMENT = Object.freeze({ ...PROBE, id: "expense-new", debtFirst: false, measure: false });
++const UNMARKED = "*"; // orderedShares: kutusuz ödemelerin hiçbiri yokken
+ const ADVANCE_TYPES = new Set(["supplier", "other"]);
+ /** Karşılığı girilmemiş ödemenin görünen adı (Vade Takip, Nakit Akış, takvim, zil — S-PG-6). */
+ export const ADVANCE_LABEL = "Verilen Avans (Karşılığı Girilmedi)";
+@@ -81,7 +82,15 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
+     const result = buildObligations(input().withExtras(settle, input().obligationExtras(accountId, null, { history: "all" }), accountId));
+     return { open: spent(result, PROBE.id, closure => !isMoney(closure)), received: spent(result, PROBE.id, isMoney) };
+   }
+-  const openPayableAt = (accountId, date, exceptId = "") => payableAt(accountId, date, exceptId).open;
++  /**
++   * Yeni işaretli ödemenin gününde açık borcumuz: ondan önceki işaretli ödemeler sıradaki ölçüleriyle yerindeyken (orderedShares). Kutusu sonradan konmuş ödemenin kapattığı mal, yeni ödeme yazılırken
++   * bir daha açık sayılmaz. Sıralı ölçünün olmadığı caride payableAt'in kendisi.
++   */
++  function openPayableAt(accountId, date, exceptId = "") {
++    const seen = {};
++    orderedShares(accountId, storedShares(accountId), { wanted: { id: "", date, payMinor: cents(PROBE.debit), on: true }, withoutId: exceptId, seen });
++    return seen.own || payableAt(accountId, date, exceptId);
++  }
+   /** Ödemenin bugün açık kalan (karşılığı girilmemiş) kısmı (kuruş); kalemi yoksa 0. */
+   const openAdvanceOf = (accountId, paymentId) => sumOf(buildObligations(input().accountInput(accountId, today(), linesOf(accountId))), item => item.lineId === paymentId && item.side === "receivable" && item.kind === "payment");
+ 
+@@ -176,9 +185,9 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
+    * para borç kalır (S-255-37 = A). Cariden para alınmamışsa (sıra sonucu değiştirmez) ve iadesi olan caride (ölçü bugünkü gibi kalır) null: gündelik caride ek hesap yok.
+    * wanted: daha yazılmamış kutu (ön izleme) — { id ('' = yeni ödeme), date, payMinor, on }. withoutId: o ödeme hiç yokmuş gibi.
+    */
+-  function orderedShares(accountId, keep, { wanted = null, withoutId = "" } = {}) {
++  function orderedShares(accountId, keep, { wanted = null, withoutId = "", seen = null } = {}) {
+     const own = wanted ? wanted.id || NEW_PAYMENT.id : "";
+-    const stored = linesOf(accountId).filter(line => !withoutId || (line.id !== withoutId && !(line.origin === "expense" && line.sourceId === withoutId)));
++    const stored = linesOf(accountId).filter(line => withoutId === UNMARKED ? !(line.origin === "account" && line.kind === "out" && !line.debtFirst) : !withoutId || (line.id !== withoutId && !(line.origin === "expense" && line.sourceId === withoutId)));
+     const all = !wanted ? stored : [...stored.filter(line => !(line.origin === "expense" && line.sourceId === own)), ...(wanted.id ? [] : [NEW_PAYMENT])].map(line => (line.id === own ? { ...line, date: wanted.date, debit: wanted.payMinor / 100, debtFirst: wanted.on } : line));
+     // Devredilmiş yılda alınmış para açılış satırlarının içinde taşınır; geri verilmemiş kalanını aynı ölçü söyler.
+     const opening = store.get("SELECT MIN(date) AS date FROM account_entries WHERE account_id = ? AND devir_run <> ''", accountId)?.date || "";
+@@ -195,7 +204,9 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
+       // Kendisinden sonraki işaretli ödemeler daha yokken: yazılırken işaretlenen ödeme hep böyle ölçülür (aynı gün yazılan sonraki ödeme).
+       const placed = () => lines.filter(row => !ids.has(row.id) || shares.has(row.id) || row.id === line.id);
+       const markedOpen = given => pay - markableOf(accountId, line.id, line.date, pay, given).expense;
+-      const open = by === "create" ? Math.min(pay, payableAt(accountId, line.date, line.id, placed()).open) : markedOpen(lines);
++      const payable = by === "create" ? payableAt(accountId, line.date, line.id, placed()) : null;
++      if (seen && line.id === own) seen.own = payable;
++      const open = payable ? Math.min(pay, payable.open) : markedOpen(lines);
+       const kept = keep(line.id, open, by, () => markedOpen(placed()));
+       shares.set(line.id, open);
+       lines = kept > 0 ? lines.map(row => (row.id === line.id ? { ...row, debit: kept / 100, debtFirst: true, keepMoney: true } : row)) : lines.filter(row => row.id !== line.id);
+@@ -206,10 +217,13 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
+    * Değişiklikten önceki ölçüler; öbür ödemeler yazılı paylarıyla durur. unmarkedId (kutusu daha konmamış ödeme): öbürlerinin payı o ödemenin bugünkü hâline de, hiç yazılmamış hâline de
+    * uyuyor olabilir (kutusuz eklenen ödeme öbürlerini yeniden ölçmez).
+    */
+-  function sharesBefore(accountId, unmarkedId = "") {
++  const storedShares = accountId => {
+     const stored = new Map(store.all("SELECT id, expense_open_minor AS open FROM account_entries WHERE account_id = ? AND expense_open_minor >= 0", accountId).map(row => [row.id, Number(row.open)]));
+-    const keep = id => stored.get(id);
+-    return [orderedShares(accountId, keep), unmarkedId ? orderedShares(accountId, keep, { withoutId: unmarkedId }) : null];
++    return id => stored.get(id);
++  };
++  function sharesBefore(accountId, unmarkedId = "") {
++    const keep = storedShares(accountId);
++    return [orderedShares(accountId, keep), ...(unmarkedId ? [unmarkedId, UNMARKED].map(withoutId => orderedShares(accountId, keep, { withoutId })) : [])];
+   }
+   /** Son gider izi; not ya da tür düzeltmesi ("update") payı değiştirmez, sayılmaz. */
+   const lastShareOp = id => opsOf(id).find(op => op !== "update");
+@@ -227,7 +241,7 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
+       const row = rows.get(id);
+       if (id === paymentId || !row) return own || !row ? next : Number(row.expenseOpen);
+       const was = Number(row.expenseOpen);
+-      const moves = next !== was && before.some(shares => shares?.get(id) === was) && !(lock && row.date <= lock) && !(undo && lastShareOp(id) !== "resplit") && (by === "create" ? (next - was) * sign > 0 : undo || alone() !== was);
++      const moves = next !== was && before.some(shares => shares?.get(id) === was) && !(lock && row.date <= lock) && !(undo && lastShareOp(id) !== "resplit") && (by === "create" ? (next - was) * sign > 0 || (sign > 0 && !undo && others.length > 0) : undo || alone() !== was);
+       if (moves) others.push({ row, was, next });
+       return moves ? next : was;
+     }, { wanted });
+diff --git a/server/lib/invoice-advance.mjs b/server/lib/invoice-advance.mjs
+index 9d8929ea2..2b07c1cce 100644
+--- a/server/lib/invoice-advance.mjs
++++ b/server/lib/invoice-advance.mjs
+@@ -32,24 +32,28 @@ export function createInvoiceAdvance({ store }) {
+    * offset: düzenlenen faturaya karşı yönün faturasıyla yapılmış Mahsup Et; kayıttan sonra da yerinde kalır. Alacak Yaz / Borç Yaz satırıyla yapılmış olanı da bu faturanındır: satırın o kısmı sıraya
+    * girmez (eski borca sayılmaz), owed'a eklenir. Dönüş: { credit, owed, toOffset, offset }.
+    */
+-  function creditFor({ accountId, accountType = "", kind, date, dueDate = "", day, exceptId = "", at = "", ownCheques = [], total = 0 }) {
++  function creditFor({ accountId, accountType = "", kind, date, dueDate = "", day, exceptId = "", at = "", ownCheques = [] }) {
+     const own = isOwn({ exceptId, ownCheques, planId: planOf(exceptId) });
+     const payable = kind === "purchase";
+-    // Faturayı taksitlendiren Mevcut Borç kartı ölçü belgesinin kartı olur: faturası girdiden çıkınca kart başka borcu (ya da önceden alınmış parayı) kendine saymaz.
+-    const covered = line => (line.origin !== "plan" || !exceptId ? line : { ...line, ...(line.coverDebt === exceptId ? { coverDebt: PROBE } : {}), ...(line.coverBase?.[exceptId] ? { coverBase: Object.fromEntries(Object.entries(line.coverBase).map(([id, pair]) => [id === exceptId ? PROBE : id, pair])) } : {}) });
+-    const lines = linesOf(accountId).filter(line => !own(line)).map(covered);
++    // Kartı ondan sonra açılmış (Mevcut Borç) faturada ölçü belgesi kartsız durur; düşülen para, faturanın listede görünen Ödenen'ini (kendi peşini dışında) geçmez.
++    const listedPaid = () => {
++      const real = exceptId ? linesOf(accountId) : [];
++      if (!real.some(line => line.origin === "plan" && (line.coverDebt === exceptId || line.coverBase?.[exceptId]))) return Infinity;
++      const settle = input().accountSettleInput(accountId, real, day, { withDue: true });
++      const listed = buildObligations(input().withExtras(settle, input().obligationExtras(accountId, null, { history: "all" }), accountId)).invoices.get(exceptId)?.paid || 0;
++      const cash = real.filter(line => own(line) && (payable ? isMoneyOut(line) : isMoneyIn(line))).reduce((total, line) => total + cents(payable ? line.debit : line.credit), 0);
++      return Math.max(0, cents(listed) - cash) / 100;
++    };
++    const lines = linesOf(accountId).filter(line => !own(line));
+     // S-258-124: belgeden önce yazılmış para, o an açık duran borcundur; belgeye ondan artanı kalır (bugün ödenen taksit avans değildir). Aynı günde borç paradan önce sayıldığı için belge, kendisinden önce
+     // yazılmış son paranın ertesi günü yazılmış gibi ölçülür. Belgenin gününde ya da sonra parayla geri verilen kısım da böylece avans sayılmaz.
+     const isBack = line => line.origin === "account" && line.kind === (payable ? "in" : "out");
+     const isEarlier = line => (payable ? isMoneyOut(line) : isMoneyIn(line)) && !(at && line.at > at);
+-    // Kartı ondan sonra açılmış belge kendi gününde ve kendi tutarıyla durur: sınırsız olsaydı kartın taksitleri, belgenin karta girmeyen ve vadesi önce gelen kısmından sonraya kalırdı.
+-    const carded = lines.some(line => line.coverDebt === PROBE || line.coverBase?.[PROBE]);
+-    const size = carded && total > 0 ? total : LIMIT;
+-    const last = carded ? "" : lines.filter(line => line.date >= date && (isBack(line) || isEarlier(line))).map(line => line.date).sort().at(-1);
++    const last = lines.filter(line => line.date >= date && (isBack(line) || isEarlier(line))).map(line => line.date).sort().at(-1);
+     const moment = (!last && at) || "9999-12-31T23:59:59.999Z";
+-    const probe = { id: PROBE, origin: "invoice", kind: payable ? "credit" : "debt", sourceId: PROBE, label: "", note: "", method: "", invoiceId: "", date: last ? addDays(last, 1) : date, at: moment, debit: payable ? 0 : size, credit: payable ? size : 0 };
++    const probe = { id: PROBE, origin: "invoice", kind: payable ? "credit" : "debt", sourceId: PROBE, label: "", note: "", method: "", invoiceId: "", date: last ? addDays(last, 1) : date, at: moment, debit: payable ? 0 : LIMIT, credit: payable ? LIMIT : 0 };
+     const settle = input().accountSettleInput(accountId, [...lines, probe], day, { withDue: true });
+-    settle.invoices = [...settle.invoices.filter(invoice => invoice.id !== exceptId), { id: PROBE, kind, status: "issued", payable: size, originalId: "", dueDate: dueDate || date, planId: "", issuedAt: moment, planTotal: 0, schedule: [] }];
++    settle.invoices = [...settle.invoices.filter(invoice => invoice.id !== exceptId), { id: PROBE, kind, status: "issued", payable: LIMIT, originalId: "", dueDate: dueDate || date, planId: "", issuedAt: moment, planTotal: 0, schedule: [] }];
+     // Düzenlenen faturaya bağlanmış para yine onundur.
+     if (exceptId) for (const [lineId, invoiceId] of settle.links) if (invoiceId === exceptId) settle.links.set(lineId, PROBE);
+     const sum = (list, of) => list.reduce((total, row) => total + of(row), 0);
+@@ -62,14 +66,15 @@ export function createInvoiceAdvance({ store }) {
+     }
+     const full = input().withExtras(settle, input().obligationExtras(accountId, null, { history: "all" }), accountId);
+     const result = buildObligations(full);
+-    const credit = result.invoices.get(PROBE)?.paid || 0;
++    const measured = result.invoices.get(PROBE)?.paid || 0;
++    const credit = Math.min(measured, listedPaid());
+     const offset = exceptId ? sum((full.offsets || []).filter(row => row.counterType === "invoice" && [row.invoiceId, row.counterId].includes(exceptId)), row => cents(row.amount)) : 0;
+     const mine = sum(kept, row => cents(row.amount));
+     if (accountType !== (payable ? "supplier" : "customer")) return { credit, owed: 0, toOffset: 0, offset: (offset + mine) / 100 };
+     const notes = full.lines.filter(line => isNoteLine(line, payable ? "debt" : "credit") && !full.discounts?.has(String(line.id)));
+     const room = sum(notes, line => cents(line[side]) - sum((full.offsets || []).filter(row => row.counterType === "entry" && row.counterId === line.id), row => cents(row.amount)));
+     const reached = sum(result.closuresOf(`inv:${PROBE}`, payable).filter(closure => closure.type !== "alis"), closure => closure.minor);
+-    const toOffset = Math.max(0, Math.min(room, reached - cents(credit)));
++    const toOffset = Math.max(0, Math.min(room, reached - cents(measured)));
+     return { credit, owed: (toOffset + mine) / 100, toOffset: toOffset / 100, offset: offset / 100 };
+   }
+   /**
+diff --git a/server/routes/accounts.mjs b/server/routes/accounts.mjs
+index bb8fa4425..17d194164 100644
+--- a/server/routes/accounts.mjs
++++ b/server/routes/accounts.mjs
+@@ -1693,7 +1693,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
+         if (expense) {
+           // Gider Ödemesi (S-PG-3): önce ödeme gününün sonundaki açık borç kapanır (A), kalanı gider karşılığı olur (K). Karşılık önce yazılır; Kasa / banka / kilit reddi ikisini de geri alır.
+           const payMinor = Math.round(input.amount * 100);
+-          const openMinor = Math.min(payMinor, expenses.openPayableAt(account.id, input.date));
++          const openMinor = Math.min(payMinor, expenses.openPayableAt(account.id, input.date).open);
+           Object.assign(extra, { id: newId("aentry"), createdAt: now(), glReason: expense.code, expenseOpenMinor: openMinor });
+           expenses.writePair(user, { id: extra.id, accountId: account.id, date: input.date, note: input.note, createdAt: extra.createdAt }, { kMinor: payMinor - openMinor, openMinor, code: expense.code, op: "create" });
+           expenseWritten = { amount: roundMoney((payMinor - openMinor) / 100), open: roundMoney(openMinor / 100) };
+@@ -1834,7 +1834,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
+           const payment = { id: previous.id, accountId: party.id, date: input.date, note: input.note, createdAt: previous.createdAt };
+           if (expense.mode === "clear") expenses.mark(user, payment, { kMinor: 0, openMinor: -1, code: "", op: "clear" });
+           else {
+-            const openMinor = cariChange ? Math.min(payMinor, expenses.openPayableAt(party.id, input.date, previous.id)) : expense.mode === "keep" ? Number(previous.expenseOpen) : payMinor - expenses.markableOf(party.id, previous.id, input.date, payMinor).expense;
++            const openMinor = cariChange ? Math.min(payMinor, expenses.openPayableAt(party.id, input.date, previous.id).open) : expense.mode === "keep" ? Number(previous.expenseOpen) : payMinor - expenses.markableOf(party.id, previous.id, input.date, payMinor).expense;
+             const kMinor = Math.max(0, payMinor - openMinor);
+             expenses.mark(user, payment, { kMinor, openMinor, code: expense.code, op: expense.mode === "set" ? "mark" : "update" });
+             step.expenseWritten = { amount: roundMoney(kMinor / 100), open: roundMoney((payMinor - kMinor) / 100) };
+@@ -2155,7 +2155,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
+       const { expense, received, returned, others } = expenses.previewOf(account.id, { id: paymentId, date, payMinor: Math.round(amount * 100), on });
+       return ok(res, { date, ...(on ? { expense: expense / 100, received: received / 100, ...(returned ? { returned: returned / 100 } : {}) } : {}), ...othersOf(others) });
+     }
+-    const { open, received } = expenses.payableAt(account.id, date);
++    const { open, received } = expenses.openPayableAt(account.id, date);
+     const amount = parseAmount(url.searchParams.get("amount"));
+     ok(res, { date, open: open / 100, received: received / 100, ...(amount > 0 ? othersOf(expenses.previewOf(account.id, { id: "", date, payMinor: Math.round(amount * 100), on: true }).others) : {}) });
+   });
+diff --git a/server/routes/invoices.mjs b/server/routes/invoices.mjs
+index f4e33d871..37c455f58 100644
+--- a/server/routes/invoices.mjs
++++ b/server/routes/invoices.mjs
+@@ -5110,7 +5110,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+   function creditView(body, doc, issuedId) {
+     const due = openDueOf(body.payment && typeof body.payment === "object" ? body.payment : {}, doc);
+     const own = issuedId ? { exceptId: issuedId, at: firstLineAt(issuedId, doc.account.id), ownCheques: ownCheques(issuedId).map(item => item.id) } : {};
+-    return measuredCredit({ accountId: doc.account.id, accountType: doc.account.type, kind: doc.kind, date: doc.date, dueDate: validDate(due) && due > doc.date ? due : doc.date, day: today(), total: c2(doc.money.payable), ...own });
++    return measuredCredit({ accountId: doc.account.id, accountType: doc.account.type, kind: doc.kind, date: doc.date, dueDate: validDate(due) && due > doc.date ? due : doc.date, day: today(), ...own });
+   }
+   // Ön hesap her değişiklikte koşar: aynı veri durumunda aynı ölçüm yinelenmez.
+   const remembered = measure => {
+diff --git a/server/routes/plans.mjs b/server/routes/plans.mjs
+index 9d4120788..25967b73e 100644
+--- a/server/routes/plans.mjs
++++ b/server/routes/plans.mjs
+@@ -2842,17 +2842,19 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
+     const module = invoices();
+     const queues = accountId ? new Map([[accountId, queueByLedger(accountId, accounts()?.detail?.(accountId, AUDITOR, { withRemaining: false })?.ledger)]]) : module?.legacyView ? null : module?.allObligations?.();
+     const found = rows.map(row => ({ ...row, cover: queues?.get(row.accountId)?.coverage?.get(row.id) })).filter(row => row.cover);
+-    // S-258-81 = A: güncellemeden önce tutarı değişmiş ya da faturasından iade yazılmış kartın borcu bilinemez. O müşterinin eski kartlarının hepsi boş yazılır: biri borcunu bilip öbürü bilmezse
+-    // iki kartın payı karışır; önceki sürümün sayısı sürer.
+-    const returned = ({ cover, createdAt }) => cover.sole && store.get("SELECT 1 AS found FROM invoices WHERE original_id = ? AND kind = 'sale_return' AND status = 'issued' AND created_at > ?", debtIdOf(cover.sole.key), createdAt);
+-    const changed = new Set(found.filter(row => row.resized || returned(row)).map(row => row.accountId));
++    // S-258-81 = A, S-258-140 = A: kartın tutarı değişmişse ya da kart açıldıktan sonra müşterinin ondan önceki bir faturası iade görmüş, Düzenle ile değişmişse kartın borcu bilinemez. O müşterinin
++    // eski kartlarının hepsi boş yazılır: biri borcunu bilip öbürü bilmezse iki kartın payı karışır; önceki sürümün sayısı sürer.
++    const returned = ({ accountId: owner, createdAt }) => store.get("SELECT 1 AS found FROM invoices r JOIN invoices i ON i.id = r.original_id WHERE r.account_id = ?1 AND r.kind = 'sale_return' AND r.status = 'issued' AND r.created_at > ?2 AND i.created_at <= ?2", owner, createdAt);
++    const edited = ({ accountId: owner, createdAt, seq }) => store.get("SELECT 1 AS found FROM invoices i JOIN audit_events e ON e.entity_id = i.id AND e.type = 'invoice.edited' AND e.rowid > ?3 WHERE i.account_id = ?1 AND i.kind = 'sale' AND i.created_at <= ?2 AND json_valid(e.payload_json) AND ABS(json_extract(e.payload_json, '$.before.payable') - json_extract(e.payload_json, '$.after.payable')) > 0.005", owner, createdAt, seq);
++    const changed = new Set(found.filter(row => row.resized || returned(row) || edited(row)).map(row => row.accountId));
+     const write = () => {
+       for (const { seq, cover, accountId: owner } of found) {
++        const near = cover.near && !changed.has(owner);
+         const debt = !changed.has(owner) && cover.sole && !(cover.sole.outside > 0.005) ? debtIdOf(cover.sole.key) : "";
+         // Borcu belli kartta yalnız o borcun tutarı; değilse carinin bütün borçlarınınki.
+-        const kept = debt && !cover.near ? (cover.base?.[debt] ? { [debt]: cover.base[debt] } : null) : cover.base;
++        const kept = debt && !near ? (cover.base?.[debt] ? { [debt]: cover.base[debt] } : null) : cover.base;
+         const base = kept ? [JSON.stringify(kept)] : [];
+-        store.run(`UPDATE audit_events SET payload_json = json_set(payload_json, '$.coverDebt', ?${cover.near ? ", '$.coverSame', 1" : ""}${base.length ? ", '$.coverBase', json(?)" : ""}) WHERE rowid = ?`, debt, ...base, seq);
++        store.run(`UPDATE audit_events SET payload_json = json_set(payload_json, '$.coverDebt', ?${near ? ", '$.coverSame', 1" : ""}${base.length ? ", '$.coverBase', json(?)" : ""}) WHERE rowid = ?`, debt, ...base, seq);
+       }
+     };
+     if (store.inTransaction) write();
+diff --git a/test/gider-alinan-para-255.test.mjs b/test/gider-alinan-para-255.test.mjs
+index c5d789465..47c9a1060 100644
+--- a/test/gider-alinan-para-255.test.mjs
++++ b/test/gider-alinan-para-255.test.mjs
+@@ -282,7 +282,8 @@ describe("2.5.5 Gider Ödemesi — cariden alınmış para açık borç sayılma
+     const cumle = await must("ön okuma", go.api.get(`${ACC}/${id}/open-payable?date=2026-10-16&payment=${entryId}&amount=12000`));
+     esit([cumle, (await go.duzelt(id, entryId, { expense: true, expenseCode: "rent" })).expenseWritten], [{ date: "2026-10-16", expense: 10000, received: 8000 }, { amount: 10000, open: 2000 }]);
+     const sonra = await must("open-payable", go.api.get(`${ACC}/${id}/open-payable?date=2026-10-20`));
+-    esit([sonra.received, sonra.open + sonra.received, await go.bakiye(id)], [cumle.received, 11000, -11000]);
++    // 2.5.8 (dokuzuncu bağımsız kontrol): yeni ödemenin formu sıradaki ölçüyü söyler: 3.000'lik malın 2.000'ini bu ödeme kapattı; açık 1.000, alınan 10.000'in tamamı borçtur.
++    esit([sonra.open, sonra.received, await go.bakiye(id)], [1000, 10000, -11000]);
+     await go.mutabakat("A16");
+   });
+   it("17 — tahsil edilmeden iade alınmış satıştan SONRA alınan para o satışın değildir: 50.000 alınan paradır, iki kez 20.000 ödeme 20.000'er gider, borcumuz 50.000", async () => {
+diff --git a/test/gider-sirasi-258.test.mjs b/test/gider-sirasi-258.test.mjs
+index 7584810d5..705bbbd4f 100644
+--- a/test/gider-sirasi-258.test.mjs
++++ b/test/gider-sirasi-258.test.mjs
+@@ -176,14 +176,50 @@ describe("2.5.8 — Gider Ödemesi: kutuların işaretlenme sırası sonucu değ
+   });
+ 
+   // S-258-137 = A (BİLİNEN SINIR): kapattığı borcun tarihi ya da kendisi sonradan değişen ödeme yerinde kalır, sonraki ödeme eklenince de; kılavuzdaki yol (kutuyu kaldırıp yeniden koymak) doğrusunu verir.
+-  it("kapattığı borç sonradan ileri alınan ya da silinen ödeme yerinde kalır (42.000); kutusu kaldırılıp konunca 50.000", async () => {
++  // Dokuzuncu bağımsız kontrol: kutusu sonradan konmuş ödemenin kapattığı mal, ondan sonra yazılan işaretli ödemede bir daha açık sayılıyordu (borç 5.000, gider 9.000).
++  it("kutusu sonradan konmuş ödemeden sonra işaretli yeni ödeme: 11.000'in tamamı gider, borcumuz 7.000; form da açık borç 0 der", async () => {
++    const c = await kisi();
++    await al(c, 7000, "2026-09-02");
++    const eski = await ode(c, 9000, "2026-09-08");
++    await go.alis(c, 2000, "2026-09-12");
++    await kutu(c, eski);
++    const soz = await sor(c, { amount: 11000, date: "2026-09-26" });
++    esit([soz.open, soz.received], [0, 7000], "formun söylediği");
++    const yeni = await giderYaz(c, 11000, "2026-09-26");
++    esit(await hal(c, eski, yeni), [-7000, 7000, 11000], "yazılınca");
++  });
++  // 8.000 kutusuz kalınca alınan 10.000'in 8.000'ini geri verir; 4.000'lik mal bir kez kapanır: baştan işaretli son ödeme de yeniden ölçülmezse iki kez kapanıp +2.000 çıkar.
++  it("eski ödemenin kutusu kalkınca arkadaki iki ödeme de sırayla ölçülür: gider 2.000 + 4.000, borcumuz 2.000", async () => {
++    const c = await kisi();
++    await al(c, 10000, "2026-09-01");
++    const ilk = await giderYaz(c, 8000, "2026-09-05");
++    const orta = await ode(c, 6000, "2026-09-10");
++    await kutu(c, orta);
++    await go.alis(c, 4000, "2026-09-15");
++    const son = await giderYaz(c, 4000, "2026-09-20");
++    esit(await hal(c, ilk, orta, son), [-10000, 8000, 6000, 0], "kutu kalkmadan");
++    const soz = await sor(c, ilk, "&box=clear");
++    esit(soz.others, [{ date: "2026-09-10", amount: 6000, from: 6000, to: 2000 }, { date: "2026-09-20", amount: 4000, from: 0, to: 4000 }], "ekranın cümlesi");
++    await kutu(c, ilk, false);
++    esit(await hal(c, ilk, orta, son), [-2000, 0, 2000, 4000], "kutu kalkınca");
++  });
++  for (const ters of [false, true]) it(`unutulan İKİ eski ödeme kutusuz yazılıp kutuları sonra konur, önce ${ters ? "yenisi" : "eskisi"}: borcumuz 10.000`, async () => {
++    const c = await kisi();
++    await go.alis(c, 6000, "2026-10-01");
++    await al(c, 10000, "2026-10-05");
++    const yeni = await giderYaz(c, 4000, "2026-10-20");
++    const unutulan = [await ode(c, 5000, "2026-10-08"), await ode(c, 3000, "2026-10-10")];
++    for (const o of ters ? unutulan.slice().reverse() : unutulan) await kutu(c, o);
++    esit(await hal(c, ...unutulan, yeni), [-10000, 0, 2000, 4000], "iki kutudan sonra");
++  });
++  it("kapattığı borç ileri alınan ödeme yerinde kalır, sonra yazılanın gideri tamdır (50.000); borcu silinende 42.000, kutusu kaldırılıp konunca 50.000", async () => {
+     const c = await kisi();
+     await al(c, 50000, "2026-09-02");
+     const borc = (await go.alacak(c, 8000, "2026-09-05")).entryId;
+     const eski = await giderYaz(c, 20000, "2026-09-26");
+     await go.duzelt(c, borc, { kind: "credit", amount: 8000, date: "2026-09-27", note: "x" });
+     const yeni = await giderYaz(c, 20000, "2026-10-26");
+-    esit(await hal(c, eski, yeni), [-42000, 12000, 12000], "tarihi ileri alındı");
++    esit(await hal(c, eski, yeni), [-50000, 12000, 20000], "tarihi ileri alındı");
+     await kutu(c, eski, false);
+     await kutu(c, eski);
+     esit(await hal(c, eski, yeni), [-50000, 20000, 12000], "kutu kaldırılıp konunca");
+diff --git a/test/kalan-avans-258.test.mjs b/test/kalan-avans-258.test.mjs
+index e524b1fda..be296be94 100644
+--- a/test/kalan-avans-258.test.mjs
++++ b/test/kalan-avans-258.test.mjs
+@@ -180,6 +180,33 @@ describe("2.5.8 S-258-92 — Kalanın Tamamını Tahsil Et / Öde carinin avans
+         assert.equal(await bakiye(id), 0);
+       });
+     }
++    // Dokuzuncu bağımsız kontrol: kartlı faturada ölçü belgesi kartla birlikte kendi gününe alınınca S-258-124 (eski borca giden, geri verilen para) ve S-258-111 (alacak) kartta sayılmıyor,
++    // kayıtlı peşin de ikinci kez düşülüyordu. Düşülen para, faturanın listede görünen Ödenen'ini geçmez; gerisi kartsız faturadaki ölçüdür.
++    const eski3000 = [id => kayit(id, "debt", 3000, "2026-10-01", { dueDate: "2026-11-25" }), id => kayit(id, "in", 500, BUGUN)];
++    for (const [ad, toplam, { once = [], pesin = 0, kart, sonra = [] }, beklenen, kalan = 0] of [
++      ["alınan 300 iki gün sonra geri verildi", 900, { kart: 900, sonra: [id => kayit(id, "in", 300, "2026-11-10"), id => kayit(id, "out", 300, "2026-11-12")] }, 900],
++      ["alınan 600'ün 400'ü geri verildi", 900, { kart: 900, sonra: [id => kayit(id, "in", 600, "2026-11-10"), id => kayit(id, "out", 400, "2026-11-12")] }, 700],
++      ["aynı gün önce 500 eski borca ödendi, kart iki borcun", 1000, { once: eski3000, kart: 3500 }, 1000, 2500],
++      ["100 Alacak Yaz", 900, { kart: 900, sonra: [id => kayit(id, "credit", 100, "2026-11-10")] }, 800],
++      ["peşin 200, kart kalan 700'ün; 300 eski borcu kapattı", 900, { once: [id => kayit(id, "debt", 300, "2026-09-25", { dueDate: "2026-11-07" })], pesin: 200, kart: 700, sonra: [id => kayit(id, "in", 300, "2026-11-10")] }, 700],
++      ["peşin 200, kart kalan 700'ün; ilk taksidi ödendi", 900, { pesin: 200, kart: 700, sonra: [id => kayit(id, "in", 233.33, "2026-11-10")] }, 466.67],
++    ]) {
++      it(`Düzenle: Mevcut Borç kartına bölünmüş ${toplam}'lük fatura, ${ad}: düğme ${beklenen} yazar`, async () => {
++        const id = await cari();
++        for (const is of once) { await is(id); sonraki(); }
++        const f = bekle(await k.admin.post(`${W}/invoices`, { ...govde(id, toplam, { pesin }), cashForce: true }));
++        k.server.clock.advance({ days: 1 });
++        bekle(await k.admin.post(`${W}/plans`, { name: "Taksit", registeredOn: "2026-11-06", total: String(kart), accountId: id, coversBalance: true, mode: "auto", count: "3", firstDue: "2026-11-08" }));
++        k.server.clock.advance({ days: 8 });
++        for (const is of sonra) { await is(id); sonraki(); }
++        const { credit = 0, owed } = bekle(await k.admin.post(`${W}/invoices/calc`, { ...govde(id, toplam), askCredit: true, existingId: f.id }));
++        const dugme = Math.round((toplam - credit - (owed?.amount || 0) - pesin) * 100) / 100;
++        assert.equal(dugme, beklenen);
++        const d = bekle(await k.admin.get(`${W}/invoices/${f.id}`));
++        bekle(await k.admin.post(`${W}/invoices/${f.id}/edit`, { ...govde(id, toplam, { pesin: Math.round((dugme + pesin) * 100) / 100 }), number: d.number, updatedAt: d.updatedAt, cashForce: true, force: true }));
++        assert.equal(await bakiye(id), kalan);
++      });
++    }
+     it("Düzenle: faturaya bağlı tahsilat, daha eski borç dururken de bu faturanındır", async () => {
+       const id = await cari();
+       await kayit(id, "debt", 500, "2026-10-20", { dueDate: "2026-11-01" });
+diff --git a/test/kart-borcu-eski-surum-258.test.mjs b/test/kart-borcu-eski-surum-258.test.mjs
+index 83e353d7a..c6a9c3905 100644
+--- a/test/kart-borcu-eski-surum-258.test.mjs
++++ b/test/kart-borcu-eski-surum-258.test.mjs
+@@ -18,8 +18,8 @@ const satir = tutar => [{ name: "Hizmet", qty: 1, unitPrice: tutar, discountRate
+ describe("2.5.7 ile açılmış taksit kartının borcu ilk açılışta yazılır (S-258-81)", { concurrency: false, skip: tagsAvailable([ESKI]) ? false : `${ESKI} etiketi yok` }, () => {
+   const acilan = [];
+   after(async () => { for (const o of acilan) { await o.D?.close().catch(() => {}); removeTestDir(o.yer.root); } });
+-  /** 2.5.7 ile açılmış bir şirket: her cariye bir eski 100'lük (vade 2 Ekim) ve bir yeni fatura. */
+-  async function ofis(yeniler, vade) {
++  /** 2.5.7 ile açılmış bir şirket: her cariye bir eski (eskiler'de yoksa 100'lük; vade 2 Ekim) ve bir yeni fatura. */
++  async function ofis(yeniler, vade, eskiler = {}) {
+     const o = { yer: klasor(), C: {}, F: {}, K: {} };
+     acilan.push(o);
+     o.ac = async (gun, surum = CURRENT) => { await o.D?.close(); o.D = await dosyaAc(gun, { yer: o.yer, surum }); if (o.sirket) o.p = islemler(o.D.srv.app, o.D.api, { adres: url => at(url, o.sirket) }); };
+@@ -38,12 +38,16 @@ describe("2.5.7 ile açılmış taksit kartının borcu ilk açılışta yazıl
+       const d = await o.p.oku(`invoices/${id}`);
+       await o.p.yaz("düzenle", `invoices/${id}/edit`, { kind: d.kind, accountId: d.accountId, number: d.number, issueDate: d.issueDate, updatedAt: d.updatedAt, lines: satir(tutar), payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: d.dueDate }, force: true, cashForce: true });
+     };
++    o.iade = async (id, tutar, gun) => {
++      const d = await o.p.oku(`invoices/${id}`);
++      await o.p.yaz("iade", "invoices", { kind: "sale_return", accountId: d.accountId, originalId: id, issueDate: gun, lines: [{ originLineId: d.lines[0].id, name: "Hizmet", qty: tutar / d.lines[0].unitPrice, unitPrice: d.lines[0].unitPrice, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true, cashForce: true });
++    };
+     o.ode = async (ad, gun, invoiceId) => { o.odeme = (await o.p.yaz("bağlı ödeme", `accounts/${o.C[ad]}/entries`, { kind: "in", amount: "100", date: gun, method: "cash", note: "peşinat", invoiceId, similarOk: true })).entryId; };
+     o.odemeSil = ad => o.p.yaz("ödeme sil", `accounts/${o.C[ad]}/entries/${o.odeme}?cashForce=1`, undefined, "del");
+     await o.ac("2026-09-01", ESKI);
+     o.sirket = (await o.D.ok("şirket", o.D.api.post("/api/companies", { name: "Örnek Servis", select: false }))).company.id;
+     o.p = islemler(o.D.srv.app, o.D.api, { adres: url => at(url, o.sirket) });
+-    for (const ad of Object.keys(yeniler)) { o.C[ad] = await o.p.cari(ad); await o.p.fatura(o.C[ad], "2026-09-01", { lines: satir(100), vade: "2026-10-02" }); }
++    for (const ad of Object.keys(yeniler)) { o.C[ad] = await o.p.cari(ad); await o.p.fatura(o.C[ad], "2026-09-01", { lines: satir(eskiler[ad] || 100), vade: "2026-10-02" }); }
+     o.D.gun("2026-09-10");
+     for (const [ad, tutar] of Object.entries(yeniler)) o.F[ad] = await o.p.fatura(o.C[ad], "2026-09-10", { lines: satir(tutar), vade });
+     return o;
+@@ -113,12 +117,8 @@ describe("2.5.7 ile açılmış taksit kartının borcu ilk açılışta yazıl
+     o.D.gun("2026-10-12");
+     for (const ad of iki) { await o.kart(ad, "2026-10-12", [["2026-12-11", 300], ["2027-01-11", 300]]); o.K[`${ad} (ilk)`] = ilk[ad]; }
+     o.D.gun("2026-10-20");
+-    const iade = async (id, tutar) => {
+-      const d = await o.p.oku(`invoices/${id}`);
+-      await o.p.yaz("iade", "invoices", { kind: "sale_return", accountId: d.accountId, originalId: id, issueDate: "2026-10-20", lines: [{ originLineId: d.lines[0].id, name: "Hizmet", qty: tutar / d.lines[0].unitPrice, unitPrice: d.lines[0].unitPrice, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true, cashForce: true });
+-    };
+-    await iade(o.F["Tek Kart"], 300);
+-    await iade(F2["İki Kart"], 150);
++    await o.iade(o.F["Tek Kart"], 300, "2026-10-20");
++    await o.iade(F2["İki Kart"], 150, "2026-10-20");
+     await o.buyut(F2["İki Kart, Düzenle"], 400);
+     const gunler = ["2026-10-26", "2026-11-25", "2026-12-20", "2027-01-20"];
+     const oku = async () => { const sonuc = {}; for (const gun of gunler) { o.D.gun(gun); sonuc[gun] = await o.gecikmis(); } return sonuc; };
+@@ -132,6 +132,33 @@ describe("2.5.7 ile açılmış taksit kartının borcu ilk açılışta yazıl
+     for (const [ad, iz] of Object.entries(izler)) assert.equal(iz, ad === "Dokunulmamış" ? o.F[ad] : "", ad);
+   });
+ 
++  // Dokuzuncu bağımsız kontrol: değişiklik yalnız kartın kendi tutarından ya da bulunan borcunun iadesinden okununca iki kartlı müşteride kartlardan biri borcunu biliyor, öbürü bilmiyordu (Gecikmiş Borç 300 fazla).
++  it("iki kartlı müşteride kart açıldıktan sonra bir fatura düşürülmüş, tamamı iade edilmiş ya da eşit tutarlı borcu olanın malı geri gelmişse 2.5.7'nin sayısı sürer", async () => {
++    const o = await ofis({ Düşürülmüş: 900, "Tam İade": 900, "Eşit Borç": 300 }, "2026-12-15", { Düşürülmüş: 600, "Tam İade": 600, "Eşit Borç": 300 });
++    const ikinci = { Düşürülmüş: 300, "Tam İade": 300, "Eşit Borç": 600 };
++    const F2 = {};
++    const ilk = {};
++    const ilkKart = async (gun, ad, tutar) => { o.D.gun(gun); await o.kart(ad, gun, ["2026-11-05", "2026-12-05", "2027-01-05"].map(vade => [vade, tutar / 3])); ilk[ad] = o.K[ad]; };
++    await ilkKart("2026-09-11", "Düşürülmüş", 900);
++    await ilkKart("2026-09-11", "Tam İade", 900);
++    o.D.gun("2026-09-12");
++    for (const [ad, tutar] of Object.entries(ikinci)) F2[ad] = await o.p.fatura(o.C[ad], "2026-09-12", { lines: satir(tutar), vade: "2027-01-08" });
++    await ilkKart("2026-09-13", "Eşit Borç", 300); // iki iş de kartlardan önce: eski 300 ile yeni 300 ayırt edilemez
++    o.D.gun("2026-09-14");
++    for (const [ad, tutar] of Object.entries(ikinci)) { await o.kart(ad, "2026-09-14", ["2026-11-11", "2026-12-11"].map(gun => [gun, tutar / 2])); o.K[`${ad} (ilk)`] = ilk[ad]; }
++    o.D.gun("2026-10-20");
++    await o.buyut(F2["Düşürülmüş"], 220);
++    await o.iade(F2["Tam İade"], 300, "2026-10-20");
++    await o.iade(F2["Eşit Borç"], 200, "2026-10-20");
++    const gunler = ["2026-10-26", "2026-11-15", "2026-11-25", "2026-12-20", "2027-01-20"];
++    const oku = async () => { const sonuc = {}; for (const gun of gunler) { o.D.gun(gun); sonuc[gun] = await o.gecikmis(); } return sonuc; };
++    await o.ac("2026-10-26", ESKI);
++    const once = await oku();
++    assert.deepEqual([once["2026-11-15"], once["2026-11-25"]["Eşit Borç"]], [{ Düşürülmüş: 450, "Tam İade": 450, "Eşit Borç": 400 }, 400], "2.5.7'nin sayısı");
++    await o.ac("2026-10-26");
++    assert.deepEqual(await oku(), once);
++  });
++
+   it("yıl sonu 2.5.7 ile devredilmiş dosya: yeni yılda devreden faturaya açılan kartın borcu yazılır; devirle gelen kart aranmaz", async () => {
+     const o = await ofis({ "Yeni Yılda": 700, Devreden: 600 }, "2027-03-01");
+     o.D.gun("2026-09-11");
