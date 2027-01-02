@@ -1433,8 +1433,9 @@ def main():
         # bakım 56: üç karttan birine iadeden sonra alınan paranın sırası belirsizse model o müşteride susar (girdi §8b KURULMAZ) — ikizde karşılaştırılmaz, sayısı yazılır
         susan = {b_.split(": cari ")[1].split(" — ")[0][1:] for b_ in _m.son_belirsiz + _m2.son_belirsiz if " — üç karttan" in b_}
         say55["susan cari"] += len(susan)
+        kimlik = {x["id"] for x in sen["adimlar"] if x.get("cari", "")[1:] in susan}
         for d_ in (out, ikiz):
-            for k in [k for k in d_ if any(p_ == "R" + n_ or p_.startswith(("RK%s_" % n_, "RF%s_" % n_)) for n_ in susan for p_ in k.split(":"))]:
+            for k in [k for k in d_ if any(p_ in kimlik or p_ == "R" + n_ or p_.startswith(("RK%s_" % n_, "RF%s_" % n_)) for n_ in susan for p_ in k.split(":"))]:
                 del d_[k]
         fark = [k for k in sorted(set(out) | set(ikiz)) if k.startswith("k4:") and (out.get(k) or {}).get("b") != (ikiz.get(k) or {}).get("b") and not (k.startswith("k4:hareket:") or k.startswith("k4:fatura:RI"))
                 and not (k.endswith(":kalan") and (":taksit" in k or ":bolunmemis" in k) and (k in out) != (k in ikiz))]  # bakım 56: taksit kalanı yalnız yeniden yürütülen caride yazılır
