@@ -1,0 +1,200 @@
+--- a/server/lib/expense-payment.mjs
++++ b/server/lib/expense-payment.mjs
+@@ -72,8 +72,8 @@
+    * open: alış faturası, Alacak Yaz, açılış, iade borcu (S-PG-3: ödeme önce bunları kapatır). received: cariden alınmış, geri verilmemiş para (S-255-37 = A: açık borç sayılmaz; işaretli
+    * ödeme onu kapatmaz, işaretsiz ödeme kapatır).
+    */
+-  function payableAt(accountId, date, exceptId = "") {
+-    const lines = linesOf(accountId).filter(line => line.date <= date && line.id !== exceptId && !(line.origin === "expense" && exceptId && line.sourceId === exceptId));
++  function payableAt(accountId, date, exceptId = "", given = null) {
++    const lines = (given || linesOf(accountId)).filter(line => line.date <= date && line.id !== exceptId && !(line.origin === "expense" && exceptId && line.sourceId === exceptId));
+     const settle = input().accountSettleInput(accountId, [...lines, { ...PROBE, date }], date);
+     settle.offsets = (settle.offsets || []).filter(offset => offset.date <= date);
+     const result = buildObligations(input().withExtras(settle, input().obligationExtras(accountId, null, { history: "all" }), accountId));
+@@ -88,8 +88,8 @@
+    * sırasına baştan işaretlenmiş gibi konur: açık borçlara giden kısmı ve kendisinden SONRA alınmış parayla dönmüş kısmı gider değildir (S-PG-3, S-PG-6), kalanı giderdir (S-255-37 = A).
+    * returned: o dönmüş kısım (yalnız ekranın cümlesi için).
+    */
+-  function markableOf(accountId, paymentId, date, payMinor) {
+-    const all = linesOf(accountId);
++  function markableOf(accountId, paymentId, date, payMinor, given = null) {
++    const all = given || linesOf(accountId);
+     const queueWith = own => buildObligations(input().accountInput(accountId, today(), all.flatMap(line => (line.id === paymentId ? own(line) : [line])), { history: "all" }));
+     const result = queueWith(line => [{ ...line, date, debit: payMinor / 100, debtFirst: true, measure: true }]);
+     const stays = spent(result, paymentId, closure => isMoney(closure) && closure.born <= date);
+@@ -158,6 +158,70 @@
+     return { id: pair.id, amount: pair.amount, createdBy: pair.createdBy, createdAt: pair.createdAt };
+   }
+ 
++  // ---------- 2.5.8 (S-258-35 = A): kutuların işaretlenme sırası sonucu değiştirmez ----------
++  const active = () => (process.env.GS_YOL || "") === "1"; // DENEME anahtarı (Aşama 2'de kalkar)
++  /** Kutu nasıl işaretlendi: baştan ("create"), sonradan ("mark"), Karşılığını Yaz ile ("offset"; payı yeniden ölçülmez — listedeki kalan kadar yazılır). */
++  const traces = id => store.all("SELECT payload_json AS json FROM audit_events WHERE entity_id = ? AND type = 'account.entry.expense' ORDER BY rowid DESC", id).map(row => JSON.parse(row.json || "{}").op);
++  function markedBy(id) {
++    for (const op of traces(id)) {
++      if (op === "create" || op === "offset") return op;
++      if (op === "mark" || op === "clear") return "mark";
++    }
++    // Karşılığı hiç doğmamış ödemede iz yoktur: hiç düzeltilmemişse baştan işaretlidir.
++    return store.get("SELECT 1 AS found FROM account_entries WHERE id = ? AND COALESCE(updated_at, '') NOT IN ('', created_at)", id) ? "mark" : "create";
++  }
++  /**
++   * Carinin from gününden sonraki işaretli ödemelerinin borca giden payı, kutular eskiden yeniye işaretlenmiş olsaydı (kimlik → kuruş). Her ödeme kendi yazılış biçimiyle ölçülür. Cariden
++   * alınmış para yoksa sıra sonucu değiştirmez: null (gündelik caride ek hesap yok).
++   */
++  function orderedShares(accountId, from, { dated = false } = {}) {
++    const all = linesOf(accountId);
++    // Devredilmiş yılda alınmış para açılış satırlarının içinde taşınır; geri verilmemiş kalanı aynı ölçü söyler.
++    const opening = store.get("SELECT MIN(date) AS date FROM account_entries WHERE account_id = ? AND devir_run <> ''", accountId)?.date || "";
++    const taken = all.filter(line => line.credit > 0 && (line.kind === "in" || line.origin === "cheque")).map(line => line.date).concat(opening && payableAt(accountId, opening, "", all).received > 0 ? [opening] : []).sort()[0];
++    // İadesi olan kişide ölçü bugünkü gibi kalır (1.4: kullanıcı istisna saydı).
++    if (!taken || all.some(line => line.stockReason) || store.get("SELECT 1 AS found FROM invoices WHERE account_id = ? AND kind IN ('sale_return', 'purchase_return') AND status = 'issued'", accountId)) return null;
++    const wanted = all.filter(line => line.origin === "account" && line.kind === "out" && line.debtFirst && line.date >= from && (!dated || line.date >= taken)).map(line => ({ line, by: markedBy(line.id) })).filter(({ by }) => by !== "offset");
++    if (!wanted.length) return null;
++    const ids = new Set(wanted.map(({ line }) => line.id));
++    let lines = all.flatMap(line => (line.origin === "expense" && ids.has(line.sourceId) ? [] : [ids.has(line.id) ? { ...line, debtFirst: false } : line]));
++    const shares = new Map();
++    for (const { line, by } of wanted) {
++      const pay = cents(line.debit);
++      const open = by === "create" ? Math.min(pay, payableAt(accountId, line.date, line.id, lines).open) : pay - markableOf(accountId, line.id, line.date, pay, lines).expense;
++      shares.set(line.id, open);
++      lines = lines.flatMap(row => (row.id !== line.id ? [row] : open > 0 ? [{ ...row, debit: open / 100, debtFirst: true }] : []));
++    }
++    return shares;
++  }
++  /**
++   * Kutu değişikliğini (ya da borcun tarihinin değişmesini) öbür işaretli ödemelerle birlikte yazar (yalnız çağıranın işlemi içinde): before = orderedShares'in değişiklikten önceki sonucu.
++   * Yalnız payı o güne kadar bu ölçüye uyan ödeme yeni ölçüye geçer; arada başka kaydı değişmiş olan yerinde kalır. Dönüş: değişen öbür ödemeler.
++   */
++  function resplit(user, accountId, from, before, { paymentId = "", sign = 0, dated = false } = {}) {
++    const after = orderedShares(accountId, from, { dated });
++    if (!after) return [];
++    const lock = [period?.lockedUntil?.() || "", period?.devirBase?.() || ""].sort().at(-1);
++    const rows = rowsOf([...after.keys()]);
++    const fits = row => before?.get(row.id) === Number(row.expenseOpen);
++    const write = (row, op) => {
++      const openMinor = after.get(row.id);
++      if (openMinor === Number(row.expenseOpen)) return false;
++      mark(user, row, { kMinor: cents(row.amount) - openMinor, openMinor, code: row.glReason, op });
++      return true;
++    };
++    const others = rows.filter(row => row.id !== paymentId);
++    const own = rows.find(row => row.id === paymentId);
++    // sign −1: kutu işaretlendi ya da borcun tarihi ileri alındı, öbürlerinin borca giden payı yalnız azalır; +1: kutu kaldırıldı ya da tarih geri alındı, yalnız artar (tarihte: yalnız daha önce
++    // bu yolla azalmış pay geri gelir). Kutusu sonradan işaretlenmiş ödemede ölçü iki yöne de gider: hangi sırayla işaretlenirse işaretlensin aynı sonuç.
++    const tet = process.env.GS_TET || "";
++    const wayOf = row => (dated || tet.includes("artar") || markedBy(row.id) === "create" ? sign : 0);
++    const undone = row => !dated || sign < 0 || traces(row.id)[0] === "resplit";
++    const changed = others.filter(row => fits(row) && undone(row) && !(lock && row.date <= lock) && (after.get(row.id) - Number(row.expenseOpen)) * wayOf(row) >= 0).filter(row => write(row, "resplit"));
++    if (own && rowsOf(others.map(row => row.id)).every(row => after.get(row.id) === Number(row.expenseOpen) && markedBy(row.id) === "mark")) write(own, "mark");
++    return changed.map(row => ({ id: row.id, date: row.date, amount: row.amount }));
++  }
++
+   // ---------- Karşılığını Yaz (go-sozlesme.md §5) ----------
+   const isCandidate = item => item.side === "receivable" && item.kind === "payment" && (item.origin === "cheque" || (item.origin === "account" && item.lineKind === "out"));
+   const rowsOf = ids => store.all(`SELECT e.id, e.rowid AS seq, e.account_id AS accountId, e.kind, e.amount, e.date, e.note, e.source, e.invoice_id AS invoiceId, e.refund_of AS refundOf, e.created_at AS createdAt, e.gl_reason AS glReason, e.expense_open_minor AS expenseOpen, e.devir_run AS devirRun,
+@@ -289,5 +353,5 @@
+     }
+     return { written, skipped, total: total / 100 };
+   }
+-  return { payableAt, openPayableAt, openAdvanceOf, markableOf, posRefundIds, advancesOf, writePair, mark, removePair, candidates, offsetsInput, writeOffsets };
++  return { orderedShares: (...args) => (active() ? orderedShares(...args) : null), resplit: (...args) => (active() ? resplit(...args) : []), payableAt, openPayableAt, openAdvanceOf, markableOf, posRefundIds, advancesOf, writePair, mark, removePair, candidates, offsetsInput, writeOffsets };
+ }
+--- a/server/routes/accounts.mjs
++++ b/server/routes/accounts.mjs
+@@ -1689,6 +1689,8 @@
+         k7.capture();
+         const cardRefund = corporateOf(input, body) && input.kind === "in";
+         const extra = {};
++        const wide = (process.env.GS_TET || "").includes("genis") && expense;
++        const sharesWere = wide ? expenses.orderedShares(account.id, input.date) : null;
+         if (expense) {
+           // Gider Ödemesi (S-PG-3): önce ödeme gününün sonundaki açık borç kapanır (A), kalanı gider karşılığı olur (K). Karşılık önce yazılır; Kasa / banka / kilit reddi ikisini de geri alır.
+           const payMinor = Math.round(input.amount * 100);
+@@ -1699,6 +1701,7 @@
+         }
+         saveExpenseDefault(user, body, account, expense);
+         const entry = addEntry(user, account.id, { ...input, ...(reason ? { glReason: reason } : {}), ...extra, finRef, pos: finRef && !corporateOf(input, body) ? posMetaOf(body) : null });
++        if (wide) expenses.resplit(user, account.id, input.date, sharesWere, { sign: -1 });
+         normalAfter?.(entry.id); // Ç5-A tur 3c: bağlı tahsilatın 120 payı yazımdan sonra (aşarsa 409, işlem geri alınır)
+         if (input.kind === "credit") assertCreditOverWriteOff(account.id, body);
+         audit(user, `account.entry.${input.kind}`, entry.id, { accountId: account.id, accountName: account.name, ...input, finRef, receiptNo: entry.receiptNo, ...(cardRefund ? { cardRefund: true } : {}), ...(reason ? { reason } : {}), ...(expense ? { expense: expense.code, expenseOpen: extra.expenseOpenMinor } : {}) });
+@@ -1798,6 +1801,10 @@
+       write: () => {
+         const { previous, input, finRef, k7, normalAfter, party, expense, reason, normalWas } = step;
+         k7.capture();
++        // S-258-35 = A: kutu sonradan işaretlenince / kaldırılınca ya da ödenmiş borcun tarihi değişince öbür işaretli ödemelerin borca giden payı da sıraya uyar.
++        const boxed = Boolean(expense) && expense.mode !== "keep" && !cariChange;
++        const resplitFrom = boxed || (!(process.env.GS_TET || "").includes("kutu") && !cariChange && previous.kind === "credit" && input.kind === "credit" && input.date !== previous.date) ? (input.date < previous.date ? input.date : previous.date) : "";
++        const sharesWere = resplitFrom ? expenses.orderedShares(account.id, resplitFrom, { dated: !boxed }) : null;
+         // 2.5.1 M2 tur 4 — S-DKM2T3-1 = A (28.11 04:49 UTC — KULLANICI KARARIYLA ÖNERİ UYGULANDI, 20:26 yetkisi; AYNEN: "Borç Yaz silme / düzeltmesi de aynı kuralla reddedilsin — bakiye 423,55
+         // kalır, ileti aynı dört alanlı düzende"): Değersiz Alacak satırı olan caride Borç Yaz satırının düzeltmesi (tutar düşürme, Alacak'a çevirme, başka cariye taşıma) cariyi eksiye götürüyorsa
+         // fatura iptaliyle AYNI denetim (lib/bank/doubtful.mjs writeOffBalanceGuard; işlem bakiyeyi DÜŞÜRDÜ ve sonuç EKSİ). Denetlenen eski cari (taşımada borç onun kartından çıkar).
+@@ -1834,6 +1841,7 @@
+             step.expenseWritten = { amount: roundMoney(kMinor / 100), open: roundMoney((payMinor - kMinor) / 100) };
+           }
+         }
++        if (resplitFrom) expenses.resplit(user, account.id, resplitFrom, sharesWere, { paymentId: expense?.mode === "set" ? previous.id : "", dated: !boxed, sign: boxed ? (expense.mode === "set" ? -1 : 1) : input.date > previous.date ? -1 : 1 });
+         saveExpenseDefault(user, body, party, expense);
+         let dropped = false;
+         try {
+@@ -1908,12 +1916,15 @@
+         // 2.5.1 M2 tur 5 — SK-64 = A (AYNEN yukarıda, PUT): Ödeme satırının (POS İadesi dahil) SİLİNMESİ de aynı ret (örnek: bakiye −76,45 iken 500'lük Ödeme silinirse −576,45 → ret, −76,45 kalır).
+         const writeOffGuard = writeOffGuardFor(account.id, previous, "delete");
+         // 2.5.5 (S-PG-1): Gider Ödemesi karşılığıyla birlikte silinir; Silinenler'de tek öğe — karşılık yükte (geri alınca aynı kimlik, tutar ve yazım anıyla döner).
++        const wide = (process.env.GS_TET || "").includes("genis") && Number(previous.expenseOpen) >= 0;
++        const sharesWere = wide ? expenses.orderedShares(account.id, previous.date) : null;
+         const pair = expenses.removePair(user, { ...previous, accountId: account.id });
+         const coversNow = () => plans()?.debtCovers?.(account.id, previous.id, user);
+         const covers = previous.kind === "debt" ? coversNow() : null;
+         const coversPast = covers ? returnRecut()?.withoutLater(user, { accountId: account.id, since: previous.createdAt }, coversNow) : null;
+         const discounts = previous.kind === "debt" ? plans()?.discountGuard?.(account.id, user, { debtIds: [previous.id] }) : null;
+         store.run("DELETE FROM account_entries WHERE id = ?", previous.id);
++        if (wide) expenses.resplit(user, account.id, previous.date, sharesWere, { sign: 1 });
+         writeOffGuard?.check();
+         if (previous.kind === "credit") plans()?.respreadDiscount?.(user, account.id, previous.id, { removed: true });
+         let shrunk = null;
+@@ -3030,6 +3041,8 @@
+           if (payload.kind === "credit") plans()?.assertDiscountBack?.(user, account.id, item.ref, { amount, date: payload.date, cardLeft: payload.cardLeft });
+           const isOpening = restoredOpening(payload, account.id);
+           const [glReason, expenseOpenMinor] = restoredReason(payload);
++          const wide = (process.env.GS_TET || "").includes("genis") && expenseOpenMinor >= 0;
++          const sharesWere = wide ? expenses.orderedShares(account.id, payload.date) : null;
+           // 2.5.5: karşılık ödemesinden önce, silinmeden önceki kimliği, tutarı ve yazım anıyla.
+           if (expenseOpenMinor >= 0 && payload.expense?.id && Number(payload.expense.amount) > 0) {
+             addEntry({ id: payload.expense.createdBy || user.id }, account.id, { id: payload.expense.id, kind: "credit", amount: roundMoney(Number(payload.expense.amount)), date: payload.date, note: payload.note || "", source: "expense", sourceId: item.ref, glReason, createdAt: payload.expense.createdAt });
+@@ -3051,6 +3064,7 @@
+             refundOf,
+             glReason, expenseOpenMinor,
+           );
++          if (wide) expenses.resplit(user, account.id, payload.date, sharesWere, { sign: -1 });
+           // 2.5.8: tahsilat silinmişken alınan kayıtla birlikte normal borca sığmıyorsa aynı gün kuralı bu tahsilattan kalkar (şüpheliden düşer; geri yükleme reddedilmez).
+           const room = doubtfulSkip === SKIP_LATER ? doubtful().headroom(account.id) : null;
+           dropped = room?.openMinor > 0 && room.roomMinor < 0;
+@@ -3107,5 +3121,5 @@
+     audit(user, "account.entry.credit", entry.id, { accountId: account.id, accountName: account.name, kind: "credit", amount, date: today(), note, planId, ...(reason ? { reason } : {}) });
+     return entry;
+   };
+-  return { discountEntry, exists, accountRow, createFromPlan, createFromOffer, matchPerson, planDuplicate, personIndex, personIndexFor, matchName, stockEntry, invoiceEntry, posEntry, doubtfulEntry, taxIdentity, fingerprint, deletedList, restoreDeleted, restoreEntry, detail, waFacts, cardFreeLines, list, groupSummary, allLedgers, assertUnlocked, invoiceLink, openLinked, dueItems, openDueItems, dueFingerprint };
++  return { expenses, discountEntry, exists, accountRow, createFromPlan, createFromOffer, matchPerson, planDuplicate, personIndex, personIndexFor, matchName, stockEntry, invoiceEntry, posEntry, doubtfulEntry, taxIdentity, fingerprint, deletedList, restoreDeleted, restoreEntry, detail, waFacts, cardFreeLines, list, groupSummary, allLedgers, assertUnlocked, invoiceLink, openLinked, dueItems, openDueItems, dueFingerprint };
+ }
+--- a/server/routes/invoices.mjs
++++ b/server/routes/invoices.mjs
+@@ -1461,6 +1461,9 @@
+       const first = doc.account.id === existing.accountId ? firstMove : null;
+       const moves = () => JSON.stringify(store.all("SELECT account_id AS a, kind AS k, date AS d, SUM(amount) AS n FROM account_entries WHERE (source = 'invoice' AND source_id = ?1) OR (source = 'cheque' AND source_id IN (SELECT id FROM cheques WHERE invoice_id = ?1 AND deleted_at IS NULL)) GROUP BY account_id, kind, date ORDER BY account_id, kind, date", existing.id));
+       const movesWere = moves();
++      // S-258-35 = A: ödenmiş alış faturasının tarihi değişince de (Alacak Yaz'ın tarihiyle aynı kural; routes/accounts.mjs).
++      const resplitFrom = !(process.env.GS_TET || "").includes("kutu") && existing.kind === "purchase" && doc.account.id === existing.accountId && doc.date !== existing.issueDate ? [doc.date, existing.issueDate].sort()[0] : "";
++      const sharesWere = resplitFrom ? accounts()?.expenses?.orderedShares(existing.accountId, resplitFrom, { dated: true }) : null;
+       reverseEffects(user, existing, touched, { force, edit: true, keepPlanId: keepPlan?.id || "" });
+       const payment = paymentInput(body, doc, user, { previous: previousLines, keepCheques, existing, at: first?.at || "" });
+       const kept = new Set(payment.cheques.map(item => item.id).filter(Boolean));
+@@ -1523,6 +1526,7 @@
+         ...(fallen.length || added.length ? { stockPrices: { fallen, added } } : {}),
+       });
+       if (fallen.length || settled.length) stock().invoiceStock.refreshPrices([...fallen, ...settled], { traced: true });
++      if (resplitFrom) accounts()?.expenses?.resplit(user, existing.accountId, resplitFrom, sharesWere, { dated: true, sign: doc.date > existing.issueDate ? -1 : 1 });
+       writeOffGuard?.check();
+       // Peşini artan faturada da (S-258-101): taksitlere ya da açığa kalan, indirimin altına inmez.
+       if (decrease > 0.005 || splitOf(parseJson(existing.paymentJson, {})) - splitOf(payment) > 0.005) discounts?.check("Fatura düzenlenemez", { debt: doc.account.id === existing.accountId ? splitOf(payment) : undefined });

@@ -1,0 +1,60 @@
+--- a/server/lib/expense-payment.mjs
++++ b/server/lib/expense-payment.mjs
+@@ -175,6 +175,7 @@
+    * alınmış para yoksa sıra sonucu değiştirmez: null (gündelik caride ek hesap yok).
+    */
+   function orderedShares(accountId, from, { dated = false } = {}) {
++    if ((process.env.GS_TET || "").match(/tam|para/)) from = ""; // eski işaretli ödemeler de tam tutarıyla ölçülür
+     const all = linesOf(accountId);
+     // Devredilmiş yılda alınmış para açılış satırlarının içinde taşınır; geri verilmemiş kalanı aynı ölçü söyler.
+     const opening = store.get("SELECT MIN(date) AS date FROM account_entries WHERE account_id = ? AND devir_run <> ''", accountId)?.date || "";
+@@ -190,7 +191,8 @@
+       const pay = cents(line.debit);
+       const open = by === "create" ? Math.min(pay, payableAt(accountId, line.date, line.id, lines).open) : pay - markableOf(accountId, line.id, line.date, pay, lines).expense;
+       shares.set(line.id, open);
+-      lines = lines.flatMap(row => (row.id !== line.id ? [row] : open > 0 ? [{ ...row, debit: open / 100, debtFirst: true }] : []));
++      const whole = by === "mark" && (process.env.GS_TET || "").includes("tam"); // ölçülen ödeme sırada TAM tutarıyla kalır: kırpılırsa borca giden kısmı, yenisi ölçülürken alınan parayı kapatıyordu
++      lines = lines.flatMap(row => (row.id !== line.id ? [row] : whole ? [{ ...row, debtFirst: true, measure: true }] : open > 0 ? [{ ...row, debit: open / 100, debtFirst: true, ...((process.env.GS_TET || "").includes("para") ? { keepMoney: true } : {}) }] : []));
+     }
+     return shares;
+   }
+@@ -198,7 +200,7 @@
+    * Kutu değişikliğini (ya da borcun tarihinin değişmesini) öbür işaretli ödemelerle birlikte yazar (yalnız çağıranın işlemi içinde): before = orderedShares'in değişiklikten önceki sonucu.
+    * Yalnız payı o güne kadar bu ölçüye uyan ödeme yeni ölçüye geçer; arada başka kaydı değişmiş olan yerinde kalır. Dönüş: değişen öbür ödemeler.
+    */
+-  function resplit(user, accountId, from, before, { paymentId = "", sign = 0, dated = false } = {}) {
++  function resplit(user, accountId, from, before, { paymentId = "", sign = 0, dated = false, undo = false } = {}) {
+     const after = orderedShares(accountId, from, { dated });
+     if (!after) return [];
+     const lock = [period?.lockedUntil?.() || "", period?.devirBase?.() || ""].sort().at(-1);
+@@ -216,7 +218,7 @@
+     // bu yolla azalmış pay geri gelir). Kutusu sonradan işaretlenmiş ödemede ölçü iki yöne de gider: hangi sırayla işaretlenirse işaretlensin aynı sonuç.
+     const tet = process.env.GS_TET || "";
+     const wayOf = row => (dated || tet.includes("artar") || markedBy(row.id) === "create" ? sign : 0);
+-    const undone = row => !dated || sign < 0 || traces(row.id)[0] === "resplit";
++    const undone = row => (!dated && !(undo && (process.env.GS_TET || "").includes("geri"))) || sign < 0 || traces(row.id)[0] === "resplit"; // silmede: yalnız bu kuralın değiştirdiği ödeme eski hâline döner
+     const changed = others.filter(row => fits(row) && undone(row) && !(lock && row.date <= lock) && (after.get(row.id) - Number(row.expenseOpen)) * wayOf(row) >= 0).filter(row => write(row, "resplit"));
+     if (own && rowsOf(others.map(row => row.id)).every(row => after.get(row.id) === Number(row.expenseOpen) && markedBy(row.id) === "mark")) write(own, "mark");
+     return changed.map(row => ({ id: row.id, date: row.date, amount: row.amount }));
+--- a/server/lib/obligation-queue.mjs
++++ b/server/lib/obligation-queue.mjs
+@@ -2159,7 +2159,7 @@
+     const first = money.length ? all.filter(other => other.kind !== "payment") : all;
+     if (mode === "net" && matched[item.sign < 0 ? "debit" : "credit"].length && !item.line?.measure && freePayment(item)) payOwn(item, lists[0], [...first]);
+     else meet(item, lists, first);
+-    if (money.length && item.left > 0) meet(item, lists, money);
++    if (money.length && item.left > 0 && !item.line?.keepMoney) meet(item, lists, money);
+     if (item.left > 0) listFor(item, true).push(item);
+   };
+   // 2.5.7 (S-256-10 = A, S151 = B): stoktan iade kartı küçülttüyse (stockCuts) o pay kartın bıraktığı borcu kapatır, kartın kalan taksitini ödemez. Borcun vadesi taksitten sonraysa vade sırası taksiti
+--- a/server/routes/accounts.mjs
++++ b/server/routes/accounts.mjs
+@@ -1924,7 +1924,7 @@
+         const coversPast = covers ? returnRecut()?.withoutLater(user, { accountId: account.id, since: previous.createdAt }, coversNow) : null;
+         const discounts = previous.kind === "debt" ? plans()?.discountGuard?.(account.id, user, { debtIds: [previous.id] }) : null;
+         store.run("DELETE FROM account_entries WHERE id = ?", previous.id);
+-        if (wide) expenses.resplit(user, account.id, previous.date, sharesWere, { sign: 1 });
++        if (wide) expenses.resplit(user, account.id, previous.date, sharesWere, { sign: 1, undo: true });
+         writeOffGuard?.check();
+         if (previous.kind === "credit") plans()?.respreadDiscount?.(user, account.id, previous.id, { removed: true });
+         let shrunk = null;
