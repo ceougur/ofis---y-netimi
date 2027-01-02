@@ -1,0 +1,21 @@
+[uret eski] tohum 51: cari 45 · yapılan 218 / 226 · kusur yok
+v-hg51 rapor4 aynı 44 E 1 okunacak 0 · iadeli/düzeltilmiş kartlı cari 35 ayrılan 0
+v-hg51 agac3 aynı 44 E 1 okunacak 0 · iadeli/düzeltilmiş kartlı cari 35 ayrılan 0
+[uret eski] tohum 52: cari 45 · yapılan 228 / 235 · kusur yok
+v-hg52 rapor4 aynı 45 E 0 okunacak 0 · iadeli/düzeltilmiş kartlı cari 35 ayrılan 0
+v-hg52 agac3 aynı 45 E 0 okunacak 0 · iadeli/düzeltilmiş kartlı cari 35 ayrılan 0
+[uret eski] tohum 53: cari 60 · yapılan 281 / 293 · kusur yok
+v-hg53 rapor4 aynı 59 E 1 okunacak 0 · iadeli/düzeltilmiş kartlı cari 42 ayrılan 1
+v-hg53 agac3 aynı 60 E 0 okunacak 0 · iadeli/düzeltilmiş kartlı cari 42 ayrılan 0
+[uret eski] tohum 54: cari 60 · yapılan 296 / 310 · kusur yok
+v-hg54 rapor4 aynı 60 E 0 okunacak 0 · iadeli/düzeltilmiş kartlı cari 39 ayrılan 0
+v-hg54 agac3 aynı 60 E 0 okunacak 0 · iadeli/düzeltilmiş kartlı cari 39 ayrılan 0
+[uret eski] tohum 41: cari 36 · yapılan 252 / 280 · kusur yok
+v-hg41 rapor4 aynı 36 E 0 okunacak 0 · iadeli/düzeltilmiş kartlı cari 0 ayrılan 0
+v-hg41 agac3 aynı 36 E 0 okunacak 0 · iadeli/düzeltilmiş kartlı cari 0 ayrılan 0
+[uret eski] tohum 42: cari 36 · yapılan 231 / 263 · kusur yok
+v-hg42 rapor4 aynı 36 E 0 okunacak 0 · iadeli/düzeltilmiş kartlı cari 4 ayrılan 0
+v-hg42 agac3 aynı 36 E 0 okunacak 0 · iadeli/düzeltilmiş kartlı cari 4 ayrılan 0
+[uret eski] tohum 31: cari 36 · yapılan 243 / 276 · kusur yok
+v-hg31 rapor4 aynı 35 E 1 okunacak 0 · iadeli/düzeltilmiş kartlı cari 3 ayrılan 0
+v-hg31 agac3 aynı 35 E 1 okunacak 0 · iadeli/düzeltilmiş kartlı cari 3 ayrılan 0

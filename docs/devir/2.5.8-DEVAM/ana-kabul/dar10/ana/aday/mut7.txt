@@ -1,0 +1,13 @@
+taban: gider-sirasi-258 {'tests': '26', 'pass': '26', 'fail': '0', 'cancelled': '0'} çıkış 0 | gider-alinan-para-255 {'tests': '22', 'pass': '22', 'fail': '0', 'cancelled': '0'} çıkış 0 | kalan-avans-258 {'tests': '32', 'pass': '32', 'fail': '0', 'cancelled': '0'} çıkış 0 | kart-borcu-eski-surum-258 {'tests': '6', 'pass': '6', 'fail': '0', 'cancelled': '0'} çıkış 0
+kalkinca-arkadaki-kalir: gider-sirasi-258 {'tests': '26', 'pass': '25', 'fail': '1', 'cancelled': '0'} çıkış 1
+kalkinca-hep: gider-sirasi-258 {'tests': '26', 'pass': '26', 'fail': '0', 'cancelled': '0'} çıkış 0
+iki-unutulan-yok: gider-sirasi-258 {'tests': '26', 'pass': '25', 'fail': '1', 'cancelled': '0'} çıkış 1
+yeni-odeme-sirasiz: gider-sirasi-258 {'tests': '26', 'pass': '24', 'fail': '2', 'cancelled': '0'} çıkış 1 | gider-alinan-para-255 {'tests': '22', 'pass': '21', 'fail': '1', 'cancelled': '0'} çıkış 1
+tasinan-kendisi-durur: gider-sirasi-258 {'tests': '26', 'pass': '25', 'fail': '1', 'cancelled': '0'} çıkış 1
+gorunen-odenen-yok: kalan-avans-258 {'tests': '32', 'pass': '29', 'fail': '3', 'cancelled': '0'} çıkış 1
+pesin-iki-kez: kalan-avans-258 {'tests': '32', 'pass': '31', 'fail': '1', 'cancelled': '0'} çıkış 1
+karsilik-gorunenden: kalan-avans-258 {'tests': '32', 'pass': '32', 'fail': '0', 'cancelled': '0'} çıkış 0
+duzenle-bakilmaz: kart-borcu-eski-surum-258 {'tests': '6', 'pass': '5', 'fail': '1', 'cancelled': '0'} çıkış 1
+iade-bakilmaz: kart-borcu-eski-surum-258 {'tests': '6', 'pass': '5', 'fail': '1', 'cancelled': '0'} çıkış 1
+ayni-izi-kalir: kart-borcu-eski-surum-258 {'tests': '6', 'pass': '5', 'fail': '1', 'cancelled': '0'} çıkış 1
+sonraki-fatura-da: kart-borcu-eski-surum-258 {'tests': '6', 'pass': '6', 'fail': '0', 'cancelled': '0'} çıkış 0

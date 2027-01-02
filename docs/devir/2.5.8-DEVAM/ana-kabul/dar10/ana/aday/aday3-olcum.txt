@@ -1,0 +1,45 @@
+1 gider-sirasi-258 # tests 22 # pass 21 # fail 1 
+0 gider-hakem-255 # tests 2 # pass 2 # fail 0 
+0 kalan-avans-258 # tests 26 # pass 26 # fail 0 
+0 kalan-alacak-258 # tests 31 # pass 31 # fail 0 
+0 kart-borcu-eski-surum-258 # tests 0 # pass 0 # fail 0 
+1 gider-alinan-para-255 # tests 22 # pass 21 # fail 1 
+0 gider-odemesi-255 # tests 22 # pass 22 # fail 0 
+0 gider-formu-255 # tests 30 # pass 30 # fail 0 
+0 gider-odemesi-toplu-255 # tests 10 # pass 10 # fail 0 
+0 gider-iade-257 # tests 4 # pass 4 # fail 0 
+0 gider-kilit-izi-255 # tests 3 # pass 2 # fail 0 
+0 gider-turu-255 # tests 4 # pass 4 # fail 0 
+0 gider-raporu-258 # tests 9 # pass 9 # fail 0 
+0 gider-fatura-uyari-258 # tests 4 # pass 4 # fail 0 
+0 avans-hatirlatma-255 # tests 3 # pass 3 # fail 0 
+0 devir-karsiliksiz-255 # tests 4 # pass 4 # fail 0 
+0 duzenle-korunur-254 # tests 8 # pass 8 # fail 0 
+== aday1
+    ok 1 - 150 dizi, devredilmemiş dosya: her işaretli ödemenin gideri ve carinin bakiyesi modelle aynı
+    ok 2 - 150 dizi, devredilmiş dosya: her işaretli ödemenin gideri ve carinin bakiyesi modelle aynı
+ok 1 - 2.5.5 Gider Ödemesi — bağımsız modelin hakemliğinde rastgele diziler (devirli = devirsiz)
+# fail 0
+0
+== aday2b
+    not ok 1 - 150 dizi, devredilmemiş dosya: her işaretli ödemenin gideri ve carinin bakiyesi modelle aynı
+    not ok 2 - 150 dizi, devredilmiş dosya: her işaretli ödemenin gideri ve carinin bakiyesi modelle aynı
+not ok 1 - 2.5.5 Gider Ödemesi — bağımsız modelin hakemliğinde rastgele diziler (devirli = devirsiz)
+# fail 2
+4
+== aday3
+    ok 1 - 150 dizi, devredilmemiş dosya: her işaretli ödemenin gideri ve carinin bakiyesi modelle aynı
+    ok 2 - 150 dizi, devredilmiş dosya: her işaretli ödemenin gideri ve carinin bakiyesi modelle aynı
+ok 1 - 2.5.5 Gider Ödemesi — bağımsız modelin hakemliğinde rastgele diziler (devirli = devirsiz)
+# fail 0
+0
+== aday4
+    ok 1 - 150 dizi, devredilmemiş dosya: her işaretli ödemenin gideri ve carinin bakiyesi modelle aynı
+    ok 2 - 150 dizi, devredilmiş dosya: her işaretli ödemenin gideri ve carinin bakiyesi modelle aynı
+ok 1 - 2.5.5 Gider Ödemesi — bağımsız modelin hakemliğinde rastgele diziler (devirli = devirsiz)
+# fail 0
+0
+a-B-31.json {'ayni': 300, 'duz': 0, 'boz': 0, 'ayri': 0} ikiz kopuk önce/şimdi [65, 66] []
+a-B-63.json {'ayni': 500, 'duz': 0, 'boz': 0, 'ayri': 0} ikiz kopuk önce/şimdi [88, 89] []
+a-A-64.json {'ayni': 300, 'duz': 0, 'boz': 0, 'ayri': 0} ikiz kopuk önce/şimdi [0, 0] []
+a-A-62.json {'ayni': 400, 'duz': 0, 'boz': 0, 'ayri': 0} ikiz kopuk önce/şimdi [0, 0] []

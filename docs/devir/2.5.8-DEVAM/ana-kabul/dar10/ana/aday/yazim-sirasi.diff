@@ -1,0 +1,66 @@
+--- /tmp/claude-0/s/464153500745/scratchpad/kabul258/kurt/gs/agac3/server/lib/expense-payment.mjs	2027-01-02 06:12:12.596428384 +0000
++++ /tmp/claude-0/s/464153500745/scratchpad/kabul258/kurt/gs/agac4/server/lib/expense-payment.mjs	2027-01-02 06:42:46.145811842 +0000
+@@ -14,7 +14,6 @@
+ const PROBE = Object.freeze({ id: "expense-probe", origin: "account", kind: "out", at: "9999-12-31T23:59:59.999Z", label: "", note: "", method: "cash", sourceId: "", debit: 1e12, credit: 0, debtFirst: true, measure: true });
+ // Ön izlemedeki yeni ödeme (yazılmaz): günün son kaydı, gerçek satır gibi.
+ const NEW_PAYMENT = Object.freeze({ ...PROBE, id: "expense-new", debtFirst: false, measure: false });
+-const UNMARKED = "*"; // orderedShares: kutusuz ödemelerin hiçbiri yokken
+ const ADVANCE_TYPES = new Set(["supplier", "other"]);
+ /** Karşılığı girilmemiş ödemenin görünen adı (Vade Takip, Nakit Akış, takvim, zil — S-PG-6). */
+ export const ADVANCE_LABEL = "Verilen Avans (Karşılığı Girilmedi)";
+@@ -88,7 +87,7 @@
+    */
+   function openPayableAt(accountId, date, exceptId = "") {
+     const seen = {};
+-    orderedShares(accountId, storedShares(accountId), { wanted: { id: "", date, payMinor: cents(PROBE.debit), on: true }, withoutId: exceptId, seen });
++    orderedShares(accountId, storedShares(accountId), { wanted: { id: "", date, payMinor: cents(PROBE.debit), on: true }, without: [exceptId], seen });
+     return seen.own || payableAt(accountId, date, exceptId);
+   }
+   /** Ödemenin bugün açık kalan (karşılığı girilmemiş) kısmı (kuruş); kalemi yoksa 0. */
+@@ -183,11 +182,11 @@
+    * Carinin işaretli ödemelerinin borca giden payı, kutular eskiden yeniye konmuş olsaydı (ödeme → kuruş); her ödeme kendi işaretlenme biçimiyle ölçülür. Ölçülmüş ödeme sonrakiler ölçülürken
+    * yalnız borca giden payıyla (keep: ölçülen ya da yerinde kalan pay) durur ve o pay alınmış paraya dokunmaz (keepMoney, lib/obligation-queue.mjs): arada doğan borcu yeni ödeme kapatır, alınan
+    * para borç kalır (S-255-37 = A). Cariden para alınmamışsa (sıra sonucu değiştirmez) ve iadesi olan caride (ölçü bugünkü gibi kalır) null: gündelik caride ek hesap yok.
+-   * wanted: daha yazılmamış kutu (ön izleme) — { id ('' = yeni ödeme), date, payMinor, on }. withoutId: o ödeme hiç yokmuş gibi.
++   * wanted: daha yazılmamış kutu (ön izleme) — { id ('' = yeni ödeme), date, payMinor, on }. without: o ödemeler hiç yokmuş gibi.
+    */
+-  function orderedShares(accountId, keep, { wanted = null, withoutId = "", seen = null } = {}) {
++  function orderedShares(accountId, keep, { wanted = null, without = [], seen = null } = {}) {
+     const own = wanted ? wanted.id || NEW_PAYMENT.id : "";
+-    const stored = linesOf(accountId).filter(line => withoutId === UNMARKED ? !(line.origin === "account" && line.kind === "out" && !line.debtFirst) : !withoutId || (line.id !== withoutId && !(line.origin === "expense" && line.sourceId === withoutId)));
++    const stored = linesOf(accountId).filter(line => !without.includes(line.id) && !(line.origin === "expense" && without.includes(line.sourceId)));
+     const all = !wanted ? stored : [...stored.filter(line => !(line.origin === "expense" && line.sourceId === own)), ...(wanted.id ? [] : [NEW_PAYMENT])].map(line => (line.id === own ? { ...line, date: wanted.date, debit: wanted.payMinor / 100, debtFirst: wanted.on } : line));
+     // Devredilmiş yılda alınmış para açılış satırlarının içinde taşınır; geri verilmemiş kalanını aynı ölçü söyler.
+     const opening = store.get("SELECT MIN(date) AS date FROM account_entries WHERE account_id = ? AND devir_run <> ''", accountId)?.date || "";
+@@ -213,17 +212,26 @@
+     }
+     return shares;
+   }
+-  /**
+-   * Değişiklikten önceki ölçüler; öbür ödemeler yazılı paylarıyla durur. unmarkedId (kutusu daha konmamış ödeme): öbürlerinin payı o ödemenin bugünkü hâline de, hiç yazılmamış hâline de
+-   * uyuyor olabilir (kutusuz eklenen ödeme öbürlerini yeniden ölçmez).
+-   */
+   const storedShares = accountId => {
+     const stored = new Map(store.all("SELECT id, expense_open_minor AS open FROM account_entries WHERE account_id = ? AND expense_open_minor >= 0", accountId).map(row => [row.id, Number(row.open)]));
+     return id => stored.get(id);
+   };
++  /**
++   * Değişiklikten önceki ölçüler; öbür ödemeler yazılı paylarıyla durur. unmarkedId (kutusu daha konmamış ödeme): kutusuz eklenen ödeme öbürlerini yeniden ölçmez; payı o ödeme yazılmadan önce
++   * ölçülmüş olanlar, o günden sonra yazılmış kutusuz ödemeler yokken de ölçülür (unutulan bir ya da birkaç eski ödeme).
++   */
+   function sharesBefore(accountId, unmarkedId = "") {
+     const keep = storedShares(accountId);
+-    return [orderedShares(accountId, keep), ...(unmarkedId ? [unmarkedId, UNMARKED].map(withoutId => orderedShares(accountId, keep, { withoutId })) : [])];
++    const shares = [orderedShares(accountId, keep)];
++    if (!unmarkedId) return shares;
++    // written: kaydın ilk izi; measured: payın son yazıldığı iz ("update" payı değiştirmez).
++    const times = store.all("SELECT entity_id AS id, MIN(rowid) AS written, MAX(CASE WHEN type = 'account.entry.expense' AND json_extract(payload_json, '$.op') <> 'update' THEN rowid END) AS measured FROM audit_events WHERE entity_id IN (SELECT id FROM account_entries WHERE account_id = ? AND kind = 'out') GROUP BY entity_id", accountId).map(row => ({ id: row.id, written: Number(row.written), measured: Number(row.measured ?? row.written) }));
++    const added = times.find(row => row.id === unmarkedId)?.written || 0;
++    const older = times.filter(row => keep(row.id) >= 0 && row.measured < added);
++    if (!older.length) return shares;
++    const since = Math.max(...older.map(row => row.measured));
++    const then = orderedShares(accountId, keep, { without: times.filter(row => !(keep(row.id) >= 0) && row.written > since).map(row => row.id) });
++    return [...shares, then && new Map(older.map(row => [row.id, then.get(row.id)]))];
+   }
+   /** Son gider izi; not ya da tür düzeltmesi ("update") payı değiştirmez, sayılmaz. */
+   const lastShareOp = id => opsOf(id).find(op => op !== "update");
