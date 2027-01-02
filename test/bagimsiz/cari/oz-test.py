@@ -123,6 +123,8 @@
 46. Bakım 55 (§67; KULLANICI S-258-59 = A, S-258-62 = A, S-258-12 = A, S-258-14 = A, S-258-37 = A): k55-01 … k55-03 (faturaya bağlı aynı gün ödemesi), k55-04 … k55-07 (iki işli müşteride iade / silme),
     k55-08 … k55-10 (silinip geri yüklenen kart ve borç) elle tabloları; d62, d69, k50-02 … k50-04 (BJ), k54-01 … k54-04 (NB) §67'ye göre güncellendi; rastgele `--tur k55` tohum 1–5: modelden AYRI
     yazılmış simülasyonla (saf_kart55) ve İKİZİYLE (geri alınan silme / iade adımları hiç yokken) aynı; mutantlar 548–554 DEĞERLE.
+47. Bakım 56 (§68): k56-01 … k56-18 (33 dosya) elle tabloları; var olan senaryolarda değişen elle değerin eskisi `eskiBeklenen`de (anahtar → eski değer, karar). Rastgele `--tur k56` tohum 1–5: modelden
+    AYRI yazılmış saf hesapla (uretici.saf56 — silinen kayıt orada hiç yoktur) aynı; mutantlar 555–565, 567 DEĞERLE, 568 ve 569 susmayla.
 Çıktı: TAP benzeri sayılar + son satır "N/M denetim geçti". Çıkış 0 yalnız hepsi geçerse.
 """
 import importlib.util
@@ -136,6 +138,9 @@ BURASI = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location("kahin_cari_model_oz", os.path.join(BURASI, "model.py"))
 M = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(M)
+_spec_u = importlib.util.spec_from_file_location("kahin_cari_uretici_oz", os.path.join(BURASI, "uretici.py"))
+U = importlib.util.module_from_spec(_spec_u)  # bakım 56: yalnız saf56 / ayir56 (modelin işlevini kullanmaz)
+_spec_u.loader.exec_module(U)
 
 
 def yukle(p):
@@ -774,7 +779,7 @@ def main():
         eski_sk = [b for b in _m.son_belirsiz if "SK-9 … SK-12" in b or "(SK-13;" in b]
         denetle("%s SK-9 … SK-13 susması yok (S102–S105 A, S99 A)" % ad, not eski_sk, json.dumps(eski_sk[:2], ensure_ascii=False))
     # 2. mutantlar 200–223 (… bakım 20: 313–316)
-    SUSMA_MUTANTLARI = {316, 324, 353, 357, 361, 364, 366, 375, 406, 410, 415, 420, 425, 445, 446, 447, 520, 521, 529}  # bakım 51 (§63): 529 SUS kuralı, 519 artık DEĞERLE  # bakım 50 (§62): 519–521 SUS kuralı  # bakım 42 (§54): 479 / 480 KALKTI (KS41-3 = A, KS41-1 = B ile kural oldu)  # bakım 41 (§53): 479 (Y41-6 — 1.6 kendi kart Toplam) ve 480 (Y41-4 — KS41-1) SUS kuralı; 458 KALKTI (KS39-1 = A ile kural oldu — mutant 477 DEĞERLE), 468 KALKTI (S-DKUD4586E-1 → A ile kural oldu — mutant 470 DEĞERLE) · bakım 40 (§52): 468 (Y40-6 — S-DKUD4586E-1 sınıfı) SUS kuralı; 444 KALKTI (Y35-13 (b) SUS KS35-1 = A + S-UD4586-3 = A ile kural oldu) · bakım 39 (§51): 458 (Y39-2 (c) — KS39-1) SUS kuralı; 454 KALKTI (Y38-1 (b) SUS KS38-2 = B ile kural oldu) · bakım 38 (§50): 454 (Y38-1 (b)) SUS kuralıydı · bakım 35 (§47): 444 (S-KLDK-2 (b)), 445 (SK-63 aktar özeti), 446 (Y35-9), 447 (Y35-10 (c)) SUS kuralı · bakım 34 (§46): 413 / 414 artık DEĞERLE (S-M2T2-1 / S-M2T2-2 B), 420 (SK-64) ve 425 (SK-65) SUS kuralı · bakım 33 (§45): 410 (S-DKM2-3), 413 (SK-62), 414 (SK-61), 415 (SK-63) SUS kuralı · bakım 32 (§44 Y32-1): 395 artık DEĞERLE (SK-56 B) · bakım 31 (§43 — SK-56): 395 SUS kuralıydı · bakım 30 (§42 — SK-55): 375 da SUS kuralı · bakım 29 (§41 — SK-54 / S265): 364 / 366 da SUS kuralı · bakım 20 (§31 C10x) / bakım 21b (§33 C10z) / bakım 26 (§38 — SK-47; 347 KALDIRILDI — S243 = A ile kural oldu) / bakım 27 (§39 — SK-51; 351 / 354 S249 / S251 ile DEĞERLE) / bakım 28 (§40 — S254): SUS kuralını değere çeviren mutant — `elleYok` / `elleBelirsiz` ile yakalanır
+    SUSMA_MUTANTLARI = {316, 324, 353, 357, 361, 364, 366, 375, 406, 410, 415, 420, 425, 445, 446, 447, 520, 521, 529, 568, 569}  # bakım 56 (§68): 568 (S-258-123 = C) ve 569 (S-258-78 = A) SUS kuralı  # bakım 51 (§63): 529 SUS kuralı, 519 artık DEĞERLE  # bakım 50 (§62): 519–521 SUS kuralı  # bakım 42 (§54): 479 / 480 KALKTI (KS41-3 = A, KS41-1 = B ile kural oldu)  # bakım 41 (§53): 479 (Y41-6 — 1.6 kendi kart Toplam) ve 480 (Y41-4 — KS41-1) SUS kuralı; 458 KALKTI (KS39-1 = A ile kural oldu — mutant 477 DEĞERLE), 468 KALKTI (S-DKUD4586E-1 → A ile kural oldu — mutant 470 DEĞERLE) · bakım 40 (§52): 468 (Y40-6 — S-DKUD4586E-1 sınıfı) SUS kuralı; 444 KALKTI (Y35-13 (b) SUS KS35-1 = A + S-UD4586-3 = A ile kural oldu) · bakım 39 (§51): 458 (Y39-2 (c) — KS39-1) SUS kuralı; 454 KALKTI (Y38-1 (b) SUS KS38-2 = B ile kural oldu) · bakım 38 (§50): 454 (Y38-1 (b)) SUS kuralıydı · bakım 35 (§47): 444 (S-KLDK-2 (b)), 445 (SK-63 aktar özeti), 446 (Y35-9), 447 (Y35-10 (c)) SUS kuralı · bakım 34 (§46): 413 / 414 artık DEĞERLE (S-M2T2-1 / S-M2T2-2 B), 420 (SK-64) ve 425 (SK-65) SUS kuralı · bakım 33 (§45): 410 (S-DKM2-3), 413 (SK-62), 414 (SK-61), 415 (SK-63) SUS kuralı · bakım 32 (§44 Y32-1): 395 artık DEĞERLE (SK-56 B) · bakım 31 (§43 — SK-56): 395 SUS kuralıydı · bakım 30 (§42 — SK-55): 375 da SUS kuralı · bakım 29 (§41 — SK-54 / S265): 364 / 366 da SUS kuralı · bakım 20 (§31 C10x) / bakım 21b (§33 C10z) / bakım 26 (§38 — SK-47; 347 KALDIRILDI — S243 = A ile kural oldu) / bakım 27 (§39 — SK-51; 351 / 354 S249 / S251 ile DEĞERLE) / bakım 28 (§40 — S254): SUS kuralını değere çeviren mutant — `elleYok` / `elleBelirsiz` ile yakalanır
     for n, ad in M.MUTASYONLAR.items():
         if n < 200:
             continue
@@ -1385,6 +1390,37 @@ def main():
         denetle("k55 tohum %d: İKİZ aynı" % t, not fark, " · ".join("%s %s ↔ %s" % (k, (out.get(k) or {}).get("b"), (ikiz.get(k) or {}).get("b")) for k in fark[:6]))
     print("  k55 (bakım 55): %d saf denetim, %d ikiz anahtarı" % (say55["denetim"], say55["ikiz"]))
     denetle("bakım 55 saf denetim boş değil", say55["denetim"] >= 2000 and say55["ikiz"] >= 1000, str(dict(say55)))
+    # 19. bakım 56 (§68): indirim / Mahsup Et / iki-üç iade ve geri alınmaları — SAF hesap (uretici.saf56) ↔ model, rastgele k56. Silinen kayıt saf hesapta hiç yoktur: İKİZ karşılaştırmasıdır.
+    say56 = defaultdict(int)
+    for t in (1, 2, 3, 4, 5):
+        r = subprocess.run([sys.executable, "-I", os.path.join(BURASI, "uretici.py"), "--tur", "k56", "--tohum", str(t), "--islem", "60"], capture_output=True, check=True)
+        sen = json.loads(r.stdout)
+        _m, out = calistir(sen)
+        denetle("k56 tohum %d: bütün adımlar kabul" % t, not [k for k, v in out.items() if v["b"] == "ret"], "")
+        ilginc = set()
+        for i_, a in enumerate(sen["adimlar"]):
+            if a["islem"] != "kontrol":
+                continue
+            for cari, adimlar in U.ayir56(sen, i_).items():
+                c = U.saf56(adimlar)
+                if sum(1 for x in adimlar if x["islem"] in ("kart_indirim", "mahsup", "iade", "stok_iade")) >= 2:
+                    ilginc.add(cari)
+                bek = {"cari:%s:bakiye" % cari: c["bakiye"], "cari:%s:gecikmis" % cari: sum(x for k in c["taksit"].values() for v, x, _i in k if v < sen["bugun"])}
+                for no, k in c["taksit"].items():
+                    bek["kart:%s:kalan" % no] = sum(x[1] for x in k)
+                    bek.update({"kart:%s:taksit%d:kalan" % (no, j + 1): x[1] for j, x in enumerate(k)})
+                    if any(x[2] for x in k):
+                        bek["kart:%s:indirim" % no] = sum(x[2] for x in k)
+                for anahtar, x in bek.items():
+                    g = out.get("%s:%s" % (a["id"], anahtar), {}).get("b")
+                    if g is None:
+                        say56["susan"] += 1  # kararların değiştirmediği caride taksit satırı yazılmaz; sayısı yazılır (ders 62)
+                        continue
+                    say56["denetim"] += 1
+                    denetle("k56 tohum %d %s:%s saf" % (t, a["id"], anahtar), g == x, "saf %s · model %s" % (x, g))
+        denetle("k56 tohum %d: en az 20 müşteride iki ya da çok indirim / mahsup / iade" % t, len(ilginc) >= 20, "%d" % len(ilginc))
+    print("  k56 (bakım 56): %d saf denetim, susan %d" % (say56["denetim"], say56["susan"]))
+    denetle("bakım 56 saf denetim boş değil", say56["denetim"] >= 2000 and say56["susan"] * 8 < say56["denetim"], str(dict(say56)))
     toplam = gecen + kalan
     if satirlar:
         print("BAŞARISIZ:")

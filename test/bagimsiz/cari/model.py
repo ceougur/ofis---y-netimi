@@ -307,7 +307,7 @@ MUTASYONLAR = {
     # 2.5.0 Ç5 bakımı 5 (KARARLAR.md §17; KULLANICI S95 / S96 / S97 / S98 = A — her kararın B seçeneği + sınır kaymaları; değerle yakalanmalı — oz-test.py)
     234: "Ç5 C17 (S95 B): netleşme geri alınmaz — sonradan gelen bağsız ödeme netleşmiş kalanı kapatır, artanı avans",
     235: "Ç5 C17 (S96 B): verilen avans takvim / Vade Takip / projeksiyon kalemi değil (yalnız gecikmiş toplamında)",
-    236: "Ç5 C17 (S97 B): aynı gün her taraf önce kendi içinde — ödeme o günün netleşmesini de geri alır",
+    236: "Ç5 C17 (S97 = A, bakım 56'ya kadarki kural; S-258-133 kaldırdı): aynı günün parası o günün netleşmesine girmez — yalnız önceki günlerin netleşmesini geri alır",
     237: "Ç5 C17 (S98 B): gelen alacak yönlü satır önce yükümlülük kalemlerini, sonra verilen avansı kapatır",
     238: "Ç5 C17 sınırı (S96): avans kaleminin günü ödeme gününün ERTESİ",
     239: "Ç5 C17 sınırı (S95): yalnız iki gün ve daha önceki netleşme geri alınır (ertesi günkü ödeme dünkü netleşmeyi bozmaz)",
