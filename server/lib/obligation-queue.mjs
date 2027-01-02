@@ -2160,7 +2160,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     const first = money.length ? all.filter(other => other.kind !== "payment") : all;
     if (mode === "net" && matched[item.sign < 0 ? "debit" : "credit"].length && !item.line?.measure && freePayment(item)) payOwn(item, lists[0], [...first]);
     else meet(item, lists, first);
-    if (money.length && item.left > 0) meet(item, lists, money);
+    if (money.length && item.left > 0 && !item.line?.keepMoney) meet(item, lists, money); // keepMoney: yalnız ölçümde (lib/expense-payment.mjs orderedShares)
     if (item.left > 0) listFor(item, true).push(item);
   };
   // 2.5.7 (S-256-10 = A, S151 = B): stoktan iade kartı küçülttüyse (stockCuts) o pay kartın bıraktığı borcu kapatır, kartın kalan taksitini ödemez. Borcun vadesi taksitten sonraysa vade sırası taksiti

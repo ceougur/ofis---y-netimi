@@ -12,6 +12,8 @@ import { dayText } from "./plans.mjs";
 const cents = value => Math.round((Number(value) || 0) * 100);
 // Ölçüm satırı (yazılmaz; measure — lib/obligation-queue.mjs): günün bütün kayıtlarından sonra, tutarı sınırsız bir Gider Ödemesi.
 const PROBE = Object.freeze({ id: "expense-probe", origin: "account", kind: "out", at: "9999-12-31T23:59:59.999Z", label: "", note: "", method: "cash", sourceId: "", debit: 1e12, credit: 0, debtFirst: true, measure: true });
+// Ön izlemedeki yeni ödeme (yazılmaz): günün son kaydı, gerçek satır gibi.
+const NEW_PAYMENT = Object.freeze({ ...PROBE, id: "expense-new", debtFirst: false, measure: false });
 const ADVANCE_TYPES = new Set(["supplier", "other"]);
 /** Karşılığı girilmemiş ödemenin görünen adı (Vade Takip, Nakit Akış, takvim, zil — S-PG-6). */
 export const ADVANCE_LABEL = "Verilen Avans (Karşılığı Girilmedi)";
@@ -72,8 +74,8 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
    * open: alış faturası, Alacak Yaz, açılış, iade borcu (S-PG-3: ödeme önce bunları kapatır). received: cariden alınmış, geri verilmemiş para (S-255-37 = A: açık borç sayılmaz; işaretli
    * ödeme onu kapatmaz, işaretsiz ödeme kapatır).
    */
-  function payableAt(accountId, date, exceptId = "") {
-    const lines = linesOf(accountId).filter(line => line.date <= date && line.id !== exceptId && !(line.origin === "expense" && exceptId && line.sourceId === exceptId));
+  function payableAt(accountId, date, exceptId = "", given = null) {
+    const lines = (given || linesOf(accountId)).filter(line => line.date <= date && line.id !== exceptId && !(line.origin === "expense" && exceptId && line.sourceId === exceptId));
     const settle = input().accountSettleInput(accountId, [...lines, { ...PROBE, date }], date);
     settle.offsets = (settle.offsets || []).filter(offset => offset.date <= date);
     const result = buildObligations(input().withExtras(settle, input().obligationExtras(accountId, null, { history: "all" }), accountId));
@@ -88,8 +90,8 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
    * sırasına baştan işaretlenmiş gibi konur: açık borçlara giden kısmı ve kendisinden SONRA alınmış parayla dönmüş kısmı gider değildir (S-PG-3, S-PG-6), kalanı giderdir (S-255-37 = A).
    * returned: o dönmüş kısım (yalnız ekranın cümlesi için).
    */
-  function markableOf(accountId, paymentId, date, payMinor) {
-    const all = linesOf(accountId);
+  function markableOf(accountId, paymentId, date, payMinor, given = null) {
+    const all = given || linesOf(accountId);
     const queueWith = own => buildObligations(input().accountInput(accountId, today(), all.flatMap(line => (line.id === paymentId ? own(line) : [line])), { history: "all" }));
     const result = queueWith(line => [{ ...line, date, debit: payMinor / 100, debtFirst: true, measure: true }]);
     const stays = spent(result, paymentId, closure => isMoney(closure) && closure.born <= date);
@@ -143,7 +145,8 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
       bank.assertWrittenNonMoney("account_entries", pair.id);
       touched = true;
     }
-    if (touched) audit(user, "account.entry.expense", payment.id, { accountId: payment.accountId, amount, open: openMinor < 0 ? 0 : openMinor / 100, code, op });
+    // Kutunun konuşu gideri 0 olsa da iz bırakır: ödemenin yazılırken mi sonradan mı işaretlendiği oradan okunur (markedBy).
+    if (touched || op === "create" || op === "mark") audit(user, "account.entry.expense", payment.id, { accountId: payment.accountId, amount, open: openMinor < 0 ? 0 : openMinor / 100, code, op });
   }
   /** Var olan ödemenin işaretini ve karşılığını yazar. openMinor: açık borca giden kısım (A); −1 = işaret kalkar. */
   function mark(user, payment, { kMinor, openMinor, code, op }) {
@@ -156,6 +159,84 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
     if (!pair) return null;
     writePair(user, payment, { kMinor: 0, code: pair.glReason, openMinor: Number(payment.expenseOpen ?? -1), op: "delete" });
     return { id: pair.id, amount: pair.amount, createdBy: pair.createdBy, createdAt: pair.createdAt };
+  }
+
+  // ---------- 2.5.8 (S-258-35, S-258-136 = A): kutuların işaretlenme sırası sonucu değiştirmez ----------
+  const opsOf = id => store.all("SELECT json_extract(payload_json, '$.op') AS op FROM audit_events WHERE entity_id = ? AND type = 'account.entry.expense' ORDER BY rowid DESC", id).map(row => row.op);
+  /** Kutu nasıl işaretlendi: ödeme yazılırken ("create"), sonradan ("mark"), Karşılığını Yaz ile ("offset"; payı yeniden ölçülmez, listedeki kalan kadar yazılır). */
+  function markedBy(id) {
+    const op = opsOf(id).find(found => ["create", "offset", "mark", "clear"].includes(found));
+    if (op) return op === "clear" ? "mark" : op;
+    // 2.5.7 ve öncesinde gideri 0 çıkan ödemenin izi yoktur: hiç düzeltilmemişse yazılırken işaretlenmiştir.
+    return store.get("SELECT 1 AS found FROM account_entries WHERE id = ? AND COALESCE(updated_at, '') NOT IN ('', created_at)", id) ? "mark" : "create";
+  }
+  /**
+   * Carinin işaretli ödemelerinin borca giden payı, kutular eskiden yeniye konmuş olsaydı (ödeme → kuruş); her ödeme kendi işaretlenme biçimiyle ölçülür. Ölçülmüş ödeme sonrakiler ölçülürken
+   * yalnız borca giden payıyla durur ve o pay alınmış paraya dokunmaz (keepMoney, lib/obligation-queue.mjs): arada doğan borcu yeni ödeme kapatır, alınan para borç kalır (S-255-37 = A).
+   * Cariden para alınmamışsa (sıra sonucu değiştirmez) ve iadesi olan caride (ölçü bugünkü gibi kalır) null: gündelik caride ek hesap yok.
+   * wanted: daha yazılmamış kutu (ön izleme) — { id ('' = yeni ödeme), date, payMinor, on }.
+   */
+  function orderedShares(accountId, wanted = null) {
+    const own = wanted ? wanted.id || NEW_PAYMENT.id : "";
+    const stored = linesOf(accountId);
+    const all = !wanted ? stored : [...stored.filter(line => !(line.origin === "expense" && line.sourceId === own)), ...(wanted.id ? [] : [NEW_PAYMENT])].map(line => (line.id === own ? { ...line, date: wanted.date, debit: wanted.payMinor / 100, debtFirst: wanted.on } : line));
+    // Devredilmiş yılda alınmış para açılış satırlarının içinde taşınır; geri verilmemiş kalanını aynı ölçü söyler.
+    const opening = store.get("SELECT MIN(date) AS date FROM account_entries WHERE account_id = ? AND devir_run <> ''", accountId)?.date || "";
+    const taken = all.some(line => line.credit > 0 && (line.kind === "in" || line.origin === "cheque")) || (opening && payableAt(accountId, opening, "", all).received > 0);
+    if (!taken || all.some(line => line.stockReason) || store.get("SELECT 1 AS found FROM invoices WHERE account_id = ? AND kind IN ('sale_return', 'purchase_return') AND status = 'issued'", accountId)) return null;
+    const marked = all.filter(line => line.origin === "account" && line.kind === "out" && line.debtFirst).map(line => ({ line, by: line.id !== own ? markedBy(line.id) : wanted.id ? "mark" : "create" })).filter(({ by }) => by !== "offset")
+      .sort((a, b) => a.line.date.localeCompare(b.line.date) || String(a.line.at || "").localeCompare(String(b.line.at || ""))); // daha yazılmamış ödeme ve tarihi değişen ödeme de kendi gününde ölçülür
+    if (!marked.length) return null;
+    const ids = new Set(marked.map(({ line }) => line.id));
+    let lines = all.filter(line => !(line.origin === "expense" && ids.has(line.sourceId))).map(line => (ids.has(line.id) ? { ...line, debtFirst: false } : line));
+    const shares = new Map();
+    for (const { line, by } of marked) {
+      const pay = cents(line.debit);
+      const open = by === "create" ? Math.min(pay, payableAt(accountId, line.date, line.id, lines).open) : pay - markableOf(accountId, line.id, line.date, pay, lines).expense;
+      shares.set(line.id, open);
+      lines = open > 0 ? lines.map(row => (row.id === line.id ? { ...row, debit: open / 100, debtFirst: true, keepMoney: true } : row)) : lines.filter(row => row.id !== line.id);
+    }
+    return shares;
+  }
+  /**
+   * Kutu değişikliğinin sonucu: öbür işaretli ödemelerden gideri değişecekler ve (own) ödemenin kendi payı. before / after: orderedShares'in değişiklikten önceki ve sonraki sonucu. Yalnız payı o
+   * güne kadar bu ölçüye uyan ödeme yeni ölçüye geçer; arada başka kaydı değişmiş olan ve kilitli gündeki yerinde kalır. sign −1: kutu kondu, öbürlerinin borca giden payı azalır; +1: kutu
+   * kalktı, artar (sonradan işaretlenmiş ödemede ölçü iki yöne de gider). undo (silme): yalnız bu kuralın değiştirdiği ödeme eski hâline döner.
+   */
+  function shiftsOf(before, after, { paymentId = "", own = false, sign = 0, undo = false }) {
+    if (!after) return { others: [], own: null };
+    const lock = [period?.lockedUntil?.() || "", period?.devirBase?.() || ""].sort().at(-1);
+    const rows = rowsOf([...after.keys()].filter(id => id !== paymentId && id !== NEW_PAYMENT.id)).map(row => ({ row, was: Number(row.expenseOpen), next: after.get(row.id), by: markedBy(row.id) }));
+    const others = rows.filter(({ row, was, next, by }) => next !== was && before?.get(row.id) === was && !(lock && row.date <= lock) && !(undo && opsOf(row.id)[0] !== "resplit") && (by !== "create" || (next - was) * sign > 0));
+    const settled = own && rows.every(item => item.by === "mark" && (item.next === item.was || others.includes(item)));
+    return { others, own: settled ? after.get(paymentId) ?? null : null };
+  }
+  /** Kutu konunca, kalkınca, işaretli ödeme eklenince, silinince ve geri yüklenince (yalnız çağıranın işlemi içinde) öbür ödemeler yazılır. Dönüş: ödemenin kendi payı değiştiyse yeni payı (kuruş). */
+  function resplit(user, accountId, before, options) {
+    const { others, own } = shiftsOf(before, orderedShares(accountId), options);
+    const write = (row, openMinor, op) => mark(user, row, { kMinor: cents(row.amount) - openMinor, openMinor, code: row.glReason, op });
+    for (const { row, next } of others) write(row, next, "resplit");
+    const [row] = own === null ? [] : rowsOf([options.paymentId]);
+    if (!row || Number(row.expenseOpen) === own) return null;
+    write(row, own, "mark");
+    return own;
+  }
+  /**
+   * Kutunun kaydetmeden önceki sonucu (ekranın cümleleri; kuruş), yazımla aynı ölçü. wanted: orderedShares'inki. others: gideri değişecek öbür ödemeler [{ date, amount, from, to }];
+   * sonradan işaretlenen ödemede ayrıca markableOf'un alanları.
+   */
+  function previewOf(accountId, wanted) {
+    const { id, date, payMinor, on } = wanted;
+    const after = orderedShares(accountId, wanted);
+    const { others, own } = after ? shiftsOf(orderedShares(accountId), after, { paymentId: id, own: Boolean(id) && on, sign: on ? -1 : 1 }) : { others: [], own: null };
+    const shown = others.map(({ row, was, next }) => ({ date: row.date, amount: cents(row.amount), from: Math.max(0, cents(row.amount) - was), to: cents(row.amount) - next }));
+    if (!id || !on) return { others: shown };
+    const alone = markableOf(accountId, id, date, payMinor);
+    if (!others.length && (own === null || payMinor - own === alone.expense)) return { ...alone, others: shown };
+    const openOf = new Map([...others.map(({ row, next }) => [row.id, next]), [id, own ?? payMinor - alone.expense]]);
+    const lines = linesOf(accountId).filter(line => !(line.origin === "expense" && openOf.has(line.sourceId)) && openOf.get(line.id) !== 0).map(line => (openOf.has(line.id) ? { ...line, ...(line.id === id ? { date } : {}), debit: openOf.get(line.id) / 100, debtFirst: true } : line));
+    const received = sumOf(buildObligations(input().accountInput(accountId, today(), lines, { history: "all" })), item => item.side === "payable" && item.kind === "payment");
+    return { ...alone, expense: payMinor - openOf.get(id), received, others: shown };
   }
 
   // ---------- Karşılığını Yaz (go-sozlesme.md §5) ----------
@@ -289,5 +370,5 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
     }
     return { written, skipped, total: total / 100 };
   }
-  return { payableAt, openPayableAt, openAdvanceOf, markableOf, posRefundIds, advancesOf, writePair, mark, removePair, candidates, offsetsInput, writeOffsets };
+  return { payableAt, openPayableAt, openAdvanceOf, markableOf, orderedShares, resplit, previewOf, posRefundIds, advancesOf, writePair, mark, removePair, candidates, offsetsInput, writeOffsets };
 }

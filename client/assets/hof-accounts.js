@@ -1291,9 +1291,11 @@
     const owes = balance > 0.005;
     // Cariden alınmış, geri verilmemiş para açık borç sayılmaz (S-255-37 = A): işaretli ödeme onu kapatmaz, işaretsiz ödeme kapatır. received: ödeme günündeki tutarı (yeni ödemede).
     let received = 0;
-    // Düzelt'te kutusu yeni işaretlenen ödeme: kaydedince yazılacak gider sunucudan ({ key, expense, received, returned }; key: sorulan tarih ve tutar). Yanıt yoksa cümle tutar söylemez.
+    // Kutu konunca ya da kalkınca kaydın sonucu sunucudan ({ key, expense, received, returned, others }; key: kutu, sorulan tarih ve tutar). expense: Düzelt'te kutusu yeni işaretlenen ödemede
+    // yazılacak gider; others: gideri de değişecek öbür işaretli ödemeler. Yanıt yoksa cümle tutar söylemez.
     let preview = null;
-    const previewKey = data => `${data.date}|${formAmount(data.amount)}`;
+    const boxChange = data => (marked ? (data.expense && !data.invoiceId ? "" : "clear") : data.expense ? "set" : "");
+    const previewKey = data => `${boxChange(data)}|${data.date}|${formAmount(data.amount)}`;
     // Gideri olmayan ödemenin yalnız bir kısmı sonradan alınan parayla döndüyse kalanı açık borcu kapatmıştır.
     const withDebt = amount => (preview.returned < amount ? "açık borcunuzla ve " : "");
     let covered = false;
@@ -1336,9 +1338,16 @@
       if (!(preview.expense > 0)) return `${preview.returned > 0 ? `Ödeme, ${withDebt(amount)}bu cariden sonradan aldığınız parayla kapanmış` : "Bu ödeme açık borcu kapatmış"}; gider karşılığı yazılmaz.`;
       return `Ödemenin ${tlText(preview.expense)}'si gider karşılığı yazılır${preview.received > 0 ? `; bu cariden aldığınız ${tlText(preview.received)} borcunuz olarak kalır` : ""}.`;
     };
+    // Aynı carinin öbür işaretli ödemeleri (S-258-136): en çok üçü tek tek.
+    const otherLines = data => {
+      const others = boxChange(data) && preview?.key === previewKey(data) ? preview.others || [] : [];
+      const shown = others.slice(0, 3).map(item => `${HOF.formatDate(item.date)} tarihli ${tlText(item.amount)} ödemenin gider tutarı da ${tlText(item.from)}'den ${tlText(item.to)}'ye ${item.to > item.from ? "çıkar" : "iner"}.`);
+      return others.length > 3 ? [...shown, `${others.length - 3} ödemenin daha gider tutarı değişir.`] : shown;
+    };
     const lines = (data, open) =>
       [
         mainLine(data, open),
+        ...otherLines(data),
         data.expense && ["rent", "salary"].includes(data.expenseCode) ? "Net ödemeyi kaydeder; stopaj ve bordro için mali müşavirinize danışın." : "",
         data.expense ? "KDV'li faturanız varsa Fatura → Hizmet ve Gider Alışı ile girin; bu kutu KDV indirmez." : "",
       ].filter(Boolean);
@@ -1393,15 +1402,16 @@
           }
           sync();
         };
-        // Kutusu Düzelt'te işaretlenen ödeme: kutu, tarih ya da yazılması biten tutar değişince bir kez sorulur.
+        // Kutusu konan ya da kalkan ödeme: kutu, tarih ya da yazılması biten tutar değişince bir kez sorulur.
         const askPreview = async () => {
           const data = read(form);
           const key = previewKey(data);
-          if (!entry || marked || !data.expense || !visible(data) || preview?.key === key || !HOF.fullDate(data.date) || !(formAmount(data.amount) > 0)) return;
+          const box = boxChange(data);
+          if (!box || (!visible(data) && box !== "clear") || covered || preview?.key === key || !HOF.fullDate(data.date) || !(formAmount(data.amount) > 0)) return;
           const mine = (preview = { key });
           try {
-            const result = await HOF.api(`/api/workspace/accounts/${encodeURIComponent(account.id)}/open-payable?date=${encodeURIComponent(data.date)}&payment=${encodeURIComponent(entry.id)}&amount=${formAmount(data.amount)}`);
-            Object.assign(mine, { expense: Number(result.expense) || 0, received: Number(result.received) || 0, returned: Number(result.returned) || 0 });
+            const result = await HOF.api(`/api/workspace/accounts/${encodeURIComponent(account.id)}/open-payable?date=${encodeURIComponent(data.date)}${entry ? `&payment=${encodeURIComponent(entry.id)}` : ""}&amount=${formAmount(data.amount)}${box === "clear" ? "&box=clear" : ""}`);
+            Object.assign(mine, { expense: Number(result.expense) || 0, received: Number(result.received) || 0, returned: Number(result.returned) || 0, others: result.others || [] });
           } catch {
             return; // okunamadı: cümle tutar söylemez, kayıt engellenmez
           }
@@ -1420,7 +1430,7 @@
           // "Hep işaretli" caride tek ödemenin kutusu kaldırılınca seçim görünür kalır: o ödeme avanstır, sonraki yine işaretli gelir; seçim yalnız kendi kutusundan kapanır.
           boxOf("expenseDefault").hidden = !show || !(data.expense || (!entry && standing));
           if (!entry && visible(data) && !asked && HOF.fullDate(data.date)) ask(data.date);
-          note.innerHTML = (show ? lines(data, known) : [data.invoiceId && removedLine(data)].filter(Boolean)).map(line => `<p>${esc(line)}</p>`).join("");
+          note.innerHTML = (show ? lines(data, known) : data.invoiceId && marked ? [removedLine(data), ...otherLines(data)].filter(Boolean) : []).map(line => `<p>${esc(line)}</p>`).join("");
           note.hidden = !note.innerHTML;
           onSync();
         };
