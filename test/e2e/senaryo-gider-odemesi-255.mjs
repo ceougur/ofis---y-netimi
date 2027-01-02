@@ -200,8 +200,9 @@ try {
     esit([await o.gorunur("expense"), await o.metin(NOT)], [true, `Bu tarihte açık borcunuz yok: ödemenin tamamı gider karşılığı yazılır, sonraki tarihli borcunuz açık kalır. ${KDV}`], "16.10");
     await o.tarih("date", "2026-10-25");
     esit(await o.metin(NOT), `Bu caride açık borcunuz 3.000,00 TL; ödemenin 9.000,00 TL'si gider karşılığı yazılır. ${KDV}`, "25.10");
-    const sorgu = o.istek.filter(item => item.url.includes(`${uc}/open-payable`)).map(item => new URL(item.url).searchParams.get("date"));
-    esit(sorgu, ["2026-11-05", "2026-10-16", "2026-10-25"], "açık borç istekleri (açılış + iki tarih; tutar yazarken yok)");
+    const sorgu = tutarli => o.istek.filter(item => item.url.includes(`${uc}/open-payable`) && item.url.includes("amount=") === tutarli).map(item => new URL(item.url).searchParams.get("date"));
+    esit(sorgu(false), ["2026-11-05", "2026-10-16", "2026-10-25"], "açık borç istekleri (açılış + iki tarih; tutar yazarken yok)");
+    esit(sorgu(true), ["2026-11-05", "2026-10-16", "2026-10-25"], "öbür ödemelerin gideri (kutu + iki tarih; tarih yazılırken yok)");
   });
 
   await adim("4 İşaretsiz 5.000, sonra 4.000 borç: Düzelt'te kutu → 1.000 (bugünkü avans)", async () => {

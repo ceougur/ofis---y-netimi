@@ -1401,13 +1401,14 @@
             open = null; // açık borç okunamadı: kutu görünür, satır boş, kayıt engellenmez
           }
           sync();
+          askPreview();
         };
-        // Kutusu konan ya da kalkan ödeme: kutu, tarih ya da yazılması biten tutar değişince bir kez sorulur.
+        // Kutusu konan ya da kalkan ödeme: kutu, tarih ya da yazılması biten tutar değişince bir kez sorulur; yeni ödemede açık borcun yanıtından sonra (yazılırken geçen ara tarihler sorulmaz).
         const askPreview = async () => {
           const data = read(form);
           const key = previewKey(data);
           const box = boxChange(data);
-          if (!box || (!visible(data) && box !== "clear") || covered || preview?.key === key || !HOF.fullDate(data.date) || !(formAmount(data.amount) > 0)) return;
+          if (!box || (!visible(data) && box !== "clear") || covered || (!entry && (asked !== data.date || open === undefined)) || preview?.key === key || !HOF.fullDate(data.date) || !(formAmount(data.amount) > 0)) return;
           const mine = (preview = { key });
           try {
             const result = await HOF.api(`/api/workspace/accounts/${encodeURIComponent(account.id)}/open-payable?date=${encodeURIComponent(data.date)}${entry ? `&payment=${encodeURIComponent(entry.id)}` : ""}&amount=${formAmount(data.amount)}${box === "clear" ? "&box=clear" : ""}`);
