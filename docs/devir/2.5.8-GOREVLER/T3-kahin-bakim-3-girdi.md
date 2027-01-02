@@ -271,10 +271,10 @@ Değişmeyenler: S95, S96, S98, S99, S103 … S108.
 AYNEN: "Düzelsin." 250 (vade 5 Aralık) ve 350 (25 Ocak) iki fatura tek kartta, 25 Ocak'ta 600; ayrı işi 600 (15 Aralık 300, 6 Şubat 300). 1 Ekim'de ilk faturadan 100'lük, yıl kilitlendikten ya da devredildikten sonra 10 Ocak'ta ikinci faturadan 300'lük mal geri geldi → 20 Ocak'ta Gecikmiş 300, kartlar 200 ve 600; kilit kalkınca da aynı.
 KURULMAZ (S-258-135 = A, BİLİNEN SINIR): iki faturası İKİ karta bölünmüş müşteriden yeni yılda gelen iade · satılıp parası alınmış mal + kısmen iade edilmiş alış + yeni yılda iade + yeni satış (liste 3.000, kart 6.000) · faturasız stok iadesinin sonraki alışverişi aşması.
 
-### 9s. Gider Ödemesi'nin sırası, kalan örnekler — S-258-139 = A (ve daha yanıtlanmamış S-258-146)
+### 9s. Gider Ödemesi'nin sırası, kalan örnekler — S-258-139 = A ve S-258-146 = A
 Kural 9k'nin aynısı; yalnız sınama sayıları eklenir. Hepsinde kutulu ödeme "Gider Ödemesi" işaretli cariye ödemedir.
 - 10.000 alındı, 6.000'lik mal; aynı gün 4.000 ve 14.000 kutulu: gider toplamı 12.000, borcumuz 10.000. (139)
-- S-258-146 kullanıcıya soruldu, yanıtı gelmedi: aşağıdaki dört örnek bu bakımda SENARYO OLARAK KURULMAZ. Her birini 9k'nin kuralıyla önce ELLE, sonra modelle hesaplayın; iki sayıyı raporda yan yana yazın (burada yazılanla uymuyorsa nedenini de). (1) 10.000 alındı; 5 Eylül 8.000 kutulu, 10 Eylül 6.000 (kutusu sonradan), 15 Eylül 4.000'lik mal, 20 Eylül 4.000 kutulu; 5 Eylül'ün kutusu kalkınca borcumuz 2.000, gider 2.000 + 4.000.
+- S-258-146 = A (02.01.2027 10.56 TSİ, "Önerini uygula"): aşağıdaki dört örnek SENARYO OLARAK KURULUR; önce ELLE, sonra modelle hesaplayın, burada yazılanla uymuyorsa nedenini raporda yazın. (1) 10.000 alındı; 5 Eylül 8.000 kutulu, 10 Eylül 6.000 (kutusu sonradan), 15 Eylül 4.000'lik mal, 20 Eylül 4.000 kutulu; 5 Eylül'ün kutusu kalkınca borcumuz 2.000, gider 2.000 + 4.000.
   (2) 7.000 alındı; 8 Eylül 9.000 (kutusu mal alındıktan sonra kondu), 12 Eylül 2.000'lik mal, 26 Eylül 11.000 kutulu: borcumuz 7.000, gider 7.000 + 11.000.
   (3) 6.000'lik mal, 10.000 alındı; 20 Ekim 4.000 kutulu; unutulan 8 Ekim 5.000 ve 10 Ekim 3.000 kutusuz yazılıp kutuları sonra kondu (iki sırada da): borcumuz 10.000, gider 0 + 2.000 + 4.000.
   (4) 10.000 alındı; 5 Eylül 12.000 kutulu, 15 Eylül 4.000'lik mal, 20 Eylül 4.000 kutulu; 5 Eylül'ün kutusu kalkınca hesap 0, gider 2.000.
