@@ -7888,3 +7888,360 @@ S("s250-b28-devir-ekstresi-ikiz-ve-ayni-gun", _KE28 + ["S-258-59", "İ28-1", "ö
     "devir/acilis/ekstre_cariler": ["C2", "C3"], "devir/acilis/cariler": {"C2": {"bakiye": 80000, "acilis": 0}}, "redler": ["DEGERSIZ_FAZLA"],
 }}, aciklama="Bakım 28: hiç ödeme yapmamış, tamamı şüphelide olan caride satır yok; ikizde toplamlar aynı; aynı gün önce yazılan bağlı ödemeyle devir.")
 # Ders 59: kapanmış kalem aramadan satır yazan kod C1'i ekstreye alır; aynı gün kuralını devirde uygulamayan kod C3'te 120 20000 / 128 60000 verir.
+
+# ================================================================================================ bakım 29 (2.5.8; README İ29-1 … İ29-13) — beklenenler model değişmeden ÖNCE elle yazıldı (kuruş)
+def _f29(id, c, M_, K, vade, tarih="2026-01-10"):
+    return o("satis_faturasi", tarih, id=id, cari=c, M=M_, K=K, vade=vade)
+
+
+def _d29(id, tarih, c, kayit, t=None):
+    return o("degersiz_yaz", tarih, id=id, cari=c, kayit=kayit, kdv_payi=True, **({"tutar": t} if t else {}))
+
+
+def _by29(id, tarih, c, t, vade):
+    return o("borc_yaz", tarih, id=id, cari=c, tutar=t, vade=vade, aciklama="İş bedeli")
+
+
+def _ko29(ad, ay):
+    return R(ad, "kdv_ozeti", ay=ay)
+
+
+def _gd29(*xs):
+    return [{"kalem": k, "vade": v, "kalan": n} for k, v, n in xs]
+
+
+_K29 = ["S-258-120", "S-MMI-5", "J-01", "J-05", "M13"]
+
+# ------------------------------------------------------------------------------------------------ S251 — tutarı bir faturanın açığına eşit kayıt: kararın örneği; aynı tutarda iki fatura; tek fatura = en eskilerin toplamı
+S("s251-b29-degersiz-kendi-faturasindan", _K29 + ["S-258-28", "İ29-2", "İ29-3", "9c örnek", "9c (1)", "9c (2)"], [
+    _f29("F1", "C1", 100000, 20000, "2026-02-15"), _f29("F2", "C1", 100000, 10000, "2026-06-15"),
+    _f29("F3", "C2", 90000, 20000, "2026-02-15"), _f29("F4", "C2", 100000, 10000, "2026-06-15"),
+    _f29("F5", "C3", 100000, 20000, "2026-02-15"), _f29("F6", "C3", 100000, 10000, "2026-03-15"), _f29("F7", "C3", 207000, 23000, "2026-06-15"),
+    _al27("S1", "C1", 110000, "2026-04-01"), _al27("S2", "C2", 110000, "2026-04-01"), _al27("S3", "C3", 230000, "2026-04-01"),
+    _g27("a1", "C1", "2026-04-05"), _g27("b1", "C2", "2026-04-05"), _g27("c1", "C3", "2026-04-05"),
+    _d29("D1", "2026-04-10", "C1", "S1"), _d29("D2", "2026-05-10", "C2", "S2"), _d29("D3", "2026-06-10", "C3", "S3"),
+    _g27("a2", "C1", "2026-04-11"), _g27("a3", "C1", "2026-07-01"), _g27("b2", "C2", "2026-05-11"), _g27("b3", "C2", "2026-07-01"), _g27("c2", "C3", "2026-06-11"), _g27("c3", "C3", "2026-07-01"),
+    _ko29("ko4", "2026-04"), _ko29("ko5", "2026-05"), _ko29("ko6", "2026-06"), MZ("mz", "2026-01-01", "2026-12-31"),
+], {"A": {
+    # C1: 1.200 (KDV 200) ve 1.100 (KDV 100); yalnız 1.100 şüphelide. Beklerken kayıt en eskiyi tutar: gecikmiş 120000 − 110000 = 10000 (kararın "100"ü). Yazılınca F2 kapanır, F1 120000 açık
+    "a1/supheli": 110000, "a1/gecikmis": 10000, "a2/supheli": 0, "a2/gecikmis": 120000, "a3/detay": _gd29(("fatura:F1", "2026-02-15", 120000)),
+    "ko4/indirilecek": 10000,                                                    # F2'nin KDV'si; ESKİ: 110000 × 20000 ÷ 120000 = 18333
+    # C2 (9c (1)): iki fatura da 1.100 → vadesi ilk gelen F3 (KDV 200); F4 110000 kalır
+    "b1/gecikmis": 0, "b2/gecikmis": 0, "b3/detay": _gd29(("fatura:F4", "2026-06-15", 110000)), "ko5/indirilecek": 20000,
+    # C3 (9c (2)): 2.300 hem F7'ye hem F5 + F6'ya eşit → tek fatura F7 (KDV 230); F5 120000 + F6 110000 açık kalır. Beklerken en eskiler tutulur: 0
+    "c1/gecikmis": 0, "c2/gecikmis": 230000, "c3/detay": _gd29(("fatura:F5", "2026-02-15", 120000), ("fatura:F6", "2026-03-15", 110000)), "ko6/indirilecek": 23000,
+    # 659: 100000 + 90000 + 207000; 191: 10000 + 20000 + 23000
+    "mz/satirlar/659/bakiye": 397000, "mz/satirlar/191/bakiye": 53000, "mz/satirlar/120|C1/bakiye": 120000, "mz/satirlar/120|C2/bakiye": 110000, "mz/satirlar/120|C3/bakiye": 230000,
+    "mz/satirlar/128|C1/bakiye": 0, "redler": [],
+}}, aciklama="Bakım 29: şüpheliye alınan tutar bir faturanın açığına eşitse Değersiz o faturadan düşer, KDV payı onundur; beklerken Gecikmiş eskisi gibi.")
+# Ders 59: eski sıra ko4 18333 / a2 10000; yalnız KDV'yi düzelten kod a2 10000; beklerken de faturayı tutan kod a1 120000; eşitlerde sonuncuyu seçen kod ko5 10000; toplamı tek faturaya yeğleyen kod ko6 30000.
+
+# ------------------------------------------------------------------------------------------------ S252 — şüpheliden çıkarılan borç; kayıttan sonra kesilen eşit fatura
+S("s252-b29-cikarilan-borc-ve-sonraki-fatura", _K29 + ["S-258-112", "J-06", "İ29-4", "İ29-5", "9b örnek", "9c (3)"], [
+    _f29("F1", "C1", 100000, 20000, "2026-11-15", "2026-10-10"), _f29("F2", "C1", 100000, 10000, "2027-02-15", "2026-10-10"),
+    _f29("F3", "C2", 100000, 20000, "2026-11-15", "2026-10-10"), _f29("F4", "C2", 95000, 15000, "2027-02-15", "2026-10-10"),
+    _f29("F8", "C3", 100000, 10000, "2027-02-15", "2026-11-01"),
+    _al27("S1", "C1", 120000, "2026-12-01"), _al27("S2", "C1", 110000, "2026-12-01"), _al27("S4", "C2", 110000, "2026-12-01"), _al27("S3", "C2", 120000, "2026-12-01"),
+    _al27("S8", "C3", 110000, "2026-12-01"), _f29("F9", "C3", 90000, 20000, "2026-12-04", "2026-12-03"),
+    o("supheliden_cikar", "2026-12-05", cari="C1", kayit="S1"), o("supheliden_cikar", "2026-12-05", cari="C2", kayit="S3"),
+    _g27("a1", "C1", "2026-12-06"), _g27("b1", "C2", "2026-12-06"),
+    _d29("D2", "2026-12-10", "C1", "S2"), _d29("D4", "2026-12-10", "C2", "S4"), _d29("D8", "2026-12-10", "C3", "S8"), _ko29("ko", "2026-12"),
+    _g27("a2", "C1", "2026-12-11"), _g27("b2", "C2", "2026-12-11"), _g27("c2", "C3", "2026-12-11"),
+    # çıkarılan 1.200 yeniden şüpheliye alınır ve yazılır
+    _al27("S1b", "C1", 120000, "2026-12-12"), _d29("D1", "2026-12-13", "C1", "S1b"), _ko29("ko2", "2026-12"), _g27("a3", "C1", "2026-12-14"), MZ("mz", "2026-01-01", "2026-12-31"),
+], {"A": {
+    # C1 (kararın örneği): F1 çıkarıldı, F2 yazıldı → Gecikmiş 1.200, KDV 100
+    "a1/gecikmis": 120000, "a1/supheli": 110000, "a2/gecikmis": 120000, "a2/supheli": 0,
+    # C2: önce 1.100'ün (F4), sonra 1.200'ün (F3) kaydı; 1.200 çıkarılır → F3'ün tamamı döner (ESKİ: kaydın tuttuğu F3 10000 + F4 110000; gecikmiş 10000)
+    "b1/gecikmis": 120000, "b1/supheli": 110000, "b2/gecikmis": 120000,
+    # C3 (9c (3)): kayıttan sonra kesilen F9 da 1.100 ve vadesi önce; kayıt F8'indir → F9 110000 açık
+    "c2/gecikmis": 110000, "c2/detay": _gd29(("fatura:F9", "2026-12-04", 110000)),
+    "ko/indirilecek": 35000,                                                     # F2 10000 + F4 15000 + F8 10000
+    "ko2/indirilecek": 55000, "a3/gecikmis": 0,                                  # + F1 20000
+    "mz/satirlar/659/bakiye": 395000, "mz/satirlar/120|C1/bakiye": 0, "mz/satirlar/120|C2/bakiye": 120000, "mz/satirlar/120|C3/bakiye": 110000, "redler": [],
+}}, aciklama="Bakım 29: şüpheliden çıkarılan borcu açık kalan kayıt tutmaz; kayıttan sonra kesilen aynı tutarlı fatura kaydın sayılmaz; çıkarılan kayıt yeniden alınınca borcu boştur.")
+# Ders 59: Çıkar'da tutulan kalemi döndüren kod b1 10000, ko 18333'lü; eşitliği yazım gününde arayan kod c2 0; çıkarılmış kaydı borcunun sahibi sayan kod ko2'de F1'i bulamaz.
+
+# ------------------------------------------------------------------------------------------------ S253 — S-258-28'in iki örneği: silinip yeniden alınan kayıt, sonradan girilen eski tarihli borç
+S("s253-b29-kdv-payi-yeniden-alinan-ve-eski-tarihli", _K29 + ["S-258-28", "İ29-2", "İ29-4", "İ29-6", "6 (a)", "6 (b)"], [
+    _f29("F1", "C1", 500000, 100000, "2026-02-15"), _f29("F2", "C1", 500000, 50000, "2026-03-15"),
+    _f29("F3", "C2", 500000, 100000, "2026-02-15"), _f29("F4", "C2", 500000, 50000, "2026-03-15"),
+    _f29("F5", "C3", 500000, 100000, "2026-02-15"), _f29("F6", "C3", 500000, 50000, "2026-03-15"),
+    _al27("A1", "C1", 600000, "2026-04-01"), _al27("A2", "C1", 550000, "2026-04-01"), o("sil", kaynak="A1"), _al27("A1b", "C1", 600000, "2026-04-02"),
+    _al27("A3", "C2", 1150000, "2026-04-01"), _al27("A5", "C3", 600000, "2026-04-01"), _al27("A6", "C3", 550000, "2026-04-01"),
+    _by29("B2", "2026-01-05", "C2", 300000, "2026-01-20"), _by29("B3", "2026-01-05", "C3", 200000, "2026-01-20"),     # şüpheliden SONRA girilen eski tarihli borçlar
+    _d29("D1", "2026-05-10", "C1", "A1b"), _d29("D2", "2026-06-10", "C1", "A2"), _d29("D3", "2026-07-10", "C2", "A3"), _d29("D5", "2026-08-10", "C3", "A5"), _d29("D6", "2026-09-10", "C3", "A6"),
+    _ko29("ko5", "2026-05"), _ko29("ko6", "2026-06"), _ko29("ko7", "2026-07"), _ko29("ko8", "2026-08"), _ko29("ko9", "2026-09"),
+    _g27("g2", "C2", "2026-07-11"), _g27("g3", "C3", "2026-09-11"), MZ("mz", "2026-01-01", "2026-12-31"),
+], {"A": {
+    # (b) 6.000 → 1.000, 5.500 → 500 (ESKİ: 583,33 ve 916,67); toplam 1.500
+    "ko5/indirilecek": 100000, "ko6/indirilecek": 50000,
+    # (a) tek kayıt 11.500 = F3 + F4, eski tarihli 3.000 borç sonra girildi: 1.500 (ESKİ: 0 + 1.000 + 2.500 × 500 ÷ 5.500 = 1.227,27). Açık kalan o borç
+    "ko7/indirilecek": 150000, "g2/detay": _gd29(("borc:B2", "2026-01-20", 300000)),
+    # (a) iki kayıt: 1.000 ve 500; açık kalan 2.000
+    "ko8/indirilecek": 100000, "ko9/indirilecek": 50000, "g3/detay": _gd29(("borc:B3", "2026-01-20", 200000)),
+    # 659: 3 × 1.000.000
+    "mz/satirlar/659/bakiye": 3000000, "mz/satirlar/191/bakiye": 450000, "mz/satirlar/120|C1/bakiye": 0, "redler": [],
+}}, aciklama="Bakım 29: şüpheli kaydı silinip yeniden alınan faturada KDV payı kendi faturasının KDV'si; şüpheliden sonra girilen eski tarihli borç payı değiştirmez.")
+# Ders 59: eski sıra ko5 58333 / ko6 91667; birkaç faturanın toplamına bakmayan kod ko7 122727; yalnız toplam KDV'ye bakan test iki kodu ayıramaz → ko5 ile ko6 ayrı aylarda.
+
+# ------------------------------------------------------------------------------------------------ S254 — S-258-128 (1) ve (2)
+S("s254-b29-kayit-tarihi-ve-kalani-yeniden-alinan", _K29 + ["S-258-128", "İ29-4", "İ29-13", "9n (1)", "9n (2)"], [
+    _f29("F1", "C1", 60000, 12000, "2026-11-10", "2026-11-02"), _f29("F2", "C1", 50000, 10000, "2026-11-12", "2026-11-03"), _f29("F3", "C1", 117000, 15000, "2027-01-10", "2026-12-10"),
+    _al27("S1", "C1", 132000, "2026-11-20"), _d29("D1", "2026-12-16", "C1", "S1"), _ko29("ko12", "2026-12"), _g27("a1", "C1", "2026-12-17"), _g27("a2", "C1", "2027-01-11"),
+    _f29("F4", "C2", 100000, 20000, "2026-02-15"), _f29("F5", "C2", 100000, 10000, "2026-03-15"),
+    _al27("S2", "C2", 110000, "2026-04-01"), _d29("D2", "2026-04-10", "C2", "S2", 60000), _g27("b0", "C2", "2026-04-11"), o("supheliden_cikar", "2026-04-15", cari="C2", kayit="S2"),
+    _g27("b1", "C2", "2026-04-16"), _al27("S3", "C2", 50000, "2026-04-20"), _d29("D3", "2026-05-10", "C2", "S3"), _g27("b2", "C2", "2026-05-11"),
+    _ko29("ko4", "2026-04"), _ko29("ko5", "2026-05"), MZ("mz", "2026-01-01", "2026-12-31"),
+], {"A": {
+    # (1) kayıt tarihi 20.11: 720 + 600 = 1.320; 10.12'de kesilen 1.320 (KDV 150) kaydın değil → KDV 120 + 100 = 220, gecikmiş 0; Ocak'ta F3 1.320
+    "ko12/indirilecek": 22000, "a1/gecikmis": 0, "a2/gecikmis": 132000,
+    # (2) 600 yazıldı: 60000 × 10000 ÷ 110000 = 5454,5 → 5455 (ESKİ 10000). Kalan 500 beklerken en eskiyi tutar: F4 70000 + F5 50000 = 120000
+    "ko4/indirilecek": 5455, "b0/supheli": 50000, "b0/gecikmis": 120000, "b0/detay": _gd29(("fatura:F4", "2026-02-15", 70000), ("fatura:F5", "2026-03-15", 50000)),
+    "b1/gecikmis": 170000,                                                       # çıkarıldı: F4 120000 + F5 50000
+    # 500 yeniden: F5'in açığı 50000'e eşit → F5; pay 10000 − 5455 = 4545 (ESKİ 8333). Gecikmiş F4 1.200
+    "ko5/indirilecek": 4545, "b2/detay": _gd29(("fatura:F4", "2026-02-15", 120000)), "mz/satirlar/120|C2/bakiye": 120000,
+    "mz/satirlar/659/bakiye": 210000, "redler": [],                              # 110000 + 54545 + 45455
+}}, aciklama="Bakım 29: ölçü şüpheli kaydın tarihi; kısmen yazılıp kalanı çıkarılan kayıt yeniden alınınca yine kendi faturasından düşer.")
+# Ders 59: eşitliği kaydın girildiği günde arayan kod ko12 15000, a1 132000; eşitliği faturanın ilk tutarında arayan kod b2'de F4 70000 + F5 50000, ko5 8333.
+
+# ------------------------------------------------------------------------------------------------ S255 — birkaç faturanın toplamı (en eskiler değil), kısmi yazım; hiçbirine eşit olmayan; ödemeden sonraki açığa eşit
+S("s255-b29-toplama-esit-esit-olmayan-odenmis", _K29 + ["İ29-2"], [
+    _f29("F1", "C1", 45000, 5000, "2026-02-01"), _f29("F2", "C1", 100000, 20000, "2026-02-15"), _f29("F3", "C1", 100000, 10000, "2026-03-15"),
+    _f29("F4", "C2", 100000, 20000, "2026-02-15"), _f29("F5", "C2", 100000, 10000, "2026-03-15"),
+    _f29("F6", "C3", 100000, 20000, "2026-02-15"), _f29("F7", "C3", 135000, 15000, "2026-03-15"), _fb28("P7", "2026-03-20", "C3", "F7", 40000),
+    _al27("S1", "C1", 230000, "2026-04-01"), _al27("S2", "C2", 100000, "2026-04-01"), _al27("S3", "C3", 110000, "2026-04-01"),
+    _d29("D1", "2026-04-10", "C1", "S1", 150000), _d29("D1b", "2026-05-10", "C1", "S1"), _d29("D2", "2026-06-10", "C2", "S2"), _d29("D3", "2026-07-10", "C3", "S3"),
+    _ko29("ko4", "2026-04"), _ko29("ko5", "2026-05"), _ko29("ko6", "2026-06"), _ko29("ko7", "2026-07"),
+    _g27("a1", "C1", "2026-05-11"), _g27("b1", "C2", "2026-06-11"), _g27("c1", "C3", "2026-07-11"), MZ("mz", "2026-01-01", "2026-12-31"),
+], {"A": {
+    # C1: 2.300 = F2 + F3 (500 + 1.200 = 1.700 ve 2.800 değil). 1.500: F2 1.200 (KDV 200) + F3 300 (27,27) = 22727; kalan 800 F3: 10000 − 2727 = 7273. Açık kalan F1 500
+    "ko4/indirilecek": 22727, "ko5/indirilecek": 7273, "a1/detay": _gd29(("fatura:F1", "2026-02-01", 50000)),
+    # C2: 1.000 hiçbirine eşit değil → eski kural, F4'ten: 100000 × 20000 ÷ 120000 = 16667; kalan F4 200 + F5 1.100
+    "ko6/indirilecek": 16667, "b1/detay": _gd29(("fatura:F4", "2026-02-15", 20000), ("fatura:F5", "2026-03-15", 110000)),
+    # C3: F7 1.500, 400'ü ödenmiş → açığı 1.100 = tutar: 110000 × 15000 ÷ 150000 = 11000 (ESKİ: F6'dan 18333). Açık kalan F6 1.200
+    "ko7/indirilecek": 11000, "c1/detay": _gd29(("fatura:F6", "2026-02-15", 120000)),
+    "mz/satirlar/191/bakiye": 57667, "mz/satirlar/120|C1/bakiye": 50000, "mz/satirlar/120|C2/bakiye": 130000, "mz/satirlar/120|C3/bakiye": 120000, "redler": [],
+}}, aciklama="Bakım 29: tutar birkaç faturanın toplamına eşitse onlardan; hiçbirine eşit değilse en eski borçtan; ölçü faturanın ödenmemiş kısmı.")
+# Ders 59: eski sıra ko4 21667 (F1 5000 + F2 16667); eşitliği faturanın ilk tutarıyla arayan kod ko7 18333; eşitlik yokken de en yakın faturayı seçen kod ko6 9091.
+
+# ------------------------------------------------------------------------------------------------ S256 — taksitli borç: faturanın kendi kartı; kayıttan sonra taksite bölünen; Mevcut Borç kartı
+S("s256-b29-taksitli-borcun-degersizi", _K29 + ["S-258-112", "İ24-4", "İ29-2", "5 (3)"], [
+    _f29("F1", "C1", 100000, 20000, "2026-02-15"), _f29("F2", "C1", 100000, 10000, "2026-03-15"),
+    o("taksit_karti", "2026-01-10", id="TK1", cari="C1", kaynak="fatura", fatura="F2", toplam=110000, taksitler=[{"vade": "2026-03-15", "tutar": 55000}, {"vade": "2026-06-15", "tutar": 55000}]),
+    _f29("F3", "C2", 100000, 20000, "2026-02-15"), _f29("F4", "C2", 100000, 10000, "2026-03-15"),
+    _by29("B6", "2026-01-10", "C3", 110000, "2026-03-15"), _f29("F5", "C3", 100000, 20000, "2026-02-15"),
+    o("taksit_karti", "2026-01-12", id="TK3", cari="C3", kaynak="mevcut_borc", toplam=110000, taksitler=[{"vade": "2026-03-15", "tutar": 55000}, {"vade": "2026-06-15", "tutar": 55000}]),
+    _al27("S1", "C1", 110000, "2026-04-01"), _al27("S2", "C2", 110000, "2026-04-01"), _al27("S3", "C3", 110000, "2026-04-01"),
+    o("taksit_karti", "2026-04-05", id="TK2", cari="C2", kaynak="fatura", fatura="F4", toplam=110000, taksitler=[{"vade": "2026-05-15", "tutar": 55000}, {"vade": "2026-07-15", "tutar": 55000}]),
+    _d29("D1", "2026-04-10", "C1", "S1"), _d29("D2", "2026-05-20", "C2", "S2"), _d29("D3", "2026-06-10", "C3", "S3"),
+    _ko29("ko4", "2026-04"), _ko29("ko5", "2026-05"), _ko29("ko6", "2026-06"), _g27("a1", "C1", "2026-04-11"), _g27("a2", "C1", "2026-07-20"), _g27("b1", "C2", "2026-05-21"),
+    _g27("b2", "C2", "2026-07-20"), _g27("c1", "C3", "2026-07-20"), MZ("mz", "2026-01-01", "2026-12-31"),
+], {"A": {
+    # C1: iki taksitin toplamı F2'nin açığı 1.100 → KDV 100; F1 1.200 açık, taksitler 0
+    "ko4/indirilecek": 10000, "a1/gecikmis": 120000, "a2/detay": _gd29(("fatura:F1", "2026-02-15", 120000)),
+    # C2: kayıttan sonra taksite bölünen F4 o kaydın borcudur → KDV 100; taksitler 0
+    "ko5/indirilecek": 10000, "b1/detay": _gd29(("fatura:F3", "2026-02-15", 120000)), "b2/gecikmis": 120000,
+    # C3: karta eşit elle borç 1.100 → kart; kayıt karta eşit → pay 0 (faturasız); F5 1.200 açık. 659'a 110000'in tamamı
+    "ko6/indirilecek": 0, "c1/detay": _gd29(("fatura:F5", "2026-02-15", 120000)),
+    "mz/satirlar/659/bakiye": 310000, "mz/satirlar/191/bakiye": 20000, "redler": [],
+}}, aciklama="Bakım 29: taksitli borcun açığı bütün taksitleridir; kayıttan sonra taksite bölünen borç kaydın borcu kalır; faturasız kartta pay 0.")
+# Ders 59: eski sıra ko4 = ko5 = ko6 = 18333; taksiti tek tek karşılaştıran kod eşitlik bulamaz → aynı; kartı açılınca kaydın borcunu unutan kod ko5 18333.
+
+# ------------------------------------------------------------------------------------------------ S257 — devirli, devirsiz, ikinci yıl
+_S257 = [
+    _f29("F1", "C1", 100000, 20000, "2026-11-15", "2026-10-10"), _f29("F2", "C1", 100000, 10000, "2027-02-15", "2026-10-10"),
+    _f29("F3", "C2", 100000, 20000, "2026-11-15", "2026-10-10"), _f29("F4", "C2", 100000, 10000, "2027-02-15", "2026-10-10"),
+    _f29("F5", "C3", 100000, 20000, "2026-11-15", "2026-10-10"), _f29("F6", "C3", 100000, 10000, "2027-02-15", "2026-10-10"),
+    _al27("S1", "C1", 110000, "2026-12-01"), _al27("S2", "C2", 110000, "2026-12-01"), _al27("S3", "C3", 110000, "2026-12-01"),
+    _d29("D1", "2026-12-10", "C1", "S1", 40000), _ko29("ko26", "2026-12"), o("kdv_mahsup", ay="2026-10"), o("kdv_mahsup", ay="2026-12")]
+_Y257 = [
+    _g27("a0", "C1", "2027-01-05"), _d29("D1b", "2027-01-10", "C1", "S1"), _d29("D2", "2027-01-12", "C2", "S2"), _ko29("ko27", "2027-01"), _g27("a1", "C1", "2027-02-20"), _g27("b1", "C2", "2027-02-20"),
+    o("kdv_mahsup", ay="2027-01"), _g27("c0", "C3", "2027-02-20")]
+_Z257 = [_d29("D3", "2028-01-10", "C3", "S3"), _ko29("ko28", "2028-01"), _g27("c1", "C3", "2028-01-11"), MZ("mz", "2028-01-01", "2028-01-31")]
+_E257 = {
+    # D1 400: F2'den, 40000 × 10000 ÷ 110000 = 3636. Kalan 700 beklerken en eskiyi tutar: F1 500 açık. Ocak'ta kalan 700 F2'den: 10000 − 3636 = 6364
+    "ko26/indirilecek": 3636, "a0/gecikmis": 50000, "a0/supheli": 70000, "a1/detay": _gd29(("fatura:F1", "2026-11-15", 120000)),
+    "ko27/indirilecek": 16364, "b1/detay": _gd29(("fatura:F3", "2026-11-15", 120000)),                  # + F4 10000
+    # C3 ikinci yıla kadar bekler: F5 100 + F6 1.100; 2028'de F6 yazılır
+    "c0/gecikmis": 120000, "c0/supheli": 110000, "ko28/indirilecek": 10000, "c1/detay": _gd29(("fatura:F5", "2026-11-15", 120000)),
+    "mz/satirlar/120|C1/bakiye": 120000, "mz/satirlar/120|C2/bakiye": 120000, "mz/satirlar/120|C3/bakiye": 120000, "mz/satirlar/191/bakiye": 10000, "redler": []}
+S("s257-b29-degersiz-devirli-ikinci-yil", _K29 + ["S-KD3-3 = a", "N-12", "İ29-2", "5 (4)"],
+  _S257 + [o("devir", K="2026-12-31", ad="devir")] + _Y257 + [o("devir", K="2027-12-31", ad="devir2")] + _Z257,
+  {"A": dict(_E257, **{
+      # devirde tutulan kalem F1 700 (beklerken en eski), açık F1 500 + F2 700
+      "devir/acilis/supheli/C1/tutar": 70000, "devir/acilis/supheli/C1/kalemler/0/k": "fatura:F1", "devir/acilis/supheli/C1/kalemler/0/kalan": 70000,
+      "devir/acilis/acik_kalemler/0/kalan": 50000, "devir/acilis/acik_kalemler/1/kalan": 70000, "devir/acilis/acik_kalemler/1/k": "fatura:F2", "devir2/acilis/supheli/C3/tutar": 110000})},
+  aciklama="Bakım 29: kaydın borcu devirle taşınır — bir kısmı eski yılda, kalanı yeni yılda, üçüncüsü ikinci yılda yazılır; devirsiz eşiyle aynı.")
+S("s257d-b29-degersiz-devirsiz", _K29 + ["S-KD3-3 = a", "İ29-2"], _S257 + _Y257 + _Z257, {"A": dict(_E257)}, aciklama="Bakım 29: s257'nin devirsiz eşi.")
+# Ders 59: borcu devirde unutan kod ko27 = 70000 × 20000 ÷ 120000 + 18333, a1'de F1 50000 + F2 70000; birikimi unutan kod ko27 6364 yerine 6364'ü bulabilir (oran tam) → kuruşu s227'nin birim testi tutar.
+
+# ------------------------------------------------------------------------------------------------ S258 — S-258-104: önceki tahsilat silinir; sonra gelen borç ve para; Değersiz'i sil / geri yükle
+S("s258-b29-degersiz-yazildigi-borcta-durur", ["S-258-104", "S-258-50", "S-MMI-5", "İ29-7", "8m örnek", "G-7"], [
+    _f29("F1", "C1", 250000, 40000, "2026-02-15"), _by29("B1", "2026-01-12", "C1", 340000, "2026-03-15"), _fb28("P1", "2026-03-20", "C1", "F1", 287645),
+    _al27("S1", "C1", 300000, "2026-04-01"), _d29("D1", "2026-04-10", "C1", "S1"), _ko29("ko4", "2026-04"), _g27("a1", "C1", "2026-04-11"),
+    o("sil", kaynak="P1"), _ko29("ko4b", "2026-04"), _g27("a2", "C1", "2026-04-11"), R("af", "acik_faturalar", cari="C1", tarih="2026-04-11"), MZ("mz1", "2026-01-01", "2026-04-30"),
+    o("geri_yukle", kaynak="P1"), _ko29("ko4c", "2026-04"), _g27("a3", "C1", "2026-04-11"),
+    # C2: 1.100 yazıldıktan SONRA eski tarihli 500 borç ve kayıttan önceki güne 300 ödeme girilir
+    _f29("F2", "C2", 100000, 20000, "2026-02-15"), _f29("F3", "C2", 100000, 10000, "2026-03-15"), _al27("S2", "C2", 110000, "2026-04-01"), _d29("D2", "2026-05-10", "C2", "S2"),
+    _by29("B2", "2026-01-05", "C2", 50000, "2026-01-20"), _nk27("P2", "2026-02-20", "C2", 30000), _ko29("ko5", "2026-05"), _g27("b1", "C2", "2026-05-11"),
+    o("sil", kaynak="D2"), _ko29("ko5b", "2026-05"), _g27("b2", "C2", "2026-05-11"), o("geri_yukle", kaynak="D2"), _ko29("ko5c", "2026-05"), _g27("b3", "C2", "2026-05-11"),
+    MZ("mz", "2026-01-01", "2026-12-31"),
+], {"A": {
+    # C1: F1 2.900 − 2.876,45 = 23,55. 3.000 hiçbir borca eşit değil → en eskiler: F1 23,55 + B1 2.976,45; B1 423,55 kalır. KDV: 2355 × 40000 ÷ 290000 = 324,8 → 325
+    "ko4/indirilecek": 325, "a1/detay": _gd29(("borc:B1", "2026-03-15", 42355)),
+    # tahsilat silindi: karar "fatura açık 2.876,45, öbür borç 423,55, toplam 3.300"; KDV payı AYNI (ESKİ: F1 2.900 + B1 100 → 40000, açık yalnız B1 3.300)
+    "a2/detay": _gd29(("fatura:F1", "2026-02-15", 287645), ("borc:B1", "2026-03-15", 42355)), "a2/gecikmis": 330000, "ko4b/indirilecek": 325,
+    "af": [{"fatura": "F1", "kalan": 287645, "vade": "2026-02-15", "tarih": "2026-01-10"}], "mz1/satirlar/659/bakiye": 299675, "mz1/satirlar/120|C1/bakiye": 330000,
+    "a3/detay": _gd29(("borc:B1", "2026-03-15", 42355)), "ko4c/indirilecek": 325,
+    # C2: D F3'ten, KDV 100 kalır. 300 ödeme vadesi ilk gelen B2'den → B2 200; F2 1.200: 1.400
+    "ko5/indirilecek": 10000, "b1/detay": _gd29(("borc:B2", "2026-01-20", 20000), ("fatura:F2", "2026-02-15", 120000)),
+    # D silinince kayıt yeniden bekler, en eskiyi tutar (B2 200 + F2 900): F2 300 + F3 1.100 = 1.400, KDV 0; geri yüklenince aynı
+    "ko5b/indirilecek": 0, "b2/gecikmis": 140000, "b2/supheli": 110000, "b2/detay": _gd29(("fatura:F2", "2026-02-15", 30000), ("fatura:F3", "2026-03-15", 110000)),
+    "ko5c/indirilecek": 10000, "b3/gecikmis": 140000, "b3/supheli": 0, "b3/detay": _gd29(("borc:B2", "2026-01-20", 20000), ("fatura:F2", "2026-02-15", 120000)),
+    "mz/satirlar/659/bakiye": 399675, "redler": [],
+}}, aciklama="Bakım 29: Değersiz yazılan tutar ve KDV payı yazıldığı borçta durur — önceki tahsilat silinse de, sonra eski tarihli borç ve para girilse de; satır silinince hiç yazılmamış gibi.")
+# Ders 59: her okumada baştan bulan kod ko4b 40000, a2 yalnız B1 330000; yalnız KDV'yi saklayan kod a2'de ayrışır; yalnız eşit tutarda saklayan kod ko4b'de kırmızı (3.000 hiçbir borca eşit değil).
+
+# ------------------------------------------------------------------------------------------------ S259 — S-258-99, S-258-116, S-258-128 (3): değersiz yazılmış borcun silinmesi, azaltılması, stok iadesi (başka borç var)
+_SU29 = dict(urun="U1", karsi="cari")
+S("s259-b29-degersiz-borc-silinmez-stok-iadesi", ["S-258-99", "S-258-116", "S-258-128", "S-04", "G-7", "İ29-8", "İ29-9", "8i örnek", "9f örnek", "9n (3)"], [
+    o("stok_giris", "2026-01-02", urun="U1", miktar=100, tutar=100000, karsi="nakit"),
+    _by29("B1", "2026-01-05", "C1", 500000, "2026-01-20"), _by29("B2", "2026-01-10", "C1", 120000, "2026-02-15"), _al27("S1", "C1", 120000, "2026-04-01"), _d29("D1", "2026-04-10", "C1", "S1"),
+    o("sil", kaynak="B2"), o("duzenle", kaynak="B2", degisiklik={"tutar": 60000}), _g27("a1", "C1", "2026-04-11"),
+    o("sil", kaynak="D1"), o("supheliden_cikar", "2026-04-12", cari="C1", kayit="S1"), o("duzenle", kaynak="B2", degisiklik={"tutar": 60000}), _g27("a2", "C1", "2026-04-13"),
+    o("sil", kaynak="B2"), _g27("a3", "C1", "2026-04-13"),
+    _by29("B3", "2026-01-05", "C2", 500000, "2026-01-08"), o("stok_cikis_satis", "2026-01-10", id="SS1", cari="C2", miktar=10, tutar=120000, **_SU29),
+    _al27("S2", "C2", 120000, "2026-04-01"), _d29("D2", "2026-04-10", "C2", "S2"), o("stok_musteri_iadesi", "2026-04-11", id="MI1", cari="C2", miktar=5, tutar=60000, **_SU29), _g27("b1", "C2", "2026-04-12"),
+    # aynı üründen değersiz yazılmamış ikinci satış: iade önce ondan sayılır, aşan 1 kuruş red
+    o("stok_cikis_satis", "2026-04-13", id="SS2", cari="C2", miktar=3, tutar=40000, **_SU29), o("stok_musteri_iadesi", "2026-04-14", id="MI2", cari="C2", miktar=3, tutar=40001, **_SU29),
+    o("stok_musteri_iadesi", "2026-04-14", id="MI3", cari="C2", miktar=3, tutar=40000, **_SU29), _g27("b2", "C2", "2026-04-15"),
+    # 9n (3): satışın yarısı ödendi, yarısı değersiz; müşterinin 5.000 borcu var
+    o("stok_cikis_satis", "2026-01-10", id="SS3", cari="C3", miktar=10, tutar=120000, **_SU29), _nk27("P3", "2026-01-11", "C3", 60000), _by29("B4", "2026-01-15", "C3", 500000, "2026-01-15"),
+    _al27("S3", "C3", 60000, "2026-04-01"), _d29("D3", "2026-04-10", "C3", "S3"), o("stok_musteri_iadesi", "2026-04-11", id="MI4", cari="C3", miktar=5, tutar=60000, **_SU29), _g27("c1", "C3", "2026-04-12"),
+    MZ("mz", "2026-01-01", "2026-12-31"),
+], {"A": {
+    # C1: silme ve 600'e düşürme red, borç 5.000. Değersiz silinip kayıt çıkarılınca ikisi de olur: 5.000 + 600, sonra 5.000
+    "a1/gecikmis": 500000, "a1/supheli": 0, "a2/gecikmis": 560000, "a3/gecikmis": 500000,
+    # C2: yarısının iadesi red, borç 5.000. İkinci satış 400: 40001 red, 40000 kabul → 5.000 + 400 − 400
+    "b1/gecikmis": 500000, "b2/gecikmis": 500000,
+    "c1/gecikmis": 500000,                                                       # C3: red, 5.000
+    "redler": ["BORC_DEGERSIZ", "BORC_DEGERSIZ", "BORC_DEGERSIZ", "BORC_DEGERSIZ", "BORC_DEGERSIZ"],
+    "redler/0/tur": "sil", "redler/1/tur": "duzenle", "mz/satirlar/120|C1/bakiye": 500000, "mz/satirlar/120|C2/bakiye": 500000, "mz/satirlar/120|C3/bakiye": 500000,
+    "mz/satirlar/659/bakiye": 180000,                                            # C2 120000 + C3 60000; stok satışında fatura yok → pay 0
+}}, aciklama="Bakım 29: değersiz yazılmış borç silinmez, azaltılmaz; değersiz yazılmış stok satışının malı stok kartından iade alınmaz; Değersiz satırı silinince serbest.")
+# Ders 59: reddetmeyen kod a1'de 380000 / 440000, b1'de 440000; üründe Değersiz varsa her iadeyi durduran kod MI3'ü de reddeder (6 red); iadeyi D'siz satıştan saymayan kod da öyle; ödenmiş kısmı boş sayan kod c1'de 440000.
+
+# ------------------------------------------------------------------------------------------------ S260 — değersiz yazılmamış kısım serbest: sınırlar; taksit kartı
+S("s260-b29-degersiz-yazilmamis-kisim-serbest", ["S-258-99", "S-258-116", "İ29-8", "İ29-9", "H-02"], [
+    o("stok_giris", "2026-01-02", urun="U1", miktar=100, tutar=100000, karsi="nakit"),
+    o("stok_cikis_satis", "2026-01-10", id="SS1", cari="C1", miktar=12, tutar=120000, **_SU29), _al27("S1", "C1", 40000, "2026-04-01"), _d29("D1", "2026-04-10", "C1", "S1"),
+    o("stok_musteri_iadesi", "2026-04-11", id="MI1", cari="C1", miktar=8, tutar=80001, **_SU29), _g27("a1", "C1", "2026-04-12"),
+    o("stok_musteri_iadesi", "2026-04-11", id="MI2", cari="C1", miktar=8, tutar=80000, **_SU29), _g27("a2", "C1", "2026-04-12"),
+    _by29("B1", "2026-01-10", "C2", 120000, "2026-02-15"), _al27("S2", "C2", 40000, "2026-04-01"), _d29("D2", "2026-04-10", "C2", "S2"),
+    o("duzenle", kaynak="B1", degisiklik={"tutar": 39999}), _g27("b1", "C2", "2026-04-12"), o("duzenle", kaynak="B1", degisiklik={"tutar": 40000}), _g27("b2", "C2", "2026-04-12"),
+    _by29("B2", "2026-01-10", "C3", 120000, "2026-02-15"),
+    o("taksit_karti", "2026-01-12", id="TK1", cari="C3", kaynak="mevcut_borc", toplam=120000, taksitler=[{"vade": "2026-02-15", "tutar": 60000}, {"vade": "2026-03-15", "tutar": 60000}]),
+    _al27("S3", "C3", 120000, "2026-04-01"), _d29("D3", "2026-04-10", "C3", "S3"), o("sil", kaynak="TK1"), o("sil", kaynak="B2"), _g27("c1", "C3", "2026-04-12"),
+    MZ("mz", "2026-01-01", "2026-12-31"),
+], {"A": {
+    "a1/gecikmis": 80000, "a2/gecikmis": 0, "mz/satirlar/120|C1/bakiye": 0,      # 1.200 − 400: 800,01 red, 800 kabul
+    "b1/gecikmis": 80000, "b2/gecikmis": 0, "mz/satirlar/120|C2/bakiye": 0,      # 399,99 red, 400 kabul
+    "c1/gecikmis": 0, "mz/satirlar/120|C3/bakiye": 0,                            # kart da borç da silinmez
+    "redler": ["BORC_DEGERSIZ", "BORC_DEGERSIZ", "BORC_DEGERSIZ", "BORC_DEGERSIZ"], "redler/0/tur": "stok_musteri_iadesi", "redler/1/tur": "duzenle", "redler/2/tur": "sil", "redler/3/tur": "sil",
+    "mz/satirlar/659/bakiye": 200000,
+}}, aciklama="Bakım 29: borç, değersiz yazılan tutarın altına inmedikçe azaltılır; stok iadesi değersiz yazılmamış kısma sığarsa serbest; bu borçla açılmış kart da silinmez.")
+# Ders 59: her azaltmayı durduran kod 6 red; eşitliği de durduran kod a2 / b2'de 80000; kartı korumayan kod 3 red ve c1'de −120000.
+
+# ------------------------------------------------------------------------------------------------ S261 — 6b: aynı gün kuralının uç hâlleri
+S("s261-b29-ayni-gun-uc-haller", ["S-258-11", "S155", "İ28-7", "İ29-10", "İ29-11", "6b (1)", "6b (2)", "6b (3)"], [
+    _f28("F1", "C1", 50000), _f28("F2", "C2", 50000), _f28("F3", "C3", 50000),
+    _nk27("P1", "2026-05-05", "C1", 10000), _al27("S1", "C1", 40000), o("sil", kaynak="P1"), _al27("S1b", "C1", 10000), _g27("a0", "C1"), o("geri_yukle", kaynak="P1"), _g27("a1", "C1"), MZ("mz1", "2026-01-01", "2026-05-31"),
+    o("sil", kaynak="S1b"), _g27("a2", "C1"),
+    _nk27("P2", "2026-05-05", "C2", 10000), _al27("S2", "C2", 40000), o("duzenle", kaynak="F2", degisiklik={"M": 45000}), _g27("b1", "C2"),
+    _nk27("P3", "2026-05-05", "C3", 10000), _al27("S3", "C3", 40000), o("duzenle", kaynak="P3", degisiklik={"tutar": 100000}), o("duzenle", kaynak="P3", degisiklik={"tutar": 10000}), _g27("c1", "C3"),
+    MZ("mz", "2026-01-01", "2026-05-31"),
+], {"A": {
+    # (1) ödeme yokken 400 + 100 şüphelide; geri gelen 100 normal borca sığmaz (0) → şüpheliden: 400 / 0, bakiye 400. Sonra ikinci kayıt silinirse hiç alınmamış gibi: 500 − 100 = 400, tamamı S1 → 400 / 0
+    "a0/supheli": 50000, "a0/gecikmis": 0, "a1/supheli": 40000, "a1/gecikmis": 0, "mz1/satirlar/120|C1/bakiye": 0, "mz1/satirlar/128|C1/bakiye": 40000, "a2/supheli": 40000, "a2/gecikmis": 0,
+    # (2) 450 − 100 = 350 < 400 → red, sayılar aynı
+    "redler": ["SUPHELI_NORMAL_ASIM"], "b1/supheli": 40000, "b1/gecikmis": 0, "mz/satirlar/120|C2/bakiye": 0, "mz/satirlar/128|C2/bakiye": 40000,
+    # (3) 1.000'e çıkıp 100'e dönen ödeme: hiç düzeltilmemiş gibi
+    "c1/supheli": 40000, "c1/gecikmis": 0, "mz/satirlar/120|C3/bakiye": 0, "mz/satirlar/128|C3/bakiye": 40000,
+}}, aciklama="Bakım 29: geri yüklenen ödeme normal borca sığmazsa şüpheliden düşer; borcu açık şüphelinin altına indiren düzeltme reddedilir; yanlış tutardan dönen ödeme hiç değişmemiş gibi.")
+# Ders 59: yazım sırasını aynen uygulayan kod a1'de 50000 ve mz1'de −10000 (fazla ödeme); kuralı geri dönülmez kaldıran kod a2 ve c1'de 30000 / 10000; düzeltmeyi kabul eden kod b1'de 30000 / 5000.
+
+
+# ------------------------------------------------------------------------------------------------ S262a–e — 6c: eskiyen KDV mahsubu ve ikinci yıl devri
+def _s262(ek, subat, sonra):
+    """Aralık 2026 alış KDV'si 1.120 → devreden 1.120; Ocak 2027 satış KDV'si 1.500, mahsup; Devri Yenile devredeni değiştirir; Şubat satış KDV'si `subat`, mahsup; yıl sonu ve ikinci devir."""
+    x = [o("alis_faturasi", "2026-12-10", id="A1", cari="T1", fatura_turu="gider", M=560000, K=112000), o("kdv_mahsup", ay="2026-12"), o("devir", K="2026-12-31", ad="devir"),
+         o("satis_faturasi", "2027-01-15", id="F1", cari="C1", M=750000, K=150000), o("kdv_mahsup", ay="2027-01"),
+         o("devri_yenile", ad="yenile", bugun="2027-02-05", duzeltmeler=[o("kdv_mahsup_geri_al", ay="2026-12")] + ek + [o("kdv_mahsup", ay="2026-12")])]
+    if subat:
+        x += [o("satis_faturasi", "2027-02-15", id="F2", cari="C1", M=5 * subat, K=subat), o("kdv_mahsup", ay="2027-02")]
+    return x + [MZ("mz", "2027-01-01", "2027-12-31"), o("devir", K="2027-12-31", ad="devir2")] + sonra
+
+
+_ART262 = [o("alis_faturasi", "2026-12-11", id="A2", cari="T1", fatura_turu="gider", M=160000, K=32000)]                # 1.120 → 1.440
+_AZ262 = [o("duzenle", kaynak="A1", degisiklik={"K": 80000, "M": 400000})]                                             # 1.120 → 800
+_YENI262 = [o("kdv_mahsup_geri_al", ay="2027-02"), o("kdv_mahsup_geri_al", ay="2027-01"), o("kdv_mahsup", ay="2027-01"), o("kdv_mahsup", ay="2027-02"), MZ("mz2", "2027-01-01", "2027-12-31"),
+            o("devir", K="2027-12-31", ad="devir3")]
+_K262 = ["S-258-67", "V-01", "M8", "N-14", "İ29-12"]
+S("s262a-b29-eskiyen-mahsup-kismen-kullanilan", _K262 + ["6c (1)"], _s262(_ART262, 10000, _YENI262), {"A": {
+    # Ocak 1.500 − 1.120 = 380 ödenecek; devreden sonradan 1.440 → artan 320. Şubat 100: 320 − 100 = 220 devreden, ödenecek yok → yıl sonu 220 / 380. Yenilenseydi 0 / 60 + 100 = 160 → devir durur
+    "yenile/yeni_acilis/190": 144000, "mz/satirlar/190/bakiye": 22000, "mz/satirlar/360/bakiye": -38000,
+    "redler": ["DEVIR_KDV_MAHSUBU_ESKI"], "redler/0/aylar": ["2027-01"],
+    "mz2/satirlar/190/bakiye": 0, "mz2/satirlar/360/bakiye": -16000, "devir3/yeni_acilis/190": 0, "devir3/yeni_acilis/360": -16000,
+}}, aciklama="Bakım 29: eskiyen Ocak mahsubunun farkı yıl içinde kısmen kullanıldı (Şubat KDV'si 100) — ikinci yıl devri durur, ayı yazar; mahsuplar yenilenince geçer.")
+S("s262b-b29-eskiyen-mahsup-tam-kullanilan", _K262 + ["6c (1)"], _s262(_ART262, 32000, []), {"A": {
+    # Şubat 320 = artan 320: 0 devreden; ödenecek 380. Yenilenseydi 60 + 320 = 380, 0 → aynı, durmaz
+    "mz/satirlar/190/bakiye": 0, "mz/satirlar/360/bakiye": -38000, "redler": [], "devir2/yeni_acilis/190": 0, "devir2/yeni_acilis/360": -38000,
+}}, aciklama="Bakım 29: fark Şubat'ta tam kullanıldı (320) — yıl sonu aynı, devir durmaz.")
+S("s262c-b29-eskiyen-mahsup-fazla-kullanan", _K262 + ["6c (1)"], _s262(_ART262, 90000, []), {"A": {
+    # Şubat 900 − 320 = 580: ödenecek 960. Yenilenseydi 60 + 900 = 960
+    "mz/satirlar/190/bakiye": 0, "mz/satirlar/360/bakiye": -96000, "redler": [], "devir2/yeni_acilis/360": -96000,
+}}, aciklama="Bakım 29: Şubat'ın KDV'si farktan büyük (900) — yıl sonu aynı, devir durmaz.")
+S("s262d-b29-eskiyen-mahsup-devreden-azalir", _K262 + ["6c (2)"], _s262(_AZ262, 10000, []), {"A": {
+    # devreden 800, Ocak 1.120 düşmüştü: −320. Şubat 100 + 320 = 420: ödenecek 380 + 420 = 800, devreden 0. Yenilenseydi 700 + 100 = 800 → durmaz
+    "yenile/yeni_acilis/190": 80000, "mz/satirlar/190/bakiye": 0, "mz/satirlar/360/bakiye": -80000, "redler": [], "devir2/yeni_acilis/360": -80000,
+}}, aciklama="Bakım 29: devreden azalınca eksik Şubat'ın mahsubunda tamamlanır; yıl sonu aynı, devir durmaz.")
+S("s262e-b29-eskiyen-mahsup-sonraki-ay-yok", _K262 + ["6c (2)"], _s262(_AZ262, 0, []), {"A": {
+    # Ocak'tan sonra mahsup yok: devreden −320, ödenecek 380. Yenilenseydi 0 / 700 → durur
+    "mz/satirlar/190/bakiye": -32000, "mz/satirlar/360/bakiye": -38000, "redler": ["DEVIR_KDV_MAHSUBU_ESKI"], "redler/0/aylar": ["2027-01"],
+}}, aciklama="Bakım 29: eksik hiçbir ayda tamamlanmadı — devir durur.")
+# Ders 59: eskiyen her mahsupta duran kod b, c, d'yi de durdurur; hiç bakmayan kod a ve e'yi geçirir; yalnız devredene bakan kod bu veride aynı sonucu verir (190 ayrılınca 360 da ayrılır); son ayı yazan kod a'da 2027-02.
+
+# ------------------------------------------------------------------------------------------------ S263 — taksit indirimi satırının fişi (eşit, son taksitten; silinmesi)
+_TK29 = [{"vade": f"2026-{a:02d}-15", "tutar": 200000} for a in range(2, 8)]
+S("s263-b29-taksit-indirimi-fisi", ["S-258-7", "C-02", "S-MMI-2", "İ29-1", "1 (1)", "1 (3)"], [
+    _f29("F1", "C1", 1000000, 200000, "2026-02-15"), o("taksit_karti", "2026-01-12", id="T1", cari="C1", kaynak="mevcut_borc", toplam=1200000, taksitler=_TK29),
+    _f29("F2", "C2", 1000000, 200000, "2026-02-15"), o("taksit_karti", "2026-01-12", id="T2", cari="C2", kaynak="mevcut_borc", toplam=1200000, taksitler=_TK29),
+    _by29("B3", "2026-01-10", "C3", 100000, "2026-02-15"),
+    o("taksit_karti", "2026-01-12", id="T3", cari="C3", kaynak="mevcut_borc", toplam=100000, taksitler=[{"vade": "2026-02-15", "tutar": 25000}, {"vade": "2026-03-15", "tutar": 30000}, {"vade": "2026-04-15", "tutar": 45000}]),
+    _by29("B9", "2026-01-20", "C3", 40000, "2026-03-01"),
+    o("tahsilat", "2026-02-10", cari="C1", yol="nakit", tutar=200000, taksit_karti="T1"), o("tahsilat", "2026-02-10", cari="C2", yol="nakit", tutar=200000, taksit_karti="T2"),
+    o("tahsilat", "2026-02-01", cari="C3", yol="nakit", tutar=10000, taksit_karti="T3"),
+    MZ("mz0", "2026-01-01", "2026-12-31"), GT("gt1", "2026-01-01", "2026-01-31"),
+    o("alacak_yaz", "2026-03-05", id="I1", cari="C1", tutar=120000, neden="indirim", taksit_karti="T1", indirim_bicimi="esit"),
+    o("alacak_yaz", "2026-03-05", id="I2", cari="C2", tutar=120000, neden="indirim", taksit_karti="T2", indirim_bicimi="son"),
+    o("alacak_yaz", "2026-02-05", id="I3", cari="C3", tutar=9000, neden="indirim", taksit_karti="T3", indirim_bicimi="esit"),
+    o("tahsilat", "2026-02-10", cari="C3", yol="nakit", tutar=20000, taksit_karti="T3"),
+    _g27("a1", "C1", "2026-03-16"), _g27("a2", "C1", "2026-06-16"), _g27("a3", "C1", "2026-07-16"), _g27("b1", "C2", "2026-03-16"), _g27("b2", "C2", "2026-06-16"), _g27("b3", "C2", "2026-07-16"),
+    _g27("c1", "C3", "2026-02-20"), _g27("c2", "C3", "2026-03-16"), _g27("c3", "C3", "2026-04-16"),
+    _ko29("ko3", "2026-03"), MZ("mz", "2026-01-01", "2026-12-31"), GT("gt2", "2026-01-01", "2026-01-31"), GT("gt3", "2026-03-01", "2026-03-31"),
+    o("sil", kaynak="I2"), _g27("b4", "C2", "2026-07-16"), MZ("mz2", "2026-01-01", "2026-12-31"),
+], {"A": {
+    # C1 eşit: 120000 ÷ 5 = 24000 → her taksit 176000. Mart sonu 1, Haziran 4, Temmuz 5 taksit: 176000 / 704000 / 880000
+    "a1/gecikmis": 176000, "a2/gecikmis": 704000, "a3/gecikmis": 880000,
+    # C2 son taksitten: 200000 × 4 + 80000
+    "b1/gecikmis": 200000, "b2/gecikmis": 800000, "b3/gecikmis": 880000,
+    # C3: 250 − 100 = 150 / 300 / 450; 90 eşit → 120 / 270 / 420; 200 ödeme 120'yi kapatır, 80'i ikinciden → 0 / 190 / 420. Kartsız 400 (vade 01.03) dokunulmadı
+    "c1/gecikmis": 0, "c2/gecikmis": 59000, "c3/gecikmis": 101000, "c3/detay": _gd29(("borc:B9", "2026-03-01", 40000), ("kart:T3", "2026-03-15", 19000), ("kart:T3", "2026-04-15", 42000)),
+    # fiş: 611 borç 249000 (120000 + 120000 + 9000) / 120; KDV'ye dokunmaz; Ocak'ın satışı aynı
+    "mz0/satirlar/611/bakiye": 0, "mz/satirlar/611/bakiye": 249000, "mz/satirlar/391/bakiye": -400000, "ko3/hesaplanan": 0, "ko3/indirilecek": 0,
+    "mz/satirlar/120|C1/bakiye": 880000, "mz/satirlar/120|C2/bakiye": 880000, "mz/satirlar/120|C3/bakiye": 101000, "gt1/kalemler/A": 2140000, "gt2/kalemler/A": 2140000, "gt3/kalemler/B": 240000,
+    # C2'nin indirimi silinir: hiç yazılmamış gibi
+    "b4/gecikmis": 1000000, "mz2/satirlar/611/bakiye": 129000, "redler": [],
+}}, aciklama="Bakım 29: taksit indirimi satırı Alacak Yaz (İndirim / İskonto) ile aynı fişi yazar; taksitlere eşit ya da son taksitten düşer; satış ayına ve KDV'ye dokunmaz.")
+# Ders 59: bağsız Alacak Yaz sayan kod C1'de 80000 (ilk taksit), C3'te c2 50000; indirimi KDV'li yazan kod ko3'te; kartın satışını azaltan kod gt2'de ayrışır.
