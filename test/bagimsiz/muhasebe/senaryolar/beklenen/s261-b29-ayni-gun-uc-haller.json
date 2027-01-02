@@ -1,0 +1,230 @@
+{
+ "ad": "s261-b29-ayni-gun-uc-haller",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "a0": {
+     "cari": "C1",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 50000,
+     "tarih": "2026-05-06"
+    },
+    "a1": {
+     "cari": "C1",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 40000,
+     "tarih": "2026-05-06"
+    },
+    "a2": {
+     "cari": "C1",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 40000,
+     "tarih": "2026-05-06"
+    },
+    "b1": {
+     "cari": "C2",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 40000,
+     "tarih": "2026-05-06"
+    },
+    "c1": {
+     "cari": "C3",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 40000,
+     "tarih": "2026-05-06"
+    },
+    "mz": {
+     "ana": {
+      "100": {
+       "alacak": 0,
+       "bakiye": 30000,
+       "borc": 30000,
+       "devir": 0
+      },
+      "120": {
+       "alacak": 150000,
+       "bakiye": 0,
+       "borc": 150000,
+       "devir": 0
+      },
+      "128": {
+       "alacak": 0,
+       "bakiye": 120000,
+       "borc": 120000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 150000,
+       "bakiye": -150000,
+       "borc": 0,
+       "devir": 0
+      }
+     },
+     "bas": "2026-01-01",
+     "satirlar": {
+      "100": {
+       "alacak": 0,
+       "bakiye": 30000,
+       "borc": 30000,
+       "devir": 0
+      },
+      "120|C1": {
+       "alacak": 50000,
+       "bakiye": 0,
+       "borc": 50000,
+       "devir": 0
+      },
+      "120|C2": {
+       "alacak": 50000,
+       "bakiye": 0,
+       "borc": 50000,
+       "devir": 0
+      },
+      "120|C3": {
+       "alacak": 50000,
+       "bakiye": 0,
+       "borc": 50000,
+       "devir": 0
+      },
+      "128|C1": {
+       "alacak": 0,
+       "bakiye": 40000,
+       "borc": 40000,
+       "devir": 0
+      },
+      "128|C2": {
+       "alacak": 0,
+       "bakiye": 40000,
+       "borc": 40000,
+       "devir": 0
+      },
+      "128|C3": {
+       "alacak": 0,
+       "bakiye": 40000,
+       "borc": 40000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 150000,
+       "bakiye": -150000,
+       "borc": 0,
+       "devir": 0
+      }
+     },
+     "son": "2026-05-31",
+     "toplam": {
+      "alacak": 300000,
+      "bakiye": 0,
+      "borc": 300000,
+      "devir": 0
+     }
+    },
+    "mz1": {
+     "ana": {
+      "100": {
+       "alacak": 0,
+       "bakiye": 10000,
+       "borc": 10000,
+       "devir": 0
+      },
+      "120": {
+       "alacak": 50000,
+       "bakiye": 100000,
+       "borc": 150000,
+       "devir": 0
+      },
+      "128": {
+       "alacak": 10000,
+       "bakiye": 40000,
+       "borc": 50000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 150000,
+       "bakiye": -150000,
+       "borc": 0,
+       "devir": 0
+      }
+     },
+     "bas": "2026-01-01",
+     "satirlar": {
+      "100": {
+       "alacak": 0,
+       "bakiye": 10000,
+       "borc": 10000,
+       "devir": 0
+      },
+      "120|C1": {
+       "alacak": 50000,
+       "bakiye": 0,
+       "borc": 50000,
+       "devir": 0
+      },
+      "120|C2": {
+       "alacak": 0,
+       "bakiye": 50000,
+       "borc": 50000,
+       "devir": 0
+      },
+      "120|C3": {
+       "alacak": 0,
+       "bakiye": 50000,
+       "borc": 50000,
+       "devir": 0
+      },
+      "128|C1": {
+       "alacak": 10000,
+       "bakiye": 40000,
+       "borc": 50000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 150000,
+       "bakiye": -150000,
+       "borc": 0,
+       "devir": 0
+      }
+     },
+     "son": "2026-05-31",
+     "toplam": {
+      "alacak": 210000,
+      "bakiye": 0,
+      "borc": 210000,
+      "devir": 0
+     }
+    }
+   },
+   "redler": [
+    {
+     "kod": "SUPHELI_NORMAL_ASIM",
+     "neden": "F2: düzeltmeden sonra carinin borcu açık şüpheliden 5000 az (S155)",
+     "olay": 16,
+     "tur": "duzenle"
+    }
+   ]
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

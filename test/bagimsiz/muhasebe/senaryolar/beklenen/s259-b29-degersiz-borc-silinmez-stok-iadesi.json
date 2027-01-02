@@ -1,0 +1,291 @@
+{
+ "ad": "s259-b29-degersiz-borc-silinmez-stok-iadesi",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "a1": {
+     "cari": "C1",
+     "detay": [
+      {
+       "kalan": 500000,
+       "kalem": "borc:B1",
+       "vade": "2026-01-20"
+      }
+     ],
+     "gecikmis": 500000,
+     "supheli": 0,
+     "tarih": "2026-04-11"
+    },
+    "a2": {
+     "cari": "C1",
+     "detay": [
+      {
+       "kalan": 380000,
+       "kalem": "borc:B1",
+       "vade": "2026-01-20"
+      },
+      {
+       "kalan": 120000,
+       "kalem": "borc:B1",
+       "vade": "2026-01-20"
+      },
+      {
+       "kalan": 60000,
+       "kalem": "borc:B2",
+       "vade": "2026-02-15"
+      }
+     ],
+     "gecikmis": 560000,
+     "supheli": 0,
+     "tarih": "2026-04-13"
+    },
+    "a3": {
+     "cari": "C1",
+     "detay": [
+      {
+       "kalan": 380000,
+       "kalem": "borc:B1",
+       "vade": "2026-01-20"
+      },
+      {
+       "kalan": 120000,
+       "kalem": "borc:B1",
+       "vade": "2026-01-20"
+      }
+     ],
+     "gecikmis": 500000,
+     "supheli": 0,
+     "tarih": "2026-04-13"
+    },
+    "b1": {
+     "cari": "C2",
+     "detay": [
+      {
+       "kalan": 500000,
+       "kalem": "borc:B3",
+       "vade": "2026-01-08"
+      }
+     ],
+     "gecikmis": 500000,
+     "supheli": 0,
+     "tarih": "2026-04-12"
+    },
+    "b2": {
+     "cari": "C2",
+     "detay": [
+      {
+       "kalan": 460000,
+       "kalem": "borc:B3",
+       "vade": "2026-01-08"
+      },
+      {
+       "kalan": 40000,
+       "kalem": "stok:SS2",
+       "vade": "2026-04-13"
+      }
+     ],
+     "gecikmis": 500000,
+     "supheli": 0,
+     "tarih": "2026-04-15"
+    },
+    "c1": {
+     "cari": "C3",
+     "detay": [
+      {
+       "kalan": 500000,
+       "kalem": "borc:B4",
+       "vade": "2026-01-15"
+      }
+     ],
+     "gecikmis": 500000,
+     "supheli": 0,
+     "tarih": "2026-04-12"
+    },
+    "mz": {
+     "ana": {
+      "100": {
+       "alacak": 100000,
+       "bakiye": -40000,
+       "borc": 60000,
+       "devir": 0
+      },
+      "120": {
+       "alacak": 400000,
+       "bakiye": 1500000,
+       "borc": 1900000,
+       "devir": 0
+      },
+      "128": {
+       "alacak": 300000,
+       "bakiye": 0,
+       "borc": 300000,
+       "devir": 0
+      },
+      "153": {
+       "alacak": 0,
+       "bakiye": 100000,
+       "borc": 100000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 280000,
+       "bakiye": -280000,
+       "borc": 0,
+       "devir": 0
+      },
+      "602": {
+       "alacak": 1500000,
+       "bakiye": -1500000,
+       "borc": 0,
+       "devir": 0
+      },
+      "610": {
+       "alacak": 0,
+       "bakiye": 40000,
+       "borc": 40000,
+       "devir": 0
+      },
+      "659": {
+       "alacak": 0,
+       "bakiye": 180000,
+       "borc": 180000,
+       "devir": 0
+      }
+     },
+     "bas": "2026-01-01",
+     "satirlar": {
+      "100": {
+       "alacak": 100000,
+       "bakiye": -40000,
+       "borc": 60000,
+       "devir": 0
+      },
+      "120|C1": {
+       "alacak": 120000,
+       "bakiye": 500000,
+       "borc": 620000,
+       "devir": 0
+      },
+      "120|C2": {
+       "alacak": 160000,
+       "bakiye": 500000,
+       "borc": 660000,
+       "devir": 0
+      },
+      "120|C3": {
+       "alacak": 120000,
+       "bakiye": 500000,
+       "borc": 620000,
+       "devir": 0
+      },
+      "128|C1": {
+       "alacak": 120000,
+       "bakiye": 0,
+       "borc": 120000,
+       "devir": 0
+      },
+      "128|C2": {
+       "alacak": 120000,
+       "bakiye": 0,
+       "borc": 120000,
+       "devir": 0
+      },
+      "128|C3": {
+       "alacak": 60000,
+       "bakiye": 0,
+       "borc": 60000,
+       "devir": 0
+      },
+      "153": {
+       "alacak": 0,
+       "bakiye": 100000,
+       "borc": 100000,
+       "devir": 0
+      },
+      "600.90": {
+       "alacak": 280000,
+       "bakiye": -280000,
+       "borc": 0,
+       "devir": 0
+      },
+      "602.90": {
+       "alacak": 1500000,
+       "bakiye": -1500000,
+       "borc": 0,
+       "devir": 0
+      },
+      "610.90": {
+       "alacak": 0,
+       "bakiye": 40000,
+       "borc": 40000,
+       "devir": 0
+      },
+      "659": {
+       "alacak": 0,
+       "bakiye": 180000,
+       "borc": 180000,
+       "devir": 0
+      }
+     },
+     "son": "2026-12-31",
+     "toplam": {
+      "alacak": 2580000,
+      "bakiye": 0,
+      "borc": 2580000,
+      "devir": 0
+     }
+    }
+   },
+   "redler": [
+    {
+     "kod": "BORC_DEGERSIZ",
+     "neden": "B2: 120000 değersiz yazılmış — önce Değersiz satırını silin, sonra bu borcu silin ya da düşürün",
+     "olay": 6,
+     "tur": "sil"
+    },
+    {
+     "kod": "BORC_DEGERSIZ",
+     "neden": "B2: 120000 değersiz yazılmış — önce Değersiz satırını silin, sonra bu borcu silin ya da düşürün",
+     "olay": 7,
+     "tur": "duzenle"
+    },
+    {
+     "kod": "BORC_DEGERSIZ",
+     "neden": "U1: iade 60000 > değersiz yazılmamış 0 — önce Değersiz satırını silin, iadeyi girin, kalanı yeniden yazın",
+     "olay": 19,
+     "tur": "stok_musteri_iadesi"
+    },
+    {
+     "kod": "BORC_DEGERSIZ",
+     "neden": "U1: iade 40001 > değersiz yazılmamış 40000 — önce Değersiz satırını silin, iadeyi girin, kalanı yeniden yazın",
+     "olay": 22,
+     "tur": "stok_musteri_iadesi"
+    },
+    {
+     "kod": "BORC_DEGERSIZ",
+     "neden": "U1: iade 60000 > değersiz yazılmamış 0 — önce Değersiz satırını silin, iadeyi girin, kalanı yeniden yazın",
+     "olay": 30,
+     "tur": "stok_musteri_iadesi"
+    }
+   ]
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}
