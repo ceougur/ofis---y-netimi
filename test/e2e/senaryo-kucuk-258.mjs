@@ -661,6 +661,42 @@ try {
     esit(goren, Object.fromEntries(Object.keys(PENCERELER).map(ad => [ad, [["dolu", true], "dolu"]])), "dokuz pencere");
   });
 
+  // Ara sıra kırmızı (senaryo-banka-220, 02.01.2027): kutudan çıkışın bekleyen kapatması, yeniden açılan öneri listesini kapatıyordu. Sahte sayfa saati geri sıçrayınca olur;
+  // burada o kapatma zorla geciktirilir (ders 20).
+  await adim("10. Kutuya hemen dönünce öneri listesi kapanmaz", async () => {
+    await page.evaluate(() => {
+      const asil = window.setTimeout;
+      window.__gecikti = 0;
+      window.setTimeout = (is, sure, ...ek) => asil(is, sure === 160 && ++window.__gecikti ? 900 : sure, ...ek);
+      window.__saatiGeriAl = () => { window.setTimeout = asil; };
+    });
+    const dene = async (kutu, baska, metin, satir) => {
+      await page.waitForSelector(kutu);
+      await page.waitForTimeout(1200);
+      await page.focus(kutu);
+      const once = await page.evaluate(() => window.__gecikti);
+      await page.focus(baska);
+      await page.fill(kutu, metin);
+      await page.waitForTimeout(1600);
+      return [await page.evaluate(n => window.__gecikti > n, once), await page.$$eval(satir, nodes => nodes.filter(node => node.offsetParent).length)];
+    };
+    await o.kapat();
+    await page.evaluate(() => void window.HOF.invoices.open());
+    await page.click(`${UST} [data-act="new"]`);
+    await page.click(`${UST} [data-scenario]`);
+    esit(await dene(`${UST} [data-acc-query]`, `${UST} [data-l="0"][data-f="name"]`, "Oya Tan", `${UST} .hof-acc-picker li[data-id]`), [true, 1], "faturada cari kutusu: kapatma gecikti, liste açık kaldı");
+    await gor("10-kutu");
+    await o.kapat();
+    await page.evaluate(() => void window.HOF.accounts.open());
+    await page.click(`${UST} [data-act="new"]`);
+    await page.waitForSelector(`${UST} [name="caseTitle"]`, { state: "attached" });
+    await page.evaluate(sel => { const d = document.querySelector(sel).closest("details"); if (d) d.open = true; }, `${UST} [name="caseTitle"]`);
+    await page.fill(`${UST} [name="caseTitle"]`, "Can Ak"); // bu kutuda liste yazar yazmaz açılır
+    esit(await dene(`${UST} [name="caseTitle"]`, `${UST} form [name="name"]`, "Can Ak", `${UST} .hof-case-picker-list li[data-key]`), [true, 2], "cari formunda kayıt kutusu: kapatma gecikti, liste açık kaldı");
+    await o.kapat();
+    await page.evaluate(() => window.__saatiGeriAl());
+  });
+
   await o.kapat();
 } finally {
   await o.bitir();

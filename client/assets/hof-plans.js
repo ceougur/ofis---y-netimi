@@ -268,8 +268,15 @@
       }
       search();
     });
-    input.addEventListener("focus", search);
-    input.addEventListener("blur", () => setTimeout(hide, 160));
+    // 2.5.8: kutudan çıkıp hemen dönünce çıkışın bekleyen kapatması, yeniden açılan listeyi kapatmaz.
+    let leaving = 0;
+    input.addEventListener("focus", () => {
+      clearTimeout(leaving);
+      search();
+    });
+    input.addEventListener("blur", () => {
+      leaving = setTimeout(hide, 160);
+    });
     input.addEventListener("keydown", event => {
       if (event.key === "Escape") hide();
       if (event.key === "Enter" && !list.hidden) {

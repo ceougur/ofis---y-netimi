@@ -718,7 +718,13 @@
     // 2.4.4 (uzman UX10): program odağı verirken (form açılışı, doğrulama hatası) öneri listesi açılmaz — liste kalem alanlarını örtmesin;
     // kullanıcı yazınca ya da kutuya kendisi geçince açılır.
     let quiet = false;
-    input.addEventListener("focus", () => (quiet ? null : search()));
+    // 2.5.8: kutudan çıkıp hemen dönünce çıkışın bekleyen kapatması, yeniden açılan listeyi kapatmaz.
+    let leaving = 0;
+    input.addEventListener("focus", () => {
+      if (quiet) return;
+      clearTimeout(leaving);
+      search();
+    });
     field.focusQuiet = () => {
       quiet = true;
       try {
@@ -728,7 +734,9 @@
       }
       return document.activeElement === input;
     };
-    input.addEventListener("blur", () => setTimeout(hide, 160));
+    input.addEventListener("blur", () => {
+      leaving = setTimeout(hide, 160);
+    });
     input.addEventListener("keydown", event => {
       if (event.key === "Escape") hide();
       if (event.key === "Enter" && !list.hidden) {
