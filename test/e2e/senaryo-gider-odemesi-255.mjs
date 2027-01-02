@@ -278,6 +278,51 @@ try {
     esit(await o.bakiye(ortak), -50000, "borcumuz yine 50.000");
   });
 
+  // Öbür ödemeyi ölçmeyen kodda cümle hiç çıkmaz, bakiye −6.000 olur.
+  await adim("10c Kutuların sırası (S-258-136 = A): 10.000 alındı, 6.000 alış, 8.000 ve 4.000 ödeme; önce yenisi işaretlenir, eskisinde cümle öbür ödemeyi yazar → borcumuz 10.000", async () => {
+    const ortak = await o.cari("Ortak Sıra", "other");
+    await o.hareket(ortak, { kind: "in", amount: "10.000", date: "2026-11-01", method: "cash" });
+    await o.hareket(ortak, { kind: "credit", amount: "6.000", date: "2026-11-02" });
+    const eski = await o.hareket(ortak, { kind: "out", amount: "8.000", date: "2026-11-03", method: "cash" });
+    const yeni = await o.hareket(ortak, { kind: "out", amount: "4.000", date: "2026-11-04", method: "cash" });
+    const isaretle = async id => {
+      await o.form(ortak, { entry: id });
+      await page.click(`${UST} .hof-check:has([name="expense"])`);
+      await page.selectOption(`${UST} [name="expenseCode"]`, "salary");
+      await page.waitForFunction(sel => document.querySelector(sel)?.innerText.includes("gider karşılığı yazıl"), NOT);
+    };
+    await isaretle(yeni);
+    ok(!(await o.metin(NOT)).includes("tarihli"), `yenisi işaretlenirken öbür ödeme yazmaz: ${await o.metin(NOT)}`);
+    await o.kaydet();
+    esit(await o.bakiye(ortak), -4000, "yalnız yenisi işaretli");
+    await isaretle(eski);
+    const cumle = "04.11.2026 tarihli 4.000,00 TL ödemenin gider tutarı da 0,00 TL'den 4.000,00 TL'ye çıkar.";
+    ok((await o.metin(NOT)).startsWith("Ödemenin 2.000,00 TL'si gider karşılığı yazılır;") && (await o.metin(NOT)).includes(cumle), `eskisi işaretlenirken: ${await o.metin(NOT)}`);
+    await shot("10c-oteki-odeme-cikar");
+    ok((await o.kaydet()).startsWith("Hareket düzeltildi; 2.000,00 TL gider karşılığı yazıldı."), "bildirim 2.000");
+    esit([await o.bakiye(ortak), o.satirlar(ortak).sort()], [-10000, ["credit 2000 2026-11-03", "credit 4000 2026-11-04", "credit 6000 2026-11-02", "in 10000 2026-11-01", "out 4000 2026-11-04", "out 8000 2026-11-03"]], "bakiye ve veri tabanı");
+    await shot("10d-oteki-odeme-kart");
+    await o.form(ortak, { entry: eski });
+    await page.click(`${UST} .hof-check:has([name="expense"])`);
+    await page.waitForFunction(sel => document.querySelector(sel)?.innerText.includes("tarihli"), NOT);
+    ok((await o.metin(NOT)).endsWith("04.11.2026 tarihli 4.000,00 TL ödemenin gider tutarı da 4.000,00 TL'den 0,00 TL'ye iner."), `kutu kalkarken: ${await o.metin(NOT)}`);
+    await shot("10e-oteki-odeme-iner");
+    await o.kapat();
+    // Geriye tarihli yeni ödeme: eskisi silinince yenisi mal borcuna döner, yeniden yazılırken cümle yine çıkar.
+    await must("sil", api.del(`${W}/accounts/${ortak}/entries/${eski}?cashForce=1`));
+    esit(await o.bakiye(ortak), -12000, "eskisi silindi");
+    await o.form(ortak);
+    await o.doldur("amount", "8.000");
+    await o.tarih("date", "2026-11-03");
+    await page.click(`${UST} .hof-check:has([name="expense"])`);
+    await page.selectOption(`${UST} [name="expenseCode"]`, "salary");
+    await page.waitForFunction(sel => document.querySelector(sel)?.innerText.includes("tarihli"), NOT);
+    ok((await o.metin(NOT)).includes(cumle), `yeni ödeme formunda: ${await o.metin(NOT)}`);
+    await shot("10f-oteki-odeme-yeni");
+    await o.kaydet();
+    esit(await o.bakiye(ortak), -10000, "geriye tarihli ödemeden sonra");
+  });
+
   await adim("6 Varsayılanı Yakıt olan caride Kira'lı ödeme: dokunmadan Kaydet hiçbir şeyi değiştirmez", async () => {
     const id = (await o.sayfaIstek("POST", `${W}/accounts/${alti}/entries`, { kind: "out", amount: "9000", method: "cash", date: "2026-10-16", expense: true, expenseCode: "rent" })).entryId;
     await o.sayfaIstek("POST", `${W}/accounts/${alti}/entries`, { kind: "out", amount: "350", method: "cash", date: "2026-10-17", expense: true, expenseCode: "fuel", expenseDefault: true });

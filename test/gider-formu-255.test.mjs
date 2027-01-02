@@ -74,10 +74,10 @@ const CARI = { id: "acc-1", refNo: "12", name: "Ahmet Yılmaz", type: "other", t
  * İstemciyi kurar. cari: kartın yanıtı; acik: tarih → açık borç (sayı ya da { ms, open, received }); onizle: "tarih|tutar" → Düzelt'te işaretlenecek ödemenin gideri (sayı ya da
  * { ms, expense, received }); yanit: kayıt yanıtına eklenen alanlar; onay: soruya verilen yanıtlar.
  */
-function istemci({ cari = {}, acik = {}, onizle = {}, yanit = {}, onay = [], degersiz = null, posRefund = false } = {}) {
+function istemci({ cari = {}, acik = {}, onizle = {}, oteki = {}, yanit = {}, onay = [], degersiz = null, posRefund = false } = {}) {
   const account = { ...CARI, ...cari };
   if (account.type === "customer") account.expenseTypes = cari.expenseTypes || [];
-  const kayit = { istek: [], onizleme: [], soru: [], bildirim: [], evrak: [], form: null };
+  const kayit = { istek: [], onizleme: [], oteki: [], soru: [], bildirim: [], evrak: [], form: null };
   let kimlik = 0;
   const HOF = {
     esc: value => String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), formatMoney: tl, formatDate: iso => String(iso || "").split("-").reverse().join("."),
@@ -97,13 +97,19 @@ function istemci({ cari = {}, acik = {}, onizle = {}, yanit = {}, onay = [], deg
       if (url.includes("/open-payable")) {
         const q = new URL(url, "http://x").searchParams;
         const date = q.get("date");
-        if (q.get("payment")) {
+        // Tutarlı soru: Düzelt'te kutusu konan ("set") ya da kalkan ("clear") ödeme, yeni ödemede kutu ("yeni") — S-258-136. oteki: "tarih|tutar" → gideri değişecek öbür ödemeler.
+        if (q.get("amount")) {
           const anahtar = `${date}|${q.get("amount")}`;
+          const others = oteki[anahtar] ? { others: oteki[anahtar] } : {};
+          if (!q.get("payment") || q.get("box")) {
+            kayit.oteki.push(`${q.get("box") || "yeni"} ${anahtar}`);
+            return { date, ...(q.get("payment") ? {} : { open: 0, received: 0 }), ...others };
+          }
           kayit.onizleme.push(`${q.get("payment")} ${anahtar}`);
           const deger = onizle[anahtar] ?? new Error("beklenmeyen ön okuma");
           await bekle(deger.ms || 0);
           if (deger instanceof Error) throw deger;
-          return { date, expense: deger.expense ?? deger, received: deger.received ?? 0, ...(deger.returned ? { returned: deger.returned } : {}) };
+          return { date, expense: deger.expense ?? deger, received: deger.received ?? 0, ...(deger.returned ? { returned: deger.returned } : {}), ...others };
         }
         kayit.istek.push({ url, date });
         const cevap = acik[date] ?? 0;
@@ -435,6 +441,45 @@ describe("Ödeme formu — bilgi satırları (iş emri 3.2)", () => {
     await bekle(5);
     assert.equal(f.satir("data-expense-note"), KDV);
     assert.deepEqual(c.sorulan(), ["2026-11-05", "2026-10-16", "2026-10-25", "2026-10-26"]);
+  });
+  test("Öbür ödemelerin gideri (S-258-136): yeni ödemede, kutu konurken ve kalkarken yazılır; en çok üçü tek tek; kutu yoksa, tutar yazılırken ve değişen yoksa yazılmaz", async () => {
+    const OTEKI = (date, amount, from, to) => ({ date, amount, from, to });
+    const cikar = "20.10.2026 tarihli 4.000,00 TL ödemenin gider tutarı da 0,00 TL'den 4.000,00 TL'ye çıkar.";
+    const iner = "20.10.2026 tarihli 4.000,00 TL ödemenin gider tutarı da 4.000,00 TL'den 0,00 TL'ye iner.";
+    const son = f => f.satir("data-expense-note").split(" | ").filter(satir => /tarihli|daha/.test(satir));
+    const yeni = istemci({ acik: { "2026-11-05": 0 }, oteki: { "2026-11-05|8000": [OTEKI("2026-10-20", 4000, 0, 4000)], "2026-11-05|9000": ["2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-24"].map(date => OTEKI(date, 4000, 0, 4000)) } });
+    const f = await yeni.ac();
+    f.yaz("amount", "8.000");
+    await bekle(2);
+    assert.deepEqual([son(f), yeni.kayit.oteki], [[], []], "kutu işaretsizken sorulmaz");
+    f.yaz("expense", true);
+    await bekle(2);
+    assert.deepEqual([son(f), yeni.kayit.oteki], [[cikar], ["yeni 2026-11-05|8000"]]);
+    for (const metin of ["9", "9.", "9.000"]) f.tusla("amount", metin);
+    assert.deepEqual([son(f), yeni.kayit.oteki.length], [[], 1], "tutar yazılırken eski cümle durmaz, sorulmaz");
+    f.yaz("amount", "9.000");
+    await bekle(2);
+    assert.deepEqual([son(f).length, son(f)[0], son(f)[3]], [4, cikar, "2 ödemenin daha gider tutarı değişir."]);
+    f.yaz("expense", false);
+    await bekle(2);
+    assert.deepEqual([son(f), yeni.kayit.oteki.length], [[], 2]);
+
+    const konur = istemci({ cari: { entries: [odeme({ amount: 8000 })] }, onizle: { "2026-10-16|8000": 2000 }, oteki: { "2026-10-16|8000": [OTEKI("2026-10-20", 4000, 0, 4000)] } });
+    const g = await konur.ac("out", "aentry-1");
+    g.yaz("expense", true);
+    await bekle(2);
+    assert.deepEqual(g.satir("data-expense-note").split(" | ").slice(0, 2), ["Ödemenin 2.000,00 TL'si gider karşılığı yazılır.", cikar]);
+
+    const kalkar = istemci({ cari: { entries: [isaretli({ amount: 8000 })] }, oteki: { "2026-10-16|8000": [OTEKI("2026-10-20", 4000, 4000, 0)] } });
+    const h = await kalkar.ac("out", "aentry-1");
+    await bekle(2);
+    assert.deepEqual([son(h), kalkar.kayit.oteki], [[], []], "işaretli ödeme dokunulmadan açılınca sorulmaz");
+    h.yaz("expense", false);
+    await bekle(2);
+    assert.deepEqual([son(h), kalkar.kayit.oteki], [[iner], ["clear 2026-10-16|8000"]]);
+    h.yaz("expense", true);
+    await bekle(2);
+    assert.deepEqual([son(h), kalkar.kayit.oteki.length], [[], 1]);
   });
   test("DÜZELT, işaretsiz kayıt: kutu işaretlenince cümle KAYDEDİNCE YAZILACAK gideri söyler (sunucudan); tutar ve tarih değişince yeniden okunur (hücre 4; S-255-37 = A)", async () => {
     const GENEL = "Açık borcunuzu aşan kısım gider karşılığı yazılır.";
