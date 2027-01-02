@@ -9,4 +9,22 @@ Ağaç: ortak uç a4e689774 + `../deneme.patch` (ajan) + `ek.patch` (ana oturum)
 4. Silmede yalnız bu kuralın değiştirdiği ödeme eski hâline döner (tohum 33, dizi 274: her silmede yeniden ölçmek 0'ı 2.000 yapıyordu).
 5. Denendi, elendi: eski ödemeyi TAM tutarıyla ölçmek (`tam`): yalnız alım yapılan kişide 59 / 59 doğru, ama hem alınan hem satılan kişide bağımsız modelden beş bakiyede ayrıldı.
 
-Ölçüm tablosu: SÜREN KOŞU (tohum 31, 33, 51, 53, 56, 57); bitince buraya yazılır.
+## Ölçüm (son biçim `genis+kutu+para+geri`; ajanın görmediği tohumlar 51, 53, 56, 57 + ajanın bozulan bulduğu 31, 33)
+| Ölçü | Bugün | Son biçim |
+|---|---|---|
+| Aynı kayıtlar baştan işaretli girilseydi çıkacak sonuç (bakiye, gecikmiş, her ödemenin gideri); 3.700 dizi | | düzelen 66, **bozulan 0** |
+| Yalnız işaret sırası değişen 1.400 dizide sıraya göre değişen bakiye | 84 | 1 (A 56 #213: kişiden hiç para alınmamış; orada yeniden hesap yapılmıyor) |
+| Bağımsız hesap (`hesap.py`, `arasi.py`): satışsız, çeksiz, bütün ödemeleri işaretli, para alınmış 135 kişi; ödemelerden sonra para alınmamış 61 kişide tam doğru | 53 | 60 |
+| … ödemelerden sonra yeniden para alınmış 74 kişide iki okumanın ("eski ödemeyi geri verdi" / "yeni borç") arasında | 63 | 74 |
+| İkizler (1.361 dizi): borcun tarihini ileri al + geri al; geriye tarihli işaretli ödeme yaz + sil | 1.361 / 1.361 | 1.361 / 1.361 |
+| Bağımsız cari modeli gp01–gp19 | 1.537 / 1.537 | 1.537 / 1.537 |
+| Gider test dosyaları (10; `para` biçimiyle) | 108 + 1 atlanan | 108 + 1 atlanan |
+Komut: `kos-son.sh B:31:600 B:33:600 A:56:400 A:51:300`, `kos-son.sh B:57:600 A:57:400 B:53:500 A:53:300`; sayım `../karsilastir.mjs`, `arasi.py`.
+"Eskiden yeniye işaretleme"nin bugünkü sonucundan ayrılan 20 dizi: 20'si de "baştan işaretli" yönünde (alınan para borç kalır).
+
+### İstisnasız biçim (`…+hep`: kişiden hiç para alınmamışsa da yeniden ölçülür) — SÜREN KOŞU: B 57 (600), B 58 (500)
+A 56 (400 dizi): düzelen 17 (istisnalı 16), bozulan 0, sıraya göre bakiye farkı 0 (istisnalı 1). A 58 (300 dizi, yeni tohum): iki biçim aynı; düzelen 5, "baştan işaretli"den uzaklaşan 1, sıraya göre fark 0. Modelle kıyas s56: istisnalı biçimle aynı. Kod bir koşul kısalır → B ailesi de temizse bu biçim yazılır.
+A 58 #249 (0 ↔ −1.000,35): 19 Kasım'daki 5.000'lik ödeme, kendisinden SONRA (27 Kasım) yazılan 2.500'lük borcun 1.000,35'ini kapatmış durumda. S-PG-6 = A (sonradan işaretlenen ödemede yalnız KALAN kısım gider olur) gereği gider 3.999,65'tir; bugünkü program da kutular eskiden yeniye konunca aynı sayıyı (0) verir. Ayrılan, borç doğmadan önce işaretli girilmiş olmasıdır: kural farkı, hesap hatası değil.
+
+## Modelin bakım listesine (T3-kahin-bakim-3-girdi 9k)
+Kişiden para alınmış + mal alınmış + o da bize borçlu iken kutu SONRADAN işaretlenince model hiç gider yazmıyor: 3.500 alındı, 6.000'lik mal, o 1.000 borçlu, 10.500 ödeme → model bakiye +2.000 (gider 0); kural (S-PG-3, S-255-37) gider 4.500, bakiye −2.500. Program 2.5.7'den beri −2.500. Üç öğeden biri çıkınca model de doğru söylüyor.

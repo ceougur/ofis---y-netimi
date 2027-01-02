@@ -1,6 +1,6 @@
 --- a/server/lib/expense-payment.mjs
 +++ b/server/lib/expense-payment.mjs
-@@ -175,6 +175,7 @@
+@@ -175,12 +175,13 @@
     * alınmış para yoksa sıra sonucu değiştirmez: null (gündelik caride ek hesap yok).
     */
    function orderedShares(accountId, from, { dated = false } = {}) {
@@ -8,6 +8,13 @@
      const all = linesOf(accountId);
      // Devredilmiş yılda alınmış para açılış satırlarının içinde taşınır; geri verilmemiş kalanı aynı ölçü söyler.
      const opening = store.get("SELECT MIN(date) AS date FROM account_entries WHERE account_id = ? AND devir_run <> ''", accountId)?.date || "";
+     const taken = all.filter(line => line.credit > 0 && (line.kind === "in" || line.origin === "cheque")).map(line => line.date).concat(opening && payableAt(accountId, opening, "", all).received > 0 ? [opening] : []).sort()[0];
+     // İadesi olan kişide ölçü bugünkü gibi kalır (1.4: kullanıcı istisna saydı).
+-    if (!taken || all.some(line => line.stockReason) || store.get("SELECT 1 AS found FROM invoices WHERE account_id = ? AND kind IN ('sale_return', 'purchase_return') AND status = 'issued'", accountId)) return null;
++    if ((!taken && !(process.env.GS_TET || "").includes("hep")) || all.some(line => line.stockReason) || store.get("SELECT 1 AS found FROM invoices WHERE account_id = ? AND kind IN ('sale_return', 'purchase_return') AND status = 'issued'", accountId)) return null;
+     const wanted = all.filter(line => line.origin === "account" && line.kind === "out" && line.debtFirst && line.date >= from && (!dated || line.date >= taken)).map(line => ({ line, by: markedBy(line.id) })).filter(({ by }) => by !== "offset");
+     if (!wanted.length) return null;
+     const ids = new Set(wanted.map(({ line }) => line.id));
 @@ -190,7 +191,8 @@
        const pay = cents(line.debit);
        const open = by === "create" ? Math.min(pay, payableAt(accountId, line.date, line.id, lines).open) : pay - markableOf(accountId, line.id, line.date, pay, lines).expense;
