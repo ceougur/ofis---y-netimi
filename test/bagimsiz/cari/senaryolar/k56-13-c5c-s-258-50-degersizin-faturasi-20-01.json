@@ -815,7 +815,16 @@
   "k1:cari:WM:bakiye": 330000,
   "k1:cari:WM:gecikmis": 330000,
   "k1:fatura:FWM:acik": 287645,
-  "k1:takvim:hareket:bWM": 42355,
+  "k1:takvim:hareket:bWM": {
+   "amount": 42355,
+   "dueDate": "2026-11-20",
+   "direction": "in",
+   "label": "Tahsil Edilecek Borç",
+   "state": "overdue",
+   "days": -61,
+   "cari": "WM",
+   "person": "Kb56 WM"
+  },
   "k1:cari:WO:bakiye": 230000,
   "k1:cari:WO:gecikmis": 120000,
   "k1:fatura:F1WO:acik": 120000,

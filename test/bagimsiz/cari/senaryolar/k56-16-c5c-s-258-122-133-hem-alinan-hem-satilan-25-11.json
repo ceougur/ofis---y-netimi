@@ -264,9 +264,12 @@
   "k1:fatura:F1OA:acik": 0,
   "k1:fatura:AOA:acik": 0,
   "k1:fatura:F2OA:acik": 800000,
-  "k1:takvim:fatura:F2OA": 800000,
-  "k1:takvim:fatura:F1OA": 0,
-  "k1:takvim:fatura:AOA": 0,
+  "k1:takvim:fatura:F2OA": {
+   "amount": 800000,
+   "direction": "in"
+  },
+  "k1:takvim:fatura:F1OA": "yok",
+  "k1:takvim:fatura:AOA": "yok",
   "k1:cari:OB:bakiye": -600000,
   "k1:cari:OB:gecikmis": 0,
   "k1:fatura:FOB:acik": 0,
@@ -283,7 +286,16 @@
   "k1:fatura:FOE:acik": 500000,
   "k1:cari:OF:bakiye": -30000,
   "k1:cari:OF:gecikmis": 0,
-  "k1:takvim:hareket:alOF": 30000,
-  "k1:takvim:hareket:bOF": 0
+  "k1:takvim:hareket:alOF": {
+   "amount": 30000,
+   "dueDate": "2026-11-10",
+   "direction": "out",
+   "label": "Ödenecek Borç",
+   "state": "overdue",
+   "days": -15,
+   "cari": "OF",
+   "person": "Kb56 OF"
+  },
+  "k1:takvim:hareket:bOF": "yok"
  }
 }
