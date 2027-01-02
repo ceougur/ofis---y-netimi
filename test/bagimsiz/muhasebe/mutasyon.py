@@ -1112,6 +1112,32 @@ MUTANTLAR = [
     ("B28J tamamı şüphelide olan cari devir ekstresinde yok", [('if tamami and not (secenek == "borc_alacak" and bal.get(("128", c), 0)):', 'if tamami:')]),
     ("B28K kapanmış kalemi olmayan cari de ekstrede", [('            if tamami and not satir:                  # bakım 28', '            if False:                  # bakım 28')]),
     ("B28L tamamı şüphelide olan cari Devir Raporu cari listesinde", [('            if not tamami:\n                out["cariler"][c]', '            if True:\n                out["cariler"][c]')]),
+    # bakım 29 (README İ29-1 … İ29-13)
+    ("B29A eşit tutarlı fatura aranmaz (eski sıra)", [('            xs = self._sahip_bul(tutar, kayit) ', '            xs = None ')]),
+    ("B29B yalnız tek fatura aranır, toplama bakılmaz", [('            return [list(tek)]\n', '            return [list(tek)]\n        return None\n')]),
+    ("B29C toplam tek faturaya yeğlenir", [('        if tek:\n            return [list(tek)]\n        top = 0\n', '        top = 0\n'), ('        if len(xs) > 20:\n            return None\n', '        if tek:\n            return [list(tek)]\n')]),
+    ("B29D eşit iki faturada sonuncusu", [('        tek = next(((b, n) for b, n in xs if n == tutar), None)', '        tek = next(((b, n) for b, n in reversed(xs) if n == tutar), None)')]),
+    ("B29E Değersiz'in dağılımı satırla saklanmaz", [('            k.deg_borc = sorted(xs.items())\n', '            k.deg_borc = None\n')]),
+    ("B29F önceki sürümün Değersiz satırı da yeni kuralda", [('and not deg[anahtar_[4]].onceki_surum:', 'and True:')]),
+    ("B29G Çıkar kaydın tuttuğu kalemleri döndürür", [('        for b, n in [tuple(x) for x in self.sahip.get(kayit, [])]:\n', '        for b, n in []:\n')]),
+    ("B29H çıkarılmış kayıt borcunun sahibi kalır", [('        self.sahip.pop(kayit, None)\n', '')]),
+    ("B29I kaydın borcu devirle taşınmaz", [('                q.sahip.update(copy.deepcopy(qa.sahip))\n', '')]),
+    ("B29J eşleşmeyen kayıt başkasının borcundan da düşer", [('                for b, n in xs:\n                    acik[b] -= n\n', '                pass\n')]),
+    ("B29K taksitli borcun kartı ayrı borç sayılır", [('            self.kart_borcu[kid] = borclar.pop() ', '            borclar.pop() ')]),
+    ("B29L değersiz yazılmış borç silinir / düşürülür", [('        if yeni < D:\n', '        if False:\n')]),
+    ("B29M sınırda eşitlik de red", [('        if yeni < D:\n', '        if yeni <= D and D:\n')]),
+    ("B29N değersiz borcun kartı silinir", [('"taksit_karti": "kart", "taksit_excel": "kart"}.get(k.tur)', '}.get(k.tur)')]),
+    ("B29O stok iadesinde değersiz satış korunmaz", [('        if v["tutar"] > max(serbest, 0) + acik:\n', '        if False:\n')]),
+    ("B29P stok iadesi değersiz yazılmamış satıştan sayılmaz", [('        if v["tutar"] > max(serbest, 0) + acik:\n', '        if v["tutar"] > acik:\n')]),
+    ("B29Q fatura iadesi değersiz yazılmamış kısma bakmaz", [('if f is not None and D and self._belge_tutari(v)', 'if False and self._belge_tutari(v)')]),
+    ("B29R geri yüklenen ödeme yazım sırasını korur", [('            k.s51 = True                              # S51 A (README W10): cari başka açılışla → "Açılış Olabilir" (geri alma anında bir kez)\n        d.degisti()\n        self._gun_ici_yeniden(d, k)\n',
+                                                     '            k.s51 = True                              # S51 A (README W10): cari başka açılışla → "Açılış Olabilir" (geri alma anında bir kez)\n        d.degisti()\n')]),
+    ("B29S kalkan kural ikinci kayıt silinince dönmez", [('        k.durum = "silindi"\n        d.degisti()\n        self._gun_ici_yeniden(d, k)\n', '        k.durum = "silindi"\n        d.degisti()\n')]),
+    ("B29T borcu açık şüphelinin altına indiren düzeltme kabul", [('        if sonra < 0 and sonra < once:\n', '        if False:\n')]),
+    ("B29U eskiyen mahsup devri durdurmaz", [('    return ilk if ilk and gercek != yeni else None\n', '    return None\n')]),
+    ("B29V eskiyen her mahsup devri durdurur", [('    return ilk if ilk and gercek != yeni else None\n', '    return ilk\n')]),
+    ("B29Y indirim hep eşit bölünür", [('            m = n // len(acik) if bicim == "esit" else min(x["kalan"], o["kalan"])', '            m = n // len(acik)')]),
+    ("B29Z indirim bağsız Alacak Yaz gibi", [('            link = f"kart_indirim:{v[\'taksit_karti\']}:{v[\'indirim_bicimi\']}"\n', '            link = None\n')]),
 ]
 
 
@@ -1139,7 +1165,7 @@ def kos(src):
     tm = yukle(src)
     yukleyici = unittest.defaultTestLoader
     suite = unittest.TestSuite()
-    for sinif in (tm.Yardimci, tm.OlayMaddeleri, tm.Bakim12, tm.Bakim13, tm.Bakim14, tm.BakimKD, tm.BakimKD2, tm.BakimKD3, tm.BakimB16, tm.BakimB18, tm.BakimB20, tm.BakimB21, tm.BakimB23, tm.BakimB24, tm.BakimB25, tm.BakimB26, tm.BakimB27, tm.BakimB28, tm.ElleSenaryolar, tm.Rastgele, tm.DegismezDenetcileri):  # SenaryoHijyeni, Dosyalar hariç (Bakim12 / Bakim13 / Bakim14 / BakimKD / BakimKD2 / BakimKD3: bakım 12 / 13 / 14 / K-D / K-D 2 / K-D 3)
+    for sinif in (tm.Yardimci, tm.OlayMaddeleri, tm.Bakim12, tm.Bakim13, tm.Bakim14, tm.BakimKD, tm.BakimKD2, tm.BakimKD3, tm.BakimB16, tm.BakimB18, tm.BakimB20, tm.BakimB21, tm.BakimB23, tm.BakimB24, tm.BakimB25, tm.BakimB26, tm.BakimB27, tm.BakimB28, tm.BakimB29, tm.ElleSenaryolar, tm.Rastgele, tm.DegismezDenetcileri):  # SenaryoHijyeni, Dosyalar hariç (Bakim12 / Bakim13 / Bakim14 / BakimKD / BakimKD2 / BakimKD3: bakım 12 / 13 / 14 / K-D / K-D 2 / K-D 3)
         suite.addTests(yukleyici.loadTestsFromTestCase(sinif))
     with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
         # K-D 2: MUTASYON_HIZLI=1 ilk kırmızıda durur (failfast; ölü mutantın kırmızı test sayısı 1 görünür, sağ kalan yine bütün testleri koşar) — yüklü makinede
