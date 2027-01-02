@@ -2,7 +2,7 @@
  "dil": "destekofis-cari/3",
  "ad": "k56-14-c5c-s-258-27-degersiz-yazilmis-borc",
  "bugun": "2027-01-20",
- "aciklama": "2.5.8 bakım 56 — Değersiz yazılmış borçta iade, silme, azaltma. Beklenenler ELLE (model koşulmadan): ZA: S-258-27 örneği ve yolu: sil, iadeyi gir, kalan 600'ü yeniden yaz · ZB: §5 verilmeyen (5): 801 durur, 800 geçer · ZC: §8i: borç silinmez, düşürülmez; Değersiz silinince ikisi de · ZD: §8i yorumu: Değersizin (400) altına inmedikçe azaltılır · ZE: §9f örneği · ZF: §9f yorumu: yazılmamış 800 serbest · ZG: §9n (3): yarısı ödenmiş, yarısı Değersiz; 5.000'in vadesi daha önce",
+ "aciklama": "2.5.8 bakım 56 — Değersiz yazılmış borçta iade, silme, azaltma. Beklenenler ELLE (model koşulmadan): ZA: S-258-27 örneği ve yolu: sil, iadeyi gir, kalan 600'ü yeniden yaz · ZS: S-258-78 = A: 1.000'lik faturaya 1.200'lük çek, aynı gün 1.500 şüpheliye: ertesi gün yazılabilecek tutar belirsiz — model susar · ZB: §5 verilmeyen (5): 801 durur, 800 geçer · ZC: §8i: borç silinmez, düşürülmez; Değersiz silinince ikisi de · ZD: §8i yorumu: Değersizin (400) altına inmedikçe azaltılır · ZE: §9f örneği · ZF: §9f yorumu: yazılmamış 800 serbest · ZG: §9n (3): yarısı ödenmiş, yarısı Değersiz; 5.000'in vadesi daha önce",
  "dayanak": "KARARLAR §68 Y56-24; S-258-27, S-258-99, S-258-116, S-258-128 = A",
  "adimlar": [
   {
@@ -10,6 +10,13 @@
    "islem": "cari_ac",
    "ad": "ZA",
    "isim": "Kb56 ZA",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-ZS",
+   "islem": "cari_ac",
+   "ad": "ZS",
+   "isim": "Kb56 ZS",
    "tarih": "2026-01-02"
   },
   {
@@ -100,6 +107,48 @@
    "fatura": "FZA",
    "tarih": "2026-12-11",
    "id": "za-4"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FZS",
+   "tutar": "1000",
+   "tarih": "2026-11-01",
+   "sonOdeme": "2026-11-15",
+   "id": "zs-1",
+   "cari": "ZS"
+  },
+  {
+   "islem": "borc",
+   "id": "b5ZS",
+   "tutar": "5000",
+   "tarih": "2026-11-05",
+   "vade": "2026-12-01",
+   "cari": "ZS"
+  },
+  {
+   "islem": "evrak",
+   "ad": "CZS",
+   "tutar": "1200",
+   "tur": "cek",
+   "tarih": "2026-12-01",
+   "fatura": "FZS",
+   "id": "zs-2",
+   "cari": "ZS"
+  },
+  {
+   "islem": "supheli_al",
+   "ad": "SZS",
+   "tutar": "1500",
+   "tarih": "2026-12-01",
+   "id": "zs-3",
+   "cari": "ZS"
+  },
+  {
+   "islem": "degersiz",
+   "id": "dZS",
+   "supheli": "SZS",
+   "tutar": "1400",
+   "tarih": "2026-12-02"
   },
   {
    "islem": "fatura",
@@ -414,6 +463,10 @@
   "adim:dZA:durum": "ok",
   "adim:za-3:durum": "ret",
   "adim:za-4:durum": "ret",
+  "adim:zs-1:durum": "ok",
+  "adim:b5ZS:durum": "ok",
+  "adim:zs-2:durum": "ok",
+  "adim:zs-3:durum": "ok",
   "adim:zb-1:durum": "ok",
   "adim:b5ZB:durum": "ok",
   "adim:zb-2:durum": "ok",
@@ -469,5 +522,11 @@
   "k1:cari:ZE:bakiye": 500000,
   "k1:cari:ZF:bakiye": 500000,
   "k1:cari:ZG:bakiye": 500000
- }
+ },
+ "elleYok": [
+  "adim:dZS:durum",
+  "k1:cari:ZS:bakiye",
+  "k1:cari:ZS:gecikmis",
+  "k1:fatura:FZS:acik"
+ ]
 }
