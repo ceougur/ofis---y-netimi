@@ -130,9 +130,13 @@ describe("2.5.1 M2 tur 2 — S-DKM2-2 = A: Değersiz'den sonra iptal de iade de 
     const { server, api, store } = await boot();
     try {
       // 2.5.8 S-258-27 = A: faturadan değersiz yazılmış tutarın altına inen iade / iptal / tutar düşürme başka borç varken de durur (test/degersiz-iade-258). Kapanmış faturanın (bağlı 2.900) iptali kabul.
-      const yazili = await base(api, "M2T2 İptal", { extra: 3000 });
+      const yazili = await base(api, "M2T2 İptal", { extra: 3100 });
       const ret = await api.post(`${INV}/${yazili.inv.id}/cancel`, { reason: "Hatalı" });
-      assert.deepEqual([ret.status, ret.code, await balanceOf(api, yazili.a.id)], [409, "doubtful-writeoff-invoice", 3423.55], ret.error);
+      assert.deepEqual([ret.status, ret.code, await balanceOf(api, yazili.a.id)], [409, "doubtful-writeoff-invoice", 3523.55], ret.error);
+      // S-258-120 = A: şüpheliye alınan 3.000 ek borca kuruşu kuruşuna eşitse Değersiz ondan düşer; faturada değersiz yazılmış tutar yoktur, iptali kabul (3.423,55 − 2.900).
+      const esit = await base(api, "M2T2 İptal Eşit", { extra: 3000 });
+      const izin = await api.post(`${INV}/${esit.inv.id}/cancel`, { reason: "Hatalı" });
+      assert.deepEqual([izin.status, await balanceOf(api, esit.a.id)], [200, 523.55], izin.error);
       const b = await base(api, "M2T2 İptal Artı", { extra: 3000, bagli: "2900" });
       assert.equal(await balanceOf(api, b.a.id), 3400);
       await must("iptal", api.post(`${INV}/${b.inv.id}/cancel`, { reason: "Hatalı" }));
