@@ -1,0 +1,13 @@
+const [agac] = process.argv.slice(2);
+const { bootGO, ACC } = await import(`${agac}/test/gider-odemesi-255-ortak.mjs`);
+const go = await bootGO({ now: { time: "2026-11-05T10:00:00+03:00" } });
+let n = 0;
+const g = async (c, amount, date, kod = "rent") => ({ id: (await go.gider(c, amount, date, kod)).entryId, amount, date });
+const o = async (c, amount, date) => ({ id: (await go.odeme(c, amount, date)).entryId, amount, date });
+const kutu = (c, x, on = true) => go.duzelt(c, x.id, { kind: "out", amount: x.amount, date: x.date, expense: on, ...(on ? { expenseCode: "rent" } : {}) });
+const al = (c, amount, date) => go.yaz(c, { kind: "in", amount, date });
+const S = async (ad, beklenen, is) => { const c = await go.cari(`Ortak ${(n += 1)}`, "other"); const l = await is(c); const son = [await go.bakiye(c), ...l.map(x => go.tutar(x.id))]; console.log(beklenen ? (JSON.stringify(son) === JSON.stringify(beklenen) ? "DOĞRU " : "YANLIŞ") : "BİLGİ ", ad, "| doğru", JSON.stringify(beklenen), "çıkan", JSON.stringify(son)); return c; };
+const E = async (ad, is, son) => { const c = await go.cari(`Ortak ${(n += 1)}`, "other"); const l = await is(c); const once = [await go.bakiye(c), ...(await Promise.all(l.map(x => go.tutar(x.id))))]; await son(c, l); console.log(ad, "önce", once.join(" "), "| kaldırıp koyunca", [await go.bakiye(c), ...(await Promise.all(l.map(x => go.tutar(x.id))))].join(" ")); };
+await E("B1 (eskisi önce) doğru -10000 0 2000 4000", async c => { await go.alis(c, 6000, "2026-10-01"); await al(c, 10000, "2026-10-05"); const y = await g(c, 4000, "2026-10-20"); const e = [await o(c, 5000, "2026-10-08"), await o(c, 3000, "2026-10-10")]; await kutu(c, e[0]); await kutu(c, e[1]); return [...e, y]; }, async (c, l) => { await kutu(c, l[2], false); await kutu(c, l[2]); });
+await E("A2b doğru -7000 7000 11000", async c => { await al(c, 7000, "2026-09-02"); const e = await o(c, 9000, "2026-09-08"); await go.alis(c, 2000, "2026-09-12"); await kutu(c, e); return [e, await g(c, 11000, "2026-09-26")]; }, async (c, l) => { await kutu(c, l[1], false); await kutu(c, l[1]); });
+await go.mutabakat("son"); await go.server.close(); process.exit(0);

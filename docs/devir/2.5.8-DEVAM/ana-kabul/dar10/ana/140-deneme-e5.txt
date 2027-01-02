@@ -1,0 +1,8 @@
+{
+  'iki kart kısmi iade': { toplam: 16, hata: 0, 'E=Y': 16, 'E≠Y': 0, 'Ö=E idi, Y≠E': 0 },
+  'iki kart düşürme': { toplam: 12, hata: 0, 'E=Y': 12, 'E≠Y': 0, 'Ö=E idi, Y≠E': 0 },
+  'iki kart tam iade': { toplam: 8, hata: 0, 'E=Y': 8, 'E≠Y': 0, 'Ö=E idi, Y≠E': 0 },
+  'tek kart tam iade': { toplam: 1, hata: 0, 'E=Y': 1, 'E≠Y': 0, 'Ö=E idi, Y≠E': 0 },
+  'tek kart düşürme': { toplam: 4, hata: 0, 'E=Y': 4, 'E≠Y': 0, 'Ö=E idi, Y≠E': 0 },
+  'tek kart kısmi iade': { toplam: 4, hata: 0, 'E=Y': 4, 'E≠Y': 0, 'Ö=E idi, Y≠E': 0 }
+}
