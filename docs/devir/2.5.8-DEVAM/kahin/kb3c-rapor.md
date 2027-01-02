@@ -3,12 +3,14 @@
 Taban 5a69c5bf6 · yedek dalı `claude/ajan-258-kb3c` · kural metni `test/bagimsiz/cari/KARARLAR.md` §68.
 
 ## 1. Sonuç
-SÜREN KOŞU: öz testin tamamı (UTC). Bitince buraya yazılır.
+Bakım 56 bitti: girdinin 1–5, 7, 8 ve 9 (9a … 9s) bölümleri modelde, 33 yeni elle senaryoda ve rastgele `k56` sınıfında. Öz testin tamamı yeşil (UTC, 38a512874 kodu; sonrasında yalnız belge değişti). Girdiyle açıklanmayan fark yok. Bir soru kullanıcıya sorulmalı (bölüm 5). Programa karşı koşulmadı.
 
 ## 2. Sayılar
 | Denetim | Sonuç |
 |---|---|
 | Bütün elle tablolar (var olan + k56), `TZ=UTC` ve `TZ=Europe/Istanbul` | iki saat diliminde de 16.149 geçen, 0 kalan |
+| Öz testin tamamı, `TZ=UTC` | 44.330 denetim, 44.330 geçti, 0 kaldı, çıkış 0 |
+| Öz testin mutasyonsuz bölümü + 555, 556, 558, `TZ=Europe/Istanbul` | 43985 denetim, 43985 geçti, 0 kaldı |
 | Yalnız k56 (33 dosya), iki saat dilimi | 3.743 / 3.743 |
 | Rastgele k56, tohum 1–20 (saf hesap ↔ model) | 19.970 eşit, 0 fark; modelin yazmadığı 877 (851'i kararların değiştirmediği carinin taksit satırı, 26'sı iki yönlü cari) |
 | Var olan sekiz üretici sınıfı, tohum 1–3 | çıktı bakım 55'le bayt bayt aynı |
