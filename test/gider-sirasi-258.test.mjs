@@ -203,6 +203,37 @@ describe("2.5.8 — Gider Ödemesi: kutuların işaretlenme sırası sonucu değ
     await kutu(c, ilk, false);
     esit(await hal(c, ilk, orta, son), [-2000, 0, 2000, 4000], "kutu kalkınca");
   });
+  // Onuncu bağımsız kontrolün üç örneği.
+  it("tutarı küçültülmüş işaretli ödemeden sonra yeni işaretli ödeme: 4.000 + 5.000 malın 6.000'ini kapatır, 3.000 gider, borcumuz 10.000", async () => {
+    const c = await kisi();
+    await al(c, 10000, "2026-09-01");
+    await go.alis(c, 6000, "2026-09-02");
+    const eski = await giderYaz(c, 8000, "2026-09-05");
+    await go.duzelt(c, eski.id, { kind: "out", amount: 4000, date: "2026-09-05", expense: true, expenseCode: "rent" });
+    const yeni = await giderYaz(c, 5000, "2026-09-10");
+    esit(await hal(c, eski, yeni), [-10000, 0, 3000]);
+  });
+  it("eski ödemenin kutusu kalkınca arkadaki TEK kutulu ödeme de ölçülür: gider 2.000, hesap kapalı", async () => {
+    const c = await kisi();
+    await al(c, 10000, "2026-09-01");
+    const ilk = await giderYaz(c, 12000, "2026-09-05");
+    await go.alis(c, 4000, "2026-09-15");
+    const son = await giderYaz(c, 4000, "2026-09-20");
+    esit(await hal(c, ilk, son), [-10000, 12000, 0], "kutu kalkmadan");
+    esit((await sor(c, ilk, "&box=clear")).others, [{ date: "2026-09-20", amount: 4000, from: 0, to: 2000 }], "ekranın cümlesi");
+    await kutu(c, ilk, false);
+    esit(await hal(c, ilk, son), [0, 0, 2000], "kutu kalkınca");
+  });
+  for (const ters of [false, true]) it(`kişide kutusuz duran ödeme varken unutulan iki ödeme, önce ${ters ? "yenisi" : "eskisi"}: gider 2.000 + 4.000, borcumuz 9.000`, async () => {
+    const c = await kisi();
+    await al(c, 10000, "2026-09-01");
+    await go.alis(c, 6000, "2026-09-02");
+    await ode(c, 1000, "2026-09-03");
+    const yeni = await giderYaz(c, 4000, "2026-09-20");
+    const unutulan = [await ode(c, 5000, "2026-09-08"), await ode(c, 3000, "2026-09-10")];
+    for (const o of ters ? unutulan.slice().reverse() : unutulan) await kutu(c, o);
+    esit(await hal(c, ...unutulan, yeni), [-9000, 0, 2000, 4000]);
+  });
   for (const ters of [false, true]) it(`unutulan İKİ eski ödeme kutusuz yazılıp kutuları sonra konur, önce ${ters ? "yenisi" : "eskisi"}: borcumuz 10.000`, async () => {
     const c = await kisi();
     await go.alis(c, 6000, "2026-10-01");

@@ -2833,7 +2833,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // (`coverSame`). Devirle gelen kartın payı devirde yazılmıştır, aranmaz. accountId boşsa borcu yazılmamış bütün kartlar (Toplu Taksit; önceki sürümün kartları ilk açılışta): sıralar tek okumada (ders 47).
   function nameCoverDebts(accountId = "") {
     const rows = store.all(
-      `SELECT p.id, p.account_id AS accountId, p.created_at AS createdAt, e.rowid AS seq, ABS(p.total - COALESCE(CASE WHEN json_valid(e.payload_json) THEN json_extract(e.payload_json, '$.total') END, p.total)) > 0.005 AS resized
+      `SELECT p.id, p.account_id AS accountId, p.created_at AS createdAt, e.rowid AS seq, COALESCE(CASE WHEN json_valid(e.payload_json) THEN json_extract(e.payload_json, '$.total') END, p.total) AS opened, ABS(p.total - COALESCE(CASE WHEN json_valid(e.payload_json) THEN json_extract(e.payload_json, '$.total') END, p.total)) > 0.005 AS resized
        FROM plans p JOIN audit_events e ON e.entity_id = p.id AND e.type = 'plan.created'
        WHERE p.covers_balance = 1 AND p.deleted_at IS NULL AND COALESCE(p.invoice_id, '') = '' AND COALESCE(p.import_id, '') = '' AND COALESCE(p.devir_run, '') = '' AND p.account_id <> '' AND (?1 = '' OR p.account_id = ?1)
          AND CASE WHEN json_valid(e.payload_json) THEN json_type(e.payload_json, '$.coverDebt') IS NULL ELSE 0 END`, accountId,
@@ -2842,11 +2842,13 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const module = invoices();
     const queues = accountId ? new Map([[accountId, queueByLedger(accountId, accounts()?.detail?.(accountId, AUDITOR, { withRemaining: false })?.ledger)]]) : module?.legacyView ? null : module?.allObligations?.();
     const found = rows.map(row => ({ ...row, cover: queues?.get(row.accountId)?.coverage?.get(row.id) })).filter(row => row.cover);
-    // S-258-81 = A, S-258-140 = A: kartın tutarı değişmişse ya da kart açıldıktan sonra müşterinin ondan önceki bir faturası iade görmüş, Düzenle ile değişmişse kartın borcu bilinemez. O müşterinin
-    // eski kartlarının hepsi boş yazılır: biri borcunu bilip öbürü bilmezse iki kartın payı karışır; önceki sürümün sayısı sürer.
-    const returned = ({ accountId: owner, createdAt }) => store.get("SELECT 1 AS found FROM invoices r JOIN invoices i ON i.id = r.original_id WHERE r.account_id = ?1 AND r.kind = 'sale_return' AND r.status = 'issued' AND r.created_at > ?2 AND i.created_at <= ?2", owner, createdAt);
-    const edited = ({ accountId: owner, createdAt, seq }) => store.get("SELECT 1 AS found FROM invoices i JOIN audit_events e ON e.entity_id = i.id AND e.type = 'invoice.edited' AND e.rowid > ?3 WHERE i.account_id = ?1 AND i.kind = 'sale' AND i.created_at <= ?2 AND json_valid(e.payload_json) AND ABS(json_extract(e.payload_json, '$.before.payable') - json_extract(e.payload_json, '$.after.payable')) > 0.005", owner, createdAt, seq);
-    const changed = new Set(found.filter(row => row.resized || returned(row) || edited(row)).map(row => row.accountId));
+    // S-258-81 = A: güncellemeden önce tutarı değişmiş ya da faturasından iade yazılmış kartın borcu bilinemez. Açılırken tutarı karta eşit bir başka faturası karttan sonra Düzenle ile değişmiş
+    // kartınki de (twin): bugün tutarı tutan tek fatura kartın borcu olmayabilir. O müşterinin eski kartlarının hepsi boş yazılır: biri borcunu bilip öbürü bilmezse iki kartın payı karışır; önceki
+    // sürümün sayısı sürer.
+    const returned = ({ cover, createdAt }) => cover.sole && store.get("SELECT 1 AS found FROM invoices WHERE original_id = ? AND kind = 'sale_return' AND status = 'issued' AND created_at > ?", debtIdOf(cover.sole.key), createdAt);
+    const twin = ({ accountId: owner, seq, opened, cover }) => cover.sole && store.all("SELECT i.id, i.try_payable AS payable, MIN(e.rowid) AS first, json_extract(e.payload_json, '$.before.payable') AS was FROM invoices i JOIN audit_events e ON e.entity_id = i.id AND e.type = 'invoice.edited' AND e.rowid > ?2 AND json_valid(e.payload_json) WHERE i.account_id = ?1 AND i.status = 'issued' GROUP BY i.id", owner, seq)
+      .some(invoice => invoice.id !== debtIdOf(cover.sole.key) && Math.abs(invoice.was - opened) <= 0.005 && Math.abs(invoice.payable - opened) > 0.005);
+    const changed = new Set(found.filter(row => row.resized || returned(row) || twin(row)).map(row => row.accountId));
     const write = () => {
       for (const { seq, cover, accountId: owner } of found) {
         const near = cover.near && !changed.has(owner);

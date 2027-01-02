@@ -32,19 +32,16 @@ export function createInvoiceAdvance({ store }) {
    * offset: düzenlenen faturaya karşı yönün faturasıyla yapılmış Mahsup Et; kayıttan sonra da yerinde kalır. Alacak Yaz / Borç Yaz satırıyla yapılmış olanı da bu faturanındır: satırın o kısmı sıraya
    * girmez (eski borca sayılmaz), owed'a eklenir. Dönüş: { credit, owed, toOffset, offset }.
    */
-  function creditFor({ accountId, accountType = "", kind, date, dueDate = "", day, exceptId = "", at = "", ownCheques = [] }) {
+  function creditFor({ accountId, accountType = "", kind, total = 0, date, dueDate = "", day, exceptId = "", at = "", ownCheques = [], earlier = false }) {
     const own = isOwn({ exceptId, ownCheques, planId: planOf(exceptId) });
     const payable = kind === "purchase";
-    // Kartı ondan sonra açılmış (Mevcut Borç) faturada ölçü belgesi kartsız durur; düşülen para, faturanın listede görünen Ödenen'ini (kendi peşini dışında) geçmez.
-    const listedPaid = () => {
-      const real = exceptId ? linesOf(accountId) : [];
-      if (!real.some(line => line.origin === "plan" && (line.coverDebt === exceptId || line.coverBase?.[exceptId]))) return Infinity;
-      const settle = input().accountSettleInput(accountId, real, day, { withDue: true });
-      const listed = buildObligations(input().withExtras(settle, input().obligationExtras(accountId, null, { history: "all" }), accountId)).invoices.get(exceptId)?.paid || 0;
-      const cash = real.filter(line => own(line) && (payable ? isMoneyOut(line) : isMoneyIn(line))).reduce((total, line) => total + cents(payable ? line.debit : line.credit), 0);
-      return Math.max(0, cents(listed) - cash) / 100;
-    };
-    const lines = linesOf(accountId).filter(line => !own(line));
+    const ledger = linesOf(accountId);
+    const covered = exceptId && !earlier && ledger.some(line => line.origin === "plan" && (line.coverDebt === exceptId || line.coverBase?.[exceptId]));
+    if (covered) {
+      const before = creditFor({ accountId, accountType, kind, date, dueDate, day, exceptId, at, ownCheques, earlier: true }).credit;
+      return creditWithCard({ accountId, accountType, payable, total, date, dueDate: dueDate || date, day, exceptId, at, before, own, ledger });
+    }
+    const lines = ledger.filter(line => !own(line) && !(earlier && line.at > at));
     // S-258-124: belgeden önce yazılmış para, o an açık duran borcundur; belgeye ondan artanı kalır (bugün ödenen taksit avans değildir). Aynı günde borç paradan önce sayıldığı için belge, kendisinden önce
     // yazılmış son paranın ertesi günü yazılmış gibi ölçülür. Belgenin gününde ya da sonra parayla geri verilen kısım da böylece avans sayılmaz.
     const isBack = line => line.origin === "account" && line.kind === (payable ? "in" : "out");
@@ -66,16 +63,46 @@ export function createInvoiceAdvance({ store }) {
     }
     const full = input().withExtras(settle, input().obligationExtras(accountId, null, { history: "all" }), accountId);
     const result = buildObligations(full);
-    const measured = result.invoices.get(PROBE)?.paid || 0;
-    const credit = Math.min(measured, listedPaid());
+    const credit = result.invoices.get(PROBE)?.paid || 0;
     const offset = exceptId ? sum((full.offsets || []).filter(row => row.counterType === "invoice" && [row.invoiceId, row.counterId].includes(exceptId)), row => cents(row.amount)) : 0;
     const mine = sum(kept, row => cents(row.amount));
     if (accountType !== (payable ? "supplier" : "customer")) return { credit, owed: 0, toOffset: 0, offset: (offset + mine) / 100 };
     const notes = full.lines.filter(line => isNoteLine(line, payable ? "debt" : "credit") && !full.discounts?.has(String(line.id)));
     const room = sum(notes, line => cents(line[side]) - sum((full.offsets || []).filter(row => row.counterType === "entry" && row.counterId === line.id), row => cents(row.amount)));
     const reached = sum(result.closuresOf(`inv:${PROBE}`, payable).filter(closure => closure.type !== "alis"), closure => closure.minor);
-    const toOffset = Math.max(0, Math.min(room, reached - cents(measured)));
+    const toOffset = Math.max(0, Math.min(room, reached - cents(credit)));
     return { credit, owed: (toOffset + mine) / 100, toOffset: toOffset / 100, offset: offset / 100 };
+  }
+  /**
+   * creditFor, kartı ondan sonra açılmış (Mevcut Borç) faturada: fatura kartından ayrılırsa kart başka borca sayılır. Bu yüzden kartıyla yerinde, yeni tutarıyla (total) ölçülür: kaydedilseydi açığı
+   * ne kalırdı? Kendi peşini (own) yerindedir, düşülmez. before: faturadan önce yazılmış paradan o gün artan; fazlası eski borcundur (S-258-124). Cariye geri verilip karşılığı kalmamış para da
+   * avans değildir. Alacak Yaz'ın payı, aynı satırlar alınmış para olsaydı kapanacak fazlası; taksit indirimininki kartın gösterilen payıdır (noted).
+   */
+  function creditWithCard({ accountId, accountType, payable, total, date, dueDate, day, exceptId, at, before, own, ledger }) {
+    const extras = input().obligationExtras(accountId, null, { history: "all" });
+    const isMoney = payable ? isMoneyOut : isMoneyIn;
+    const lines = ledger.map(line => (own(line) && line.kind === (payable ? "credit" : "debt") ? { ...line, debit: payable ? 0 : total, credit: payable ? total : 0 } : line));
+    const sum = (list, of) => list.reduce((minor, row) => minor + of(row), 0);
+    const measure = given => {
+      const settle = input().accountSettleInput(accountId, given, day, { withDue: true });
+      settle.invoices = settle.invoices.map(invoice => (invoice.id === exceptId ? { ...invoice, payable: total, dueDate } : invoice));
+      const full = input().withExtras(settle, extras, accountId);
+      const result = buildObligations(full);
+      const state = result.invoices.get(exceptId) || {};
+      return { full, result, closers: state.closers || [], paid: cents(state.paid), noted: cents(state.noted) };
+    };
+    const { full, result, closers, paid } = measure(lines);
+    const offsetOf = type => sum((full.offsets || []).filter(row => row.counterType === type && (row.invoiceId === exceptId || (type === "invoice" && row.counterId === exceptId))), row => cents(row.amount));
+    const [offset, mine] = [offsetOf("invoice"), offsetOf("entry")];
+    const rest = Math.max(0, paid - offset - mine - sum(ledger.filter(line => own(line) && isMoney(line)), line => cents(payable ? line.debit : line.credit)));
+    const byId = new Map(ledger.map(line => [line.id, line]));
+    const early = sum(closers.filter(closer => { const line = byId.get(closer.id); return line && !own(line) && isMoney(line) && at && line.at <= at; }), closer => cents(closer.amount));
+    const back = sum(result.items.filter(item => { const line = byId.get(item.lineId); return item.kind === "payment" && line?.origin === "account" && line.kind === (payable ? "in" : "out") && line.date >= date; }), item => cents(item.remaining));
+    const credit = Math.max(0, rest - Math.max(0, early - cents(before)) - back) / 100;
+    if (accountType !== (payable ? "supplier" : "customer")) return { credit, owed: 0, toOffset: 0, offset: (offset + mine) / 100 };
+    const asMoney = measure(lines.map(line => (isNoteLine(line, payable ? "debt" : "credit") && !full.discounts?.has(String(line.id)) ? { ...line, kind: payable ? "out" : "in" } : line)));
+    const toOffset = Math.max(0, asMoney.paid - paid);
+    return { credit, owed: (toOffset + mine + asMoney.noted) / 100, toOffset: toOffset / 100, offset: offset / 100 };
   }
   /**
    * Dönüş: { reached: faturaya ulaşan para (kuruş; çağıran fatura toplamı − peşin ile sınırlar), received: o güne kadar alınmış para satırları }. exceptId: düzenlenen fatura (kendi satırları, peşini, çeki ve kartı sayılmaz); at: onun defterdeki ilk anı (sırası değişmesin; '' = günün sonu);

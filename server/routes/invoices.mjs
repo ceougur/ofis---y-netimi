@@ -5109,7 +5109,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   /** "Kalanın Tamamını …" için: belgeyi kapatacak avans ve ona kalan alacak (TL; lib/invoice-advance.mjs creditFor). Belge deftere yazılacağı yerde, vadesiyle ölçülür. */
   function creditView(body, doc, issuedId) {
     const due = openDueOf(body.payment && typeof body.payment === "object" ? body.payment : {}, doc);
-    const own = issuedId ? { exceptId: issuedId, at: firstLineAt(issuedId, doc.account.id), ownCheques: ownCheques(issuedId).map(item => item.id) } : {};
+    const own = issuedId ? { exceptId: issuedId, total: c2(doc.money.payable), at: firstLineAt(issuedId, doc.account.id), ownCheques: ownCheques(issuedId).map(item => item.id) } : {};
     return measuredCredit({ accountId: doc.account.id, accountType: doc.account.type, kind: doc.kind, date: doc.date, dueDate: validDate(due) && due > doc.date ? due : doc.date, day: today(), ...own });
   }
   // Ön hesap her değişiklikte koşar: aynı veri durumunda aynı ölçüm yinelenmez.
