@@ -1,0 +1,26 @@
+6 peşin 200 + kart 700, eski 300 ödendi (vade fatura günü)
+   doğru düğme 700 son 0 | E undefined | Ö undefined | Y düğme 700 (önce bakiye 700) son 0
+6b aynı, 14.11 ödendi
+   doğru düğme 700 son 0 | E undefined | Ö undefined | Y düğme 700 (önce bakiye 700) son 0
+6c vade 20.12
+   doğru düğme 700 son 0 | E undefined | Ö undefined | Y düğme 700 (önce bakiye 700) son 0
+6d peşin 200, eski borç yok, 1. taksit 350 ödendi
+   doğru düğme 350 son 0 | E undefined | Ö undefined | Y düğme 350 (önce bakiye 350) son 0
+6e peşinli, kartsız
+   doğru düğme 700 son 0 | E undefined | Ö undefined | Y düğme 700 (önce bakiye 700) son 0
+7 eski 300 açık, taksit karttan 300 ödendi
+   doğru düğme 600 son 300 | E undefined | Ö undefined | Y düğme 900 (önce bakiye 900) son 0
+8 tutar Düzenle'de 1.200
+   doğru düğme 1200 son 0 | E undefined | Ö undefined | Y düğme 1200 (önce bakiye 900) son 0
+8b tutar 600
+   doğru düğme 600 son 0 | E undefined | Ö undefined | Y düğme 600 (önce bakiye 900) son 0
+9 kart silinmiş
+   doğru düğme 900 son 0 | E undefined | Ö undefined | Y düğme 900 (önce bakiye 900) son 0
+10 faturadan 300 iade + eski 300 ödendi
+   doğru düğme 800 son 0 | E undefined | Ö undefined | Y düğme 800 (önce bakiye 800) son 0
+11 kart kapatılmış
+   doğru düğme 900 son 0 | E undefined | Ö undefined | Y düğme 900 (önce bakiye 900) son 0
+12 aynı gün ödedi, fatura kartı (eski 1.000 @25.11, 300 ödedi, 900 mal vade 20.12)
+   doğru düğme 900 son 700 | E undefined | Ö undefined | Y düğme 900 (önce bakiye 1600) son 700
+13 1.000 alındı, 400 geri verildi, kartlı
+   doğru düğme 700 son 0 | E undefined | Ö undefined | Y düğme 700 (önce bakiye 700) son 0

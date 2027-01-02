@@ -1,0 +1,14 @@
+14 kartlı 900, 100 Alacak Yaz
+   doğru düğme 800 son 0 | E undefined | Ö undefined | Y düğme 800 (önce bakiye 800) son 0
+14b kartsız
+   doğru düğme 800 son 0 | E undefined | Ö undefined | Y düğme 800 (önce bakiye 800) son 0
+14c vade 20.12
+   doğru düğme 800 son 0 | E undefined | Ö undefined | Y düğme 900 (önce bakiye 800) son -100
+14d İndirim 100
+   doğru düğme 800 son 0 | E undefined | Ö undefined | Y düğme 800 (önce bakiye 800) son 0
+14e kartlı, eski 300 açık, 100 Alacak Yaz
+   doğru düğme null son null | E undefined | Ö undefined | Y düğme 800 (önce bakiye 1100) son 300
+14f faturadan önce 100 Alacak Yaz, kart 800
+   doğru düğme 800 son 0 | E undefined | Ö undefined | Y düğme 800 (önce bakiye 800) son 0
+14g kendi formundan taksitli
+   doğru düğme 800 son 0 | E undefined | Ö undefined | Y düğme 800 (önce bakiye 800) son 0

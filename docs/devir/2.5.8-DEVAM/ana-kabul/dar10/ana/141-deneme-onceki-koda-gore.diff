@@ -1,0 +1,36 @@
+--- y8/server/lib/invoice-advance.mjs	2027-01-02 00:40:06.420242662 +0000
++++ kurt/gs/agac2/server/lib/invoice-advance.mjs	2027-01-02 05:53:29.821545254 +0000
+@@ -35,6 +35,15 @@
+   function creditFor({ accountId, accountType = "", kind, date, dueDate = "", day, exceptId = "", at = "", ownCheques = [] }) {
+     const own = isOwn({ exceptId, ownCheques, planId: planOf(exceptId) });
+     const payable = kind === "purchase";
++    // Kartı ondan sonra açılmış (Mevcut Borç) faturada ölçü belgesi kartsız durur; düşülen para, faturanın listede görünen Ödenen'ini (kendi peşini dışında) geçmez.
++    const listedPaid = () => {
++      const real = exceptId ? linesOf(accountId) : [];
++      if (!real.some(line => line.origin === "plan" && (line.coverDebt === exceptId || line.coverBase?.[exceptId]))) return Infinity;
++      const settle = input().accountSettleInput(accountId, real, day, { withDue: true });
++      const listed = buildObligations(input().withExtras(settle, input().obligationExtras(accountId, null, { history: "all" }), accountId)).invoices.get(exceptId)?.paid || 0;
++      const cash = real.filter(line => own(line) && (payable ? isMoneyOut(line) : isMoneyIn(line))).reduce((total, line) => total + cents(payable ? line.debit : line.credit), 0);
++      return Math.max(0, cents(listed) - cash) / 100;
++    };
+     const lines = linesOf(accountId).filter(line => !own(line));
+     // S-258-124: belgeden önce yazılmış para, o an açık duran borcundur; belgeye ondan artanı kalır (bugün ödenen taksit avans değildir). Aynı günde borç paradan önce sayıldığı için belge, kendisinden önce
+     // yazılmış son paranın ertesi günü yazılmış gibi ölçülür. Belgenin gününde ya da sonra parayla geri verilen kısım da böylece avans sayılmaz.
+@@ -57,14 +66,15 @@
+     }
+     const full = input().withExtras(settle, input().obligationExtras(accountId, null, { history: "all" }), accountId);
+     const result = buildObligations(full);
+-    const credit = result.invoices.get(PROBE)?.paid || 0;
++    const measured = result.invoices.get(PROBE)?.paid || 0;
++    const credit = Math.min(measured, listedPaid());
+     const offset = exceptId ? sum((full.offsets || []).filter(row => row.counterType === "invoice" && [row.invoiceId, row.counterId].includes(exceptId)), row => cents(row.amount)) : 0;
+     const mine = sum(kept, row => cents(row.amount));
+     if (accountType !== (payable ? "supplier" : "customer")) return { credit, owed: 0, toOffset: 0, offset: (offset + mine) / 100 };
+     const notes = full.lines.filter(line => isNoteLine(line, payable ? "debt" : "credit") && !full.discounts?.has(String(line.id)));
+     const room = sum(notes, line => cents(line[side]) - sum((full.offsets || []).filter(row => row.counterType === "entry" && row.counterId === line.id), row => cents(row.amount)));
+     const reached = sum(result.closuresOf(`inv:${PROBE}`, payable).filter(closure => closure.type !== "alis"), closure => closure.minor);
+-    const toOffset = Math.max(0, Math.min(room, reached - cents(credit)));
++    const toOffset = Math.max(0, Math.min(room, reached - cents(measured)));
+     return { credit, owed: (toOffset + mine) / 100, toOffset: toOffset / 100, offset: offset / 100 };
+   }
+   /**

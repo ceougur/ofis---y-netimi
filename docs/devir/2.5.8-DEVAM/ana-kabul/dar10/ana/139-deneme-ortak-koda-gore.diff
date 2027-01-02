@@ -1,0 +1,11 @@
+--- rapor4/server/lib/expense-payment.mjs	2027-01-02 05:24:05.645255524 +0000
++++ kurt/gs/agac2/server/lib/expense-payment.mjs	2027-01-02 05:54:43.378533187 +0000
+@@ -227,7 +227,7 @@
+       const row = rows.get(id);
+       if (id === paymentId || !row) return own || !row ? next : Number(row.expenseOpen);
+       const was = Number(row.expenseOpen);
+-      const moves = next !== was && before.some(shares => shares?.get(id) === was) && !(lock && row.date <= lock) && !(undo && lastShareOp(id) !== "resplit") && (by === "create" ? (next - was) * sign > 0 : undo || alone() !== was);
++      const moves = next !== was && before.some(shares => shares?.get(id) === was) && !(lock && row.date <= lock) && !(undo && lastShareOp(id) !== "resplit") && (by === "create" ? (next - was) * sign > 0 || others.length > 0 : undo || alone() !== was);
+       if (moves) others.push({ row, was, next });
+       return moves ? next : was;
+     }, { wanted });

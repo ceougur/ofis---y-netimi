@@ -1,0 +1,24 @@
+1 soru 141: eski 300 ödenmiş
+   doğru düğme 900 son 0 | E undefined | Ö undefined | Y düğme 900 (önce bakiye 900) son 0
+2 300 alındı, aynı 300 geri verildi
+   doğru düğme 900 son 0 | E undefined | Ö undefined | Y düğme 900 (önce bakiye 900) son 0
+2b aynı, faturanın vadesi 20.12
+   doğru düğme 900 son 0 | E undefined | Ö undefined | Y düğme 900 (önce bakiye 900) son 0
+2c fazla ödeme 1000, 100 geri verildi
+   doğru düğme 0 son 0 | E undefined | Ö undefined | Y düğme 0 (önce bakiye 0) son 0
+2d kartı yok
+   doğru düğme 900 son 0 | E undefined | Ö undefined | Y düğme 900 (önce bakiye 900) son 0
+3 S-124: aynı gün önce 500 eski borca, sonra 1.000 mal; 3.500 taksit
+   doğru düğme 1000 son 2500 | E undefined | Ö undefined | Y düğme 1000 (önce bakiye 3500) son 2500
+3b kartsız
+   doğru düğme 1000 son 2500 | E undefined | Ö undefined | Y düğme 1000 (önce bakiye 3500) son 2500
+3c eski 3.000'in tamamı ödendi, 1.000 kart
+   doğru düğme 1000 son 0 | E undefined | Ö undefined | Y düğme 1000 (önce bakiye 1000) son 0
+3d 2.000 ödendi, kart 2.000
+   doğru düğme 1000 son 1000 | E undefined | Ö undefined | Y düğme 1000 (önce bakiye 2000) son 1000
+3e 12 taksidin biri bugün + 800'lük mal, 800 kart
+   doğru düğme 800 son 600 | E undefined | Ö undefined | Y 2026-11-06 : kart: 400 {"ok":false,"error":"Carinin taksitlendirilebilecek borcu 200,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin.","code":"cover-exceeds","free":200} 
+4 iki kart, eski 300 ödendi
+   doğru düğme null son null | E undefined | Ö undefined | Y düğme 750 (önce bakiye 900) son 150
+5 kapora 200, kart 700
+   doğru düğme 467 son 0 | E undefined | Ö undefined | Y düğme 467 (önce bakiye 467) son 0
