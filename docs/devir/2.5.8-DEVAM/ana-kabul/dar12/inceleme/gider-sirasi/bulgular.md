@@ -1,0 +1,5 @@
+B1 (üretildi, b1.mjs "aynı gün ikincinin kutusu kalkar"): 1 Eki 6.000 mal, 5 Eki 10.000 alındı, 10 Eki 8.000 ve 4.000 kutulu; 4.000'in kutusu kaldırılır. YENİ -10.000 (8.000'in gideri 2.000→6.000), ÖNCEKİ -6.000, ESKİ -6.000, ikiz (baştan kutusuz) üç ağaçta -6.000.
+Koşu: kos.sh gider-sirasi <bu klasör>/b1.mjs <ağaç>; çıktılar b1-birlesim3.txt b1-rapor4.txt b1-eski.txt
+B1 ek (b3.mjs): a4.000+b3.000 aynı gün, b kalkar: YENİ -10.000 (a'nın gideri 0→1.000), ÖNCEKİ/ESKİ/ikiz -9.000. b yeniden konunca YENİ a 6.000 b 0 (ÖNCEKİ 2.000/4.000), bakiye aynı -10.000. Rastgele r1: aynigun-21 i=50, i=89; karma-41 i=42.
+B2 (b3.mjs "146-2 son"): bakiye 7.000 doğru ama 12 Eylül 2.000'lik fatura YENİ'de "kalan 2.000, gecikmiş" + Vade Takip'te; ÖNCEKİ ve ESKİ'de ödendi (0). 136'nın "arada" örneğinde aynı görünüm ÖNCEKİ'de de var (10.000).
+r3 (ayrı günler, tohum 81, 200 dizi): ayrılan 9; düzelen 6 (+ i=99/158 elle hesapta YENİ doğru -19.000, ikizi programın kendisi yanlış; i=49 YENİ -11.000, ÖNCEKİ -7.000, doğru -12.000). Ayrı günlerde bozulan bakiye YOK. Fatura kalanı 8 dizide ayrılıyor (B2).
