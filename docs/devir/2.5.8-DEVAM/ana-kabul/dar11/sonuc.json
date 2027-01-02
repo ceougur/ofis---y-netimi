@@ -1,0 +1,351 @@
+{
+ "kalan-dugme": {
+  "bulgular": [
+   {
+    "baslik": "Kartlı faturanın tutarı Düzenle'de artırılınca müşterinin fazla ödediği para (kapora) düşülmüyor",
+    "sinif": "ORTA",
+    "ornek": "900 TL'lik fatura 3 taksite bölündü (4-5 Kasım). Müşteri 12 Kasım'da 900'ün tamamını ödedi, 14 Kasım'da ek iş için 500 kapora verdi. Ek iş aynı faturaya yazılıp tutar Düzenle'de 1.500 yapıldı, 'Kalanın Tamamını Tahsil Et'e basıldı.",
+    "eski": "1.500 yazar (2.5.7 düğmesi alınmış parayı hiç düşmez); kayıttan sonra bakiye -1.400",
+    "onceki": "100; kayıttan sonra bakiye 0",
+    "yeni": "600; kayıttan sonra müşteri 500 alacaklı kalır",
+    "dogru": "100 = 1.500 - 900 - 500 (S-258-92: düğme düşecek avansı çıkarır)",
+    "nerede": "yalnız yenide",
+    "yer": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/birlesim3/server/lib/invoice-advance.mjs:39-46 ve 70",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar11/kos.sh kalan-dugme /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar11/kalan-dugme/b6.mjs YENI|ONCEKI|IKI|ESKI (satır K1); başka sayılarla b1.mjs A1, A4, A5 ve b3.mjs X1, X2",
+    "cikti": "YENI | K1 | önce: bakiye -500 fatura kendi açığı 0 | DÜĞME 600 {c:900} | sonra: faturanın açığı 0, bakiye -500\nONCEKI ve IKI | K1 | DÜĞME 100 {c:1400} | sonra: bakiye 0\nESKI | K1 | DÜĞME 1500 | sonra: bakiye -1400",
+    "kok": "Sınır, faturanın listedeki Ödenen'idir; o da faturanın KAYITLI tutarını (900) aşamaz. Düzenle'de tutar artınca sınır eski tutarda kalır, carinin boştaki avansı düşülmez.",
+    "duzeltme": "Sınıra carinin o anda hiçbir borca gitmemiş (boşta) avansı eklenir. Bellekte denendi (DENEME): K1, A1, A4, A5, X1 ve X2 doğru çıktı. Rastgele 130 dizide para sınırının bozduğu satır görülmedi.",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": true,
+    "celiski": "S-258-92, S-258-124 ve S-258-141 ile karşılaştırıldı; çelişki yok. S-258-92'nin sözü kartlı faturada bozuluyor. Aynı iş kartsız faturada doğru (b1.mjs A3: 500)."
+   },
+   {
+    "baslik": "Mahsup Et yapılmış kartlı faturada eski borca giden para yine faturadan düşülüyor (141'in düzeltmesi burada çalışmıyor)",
+    "sinif": "ORTA",
+    "ornek": "Hem alıp hem sattığınız müşterinin 300 eski borcu var. 4 Kasım'da 900'lük fatura kestiniz, 5 Kasım'da 900'ü taksitlere böldünüz. 6 Kasım'da ondan 300'lük mal alıp bu faturaya Mahsup Et yaptınız. 13 Kasım'da eski 300 borcunu ödedi. Faturada kalan 600, müşterinin bütün borcu da 600.",
+    "eski": "900 (mahsubu da düşmez); kayıttan sonra bakiye -300",
+    "onceki": "600; kayıttan sonra bakiye 0",
+    "yeni": "300; kayıttan sonra faturada ve müşteride 300 borç kalır",
+    "dogru": "600 = 900 - 300 mahsup; 13 Kasım'daki 300 eski borca gitti (S-258-141 = A)",
+    "nerede": "yenide düzeldi ama eksik",
+    "yer": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/birlesim3/server/lib/invoice-advance.mjs:43-45",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar11/kos.sh kalan-dugme /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar11/kalan-dugme/b6.mjs YENI|ONCEKI|IKI|ESKI (satır K2); ayrıca b2.mjs M1, M3, M4",
+    "cikti": "YENI | K2 | önce: bakiye 600 fatura kendi açığı 600, eski borcun kalanı 0 | DÜĞME 300 {c:300, mahsup:300} | sonra: faturanın açığı 300, bakiye 300\nONCEKI | K2 | DÜĞME 600 {c:0, mahsup:300} | sonra: bakiye 0\nIKI | K2 | DÜĞME 300\nESKI | K2 | DÜĞME 900 | sonra: bakiye -300\nMahsup karttan ÖNCE yapılmışsa (b2.mjs M1) ÖNCEKİ ağaç da 300 yazıyor.",
+    "kok": "Listedeki Ödenen, Mahsup Et ile kapanan kısmı da içerir. Sınır bu 300'ü alınmış para sanıp 300'lük yer açıyor. Mahsup zaten offset alanıyla ayrıca düşüldüğü için 300 iki kez düşülmüş oluyor.",
+    "duzeltme": "Sınırdan, kendi peşini gibi, bu faturanın Mahsup Et toplamı da çıkarılır. Bellekte denendi: K2 = 600; rastgele dizilerde t2-4B 0 yerine 80, t2-40B 130 yerine 280 (ikisi de faturanın gerçek açığı).",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": true,
+    "celiski": "S-258-141 = A'nın sözü bu durumda yerine gelmiyor; başka kararla çelişki yok."
+   },
+   {
+    "baslik": "Kartlı faturada eski borcu kapatan Alacak Yaz, düğmede bu faturadan düşülüyor",
+    "sinif": "ORTA",
+    "ornek": "Müşterinin 300 eski borcu (vadesi 3 Kasım) var. 4 Kasım'da 900'lük fatura kestiniz, 5 Kasım'da faturayı taksitlere böldünüz. 8 Kasım'da 300 Alacak Yaz ile eski borcu sildiniz. Müşteri 900 borçlu, hepsi bu faturanın.",
+    "eski": "900; kayıttan sonra bakiye 0",
+    "onceki": "900; kayıttan sonra bakiye 0",
+    "yeni": "600 ('300,00 TL alacağı düşüldü'); kayıttan sonra faturada ve müşteride 300 borç kalır",
+    "dogru": "900: cari kartında eski borcun kalanı 0, faturanın kendi açığı 900, faturaya sayılan Alacak Yaz 0. Kartı olmayan aynı faturada YENİ de 900 yazıyor.",
+    "nerede": "yalnız yenide",
+    "yer": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/birlesim3/server/lib/invoice-advance.mjs:47 ve 74-78",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar11/kos.sh kalan-dugme /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar11/kalan-dugme/b6.mjs YENI|ONCEKI|IKI|ESKI (satır K4 ve kartsız eşi K4b); ayrıca b3.mjs N1, N2, N3, N6",
+    "cikti": "YENI | K4 | önce: bakiye 900 fatura kendi açığı 900 AlacakYaz ile 0 | eski borcun kalanı [0] | DÜĞME 600 {owed:300} | sonra: faturanın açığı 300, bakiye 300\nYENI | K4b KARTSIZ | DÜĞME 900 | sonra: bakiye 0\nONCEKI | K4 | DÜĞME 900 | sonra: bakiye 0\nIKI | K4 | DÜĞME 600\nESKI | K4 | DÜĞME 900 | sonra: bakiye 0",
+    "kok": "141'deki kökün alacak tarafı. Fatura ölçüden çıkınca onun kartı eski borcu kendine sayıyor, eski borcu kapatan alacak boşta görünüyor. Yeni sınır yalnız alınmış paraya (credit) konmuş, alacağa (owed / toOffset) konmamış.",
+    "duzeltme": "Alacağın başka borçlara gitmiş kısmı owed'dan düşülür; ölçü olarak gerçek borç sırası kullanılır. DİKKAT: ilk denediğim basit yol (faturanın 'Alacak Yaz ile Kapanan' tutarıyla sınırlamak) K4, N1, N2, N3 ve N6'yı düzeltti, ama kartı faturanın yalnız bir kısmını taşıyan t1-3 dizisini bozdu (440 yerine 500). Bu yolla girmemeli.",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": true,
+    "celiski": "Bilinen sayılan 'vadesi taksitlerden sonra olan faturada Alacak Yaz' değildir: burada faturanın vadesi (7 Kasım) ilk taksitten (10 Kasım) önce. S-258-111 alacağın faturaya KALAN kısmını düşer; burada faturaya kalan yok."
+   },
+   {
+    "baslik": "Taksit kartındaki İndirim düğmeden düşülmüyor; S-258-145 metnindeki '100 TL indirim' sözü gerçek İndirim'de tutmuyor",
+    "sinif": "ORTA",
+    "ornek": "900'lük fatura taksitlere bölündü. Müşteri 10 Kasım'da 300 ödedi, 11 Kasım'da taksit kartından 100 İndirim yaptınız. Borcu 500. Fatura Düzenle'de 'Kalanın Tamamını Tahsil Et'e bastınız.",
+    "eski": "Taksit kartında İndirim işlemi yok (404); karşılaştırılamaz",
+    "onceki": "600; kayıttan sonra müşteri 100 alacaklı",
+    "yeni": "600; kayıttan sonra müşteri 100 alacaklı. Hiç ödeme yokken 800 yerine 900 yazar, kayıt da 409 ile reddedilir.",
+    "dogru": "500 = 900 - 300 - 100. Kendi formundan taksitli aynı faturada program 500 yazıyor (b5.mjs).",
+    "nerede": "yalnız yenide",
+    "yer": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/birlesim3/server/lib/invoice-advance.mjs:74 (discounts süzgeci)",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar11/kos.sh kalan-dugme /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar11/kalan-dugme/b6.mjs YENI|ONCEKI|IKI (satır K7); ayrıca b2.mjs I1, I2, I3, I5 ve karşılaştırma için b5.mjs",
+    "cikti": "YENI, ONCEKI, IKI | K7 | önce: bakiye 500 fatura kendi açığı 600 AlacakYaz ile 100 | DÜĞME 600 {c:300, owed:0} | sonra: faturanın açığı 0, bakiye -100\nYENI | b2 I1 | DÜĞME 900 | kayıt 409 'Fatura düzenlenemez: Taksit kartına 100,00 TL indirim yazılmış…'\nYENI | b5 kendi formundan taksitli 900, 300 ödendi, 100 indirim | dugme 500, credit 300, owed 100",
+    "kok": "Taksit indirimi 'alacak' sayılmıyor; bu kural yeni fatura için doğru. Düzenlenen faturanın kendi borcunu taşıyan Mevcut Borç kartına yapılmış indirim ise bu faturanındır, o ayrım yapılmıyor. Bu farktan önce de aynıydı.",
+    "duzeltme": "Düzenlenen faturayı taşıyan kartın indirimi owed'a eklenir; düğmenin 'faturayı kapatmak için Mahsup Et' sözü bu kısım için yazılmaz. Ya da en azından S-258-145 metninde 'indirim' yerine 'Alacak Yaz' denir: YENİ ağaç yalnız Alacak Yaz'da 800 yazıyor.",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": true,
+    "celiski": "S-258-14 ve S-258-118 (indirim ödeme değildir, kartın Kalan'ından düşer) ile çelişmez. test/kalan-alacak-258.test.mjs:101 'taksit indirimi alacak değildir' YENİ fatura içindir, o davranış korunmalı."
+   }
+  ],
+  "okunan": "Farkın sunucu kısmının tamamı (5a69c5bf6..825465441). invoice-advance.mjs'in tamamı ve İki Önceki ağaçla satır farkı: yalnız listedPaid sınırı ve measured eklenmiş. server/routes/invoices.mjs: creditView, calc yolu, advanceView, shownState ve editInvoice'ın başı. Borç sırasında faturanın Ödenen / açık hesabı (obligation-queue.mjs 2640-2700). client/assets/hof-invoices.js: restDue, owedNote, creditNotes, coveredNote, advanceHtml, pay-rest-method; credit / owed / toOffset'i kullanan başka ekran bulunmadı. test/kalan-avans-258.test.mjs'in tamamı, kalan-alacak-258 yalnız aramayla. Farktaki gider (expense-payment, accounts) ve plans.mjs değişiklikleri başka paketindir; yalnız göz geçirildi. Yasaklı belgeler okunmadı. Not: kendi klasörümün tmp/ altını bir kez joker ile sildim (rm -rf tmp/*); başka yere dokunulmadı, ama ORTAK.md joker silmeyi yasaklıyor.",
+  "denenen": [
+   "Elle 26 + 22 + 8 + 5 + 3 senaryo (b2, b3, b6, b1, b5): eski borç ödenmiş / ödenmemiş, kart faturanın / iki borcun / iki faturanın / faturanın bir kısmı, taksit cariden / karttan, para geri verilmiş, Alacak Yaz, İndirim, peşinli, çekli, kaporalı, vade taksitten önce / sonra, tutar artırma, Mahsup Et. b1, b2, b3 ve b6 YENİ, ÖNCEKİ ve ESKİ ağaçta koştu (b2, b3, b6 İKİ ÖNCEKİ'de de); b5 ESKİ'de koşmadı.",
+   "S-258-145'in iki örneği: 300 alınıp geri verilmesi paketin kendi testinde, 300'ün 100'ünün geri verilmesi betikte doğru (P2 700, P4 300, P5 700). 'İndirim' yalnız Alacak Yaz ile doğru.",
+   "S-258-141'in örneği ve alacaklı hâli doğru (I6, N4: 800). İki faturası tek kartta ya da ayrı kartlarda olan müşteri doğru (G1-G5).",
+   "Tohumlu rastgele, kartlı: tohum 1 × 60 dizi (dört ağaç) ve tohum 2 × 70 dizi (ESKİ hariç üç ağaç). YENİ ile ÖNCEKİ 44 satırda, YENİ ile İKİ ÖNCEKİ 24 satırda ayrıldı. Kaba ölçüyle (bakiye ile faturanın açığının küçüğü) 17 satır düzeldi, 18 satır bozuldu. Ayrılanlar tek tek değil sınıf olarak incelendi: bozulanların çoğu 'eski borç açıkken ödenen taksit' (yorum bölümü), t1-36 bulgu 1, t1-25 bulgu 3; t2-24'te ölçü yanlış, YENİ doğru.",
+   "Kartsız fatura, tohum 5 × 50 dizi: YENİ ve İKİ ÖNCEKİ çıktısı birebir aynı (aynı md5). Kartın faturayı göstermediği yolda kod da aynı.",
+   "Karşılıksız çıkmış 200'lük çeki olan kartlı faturada 300 alındı: düğme 800 (ÖNCEKİ 600, doğru 600). Düzenle bu faturada çek yüzünden zaten 409 ile reddedildiği için yanlış tutar kaydedilemiyor; ayrı bulgu yazılmadı, bulgu 1 ve 2'nin yerinde (kendi peşininin toplanması) düzeltilebilir.",
+   "Önerilen düzeltme yalnız bellekte denendi (b6, b3, b1 ve rast, ağaç adı DENEME; ağaca yazılmadı): para sınırı bulgu 1 ve 2'yi bozulan satır olmadan düzeltti; alacak sınırının basit hâli t1-3'ü bozdu.",
+   "Her rastgele koşunun sonunda defter denetimi temiz (ledger/integrity ok: true)."
+  ],
+  "dogrulanmadi": [
+   "Faturaya Mahsup Et edilmiş Alacak Yaz satırı da listedeki Ödenen'e girdiği için bulgu 2'yle aynı hatayı verebilir. Denemem 409 ile reddedildi (alacak eski borcu kapatmıştı), üretilemedi.",
+   "Şüpheli / Değersiz kaydı olan müşteride listedeki Ödenen'in sınırı gevşetip gevşetmediği."
+  ],
+  "denenmeyen": [
+   "2.5.5-2.5.7 ile devredilmiş dosya, Devri Yenile, yedekten geri yükleme, iki şirket, yetkisiz kullanıcı, kilitli dönem, yıl sonu, aynı anda iki kişi",
+   "Önceki sürümden gelen kart (borcu güncellemede yazılan ya da bilinemeyen kart): bu kartlarda sınır hiç devreye girmeyebilir",
+   "Kartlı alış ve SMM faturası; kendi formundan taksitli faturada rastgele dizi (yalnız tek elle örnek, üç 2.5.8 ağacında aynı)",
+   "Tarayıcıda gerçek tıklama: ekran formülü (restDue) koddan okunup betikte aynen hesaplandı",
+   "İstanbul saatiyle koşu; tohum 2 ve 5'in ESKİ ağaçta koşusu"
+  ],
+  "testDisi": [
+   "Yeni altı satırın hepsinde fatura tutarı aynı kalıyor: tutar artırma hiç sınanmıyor, bulgu 1 bu yüzden yakalanmıyor.",
+   "Yeni satırlarda Mahsup Et yapılmış kartlı fatura yok; var olan mahsup testi kartsız faturada (bulgu 2).",
+   "'100 Alacak Yaz' satırında müşterinin başka borcu yok: alacağın eski borca gittiği hâl sınanmıyor (bulgu 3). Veri, sınırı yalnız paraya koyan kodla alacağa da koyan kodu ayırt etmiyor.",
+   "S-258-145 'indirim' diyor, ama testte taksit kartının İndirim işlemi yok, yalnız Alacak Yaz var (bulgu 4).",
+   "Sekizinci kontrolden kalan üç satır yalnız credit'i okuyor, owed'u okumuyor."
+  ],
+  "yorumDegerlendirmesi": [
+   "'Düşülen para Ödenen'den fazla olamaz; gerisi kartsız faturadaki ölçüdür' tam tutmuyor: Alacak Yaz eski borcu kapatmışken kartlı fatura 600, aynı kartsız fatura 900 yazıyor (bulgu 3). Mahsup yapılmış faturada da Ödenen'in içinde para olmayan kısım var (bulgu 2).",
+   "'Eski borç açıkken karttan o borç kadar ödenmiş: düğme 2.5.7 ve önceki kodla aynı kalır' yorumu eksik anlatıyor. (1) ÖNCEKİ ağaçla aynı değil: orada 600, YENİ'de 900. (2) Yalnız karttan değil, cariden ödenen taksitte de oluyor: 300 eski borç (vade 25 Kasım), 900'lük kartlı fatura, ilk taksit 300 cariden ödendi; faturanın açığı 600, düğme 900 (b6.mjs K5; karttan ödenmişi K6). (3) Ödeme eski borçtan büyükken de oluyor: 500 ödendi, açık 400, düğme 700 (b2.mjs E2). (4) 2.5.7'de düğmenin 900'ü kendi listesiyle uyumluydu (fatura 900 açık, eski borç 0); YENİ'de liste 600, düğme 900.",
+   "Yukarıdaki durumda fazla alınan 300 eski borcu kapatıyor, bakiye 0 oluyor; para kaybolmuyor. Kapsam dışı dendiği için bulgu yazılmadı. Yine de eski borcu olan müşterinin ilk taksidini ödemesi olağan bir iştir ve S-258-145 metninde geçmiyor; kullanıcıya gösterilmesini öneririm."
+  ],
+  "sonrakiSurume": []
+ },
+ "ilk-acilis": {
+  "bulgular": [
+   {
+    "baslik": "GERİLEME: karttaki işle ilgisi olmayan eski bir fatura düzeltilince S-258-81 = A'nın sonucu kayboluyor; tek taksit kartlı müşteride vadesi geçmiş borç yine görünmüyor",
+    "sinif": "ORTA",
+    "ornek": "Müşterinin 250 TL'lik eski faturası çoktan ödenmiş. 100 TL'lik faturasının vadesi 2 Ekim'de doldu, ödemedi. 10 Eylül'de 600'lük yeni fatura, 11 Eylül'de o 600 için kart (1 Kasım 300, 1 Şubat 300). 20 Eylül'de ödenmiş 250'lik fatura Düzenle ile 260 yapıldı, 10 TL farkı da tahsil edildi. Sonra 2.5.8'e geçildi. Aynısı şu hâllerde de oluyor: 100'lük fatura 120 yapılınca; ödenmiş 250'den 50 iade alınınca; 600'lük fatura yanlışlıkla 700 (ya da 500) yapılıp hemen 600'e döndürülünce.",
+    "eski": "15 Ekim Gecikmiş Borç 0 (S-258-81'in şikâyet konusu)",
+    "onceki": "15 Ekim Gecikmiş Borç 100",
+    "yeni": "15 Ekim Gecikmiş Borç 0. Öbür hâllerde: 100→120'de ÖNCEKİ 120, YENİ 0; 50 iadede ÖNCEKİ 50, YENİ 0; 600→700→600'de ÖNCEKİ 100, YENİ 0",
+    "dogru": "100. Elle: 100'lük faturanın vadesi 2 Ekim'de doldu ve ödenmedi; 600'lük kart tutarı eşit tek açık fatura olan yeni işin kartıdır, ilk taksidi 1 Kasım'da. S-258-81 = A: 'eski fatura kendi vadesiyle dursun'. Değişen fatura kart açılırken ödenmişti, hiçbir kartın borcu değildi.",
+    "nerede": "yalnız yenide",
+    "yer": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/birlesim3/server/routes/plans.mjs:2847-2849",
+    "betik": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar11/ilk-acilis/b2-tek.mjs · koşu: bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar11/kos.sh ilk-acilis /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar11/ilk-acilis/b2-tek.mjs (günler 26 Eyl, 15 Eki, 5 Kas, 20 Ara, 10 Şub). İki kartlısı b3-iki.mjs; rastgele dizi r-rastgele.mjs <tohum 1-7> <60 ya da 90>",
+    "cikti": "b2.txt: '=# ödenmiş O 250→260, 10 öd. b700 E 0/0/400/400/700 | Ö 0/100/400/400/700 | Y 0/0/400/400/700 | iz Ö {K1:A} Y {K1:boş}'. '=# E 100→120 … Ö 0/120/… | Y 0/0/…'. '=# ödenmiş O 50 iade … Ö 0/50/… | Y 0/0/…'. '=# A 600→700→600 … Ö 0/100/… | Y 0/0/…'. b3.txt (iki kart): 'ödenmiş O 250→260 … Ö 600/900/1050 | Y 0/290/440'. Rastgele 600 müşteri: 30 müşteride ÖNCEKİ, baştan 2.5.8 ile yürütülen işin sayısını veriyordu, YENİ 2.5.7'nin sayısına döndü (15'i tek, 11'i iki, 4'ü üç kartlı). 19 müşteride ÖNCEKİ o sayıyı vermiyordu, YENİ 2.5.7 ile eşitlendi.",
+    "kok": "'edited' ve 'returned' karttan önce kesilmiş HERHANGİ bir faturadaki değişikliği sayıyor. Faturanın karta girip girmediğine, kart açılırken ödenmiş olup olmadığına, kart sayısına ve değişikliğin net sonucuna bakmıyor; müşterinin bütün kartları boş yazılıyor. Önceki kural yalnız kartın kendi faturasının iadesine bakıyordu. Seçim kartı da kesim anına değil created_at'a bağlı: karttan önce taslak açılıp karttan sonra kesilen fatura düzeltilince de aynı kayıp oluyor (b10-taslak.mjs, 'taslak, sonra kes + düzenle': ÖNCEKİ 100, YENİ 0).",
+    "duzeltme": "Değişiklik yalnız kartın borcunu belirsizleştirebilecek faturada sayılsın: değişen fatura bulunan borcun kendisiyse (cover.sole), ya da karttan sonraki İLK değişiklikten önceki tutarı müşterinin eski kartlarından birinin açılış tutarına eşitse. Fatura ilk hâlindeki tutarına dönmüşse sayılmasın; created_at yerine issued_at okunsun. Yalnız 'iki ve daha çok kart' koşulu yetmez: tek kartlı, iki borcu eşit müşteride (r1.txt m59, 600'lük eski borç 660 yapılmış) koşul gerekli. Bu düzeltme koşulmadı; rastgele dizilerle sınanmalı.",
+    "ucDurum": false,
+    "kullaniciyaSorulmali": true,
+    "celiski": "S-258-81 = A (yanıtlı, 'Uç durum değil') ile çelişiyor: o sorunun müşterisinde sonuç geri alınıyor. S-258-140 ve 144'ün metni iadeli / düşürülmüş faturayı ve iki kartlı müşteriyi anlatıyor; tek kartlı müşteride ilgisiz bir faturanın düzeltilmesi kullanıcıya hiç sorulmadı. Baş mimar yorumu bu davranışı bilerek yazıyor ama karar metnine dayanmıyor."
+   },
+   {
+    "baslik": "Düzeltme eksik: iki kartlı müşteride fatura İptal Et ile iptal edilmişse, başka cariye taşınmışsa, silinmişse ya da Serbest Meslek Makbuzu ise Gecikmiş Borç 2.5.7'den farklı kalıyor",
+    "sinif": "ORTA",
+    "ornek": "S-258-144'ün müşterisi: 600 TL eski borç (vade 2 Ekim), 900 ve 300 TL'lik iki iş, ikisi de kartlı (900: 5 Kas / 5 Ara / 5 Oca 300'er; 300: 11 Kas / 11 Ara 150'şer). 300'lük işten vazgeçildi, 20 Ekim'de faturası İptal Et ile iptal edildi; sonra 2.5.8'e geçildi.",
+    "eski": "15 Kasım 450",
+    "onceki": "15 Kasım 750",
+    "yeni": "15 Kasım 750 (26 Ekim 300, 7 Kasım 600; 2.5.7'de 0 ve 300)",
+    "dogru": "450: S-258-140 = A ve önerilen S-258-144 = A'nın sözü '2.5.7'deki gibi sayılmayı sürdürsün'. Elle: eski 600 ilk kartın içinde; 5 Kasım 300 + 11 Kasım 150 = 450. Aynı faturanın tamamı iade edildiğinde YENİ zaten 450 veriyor; iptal aynı sonucu doğurmalı. (S-258-81 = A'nın kuralıyla da 750 değil, 600 + 300 = 900 çıkar; 750 iki kurala da uymuyor.)",
+    "nerede": "yenide düzeldi ama eksik",
+    "yer": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/birlesim3/server/routes/plans.mjs:2847-2849",
+    "betik": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar11/ilk-acilis/b1-elle.mjs ve b3-iki.mjs (aynı klasör) · koşu: bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar11/kos.sh ilk-acilis <betik>. Günler 26 Eki, 7 Kas, 15 Kas, 25 Kas, 7 Ara, 20 Ara, 20 Oca",
+    "cikti": "b1.txt: 'F B iptal b1500 E 0/300/450/450/750/1200/1500 | Ö 300/600/750/750/1050/1200/1500 | Y 300/600/750/750/1050/1200/1500 | iz Y {K1:A, K2:boş}'. 'F B iptal + yeniden 220' E 450, Y 750. 'SMM B düzenle 220' ve 'SMM B iptal' E 450, Y 750. b3.txt: 'B taşındı' ve 'B doğrudan sil' E 450, Y 750; 'üç kart, C iptal' E 550, Y 950. b9.txt: Devri Yenile'den sonra 'B iptal' 15 Şubat 750 (2.5.7'de 450), 'B 220' 450.",
+    "kok": "Değişiklik listesi yalnız duran (issued) satış iadesini ve kind = 'sale' olan 'invoice.edited' izini okuyor; tutarı değişmeyen cari taşıma da sayılmıyor. İptal edilen, silinen, başka cariye geçen fatura ve smm belgesi listede yok. Bir kart borcunu biliyor, öbürü bilmiyor.",
+    "duzeltme": "Listeye: karttan önce kesilip karttan sonra iptal edilmiş ya da silinmiş fatura ('invoice.cancelled' / 'invoice.deleted' izi, payload'daki accountId ile), before.accountId'si bu müşteri olup başka cariye taşınmış fatura ve kind IN ('sale','smm'). Birinci bulgudaki daraltma (yalnız kartın borcu olabilecek fatura) bunlara da uygulanmalı. Düzeltme koşulmadı.",
+    "ucDurum": false,
+    "kullaniciyaSorulmali": false,
+    "celiski": "S-258-140 = A ve paketin ölçüsü ('iade görmüş, iptal edilmiş ya da Düzenle ile değişmiş müşteride her gün ESKİ ile aynı') ile çelişiyor. Borç Yaz ve stok satışında aynı işler üç ağaçta da eşit (b1.txt 'BY …', 'ST …'). Paketteki bilinen sınır listesinde bu hâl yok."
+   },
+   {
+    "baslik": "Düzeltme eksik: 2.5.7 ile devredilmiş yılda, devreden faturadan yeni yılda yazılmış iade görülmüyor",
+    "sinif": "ORTA",
+    "ornek": "2026'dan 600 (vade 20 Aralık), 900 ve 300 TL'lik üç açık fatura devretti (2.5.7 ile, 5 Ocak 2027). 10 ve 11 Ocak'ta 900 ve 300 için kart açıldı (5 Şub / 5 Mar / 5 Nis 300'er; 11 Şub / 11 Mar 150'şer). 15 Ocak'ta 300'lük işten 80 TL'lik mal geri alındı; sonra 2.5.8'e geçildi.",
+    "eski": "15 Şubat 450",
+    "onceki": "15 Şubat 969,90",
+    "yeni": "15 Şubat 969,90 (20 Ocak 600, 7 Şubat 900; 2.5.7'de 0 ve 300)",
+    "dogru": "450: S-258-140 = A / 144 = A'nın sözü '2.5.7'deki gibi sürsün'; 5 Şubat 300 + 11 Şubat 150. Aynı yıl içinde kesilmiş faturada YENİ bu sözü tutuyor. (S-258-81 = A'nın kuralıyla doğru sayı 969,90'dır: 600 + 300 + 69,90. Hangisinin geçerli olduğu kullanıcı sorusudur.)",
+    "nerede": "yenide düzeldi ama eksik",
+    "yer": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/birlesim3/server/routes/plans.mjs:2847",
+    "betik": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar11/ilk-acilis/b7-devir.mjs · koşu: bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar11/kos.sh ilk-acilis /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar11/ilk-acilis/b7-devir.mjs (günler 20 Oca, 7 Şub, 15 Şub, 15 Mar, 20 Nis)",
+    "cikti": "b7.txt: 'iade original_id: [devir-2026-kalem-inv:invoice-844, …]'. 'iki, B 80 iade b1719.9 ESKI 0/300/450/1200/1719.9 | ONCEKI 600/900/969.9/1419.9/1719.9 | YENI 600/900/969.9/1419.9/1719.9 iz Y {K1:A, K2:B}'. 'iki, B tam iade' ESKI 450, YENI 900. 'tek, A 300 iade' 20 Ocak ESKI 0, YENI 300. Kontrol: yeni yılda kesilmiş fatura 220'ye inince ESKI = YENI 450.",
+    "kok": "Devreden faturanın iadesinde invoices.original_id devir kaleminin kimliğidir ('devir-2026-kalem-inv:…'); 'returned' sorgusunun JOIN invoices i ON i.id = r.original_id satırı yeni yıl dosyasında eşleşmez, iade yokmuş sayılır.",
+    "duzeltme": "Kullanıcı 2.5.7'nin sayısını isterse: original_id'si devir kalemi olan iade de 'karttan önceki fatura' sayılsın (ör. LEFT JOIN invoices ve i.id IS NULL hâlinde original_id 'devir-' ile başlıyorsa). Düzeltme koşulmadı.",
+    "ucDurum": false,
+    "kullaniciyaSorulmali": true,
+    "celiski": "S-258-140 = A'nın sözüne aykırı; S-258-81 = A'nın sayısına uygun. İki karar bu müşteride ters yönde. 2.5.5–2.5.7 ile devredilmiş dosya gerçek sınıftır (kullanıcı 25.12.2026). S-258-105 yalnız devirle GELEN kart içindir; burada kart yeni yılda açılmış."
+   },
+   {
+    "baslik": "Güncellemeden önce silinmiş taksit kartı, güncellemeden sonra Silinenler'den geri yüklenince aynı müşteride Gecikmiş Borç yine 300 farklı çıkıyor",
+    "sinif": "DÜŞÜK",
+    "ornek": "S-258-144'ün müşterisi (600 eski borç, 900 ve 300'lük iki kartlı iş). 300'lük iş 220'ye indirildi, aynı gün 300'lük işin kartı silindi. 2.5.8'e geçildi; 27 Ekim'de kart Silinenler'den geri yüklendi. Silinip geri yüklenen ilk kart olunca da aynı.",
+    "eski": "15 Kasım 450 (kart 2.5.7'de geri yüklenince)",
+    "onceki": "15 Kasım 750",
+    "yeni": "15 Kasım 750",
+    "dogru": "450: kart hiç silinmemiş ikizde YENİ 450 veriyor (b6.txt 'düz220, dokunulmaz'); geri alınan işlem hiç yapılmamış gibi olmalı (ikiz ilkesi, 25.12.2026) ve S-258-144 = A'nın sözü 2.5.7'nin sayısı.",
+    "nerede": "ikisinde de",
+    "yer": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/birlesim3/server/routes/plans.mjs:2835-2853 (çağıran: server/routes/trash.mjs:424)",
+    "betik": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar11/ilk-acilis/b6-sonra.mjs · koşu: bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar11/kos.sh ilk-acilis /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar11/ilk-acilis/b6-sonra.mjs",
+    "cikti": "b6.txt: 'düz220, K2 silinmiş→dönünce b1720 E 0/300/450/450/750/1200/1720 | Ö 300/600/750/… | Y 300/600/750/750/1050/1200/1720 | iz Y {K1:A, K2:boş}'. 'düz220, K1 silinmiş→dönünce' aynı sayılar. Kontrol 'düz220, sonra K2 sil+geri' (silme de güncellemeden sonra): E = Y 450.",
+    "kok": "Değişiklik yalnız o an borcu yazılacak kartlardan (rows) okunuyor: silinmiş kart ilk açılışta dışarıda kalıyor, kalan kart borcunu biliyor; kart dönünce yalnız o boş yazılıyor ve iki kart yeniden ayrışıyor.",
+    "duzeltme": "Değişiklik taraması silinmiş eski kartları da görsün ve müşteri değişmişse kalan kart da boş yazılsın; ya da BİLİNEN SINIR olarak yazılsın.",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": true,
+    "celiski": "S-258-140 = A / 144 = A'nın sözüyle uyuşmuyor. Paketteki bilinen sınır 'silinmiş BORCUN geri yüklenmesinde kart izi'ni anlatıyor; burada silinip dönen KART. Seyrek olduğu için şıkta 'Uç durum, böyle kalsın' uygun."
+   }
+  ],
+  "okunan": "ORTAK.md, ilk-acilis.md, kos.sh, prensip belgesi §3. 5a69c5bf6..825465441 farkının sunucu kısmı ve testleri; yalnız plans.mjs payı incelendi (gider ve avans payları öbür paketlerin konusu, yalnız görüldü). nameCoverDebts'in bütün çağıranları: server/app.mjs:715-724 (ilk açılış ve Devri Yenile oturumu), server/routes/trash.mjs:424, server/routes/plans.mjs:1645, server/routes/accounts.mjs:2509. İzi okuyanlar: server/lib/cover-scope.mjs (tamamı), server/lib/account-lines.mjs:118-140, server/lib/obligation-queue.mjs (30-45, 1795-1925, 3080-3122), server/lib/invoice-settle.mjs:305-330. 'invoice.edited' izini yazan yer server/routes/invoices.mjs:1520-1530 (before.payable v2.1.0'dan beri var). Test: test/kart-borcu-eski-surum-258.test.mjs. Eski kararlar GECMIS-KARARLAR'da yalnız S-258-81 / 140 numarasıyla arandı, sonuç çıkmadı; çelişki denetimi paket metnindeki yanıtlı sorularla yapıldı.",
+  "denenen": [
+   "Veri her betikte 2.5.7'nin gerçek koduyla üretildi; aynı klasörün kopyası ESKİ, ÖNCEKİ ve YENİ ile açıldı, Gecikmiş Borç 5–7 günde okundu. Betik ve çıktılar: /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar11/ilk-acilis (b1…b11, r1…r7).",
+   "S-258-144'ün iki örneği (220'ye indirme, tam iade): YENİ = ESKİ 450, sözü tutuyor. Üstüne güncellemeden sonra ödeme, kart tahsilatı, A / B iadesi, A / E / B düzenleme, B iptal, kart silip geri yükleme: 15 Kasım dahil her gün ESKİ ile aynı.",
+   "S-258-140 örneği (300 eski, 1.200 fatura, 300 iade): üç ağaçta 25 Kasım 400; iki ayrı eski vadeyle denendi.",
+   "Hiç değişikliği olmayan müşteri: YENİ = ÖNCEKİ (elle hücreler ve 7 tohumlu rastgele dizide ayrılan satır yok).",
+   "Yalnız notu ya da vadesi değişen fatura: YENİ = ÖNCEKİ. İade yazılıp iptal edilen: YENİ = ÖNCEKİ (1050 / 100); buna karşılık Düzenle ile değişip eski tutarına dönen fatura 2.5.7'ye düşüyor (1. bulgu).",
+   "Borç Yaz ve stok satışıyla doğmuş borçta düzenleme, silme, iade: ana senaryolarda üç ağaç aynı. Borç Yaz eski borç + fatura karışımında YENİ = ÖNCEKİ, 81 = A'nın sayısı.",
+   "Alış faturası olan, fatura formundan taksitli üçüncü işi olan ve kapanmış kartlı müşteri: YENİ = ÖNCEKİ. Başka cariye taşıma ve iptal: 2. bulgu.",
+   "Rastgele diziler (tohum 1–7, 600 müşteri, 1–3 kart): YENİ'nin 2.5.7'ye döndürdüğü 49 müşterinin 30'unda ÖNCEKİ 81 = A'nın sayısını veriyordu (bozulan), 19'unda vermiyordu (2.5.7 ile eşitlenen). 1 müşteride iptal yüzünden sayı ne 2.5.7'ye ne 81'e uyuyor; 1 müşteride (r3 m49) iade nedeniyle 50 TL fark.",
+   "Devri Yenile: oturumun ekranı açılınca düşürülmüş ve tam iade edilmiş müşteri 450'de kalıyor (düzelmiş), iptalli müşteri 750 (2. bulgu).",
+   "İstanbul saatiyle b1 ve b2 yinelendi: sayılar aynı.",
+   "Yalnız iki yeni sorgunun süresi: 2.000 iade × 3.000 kart için iade sorgusu 4,1 sn, düzenleme sorgusu 0,1 sn (makine yükü ~4)."
+  ],
+  "dogrulanmadi": [
+   "Devri Yenile başlatılıp oturumun hiçbir sayfası açılmadan Bitir denirse borç izi yazılmıyor, 220'ye inmiş müşteri yeni yılda yine 750 görünüyor (b8.txt, yalnız API ile üretildi). Ekranda oturum normalde açılıyor göründüğü için gerçek kullanımda bu yola düşülüp düşülmediği görülmedi.",
+   "'Boş' yazılan müşteride ÖDENMİŞ eski faturadan iade varsa sayı 2.5.7'den 50 TL farklı kalabiliyor (b4: 30 Kasım ESKİ 300, YENİ 250; b5: 15 Kasım ESKİ 150, YENİ 100). Fark iz olmadan da sürüyor; koddaki not S-258-62 = A'nın iade kuralını gösteriyor, karar metni okunmadı. Bulgu sayılmadı."
+  ],
+  "denenmeyen": [
+   "Ekran yürüyüşü ve mobil görünüm; yalnız cari kartının Gecikmiş Borç toplamı ve bakiyesi okundu (Cari Listesi, Vade Takip, raporlar okunmadı).",
+   "Binlerce carili dosyada ilk açılışın tamamı (yalnız iki sorgu ölçüldü).",
+   "İki şirket, yedekten geri yükleme, ilk açılışın yarıda kesilmesi, dönem kilidi, yetkisiz kullanıcı.",
+   "Değersiz Alacak'lı, çek / senetli, dövizli ve Excel'den gelmiş kartlı müşteri; peşinatlı fatura.",
+   "2.5.5 ve 2.5.6 ile devredilmiş dosya (yalnız 2.5.7 ile devir denendi); Devri Geri Al.",
+   "Önerilen düzeltmeler koda uygulanıp koşulmadı.",
+   "Yeni test dosyası ayrıca koşulmadı; yalnız okundu."
+  ],
+  "testDisi": [
+   "'Devredilmemiş dosya' testindeki 'Sonraki İş Küçüldü' yalnız karttan SONRA kesilmiş faturayı koruyor. Karttan ÖNCEKİ ilgisiz (ödenmiş ya da karta girmeyen) faturanın düzeltilmesi hiçbir testte yok; bu yüzden 1. bulgudaki gerileme yeşil geçiyor.",
+   "Yeni iki kartlı test yalnız Düzenle ve İade'yi sınıyor; İptal Et, başka cariye taşıma, Serbest Meslek Makbuzu ve devreden faturadan iade yok.",
+   "Yeni testin beklentisi '2.5.7 ne diyorsa o' (once = ESKİ'den okunan); 450 sabiti de 2.5.7'nin sayısı olarak doğrulanıyor. S-258-81 = A'nın aynı müşterideki sayısı (970 / 900) hiçbir yerde yazmadığı için iki kararın ters düştüğü testten görülmüyor."
+  ],
+  "yorumDegerlendirmesi": [
+   "SORU METNİ (S-258-144) kullanıcıyı yanıltabilir: '750 yazıyor … gecikmiş fazla görünür' deniyor. Eski 600'ün vadesi 2 Ekim'de dolduysa, S-258-81 = A'nın kuralıyla 15 Kasım'ın sayısı 970'tir (600 + 300 + 70); aynı işler baştan 2.5.8 ile yürütülünce program da 970 yazıyor (b6.txt 'B 220 600/900/970'; tam iadede 900). Yani 750 fazla değil eksik; A seçilince 450 olur ve vadesi geçmiş 600 TL bu müşteride görünmemeyi sürdürür. Metne şu eklenmeli: 'A'da eski 600'ün gecikmesi bu müşteride 2.5.7'deki gibi görünmez; hiç değişikliği olmayan aynı müşteride görünür (1.050)'. Soru eski borcun vadesini de söylemiyor; sayı ona bağlı.",
+   "'Karttan önceki bir faturası iade görmüş / tutarı değişmişse müşterinin BÜTÜN eski kartları bilinmiyor sayılır' yorumu karar metninden geniş: S-258-140 iadeli faturayı ve faturası düşürülmüş iki kartlı müşteriyi anlatıyor. Ödenmiş ya da karta girmeyen faturayı ve tek kartlı müşteriyi kapsaması S-258-81 = A ile çelişiyor (1. bulgu).",
+   "Aynı yorum iptali, taşımayı ve makbuzu saymadığı için de dar; paketin kendi ölçüsünde 'iptal edilmiş' yazıyor (2. bulgu).",
+   "'Karttan SONRA kesilmiş faturanın değişmesi kartı bilinmez yapmaz' doğru uygulanmış; tek ayrık hâl karttan önce taslak açılıp sonra kesilen fatura (created_at okunuyor)."
+  ],
+  "sonrakiSurume": [
+   "İlk açılıştaki iade sorgusu her kart için bütün iadeleri tarıyor (EXPLAIN: idx_invoices_status seçiliyor, idx_invoices_account değil): 2.000 iade × 3.000 kartta bir kereye mahsus 4,1 sn. Küçük düzeltme: sorguda '+r.status' ve '+r.kind' yazıp cari dizinini seçtirmek. 1. ve 2. bulgu için bu satırlara dokunulacaksa aynı anda yapılabilir."
+  ]
+ },
+ "gider-sirasi": {
+  "bulgular": [
+   {
+    "baslik": "Tutarı küçültülmüş kutulu ödemeden sonra yazılan kutulu ödemede gider fazla, borç yanlış (2.5.7'de ve önceki ağaçta doğruydu)",
+    "sinif": "YÜKSEK",
+    "ornek": "Ortağınızdan 1 Eylül'de 10.000 aldınız, 2 Eylül'de 6.000'lik mal aldınız, 5 Eylül'de 8.000 kutulu ödediniz. Tutarı yanlış yazmışsınız, 4.000'e düzelttiniz. 10 Eylül'de 5.000 daha kutulu ödediniz.",
+    "eski": "Bakiye -10.000, yeni ödemenin gideri 3.000, form açık borç 2.000 (doğru)",
+    "onceki": "Bakiye -10.000, gider 3.000, form açık borç 2.000 (doğru)",
+    "yeni": "Bakiye -12.000, gider 5.000; form 'açık borç 0' diyor. 770 de 2.000 fazla.",
+    "dogru": "Mal 6.000; 4.000'lik ödeme 4.000'ini kapattı, 2.000 açık. 5.000'in 2.000'i malı kapatır, 3.000'i gider. Borç = 10.000 + 6.000 - 9.000 + 3.000 = 10.000 (S-PG-3 = A, S-255-37 = A).",
+    "nerede": "yalnız yenide",
+    "yer": "server/lib/expense-payment.mjs:210-212 (orderedShares, kept); yeni çağıran openPayableAt 89-93; routes/accounts.mjs:1696, 1837, 2158",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar11/kos.sh gider-sirasi /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar11/gider-sirasi/a1.mjs yeni|onceki|eski ; ek belirtiler: aynı klasörde a2.mjs (K2, K2b, K3), d1.mjs (D2); rastgele: r1.mjs <ağaç> k3 33 110, sonra node fark.mjs k3 33 uzun",
+    "cikti": "yeni: YANLIŞ 1 küçültülen ödemeden sonra yeni işaretli: çıkan [-12000,0,5000] doğru [-10000,0,3000] form açık 0 | onceki ve eski: TAMAM ... [-10000,0,3000] form açık 2000. K3 (başka cariden taşınan kutulu ödeme): yeni [-12000,0,5000], onceki/eski [-10000,0,3000]. Rastgele k3 33, 110 dizi: son sayı doğru YENİ 73, ÖNCEKİ 88, ESKİ 89; ÖNCEKİ'ye göre bozulan adım 15, düzelen 0.",
+    "kok": "Ödeme küçültülünce borca giden pay (expense_open_minor) eski değerinde, 6.000'de kalır (mode keep). Yeni ödeme artık orderedShares ile ölçülüyor; orada eski ödemenin satırı 4.000 yerine saklı pay 6.000 tutarıyla konuyor ve olmayan 2.000 ile malı kapatıyor. Eski yol (payableAt) satırın gerçek tutarını okuyordu. 2.5.5-2.5.7'de küçültülmüş ödemeler de güncellemeden sonra buna girer.",
+    "duzeltme": "orderedShares'te pay ödemenin tutarını aşmasın: kept = Math.min(pay, keep(...)). Ayrı kopyada denendi: a1, K2, K2b, K3 doğru; k3 31'de 65/80 (ÖNCEKİ ile aynı sayı); gider-sirasi-258 26/26 geçti. Küçültülmüş ödemeli bir satır teste eklenmeli.",
+    "ucDurum": false,
+    "kullaniciyaSorulmali": false,
+    "celiski": "S-PG-3 = A, S-255-37 = A ve S-PG-8 = A'ya baktım; sonuç üçüne de aykırı. Yorumlardaki 'işaretli ödemenin tutarını SONRADAN düzeltmek öbür ödemeleri yeniden ölçmez' sınırı yazılmış ödemeler içindir; burada yeni yazılan ödeme yanlış ölçülüyor ve 2.5.7'de doğruydu. Bu hâliyle önerilen A başka bir sayıyı bozuyor. Kutuyu kaldırıp yeniden koyma yolu da son ödemede yürümüyor: K2b YENİ'de -12.000 kalıyor (ÖNCEKİ'de de -12.000, ESKİ'de doğru)."
+   },
+   {
+    "baslik": "146/3 eksik: kişide gerçek bir kutusuz ödeme varsa unutulan iki ödeme eskiden yeniye kutulanınca sayı yine yanlış",
+    "sinif": "ORTA",
+    "ornek": "1 Ekim'de 6.000'lik mal, 5 Ekim'de 10.000 aldınız, 6 Ekim'de 1.000 kutusuz ödediniz, 20 Ekim'de 7.000 kutulu. Unuttuğunuz 8 Ekim 5.000 ve 10 Ekim 3.000'i kutusuz yazıp kutularını eskiden yeniye koydunuz.",
+    "eski": "Borç 5.000; giderler 0 / 3.000 / 2.000",
+    "onceki": "Borç 5.000; giderler 0 / 3.000 / 2.000",
+    "yeni": "Borç 5.000; giderler 0 / 3.000 / 2.000. Önce yenisi kutulanırsa 10.000 (doğru).",
+    "dogru": "1.000 ve 5.000 malı kapatır; 3.000 ve 7.000'in tamamı gider. 16.000 - 16.000 + 10.000 = borç 10.000 (S-258-35 = A, S-258-136 = A: sıra sonucu değiştirmez).",
+    "nerede": "yenide düzeldi ama eksik",
+    "yer": "server/lib/expense-payment.mjs:17 (UNMARKED), 190, 224-227 (sharesBefore)",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar11/kos.sh gider-sirasi /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar11/gider-sirasi/a4.mjs yeni|onceki|eski",
+    "cikti": "yeni: YANLIŞ V kutusuz geri ödeme 1000, unutulan 2, eskisi önce: çıkan [-5000,0,3000,2000] doğru [-10000,0,3000,7000]; kutusuz 2000 ile çıkan [-6000,...] doğru [-10000,...]; 'yenisi önce' TAMAM [-10000,0,3000,7000]; son ödemenin kutusu kaldırılıp konunca TAMAM",
+    "kok": "20 Ekim ödemesinin payı, 6 Ekim'deki kutusuz ödeme varken, unutulanlar yokken ölçülmüştü. sharesBefore üç hâle bakıyor: bugünkü, yalnız kutusu konan yokken, BÜTÜN kutusuzlar yokken. Hiçbiri bu hâle denk gelmiyor ve ödeme 'arada başka kaydı değişmiş' sayılıp yerinde kalıyor.",
+    "duzeltme": "Karşılaştırmada bütün kutusuz ödemeler yerine, öbür ödemeden SONRA yazılmış (created_at) kutusuz ödemeler çıkarılsın. Denenmedi.",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": true,
+    "celiski": "S-258-136 = A ve S-258-139 = A ile aynı yönde, çelişki yok. 146-A 'üçü de düzelsin' diyor; 3. satır ancak kişide başka kutusuz ödeme yoksa (ya da sayılar denk gelirse) düzeliyor. Soru metninde söylenmeli ya da düzeltilmeli."
+   },
+   {
+    "baslik": "Eski ödemenin kutusu kalkınca arkadaki tek kutulu ödemenin gideri artmıyor: 146/1'in iki ödemeli hâli düzelmiyor",
+    "sinif": "ORTA",
+    "ornek": "1 Eylül'de 10.000 aldınız, 5 Eylül'de 12.000 kutulu ödediniz, 15 Eylül'de 4.000'lik mal aldınız, 20 Eylül'de 4.000 kutulu ödediniz. 5 Eylül'ün kutusunu kaldırdınız.",
+    "eski": "Ortağınız size 2.000 borçlu görünür (+2.000), 20 Eylül'ün gideri 0",
+    "onceki": "+2.000, gider 0",
+    "yeni": "+2.000, gider 0; kaydetmeden önceki cümle de öbür ödemeden söz etmiyor",
+    "dogru": "Kutusuz 12.000, 10.000'i geri verir ve malın 2.000'ini kapatır; 4.000'in 2.000'i mala, 2.000'i gidere. 14.000 - 16.000 + 2.000 = 0. Programın kendi ikizi (ilk kutu hiç konmamış) de 0 veriyor.",
+    "nerede": "ikisinde de",
+    "yer": "server/lib/expense-payment.mjs:244 (shiftsOf, moves: by === \"create\" ? (next - was) * sign > 0 || (sign > 0 && !undo && others.length > 0))",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar11/kos.sh gider-sirasi /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar11/gider-sirasi/a2.mjs yeni|onceki|eski (K1, K1b, K1 ikiz); rastgele: r1.mjs yeni k1 11 80, #79/0",
+    "cikti": "üç ağaçta: YANLIŞ K1 kutu kaldırma, iki ödeme (12.000 + 4.000): çıkan [2000,0,0] doğru [0,0,2000] söz undefined; TAMAM K1 ikiz: ilk kutu hiç konmamış [0,0,2000]; TAMAM K1b ikinci kutu kaldırılıp konunca [0,0,2000]. Rastgelede 6.000 kutulu · 5.000 mal · 2.000 alındı · 9.000 kutulu, ilk kutu kalkınca +4.000 (doğru -1.000), üçünde de.",
+    "kok": "Kutu kalkarken baştan kutulu yazılmış ödemenin borca giden payı yalnız artabiliyor. Azalması için önce başka bir ödemenin payı değişmiş olmalı (others.length > 0). Kutusu kalkan ödeme malı kendisi kapatınca sıradaki ilk ödemede bu koşul tutmuyor ve mal iki kez kapanmış kalıyor.",
+    "duzeltme": "Kutu kaldırmada (sign > 0, undo değil) payı önceki ölçüye uyan ödeme iki yöne de geçsin; others koşulu kalksın. Denenmedi, rastgele dizilerle bozulan sayısına bakılmalı.",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": true,
+    "celiski": "S-258-136 = A ('kaldırdığınızda … daha yeni işaretli ödemelerinin gider tutarı da yeniden hesaplanır') ile uyuşmuyor. 2.5.7'de de böyle, bu farkın bozduğu bir şey değil. Çıkış yolu var: ikinci ödemenin kutusunu kaldırıp yeniden koymak."
+   },
+   {
+    "baslik": "146/2 devredilmiş dosyada düzelmiyor: devirli ile devirsiz dosya artık ayrı sayı veriyor",
+    "sinif": "ORTA",
+    "ornek": "Kasım'da ortağınızdan 7.000 aldınız, 9.000 ödediniz, 2.000'lik mal aldınız, 9.000'in kutusunu sonradan koydunuz. Yıl devredildi. 20 Ocak 2027'de 11.000 kutulu ödediniz.",
+    "eski": "Devirli ve devirsiz -5.000, gider 9.000",
+    "onceki": "Devirli ve devirsiz -5.000, gider 9.000",
+    "yeni": "Devirsiz -7.000, gider 11.000 (doğru). Devirli -5.000, gider 9.000; form 'açık borç 2.000, alınan 5.000' diyor.",
+    "dogru": "Mal eski ödemenin 2.000'iyle kapanmıştır, 11.000'in tamamı gider: 9.000 - 20.000 + 7.000 + 11.000 = borç 7.000, iki dosyada da (S-255-37 = A, S-PG-6 = A, S-KD3-3 = a).",
+    "nerede": "yenide düzeldi ama eksik",
+    "yer": "server/lib/expense-payment.mjs:89-93 (openPayableAt) ve 188-215 (orderedShares): devirde geçen yılın ödemesi sırada yok, kalan borç açılış satırlarından okunuyor",
+    "betik": "bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar11/kos.sh gider-sirasi /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar11/gider-sirasi/d1.mjs yeni|onceki|eski (D1)",
+    "cikti": "yeni: TAMAM devirsiz D1 [[[0,7000,11000]],-7000] doğru -7000 | YANLIŞ devirli D1 [[[2000,5000,9000]],-5000] doğru -7000; onceki ve eski: iki dosyada da [[[2000,5000,9000]],-5000]",
+    "kok": "Borç sırası geçen yılın kutulu ödemesinin 2.000'ini alınan paradan düşüyor, malı açık bırakıyor. Devir bu hâli (2.000 açık borç, 5.000 alınan para) açılışa yazıyor. Yeni ölçü ancak ödemenin kendisi dosyadayken düzeltiyor.",
+    "duzeltme": "Devirde alınan para ile açık borcun açılışa ayrılması aynı sıralı ölçüyle yapılmalı. Bu, devir planına dokunan ayrı bir iş; küçük bir düzeltme görmedim.",
+    "ucDurum": true,
+    "kullaniciyaSorulmali": true,
+    "celiski": "S-KD3-3 = a (devirli = devirsiz) ile çelişiyor: önceden iki dosya aynı yanlış sayıyı veriyordu, şimdi ayrılıyor. Düzeltilmeyecekse 146 metnine ve bilinen sınırlara yazılmalı. Kilitli yılın ödemesinde kutuyu kaldırıp koyma yolu denenmedi."
+   }
+  ],
+  "okunan": "825465441 ile 5a69c5bf6 arasındaki farkın expense-payment.mjs, routes/accounts.mjs, gider-sirasi-258 ve gider-alinan-para-255 bölümlerini tam okudum. invoices.mjs ve plans.mjs farkına yalnız göz attım (öbür paketler). expense-payment.mjs: 1-330. satırlar. Çağıranlar: accounts.mjs'te yeni ödeme, düzeltme (cari değiştirme dahil), silme, geri yükleme, open-payable. Ekran: hof-accounts.js gider cümlesi. Arama sonucuna göre kutulu ödeme yazan başka sunucu yolu yok; toplu ödeme, Excel ve fatura formu openPayableAt'i kullanmıyor. obligation-queue.mjs'te yalnız keepMoney satırlarını gördüm, dosyayı baştan sona okumadım. Prensip belgesi §3 okundu.",
+  "denenen": [
+   "146'nın 1. ve 2. satırı kendi sayılarıyla YENİ'de doğru: -2.000 ve -7.000 (a1). 3. satır başka sayılarla (5.000 + 3.000 + 5.000) iki sırada da -10.000 (a3); kişide kutusuz 1.000'lik ödeme varken de bir örnekte doğru.",
+   "Rastgele diziler, YENİ ile ÖNCEKİ, model programdan ayrı elle yazıldı. Son sayısı doğru olan dizi (YENİ / ÖNCEKİ): k1 tohum 11 78/74, k1 12 98/95, k2 21 71/69, k2 22 84/81, k4 41 75/74, k5 51 61/61. Bu altı koşuda ÖNCEKİ'ye göre bozulan 0, düzelen adım toplam 20 (5+4+2+8+1+0).",
+   "Tutar küçültmeli diziler (YENİ / ÖNCEKİ): k3 31 64/65, bozulan 1; k3 33 73/88, bozulan 15, düzelen 0. Bakılan örneklerin hepsi 1. bulgunun kökünden.",
+   "ESKİ ile karşılaştırma: k1 11, k2 21, k3 31, k3 33, k4 41, k5 51. k5 51'de ESKİ doğruyken YENİ yanlış 3 adım var, hepsi tek dizide (#37) ve ÖNCEKİ ile aynı; geriye tarihli ödemeden sonra eklenen mal, bilinen sınır.",
+   "Formun söylediği gider = yazılan gider: bütün rastgele dizilerin son kutulu ödemesinde ayrılan 0.",
+   "Mutabakat bütün rastgele koşularda ve a2'de tamam.",
+   "Parası sonradan geri dönmüş ödeme, aynı gün yazılan kayıtlar, tarihi malın önüne alınan ödeme, borcu silinen ya da küçülen kişi, arada verilen çek: YENİ'de bozulan görülmedi; borcu silinen kişide sayı doğruya yaklaşıyor ya da doğru oluyor.",
+   "Kılavuz yolu (ilk kutuyu kaldırıp yeniden koymak) M1, M2 ve K2c'de üç ağaçta da doğru sayıyı veriyor.",
+   "Hiç para alınmamış kişide küçültme + yeni kutulu ödeme üç ağaçta aynı ve doğru.",
+   "Devirli ve devirsiz dosya üç hücreyle denendi: D2 devirlide doğru, D3 iki dosyada da doğru; D1 4. bulgu, D2 devirsiz 1. bulgu.",
+   "Paketin testi gider-sirasi-258 yalnız 1. bulgunun deneme düzeltmesi konmuş kopyada koşuldu: 26/26. Kopya silindi."
+  ],
+  "dogrulanmadi": [
+   "Kutu KONURKEN baştan kutulu ödemenin borca giden payı artması gerekiyorsa artmıyor gibi görünüyor (r1 k5 51 #59: YENİ ve ÖNCEKİ -2.000, modelim 0). Ayrı, elle hesaplı örnekle üretmedim; 3. bulguyla aynı satırdaki yön koşulundan kaynaklanıyor olabilir.",
+   "Kutusuz eklenen geriye tarihli ödeme öbür kutulu ödemenin payını bayat bırakıyor (r1 k2 21 #46). Üç ağaçta da aynı; kod yorumundaki 'kutusuz eklenen ödeme öbürlerini yeniden ölçmez' sözüne uyduğu için bulgu yazmadım."
+  ],
+  "denenmeyen": [
+   "Ekranda (tarayıcıda) form cümlesi; yalnız sunucunun yanıtı okundu",
+   "139'un beş satırı ayrı betikle üç ağaçta koşulmadı; paketin testi deneme kopyasında geçti, değişmemiş YENİ ağaçta o test dosyasını koşmadım",
+   "İadesi olan kişi ve 'Karşılığını Yaz' ile yazılmış ödeme: yalnız koddan okundu, betik yok",
+   "Kilitli dönemde öbür ödemenin yerinde kalması; Devri Yenile; ikinci devir",
+   "2.5.7'nin gerçek koduyla üretilip güncellenmiş veri dosyası",
+   "İki kişi aynı anda, yedekten geri yükleme, iki şirket, yetkisiz kullanıcı",
+   "Kasa ve banka toplamları ayrıca karşılaştırılmadı; 770 ile karşılık satırları için yalnız Mutabakat okundu",
+   "İki önceki ağaç (y8) koşulmadı",
+   "Çok kutulu ödemesi olan kişide hız",
+   "2., 3. ve 4. bulgunun düzeltme önerileri"
+  ],
+  "testDisi": [
+   "gider-sirasi-258'de tutarı küçültülmüş kutulu ödeme hiç yok; 1. bulgu bu yüzden bütün testlerden geçiyor.",
+   "'Unutulan İKİ eski ödeme' testinde kişide başka kutusuz ödeme yok ve son ödeme (4.000) malın (6.000) içinde kaldığı için payı tam tutarına eşit. Bu kolay veri: son ödeme 7.000, araya 1.000 kutusuz konunca aynı kod düşüyor.",
+   "'Eski ödemenin kutusu kalkınca arkadaki iki ödeme' testinde ortadaki ödeme hep payını değiştiriyor. Tek ödemeli hâl (3. bulgu) sınanmıyor; others.length > 0 koşulu testi bu veriyle geçiriyor.",
+   "Yeni ölçünün devredilmiş dosyadaki hâli sınanmıyor (4. bulgu)."
+  ],
+  "yorumDegerlendirmesi": [
+   "146'nın 2. satırında karar metnine uyan sayı 7.000'dir. 7.000 alındı, 8 Eylül'de 9.000 ödendi: kutu sonradan konunca alınan 7.000 borç kalır (S-255-37), artan 2.000 sonra alınan malı kapatır (S-PG-6), gider 7.000. 26 Eylül'de açık borç yok, 11.000'in tamamı gider: 9.000 - 20.000 + 18.000 = borç 7.000. 5.000 diyen model aynı 2.000'lik malı iki ödemeye birden kapattırıyor.",
+   "'İşaretli ödemenin tutarını sonradan düzeltmek öbür ödemeleri yeniden ölçmez' yorumu 1. bulguyu açıklamaz: yanlış ölçülen, düzeltmeden sonra yazılan YENİ ödemedir.",
+   "S-258-137 = A'nın 1. örneğinin sayısı değişiyor: tarihi ileri alınan 8.000 borçtan sonra yazılan kutulu 20.000'le borç artık 42.000 değil 50.000. Yön doğru, ama kullanıcı 'böyle kalsın' demişti; 146 metninde bir cümleyle söylenmeli. Testin üstündeki 'sonraki ödeme eklenince de yerinde kalır' yorumu da artık yalnız eski ödemenin gideri için doğru.",
+   "146-A'nın 'Üçü de düzelsin; hazır' sözü bu hâliyle tam değil: 1. satırın iki ödemeli hâli, 2. satırın devirli hâli ve 3. satırın kutusuz ödemeli hâli yanlış kalıyor; ayrıca 1. bulgu 2.5.7'de doğru olan bir sayıyı bozuyor. Kullanıcıya sorulmadan önce en az 1. bulgu kapanmalı."
+  ],
+  "sonrakiSurume": [
+   "Küçültülen ödemede saklanan pay (expense_open_minor) ödemenin tutarını aşabiliyor; bu alanı okuyan başka yerler için bir değişmez denetimi düşünülebilir."
+  ]
+ }
+}
