@@ -90,6 +90,29 @@ describe("2.5.8 — Gider Ödemesi: kutuların işaretlenme sırası sonucu değ
     esit([await hal(yanlis, y1), await hal(dogru, eski, d1)], [[-12000, 0], [-10000, 2000, 4000]]);
   });
 
+  // S-258-137 = A (BİLİNEN SINIR): kapattığı borcun tarihi ya da kendisi sonradan değişen ödeme yerinde kalır, sonraki ödeme eklenince de; kılavuzdaki yol (kutuyu kaldırıp yeniden koymak) doğrusunu verir.
+  it("kapattığı borç sonradan ileri alınan ya da silinen ödeme yerinde kalır (42.000); kutusu kaldırılıp konunca 50.000", async () => {
+    const c = await kisi();
+    await al(c, 50000, "2026-09-02");
+    const borc = (await go.alacak(c, 8000, "2026-09-05")).entryId;
+    const eski = await giderYaz(c, 20000, "2026-09-26");
+    await go.duzelt(c, borc, { kind: "credit", amount: 8000, date: "2026-09-27", note: "x" });
+    const yeni = await giderYaz(c, 20000, "2026-10-26");
+    esit(await hal(c, eski, yeni), [-42000, 12000, 12000], "tarihi ileri alındı");
+    await kutu(c, eski, false);
+    await kutu(c, eski);
+    esit(await hal(c, eski, yeni), [-50000, 20000, 12000], "kutu kaldırılıp konunca");
+    const d = await kisi();
+    await al(d, 50000, "2026-09-02");
+    const silinen = (await go.alacak(d, 8000, "2026-09-05")).entryId;
+    const tek = await giderYaz(d, 20000, "2026-09-26");
+    await go.sil(d, silinen);
+    esit(await hal(d, tek), [-42000, 12000], "borç silindi");
+    await kutu(d, tek, false);
+    await kutu(d, tek);
+    esit(await hal(d, tek), [-50000, 20000], "kutu kaldırılıp konunca");
+  });
+
   it("para alınmamışsa, iadesi varsa ve karşılığı ayrıca yazıldıysa öbür ödemeye dokunulmaz", async () => {
     const c = await kisi("Para Alınmamış");
     await go.alis(c, 6000, "2026-10-05");

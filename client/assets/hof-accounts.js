@@ -1291,11 +1291,11 @@
     const owes = balance > 0.005;
     // Cariden alınmış, geri verilmemiş para açık borç sayılmaz (S-255-37 = A): işaretli ödeme onu kapatmaz, işaretsiz ödeme kapatır. received: ödeme günündeki tutarı (yeni ödemede).
     let received = 0;
-    // Kutu konunca ya da kalkınca kaydın sonucu sunucudan ({ key, expense, received, returned, others }; key: kutu, sorulan tarih ve tutar). expense: Düzelt'te kutusu yeni işaretlenen ödemede
+    // Kutu konunca ya da kalkınca kaydın sonucu sunucudan ({ key, expense, received, returned, others }; key: sorulan tarih ve tutar). expense: Düzelt'te kutusu yeni işaretlenen ödemede
     // yazılacak gider; others: gideri de değişecek öbür işaretli ödemeler. Yanıt yoksa cümle tutar söylemez.
     let preview = null;
     const boxChange = data => (marked ? (data.expense && !data.invoiceId ? "" : "clear") : data.expense ? "set" : "");
-    const previewKey = data => `${boxChange(data)}|${data.date}|${formAmount(data.amount)}`;
+    const previewKey = data => `${data.date}|${formAmount(data.amount)}`;
     // Gideri olmayan ödemenin yalnız bir kısmı sonradan alınan parayla döndüyse kalanı açık borcu kapatmıştır.
     const withDebt = amount => (preview.returned < amount ? "açık borcunuzla ve " : "");
     let covered = false;

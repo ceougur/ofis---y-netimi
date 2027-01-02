@@ -290,7 +290,7 @@ try {
       await o.form(ortak, { entry: id });
       await page.click(`${UST} .hof-check:has([name="expense"])`);
       await page.selectOption(`${UST} [name="expenseCode"]`, "salary");
-      await page.waitForFunction(sel => document.querySelector(sel)?.innerText.includes("gider karşılığı yazıl"), NOT);
+      await page.waitForFunction(sel => { const metin = document.querySelector(sel)?.innerText.trim(); return metin && !metin.startsWith("Açık borcunuzu aşan kısım"); }, NOT); // sunucunun yanıtı
     };
     await isaretle(yeni);
     ok(!(await o.metin(NOT)).includes("tarihli"), `yenisi işaretlenirken öbür ödeme yazmaz: ${await o.metin(NOT)}`);
