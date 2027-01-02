@@ -861,9 +861,9 @@ const trimless = prepaid => {
 // Ters kayıtta yalnız ÖDEME kapanışı sayılır: iki yükümlülük kaleminin NET görünümdeki netleşmesi (karar (5) — alış faturası satış borcuna) ödeme değildir; Mahsup Et onu geçersiz kılar
 // (karar (5) "karşı yönlü iki fatura birbirini yalnız Mahsup Et ile kapatır"; S-T2-1 = B — devir-d3-mahsup-borc B4: kilitli dönemde satışla netleşmiş alışa K sonrası Mahsup Et).
 const freeClosedBy = (target, lock) => (target ? target.closures.filter(c => (c.mode === "auto" || c.mode === "locked") && c.date <= lock && (!c.reverse || !c.payer?.due)).reduce((sum, c) => sum + c.amount, 0) + undoneBy(target, row => row.date <= lock && row.by.born > lock) : 0);
-// S-258-122: iadenin artanı kendi tarafının borcunu kapatırken o borcun karşı tarafla (alış, Alacak Yaz) netleşmesini çözer (payOwn). Ölçüm geçişinde iadenin tamamı artan gibi gelir; iadeden ÖNCE
-// netleşmiş tutar bu yüzden ayrıca sayılır.
-const undoneBy = (target, counts) => (target.undone || []).reduce((sum, row) => (row.by.kind === "note" && counts(row) ? sum + row.amount : sum), 0);
+// S-258-122: bağsız kayıt (para, iadenin artanı) kendi tarafının borcunu kapatırken o borcun karşı tarafla (alış, Alacak Yaz) netleşmesini çözer (payOwn). Çözülen tutar o kayıttan ÖNCE kapalıydı: kilit
+// günündeki kapanışa ayrıca sayılır.
+const undoneBy = (target, counts) => (target.undone || []).reduce((sum, row) => (counts(row) ? sum + row.amount : sum), 0);
 // 2.5.2 KİLİT TUR 4b-2 — S-KS35-6 = A: Mahsup Et'in kilitli tarafının kilit anındaki kapanışı NET görünümde netleşmeyi de sayar (kararın örneği: alış satışla netleşmişti — "bağsız S1'in
 // 150'sini kapatır"). Yalnız Mahsup Et'in tek taraflı kilit sınırında (lockLinks `netting`); öbür bağlarda ölçü AYNEN (yukarıdaki).
 const lockClosedBy = (target, link) => (link.netting ? (target ? target.closures.filter(c => (c.mode === "auto" || c.mode === "locked") && c.date <= link.lock).reduce((sum, c) => sum + c.amount, 0) : 0) : freeClosedBy(target, link.lock) + paidBefore(target, link));

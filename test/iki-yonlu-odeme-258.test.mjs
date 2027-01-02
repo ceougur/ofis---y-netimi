@@ -60,10 +60,21 @@ const stokIade = (gun, tutar) => elle(gun, async (p, o) => {
   await p.ok("stoktan iade", p.api.post(p.w(`stock/${o.urun}/moves`), { kind: "in", reason: "return", qty: String(tutar / 10), unitPrice: "10", pay: "account", accountId: o.C, date: g(gun) }));
 });
 const FAZLA = [parcaliFatura("04.09", 12000, "01.10"), tahsilat("09.09", 12000), parcaliAlis("31.10", 8000, "15.11"), odeme("10.11", 8000), iade("20.11", 1, 3000)];
+const kart = (gun, toplam, taksitler) => elle(gun, async (p, o) => {
+  const { id } = await p.ok("kart", p.api.post(p.w("plans"), { name: "Elle", registeredOn: g(gun), total: String(toplam), accountId: o.C, mode: "manual", coversBalance: true }));
+  for (const [vade, tutar] of taksitler) await p.ok("taksit", p.api.post(p.w(`plans/${id}/items`), { dueDate: g(vade), amount: String(tutar) }));
+});
+const NISAN = { bakiye: 6000, gecikmis: 0, takvim: [], vadeTakip: ["2027-04-17 6000"] };
 const YENI_YIL = {
-  "iade yeni satıştan önce": [...FAZLA, iade("20.01", 0, 6000), fatura("03.02", 9000, "17.04")],
-  "iade yeni satıştan sonra": [...FAZLA, fatura("03.02", 9000, "17.04"), iade("11.02", 0, 6000)],
-  "stoktan iade": [...FAZLA, stokIade("20.01", 6000), fatura("03.02", 9000, "17.04")],
+  "iade yeni satıştan önce": { adim: [...FAZLA, iade("20.01", 0, 6000), fatura("03.02", 9000, "17.04")], ...NISAN },
+  "iade yeni satıştan sonra": { adim: [...FAZLA, fatura("03.02", 9000, "17.04"), iade("11.02", 0, 6000)], ...NISAN },
+  "stoktan iade": { adim: [...FAZLA, stokIade("20.01", 6000), fatura("03.02", 9000, "17.04")], ...NISAN },
+  // Alış 2.500, kartın 1.500'ü ve ikinci satışın 1.000'iyle netleşmişti. Ocakta ikinci satışa 2.000 alınır (1.000'i alışla kapanmış kısmın yerine geçer), iki taraf da mal iade eder:
+  // ilk iş 1.500 − 500, ikinci satış 3.000 − 2.000, alış 2.500 − 1.000. Alışın 1.500'ü önce kartın 1.000'ini karşılar; ikinci satıştan 500 açıktır. Bağlı paranın açtığı netleşme sayılmayınca bu 500 görünmüyordu.
+  "satış iadesi, faturaya tahsilat, alış iadesi": {
+    adim: [parcaliFatura("02.09", 1500, "05.12"), kart("02.09", 1500, [["10.12", 1000], ["15.02", 500]]), parcaliFatura("03.09", 3000, "25.01"), parcaliAlis("20.09", 2500, "20.10"), iade("10.01", 0, 500), faturaya("11.01", 1, 2000), iade("12.01", 2, 1000)],
+    bakiye: 500, gecikmis: 500, takvim: ["2027-01-25 500"], vadeTakip: ["2027-01-25 500"],
+  },
 };
 
 /** Aynı carinin bütün ekranları: Açık Faturalar, kart (bakiye, Gecikmiş, hatırlatma), takvim ve Vade Takip. */
@@ -103,8 +114,8 @@ describe("2.5.8 S-258-122 = A — ödeme önce kendi tarafının borcunu kapatı
   });
   for (const [kip, secenek] of [["açık dönem", { kilit: false }], ["31.12 kilitli", { kilit: true }], [`${DEVIR_GUNU} günü devredilmiş`, { devirli: true }]]) it(`yeni yılda gelen iade, fazla ödememizle eşleşir — ${kip}`, async () => {
     const r = {};
-    const hucreler = Object.fromEntries(Object.entries(YENI_YIL).map(([ad, adim]) => [ad, { adim: [...adim, elle("27.02", async (p, o) => { r[ad] = await oku(p, o); })] }]));
+    const hucreler = Object.fromEntries(Object.entries(YENI_YIL).map(([ad, { adim }]) => [ad, { adim: [...adim, elle("27.02", async (p, o) => { r[ad] = await oku(p, o); })] }]));
     await kos({ devirli: false, ...secenek, hucreler, okumalar: [], raporlu: false });
-    for (const ad of Object.keys(YENI_YIL)) assert.deepEqual([ad, r[ad].bakiye, r[ad].gecikmis, r[ad].hatirlatma, r[ad].takvim, r[ad].vadeTakip], [ad, 6000, 0, 0, [], ["2027-04-17 6000"]]);
+    for (const [ad, h] of Object.entries(YENI_YIL)) assert.deepEqual([ad, r[ad].bakiye, r[ad].gecikmis, r[ad].hatirlatma, r[ad].takvim, r[ad].vadeTakip], [ad, h.bakiye, h.gecikmis, h.gecikmis, h.takvim, h.vadeTakip]);
   });
 });

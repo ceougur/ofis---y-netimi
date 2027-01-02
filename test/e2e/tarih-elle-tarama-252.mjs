@@ -58,7 +58,9 @@ const closeModals = async () => {
   for (let i = 0; i < 6 && (await page.$(MODAL)); i += 1) {
     await page.keyboard.press("Escape");
     await page.waitForTimeout(300);
-    const discard = await page.$(`${TOP} [data-answer="discard"], ${TOP} [data-answer="no"]`);
+    // Kaydedilmemiş form sorar ("Kaydetmeden Kapat" = discard / yes); "Forma Dön" denirse form açık kalır, yeni form açılırken soru yeniden gelir (S-258-57).
+    const sorar = await page.evaluate(sel => /Kaydedilmemiş|Kapatılsın mı/.test(document.querySelector(sel)?.innerText || ""), TOP);
+    const discard = await page.$(sorar ? `${TOP} [data-answer="discard"], ${TOP} [data-answer="yes"]` : `${TOP} [data-answer="no"]`);
     if (discard) await discard.click().catch(() => null);
   }
 };
