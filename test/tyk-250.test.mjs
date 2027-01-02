@@ -36,13 +36,14 @@ describe("TYK — vade ve gecikmiş (S1, M1f)", () => {
   });
   // EK-1 §1 (BAŞ MİMAR M1a; madde 1 "müşteriye para iadesi (T-09)" borç kalemi; madde 5 gecikmiş = Σ açık borç kalemi): netleşmemiş borç yönlü bağsız ödeme de açık borç
   // kalemidir, vadesi kendi günü (S1). Örnek (cari kâhini c13 S1): satış 500 (01.05) · 01.06 aynı gün elle Alacak 300, faturasız stok iadesi 300, müşteriye Ödeme 300 →
-  // bakiye 200; Alacak satışla netleşir (karar (5)), iade kalan 200'ü ve 100 avans, Ödeme avansı kapatır ve 200 açık borç kalemi kalır → 02.06'dan itibaren gecikmiş 200.
+  // bakiye 200; Alacak satışla netleşir (karar (5)). S-258-133 = A: aynı gün verilen Ödeme de önce kendi tarafının borcunu (iadeyi) kapatır, satıştan vadesi geçmiş 200 kalır → ödeme gününden
+  // itibaren gecikmiş 200 (2.5.7'de ödeme günü 0, ertesi günden 200).
   // (Yalnız yükümlülük rolü sayılsaydı gecikmiş 0 olurdu — bakiye 200, vadesi geçmiş satış.) Rapor: KULLANICIYA SORULMALI (tedarikçiye avans da sayılır).
   it("gecikmiş: netleşmemiş bağsız ödeme de açık borç kalemidir (EK-1 §1 T-09) — vadesi geçmiş satış gecikmişten kaybolmaz", () => {
     const stokIade = (id, date, amount) => ({ id, origin: "stock", stockReason: "return", kind: "in", date, at: at(date, seq++), debit: 0, credit: amount, label: "Stok İadesi" });
     const r = build({ docs: [sale("F1", "2026-05-01", 500)], lines: [alacak("A1", "2026-06-01", 300), stokIade("I1", "2026-06-01", 300), odeme("O1", "2026-06-01", 300)], dueDates: new Map([["A1", "2026-06-18"]]), today: "2026-06-10" });
     assert.equal(r.items.reduce((s, i) => s + (i.side === "receivable" ? i.remaining : -i.remaining), 0), 200, "Σ kalem = bakiye 200");
-    assert.equal(gecikmis(r, "2026-06-01"), 0, "ödeme günü gecikmiş değil (M1f)");
+    assert.equal(gecikmis(r, "2026-06-01"), 200, "ödeme günü de: vadesi geçmiş satışın 200'ü (S-258-133)");
     assert.equal(gecikmis(r, "2026-06-10"), 200, "vadesi geçmiş 200 gecikmişte");
     const av = build({ lines: [odeme("AV", "2026-03-01", 1000), borc("B", "2026-03-02", 200)], today: "2026-03-10" });
     assert.equal(gecikmis(av, "2026-03-10"), 1200, "tedarikçiye avans da açık borç kalemi (EK-1 §1; KULLANICIYA SORULMALI)");

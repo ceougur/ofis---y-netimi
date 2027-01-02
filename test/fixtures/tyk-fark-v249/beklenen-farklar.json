@@ -1,5 +1,5 @@
 {
- "aciklama": "v2.4.9 (fikstür v249.json) → bugünkü kod farkları; her biri karar numarasıyla. B1 (05.11 17:16 'hepsi A' (1): gecikmiş borç = vadesi geçmiş bütün açık borç kalemleri; v2.4.9 kolonu yalnız geciken taksit). S110 satırları tur 2b-2'de kapanacak (o turda listeden çıkar, yerine v2.4.9 ile aynı sayılar). · Tur 2b-2 (11.11.2026): S110 = A ile I / M / N sınıflarının kart farkları KAPANDI (kartlar v2.4.9 gibi taksitlerini taşıyor); M / N'de kalan farklar S110 örneğinin kendi sayıları + B1 / S1 / S91; J2 S101; T1 Y2. · Tur 2b-2 fikstüre U01–U15 sınıfları eklendi (kararların kendi örnekleri, v2.4.9 gerçek koduyla); U01 (S95), U02 (S97 aynı gün), U06 (S103) v2.4.9 ile birebir. Kapanış düzeltme turu (12.11.2026): V1–V4 (açılıştan sonra değişen satış kartı; Kartı Kapat) — 15 fark.",
+ "aciklama": "v2.4.9 (fikstür v249.json) → bugünkü kod farkları; her biri karar numarasıyla. B1 (05.11 17:16 'hepsi A' (1): gecikmiş borç = vadesi geçmiş bütün açık borç kalemleri; v2.4.9 kolonu yalnız geciken taksit). S110 satırları tur 2b-2'de kapanacak (o turda listeden çıkar, yerine v2.4.9 ile aynı sayılar). · Tur 2b-2 (11.11.2026): S110 = A ile I / M / N sınıflarının kart farkları KAPANDI (kartlar v2.4.9 gibi taksitlerini taşıyor); M / N'de kalan farklar S110 örneğinin kendi sayıları + B1 / S1 / S91; J2 S101; T1 Y2. · Tur 2b-2 fikstüre U01–U15 sınıfları eklendi (kararların kendi örnekleri, v2.4.9 gerçek koduyla); U01 (S95), U06 (S103) v2.4.9 ile birebir; U02 (S97 aynı gün) 2.5.8'e kadar birebirdi, S-258-133 = A ile iki fark. Kapanış düzeltme turu (12.11.2026): V1–V4 (açılıştan sonra değişen satış kartı; Kartı Kapat) — 15 fark.",
  "farklar": [
   {
    "cari": "TYKF B Stok Kısmi",
@@ -437,17 +437,17 @@
    "cari": "TYKF U04 S102 İki Karşı Kalem",
    "alan": "vadeTakip",
    "eski": "[]",
-   "yeni": "[\"account|Ödenecek Borç|300|2026-10-09|out\"]",
-   "karar": "S102 + S91",
-   "not": "tur 2b-2 (yeni sınıf, v2.4.9 gerçek koduyla üretildi): S102 = A'nın örneği: önceki günün karşı kalemi (X 300) açılır, aynı günün (Y) netleşmesi kalır, müşterinin avansı 300 (kalem değil). v2.4.9: kalem yok."
+   "yeni": "[\"account|Ödenecek Borç|300|2026-10-09|out\",\"account|Ödenecek Borç|300|2026-10-10|out\"]",
+   "karar": "S-258-133",
+   "not": "aynı gün alınan para önce kendi faturasını kapatır: ikinci karşı kalem de (10.10) ödenecek durur (2.5.7'ye kadar S102 = A: yalnız önceki günün kalemi açılıyordu)"
   },
   {
    "cari": "TYKF U04 S102 İki Karşı Kalem",
    "alan": "zil",
    "eski": "[]",
-   "yeni": "[\"account|Ödenecek Borç|300|overdue\"]",
-   "karar": "S102 + S91",
-   "not": "tur 2b-2 (yeni sınıf, v2.4.9 gerçek koduyla üretildi): S102 = A'nın örneği: önceki günün karşı kalemi (X 300) açılır, aynı günün (Y) netleşmesi kalır, müşterinin avansı 300 (kalem değil). v2.4.9: kalem yok."
+   "yeni": "[\"account|Ödenecek Borç|300|overdue\",\"account|Ödenecek Borç|300|overdue\"]",
+   "karar": "S-258-133",
+   "not": "aynı gün alınan para önce kendi faturasını kapatır: ikinci karşı kalem de (10.10) ödenecek durur (2.5.7'ye kadar S102 = A: yalnız önceki günün kalemi açılıyordu)"
   },
   {
    "cari": "TYKF U05 S98 Verilen Avans",
@@ -1088,6 +1088,22 @@
    "yeni": "\"1000|0\"",
    "karar": "S129 = A + S50",
    "not": "2.5.7 (A32): Mevcut Borç kartının taksitlere bölünmemiş kısmı da kart seçilmeden gelen parayla kapanır; borcun tamamı ödendi: Tahsil Edilen 1.000, Kalan 0, kart Bitti (S129 = A \"Kalan 0 · Tamamlandı\"). v2.4.9 kartın kendi hesabını gösteriyordu."
+  },
+  {
+   "cari": "TYKF U02 S97 Aynı Gün",
+   "alan": "vadeTakip",
+   "eski": "[]",
+   "yeni": "[\"account|Ödenecek Borç|300|2026-10-10|out\"]",
+   "karar": "S-258-133",
+   "not": "aynı gün alınan para önce kendi faturasını kapatır: borç ödendi, müşterinin 300 alacağı ödenecek görünür (fatura listesi ve ertesi günkü tahsilatla, U03, aynı)"
+  },
+  {
+   "cari": "TYKF U02 S97 Aynı Gün",
+   "alan": "zil",
+   "eski": "[]",
+   "yeni": "[\"account|Ödenecek Borç|300|overdue\"]",
+   "karar": "S-258-133",
+   "not": "aynı gün alınan para önce kendi faturasını kapatır: borç ödendi, müşterinin 300 alacağı ödenecek görünür (fatura listesi ve ertesi günkü tahsilatla, U03, aynı)"
   }
  ]
 }
