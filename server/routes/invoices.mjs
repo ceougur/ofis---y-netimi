@@ -912,6 +912,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (!inTx) settledCache = out;
     return out;
   }
+  /** Carilerin satırlarında iz bırakmayan bir yazımdan sonra (Mevcut Borç kartının açılış izi — routes/plans.mjs nameCoverDebts) borç sırası önbellekten okunmaz, yeniden kurulur. */
+  const forgetSettled = accountIds => {
+    for (const id of accountIds) settledCache.prints?.set(id, "");
+  };
   // Cari başına parmak izi: cari satırları (+ stok hareketinin nedeni), faturalar, kartlar, kart hareketleri, taksitler, çek olayları (evrakın carisi, ciro edilen, olayın
   // carisi), mahsup fişleri, şüpheli kayıtları ve carinin silinmesi — her biri GROUP BY ile tek sorgu. Tablo yoksa (göç öncesi veri) null → bütün cariler.
   // Ç5-B tur 2a (Y-3): iz kuyruğun okuduğu BÜTÜN kolonları kapsar ve "hiçbir carinin izi değişmedi → önbellek korunur" kuralı buna dayanır (allSettled). Her satırdan kolonların
@@ -7809,5 +7813,5 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     doc.paymentDraft = {};
     return writeDraft(user, doc);
   }
-  return { restoreOffset, prepareRepeats: safeRepeats, writeOffGuardOf, stockReturnGuardOf, returnCuts, pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, searchItems, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
+  return { restoreOffset, prepareRepeats: safeRepeats, writeOffGuardOf, stockReturnGuardOf, returnCuts, pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, forgetSettled, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, searchItems, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
 }
