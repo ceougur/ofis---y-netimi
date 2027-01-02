@@ -2897,6 +2897,81 @@ class BakimB28(unittest.TestCase):
         self.assertEqual({x["fatura"]: x["kalan"] for x in r["raporlar"]["af"]}, {"FA": 20000, "FB": 50000})
 
 
+class BakimB29(unittest.TestCase):
+    """Kâhin bakımı 29 / K-D 17 (README İ29-1 … İ29-13). Beklenenler ELLE (kuruş)."""
+    kos, redler, sus = BakimB23.kos, BakimB23.redler, BakimB23.sus
+    F1, F2 = E._f29("F1", "C1", 100000, 20000, "2026-02-15"), E._f29("F2", "C1", 100000, 10000, "2026-03-15")
+    AL, D = E._al27("S", "C1", 110000, "2026-04-01"), E._d29("D", "2026-05-10", "C1", "S")
+    Z = [E._ko29("ko", "2026-05"), E.R("g", "gecikmis", cari="C1", tarih="2026-05-11")]
+
+    def oku(self, ols):
+        r = self.kos(ols + self.Z)
+        acik = {}
+        for x in r["raporlar"]["g"]["detay"]:        # Çıkar'ın döndürdüğü kısım ayrı satırdır
+            acik[x["kalem"]] = acik.get(x["kalem"], 0) + x["kalan"]
+        return r["raporlar"]["ko"]["indirilecek"], acik, self.redler(r)
+
+    def test_onceki_surumun_satiri_eski_kuralda(self):
+        # 1.100 = F2. Yeni: F2, KDV 100, F1 1.200 açık. Önceki sürümde yazılmış satır ("eskiler değişmez"): vadesi önce gelen F1'den: 110000 × 20000 ÷ 120000 = 18333; F1 100 + F2 1.100
+        self.assertEqual(self.oku([self.F1, self.F2, self.AL, self.D]), (10000, {"fatura:F1": 120000}, []))
+        self.assertEqual(self.oku([self.F1, self.F2, self.AL, dict(self.D, yedekten=True)]), (18333, {"fatura:F1": 10000, "fatura:F2": 110000}, []))
+
+    def test_faturada_ret_ve_sinir(self):
+        # 1.200'lüğün 400'ü değersiz, müşterinin 5.000 borcu var: 800,01 iade red, 800 kabul (sonra açık 0, borç 5.000); fatura 399,99'a inemez, 400'e iner; silinmez
+        bas = [E._by29("B", "2026-01-05", "C1", 500000, "2026-06-30"), dict(self.F1, M=120000, K=0), E._al27("S", "C1", 40000, "2026-04-01"), dict(self.D, tutar=40000)]
+        iade = o("satis_iade_faturasi", "2026-05-10", id="I", cari="C1", M=80001, K=0, asil_fatura="F1")
+        self.assertEqual(self.oku(bas + [iade])[1:], ({"fatura:F1": 80000}, ["BORC_DEGERSIZ"]))
+        self.assertEqual(self.oku(bas + [dict(iade, M=80000)])[1:], ({}, []))
+        self.assertEqual(self.oku(bas + [dict(iade, M=30000), dict(iade, id="I2", M=50001)])[1:], ({"fatura:F1": 50000}, ["BORC_DEGERSIZ"]))
+        self.assertEqual(self.oku(bas + [o("duzenle", kaynak="F1", degisiklik={"M": 39999})])[1:], ({"fatura:F1": 80000}, ["BORC_DEGERSIZ"]))
+        self.assertEqual(self.oku(bas + [o("duzenle", kaynak="F1", degisiklik={"M": 40000})])[1:], ({}, []))
+        self.assertEqual(self.oku(bas + [o("sil", kaynak="F1")])[1:], ({"fatura:F1": 80000}, ["BORC_DEGERSIZ"]))
+
+    def test_suphelinin_altina_indiren_duzeltme(self):
+        # 500 borç, 400 şüpheli (değersiz yok): 400'e iner (eşitlik), 399,99'a inmez; yukarı düzeltme serbest
+        bas = [E._by29("B", "2026-01-05", "C1", 50000, "2026-01-20"), E._al27("S", "C1", 40000, "2026-04-01")]
+        for t, bek in ((40000, ({}, [])), (39999, ({"borc:B": 10000}, ["SUPHELI_NORMAL_ASIM"])), (60000, ({"borc:B": 20000}, []))):
+            self.assertEqual(self.oku(bas + [o("duzenle", kaynak="B", degisiklik={"tutar": t})])[1:], bek, t)
+
+    def test_eslesmeyen_kayit_baskasinin_borcuna_yazilmaz(self):
+        # F1 1.200 (KDV 200), F2 1.100 (KDV 100). S 1.100 = F2; S2 600 hiçbirine eşit değil. S2 Değersiz: F2 S'nindir → F1'den 600: 10000. Sonra S Değersiz: F2 → + 10000; F1 600 açık
+        ols = [self.F1, self.F2, self.AL, E._al27("S2", "C1", 60000, "2026-04-01"), E._d29("D2", "2026-05-09", "C1", "S2")]
+        self.assertEqual(self.oku(ols)[0], 10000)
+        self.assertEqual(self.oku(ols + [self.D]), (20000, {"fatura:F1": 60000}, []))
+
+    def test_kismi_yazilinca_kalan_en_eskiyi_tutar(self):
+        # 1.100'ün 400'ü yazıldı (F2); kalan 700 beklerken F1'i tutar: F1 500 + F2 700. Sonra kalanı da: F2 0, F1 1.200; KDV 3636 + 6364
+        a = dict(self.D, id="D0", tutar=40000)
+        self.assertEqual(self.oku([self.F1, self.F2, self.AL, a]), (3636, {"fatura:F1": 50000, "fatura:F2": 70000}, []))
+        self.assertEqual(self.oku([self.F1, self.F2, self.AL, a, self.D]), (10000, {"fatura:F1": 120000}, []))
+
+    def test_cikarilan_kayit_kendi_borcunu_dondurur(self):
+        # S 1.100 = F2 (F1'i tutar), S2 1.200 = F1 (F1 100 + F2 1.100 tutar). S2 çıkarılır → F1'in tamamı döner; önceki sürümün Çıkar'ında tuttukları döner
+        for ek, bek in (({}, {"fatura:F1": 120000}), ({"yedekten": True}, {"fatura:F1": 10000, "fatura:F2": 110000})):
+            r = [self.F1, self.F2, self.AL, E._al27("S2", "C1", 120000, "2026-04-01"), o("supheliden_cikar", "2026-05-09", cari="C1", kayit="S2", **ek)]
+            self.assertEqual(self.oku(r)[1], bek, ek)
+
+    def test_fatura_gorunumu_ayni_borctan(self):
+        # bağsız 1.000 Alacak Yaz fatura görünümünde faturayı kapatmaz (İ25-2): orada F1 1.200, F2 1.100 açık; TYK'de F1 200. Al 1.100 = F2, Değersiz F2'den → Açık Faturalar yalnız F1
+        r = self.kos([self.F1, self.F2, o("alacak_yaz", "2026-03-20", cari="C1", tutar=100000, aciklama="x"), self.AL, self.D, E.R("af", "acik_faturalar", cari="C1", tarih="2026-05-11")] + self.Z)
+        self.assertEqual({x["fatura"]: x["kalan"] for x in r["raporlar"]["af"]}, {"F1": 120000})
+        self.assertEqual({x["kalem"]: x["kalan"] for x in r["raporlar"]["g"]["detay"]}, {"fatura:F1": 20000})
+
+    def test_sonraki_bagli_odeme_ayni_gorunumde(self):
+        # Değersiz F2'den; sonra F1'e bağlı 1.200 çek: F1 kapanır, borç 0
+        cek = o("tahsilat", "2026-05-11", cari="C1", yol="cek", evrak="CK", fatura="F1", tutar=120000)
+        self.assertEqual(self.oku([self.F1, self.F2, self.AL, self.D, cek])[:2], (10000, {}))
+
+    def test_taksit_indirimi_susar(self):
+        bas = [E._by29("B", "2026-01-05", "C1", 90000, "2026-01-20"), o("taksit_karti", "2026-01-06", id="T", cari="C1", kaynak="mevcut_borc", toplam=90000,
+                                                                      taksitler=[{"vade": "2026-02-15", "tutar": 10000}, {"vade": "2026-03-15", "tutar": 80000}])]
+        ay = o("alacak_yaz", "2026-02-01", cari="C1", tutar=10001, neden="indirim", taksit_karti="T", indirim_bicimi="esit")
+        self.sus(bas + [ay, E.R("g", "gecikmis", cari="C1", tarih="2026-05-11")], "İ29-1")                       # kuruş bölünmüyor
+        self.sus(bas + [dict(ay, tutar=30000), E.R("g", "gecikmis", cari="C1", tarih="2026-05-11")], "İ29-1")     # eşit pay 150 > ilk taksit 100
+        # son taksitten 850: 800 + 50 → ilk taksit 50
+        self.assertEqual(self.oku(bas + [dict(ay, tutar=85000, indirim_bicimi="son")])[1], {"kart:T": 5000})
+
+
 class Dosyalar(unittest.TestCase):
     def test_senaryo_ve_beklenen_dosyalari_guncel(self):
         self.assertEqual(UB.main(denetle=True), 0, "python3 test/bagimsiz/muhasebe/uret_beklenen.py ile yeniden yazın")
