@@ -3091,12 +3091,13 @@ function assemble(input, side, net) {
     if (!debt) return {};
     return { sole: { key: debt.key, vade: debt.vade, outside: tl(card.outside?.get(debt.key) || 0) } };
   };
-  // S-258-113 = A: borcu daha yazılmamış kart açılırken carinin borçları → [tutar, o andaki açık] (kuruş; routes/plans.mjs nameCoverDebts kartın açılış izine yazar).
+  // S-258-113 = A: borcu daha yazılmamış kart açılırken carinin borçları → [tutar, o andaki açık] (kuruş; routes/plans.mjs nameCoverDebts kartın açılış izine yazar). O gün borç olup bugün olmayan kalemin
+  // (tahsilatından önceki güne yazılmış taksit iadesi; sonraki tahsilat onu kapattı) tutarı o andaki açığıdır.
   const baseOf = card => {
     const base = {};
     for (const [key, left] of card.openAt || []) {
       const row = (base[debtIdOf(key)] ||= [0, 0]);
-      row[0] += net.itemByKey.get(key).amount;
+      row[0] += net.itemByKey.get(key)?.amount ?? left;
       row[1] += left;
     }
     return Object.keys(base).length ? { base } : {};

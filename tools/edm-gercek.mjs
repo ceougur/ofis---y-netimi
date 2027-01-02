@@ -1045,6 +1045,8 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
 
     // ── g) Seçilenleri Gönder + Tümünü Gönder (e-SMM + e-Arşiv, kronoloji)
     step("g-toplu-gonderim", "Kes, Sonra Gönder: 3 e-SMM + 2 e-Arşiv (−2 / −1 gün) → Seçilenleri Gönder (ön denetim, eski tarihli seçilmemiş belge) → Tümünü Gönder");
+    // Numara sırası yıla göre ayrıdır: 2 Ocak'ta "−2 / −1 gün" iki ayrı yıla düşer, sıra denetimi anlamsız kalır; o gün bir gün daha geri gidilir.
+    const geri = day(-2).slice(0, 4) === day(-1).slice(0, 4) ? 0 : 1;
     const plan = [
       ["G1", "e-SMM", firm, -2, 500, "smm"],
       ["G2", "e-SMM", firm, -1, 600, "smm"],
@@ -1053,7 +1055,8 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
       ["G5", "e-SMM", firm, -1, 700, "smm"],
     ];
     const g = {};
-    for (const [key, label, accountId, off, price, scenario] of plan) {
+    for (const [key, label, accountId, gun, price, scenario] of plan) {
+      const off = gun - geri;
       const r = await api.post("/api/workspace/invoices", { scenario, accountId, issueDate: day(off), lines: [{ name: scenario === "smm" ? `Danışmanlık Ücreti (${key})` : `Hizmet Bedeli (${key})`, qty: 1, unitPrice: price, vatRate: 20 }], payment: { rest: "open" }, eSend: "later" });
       const saved2 = r.status === 200 ? row(r.data.id) : null;
       check(r.status === 200 && saved2 && !saved2.number && saved2.eStatus === "waiting" && saved2.profile === (scenario === "smm" ? "ESMM" : "EARSIVFATURA"), `${key} ${label} ${day(off)} ${price} TL: kaydedildi, numarasız Gönderilecekler'de (${saved2?.profile || r.status})`, r.status === 200 ? undefined : errOf(r));

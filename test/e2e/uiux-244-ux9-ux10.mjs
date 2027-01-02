@@ -368,12 +368,23 @@ try {
     await sleep(700);
     ok(/En az bir kalem/.test(await formError(page)), `"En az bir kalem yazın." (${await formError(page)})`);
     ok(/f=name,l=0/.test(await focused(page)), `odak ilk kalem adında (${await focused(page)})`);
-    // İki kalem: ilki boş bırakılıp ikinci satıra yazılır; ikinci satırın miktarı 0 → sunucu "1. kalem: miktar…" der (boş satır sayılmaz).
+    // İki kalem. Önce ilkinin yalnız adı silinir: fiyatı duran adsız kalem atlanmaz, program sorar (S-258-67). Sonra fiyatı da
+    // silinir, satır boş kalır; ikinci satırın miktarı 0 → sunucu "1. kalem: miktar…" der (boş satır sayılmaz).
     await fillLine(page, 0, "Danışmanlık", "1000");
     await page.click(`${INV} [data-act="add-line"]`);
     await sleep(300);
     await fillLine(page, 1, "Kurulum", "500");
     await page.locator(`${INV} [data-l="0"][data-f="name"]`).click();
+    await page.keyboard.press("Control+A");
+    await page.keyboard.press("Delete");
+    await page.keyboard.press("Tab");
+    await sleep(1300);
+    await page.click(`${INV} [data-act="issue-now"], ${INV} [data-act="issue"]`);
+    await sleep(700);
+    const nameless = await formError(page);
+    ok(/^1\. kalemin adı boş/.test(nameless), `fiyatı duran adsız kalem atlanmaz (${nameless})`);
+    ok(/f=name,l=0/.test(await focused(page)), `odak adı boş kalemin adında (${await focused(page)})`);
+    await page.locator(`${INV} [data-l="0"][data-f="unitPrice"]`).click();
     await page.keyboard.press("Control+A");
     await page.keyboard.press("Delete");
     await page.locator(`${INV} [data-l="1"][data-f="qty"]`).click();

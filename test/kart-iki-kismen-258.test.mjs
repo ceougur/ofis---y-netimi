@@ -57,7 +57,8 @@ const H = {
   "iki kart kısmen, vadesiz borçlar, 700": { mayis: 500, adim: [...ayir([["01.12", 300]], [["01.01", 300]], (gun, tutar) => elle(gun, (p, o) => p.kayit(o.C, "debt", tutar, g(gun)))), tahsilat("10.11", 700)], bekle: [500, 500, 500, [600, 400, 200, [200]], [600, 300, 300, [300]]] },
   "iki kart kısmen, 1.500 (fazla)": { mayis: 0, adim: AB([tahsilat("10.11", 1500)]), bekle: [0, 0, -300, [600, 600, 0, [0]], [600, 600, 0, [0]]] },
   "önce 200 avans, kartlar 400 ve 600 kısmen, 500": { mayis: 200, adim: [tahsilat("30.10", 200), borc("01.11", 600, "01.05"), elleKart("02.11", 400, [["01.12", 300]]), borc("03.11", 600, "01.06"), elleKart("04.11", 600, [["01.01", 300]]), tahsilat("10.11", 500)], bekle: [100, 100, 500, [400, 300, 100, [0]], [600, 200, 400, [100]]] },
-  "iki kart kısmen, alış 300, 700": { mayis: 0, adim: AB([alis("10.11", 300), tahsilat("11.11", 700)]), bekle: [0, 0, 200, [600, 300, 0, [0]], [600, 400, 200, [0]]] },
+  // S-258-122 = A: tahsilat önce kendi tarafının borcunu, alış yokmuş gibi kapatır (ilk satırdaki 400 / 300; fatura listesi de öyle); kalan 200 ve 300'ün en eskisinden alış 300'ü düşer.
+  "iki kart kısmen, alış 300, 700": { mayis: 0, adim: AB([alis("10.11", 300), tahsilat("11.11", 700)]), bekle: [0, 0, 200, [600, 400, 0, [0]], [600, 300, 200, [0]]] },
   "iki kart kısmen, 700 yazılıp silinir": { mayis: 900, adim: AB([tahsilat("10.11", 700), tahsilatSil("11.11")]), bekle: [600, 600, 1200, [600, 0, 600, [300]], [600, 0, 600, [300]]] },
   "iki kart kısmen, 700, 100'ü şüpheli": { mayis: null, adim: AB([tahsilat("10.11", 700), supheli("11.11", 100)]), bekle: [0, 0, 500, [600, 400, 200, [0]], [600, 300, 300, [0]]] },
   "iki kart kısmen, 700, ikincisi Borçta Kalsın": { mayis: 200, adim: AB([tahsilat("10.11", 700), kartiKapat("11.11", 1)]), bekle: [0, 0, 500, [600, 400, 200, [0]], [600, 300, 300, [0]]] },
