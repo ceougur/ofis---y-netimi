@@ -55,6 +55,7 @@ Seyrek durumlar (bakiye her birinde doğrudur):
 - İndirim yapılmış taksitli satıştan malın bir kısmı geri gelirse sonraki faturanız indirim kadar açık görünebilir.
 - İki faturası tek taksit kartında olan müşteri iadeden önce cariden ödeme yaptıysa Gecikmiş Borç eksik çıkabilir.
 - Hem alıp hem sattığınız müşteride iadeden doğan alacak dururken ikinci bir iade gelirse faturalardan biri açık görünebilir.
+- Hem alıp hem sattığınız müşteride, yılı kilitledikten ya da devrettikten sonra geçen yılın işi tümüyle geri gelirse o işin taksit kartında bir miktar borç kalabilir ve Gecikmiş Borç o kadar eksik çıkar.
 - Aynı gün iki taksitli satış yapıp ikisine ayrı kapora aldıysanız ve kaporalardan birini sildiyseniz kartları yeniden taksitlendirdikten sonra tutarları gözden geçirin.
 - Gider Ödemesi'yle kapattığınız borcun tarihini sonradan ileri alırsanız ya da o borcu silerseniz ödemenin gideri kendiliğinden değişmez; kutuyu kaldırıp yeniden koyun.
 - İki faturası iki ayrı taksit kartına bölünmüş müşteriden yeni yılda gelen iade öbür işin taksidinden düşebilir.
