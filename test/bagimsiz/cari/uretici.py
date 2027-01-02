@@ -1255,7 +1255,7 @@ def ayir56(sen, son):
 def uret_k56(tohum, islem):
     """Bakım 56 (§68; girdi §1, §2, §4): tohum başına en az 20 müşteri, her birinde bir ya da iki iş (taksitli kart, tamamı bölünmüş). Sonra karışık: kartta indirim (eşit / son) ve silinmesi /
     geri yüklenmesi; alış + Mahsup Et ve kaldırılması; iki / üç iade, birinin silinmesi, düzeltilmesi, (faturasızda) geri yüklenmesi; araya giren ödeme ve silinmesi; tek işte karttan tahsilat.
-    ÜRETİLMEZ: iki kartta faturasız iade (S254 = C); düzeltmeden sonra yerine sığmayan indirim / mahsup / kart parası (girdi §8g, §8k: kararı yok); iadeli müşteride alış iptali; faturalı ve
+    ÜRETİLMEZ: iki kartta faturasız iade (S254 = C); indirimden önceki kayıt geri alınırken arada tahsilat (girdi §8g); düzeltmeden sonra yerine sığmayan indirim / mahsup / kart parası (kararı yok); iadeli müşteride alış iptali; faturalı ve
     faturasız iadenin aynı müşteride birlikteliği; borcu aşan ödeme. Adımın geçerliliği saf56 ile bakılır."""
     rnd = random.Random(tohum * 7919 + 56)
     sen = {"dil": M.DIL, "ad": "rastgele-k56-%d" % tohum, "aciklama": "uretici.py --tur k56 --tohum %d --islem %d" % (tohum, islem),
@@ -1273,6 +1273,13 @@ def uret_k56(tohum, islem):
             r = saf56(yaz + [x])
             if not r["gecerli"]:
                 return None
+            ref = next((x[y] for y in ("iade", "mahsup", "hareket", "fatura") if x["islem"] in ("iade_duzenle", "stok_iade_sil", "stok_iade_geri_yukle", "mahsup_kaldir", "hareket_sil", "fatura_iptal") and y in x), None)
+            if ref:  # girdi §8g: indirimden önceki kayıt geri alınırken, indirimle geri alma arasına giren tahsilat KURULMAZ
+                sil = {y["hareket"] for y in yaz if y["islem"] == "hareket_sil"} - {y["hareket"] for y in yaz if y["islem"] == "hareket_geri_yukle"}
+                j = next(j for j, y in enumerate(yaz) if ref in (y["id"], y.get("ad")))
+                k = next((k for k, y in enumerate(yaz) if k > j and y["islem"] == "kart_indirim" and y["id"] not in sil), len(yaz))
+                if any(y["islem"] in ("tahsilat", "kart_tahsilat") and y["id"] not in sil for y in yaz[k:]):
+                    return None
             if x["islem"] == "hareket_geri_yukle":  # S-258-101 = A: indirim kartın BUGÜNKÜ kalanına sığmalı
                 y = next(y for y in yaz if y["id"] == x["hareket"])
                 if _kurus56(y["tutar"]) > sum(k[1] for k in saf56(yaz)["taksit"][y["kart"]]):
