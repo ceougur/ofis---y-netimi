@@ -1,0 +1,184 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k56-02-c5c-s-258-91-indirimden-once-alinan-silinir",
+ "bugun": "2026-12-15",
+ "aciklama": "2.5.8 bakım 56 — indirimden önceki yanlış tahsilat silinir. Beklenenler ELLE (model koşulmadan): IQ: silmeden önce: kalanı olan 4 taksitten 300'er · IR: tahsilat silindi: 6 taksitten 200'er = 1.800. Payı yerinde bırakan yol 2.000 verirdi",
+ "dayanak": "KARARLAR §68 Y56-4; S-258-91 = A (§8g)",
+ "adimlar": [
+  {
+   "id": "c-IQ",
+   "islem": "cari_ac",
+   "ad": "IQ",
+   "isim": "Kb56 IQ",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-IR",
+   "islem": "cari_ac",
+   "ad": "IR",
+   "isim": "Kb56 IR",
+   "tarih": "2026-01-02"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FIQ",
+   "tutar": "12000",
+   "tarih": "2026-11-01",
+   "adet": 12,
+   "id": "iq-1",
+   "cari": "IQ"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KIQ",
+   "tutar": "12000",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "2000"
+    ],
+    [
+     "2027-01-01",
+     "2000"
+    ],
+    [
+     "2027-02-01",
+     "2000"
+    ],
+    [
+     "2027-03-01",
+     "2000"
+    ],
+    [
+     "2027-04-01",
+     "2000"
+    ],
+    [
+     "2027-05-01",
+     "2000"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-11-02",
+   "id": "iq-2",
+   "cari": "IQ"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "p1IQ",
+   "tutar": "4000",
+   "tarih": "2026-11-05",
+   "cari": "IQ"
+  },
+  {
+   "islem": "kart_indirim",
+   "id": "iIQ",
+   "tutar": "1200",
+   "bolme": "esit",
+   "tarih": "2026-11-06",
+   "kart": "KIQ"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FIR",
+   "tutar": "12000",
+   "tarih": "2026-11-01",
+   "adet": 12,
+   "id": "ir-1",
+   "cari": "IR"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KIR",
+   "tutar": "12000",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "2000"
+    ],
+    [
+     "2027-01-01",
+     "2000"
+    ],
+    [
+     "2027-02-01",
+     "2000"
+    ],
+    [
+     "2027-03-01",
+     "2000"
+    ],
+    [
+     "2027-04-01",
+     "2000"
+    ],
+    [
+     "2027-05-01",
+     "2000"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-11-02",
+   "id": "ir-2",
+   "cari": "IR"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "p1IR",
+   "tutar": "4000",
+   "tarih": "2026-11-05",
+   "cari": "IR"
+  },
+  {
+   "islem": "kart_indirim",
+   "id": "iIR",
+   "tutar": "1200",
+   "bolme": "esit",
+   "tarih": "2026-11-06",
+   "kart": "KIR"
+  },
+  {
+   "islem": "hareket_sil",
+   "hareket": "p1IR",
+   "id": "ir-3"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:iq-1:durum": "ok",
+  "adim:iq-2:durum": "ok",
+  "adim:p1IQ:durum": "ok",
+  "adim:iIQ:durum": "ok",
+  "adim:ir-1:durum": "ok",
+  "adim:ir-2:durum": "ok",
+  "adim:p1IR:durum": "ok",
+  "adim:iIR:durum": "ok",
+  "adim:ir-3:durum": "ok",
+  "k1:cari:IQ:bakiye": 680000,
+  "k1:cari:IQ:gecikmis": 0,
+  "k1:kart:KIQ:taksit1:kalan": 0,
+  "k1:kart:KIQ:taksit2:kalan": 0,
+  "k1:kart:KIQ:taksit3:kalan": 170000,
+  "k1:kart:KIQ:taksit4:kalan": 170000,
+  "k1:kart:KIQ:taksit5:kalan": 170000,
+  "k1:kart:KIQ:taksit6:kalan": 170000,
+  "k1:kart:KIQ:kalan": 680000,
+  "k1:kart:KIQ:indirim": 120000,
+  "k1:cari:IR:bakiye": 1080000,
+  "k1:cari:IR:gecikmis": 180000,
+  "k1:kart:KIR:taksit1:kalan": 180000,
+  "k1:kart:KIR:taksit2:kalan": 180000,
+  "k1:kart:KIR:taksit3:kalan": 180000,
+  "k1:kart:KIR:taksit4:kalan": 180000,
+  "k1:kart:KIR:taksit5:kalan": 180000,
+  "k1:kart:KIR:taksit6:kalan": 180000,
+  "k1:kart:KIR:kalan": 1080000,
+  "k1:kart:KIR:toplam": 1200000,
+  "k1:kart:KIR:odenen": 0,
+  "k1:kart:KIR:indirim": 120000
+ }
+}

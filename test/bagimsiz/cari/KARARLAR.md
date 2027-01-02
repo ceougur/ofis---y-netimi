@@ -9211,3 +9211,39 @@ Kâhin: elle taksitlendirilmiş kartta yenisi, ellenmemişte S246 = B. (2) S251 
 
 **Dil ekleri (bu bakım):** yukarıdaki `kart_indirim`, `mahsup_kaldir`, `iade_duzenle`, `taksitlendir {fatura, sayi, ilkVade, tarih}`, `taksit_ekle {fatura, vade, tutar}`, `taksit_sil {kart}` (bütün taksitler silinir, kart durur), `fatura_acik`, `supheli_cikar`, `kart_tahsilat_geri_yukle {tahsilat}`; `fatura {kapora}`; `hareket_duzenle` cariden alınan tahsilatın tutarı / günü.
 Yeni anahtarlar: `<k>:kart:<no>:indirim`, `<k>:kart:<no>:taksit<n>:kalan`, `<k>:kart:<no>:bolunmemis:kalan`, `<k>:kart:fatura:<ad>:taksit<n>:kalan`, `<k>:kart:fatura:<ad>:indirim`.
+
+### Elle sayılar (KODDAN ÖNCE; model koşulmadan)
+Her hücre ve hesabı senaryonun `aciklama` alanındadır (k56-01 … k56-18, 33 dosya; aynı tablo birden çok günde okunur). Özet:
+| Dosya | Konu | Sayılar (borç · gecikmiş, günlerin sırasıyla) |
+|---|---|---|
+| k56-01 | indirim | IA 8.800 · 1.760 / 3.520 / 8.800; IB 8.800 · 2.000 / 4.000; IC 0 / 190 / 420; ID 0 / 200 / 0; IE 1.310 · 220 / 890; IF 100 / 270 / 420; IH 130 / 300 / 450; II 0; IJ 0 / 255 / 405 |
+| k56-02, 03 | önceki tahsilat silinir; retler | 1.700 × 4 → 1.800 × 6; RE geri yüklenemez (kalan 500); RF en çok 700 |
+| k56-04 | Mahsup Et | MA 600 · 0 / 300 / 600 = MB; MC 0 / 250 / 400; MD 0 / 50 / 300; ME bölünmemiş 50; MF 0 / 150 / 200 + 300; MG K1 600, K2 50 / 200; MK 200 / 300 + dışarıda 150; ML 150 / 200 ve 0 / 300 |
+| k56-05 | iade silinir | DA 0 / 220 / 250; DB 0 / 160 / 250; DC 90 / 230 / 250; DD 0 / 200 / 250; DE 50 / 230 / 250; DF 0 / 180 / 250; DG 200 / 200 / 220; DH 130 / 230 / 250 |
+| k56-06 | faturanın açığı | 10.000 → 8.800 → 0 → 1.200; ikinci fatura 5.000; alışlı carinin açığı 10.800, Kalan 10.300; §9g 0 / 0 ve 0 / 4.500 |
+| k56-07 | bir işin iki kartı | §8e, §8j'nin sayıları; JF (tahsilat silinmiş) 700 · 300 / 400 |
+| k56-08, 09 | kilitli ve kilitsiz aynı on dizi | YA 400 · 0 / 0 / 100; YC 800 · 0 / 0 / 300; YE 500 · 100 / 100 / 500; PE 500 · 0 / 250 / 250; PA 1.000; PB 800; JA 300 · 0; JD 700 · 300; JG 450; JH 700 · 300 / 400 / 400 |
+| k56-10 … 12 | kartın borcu, kapora, büyüyen borç | girdinin sayıları; HH 1.000 + 4 × 6.000; HI 0 / 5.200 / 5.600 × 3; BF 450 · 100 / 200 |
+| k56-13, 14 | Değersiz | WA, WB 1.200 / 0; WC 0 / 900; WD 700 / 0; WG 0 / 1.100; WH 1.200 / 1.100 / 0; WI 1.200 / 0 / 1.100; retler ZA … ZG |
+| k56-15 … 18 | mizan, iki yönlü, Gider Ödemesi | 120 = 6.000, 320 = −3.000, 336 = 700; girdinin sayıları |
+**S-258-146'nın dört örneği (senaryo DEĞİL; 9k'nin kuralıyla elle):** (1) 8.000 kutusuz → alınan paranın 8.000'i; 6.000'in 4.000'i mala, gider 2.000; 20 Eylül'de açık mal yok, gider 4.000; borcumuz 14.000 − 12.000 = 2.000. (2) 9.000'in 2.000'i mala, gider 7.000; 11.000'in hepsi gider; borcumuz 7.000.
+(3) 5.000 mala (gider 0); 3.000'in 1.000'i mala (gider 2.000); 4.000 gider; borcumuz 10.000. (4) 12.000 kutusuz = alınan 10.000 + mala 2.000; 4.000'in 2.000'i mala, gider 2.000; hesap 0. Dördü de girdide yazılan sayıyla AYNI.
+devir eşi: 31.12.2026. k56-09'un dizilerinde yeni yıl adımları (iade, para, düzeltme) devirden sonradır; k56-01 … 07, 10 … 12'de indirim / mahsup / iade devirden sonra yazılsa da sayılar aynıdır; k56-13, 14'te Değersiz ve çıkarma devirden sonra yazılsa da aynı.
+
+### Mutantlar (KODDAN ÖNCE planlandı)
+- **555** (Y56-1 tersi): "esit" kalanı yeniden böler → IC 1. taksit 270 − … (beklenen 0 / 190 / 420). · **556** (Y56-1 tersi): indirim karta değil carinin en önce gelen borcuna → IE 160. · **557** (Y56-8 tersi): silinen iadeden sonrakiler yeniden paylaştırılmaz → DC 120 / 200 / 250.
+- **558** (Y56-5 tersi): mahsup en son taksitten düşer → MA gecikmiş 300 (5 Aralık). · **559** (Y56-12 tersi): kilitli iade en eski borca → YE K2 600. · **560** (Y56-13 tersi): kart en eski borçtan alır → KA gecikmiş 0. · **561** (Y56-23 tersi): Değersiz en eski borçtan → WA 100 / 1.100.
+- **562** (Y56-24 tersi): başka borç varken iade kabul → ZA ok. · **563** (Y56-26 tersi): alış hep 320 → k56-15. · **564** (Y56-29 tersi): yalnız kendi ödemesi → GD 12.000'den farklı borç. · **565** (Y56-16 tersi): sonraki ödeme de kapora sayılır → HF 4.800.
+
+### Ders 59 — hangi yanlış kod bu testi geçerdi?
+| Kurgu | Yanlış yol ve verdiği sayı |
+|---|---|
+| IA | kalanı yeniden eşit bölen yol da 1.760 verir (bütün taksitler eşit) → IC ayırır |
+| IB, IR | borç iki yolda aynıdır; gecikmiş ayırır |
+| MA | mahsubu yok sayıp alışı netleyen yol da 300 verir → MG (ikinci işin faturası) ayırır |
+| DA | 220'yi, iadeyi kestiği yere geri yazıp parayı yeniden dağıtan yol 280 verir; borç 470 iki yolda aynıdır |
+| DD | geri yüklemede ikinci iadeyi sona yazan yol 0 / 200 / 250'yi de verir; DC ayırır |
+| YA, YC | en eski borca sayan yol borcu aynı bırakır; kartların Kalan'ı ayırır |
+| WA | 1.100'ü en eskiden düşen yol borcu 1.200 bırakır; açıklar 100 / 1.100 olur |
+| WH | üç faturanın toplamına bakan yol 1.200 + 1.100'ü kapatır; gecikmiş ikisinde de 2.300 → açık ayırır |
+| GC | tek ödemelik yolda doğru çıkar; GD (ters sıra) ayırır |

@@ -1,0 +1,289 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k56-16-c5c-s-258-122-133-hem-alinan-hem-satilan-25-11",
+ "bugun": "2026-11-25",
+ "aciklama": "2.5.8 bakım 56 — hem mal satılan hem mal alınan müşteri. Beklenenler ELLE (model koşulmadan): OA: §9j (1): iki eski belge ödenmiş; yalnız 8.000 açık · OB: §9j (2): iki fatura da ödenmiş kalır; ona 6.000 borcumuz bakiyede · OD: §9p (1): aynı günün parası kendi faturasını kapatır · OE: §9p (2) · OF: §9p (3): para 1.000'i kapatır, 300 ödenecek durur",
+ "dayanak": "KARARLAR §68 Y56-27, Y56-28; S-258-122 = A, S-258-133 = A",
+ "adimlar": [
+  {
+   "id": "c-OA",
+   "islem": "cari_ac",
+   "ad": "OA",
+   "isim": "Kb56 OA",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-OB",
+   "islem": "cari_ac",
+   "ad": "OB",
+   "isim": "Kb56 OB",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-OD",
+   "islem": "cari_ac",
+   "ad": "OD",
+   "isim": "Kb56 OD",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-OE",
+   "islem": "cari_ac",
+   "ad": "OE",
+   "isim": "Kb56 OE",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-OF",
+   "islem": "cari_ac",
+   "ad": "OF",
+   "isim": "Kb56 OF",
+   "tarih": "2026-01-02"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F1OA",
+   "tutar": "10000",
+   "tarih": "2026-09-01",
+   "sonOdeme": "2026-10-01",
+   "id": "oa-1",
+   "cari": "OA"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AOA",
+   "tutar": "12000",
+   "tarih": "2026-09-05",
+   "sonOdeme": "2026-10-30",
+   "id": "oa-2",
+   "cari": "OA"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2OA",
+   "tutar": "8000",
+   "tarih": "2026-09-10",
+   "sonOdeme": "2026-11-30",
+   "id": "oa-3",
+   "cari": "OA"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "pOA",
+   "tutar": "10000",
+   "tarih": "2026-09-15",
+   "cari": "OA"
+  },
+  {
+   "islem": "odeme",
+   "id": "oOA",
+   "tutar": "12000",
+   "tarih": "2026-10-15",
+   "cari": "OA"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FOB",
+   "tutar": "10000",
+   "tarih": "2026-09-16",
+   "adet": 10,
+   "sonOdeme": "2026-09-30",
+   "id": "ob-1",
+   "cari": "OB"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AOB",
+   "tutar": "12000",
+   "tarih": "2026-09-28",
+   "sonOdeme": "2026-10-28",
+   "id": "ob-2",
+   "cari": "OB"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "pOB",
+   "tutar": "10000",
+   "tarih": "2026-10-03",
+   "cari": "OB"
+  },
+  {
+   "islem": "odeme",
+   "id": "oOB",
+   "tutar": "12000",
+   "tarih": "2026-10-04",
+   "cari": "OB"
+  },
+  {
+   "islem": "iade",
+   "ad": "ROB",
+   "fatura": "FOB",
+   "adet": 6,
+   "tarih": "2026-11-11",
+   "id": "ob-3"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AOD",
+   "tutar": "6000",
+   "tarih": "2026-09-13",
+   "sonOdeme": "2026-10-06",
+   "id": "od-1",
+   "cari": "OD"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F1OD",
+   "tutar": "3000",
+   "tarih": "2026-10-15",
+   "id": "od-2",
+   "cari": "OD"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "pOD",
+   "tutar": "3000",
+   "tarih": "2026-10-15",
+   "cari": "OD"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2OD",
+   "tutar": "8000",
+   "tarih": "2026-10-30",
+   "sonOdeme": "2027-01-20",
+   "id": "od-3",
+   "cari": "OD"
+  },
+  {
+   "islem": "odeme",
+   "id": "oOD",
+   "tutar": "6000",
+   "tarih": "2026-11-04",
+   "cari": "OD"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "A1OE",
+   "tutar": "5000",
+   "tarih": "2026-09-01",
+   "sonOdeme": "2026-10-15",
+   "id": "oe-1",
+   "cari": "OE"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "A2OE",
+   "tutar": "5000",
+   "tarih": "2026-09-02",
+   "sonOdeme": "2026-10-20",
+   "id": "oe-2",
+   "cari": "OE"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FOE",
+   "tutar": "5000",
+   "tarih": "2026-10-24",
+   "sonOdeme": "2027-01-20",
+   "id": "oe-3",
+   "cari": "OE"
+  },
+  {
+   "islem": "odeme",
+   "id": "o1OE",
+   "tutar": "5000",
+   "tarih": "2026-10-24",
+   "cari": "OE"
+  },
+  {
+   "islem": "odeme",
+   "id": "o2OE",
+   "tutar": "5000",
+   "tarih": "2026-10-24",
+   "cari": "OE"
+  },
+  {
+   "islem": "borc",
+   "id": "bOF",
+   "tutar": "1000",
+   "tarih": "2026-11-10",
+   "cari": "OF"
+  },
+  {
+   "islem": "alacak",
+   "id": "alOF",
+   "tutar": "300",
+   "tarih": "2026-11-10",
+   "cari": "OF"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "pOF",
+   "tutar": "1000",
+   "tarih": "2026-11-10",
+   "cari": "OF"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:oa-1:durum": "ok",
+  "adim:oa-2:durum": "ok",
+  "adim:oa-3:durum": "ok",
+  "adim:pOA:durum": "ok",
+  "adim:oOA:durum": "ok",
+  "adim:ob-1:durum": "ok",
+  "adim:ob-2:durum": "ok",
+  "adim:pOB:durum": "ok",
+  "adim:oOB:durum": "ok",
+  "adim:ob-3:durum": "ok",
+  "adim:od-1:durum": "ok",
+  "adim:od-2:durum": "ok",
+  "adim:pOD:durum": "ok",
+  "adim:od-3:durum": "ok",
+  "adim:oOD:durum": "ok",
+  "adim:oe-1:durum": "ok",
+  "adim:oe-2:durum": "ok",
+  "adim:oe-3:durum": "ok",
+  "adim:o1OE:durum": "ok",
+  "adim:o2OE:durum": "ok",
+  "adim:bOF:durum": "ok",
+  "adim:alOF:durum": "ok",
+  "adim:pOF:durum": "ok",
+  "k1:cari:OA:bakiye": 800000,
+  "k1:cari:OA:gecikmis": 0,
+  "k1:fatura:F1OA:acik": 0,
+  "k1:fatura:AOA:acik": 0,
+  "k1:fatura:F2OA:acik": 800000,
+  "k1:takvim:fatura:F2OA": 800000,
+  "k1:takvim:fatura:F1OA": 0,
+  "k1:takvim:fatura:AOA": 0,
+  "k1:cari:OB:bakiye": -600000,
+  "k1:cari:OB:gecikmis": 0,
+  "k1:fatura:FOB:acik": 0,
+  "k1:fatura:AOB:acik": 0,
+  "k1:cari:OD:bakiye": 800000,
+  "k1:cari:OD:gecikmis": 0,
+  "k1:fatura:F1OD:acik": 0,
+  "k1:fatura:AOD:acik": 0,
+  "k1:fatura:F2OD:acik": 800000,
+  "k1:cari:OE:bakiye": 500000,
+  "k1:cari:OE:gecikmis": 0,
+  "k1:fatura:A1OE:acik": 0,
+  "k1:fatura:A2OE:acik": 0,
+  "k1:fatura:FOE:acik": 500000,
+  "k1:cari:OF:bakiye": -30000,
+  "k1:cari:OF:gecikmis": 0,
+  "k1:takvim:hareket:alOF": 30000,
+  "k1:takvim:hareket:bOF": 0
+ }
+}

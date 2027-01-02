@@ -1,0 +1,184 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k56-10-c5c-s-258-81-kart-hangi-borcun-05-11",
+ "bugun": "2026-11-05",
+ "aciklama": "2.5.8 bakım 56 — kartın tutarı borçlardan yalnız birine eşit. Beklenenler ELLE (model koşulmadan): KA: §8d örneği · KB: §8o: fatura 700'e çıktı; kart yine onun; 100 artış 1 Kasım vadeli: 15 Ekim'de 100, 5 Kasım'da 100 + 300 + 100 · KC: §8n örneği",
+ "dayanak": "KARARLAR §68 Y56-13, Y56-14; S-258-81 = A, S-258-107 = A",
+ "adimlar": [
+  {
+   "id": "c-KA",
+   "islem": "cari_ac",
+   "ad": "KA",
+   "isim": "Kb56 KA",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-KB",
+   "islem": "cari_ac",
+   "ad": "KB",
+   "isim": "Kb56 KB",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-KC",
+   "islem": "cari_ac",
+   "ad": "KC",
+   "isim": "Kb56 KC",
+   "tarih": "2026-01-02"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F1KA",
+   "tutar": "100",
+   "tarih": "2026-09-01",
+   "sonOdeme": "2026-10-02",
+   "id": "ka-1",
+   "cari": "KA"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2KA",
+   "tutar": "600",
+   "tarih": "2026-09-10",
+   "adet": 6,
+   "sonOdeme": "2026-11-01",
+   "id": "ka-2",
+   "cari": "KA"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KKA",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-11-01",
+     "300"
+    ],
+    [
+     "2027-02-01",
+     "300"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-09-11",
+   "id": "ka-3",
+   "cari": "KA"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F1KB",
+   "tutar": "100",
+   "tarih": "2026-09-01",
+   "sonOdeme": "2026-10-02",
+   "id": "kb-1",
+   "cari": "KB"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2KB",
+   "tutar": "600",
+   "tarih": "2026-09-10",
+   "adet": 6,
+   "sonOdeme": "2026-11-01",
+   "id": "kb-2",
+   "cari": "KB"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KKB",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-11-01",
+     "300"
+    ],
+    [
+     "2027-02-01",
+     "300"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-09-11",
+   "id": "kb-3",
+   "cari": "KB"
+  },
+  {
+   "islem": "fatura_duzenle",
+   "fatura": "F2KB",
+   "adet": 7,
+   "tarih": "2026-09-12",
+   "id": "kb-4"
+  },
+  {
+   "islem": "borc",
+   "id": "bKC",
+   "tutar": "900",
+   "tarih": "2026-09-01",
+   "vade": "2026-10-02",
+   "cari": "KC"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2KC",
+   "tutar": "600",
+   "tarih": "2026-09-10",
+   "adet": 6,
+   "sonOdeme": "2026-11-01",
+   "id": "kc-1",
+   "cari": "KC"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KKC",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-11-01",
+     "300"
+    ],
+    [
+     "2027-02-01",
+     "300"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-09-11",
+   "id": "kc-2",
+   "cari": "KC"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:ka-1:durum": "ok",
+  "adim:ka-2:durum": "ok",
+  "adim:ka-3:durum": "ok",
+  "adim:kb-1:durum": "ok",
+  "adim:kb-2:durum": "ok",
+  "adim:kb-3:durum": "ok",
+  "adim:kb-4:durum": "ok",
+  "adim:bKC:durum": "ok",
+  "adim:kc-1:durum": "ok",
+  "adim:kc-2:durum": "ok",
+  "k1:cari:KA:bakiye": 70000,
+  "k1:cari:KA:gecikmis": 40000,
+  "k1:kart:KKA:taksit1:kalan": 30000,
+  "k1:kart:KKA:taksit2:kalan": 30000,
+  "k1:kart:KKA:kalan": 60000,
+  "k1:fatura:F1KA:acik": 10000,
+  "k1:cari:KB:bakiye": 80000,
+  "k1:cari:KB:gecikmis": 50000,
+  "k1:kart:KKB:taksit1:kalan": 30000,
+  "k1:kart:KKB:taksit2:kalan": 30000,
+  "k1:kart:KKB:kalan": 60000,
+  "k1:fatura:F1KB:acik": 10000,
+  "k1:cari:KC:bakiye": 150000,
+  "k1:cari:KC:gecikmis": 120000,
+  "k1:kart:KKC:taksit1:kalan": 30000,
+  "k1:kart:KKC:taksit2:kalan": 30000,
+  "k1:kart:KKC:kalan": 60000
+ }
+}

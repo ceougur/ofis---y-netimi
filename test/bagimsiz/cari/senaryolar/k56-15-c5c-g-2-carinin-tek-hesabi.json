@@ -1,0 +1,100 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k56-15-c5c-g-2-carinin-tek-hesabi",
+ "bugun": "2026-12-31",
+ "aciklama": "2.5.8 bakım 56 — her cari tek hesapta. Beklenenler ELLE (model koşulmadan): MM: müşteri: 10.000 − 4.000 = 120'de 6.000 · MT: tedarikçi: 320'de −3.000 (satışı da orada) · MD: diğer: 336'da 700 (satış ve tahsilat)",
+ "dayanak": "KARARLAR §68 Y56-26; kural kitabı G-2",
+ "adimlar": [
+  {
+   "id": "c-MM",
+   "islem": "cari_ac",
+   "ad": "MM",
+   "isim": "Kb56 MM",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-MT",
+   "islem": "cari_ac",
+   "ad": "MT",
+   "isim": "Kb56 MT",
+   "tarih": "2026-01-02",
+   "tur": "tedarikci"
+  },
+  {
+   "id": "c-MD",
+   "islem": "cari_ac",
+   "ad": "MD",
+   "isim": "Kb56 MD",
+   "tarih": "2026-01-02",
+   "tur": "diger"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FMM",
+   "tutar": "10000",
+   "tarih": "2026-09-01",
+   "id": "mm-1",
+   "cari": "MM"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AMM",
+   "tutar": "4000",
+   "tarih": "2026-09-02",
+   "id": "mm-2",
+   "cari": "MM"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FMT",
+   "tutar": "2000",
+   "tarih": "2026-09-01",
+   "id": "mt-1",
+   "cari": "MT"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AMT",
+   "tutar": "5000",
+   "tarih": "2026-09-02",
+   "id": "mt-2",
+   "cari": "MT"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FMD",
+   "tutar": "1000",
+   "tarih": "2026-09-01",
+   "id": "md-1",
+   "cari": "MD"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "pMD",
+   "tutar": "300",
+   "tarih": "2026-09-05",
+   "cari": "MD"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:mm-1:durum": "ok",
+  "adim:mm-2:durum": "ok",
+  "adim:mt-1:durum": "ok",
+  "adim:mt-2:durum": "ok",
+  "adim:md-1:durum": "ok",
+  "adim:pMD:durum": "ok",
+  "k1:cari:MM:bakiye": 600000,
+  "k1:mizan:120": 600000,
+  "k1:mizan:320": -300000,
+  "k1:mizan:336": 70000,
+  "k1:cari:MT:bakiye": -300000,
+  "k1:cari:MD:bakiye": 70000
+ }
+}

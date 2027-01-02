@@ -1,0 +1,359 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k56-18-c5c-s-258-136-gider-odemesinin-sirasi",
+ "bugun": "2026-11-10",
+ "aciklama": "2.5.8 bakım 56 — Gider Ödemesi'nin sırası. Beklenenler ELLE (model koşulmadan): GC: önce eskisi işaretlendi: 8.000'in 6.000'i mala; 2.000 + 4.000 · GD: önce yenisi: aynı · GE: geriye tarihli eklendi; silinince 12.000, gider 0 · GF: mal iki ödemenin arasında · GG: aynı, ters sıra · GH: S-258-139: aynı gün 4.000 ve 14.000: toplam gider 12.000",
+ "dayanak": "KARARLAR §68 Y56-29; S-258-35, S-258-136, S-258-139 = A",
+ "adimlar": [
+  {
+   "id": "c-GC",
+   "islem": "cari_ac",
+   "ad": "GC",
+   "isim": "Kb56 GC",
+   "tarih": "2026-01-02",
+   "tur": "diger"
+  },
+  {
+   "id": "c-GD",
+   "islem": "cari_ac",
+   "ad": "GD",
+   "isim": "Kb56 GD",
+   "tarih": "2026-01-02",
+   "tur": "diger"
+  },
+  {
+   "id": "c-GE",
+   "islem": "cari_ac",
+   "ad": "GE",
+   "isim": "Kb56 GE",
+   "tarih": "2026-01-02",
+   "tur": "diger"
+  },
+  {
+   "id": "c-GF",
+   "islem": "cari_ac",
+   "ad": "GF",
+   "isim": "Kb56 GF",
+   "tarih": "2026-01-02",
+   "tur": "diger"
+  },
+  {
+   "id": "c-GG",
+   "islem": "cari_ac",
+   "ad": "GG",
+   "isim": "Kb56 GG",
+   "tarih": "2026-01-02",
+   "tur": "diger"
+  },
+  {
+   "id": "c-GH",
+   "islem": "cari_ac",
+   "ad": "GH",
+   "isim": "Kb56 GH",
+   "tarih": "2026-01-02",
+   "tur": "diger"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "alGC",
+   "tutar": "10000",
+   "tarih": "2026-09-01",
+   "cari": "GC"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AGC",
+   "tutar": "6000",
+   "tarih": "2026-09-10",
+   "id": "gc-1",
+   "cari": "GC"
+  },
+  {
+   "islem": "odeme",
+   "id": "o1GC",
+   "tutar": "8000",
+   "tarih": "2026-10-10",
+   "cari": "GC"
+  },
+  {
+   "islem": "odeme",
+   "id": "o2GC",
+   "tutar": "4000",
+   "tarih": "2026-10-20",
+   "cari": "GC"
+  },
+  {
+   "islem": "odeme_duzenle",
+   "odeme": "o1GC",
+   "gider": true,
+   "id": "gc-2"
+  },
+  {
+   "islem": "odeme_duzenle",
+   "odeme": "o2GC",
+   "gider": true,
+   "id": "gc-3"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "alGD",
+   "tutar": "10000",
+   "tarih": "2026-09-01",
+   "cari": "GD"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AGD",
+   "tutar": "6000",
+   "tarih": "2026-09-10",
+   "id": "gd-1",
+   "cari": "GD"
+  },
+  {
+   "islem": "odeme",
+   "id": "o1GD",
+   "tutar": "8000",
+   "tarih": "2026-10-10",
+   "cari": "GD"
+  },
+  {
+   "islem": "odeme",
+   "id": "o2GD",
+   "tutar": "4000",
+   "tarih": "2026-10-20",
+   "cari": "GD"
+  },
+  {
+   "islem": "odeme_duzenle",
+   "odeme": "o2GD",
+   "gider": true,
+   "id": "gd-2"
+  },
+  {
+   "islem": "odeme_duzenle",
+   "odeme": "o1GD",
+   "gider": true,
+   "id": "gd-3"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "alGE",
+   "tutar": "10000",
+   "tarih": "2026-09-01",
+   "cari": "GE"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AGE",
+   "tutar": "6000",
+   "tarih": "2026-09-10",
+   "id": "ge-1",
+   "cari": "GE"
+  },
+  {
+   "islem": "odeme",
+   "id": "o2GE",
+   "tutar": "4000",
+   "tarih": "2026-10-20",
+   "gider": true,
+   "cari": "GE"
+  },
+  {
+   "islem": "odeme",
+   "id": "o1GE",
+   "tutar": "8000",
+   "tarih": "2026-10-10",
+   "gider": true,
+   "cari": "GE"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "alGF",
+   "tutar": "10000",
+   "tarih": "2026-09-01",
+   "cari": "GF"
+  },
+  {
+   "islem": "odeme",
+   "id": "o1GF",
+   "tutar": "50000",
+   "tarih": "2026-09-10",
+   "cari": "GF"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AGF",
+   "tutar": "30000",
+   "tarih": "2026-09-15",
+   "id": "gf-1",
+   "cari": "GF"
+  },
+  {
+   "islem": "odeme",
+   "id": "o2GF",
+   "tutar": "20000",
+   "tarih": "2026-09-20",
+   "cari": "GF"
+  },
+  {
+   "islem": "odeme_duzenle",
+   "odeme": "o1GF",
+   "gider": true,
+   "id": "gf-2"
+  },
+  {
+   "islem": "odeme_duzenle",
+   "odeme": "o2GF",
+   "gider": true,
+   "id": "gf-3"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "alGG",
+   "tutar": "10000",
+   "tarih": "2026-09-01",
+   "cari": "GG"
+  },
+  {
+   "islem": "odeme",
+   "id": "o1GG",
+   "tutar": "50000",
+   "tarih": "2026-09-10",
+   "cari": "GG"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AGG",
+   "tutar": "30000",
+   "tarih": "2026-09-15",
+   "id": "gg-1",
+   "cari": "GG"
+  },
+  {
+   "islem": "odeme",
+   "id": "o2GG",
+   "tutar": "20000",
+   "tarih": "2026-09-20",
+   "cari": "GG"
+  },
+  {
+   "islem": "odeme_duzenle",
+   "odeme": "o2GG",
+   "gider": true,
+   "id": "gg-2"
+  },
+  {
+   "islem": "odeme_duzenle",
+   "odeme": "o1GG",
+   "gider": true,
+   "id": "gg-3"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "alGH",
+   "tutar": "10000",
+   "tarih": "2026-09-01",
+   "cari": "GH"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AGH",
+   "tutar": "6000",
+   "tarih": "2026-09-10",
+   "id": "gh-1",
+   "cari": "GH"
+  },
+  {
+   "islem": "odeme",
+   "id": "o1GH",
+   "tutar": "4000",
+   "tarih": "2026-10-10",
+   "gider": true,
+   "cari": "GH"
+  },
+  {
+   "islem": "odeme",
+   "id": "o2GH",
+   "tutar": "14000",
+   "tarih": "2026-10-10",
+   "gider": true,
+   "cari": "GH"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "islem": "hareket_sil",
+   "hareket": "o1GE",
+   "id": "ge-2"
+  },
+  {
+   "id": "k2",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:alGC:durum": "ok",
+  "adim:gc-1:durum": "ok",
+  "adim:o1GC:durum": "ok",
+  "adim:o2GC:durum": "ok",
+  "adim:gc-2:durum": "ok",
+  "adim:gc-3:durum": "ok",
+  "adim:alGD:durum": "ok",
+  "adim:gd-1:durum": "ok",
+  "adim:o1GD:durum": "ok",
+  "adim:o2GD:durum": "ok",
+  "adim:gd-2:durum": "ok",
+  "adim:gd-3:durum": "ok",
+  "adim:alGE:durum": "ok",
+  "adim:ge-1:durum": "ok",
+  "adim:o2GE:durum": "ok",
+  "adim:o1GE:durum": "ok",
+  "adim:alGF:durum": "ok",
+  "adim:o1GF:durum": "ok",
+  "adim:gf-1:durum": "ok",
+  "adim:o2GF:durum": "ok",
+  "adim:gf-2:durum": "ok",
+  "adim:gf-3:durum": "ok",
+  "adim:alGG:durum": "ok",
+  "adim:o1GG:durum": "ok",
+  "adim:gg-1:durum": "ok",
+  "adim:o2GG:durum": "ok",
+  "adim:gg-2:durum": "ok",
+  "adim:gg-3:durum": "ok",
+  "adim:alGH:durum": "ok",
+  "adim:gh-1:durum": "ok",
+  "adim:o1GH:durum": "ok",
+  "adim:o2GH:durum": "ok",
+  "adim:ge-2:durum": "ok",
+  "k1:cari:GC:bakiye": -1000000,
+  "k1:gider:o1GC": 200000,
+  "k1:gider:o2GC": 400000,
+  "k1:cari:GD:bakiye": -1000000,
+  "k1:gider:o1GD": 200000,
+  "k1:gider:o2GD": 400000,
+  "k1:cari:GE:bakiye": -1000000,
+  "k1:gider:o1GE": 200000,
+  "k1:gider:o2GE": 400000,
+  "k2:cari:GE:bakiye": -1200000,
+  "k2:gider:o2GE": 0,
+  "k1:cari:GF:bakiye": -1000000,
+  "k1:gider:o1GF": 2000000,
+  "k1:gider:o2GF": 2000000,
+  "k1:cari:GG:bakiye": -1000000,
+  "k1:gider:o1GG": 2000000,
+  "k1:gider:o2GG": 2000000,
+  "k1:cari:GH:bakiye": -1000000,
+  "k1:gider:o1GH": 0,
+  "k1:gider:o2GH": 1200000
+ }
+}

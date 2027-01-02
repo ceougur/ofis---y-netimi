@@ -1,0 +1,71 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k56-17-c5c-s-258-122-kaporali-taksit-25-10",
+ "bugun": "2026-10-25",
+ "aciklama": "2.5.8 bakım 56 — kaporalı taksit, iki yönlü müşteri. Beklenenler ELLE (model koşulmadan): OC: §9j (3): ilk taksit kaporayla ödenmiş; 6.000 kalır, Gecikmiş 0",
+ "dayanak": "KARARLAR §68 Y56-27; S-258-122 = A (S109'un örneği)",
+ "adimlar": [
+  {
+   "id": "c-OC",
+   "islem": "cari_ac",
+   "ad": "OC",
+   "isim": "Kb56 OC",
+   "tarih": "2026-01-02"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AOC",
+   "tutar": "6000",
+   "tarih": "2026-09-01",
+   "id": "oc-1",
+   "cari": "OC"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "pOC",
+   "tutar": "3000",
+   "tarih": "2026-09-05",
+   "cari": "OC"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FOC",
+   "tutar": "9000",
+   "tarih": "2026-09-10",
+   "adet": 9,
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2026-10-10"
+   },
+   "id": "oc-2",
+   "cari": "OC"
+  },
+  {
+   "islem": "odeme",
+   "id": "oOC",
+   "tutar": "6000",
+   "tarih": "2026-10-20",
+   "cari": "OC"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:oc-1:durum": "ok",
+  "adim:pOC:durum": "ok",
+  "adim:oc-2:durum": "ok",
+  "adim:oOC:durum": "ok",
+  "k1:cari:OC:bakiye": 600000,
+  "k1:cari:OC:gecikmis": 0,
+  "k1:kart:fatura:FOC:taksit1:kalan": 0,
+  "k1:kart:fatura:FOC:taksit2:kalan": 300000,
+  "k1:kart:fatura:FOC:taksit3:kalan": 300000,
+  "k1:kart:fatura:FOC:kalan": 600000,
+  "k1:fatura:FOC:acik": 600000,
+  "k1:fatura:AOC:acik": 0
+ }
+}
