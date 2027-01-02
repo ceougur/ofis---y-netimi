@@ -2833,7 +2833,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // (`coverSame`). Devirle gelen kartın payı devirde yazılmıştır, aranmaz. accountId boşsa borcu yazılmamış bütün kartlar (Toplu Taksit; önceki sürümün kartları ilk açılışta): sıralar tek okumada (ders 47).
   function nameCoverDebts(accountId = "") {
     const rows = store.all(
-      `SELECT p.id, p.account_id AS accountId, p.created_at AS createdAt, e.rowid AS seq, COALESCE(CASE WHEN json_valid(e.payload_json) THEN json_extract(e.payload_json, '$.total') END, p.total) AS opened, ABS(p.total - COALESCE(CASE WHEN json_valid(e.payload_json) THEN json_extract(e.payload_json, '$.total') END, p.total)) > 0.005 AS resized
+      `SELECT p.id, p.account_id AS accountId, p.created_at AS createdAt, e.rowid AS seq, ABS(p.total - COALESCE(CASE WHEN json_valid(e.payload_json) THEN json_extract(e.payload_json, '$.total') END, p.total)) > 0.005 AS resized
        FROM plans p JOIN audit_events e ON e.entity_id = p.id AND e.type = 'plan.created'
        WHERE p.covers_balance = 1 AND p.deleted_at IS NULL AND COALESCE(p.invoice_id, '') = '' AND COALESCE(p.import_id, '') = '' AND COALESCE(p.devir_run, '') = '' AND p.account_id <> '' AND (?1 = '' OR p.account_id = ?1)
          AND CASE WHEN json_valid(e.payload_json) THEN json_type(e.payload_json, '$.coverDebt') IS NULL ELSE 0 END`, accountId,
@@ -2842,21 +2842,17 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const module = invoices();
     const queues = accountId ? new Map([[accountId, queueByLedger(accountId, accounts()?.detail?.(accountId, AUDITOR, { withRemaining: false })?.ledger)]]) : module?.legacyView ? null : module?.allObligations?.();
     const found = rows.map(row => ({ ...row, cover: queues?.get(row.accountId)?.coverage?.get(row.id) })).filter(row => row.cover);
-    // S-258-81 = A: güncellemeden önce tutarı değişmiş ya da faturasından iade yazılmış kartın borcu bilinemez. Açılırken tutarı karta eşit bir başka faturası karttan sonra Düzenle ile değişmiş
-    // kartınki de (twin): bugün tutarı tutan tek fatura kartın borcu olmayabilir. O müşterinin eski kartlarının hepsi boş yazılır: biri borcunu bilip öbürü bilmezse iki kartın payı karışır; önceki
-    // sürümün sayısı sürer.
+    // S-258-81 = A: güncellemeden önce tutarı değişmiş ya da faturasından iade yazılmış kartın borcu bilinemez. O müşterinin eski kartlarının hepsi boş yazılır: biri borcunu bilip öbürü bilmezse
+    // iki kartın payı karışır; önceki sürümün sayısı sürer.
     const returned = ({ cover, createdAt }) => cover.sole && store.get("SELECT 1 AS found FROM invoices WHERE original_id = ? AND kind = 'sale_return' AND status = 'issued' AND created_at > ?", debtIdOf(cover.sole.key), createdAt);
-    const twin = ({ accountId: owner, seq, opened, cover }) => cover.sole && store.all("SELECT i.id, i.try_payable AS payable, MIN(e.rowid) AS first, json_extract(e.payload_json, '$.before.payable') AS was FROM invoices i JOIN audit_events e ON e.entity_id = i.id AND e.type = 'invoice.edited' AND e.rowid > ?2 AND json_valid(e.payload_json) WHERE i.account_id = ?1 AND i.status = 'issued' GROUP BY i.id", owner, seq)
-      .some(invoice => invoice.id !== debtIdOf(cover.sole.key) && Math.abs(invoice.was - opened) <= 0.005 && Math.abs(invoice.payable - opened) > 0.005);
-    const changed = new Set(found.filter(row => row.resized || returned(row) || twin(row)).map(row => row.accountId));
+    const changed = new Set(found.filter(row => row.resized || returned(row)).map(row => row.accountId));
     const write = () => {
       for (const { seq, cover, accountId: owner } of found) {
-        const near = cover.near && !changed.has(owner);
         const debt = !changed.has(owner) && cover.sole && !(cover.sole.outside > 0.005) ? debtIdOf(cover.sole.key) : "";
         // Borcu belli kartta yalnız o borcun tutarı; değilse carinin bütün borçlarınınki.
-        const kept = debt && !near ? (cover.base?.[debt] ? { [debt]: cover.base[debt] } : null) : cover.base;
+        const kept = debt && !cover.near ? (cover.base?.[debt] ? { [debt]: cover.base[debt] } : null) : cover.base;
         const base = kept ? [JSON.stringify(kept)] : [];
-        store.run(`UPDATE audit_events SET payload_json = json_set(payload_json, '$.coverDebt', ?${near ? ", '$.coverSame', 1" : ""}${base.length ? ", '$.coverBase', json(?)" : ""}) WHERE rowid = ?`, debt, ...base, seq);
+        store.run(`UPDATE audit_events SET payload_json = json_set(payload_json, '$.coverDebt', ?${cover.near ? ", '$.coverSame', 1" : ""}${base.length ? ", '$.coverBase', json(?)" : ""}) WHERE rowid = ?`, debt, ...base, seq);
       }
     };
     if (store.inTransaction) write();

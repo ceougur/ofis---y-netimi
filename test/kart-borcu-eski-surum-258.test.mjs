@@ -133,25 +133,22 @@ describe("2.5.7 ile açılmış taksit kartının borcu ilk açılışta yazıl�
     for (const [ad, iz] of Object.entries(izler)) assert.equal(iz, ad === "Dokunulmamış" ? o.F[ad] : "", ad);
   });
 
-  // Onuncu bağımsız kontrol: kart açılırken tutarı aynı iki iş vardı, biri sonradan büyüdü; program kartı öbürünün sayıyor, bütün eski iş gecikmiş görünüyordu (660). Ödenmiş ya da tutarı karta eşit
-  // olmayan bir faturanın düzeltilmesi ise kartın borcunu belirsiz yapmaz (eski 100 gecikmiş kalır). Kalan sayılar ELLE: 60 büyüyen kısım (vadesi 2 Ekim), 300 ilk taksit.
-  it("açılırken tutarı karta eşit iki işten biri Düzenle ile büyümüşse 2.5.7'nin sayısı sürer; başka bir faturanın düzeltilmesi kartın borcunu değiştirmez", async () => {
-    const o = await ofis({ "Eşit, Eskisi Büyüdü": 600, "Başkası Büyüdü": 600, "Eşit, Kartınki Küçüldü": 600 }, "2026-11-01", { "Eşit, Eskisi Büyüdü": 600, "Eşit, Kartınki Küçüldü": 600 });
-    o.D.gun("2026-09-10");
-    const eski = {};
-    eski["Başkası Büyüdü"] = await o.p.fatura(o.C["Başkası Büyüdü"], "2026-09-10", { lines: satir(250), vade: "2026-12-20" });
-    eski["Eşit, Eskisi Büyüdü"] = (await o.p.oku(`accounts/${o.C["Eşit, Eskisi Büyüdü"]}`)).entries.find(row => row.source === "invoice" && row.sourceId !== o.F["Eşit, Eskisi Büyüdü"]).sourceId;
+  // Onuncu bağımsız kontrol: karttan sonra değişen her faturayı "kartın borcu bilinemez" sayan kod, karta hiç girmemiş bir iş düzeltilince eski 100'ü de gizliyordu (0). ELLE: 100 eski iş (vadesi 2 Ekim),
+  // 300 ilk taksit; 250'nin vadesi 20 Aralık.
+  it("karta girmeyen bir iş güncellemeden önce düzeltilmiş ya da iade almışsa kartın borcu yine bilinir: eski 100 gecikmiş kalır", async () => {
+    const o = await ofis({ Düzeltilmiş: 600, "İade Almış": 600 }, "2026-11-01");
+    const baska = {};
+    for (const ad of Object.keys(o.C)) baska[ad] = await o.p.fatura(o.C[ad], "2026-09-10", { lines: satir(250), vade: "2026-12-20" });
     o.D.gun("2026-09-11");
     for (const ad of Object.keys(o.C)) await o.kart(ad, "2026-09-11", [["2026-11-01", 300], ["2027-02-01", 300]]);
     o.D.gun("2026-09-20");
-    await o.buyut(eski["Eşit, Eskisi Büyüdü"], 660);
-    await o.buyut(eski["Başkası Büyüdü"], 260);
-    await o.buyut(o.F["Eşit, Kartınki Küçüldü"], 500);
+    await o.buyut(baska["Düzeltilmiş"], 260);
+    await o.iade(baska["İade Almış"], 50, "2026-09-20");
     await o.ac("2026-10-15");
-    assert.deepEqual(await o.izler(), { "Eşit, Eskisi Büyüdü": "", "Başkası Büyüdü": o.F["Başkası Büyüdü"], "Eşit, Kartınki Küçüldü": "" });
-    assert.deepEqual(await o.gecikmis(), { "Eşit, Eskisi Büyüdü": 60, "Başkası Büyüdü": 100, "Eşit, Kartınki Küçüldü": 0 });
+    assert.deepEqual(await o.izler(), o.F);
+    assert.deepEqual(await o.gecikmis(), { Düzeltilmiş: 100, "İade Almış": 100 });
     o.D.gun("2026-11-05");
-    assert.deepEqual(await o.gecikmis(), { "Eşit, Eskisi Büyüdü": 960, "Başkası Büyüdü": 400, "Eşit, Kartınki Küçüldü": 800 });
+    assert.deepEqual(await o.gecikmis(), { Düzeltilmiş: 400, "İade Almış": 400 });
   });
 
   it("yıl sonu 2.5.7 ile devredilmiş dosya: yeni yılda devreden faturaya açılan kartın borcu yazılır; devirle gelen kart aranmaz", async () => {
