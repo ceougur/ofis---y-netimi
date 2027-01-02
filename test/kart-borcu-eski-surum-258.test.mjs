@@ -54,23 +54,24 @@ describe("2.5.7 ile açılmış taksit kartının borcu ilk açılışta yazıl�
   }
 
   it("devredilmemiş dosya: borç ilk açılışta yazılır, hiçbir sayı değişmez; sonra fatura büyür, önceki ödeme silinir, eski 100 gecikmiş kalır", async () => {
-    const o = await ofis({ Büyür: 600, "Ödeme Silinir": 700, "Önceden Büyümüş": 600, "İki Borç Bir Kartta": 600 }, "2026-11-01");
+    const o = await ofis({ Büyür: 600, "Ödeme Silinir": 700, "Önceden Büyümüş": 600, "İki Borç Bir Kartta": 600, "Sonraki İş Küçüldü": 600 }, "2026-11-01");
     await o.ode("Ödeme Silinir", "2026-09-10", o.F["Ödeme Silinir"]);
     o.D.gun("2026-09-11");
-    for (const ad of ["Büyür", "Ödeme Silinir", "Önceden Büyümüş"]) await o.kart(ad, "2026-09-11", [["2026-11-01", 300], ["2027-02-01", 300]]);
+    for (const ad of ["Büyür", "Ödeme Silinir", "Önceden Büyümüş", "Sonraki İş Küçüldü"]) await o.kart(ad, "2026-09-11", [["2026-11-01", 300], ["2027-02-01", 300]]);
     await o.kart("İki Borç Bir Kartta", "2026-09-11", [["2026-11-01", 350], ["2027-02-01", 350]]);
     o.D.gun("2026-09-20");
     await o.buyut(o.F["Önceden Büyümüş"], 700);
+    await o.buyut(await o.p.fatura(o.C["Sonraki İş Küçüldü"], "2026-09-20", { lines: satir(500), vade: "2027-01-08" }), 400); // karttan sonraki fatura kartın borcunu bilinmez yapmaz
     await o.ac("2026-10-26");
     const izler = await o.izler();
-    assert.deepEqual(izler, { Büyür: o.F["Büyür"], "Ödeme Silinir": o.F["Ödeme Silinir"], "Önceden Büyümüş": "", "İki Borç Bir Kartta": "" });
-    const sayilar = { Büyür: 100, "Ödeme Silinir": 100, "Önceden Büyümüş": 0, "İki Borç Bir Kartta": 0 };
+    assert.deepEqual(izler, { Büyür: o.F["Büyür"], "Ödeme Silinir": o.F["Ödeme Silinir"], "Önceden Büyümüş": "", "İki Borç Bir Kartta": "", "Sonraki İş Küçüldü": o.F["Sonraki İş Küçüldü"] });
+    const sayilar = { Büyür: 100, "Ödeme Silinir": 100, "Önceden Büyümüş": 0, "İki Borç Bir Kartta": 0, "Sonraki İş Küçüldü": 100 };
     assert.deepEqual(await o.gecikmis(), sayilar);
     await o.buyut(o.F["Büyür"], 700);
     await o.odemeSil("Ödeme Silinir");
     assert.deepEqual(await o.gecikmis(), sayilar);
     await o.ac("2026-11-25");
-    assert.deepEqual([await o.izler(), await o.gecikmis()], [izler, { Büyür: 500, "Ödeme Silinir": 500, "Önceden Büyümüş": 500, "İki Borç Bir Kartta": 350 }]);
+    assert.deepEqual([await o.izler(), await o.gecikmis()], [izler, { Büyür: 500, "Ödeme Silinir": 500, "Önceden Büyümüş": 500, "İki Borç Bir Kartta": 350, "Sonraki İş Küçüldü": 400 }]);
   });
   it("2.5.7'de silinmiş kart Silinenler'den dönünce borcu yazılır: sonra fatura büyür, eski 100 gecikmiş kalır", async () => {
     const o = await ofis({ Dönen: 600 }, "2026-11-01");
