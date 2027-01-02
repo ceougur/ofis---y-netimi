@@ -21,9 +21,10 @@ ve çelişirse O geçer. Bölüm bulma: satır numarası değil kural numarası 
 | Excel kartı (KG-5), günü ve önceden ödeneni | K-D 2 KD2-4 (Kayıt Tarihi) | Bakım 8 W16'nın yerine geçti; bakım 16 İ16-10, İ16-16; bakım 17 İ17-8; bakım 19 İ19-5; bakım 14 İ9 |
 | Karşılıksız evrak | Bakım 2 R20; bakım 3 T1 – T8 | Bakım 4 Y10 – Y12; bakım 5 Z1, Z2 |
 | Carisiz evrak | Bakım 8 W6 – W9 | Bakım 8 Q2 (carisiz alınan evrakın karşılıksızı) |
-| Şüpheli alacak (128), 120 / 128 payı | Model kapsamı "Şüpheli caride alacak satırları"; bakım 2 R14 | Bakım 4 Y1 – Y7; bakım 5 Z5 – Z7; bakım 6 X1 – X6; bakım 12 Ş13 – Ş15; bakım 13 Ü12 – Ü14, Ü20; **bakım 27 İ27-1 – İ27-5** (aynı gün Al'dan ÖNCE yazılmış faturasız nakit / havale / POS o kaydı kapatmaz; "aynı gün: al → … → alacak satırı" sırası öbür alacak satırlarında sürer); **bakım 28 İ28-1 – İ28-3** (faturaya bağlı ödeme ve eski kaydı kısmen kapatmış ödemenin artanı da; İ27-3 ve İ27-4'ün bu iki sözü kalktı), **İ28-6** (yalnız bu sürümden sonra yazılan kayıt), **İ28-7** (tutarı düzeltilip sığmayan ödemede kural kalkar) |
-| **Değersiz Alacak: kısmi yazım, KDV payı** | **Bakım 23 İ23-12** | **Bakım 24 İ24-4** (Mevcut Borç kartının içindeki faturada pay 0) |
-| **Alacak Yaz'ın nedeni (611 / 770.90)** | **Bakım 23 İ23-10** | — |
+| Şüpheli alacak (128), 120 / 128 payı | Model kapsamı "Şüpheli caride alacak satırları"; bakım 2 R14 | Bakım 4 Y1 – Y7; bakım 5 Z5 – Z7; bakım 6 X1 – X6; bakım 12 Ş13 – Ş15; bakım 13 Ü12 – Ü14, Ü20; **bakım 27 İ27-1 – İ27-5** (aynı gün Al'dan ÖNCE yazılmış faturasız nakit / havale / POS o kaydı kapatmaz; "aynı gün: al → … → alacak satırı" sırası öbür alacak satırlarında sürer); **bakım 28 İ28-1 – İ28-3** (faturaya bağlı ödeme ve eski kaydı kısmen kapatmış ödemenin artanı da; İ27-3 ve İ27-4'ün bu iki sözü kalktı), **İ28-6** (yalnız bu sürümden sonra yazılan kayıt), **İ28-7** (tutarı düzeltilip sığmayan ödemede kural kalkar); **bakım 29 İ29-3, İ29-5, İ29-10, İ29-11** (beklerken en eskiyi tutar; çıkarılan kayıt kendi borcunu döndürür; sığmayan geri yüklenen ödeme şüpheliden; borcu şüphelinin altına indiren düzeltme red) |
+| **Değersiz Alacak: kısmi yazım, KDV payı** | **Bakım 23 İ23-12** | **Bakım 24 İ24-4** (Mevcut Borç kartının içindeki faturada pay 0); **bakım 29 İ29-2 – İ29-7, İ29-13** (şüpheliye alınan tutar bir borcun açığına ya da birkaç borcun toplamına tam eşitse Değersiz o borçtan, KDV payı onundur; dağılım yazılırken saklanır) |
+| **Değersiz yazılmış borcun silinmesi, azaltılması, iadesi** | **Bakım 29 İ29-8, İ29-9** (`BORC_DEGERSIZ`) | — (iptal: bakım 23 `IPTAL_DEGERSIZ` aynen) |
+| **Alacak Yaz'ın nedeni (611 / 770.90)** | **Bakım 23 İ23-10** | **Bakım 29 İ29-1** (taksit indirimi satırı: aynı fiş, kartın taksitlerine bağlı) |
 | Gider türü ve hesabı | Bakım 2 R17; bakım 13 Ü3 | Bakım 23 İ23-11 (Diğer Giderler → 770; boş tür AÇIK SORU); **bakım 24 İ24-1** (soru kapandı: alan yazılmazsa 770; gerçekten boş tür 770.90, dilde yok) |
 | Gider Ödemesi, Karşılığını Yaz | Bakım 15 İ15-1; ölçü **bakım 26 İ26-1, İ26-3** | **Bakım 25 İ25-6** (borç sırası, alınan para, iade borcu, sonradan işaretleme, cari değişimi); bakım 23 İ23-14'ün ölçüsü yerine; **bakım 26** İ25-6'nın ölçüdeki "netleşme geri alınır" sözünün ve bakım 25'in 2. sorusunun yerine: kapanmış çift açılmaz (İ26-1), deneme gün sonunda (İ26-3), S95 yalnız borcu sonradan silinen ödemede (İ26-4) ve ölçü görünümünde bütün parada (İ26-5), yıl sınırı aynı (İ26-6) |
 | Ödeme Hatırlatma, Ödeme Sözü | Bakım 2 R13; bakım 8 W12, W13 | Bakım 9 P1 – P4; K-D KD7 (devir) |
@@ -45,7 +46,7 @@ ve çelişirse O geçer. Bölüm bulma: satır numarası değil kural numarası 
 | Devir: açık kalemler, cari satırı, açılış | Bakım 2 R7, R10 – R12; K-D KD5, KD6, KD11 | K-D 3 KD3-12; bakım 17 İ17-7; bakım 20 İ20-5, İ20-6; bakım 22 İ22-5; **bakım 27 İ27-6, İ27-7** (Borç / Alacak Toplamı: 120 + 128, Al ve Şüpheliden Çıkar sayılmaz); **bakım 28 İ28-9** (İ27-7'nin yerine: borcunun tamamı şüphelide olan caride de yazılır; kapanmış kalem yoksa yazılmaz) |
 | Devir: stok, POS, kredi, evrak, 590 / 591 | K-D KD1, KD2, KD12, KD13; K-D 3 KD3-7, KD3-8 | Bakım 16 İ16-5 – İ16-8; bakım 17 İ17-13; **bakım 24 İ24-5** (fiyatı hiç olmayan ürün); **bakım 25 İ25-7** (son bilinen birim fiyat) |
 | **İkinci ve üçüncü yıl devri: geçmiş yılların kârı / zararı** | K-D KD2; EK-1 M4, EK-2 26 (R11) | **Bakım 24 İ24-6** (kural aynı; üçüncü yıl, zarar + kâr, sonucu 0 olan yıl) |
-| Devir neden durdu (redler), ikinci devir | K-D 2 KD2-5, KD2-7 | Bakım 16 İ16-1; bakım 20 İ20-3 |
+| Devir neden durdu (redler), ikinci devir | K-D 2 KD2-5, KD2-7 | Bakım 16 İ16-1; bakım 20 İ20-3; **bakım 29 İ29-12** (`DEVIR_KDV_MAHSUBU_ESKI`: eskiyen mahsubun farkı yıl içinde tümüyle kullanılmadıysa) |
 | Devredilmiş yıla düzeltme, Devri Yenile, Geri Al | K-D KD10, KD23 | Bakım 16 İ16-11; bakım 23 İ23-2 (iptal, "Kod sırasında netleşen") |
 | Satış / tahsilat / ödeme toplamları | K-D 3 KD3-3 | Bakım 16 İ16-16 |
 | Modelde olmayan / susulan yerler | "DENENMEYEN / BİLİNEN SINIRLAR (modelin)"; her bakımın DENENMEYEN bölümü | Bakım 9 P9; bakım 12 Ş8; bakım 14 İ5 – İ7; bakım 23; bakım 24 ("zincirleme ikinci yıl devri senaryoda yok" sözü s134, s135, s233 – s238 ile geçersiz) |
@@ -3747,3 +3748,44 @@ Al = Şüpheli Alacağa Al, D = Değersiz Alacak Yaz, Çıkar = Şüpheliden Ç�
 9n'nin üç hâli de muhasebede karşılıklı: (1), (2) KDV payı; (3) reddedilen iadenin fişi yazılmaz.
 
 Sıra: bu bölüm → elle beklenenler (model değişmeden commit) → model → öz test → mutant → eski kâhin kırmızısı → fark → dizin.
+
+### Kaynaklar ve bağımsızlık (bakım 29)
+- Okunan: `CLAUDE.md` (oturum bağlamında), görev metni, girdinin kendi bölümleri (1, 5, 6, 6b, 6c, 7, 8i, 8m, 8p, 9a – 9f, 9n, 9o; öbür bölümlerin başlıkları), önceki iki bakımın girdileri ve kendi raporu (`kb2m-rapor.md`), bu README'nin dizini, bakım 27 ve 28; `model.py`, `senaryolar_elle.py`, `test_model.py`, `mutasyon.py`nin gereken yerleri, `uret_beklenen.py`.
+- Okunmayan: `server/`, `client/`, `bulut/`, `packaging/`, `tools/`, programın testleri, muhasebe sürücüsü, öbür kâhinler, iş listeleri, öbür `docs/devir/**`, `docs/kanit/`. Program koşulmadı.
+
+### Kod sırasında netleşen (bakım 29; tablo değiştirilmedi)
+- Var olan senaryoların hiçbirinin beklenen dosyası değişmedi (rastgele tohumlar dahil). s246'nın Değersiz'i de aynı sonucu veriyor.
+- Elle beklenenlerden model ilk koştuktan SONRA değişen tek satır s254 `b2/detay`: F4 1.200 tek satır yazılmıştı, Şüpheliden Çıkar'ın döndürdüğü 500 ekstrede olduğu gibi ayrı satırdır (M13, eski kural); toplam ve KDV payı aynı, `b2/gecikmis` 120000 eklendi.
+- "Açık", borcun şüphelide duran kısmı dahil, başka açık kaydın KENDİ borcu hariç tutardır. Taksitli borcun açığı bütün taksitlerinin toplamıdır; tek borçtan açılmış Mevcut Borç kartı o borcun kendisidir (silme korumasında da), KDV payı yine 0 (İ24-4).
+- Kaydın borcu devirle taşınır; fatura görünümü (Açık Faturalar) eşleşmeyi TYK'den alır.
+- İ29-10 kalkan kuralı İKİZ ilkesiyle geri de döndürür: ikinci kayıt silinince ödeme yeniden sığıyorsa kural yine işler (s261 a2).
+- İ29-12'nin ölçüsü ayın sırası, mahsubun yazıldığı gün değil; ters kaydedilmiş mahsup sayılmaz.
+- s252 a1 / b1 ve s256 c1'de S192 susması, s258 af'ta S213 susması sürüyor (eski ölçüler; sayılar elle doğrulandı, sürücü o raporları karşılaştırmaz).
+
+### Senaryolar (bakım 29) ve ders 59 — "hangi yanlış kod bu testi geçerdi?" (ayrıntı senaryo yorumlarında)
+| Senaryo | Konu | Yakalanan yanlış kod | Tek başına yakalamadığı |
+|---|---|---|---|
+| s251 | 9c örneği; eşit iki fatura; tek fatura = en eskilerin toplamı | eski sıra; beklerken de faturayı tutan; eşitlerde sonuncuyu seçen | birkaç faturanın toplamı → s253, s255 |
+| s252 | 9b; sonra kesilen eşit fatura; çıkarılıp yeniden alınan | Çıkar'da tuttuğunu döndüren | sahipliği çıkarmada bırakan (tek eşleşme) → s254 |
+| s253 | 6 (a), 6 (b) | 583,33 / 916,67 veren; eski tarihli borçla eşitliği yitiren | — |
+| s254 | 9n (1), (2) | ölçüyü girildiği günde arayan; ilk tutara bakan | — |
+| s255 | en eskiler olmayan toplam, kısmi yazım; eşit olmayan; ödenmiş fatura | en yakın faturayı seçen | — |
+| s256 | kendi kartı, kayıttan sonra taksite bölünen, Mevcut Borç kartı | kartı ayrı borç sayan | — |
+| s257 / s257d | devirli, ikinci yıl, devirsiz eş | borcu devirde unutan | — |
+| s258 | 8m; sonra gelen eski tarihli borç ve para; D'yi sil / geri yükle | her okumada baştan bulan | önceki sürümün satırı → birim |
+| s259, s260 | 8i, 9f, 9n (3); sınırlar; kart | reddetmeyen; her iadeyi durduran; eşitliği reddeden | fatura iadesi, silme → birim |
+| s261 | 6b (1) – (3) | yazım sırasını aynen uygulayan; kuralı kalıcı kaldıran | — |
+| s262a – e | 6c: Şubat 100 / 320 / 900; devreden azalır | her eskiyende duran; hiç bakmayan | — |
+| s263 | indirim satırının fişi | bağsız Alacak Yaz; satışı azaltan; KDV'li | kuruş artığı (susar) |
+
+### SÜRÜCÜ İÇİN (bakım 29)
+- Yeni alan: `alacak_yaz` olayında `taksit_karti` + `indirim_bicimi` (`esit` / `son`), yalnız `neden: "indirim"` ile = kartın İndirim düğmesi (s263). `kartlar` raporunda taksitin `indirim`i (yalnız doluysa; `tutar` indirimsiz).
+- Yeni red kodları: `BORC_DEGERSIZ` (silme, düşürme, stoktan / faturadan iade, kart silme), `DEVIR_KDV_MAHSUBU_ESKI` (devir ön denetimi; `aylar` ve `eskiyen_ay` = eskiyen ilk ay). Var olan `SUPHELI_NORMAL_ASIM` artık borcu açık şüphelinin altına indiren belge düzeltmesinde de.
+- `degersiz_yaz`'ın dağılımı yazıldığı anda saklanır: olaylar dosyadaki sırayla gönderilmeli (s253, s254, s258). Şüpheliden SONRA yazılmış eski tarihli borçlar s253 ve s258'de sırayı belirler.
+- s262'de Devri Yenile'nin düzeltmeleri arşivde Aralık mahsubunu geri alıp yeniden yapar.
+
+### KULLANICIYA SORULMALI / DENENMEYEN / BİLİNEN SINIRLAR (bakım 29)
+- **KULLANICIYA SORULMALI (uç durum değil) — şüpheliye alındıktan sonra gelen para.** Mehmet Bey'in vadesi 15 Kasım 1.200 ve 15 Şubat 1.100 faturaları var; 1.100'ü şüpheliye aldınız, sonra fatura seçmeden 300 ödedi, kalan 800'ü Değersiz yazdınız. (A, öneri) 300 de 800 de 1.100'lükten: o fatura kapanır, 1.200'lük 1.200 açık, Gecikmiş 1.200. (B) 300 en eski borçtan, 800 1.100'lükten: 1.200'lük 900, 1.100'lük 300 açık; Gecikmiş 15 Şubat'a kadar 900, sonra 1.200. (C) Uç durum, böyle kalsın.
+  Toplam borç (1.200) ve KDV payı (72,73) her şıkta aynı. Kâhin bugün B (9c'nin "beklerken en eski borcu tutar" sözü); senaryo kurulmadı.
+- **BİLİNEN SINIRLAR (senaryo kurulmaz):** tutar birden çok farklı fatura kümesinin toplamına eşitse en eskilerle başlayan küme alınır, 20'den çok açık borçta toplam aranmaz (kararda yok) · yarısı ödenmiş, yarısı değersiz satışın iadesi, müşterinin başka borcu YOKSA (kâhin reddeder; karar yalnız başka borç varken) · eşit pay bir taksitin kalanını aşan ya da kuruşu bölünmeyen indirim ve şüpheli kaydı açık caride indirim (susar) · indirimi duran kartın retleri (cari kâhininin) · değersiz yazılmış borcun carisinin değiştirilmesi.
+- **SONRAKİ SÜRÜME:** aynı gün Değersiz ile bağlı ödeme birlikteyken kâhin seyrek olarak sayı vermeyip durur (400 rastgele ödemeli dizide eski kâhin 8, yeni 6; yanlış sayı görülmedi).
