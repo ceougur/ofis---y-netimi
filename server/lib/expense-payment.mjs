@@ -192,7 +192,8 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
     const shares = new Map();
     for (const { line, by } of marked) {
       const pay = cents(line.debit);
-      const open = by === "create" ? Math.min(pay, payableAt(accountId, line.date, line.id, lines).open) : pay - markableOf(accountId, line.id, line.date, pay, lines).expense;
+      // Yazılırken işaretlenen ödeme, aynı gün kendisinden sonra yazılan işaretli ödeme daha yokken ölçülür.
+      const open = by === "create" ? Math.min(pay, payableAt(accountId, line.date, line.id, lines.filter(row => !ids.has(row.id) || shares.has(row.id))).open) : pay - markableOf(accountId, line.id, line.date, pay, lines).expense;
       const kept = keep(line.id, open, by);
       shares.set(line.id, open);
       lines = kept > 0 ? lines.map(row => (row.id === line.id ? { ...row, debit: kept / 100, debtFirst: true, keepMoney: true } : row)) : lines.filter(row => row.id !== line.id);

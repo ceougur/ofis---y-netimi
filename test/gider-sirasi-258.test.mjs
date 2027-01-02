@@ -68,6 +68,39 @@ describe("2.5.8 — Gider Ödemesi: kutuların işaretlenme sırası sonucu değ
   });
 
   // Sekizinci bağımsız kontrolün üç bulgusu: not düzeltmesi, kutusuz eklenen büyük ödeme, ikisi birden silinip geri yüklenen ödemeler.
+  it("aynı gün iki işaretli ödeme yazılır: birincinin gideri değişmez, borcumuz 10.000", async () => {
+    for (const [ilk, ikinci, giderler] of [[4000, 14000, [0, 12000]], [8000, 4000, [2000, 4000]], [6000, 3000, [0, 3000]]]) {
+      const c = await ortak();
+      const birinci = await giderYaz(c, ilk, "2026-10-10");
+      esit((await sor(c, { amount: ikinci, date: "2026-10-10" })).others || [], [], "kaydetmeden önce");
+      const sonraki = await giderYaz(c, ikinci, "2026-10-10");
+      esit([await hal(c, birinci, sonraki), islemler(birinci.id)], [[-10000, ...giderler], ["create"]], `${ilk} + ${ikinci}`);
+    }
+  });
+  it("rastgele: kayıtlar tarih sırasıyla yazılırken önceki işaretli ödemelerin gideri hiç değişmez", async () => {
+    let t = 258008;
+    const r = () => { t = (t * 1103515245 + 12345) % 2147483648; return t / 2147483648; };
+    let ayniGun = 0;
+    for (let i = 0; i < 30; i += 1) {
+      const c = await kisi("Sırayla");
+      const odemeler = [];
+      const gunler = Array.from({ length: 7 + Math.floor(r() * 4) }, () => 1 + Math.floor(r() * 5)).sort((x, y) => x - y);
+      for (const [n, g] of gunler.entries()) {
+        const [date, amount, tur] = [`2026-10-0${g}`, 500 * (1 + Math.floor(r() * 24)), r()];
+        if (n === 0 || tur < 0.12) await al(c, amount, date);
+        else if (n === 1 || tur < 0.35) await go.alis(c, amount, date);
+        else if (tur < 0.42) await go.yaz(c, { kind: r() < 0.5 ? "credit" : "debt", amount, date });
+        else {
+          const once = odemeler.map(o => go.tutar(o.id));
+          const o = await giderYaz(c, amount, date);
+          esit(odemeler.map(x => go.tutar(x.id)), once, `${i}: ${date} ${amount}`);
+          ayniGun += odemeler.some(x => x.date === date) ? 1 : 0;
+          odemeler.push(o);
+        }
+      }
+    }
+    assert.ok(ayniGun > 20, `aynı gün ikinci ödeme ${ayniGun} kez`);
+  });
   it("aynı kişide üçüncü bir işaretli ödeme varken de sıra sonucu değiştirmez: gider 20.000 + 20.000 + 1.000, borcumuz 10.000", async () => {
     for (const gun of ["2026-08-25", "2026-10-25"]) for (const bastan of [true, false]) for (const ters of [false, true]) {
       const c = await kisi();
