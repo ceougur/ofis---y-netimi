@@ -309,35 +309,95 @@
   "adim:x-PB:durum": "ok",
   "k1:cari:PA:bakiye": 60000,
   "k1:cari:PA:gecikmis": 0,
-  "k1:kart:K1PA:toplam": 60000,
-  "k1:kart:K1PA:odenen": 0,
   "k1:kart:K1PA:kalan": 60000,
   "k1:cari:PB:bakiye": 50000,
   "k1:cari:PB:gecikmis": 0,
-  "k1:kart:K1PB:toplam": 60000,
-  "k1:kart:K1PB:odenen": 10000,
   "k1:kart:K1PB:kalan": 50000,
   "k1:cari:PC:bakiye": 120000,
   "k1:cari:PC:gecikmis": 0,
-  "k1:kart:K1PC:toplam": 60000,
-  "k1:kart:K1PC:odenen": 0,
   "k1:kart:K1PC:kalan": 60000,
-  "k1:kart:K2PC:toplam": 60000,
-  "k1:kart:K2PC:odenen": 0,
   "k1:kart:K2PC:kalan": 60000,
   "k1:cari:PD:bakiye": 110000,
   "k1:cari:PD:gecikmis": 0,
-  "k1:kart:K1PD:toplam": 60000,
-  "k1:kart:K1PD:odenen": 10000,
   "k1:kart:K1PD:kalan": 50000,
-  "k1:kart:K2PD:toplam": 60000,
-  "k1:kart:K2PD:odenen": 0,
   "k1:kart:K2PD:kalan": 60000,
   "k1:cari:PE:bakiye": 30000,
   "k1:cari:PE:gecikmis": 0,
-  "k1:kart:K1PE:toplam": 30000,
-  "k1:kart:K1PE:odenen": 0,
   "k1:kart:K1PE:kalan": 30000,
   "k1:kasa": 20000
- }
+ },
+ "eskiBeklenen": {
+  "k1:kart:K1PA:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PA:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PB:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PB:odenen": {
+   "eski": 10000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PC:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PC:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2PC:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2PC:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PD:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PD:odenen": {
+   "eski": 10000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2PD:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2PD:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PE:toplam": {
+   "eski": 30000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PE:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  }
+ },
+ "elleYok": [
+  "k1:kart:K1PA:toplam",
+  "k1:kart:K1PA:odenen",
+  "k1:kart:K1PB:toplam",
+  "k1:kart:K1PB:odenen",
+  "k1:kart:K1PC:toplam",
+  "k1:kart:K1PC:odenen",
+  "k1:kart:K2PC:toplam",
+  "k1:kart:K2PC:odenen",
+  "k1:kart:K1PD:toplam",
+  "k1:kart:K1PD:odenen",
+  "k1:kart:K2PD:toplam",
+  "k1:kart:K2PD:odenen",
+  "k1:kart:K1PE:toplam",
+  "k1:kart:K1PE:odenen"
+ ]
 }

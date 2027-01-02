@@ -334,141 +334,513 @@
   "adim:x-PB:durum": "ok",
   "k1:cari:PA:bakiye": 60000,
   "k1:cari:PA:gecikmis": 0,
-  "k1:kart:K1PA:toplam": 90000,
-  "k1:kart:K1PA:odenen": 0,
   "k1:kart:K1PA:kalan": 60000,
-  "k1:kart:K1PA:taksit1:odenen": 0,
-  "k1:kart:K1PA:taksit2:odenen": 0,
-  "k1:kart:K1PA:taksit3:odenen": 0,
   "k1:cari:PB:bakiye": 50000,
   "k1:cari:PB:gecikmis": 0,
-  "k1:kart:K1PB:toplam": 90000,
-  "k1:kart:K1PB:odenen": 10000,
   "k1:kart:K1PB:kalan": 50000,
-  "k1:kart:K1PB:taksit1:odenen": 10000,
-  "k1:kart:K1PB:taksit2:odenen": 0,
-  "k1:kart:K1PB:taksit3:odenen": 0,
   "k1:cari:PC:bakiye": 120000,
   "k1:cari:PC:gecikmis": 0,
-  "k1:kart:K1PC:toplam": 90000,
-  "k1:kart:K1PC:odenen": 0,
-  "k1:kart:K1PC:kalan": 30000,
-  "k1:kart:K2PC:toplam": 90000,
-  "k1:kart:K2PC:odenen": 0,
-  "k1:kart:K2PC:kalan": 90000,
-  "k1:kart:K1PC:taksit1:odenen": 0,
-  "k1:kart:K2PC:taksit1:odenen": 0,
-  "k1:kart:K1PC:taksit2:odenen": 0,
-  "k1:kart:K2PC:taksit2:odenen": 0,
-  "k1:kart:K1PC:taksit3:odenen": 0,
-  "k1:kart:K2PC:taksit3:odenen": 0,
+  "k1:kart:K1PC:kalan": 60000,
+  "k1:kart:K2PC:kalan": 60000,
   "k1:cari:PD:bakiye": 110000,
   "k1:cari:PD:gecikmis": 0,
-  "k1:kart:K1PD:toplam": 90000,
-  "k1:kart:K1PD:odenen": 10000,
-  "k1:kart:K1PD:kalan": 20000,
-  "k1:kart:K2PD:toplam": 90000,
-  "k1:kart:K2PD:odenen": 0,
-  "k1:kart:K2PD:kalan": 90000,
-  "k1:kart:K1PD:taksit1:odenen": 10000,
-  "k1:kart:K2PD:taksit1:odenen": 0,
-  "k1:kart:K1PD:taksit2:odenen": 0,
-  "k1:kart:K2PD:taksit2:odenen": 0,
-  "k1:kart:K1PD:taksit3:odenen": 0,
-  "k1:kart:K2PD:taksit3:odenen": 0,
+  "k1:kart:K1PD:kalan": 50000,
+  "k1:kart:K2PD:kalan": 60000,
   "k1:cari:PE:bakiye": 30000,
   "k1:cari:PE:gecikmis": 0,
-  "k1:kart:K1PE:toplam": 90000,
-  "k1:kart:K1PE:odenen": 0,
   "k1:kart:K1PE:kalan": 30000,
-  "k1:kart:K1PE:taksit1:odenen": 0,
-  "k1:kart:K1PE:taksit2:odenen": 0,
-  "k1:kart:K1PE:taksit3:odenen": 0,
   "k1:kasa": 20000,
   "k2:cari:PA:bakiye": 60000,
   "k2:cari:PA:gecikmis": 0,
-  "k2:kart:K1PA:toplam": 60000,
-  "k2:kart:K1PA:odenen": 0,
   "k2:kart:K1PA:kalan": 60000,
   "k2:cari:PB:bakiye": 50000,
   "k2:cari:PB:gecikmis": 0,
-  "k2:kart:K1PB:toplam": 60000,
-  "k2:kart:K1PB:odenen": 10000,
   "k2:kart:K1PB:kalan": 50000,
   "k2:cari:PC:bakiye": 120000,
   "k2:cari:PC:gecikmis": 0,
-  "k2:kart:K1PC:toplam": 60000,
-  "k2:kart:K1PC:odenen": 0,
   "k2:kart:K1PC:kalan": 60000,
-  "k2:kart:K2PC:toplam": 60000,
-  "k2:kart:K2PC:odenen": 0,
   "k2:kart:K2PC:kalan": 60000,
   "k2:cari:PD:bakiye": 110000,
   "k2:cari:PD:gecikmis": 0,
-  "k2:kart:K1PD:toplam": 60000,
-  "k2:kart:K1PD:odenen": 10000,
   "k2:kart:K1PD:kalan": 50000,
-  "k2:kart:K2PD:toplam": 60000,
-  "k2:kart:K2PD:odenen": 0,
   "k2:kart:K2PD:kalan": 60000,
   "k2:cari:PE:bakiye": 30000,
   "k2:cari:PE:gecikmis": 0,
-  "k2:kart:K1PE:toplam": 30000,
-  "k2:kart:K1PE:odenen": 0,
   "k2:kart:K1PE:kalan": 30000,
   "k2:kasa": 20000,
   "k3:cari:PA:bakiye": 60000,
   "k3:cari:PA:gecikmis": 0,
-  "k3:kart:K1PA:toplam": 90000,
-  "k3:kart:K1PA:odenen": 0,
   "k3:kart:K1PA:kalan": 60000,
-  "k3:kart:K1PA:taksit1:odenen": 0,
-  "k3:kart:K1PA:taksit2:odenen": 0,
-  "k3:kart:K1PA:taksit3:odenen": 0,
   "k3:cari:PB:bakiye": 50000,
   "k3:cari:PB:gecikmis": 0,
-  "k3:kart:K1PB:toplam": 90000,
-  "k3:kart:K1PB:odenen": 10000,
   "k3:kart:K1PB:kalan": 50000,
-  "k3:kart:K1PB:taksit1:odenen": 10000,
-  "k3:kart:K1PB:taksit2:odenen": 0,
-  "k3:kart:K1PB:taksit3:odenen": 0,
   "k3:cari:PC:bakiye": 120000,
   "k3:cari:PC:gecikmis": 0,
-  "k3:kart:K1PC:toplam": 90000,
-  "k3:kart:K1PC:odenen": 0,
-  "k3:kart:K1PC:kalan": 30000,
-  "k3:kart:K2PC:toplam": 90000,
-  "k3:kart:K2PC:odenen": 0,
-  "k3:kart:K2PC:kalan": 90000,
-  "k3:kart:K1PC:taksit1:odenen": 0,
-  "k3:kart:K2PC:taksit1:odenen": 0,
-  "k3:kart:K1PC:taksit2:odenen": 0,
-  "k3:kart:K2PC:taksit2:odenen": 0,
-  "k3:kart:K1PC:taksit3:odenen": 0,
-  "k3:kart:K2PC:taksit3:odenen": 0,
+  "k3:kart:K1PC:kalan": 60000,
+  "k3:kart:K2PC:kalan": 60000,
   "k3:cari:PD:bakiye": 110000,
   "k3:cari:PD:gecikmis": 0,
-  "k3:kart:K1PD:toplam": 90000,
-  "k3:kart:K1PD:odenen": 10000,
-  "k3:kart:K1PD:kalan": 20000,
-  "k3:kart:K2PD:toplam": 90000,
-  "k3:kart:K2PD:odenen": 0,
-  "k3:kart:K2PD:kalan": 90000,
-  "k3:kart:K1PD:taksit1:odenen": 10000,
-  "k3:kart:K2PD:taksit1:odenen": 0,
-  "k3:kart:K1PD:taksit2:odenen": 0,
-  "k3:kart:K2PD:taksit2:odenen": 0,
-  "k3:kart:K1PD:taksit3:odenen": 0,
-  "k3:kart:K2PD:taksit3:odenen": 0,
+  "k3:kart:K1PD:kalan": 50000,
+  "k3:kart:K2PD:kalan": 60000,
   "k3:cari:PE:bakiye": 30000,
   "k3:cari:PE:gecikmis": 0,
-  "k3:kart:K1PE:toplam": 90000,
-  "k3:kart:K1PE:odenen": 0,
   "k3:kart:K1PE:kalan": 30000,
-  "k3:kart:K1PE:taksit1:odenen": 0,
-  "k3:kart:K1PE:taksit2:odenen": 0,
-  "k3:kart:K1PE:taksit3:odenen": 0,
   "k3:kasa": 20000
- }
+ },
+ "eskiBeklenen": {
+  "k1:kart:K1PA:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PA:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PA:taksit1:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PA:taksit2:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PA:taksit3:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PB:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PB:odenen": {
+   "eski": 10000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PB:taksit1:odenen": {
+   "eski": 10000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PB:taksit2:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PB:taksit3:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PC:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PC:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PC:kalan": {
+   "eski": 30000,
+   "karar": "S-258-76"
+  },
+  "k1:kart:K2PC:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2PC:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2PC:kalan": {
+   "eski": 90000,
+   "karar": "S-258-76"
+  },
+  "k1:kart:K1PC:taksit1:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2PC:taksit1:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PC:taksit2:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2PC:taksit2:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PC:taksit3:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2PC:taksit3:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PD:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PD:odenen": {
+   "eski": 10000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PD:kalan": {
+   "eski": 20000,
+   "karar": "S-258-76"
+  },
+  "k1:kart:K2PD:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2PD:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2PD:kalan": {
+   "eski": 90000,
+   "karar": "S-258-76"
+  },
+  "k1:kart:K1PD:taksit1:odenen": {
+   "eski": 10000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2PD:taksit1:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PD:taksit2:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2PD:taksit2:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PD:taksit3:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2PD:taksit3:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PE:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PE:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PE:taksit1:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PE:taksit2:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1PE:taksit3:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k2:kart:K1PA:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k2:kart:K1PA:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k2:kart:K1PB:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k2:kart:K1PB:odenen": {
+   "eski": 10000,
+   "karar": "S-258-71"
+  },
+  "k2:kart:K1PC:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k2:kart:K1PC:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k2:kart:K2PC:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k2:kart:K2PC:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k2:kart:K1PD:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k2:kart:K1PD:odenen": {
+   "eski": 10000,
+   "karar": "S-258-71"
+  },
+  "k2:kart:K2PD:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k2:kart:K2PD:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k2:kart:K1PE:toplam": {
+   "eski": 30000,
+   "karar": "S-258-71"
+  },
+  "k2:kart:K1PE:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PA:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PA:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PA:taksit1:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PA:taksit2:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PA:taksit3:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PB:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PB:odenen": {
+   "eski": 10000,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PB:taksit1:odenen": {
+   "eski": 10000,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PB:taksit2:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PB:taksit3:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PC:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PC:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PC:kalan": {
+   "eski": 30000,
+   "karar": "S-258-76"
+  },
+  "k3:kart:K2PC:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K2PC:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K2PC:kalan": {
+   "eski": 90000,
+   "karar": "S-258-76"
+  },
+  "k3:kart:K1PC:taksit1:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K2PC:taksit1:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PC:taksit2:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K2PC:taksit2:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PC:taksit3:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K2PC:taksit3:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PD:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PD:odenen": {
+   "eski": 10000,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PD:kalan": {
+   "eski": 20000,
+   "karar": "S-258-76"
+  },
+  "k3:kart:K2PD:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K2PD:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K2PD:kalan": {
+   "eski": 90000,
+   "karar": "S-258-76"
+  },
+  "k3:kart:K1PD:taksit1:odenen": {
+   "eski": 10000,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K2PD:taksit1:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PD:taksit2:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K2PD:taksit2:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PD:taksit3:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K2PD:taksit3:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PE:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PE:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PE:taksit1:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PE:taksit2:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K1PE:taksit3:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  }
+ },
+ "elleYok": [
+  "k1:kart:K1PA:toplam",
+  "k1:kart:K1PA:odenen",
+  "k1:kart:K1PA:taksit1:odenen",
+  "k1:kart:K1PA:taksit2:odenen",
+  "k1:kart:K1PA:taksit3:odenen",
+  "k1:kart:K1PB:toplam",
+  "k1:kart:K1PB:odenen",
+  "k1:kart:K1PB:taksit1:odenen",
+  "k1:kart:K1PB:taksit2:odenen",
+  "k1:kart:K1PB:taksit3:odenen",
+  "k1:kart:K1PC:toplam",
+  "k1:kart:K1PC:odenen",
+  "k1:kart:K2PC:toplam",
+  "k1:kart:K2PC:odenen",
+  "k1:kart:K1PC:taksit1:odenen",
+  "k1:kart:K2PC:taksit1:odenen",
+  "k1:kart:K1PC:taksit2:odenen",
+  "k1:kart:K2PC:taksit2:odenen",
+  "k1:kart:K1PC:taksit3:odenen",
+  "k1:kart:K2PC:taksit3:odenen",
+  "k1:kart:K1PD:toplam",
+  "k1:kart:K1PD:odenen",
+  "k1:kart:K2PD:toplam",
+  "k1:kart:K2PD:odenen",
+  "k1:kart:K1PD:taksit1:odenen",
+  "k1:kart:K2PD:taksit1:odenen",
+  "k1:kart:K1PD:taksit2:odenen",
+  "k1:kart:K2PD:taksit2:odenen",
+  "k1:kart:K1PD:taksit3:odenen",
+  "k1:kart:K2PD:taksit3:odenen",
+  "k1:kart:K1PE:toplam",
+  "k1:kart:K1PE:odenen",
+  "k1:kart:K1PE:taksit1:odenen",
+  "k1:kart:K1PE:taksit2:odenen",
+  "k1:kart:K1PE:taksit3:odenen",
+  "k2:kart:K1PA:toplam",
+  "k2:kart:K1PA:odenen",
+  "k2:kart:K1PB:toplam",
+  "k2:kart:K1PB:odenen",
+  "k2:kart:K1PC:toplam",
+  "k2:kart:K1PC:odenen",
+  "k2:kart:K2PC:toplam",
+  "k2:kart:K2PC:odenen",
+  "k2:kart:K1PD:toplam",
+  "k2:kart:K1PD:odenen",
+  "k2:kart:K2PD:toplam",
+  "k2:kart:K2PD:odenen",
+  "k2:kart:K1PE:toplam",
+  "k2:kart:K1PE:odenen",
+  "k3:kart:K1PA:toplam",
+  "k3:kart:K1PA:odenen",
+  "k3:kart:K1PA:taksit1:odenen",
+  "k3:kart:K1PA:taksit2:odenen",
+  "k3:kart:K1PA:taksit3:odenen",
+  "k3:kart:K1PB:toplam",
+  "k3:kart:K1PB:odenen",
+  "k3:kart:K1PB:taksit1:odenen",
+  "k3:kart:K1PB:taksit2:odenen",
+  "k3:kart:K1PB:taksit3:odenen",
+  "k3:kart:K1PC:toplam",
+  "k3:kart:K1PC:odenen",
+  "k3:kart:K2PC:toplam",
+  "k3:kart:K2PC:odenen",
+  "k3:kart:K1PC:taksit1:odenen",
+  "k3:kart:K2PC:taksit1:odenen",
+  "k3:kart:K1PC:taksit2:odenen",
+  "k3:kart:K2PC:taksit2:odenen",
+  "k3:kart:K1PC:taksit3:odenen",
+  "k3:kart:K2PC:taksit3:odenen",
+  "k3:kart:K1PD:toplam",
+  "k3:kart:K1PD:odenen",
+  "k3:kart:K2PD:toplam",
+  "k3:kart:K2PD:odenen",
+  "k3:kart:K1PD:taksit1:odenen",
+  "k3:kart:K2PD:taksit1:odenen",
+  "k3:kart:K1PD:taksit2:odenen",
+  "k3:kart:K2PD:taksit2:odenen",
+  "k3:kart:K1PD:taksit3:odenen",
+  "k3:kart:K2PD:taksit3:odenen",
+  "k3:kart:K1PE:toplam",
+  "k3:kart:K1PE:odenen",
+  "k3:kart:K1PE:taksit1:odenen",
+  "k3:kart:K1PE:taksit2:odenen",
+  "k3:kart:K1PE:taksit3:odenen"
+ ]
 }

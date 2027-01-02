@@ -20,7 +20,7 @@
   "k1:cari:G2:bakiye": 50000,
   "k1:hareket:s9b:kalan": 0,
   "k1:hareket:s9x:kalan": 30000,
-  "k1:hareket:s9y:kalan": 0,
+  "k1:hareket:s9y:kalan": 30000,
   "k1:cari:S9:gecikmis": 0,
   "k1:takvim:hareket:s9x": {"amount": 30000, "dueDate": "2026-06-02", "direction": "out", "label": "Ödenecek Borç", "state": "overdue", "days": -13, "cari": "S9", "person": "Sk Dokuz"},
   "k1:vadeTakip:hareket:s9x": {"amount": 30000, "date": "2026-06-02", "direction": "out"},
@@ -28,11 +28,11 @@
   "k1:takvim:hareket:s9b": "yok",
   "k1:vadeTakip:hareket:s9b": "yok",
   "k1:projeksiyon:hareket:s9b": "yok",
-  "k1:takvim:hareket:s9y": "yok",
-  "k1:vadeTakip:hareket:s9y": "yok",
-  "k1:projeksiyon:hareket:s9y": "yok",
-  "k1:cari:S9:acikToplam": -30000,
-  "k1:cari:S9:acikEsitBakiye": false,
+  "k1:takvim:hareket:s9y": {"amount": 30000, "dueDate": "2026-06-03", "direction": "out", "label": "Ödenecek Borç", "state": "overdue", "days": -12, "cari": "S9", "person": "Sk Dokuz"},
+  "k1:vadeTakip:hareket:s9y": {"amount": 30000, "date": "2026-06-03", "direction": "out"},
+  "k1:projeksiyon:hareket:s9y": {"amount": 30000, "date": "2026-06-03", "direction": "out"},
+  "k1:cari:S9:acikToplam": -60000,
+  "k1:cari:S9:acikEsitBakiye": true,
   "k1:fatura:S10F:acik": 0,
   "k1:takvim:fatura:S10F": "yok",
   "k1:cari:S10:gecikmis": 0,
@@ -68,10 +68,7 @@
   "k1:cari:S13:acikEsitBakiye": false
  },
  "elleYok": ["k1:takvim:cariKalemSayisi", "k1:projeksiyon:cari", "k1:hareket:g2b:kalan", "k1:takvim:hareket:g2o", "k1:cari:G2:gecikmis"],
- "elleBelirsiz": [
-  ["cari G2 net görünüm tanımsız", "S98 tek taraflı"],
-  ["cari G2 fatura belge durumu tanımsız"]
- ],
+ "elleBelirsiz": [["cari G2 net görünüm tanımsız", "S98 tek taraflı"], ["cari G2 fatura belge durumu tanımsız"]],
  "adimlar": [
   {"id": "c9", "islem": "cari_ac", "ad": "S9", "isim": "Sk Dokuz", "tarih": "2026-05-01"},
   {"id": "s9b", "islem": "borc", "cari": "S9", "tutar": "1000", "tarih": "2026-06-01"},
@@ -106,5 +103,13 @@
   {"id": "g2t", "islem": "tahsilat", "cari": "G2", "tutar": "200", "tarih": "2026-06-05"},
   {"id": "k1", "islem": "kontrol", "gecikmis": true, "gorunumToplam": true, "acikToplam": true}
  ],
- "ad": "d26-c5-bakim5-susan"
+ "ad": "d26-c5-bakim5-susan",
+ "eskiBeklenen": {
+  "k1:hareket:s9y:kalan": {"eski": 0, "karar": "S-258-133"},
+  "k1:takvim:hareket:s9y": {"eski": "yok", "karar": "S-258-133"},
+  "k1:vadeTakip:hareket:s9y": {"eski": "yok", "karar": "S-258-133"},
+  "k1:projeksiyon:hareket:s9y": {"eski": "yok", "karar": "S-258-133"},
+  "k1:cari:S9:acikToplam": {"eski": -30000, "karar": "S-258-133"},
+  "k1:cari:S9:acikEsitBakiye": {"eski": false, "karar": "S-258-133"}
+ }
 }

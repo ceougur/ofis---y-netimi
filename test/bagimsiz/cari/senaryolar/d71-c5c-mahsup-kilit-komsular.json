@@ -354,15 +354,10 @@
   "k2:cari:SK:bakiye": 60000,
   "adim:skk:durum": "ok",
   "adim:skb:durum": "ok",
-  "k1:kart:KIK:toplam": 90000,
-  "k1:kart:KIK:odenen": 30000,
   "k1:kart:KIK:kalan": 30000,
   "k1:cari:IK:bakiye": 30000,
   "k1:cari:IK:gecikmis": 0,
-  "k2:kart:KIK:toplam": 60000,
   "k2:cari:IK:bakiye": 30000,
-  "k3:kart:KIK:toplam": 90000,
-  "k3:kart:KIK:odenen": 30000,
   "k3:kart:KIK:kalan": 30000,
   "k3:cari:IK:bakiye": 30000,
   "k3:cari:IK:gecikmis": 0,
@@ -380,13 +375,6 @@
   "k2:cari:SS:bakiye": 50000,
   "k3:cari:SS:bakiye": 50000,
   "adim:mm:neden": "S-KSEML-1",
-  "k1:kart:KIK:taksit1:odenen": 30000,
-  "k1:kart:KIK:taksit2:odenen": 0,
-  "k1:kart:KIK:taksit3:odenen": 0,
-  "k3:kart:KIK:taksit1:odenen": 30000,
-  "k3:kart:KIK:taksit2:odenen": 0,
-  "k3:kart:KIK:taksit3:odenen": 0,
-  "k2:kart:KIK:odenen": 30000,
   "k2:kart:KIK:kalan": 30000,
   "k2:cari:IK:gecikmis": 0
  },
@@ -408,12 +396,74 @@
   "k3:kart:KSS:kalan",
   "k3:kart:KSS2:odenen",
   "k3:kart:KSS2:kalan",
-  "k3:cari:SS:gecikmis"
+  "k3:cari:SS:gecikmis",
+  "k1:kart:KIK:toplam",
+  "k1:kart:KIK:odenen",
+  "k2:kart:KIK:toplam",
+  "k3:kart:KIK:toplam",
+  "k3:kart:KIK:odenen",
+  "k1:kart:KIK:taksit1:odenen",
+  "k1:kart:KIK:taksit2:odenen",
+  "k1:kart:KIK:taksit3:odenen",
+  "k3:kart:KIK:taksit1:odenen",
+  "k3:kart:KIK:taksit2:odenen",
+  "k3:kart:KIK:taksit3:odenen",
+  "k2:kart:KIK:odenen"
  ],
  "elleBelirsiz": [
   [
    "cari SS tanımsız",
    "Y7-2 (5)"
   ]
- ]
+ ],
+ "eskiBeklenen": {
+  "k1:kart:KIK:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KIK:odenen": {
+   "eski": 30000,
+   "karar": "S-258-71"
+  },
+  "k2:kart:KIK:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k3:kart:KIK:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k3:kart:KIK:odenen": {
+   "eski": 30000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KIK:taksit1:odenen": {
+   "eski": 30000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KIK:taksit2:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KIK:taksit3:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:KIK:taksit1:odenen": {
+   "eski": 30000,
+   "karar": "S-258-71"
+  },
+  "k3:kart:KIK:taksit2:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:KIK:taksit3:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k2:kart:KIK:odenen": {
+   "eski": 30000,
+   "karar": "S-258-71"
+  }
+ }
 }

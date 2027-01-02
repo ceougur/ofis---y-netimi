@@ -5427,7 +5427,7 @@ class Model:
         return dict(pay[0], acik=P - sum(pay[0].values()))
 
     def _iki_isaretli68(self, on):
-        """§68 Y56-30: aynı carinin birden çok işaretli ödemesi varken KS53-1'in ikinci okuması geçerlidir (alınan parayı sonraki borçtan da SONRA kapatır) — S-258-136'nın verilen sayıları (mal iki
+        """§68 Y56-31: aynı carinin birden çok işaretli ödemesi varken KS53-1'in ikinci okuması geçerlidir (alınan parayı sonraki borçtan da SONRA kapatır) — S-258-136'nın verilen sayıları (mal iki
         ödemenin arasında: 20.000 + 20.000) yalnız bu okumayla çıkar. Tek işaretli ödemede KS53-1 sürer."""
         c = (self.odemeler.get(on) or {}).get("cari")
         return self.mut != 566 and sum(1 for o in self.odemeler.values() if o["cari"] == c and o.get("gider")) > 1
@@ -7618,10 +7618,11 @@ class Model:
                 no, on, mevcut = o["ad"], "%s:kart:%s" % (k, o["ad"]), o["mevcut"]
                 isler = set(o["ic"] or ())
                 T = o["toplam"] - r["kuculen"].get(o["ad"], 0)  # Düzenle ile küçülen işin kartı (§36 S234 AYNEN)
+                tutarsiz = any(x not in r["borc"] for x in isler)  # taşıdığı borçlardan biri silinmiş kartın Tutar'ı kararda yok (§66 Y54-10 AYNEN)
             elif o["t"] == "borc" and o["plan"] and o["aktif"]:
                 no, on, mevcut = "f:" + o["ad"], "%s:kart:fatura:%s" % (k, o["ad"]), False
                 isler = {o["ad"]}
-                T = None
+                T, tutarsiz = None, False
             else:
                 continue
             ks = sorted(kartli.get(no, []), key=d.sira)
@@ -7631,12 +7632,12 @@ class Model:
             ind = sum(r["ind"].get(x["ad"], 0) for x in ol if x["t"] == "indirim" and x["aktif"] and x["kart"] == no)
             if ind:
                 out[on + ":indirim"] = ind
-            iadeli = stok or any(x["t"] == "iade" and x["aktif"] and x["f"] in isler for x in ol)
+            iadeli = (stok and mevcut) or any(x["t"] == "iade" and x["aktif"] and x["f"] in isler for x in ol)
             para = [sum(x for _s, t, x in q["kap"] if t == "para") for q in ks]
             disi = [q["ind"] > 0 or any(t != "para" for _s, t, _x in q["kap"]) for q in ks]
             # Alınan: kartın taksitlerine sayılmış para; Toplam ilk hâli (S-258-71: iadeli kartta ikisi de yazılmaz; S-258-70: alacaklı caride Toplam yazılmaz)
             if T is not None and not iadeli:
-                if b >= 0:
+                if b >= 0 and not tutarsiz:
                     out[on + ":toplam"] = T
                 # karttan alınan para kartı aşıp avansa düştüyse Tahsil Edilen alınanın tamamıdır (§28 Y17-3 S154 = B AYNEN)
                 out[on + ":odenen"] = max(sum(para), sum(x["tutar"] for x in ol if x["t"] == "para" and x["aktif"] and x["bag"] == ("kart", no)))
@@ -7680,19 +7681,48 @@ class Model:
             p = anahtar.split(":")
             if anahtar in degerler or not any(x in adlar for x in p[2:4]) or p[1] == "adim":
                 continue
-            if anahtar.endswith((":bakiye", ":var", ":kapali", ":mevcutBorc", ":silinenlerde", ":silinebilir", ":pasif", ":durum")):
+            if anahtar.endswith((":bakiye", ":var", ":kapali", ":mevcutBorc", ":silinenlerde", ":silinebilir", ":pasif", ":durum", ":vade", ":beklenen")):
                 continue
+            if (self.faturalar.get(p[2]) or {}).get("tur") == "iade" and self.out[anahtar]["b"] in (0, False):
+                continue  # iade belgesi: açık değildir
             fark.append(anahtar)
         eski = {x: self.out[x]["b"] for x in self.out if x in degerler}
         temel = [x for x in degerler if not x.endswith((":indirim",)) and not re_taksit_kalan(x)]
-        if all(eski.get(x) == degerler[x] for x in temel):
+        if all(eski.get(x, degerler[x]) == degerler[x] for x in temel):
             fark = []  # önceki kurallarla aynı sayılar: takvim, Vade Takip ve öbür görünümler AYNEN
+        elif not self._capraz250(cari):
+            # tek yönlü cari: kart dışındaki açık kısım takvimde / Vade Takip'te / projeksiyonda kendi vadesiyle durur (§20 Y8-4, §35 Y23-4 düzeni), kartın kısmı kartın taksitleriyle
+            acik = {x: (sum(q["acik"] for q in r["dilim"] if q["is"] == x and not q["kart"]), sum(q["acik"] for q in r["dilim"] if q["is"] == x and q["kart"])) for x in r["borc"]}
+            cok = {x for p_ in r["pay"].values() if len(p_) > 1 for x in p_}
+            for anahtar in list(fark):
+                p, e, v = anahtar.split(":"), self.out[anahtar]["b"], None
+                ad = p[3] if p[1] in ("takvim", "vadeTakip", "projeksiyon") and len(p) == 4 else p[2]
+                if anahtar.endswith("cari:%s:acikToplam" % cari) and not r["avans"]:
+                    v = sum(q["acik"] for q in r["dilim"])
+                elif anahtar.endswith("cari:%s:acikEsitBakiye" % cari) and not r["avans"]:
+                    v = True
+                elif e == "yok" and ad in self.hareketler and not self.hareketler[ad]["aktif"]:
+                    v = e
+                elif ad in acik and p[1] != ad and p[2] in ("hareket", "fatura") and len(p) == 4:
+                    if not acik[ad][0]:
+                        v = "yok"
+                    elif isinstance(e, dict) and "amount" in e:
+                        v = dict(e, amount=acik[ad][0])
+                    elif p[2] == "fatura":
+                        v = {"amount": acik[ad][0], "direction": "in"}
+                elif p[1] == "fatura" and ad in acik and ad not in cok:
+                    v = {"gosterilen": acik[ad][0], "kartta": acik[ad][1], "taksitte": acik[ad][1] > 0 if acik[ad][1] or not any(q["is"] == ad and q["kart"] for q in r["dilim"]) else None}.get(p[-1])
+                if v is not None:
+                    degerler[anahtar] = v
+                    fark.remove(anahtar)
         for anahtar in fark:
             del self.out[anahtar]
-        if fark:
+        gorunum = lambda x: x.split(":")[1] in ("takvim", "projeksiyon", "vadeTakip")  # noqa: E731
+        if any(gorunum(x) for x in fark) or any(x.split(":")[1] in ("takvim", "projeksiyon") and self.out[x]["b"] != v for x, v in degerler.items() if x in self.out):
             self.out.pop("%s:takvim:cariKalemSayisi" % k, None)
             self.out.pop("%s:projeksiyon:cari" % k, None)
-            self.belirsiz.append("%s: cari %s yeniden yürütme alanında (%s) — takvim / Vade Takip / projeksiyon satırları yazılmadı (§68)" % (k, cari, ", ".join(r["tetik"])))
+        if fark:
+            self.belirsiz.append("%s: cari %s yeniden yürütme alanında (%s) — önceki kurallardan gelen %d satır yazılmadı (§68)" % (k, cari, ", ".join(r["tetik"]), len(fark)))
         for anahtar, v in degerler.items():
             self.d(anahtar, v, "KULLANICI", "§68 yeniden yürütme (%s)" % ", ".join(r["tetik"]))
 
@@ -7706,7 +7736,7 @@ class Model:
             t = self.tyk250(cari)
             ic = set(kt.get("ic68") or kt.get("ic54") or (t.get("tuketilen") or {}).get(no) or ())
             iadeli = kt["mevcut"] and any((f["tur"] == "iade" and f["durum"] == "kesildi" and f["cari"] == cari and f["asil"] in ic) for f in self.faturalar.values())
-            iadeli = iadeli or any(x["aktif"] and x["cari"] == cari and x["tur"] == "stok_iade" for x in self.kapaticilar.values())
+            iadeli = iadeli or kt["mevcut"] and kt.get("satis") is None and any(x["aktif"] and x["cari"] == cari and x["tur"] == "stok_iade" for x in self.kapaticilar.values())
             silinen = []
             if self.bakiye(cari) < 0:
                 silinen.append("toplam")

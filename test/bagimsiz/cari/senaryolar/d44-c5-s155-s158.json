@@ -59,27 +59,23 @@
   "k1:kart:KY2:toplam": 90000,
   "k1:kart:KY2:odenen": 0,
   "k1:kart:KY2:kalan": 60000,
-  "k1:kart:KY2:taksit1:odenen": 0,
   "k1:kart:KY2:taksit2:odenen": 0,
   "k1:kart:KY2:taksit3:odenen": 0,
   "k1:cari:Y4:bakiye": 30000,
-  "k1:kart:KY4:odenen": 30000,
   "k1:kart:KY4:kalan": 30000,
   "adim:y5d:durum": "ok",
   "k1:cari:Y5:bakiye": 60000,
   "k1:kart:KY5:toplam": 100000,
   "k1:kart:KY5:odenen": 0,
   "k1:kart:KY5:kalan": 60000,
-  "k1:kart:KY5:taksit1:odenen": 0,
   "k1:kart:KY5:taksit2:odenen": 0,
   "adim:x12t:durum": "ok",
   "k1:cari:X12:bakiye": -10000,
-  "k1:cari:X12:gecikmis": 0
+  "k1:cari:X12:gecikmis": 0,
+  "k1:cari:Y4:gecikmis": 30000
  },
- "elleYok": ["k1:kart:KY4:taksit1:odenen", "k1:kart:KY4:taksit2:odenen", "k1:kart:KY4:taksit3:odenen", "k1:kart:KY4:toplam", "k1:cari:Y4:gecikmis", "k1:takvim:cariToplam:Y4", "k1:vadeTakip:cariToplam:Y4", "k1:projeksiyon:cariToplam:Y4"],
- "elleBelirsiz": [
-  ["kart KY4", "S162 = B"]
- ],
+ "elleYok": ["k1:kart:KY4:taksit1:odenen", "k1:kart:KY4:taksit2:odenen", "k1:kart:KY4:taksit3:odenen", "k1:kart:KY4:toplam", "k1:takvim:cariToplam:Y4", "k1:vadeTakip:cariToplam:Y4", "k1:projeksiyon:cariToplam:Y4", "k1:kart:KY2:taksit1:odenen", "k1:kart:KY4:odenen", "k1:kart:KY5:taksit1:odenen"],
+ "elleBelirsiz": [["kart KY4", "S162 = B"]],
  "adimlar": [
   {"id": "cx1", "islem": "cari_ac", "ad": "X1", "isim": "Xavier Sonra Borç Kabul", "tarih": "2026-04-16"},
   {"id": "cx2", "islem": "cari_ac", "ad": "X2", "isim": "Xenia Örnek Ret", "tarih": "2026-04-16"},
@@ -158,5 +154,11 @@
   {"id": "y5s", "islem": "supheli_al", "ad": "SY5", "cari": "Y5", "tutar": "400", "tarih": "2026-05-10"},
   {"id": "y5d", "islem": "degersiz", "supheli": "SY5", "tutar": "400", "tarih": "2026-05-12"},
   {"id": "k1", "islem": "kontrol", "gecikmis": true, "gorunumToplam": true, "acikToplam": true}
- ]
+ ],
+ "eskiBeklenen": {
+  "k1:kart:KY2:taksit1:odenen": {"eski": 0, "karar": "girdi §7 (para dışı kapanış)"},
+  "k1:kart:KY4:odenen": {"eski": 30000, "karar": "S-258-71"},
+  "k1:kart:KY5:taksit1:odenen": {"eski": 0, "karar": "girdi §7 (para dışı kapanış)"},
+  "k1:cari:Y4:gecikmis": {"eski": "yazılmaz", "karar": "S-258-77"}
+ }
 }

@@ -245,7 +245,15 @@
   "adim:i-UK4:durum": "ok",
   "adim:i-M:durum": "ok",
   "k1:cari:M:gecikmis": 30000,
-  "k1:kart:KM:toplam": 90000,
   "k1:kart:KM:kalan": 60000
- }
+ },
+ "eskiBeklenen": {
+  "k1:kart:KM:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  }
+ },
+ "elleYok": [
+  "k1:kart:KM:toplam"
+ ]
 }

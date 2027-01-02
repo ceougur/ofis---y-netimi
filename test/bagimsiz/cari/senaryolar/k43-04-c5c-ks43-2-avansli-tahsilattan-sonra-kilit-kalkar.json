@@ -69,10 +69,22 @@
   "adim:kilit0:durum": "ok",
   "k1:cari:S1:bakiye": -10000,
   "k1:cari:S1:gecikmis": 0,
-  "k1:kart:KS1:toplam": 60000,
   "k1:kart:KS1:kalan": 0,
-  "k1:kart:KS1:odenen": 70000,
   "k1:fatura:IS1:acik": 0,
   "k1:kasa": 70000
- }
+ },
+ "eskiBeklenen": {
+  "k1:kart:KS1:toplam": {
+   "eski": 60000,
+   "karar": "S-258-70"
+  },
+  "k1:kart:KS1:odenen": {
+   "eski": 70000,
+   "karar": "S-258-71"
+  }
+ },
+ "elleYok": [
+  "k1:kart:KS1:toplam",
+  "k1:kart:KS1:odenen"
+ ]
 }

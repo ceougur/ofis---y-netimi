@@ -16,7 +16,6 @@
   "k1:takvim:fatura:U2F": {"amount": 40000, "direction": "in"},
   "k1:cari:U3:bakiye": 70000,
   "k1:kart:KU3:odenen": 0,
-  "k1:kart:KU3:taksit1:odenen": 0,
   "k1:kart:KU3:taksit2:odenen": 0,
   "k1:kart:KU3:taksit3:odenen": 0,
   "k1:cari:U4:bakiye": 15000,
@@ -36,24 +35,8 @@
   "k1:kart:KU3:kalan": 70000,
   "k1:cari:U3:gecikmis": 10000
  },
- "elleYok": [
-  "k1:fatura:U2F:acik",
-  "k1:cari:U2:acikToplam",
-  "k1:takvim:hareket:u4x",
-  "k1:cari:U4:gecikmis",
-  "k1:takvim:hareket:u6x",
-  "k1:cari:U6:gecikmis",
-  "k1:takvim:cariToplam:U4",
-  "k1:takvim:cariToplam:U6"
- ],
- "elleBelirsiz": [
-  ["cari U2 satış faturalarının belge açığı tanımsız", "S141 = C", "BİLİNEN SINIR"],
-  ["takvim kalemi u4x", "S149 = C", "BİLİNEN SINIR"],
-  ["cari U4 gecikmiş tutarı tanımsız", "S149 = C"],
-  ["takvim kalemi u6x", "S149 = C"],
-  ["cari U4 takvim pencere toplamı", "S149"],
-  ["cari U6 takvim pencere toplamı", "S149"]
- ],
+ "elleYok": ["k1:fatura:U2F:acik", "k1:cari:U2:acikToplam", "k1:takvim:hareket:u4x", "k1:cari:U4:gecikmis", "k1:takvim:hareket:u6x", "k1:cari:U6:gecikmis", "k1:takvim:cariToplam:U4", "k1:takvim:cariToplam:U6", "k1:kart:KU3:taksit1:odenen"],
+ "elleBelirsiz": [["cari U2 satış faturalarının belge açığı tanımsız", "S141 = C", "BİLİNEN SINIR"], ["takvim kalemi u4x", "S149 = C", "BİLİNEN SINIR"], ["cari U4 gecikmiş tutarı tanımsız", "S149 = C"], ["takvim kalemi u6x", "S149 = C"], ["cari U4 takvim pencere toplamı", "S149"], ["cari U6 takvim pencere toplamı", "S149"]],
  "adimlar": [
   {"id": "cu1", "islem": "cari_ac", "ad": "U1", "isim": "Umut Fazla Taksit", "tarih": "2026-03-01"},
   {"id": "u1x", "islem": "borc", "cari": "U1", "tutar": "1000", "tarih": "2026-03-01"},
@@ -77,5 +60,8 @@
   {"id": "u2k", "islem": "kart_tahsilat", "kayit": "KU2", "tutar": "600", "tarih": "2026-06-10", "fazlasiniAvansYaz": true},
   {"id": "u3a", "islem": "alacak", "cari": "U3", "tutar": "200", "tarih": "2026-06-10"},
   {"id": "k1", "islem": "kontrol", "gecikmis": true, "gorunumToplam": true, "acikToplam": true}
- ]
+ ],
+ "eskiBeklenen": {
+  "k1:kart:KU3:taksit1:odenen": {"eski": 0, "karar": "girdi §7 (para dışı kapanış)"}
+ }
 }

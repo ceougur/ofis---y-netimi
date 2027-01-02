@@ -152,33 +152,63 @@
   "adim:t-M4:durum": "ret",
   "k1:cari:M4:bakiye": 50000,
   "k1:cari:M4:gecikmis": 20000,
-  "k1:kart:KM4:toplam": 90000,
   "k1:kart:KM4:kalan": 50000,
-  "k1:kart:KM4:odenen": 10000,
   "adim:t-M5:durum": "ok",
   "k1:cari:M5:bakiye": -10000,
   "k1:cari:M5:gecikmis": 0,
-  "k1:kart:KM5:toplam": 90000,
   "k1:kart:KM5:kalan": 0,
   "k1:fatura:IM5:acik": 0,
-  "k1:kart:KM5:taksit1:odenen": 30000,
-  "k1:kart:KM5:taksit2:odenen": 30000,
-  "k1:kart:KM5:taksit3:odenen": 0,
   "adim:t-K4:durum": "ok",
   "k1:cari:K4:bakiye": 60000,
   "k1:cari:K4:gecikmis": 30000,
   "k1:kart:fatura:FK4:kalan": 60000,
   "k1:kart:fatura:FK4:kapali": false,
-  "k1:kasa": 110000,
-  "k1:kart:KM5:odenen": 70000
+  "k1:kasa": 110000
  },
  "elleYok": [
-  "k1:fatura:FM5:acik"
+  "k1:fatura:FM5:acik",
+  "k1:kart:KM4:toplam",
+  "k1:kart:KM4:odenen",
+  "k1:kart:KM5:toplam",
+  "k1:kart:KM5:taksit1:odenen",
+  "k1:kart:KM5:taksit2:odenen",
+  "k1:kart:KM5:taksit3:odenen",
+  "k1:kart:KM5:odenen"
  ],
  "elleBelirsiz": [
   [
    "S141",
    "KM5"
   ]
- ]
+ ],
+ "eskiBeklenen": {
+  "k1:kart:KM4:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KM4:odenen": {
+   "eski": 10000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KM5:toplam": {
+   "eski": 90000,
+   "karar": "S-258-70"
+  },
+  "k1:kart:KM5:taksit1:odenen": {
+   "eski": 30000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KM5:taksit2:odenen": {
+   "eski": 30000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KM5:taksit3:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KM5:odenen": {
+   "eski": 70000,
+   "karar": "S-258-71"
+  }
+ }
 }

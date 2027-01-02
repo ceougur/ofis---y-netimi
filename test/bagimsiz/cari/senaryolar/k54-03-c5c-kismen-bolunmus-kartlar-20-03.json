@@ -1187,12 +1187,9 @@
   "k1:cari:GB:kartKalanToplam": 45000,
   "k1:kart:K1GB:odenen": 30000,
   "k1:kart:K1GB:bolunmemis:odenen": 30000,
-  "k1:kart:K1GB:taksit1:odenen": 0,
   "k1:kart:K1GB:taksit2:odenen": 0,
   "k1:kart:K1GB:taksit3:odenen": 0,
   "k1:kart:K2GB:odenen": 25000,
-  "k1:kart:K2GB:bolunmemis:odenen": 25000,
-  "k1:kart:K2GB:taksit1:odenen": 0,
   "k1:kart:K2GB:taksit2:odenen": 0,
   "k1:kart:K2GB:taksit3:odenen": 0,
   "k1:cari:HA:bakiye": 40000,
@@ -1200,7 +1197,6 @@
   "k1:kart:K1HA:kalan": 40000,
   "k1:kart:K2HA:kalan": 0,
   "k1:cari:HA:kartKalanToplam": 40000,
-  "k1:kart:K1HA:toplam": 40000,
   "k1:cari:HB:bakiye": 40000,
   "k1:cari:HB:kartKalanToplam": 40000,
   "k1:cari:HC:bakiye": 50000,
@@ -1277,7 +1273,6 @@
   "k1:kart:K1Q:kalan": 60000,
   "k1:kart:K2Q:kalan": 40000,
   "k1:cari:Q:kartKalanToplam": 100000,
-  "k1:kart:K2Q:toplam": 40000,
   "adim:k-R3:durum": "ret",
   "k1:cari:R:bakiye": 60000,
   "k1:cari:R:gecikmis": 50000,
@@ -1295,7 +1290,12 @@
   "k1:kart:K1GA:kalan",
   "k1:kart:K2GA:kalan",
   "k1:cari:HB:gecikmis",
-  "k1:kart:K1NB:toplam"
+  "k1:kart:K1NB:toplam",
+  "k1:kart:K1GB:taksit1:odenen",
+  "k1:kart:K2GB:bolunmemis:odenen",
+  "k1:kart:K2GB:taksit1:odenen",
+  "k1:kart:K1HA:toplam",
+  "k1:kart:K2Q:toplam"
  ],
  "elleBelirsiz": [
   [
@@ -1306,5 +1306,27 @@
    "cari HB",
    "S162"
   ]
- ]
+ ],
+ "eskiBeklenen": {
+  "k1:kart:K1GB:taksit1:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2GB:bolunmemis:odenen": {
+   "eski": 25000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2GB:taksit1:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K1HA:toplam": {
+   "eski": 40000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2Q:toplam": {
+   "eski": 40000,
+   "karar": "S-258-71"
+  }
+ }
 }

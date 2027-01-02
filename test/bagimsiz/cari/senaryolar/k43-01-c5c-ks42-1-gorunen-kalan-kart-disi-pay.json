@@ -219,14 +219,10 @@
   "adim:t-N4:durum": "ret",
   "k1:cari:N1:bakiye": 50000,
   "k1:cari:N1:gecikmis": 20000,
-  "k1:kart:KN1:toplam": 90000,
   "k1:kart:KN1:kalan": 50000,
-  "k1:kart:KN1:odenen": 10000,
   "k1:cari:N2:bakiye": 0,
   "k1:cari:N2:gecikmis": 0,
-  "k1:kart:KN2:toplam": 90000,
   "k1:kart:KN2:kalan": 0,
-  "k1:kart:KN2:odenen": 60000,
   "k1:cari:N3:bakiye": 50000,
   "k1:cari:N3:gecikmis": 20000,
   "k1:kart:KN3:kalan": 50000,
@@ -236,5 +232,29 @@
   "k1:fatura:IN1:acik": 0,
   "k1:fatura:IN2:acik": 0,
   "k1:kasa": 90000
- }
+ },
+ "eskiBeklenen": {
+  "k1:kart:KN1:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KN1:odenen": {
+   "eski": 10000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KN2:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KN2:odenen": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  }
+ },
+ "elleYok": [
+  "k1:kart:KN1:toplam",
+  "k1:kart:KN1:odenen",
+  "k1:kart:KN2:toplam",
+  "k1:kart:KN2:odenen"
+ ]
 }

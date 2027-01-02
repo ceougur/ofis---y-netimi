@@ -58,10 +58,22 @@
   "adim:t-MF:durum": "ok",
   "k1:cari:MF:bakiye": 50000,
   "k1:cari:MF:gecikmis": 20000,
-  "k1:kart:KMF:toplam": 60000,
-  "k1:kart:KMF:odenen": 10000,
   "k1:kart:KMF:kalan": 50000,
   "k1:fatura:IMF:acik": 0,
   "k1:kasa": 10000
- }
+ },
+ "eskiBeklenen": {
+  "k1:kart:KMF:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KMF:odenen": {
+   "eski": 10000,
+   "karar": "S-258-71"
+  }
+ },
+ "elleYok": [
+  "k1:kart:KMF:toplam",
+  "k1:kart:KMF:odenen"
+ ]
 }

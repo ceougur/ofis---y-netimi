@@ -804,7 +804,7 @@
   "adim:b7i:neden": "S-DKM2-2",
   "k1:cari:B7:bakiye": 42355,
   "adim:b8t:durum": "ok",
-  "adim:b9i:durum": "ok",
+  "adim:b9i:durum": "ret",
   "k1:cari:B9:bakiye": 42355,
   "adim:b10i:durum": "ok",
   "k1:cari:B10:bakiye": 42355,
@@ -833,5 +833,11 @@
   "k1:cari:B12:bakiye": 42355
  },
  "elleYok": [],
- "elleBelirsiz": []
+ "elleBelirsiz": [],
+ "eskiBeklenen": {
+  "adim:b9i:durum": {
+   "eski": "ok",
+   "karar": "S-258-27"
+  }
+ }
 }

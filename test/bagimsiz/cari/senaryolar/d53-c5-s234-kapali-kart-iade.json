@@ -120,8 +120,6 @@
   "k1:cari:P1:acikEsitBakiye": true,
   "k1:kart:KP1:var": true,
   "k1:kart:KP1:mevcutBorc": true,
-  "k1:kart:KP1:toplam": 60000,
-  "k1:kart:KP1:odenen": 30000,
   "k1:kart:KP1:kalan": 30000,
   "k1:kart:KP1:kapali": true,
   "k1:fatura:FP1:acik": 30000,
@@ -135,8 +133,6 @@
   "k1:cari:P3:acikEsitBakiye": true,
   "k1:kart:KP3:var": true,
   "k1:kart:KP3:mevcutBorc": true,
-  "k1:kart:KP3:toplam": 60000,
-  "k1:kart:KP3:odenen": 30000,
   "k1:kart:KP3:kalan": 30000,
   "k1:kart:KP3:kapali": true,
   "k1:fatura:FP3:acik": 30000,
@@ -150,8 +146,6 @@
   "k1:cari:P2:acikEsitBakiye": true,
   "k1:kart:KP2:var": true,
   "k1:kart:KP2:mevcutBorc": true,
-  "k1:kart:KP2:toplam": 60000,
-  "k1:kart:KP2:odenen": 0,
   "k1:kart:KP2:kalan": 60000,
   "k1:kart:KP2:kapali": true,
   "k1:fatura:FP2:acik": 60000,
@@ -188,8 +182,6 @@
   "k1:cari:P6:acikEsitBakiye": true,
   "k1:kart:K6A:var": true,
   "k1:kart:K6A:mevcutBorc": true,
-  "k1:kart:K6A:toplam": 60000,
-  "k1:kart:K6A:odenen": 0,
   "k1:kart:K6A:kalan": 60000,
   "k1:kart:K6A:kapali": true,
   "k1:kart:K6B:var": true,
@@ -241,8 +233,6 @@
   "k2:cari:P1:acikEsitBakiye": true,
   "k2:kart:KP1:var": true,
   "k2:kart:KP1:mevcutBorc": true,
-  "k2:kart:KP1:toplam": 60000,
-  "k2:kart:KP1:odenen": 30000,
   "k2:kart:KP1:kalan": 30000,
   "k2:kart:KP1:kapali": false,
   "adim:kk1b:durum": "ok",
@@ -252,8 +242,6 @@
   "k3:cari:P1:acikEsitBakiye": true,
   "k3:kart:KP1:var": true,
   "k3:kart:KP1:mevcutBorc": true,
-  "k3:kart:KP1:toplam": 60000,
-  "k3:kart:KP1:odenen": 30000,
   "k3:kart:KP1:kalan": 30000,
   "k3:kart:KP1:kapali": true,
   "k3:kasa": 150000,
@@ -277,7 +265,19 @@
   "k1:kart:K6A:taksit3:odenen",
   "k1:kart:KA4:taksit1:odenen",
   "k1:kart:KA4:taksit2:odenen",
-  "k1:kart:KA4:taksit3:odenen"
+  "k1:kart:KA4:taksit3:odenen",
+  "k1:kart:KP1:toplam",
+  "k1:kart:KP1:odenen",
+  "k1:kart:KP3:toplam",
+  "k1:kart:KP3:odenen",
+  "k1:kart:KP2:toplam",
+  "k1:kart:KP2:odenen",
+  "k1:kart:K6A:toplam",
+  "k1:kart:K6A:odenen",
+  "k2:kart:KP1:toplam",
+  "k2:kart:KP1:odenen",
+  "k3:kart:KP1:toplam",
+  "k3:kart:KP1:odenen"
  ],
  "adimlar": [
   {
@@ -643,5 +643,55 @@
    "gecikmis": true,
    "acikToplam": true
   }
- ]
+ ],
+ "eskiBeklenen": {
+  "k1:kart:KP1:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KP1:odenen": {
+   "eski": 30000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KP3:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KP3:odenen": {
+   "eski": 30000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KP2:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KP2:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K6A:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K6A:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k2:kart:KP1:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k2:kart:KP1:odenen": {
+   "eski": 30000,
+   "karar": "S-258-71"
+  },
+  "k3:kart:KP1:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k3:kart:KP1:odenen": {
+   "eski": 30000,
+   "karar": "S-258-71"
+  }
+ }
 }

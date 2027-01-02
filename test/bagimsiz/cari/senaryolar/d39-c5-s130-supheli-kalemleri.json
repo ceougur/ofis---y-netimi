@@ -176,7 +176,6 @@
   "k1:projeksiyon:hareket:p1x": "yok",
   "k1:cari:P2:bakiye": -20000,
   "k1:kart:KP2:var": true,
-  "k1:kart:KP2:toplam": 60000,
   "k1:kart:KP2:odenen": 60000,
   "k1:kart:KP2:kalan": 0,
   "k1:kart:KP2:mevcutBorc": true,
@@ -214,7 +213,7 @@
   "k1:cari:N13a:gecikmis": 30000,
   "adim:n11t:durum": "ret"
  },
- "elleYok": ["k1:cari:N1:acikToplam", "k1:cari:N1:acikEsitBakiye", "k1:cari:N1b:acikToplam", "k1:cari:N1b:acikEsitBakiye", "k1:cari:N2:acikToplam", "k1:cari:N2:acikEsitBakiye", "k1:cari:N3:acikToplam", "k1:cari:N3:acikEsitBakiye", "k1:cari:N4:acikToplam", "k1:cari:N4:acikEsitBakiye", "k1:cari:N5:acikToplam", "k1:cari:N5:acikEsitBakiye", "k1:cari:N6:acikToplam", "k1:cari:N6:acikEsitBakiye", "k1:cari:N7:acikToplam", "k1:cari:N7:acikEsitBakiye", "k1:cari:N8:acikToplam", "k1:cari:N8:acikEsitBakiye", "k1:cari:N10:acikToplam", "k1:cari:N10:acikEsitBakiye", "k1:cari:N11:acikToplam", "k1:cari:N11:acikEsitBakiye", "k1:cari:N12:acikToplam", "k1:cari:N12:acikEsitBakiye", "k1:cari:N13a:acikToplam", "k1:cari:N13a:acikEsitBakiye"],
+ "elleYok": ["k1:cari:N1:acikToplam", "k1:cari:N1:acikEsitBakiye", "k1:cari:N1b:acikToplam", "k1:cari:N1b:acikEsitBakiye", "k1:cari:N2:acikToplam", "k1:cari:N2:acikEsitBakiye", "k1:cari:N3:acikToplam", "k1:cari:N3:acikEsitBakiye", "k1:cari:N4:acikToplam", "k1:cari:N4:acikEsitBakiye", "k1:cari:N5:acikToplam", "k1:cari:N5:acikEsitBakiye", "k1:cari:N6:acikToplam", "k1:cari:N6:acikEsitBakiye", "k1:cari:N7:acikToplam", "k1:cari:N7:acikEsitBakiye", "k1:cari:N8:acikToplam", "k1:cari:N8:acikEsitBakiye", "k1:cari:N10:acikToplam", "k1:cari:N10:acikEsitBakiye", "k1:cari:N11:acikToplam", "k1:cari:N11:acikEsitBakiye", "k1:cari:N12:acikToplam", "k1:cari:N12:acikEsitBakiye", "k1:cari:N13a:acikToplam", "k1:cari:N13a:acikEsitBakiye", "k1:kart:KP2:toplam"],
  "elleBelirsiz": [],
  "adimlar": [
   {"id": "cn1", "islem": "cari_ac", "ad": "N1", "isim": "Nail Örnek", "tarih": "2026-05-01", "acilis": "1000", "acilisVade": "2026-05-31"},
@@ -291,5 +290,8 @@
   {"id": "n10f", "islem": "fatura", "ad": "N10F", "cari": "N10", "tutar": "300", "tarih": "2026-06-08"},
   {"id": "k1", "islem": "kontrol", "gecikmis": true, "gorunumToplam": true, "acikToplam": true}
  ],
- "ad": "d39-c5-s130-supheli-kalemleri"
+ "ad": "d39-c5-s130-supheli-kalemleri",
+ "eskiBeklenen": {
+  "k1:kart:KP2:toplam": {"eski": 60000, "karar": "S-258-70"}
+ }
 }

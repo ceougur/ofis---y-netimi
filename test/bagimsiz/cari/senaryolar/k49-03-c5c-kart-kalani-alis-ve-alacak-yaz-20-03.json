@@ -388,23 +388,23 @@
   "k1:kart:EKH:odenen": 0,
   "k1:kart:EKH:kalan": 80000,
   "k1:kart:EKH:mevcutBorc": true,
-  "k1:kart:EKH:taksit1:odenen": 0,
   "k1:kart:EKH:taksit2:odenen": 0,
   "k1:kart:EKH:taksit3:odenen": 0,
   "adim:t-KC:durum": "ok",
   "k1:fatura:FKG:acik": 90000,
-  "k1:fatura:FKI:acik": 90000
+  "k1:fatura:FKI:acik": 90000,
+  "k1:fatura:FKA:acik": 90000,
+  "k1:fatura:FKB:acik": 80000,
+  "k1:fatura:FKC:acik": 50000,
+  "k1:fatura:FKD:acik": 90000,
+  "k1:fatura:FKE:acik": 90000,
+  "k1:fatura:FKF:acik": 90000,
+  "k1:fatura:FKH:acik": 90000,
+  "k1:fatura:FKJ:acik": 90000
  },
  "elleYok": [
-  "k1:fatura:FKA:acik",
-  "k1:fatura:FKB:acik",
-  "k1:fatura:FKC:acik",
-  "k1:fatura:FKD:acik",
-  "k1:fatura:FKE:acik",
-  "k1:fatura:FKF:acik",
-  "k1:fatura:FKH:acik",
-  "k1:fatura:FKJ:acik",
-  "k1:cari:KJ:gecikmis"
+  "k1:cari:KJ:gecikmis",
+  "k1:kart:EKH:taksit1:odenen"
  ],
  "elleBelirsiz": [
   [
@@ -414,5 +414,43 @@
   [
    "SK-15"
   ]
- ]
+ ],
+ "eskiBeklenen": {
+  "k1:kart:EKH:taksit1:odenen": {
+   "eski": 0,
+   "karar": "girdi §7 (para dışı kapanış)"
+  },
+  "k1:fatura:FKA:acik": {
+   "eski": "yazılmaz",
+   "karar": "S-258-14"
+  },
+  "k1:fatura:FKB:acik": {
+   "eski": "yazılmaz",
+   "karar": "S-258-14"
+  },
+  "k1:fatura:FKC:acik": {
+   "eski": "yazılmaz",
+   "karar": "S-258-14"
+  },
+  "k1:fatura:FKD:acik": {
+   "eski": "yazılmaz",
+   "karar": "S-258-14"
+  },
+  "k1:fatura:FKE:acik": {
+   "eski": "yazılmaz",
+   "karar": "S-258-14"
+  },
+  "k1:fatura:FKF:acik": {
+   "eski": "yazılmaz",
+   "karar": "S-258-14"
+  },
+  "k1:fatura:FKH:acik": {
+   "eski": "yazılmaz",
+   "karar": "S-258-14"
+  },
+  "k1:fatura:FKJ:acik": {
+   "eski": "yazılmaz",
+   "karar": "S-258-14"
+  }
+ }
 }

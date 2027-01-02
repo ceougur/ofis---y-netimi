@@ -43,8 +43,6 @@
   "k1:cari:A1:acikEsitBakiye": true,
   "k1:kart:KA1:var": true,
   "k1:kart:KA1:mevcutBorc": true,
-  "k1:kart:KA1:toplam": 60000,
-  "k1:kart:KA1:odenen": 30000,
   "k1:kart:KA1:kalan": 30000,
   "k1:fatura:FA1:acik": 30000,
   "k1:fatura:FA1:gosterilen": 0,
@@ -57,8 +55,6 @@
   "k1:cari:A3:acikEsitBakiye": true,
   "k1:kart:KA3:var": true,
   "k1:kart:KA3:mevcutBorc": true,
-  "k1:kart:KA3:toplam": 60000,
-  "k1:kart:KA3:odenen": 30000,
   "k1:kart:KA3:kalan": 30000,
   "k1:fatura:FA3:acik": 30000,
   "k1:fatura:FA3:gosterilen": 0,
@@ -71,8 +67,6 @@
   "k1:cari:A2:acikEsitBakiye": true,
   "k1:kart:KA2:var": true,
   "k1:kart:KA2:mevcutBorc": true,
-  "k1:kart:KA2:toplam": 60000,
-  "k1:kart:KA2:odenen": 0,
   "k1:kart:KA2:kalan": 60000,
   "k1:fatura:FA2:acik": 60000,
   "k1:fatura:FA2:gosterilen": 0,
@@ -90,8 +84,6 @@
   "k1:cari:A6:acikEsitBakiye": true,
   "k1:kart:L6A:var": true,
   "k1:kart:L6A:mevcutBorc": true,
-  "k1:kart:L6A:toplam": 60000,
-  "k1:kart:L6A:odenen": 0,
   "k1:kart:L6A:kalan": 60000,
   "k1:kart:L6B:var": true,
   "k1:kart:L6B:mevcutBorc": true,
@@ -134,7 +126,15 @@
   "k1:kart:KA2:taksit3:odenen",
   "k1:kart:L6A:taksit1:odenen",
   "k1:kart:L6A:taksit2:odenen",
-  "k1:kart:L6A:taksit3:odenen"
+  "k1:kart:L6A:taksit3:odenen",
+  "k1:kart:KA1:toplam",
+  "k1:kart:KA1:odenen",
+  "k1:kart:KA3:toplam",
+  "k1:kart:KA3:odenen",
+  "k1:kart:KA2:toplam",
+  "k1:kart:KA2:odenen",
+  "k1:kart:L6A:toplam",
+  "k1:kart:L6A:odenen"
  ],
  "adimlar": [
   {
@@ -372,5 +372,39 @@
    "gecikmis": true,
    "acikToplam": true
   }
- ]
+ ],
+ "eskiBeklenen": {
+  "k1:kart:KA1:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KA1:odenen": {
+   "eski": 30000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KA3:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KA3:odenen": {
+   "eski": 30000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KA2:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KA2:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:L6A:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:L6A:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  }
+ }
 }

@@ -262,13 +262,8 @@
   "k1:vadeTakip:hareket:h13y": {"amount": 30000, "date": "2026-03-05", "direction": "in"},
   "k1:projeksiyon:hareket:h13y": {"amount": 30000, "date": "2026-03-05", "direction": "in"},
   "k1:kart:KH13:var": true,
-  "k1:kart:KH13:toplam": 90000,
-  "k1:kart:KH13:odenen": 0,
   "k1:kart:KH13:kalan": 90000,
   "k1:kart:KH13:mevcutBorc": true,
-  "k1:kart:KH13:taksit1:odenen": 0,
-  "k1:kart:KH13:taksit2:odenen": 0,
-  "k1:kart:KH13:taksit3:odenen": 0,
   "k1:cari:H14:bakiye": 100000,
   "k1:cari:H14:gecikmis": 40000,
   "k1:cari:H14:acikToplam": 100000,
@@ -360,11 +355,8 @@
   "k1:kart:KH11:taksit2:odenen": 0,
   "k1:kart:KH11:taksit3:odenen": 0
  },
- "elleYok": ["k1:cari:H3:gecikmis", "k1:kart:KH3:kalan", "k1:hareket:h3z:kalan", "k1:hareket:h3x:kalan", "k1:hareket:h3y:kalan", "k1:takvim:hareket:h3z", "k1:fatura:H3F:acik", "k1:cari:H9a:gecikmis", "k1:kart:KH9A:kalan", "k1:hareket:h9ax:kalan", "k1:hareket:h9ay:kalan", "k1:takvim:hareket:h9ax", "k1:fatura:H9AF:acik"],
- "elleBelirsiz": [
-  ["cari H3 tanımsız", "SK-22", "BİLİNEN SINIR", "S124 = C"],
-  ["cari H9a tanımsız", "SK-23", "BİLİNEN SINIR", "S125 = C"]
- ],
+ "elleYok": ["k1:cari:H3:gecikmis", "k1:kart:KH3:kalan", "k1:hareket:h3z:kalan", "k1:hareket:h3x:kalan", "k1:hareket:h3y:kalan", "k1:takvim:hareket:h3z", "k1:fatura:H3F:acik", "k1:cari:H9a:gecikmis", "k1:kart:KH9A:kalan", "k1:hareket:h9ax:kalan", "k1:hareket:h9ay:kalan", "k1:takvim:hareket:h9ax", "k1:fatura:H9AF:acik", "k1:kart:KH13:toplam", "k1:kart:KH13:odenen", "k1:kart:KH13:taksit1:odenen", "k1:kart:KH13:taksit2:odenen", "k1:kart:KH13:taksit3:odenen"],
+ "elleBelirsiz": [["cari H3 tanımsız", "SK-22", "BİLİNEN SINIR", "S124 = C"], ["cari H9a tanımsız", "SK-23", "BİLİNEN SINIR", "S125 = C"]],
  "adimlar": [
   {"id": "ch1", "islem": "cari_ac", "ad": "H1", "isim": "Hale Sonra Tahsilat", "tarih": "2026-02-01"},
   {"id": "ch2", "islem": "cari_ac", "ad": "H2", "isim": "Hakan İki Eşit", "tarih": "2026-02-01"},
@@ -465,5 +457,12 @@
   {"id": "h11k", "islem": "kart_tahsilat", "kayit": "KH11", "tutar": "300", "tarih": "2026-04-10"},
   {"id": "k1", "islem": "kontrol", "gecikmis": true, "gorunumToplam": true, "acikToplam": true}
  ],
- "ad": "d35-c5-s120-elle-borclar"
+ "ad": "d35-c5-s120-elle-borclar",
+ "eskiBeklenen": {
+  "k1:kart:KH13:toplam": {"eski": 90000, "karar": "S-258-71"},
+  "k1:kart:KH13:odenen": {"eski": 0, "karar": "S-258-71"},
+  "k1:kart:KH13:taksit1:odenen": {"eski": 0, "karar": "S-258-71"},
+  "k1:kart:KH13:taksit2:odenen": {"eski": 0, "karar": "S-258-71"},
+  "k1:kart:KH13:taksit3:odenen": {"eski": 0, "karar": "S-258-71"}
+ }
 }

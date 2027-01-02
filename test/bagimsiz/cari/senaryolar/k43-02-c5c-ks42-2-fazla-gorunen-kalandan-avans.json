@@ -131,18 +131,50 @@
   "k1:cari:A1:bakiye": 2000,
   "k1:cari:A1:gecikmis": 0,
   "k1:fatura:IA1:acik": 0,
-  "k1:kart:KA1:toplam": 90000,
   "k1:kart:KA1:kalan": 0,
-  "k1:kart:KA1:taksit1:odenen": 30000,
-  "k1:kart:KA1:taksit2:odenen": 30000,
-  "k1:kart:KA1:taksit3:odenen": 0,
   "k1:cari:A2:bakiye": -20000,
   "k1:cari:A2:gecikmis": 0,
   "k1:fatura:IA2:acik": 0,
-  "k1:kart:KA2:toplam": 90000,
   "k1:kart:KA2:kalan": 0,
-  "k1:kasa": 150000,
-  "k1:kart:KA1:odenen": 70000,
-  "k1:kart:KA2:odenen": 70000
- }
+  "k1:kasa": 150000
+ },
+ "eskiBeklenen": {
+  "k1:kart:KA1:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KA1:taksit1:odenen": {
+   "eski": 30000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KA1:taksit2:odenen": {
+   "eski": 30000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KA1:taksit3:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KA2:toplam": {
+   "eski": 90000,
+   "karar": "S-258-70"
+  },
+  "k1:kart:KA1:odenen": {
+   "eski": 70000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KA2:odenen": {
+   "eski": 70000,
+   "karar": "S-258-71"
+  }
+ },
+ "elleYok": [
+  "k1:kart:KA1:toplam",
+  "k1:kart:KA1:taksit1:odenen",
+  "k1:kart:KA1:taksit2:odenen",
+  "k1:kart:KA1:taksit3:odenen",
+  "k1:kart:KA2:toplam",
+  "k1:kart:KA1:odenen",
+  "k1:kart:KA2:odenen"
+ ]
 }

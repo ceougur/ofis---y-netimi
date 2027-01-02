@@ -12,12 +12,12 @@
   "k1:takvim:hareket:t9ax": {"amount": 30000, "dueDate": "2026-06-02", "direction": "out", "label": "Ödenecek Borç", "state": "overdue", "days": -13, "cari": "T9a", "person": "Sınır Önceki"},
   "k1:takvim:hareket:t9ay": {"amount": 30000, "dueDate": "2026-06-03", "direction": "out", "label": "Ödenecek Borç", "state": "overdue", "days": -12, "cari": "T9a", "person": "Sınır Önceki"},
   "k1:hareket:t9bb:kalan": 0,
-  "k1:hareket:t9bx:kalan": 0,
+  "k1:hareket:t9bx:kalan": 30000,
   "k1:hareket:t9by:kalan": 30000,
   "k1:cari:T9b:bakiye": -60000,
   "k1:cari:T9b:gecikmis": 0,
   "k1:takvim:hareket:t9by": {"amount": 30000, "dueDate": "2026-06-03", "direction": "out", "label": "Ödenecek Borç", "state": "overdue", "days": -12, "cari": "T9b", "person": "Sınır Aynı Gün"},
-  "k1:takvim:hareket:t9bx": "yok",
+  "k1:takvim:hareket:t9bx": {"amount": 30000, "dueDate": "2026-06-02", "direction": "out", "label": "Ödenecek Borç", "state": "overdue", "days": -13, "cari": "T9b", "person": "Sınır Aynı Gün"},
   "k1:fatura:T10BF:acik": 0,
   "k1:takvim:hareket:t10bo": "yok",
   "k1:vadeTakip:hareket:t10bo": "yok",
@@ -73,13 +73,14 @@
   "k1:cari:T17:bakiye": -20000,
   "k1:fatura:T17S:acik": 10000,
   "k1:fatura:T17A:acik": 30000,
-  "k1:takvim:cariKalemSayisi": {"catal": [8, 9]},
-  "k1:projeksiyon:cari": {"catal": [8, 9]}
+  "k1:takvim:cariKalemSayisi": {"catal": [9, 10]},
+  "k1:projeksiyon:cari": {"catal": [9, 10]},
+  "k1:cari:T17:gecikmis": 0,
+  "k1:takvim:fatura:T17S": "yok",
+  "k1:takvim:fatura:T17A": {"amount": 20000, "direction": "out"}
  },
- "elleYok": ["k1:cari:T12b:gecikmis", "k1:cari:T17:gecikmis", "k1:takvim:fatura:T17S", "k1:takvim:fatura:T17A"],
- "elleBelirsiz": [
-  ["cari T17 net görünüm tanımsız", "SK-17"]
- ],
+ "elleYok": ["k1:cari:T12b:gecikmis"],
+ "elleBelirsiz": [],
  "adimlar": [
   {"id": "ct9a", "islem": "cari_ac", "ad": "T9a", "isim": "Sınır Önceki", "tarih": "2026-05-01"},
   {"id": "t9ab", "islem": "borc", "cari": "T9a", "tutar": "1000", "tarih": "2026-06-01"},
@@ -129,5 +130,15 @@
   {"id": "t17s", "islem": "fatura", "ad": "T17S", "cari": "T17", "tutar": "600", "tarih": "2026-03-10"},
   {"id": "k1", "islem": "kontrol", "gecikmis": true, "gorunumToplam": true, "acikToplam": true}
  ],
- "ad": "d33-c5-s102-s105-sinirlar"
+ "ad": "d33-c5-s102-s105-sinirlar",
+ "eskiBeklenen": {
+  "k1:hareket:t9bx:kalan": {"eski": 0, "karar": "S-258-133"},
+  "k1:takvim:hareket:t9bx": {"eski": "yok", "karar": "S-258-133"},
+  "k1:takvim:cariKalemSayisi": {"eski": {"catal": [8, 9]}, "karar": "S-258-133"},
+  "k1:projeksiyon:cari": {"eski": {"catal": [8, 9]}, "karar": "S-258-133"},
+  "k1:cari:T17:gecikmis": {"eski": "yazılmaz", "karar": "S-258-122"},
+  "k1:takvim:fatura:T17S": {"eski": "yazılmaz", "karar": "S-258-122"},
+  "k1:takvim:fatura:T17A": {"eski": "yazılmaz", "karar": "S-258-122"},
+  "belirsiz:[\"cari T17 net görünüm tanımsız\", \"SK-17\"]": {"eski": "belirsiz", "karar": "S-258-122"}
+ }
 }

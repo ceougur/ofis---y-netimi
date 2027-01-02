@@ -132,13 +132,8 @@
   "k1:vadeTakip:hareket:e8b": "yok",
   "k1:projeksiyon:hareket:e8b": "yok",
   "k1:kart:KE8:var": true,
-  "k1:kart:KE8:toplam": 90000,
-  "k1:kart:KE8:odenen": 0,
   "k1:kart:KE8:kalan": 90000,
   "k1:kart:KE8:mevcutBorc": true,
-  "k1:kart:KE8:taksit1:odenen": 0,
-  "k1:kart:KE8:taksit2:odenen": 0,
-  "k1:kart:KE8:taksit3:odenen": 0,
   "k1:cari:E9:bakiye": 70000,
   "k1:cari:E9:gecikmis": 50000,
   "k1:hareket:e9b:kalan": 50000,
@@ -236,15 +231,8 @@
   "k1:cari:E10:gecikmis": 60000,
   "k1:kart:KE10:kalan": 90000
  },
- "elleYok": [
-  "k1:kart:KE5:mevcutBorc",
-  "k1:kart:KE9:mevcutBorc",
-  "k1:hareket:e10b:kalan",
-  "k1:takvim:hareket:e10b"
- ],
- "elleBelirsiz": [
-  ["cari E10 net görünüm tanımsız"]
- ],
+ "elleYok": ["k1:kart:KE5:mevcutBorc", "k1:kart:KE9:mevcutBorc", "k1:hareket:e10b:kalan", "k1:takvim:hareket:e10b", "k1:kart:KE8:toplam", "k1:kart:KE8:odenen", "k1:kart:KE8:taksit1:odenen", "k1:kart:KE8:taksit2:odenen", "k1:kart:KE8:taksit3:odenen"],
+ "elleBelirsiz": [["cari E10 net görünüm tanımsız"]],
  "adimlar": [
   {"id": "ce1", "islem": "cari_ac", "ad": "E1", "isim": "Ebru Örnek", "tarih": "2026-02-01"},
   {"id": "ce2", "islem": "cari_ac", "ad": "E2", "isim": "Emre Borçönce", "tarih": "2026-02-01"},
@@ -309,5 +297,12 @@
   {"id": "e7t", "islem": "tahsilat", "cari": "E7", "tutar": "500", "tarih": "2026-04-10"},
   {"id": "k1", "islem": "kontrol", "gecikmis": true, "gorunumToplam": true, "acikToplam": true}
  ],
- "ad": "d34-c5-s110-kendi-borcu"
+ "ad": "d34-c5-s110-kendi-borcu",
+ "eskiBeklenen": {
+  "k1:kart:KE8:toplam": {"eski": 90000, "karar": "S-258-71"},
+  "k1:kart:KE8:odenen": {"eski": 0, "karar": "S-258-71"},
+  "k1:kart:KE8:taksit1:odenen": {"eski": 0, "karar": "S-258-71"},
+  "k1:kart:KE8:taksit2:odenen": {"eski": 0, "karar": "S-258-71"},
+  "k1:kart:KE8:taksit3:odenen": {"eski": 0, "karar": "S-258-71"}
+ }
 }

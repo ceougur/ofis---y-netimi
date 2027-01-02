@@ -239,7 +239,6 @@
   "k1:fatura:FUK4:acik": 60000,
   "k1:cari:M:bakiye": 60000,
   "k1:cari:M:gecikmis": 60000,
-  "k1:kart:KM:toplam": 60000,
   "k1:kart:KM:kalan": 60000,
   "adim:kt-M2:durum": "ret",
   "adim:i-UB2:durum": "ok",
@@ -247,5 +246,14 @@
   "adim:i-UK3:durum": "ok",
   "adim:i-UK4:durum": "ok",
   "adim:i-M:durum": "ok"
- }
+ },
+ "eskiBeklenen": {
+  "k1:kart:KM:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  }
+ },
+ "elleYok": [
+  "k1:kart:KM:toplam"
+ ]
 }

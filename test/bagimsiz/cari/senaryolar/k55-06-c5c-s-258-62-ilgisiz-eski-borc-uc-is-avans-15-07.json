@@ -1604,16 +1604,16 @@
   "k1:kart:KBXA:taksit1:odenen": 20000,
   "k1:kart:KBXA:taksit2:odenen": 0,
   "k1:cari:XS:bakiye": 90000,
-  "k1:cari:XS:gecikmis": 5000,
+  "k1:cari:XS:gecikmis": 25000,
   "k1:kart:KAXS:toplam": 60000,
-  "k1:kart:KAXS:odenen": 0,
-  "k1:kart:KAXS:kalan": 60000,
-  "k1:kart:KAXS:taksit1:odenen": 0,
+  "k1:kart:KAXS:odenen": 20000,
+  "k1:kart:KAXS:kalan": 40000,
+  "k1:kart:KAXS:taksit1:odenen": 20000,
   "k1:kart:KAXS:taksit2:odenen": 0,
   "k1:kart:KBXS:toplam": 50000,
-  "k1:kart:KBXS:odenen": 20000,
-  "k1:kart:KBXS:kalan": 30000,
-  "k1:kart:KBXS:taksit1:odenen": 20000,
+  "k1:kart:KBXS:odenen": 0,
+  "k1:kart:KBXS:kalan": 50000,
+  "k1:kart:KBXS:taksit1:odenen": 0,
   "k1:kart:KBXS:taksit2:odenen": 0,
   "k1:cari:ZA:bakiye": 10000,
   "k1:cari:ZA:gecikmis": 0,
@@ -1628,8 +1628,6 @@
   "k1:kart:K1ZB:kalan": 20000,
   "k1:kart:K1ZB:taksit1:odenen": 0,
   "k1:kart:K1ZB:taksit2:odenen": 0,
-  "k1:kart:K2ZB:toplam": 0,
-  "k1:kart:K2ZB:odenen": 0,
   "k1:kart:K2ZB:kalan": 0,
   "k1:cari:ZC:bakiye": 10000,
   "k1:cari:ZC:gecikmis": 0,
@@ -1645,11 +1643,7 @@
   "k1:kart:K1YA:taksit1:odenen": 0,
   "k1:kart:K1YA:taksit2:odenen": 0,
   "k1:kart:K1YA:bolunmemis:odenen": 30000,
-  "k1:kart:K2YA:toplam": 10000,
-  "k1:kart:K2YA:odenen": 5000,
   "k1:kart:K2YA:kalan": 5000,
-  "k1:kart:K2YA:taksit1:odenen": 5000,
-  "k1:kart:K2YA:taksit2:odenen": 0,
   "k1:kart:K3YA:toplam": 40000,
   "k1:kart:K3YA:odenen": 0,
   "k1:kart:K3YA:kalan": 40000,
@@ -1663,8 +1657,6 @@
   "k1:kart:K1YB:taksit1:odenen": 15000,
   "k1:kart:K1YB:taksit2:odenen": 0,
   "k1:kart:K1YB:bolunmemis:odenen": 30000,
-  "k1:kart:K2YB:toplam": 0,
-  "k1:kart:K2YB:odenen": 0,
   "k1:kart:K2YB:kalan": 0,
   "k1:kart:K3YB:toplam": 40000,
   "k1:kart:K3YB:odenen": 20000,
@@ -1679,11 +1671,7 @@
   "k3:kart:K1YA:taksit1:odenen": 0,
   "k3:kart:K1YA:taksit2:odenen": 0,
   "k3:kart:K1YA:bolunmemis:odenen": 30000,
-  "k3:kart:K2YA:toplam": 10000,
-  "k3:kart:K2YA:odenen": 5000,
   "k3:kart:K2YA:kalan": 5000,
-  "k3:kart:K2YA:taksit1:odenen": 5000,
-  "k3:kart:K2YA:taksit2:odenen": 0,
   "k3:kart:K3YA:toplam": 40000,
   "k3:kart:K3YA:odenen": 0,
   "k3:kart:K3YA:kalan": 40000,
@@ -1697,8 +1685,6 @@
   "k3:kart:K1YB:taksit1:odenen": 15000,
   "k3:kart:K1YB:taksit2:odenen": 0,
   "k3:kart:K1YB:bolunmemis:odenen": 30000,
-  "k3:kart:K2YB:toplam": 0,
-  "k3:kart:K2YB:odenen": 0,
   "k3:kart:K2YB:kalan": 0,
   "k3:kart:K3YB:toplam": 40000,
   "k3:kart:K3YB:odenen": 20000,
@@ -1708,11 +1694,7 @@
   "k2:cari:YA:bakiye": 15000,
   "k2:cari:YA:gecikmis": 0,
   "k2:kart:K1YA:kalan": 0,
-  "k2:kart:K2YA:toplam": 10000,
-  "k2:kart:K2YA:odenen": 10000,
   "k2:kart:K2YA:kalan": 0,
-  "k2:kart:K2YA:taksit1:odenen": 5000,
-  "k2:kart:K2YA:taksit2:odenen": 5000,
   "k2:kart:K3YA:toplam": 40000,
   "k2:kart:K3YA:odenen": 25000,
   "k2:kart:K3YA:kalan": 15000,
@@ -1721,15 +1703,148 @@
   "k2:cari:YB:bakiye": -25000,
   "k2:cari:YB:gecikmis": 0,
   "k2:kart:K1YB:kalan": 0,
-  "k2:kart:K2YB:toplam": 0,
-  "k2:kart:K2YB:odenen": 0,
   "k2:kart:K2YB:kalan": 0,
-  "k2:kart:K3YB:toplam": 40000,
   "k2:kart:K3YB:odenen": 40000,
   "k2:kart:K3YB:kalan": 0,
   "k2:kart:K3YB:taksit1:odenen": 20000,
   "k2:kart:K3YB:taksit2:odenen": 20000
  },
- "elleYok": [],
- "elleBelirsiz": []
+ "elleYok": [
+  "k1:kart:K2ZB:toplam",
+  "k1:kart:K2ZB:odenen",
+  "k1:kart:K2YA:toplam",
+  "k1:kart:K2YA:odenen",
+  "k1:kart:K2YA:taksit1:odenen",
+  "k1:kart:K2YA:taksit2:odenen",
+  "k1:kart:K2YB:toplam",
+  "k1:kart:K2YB:odenen",
+  "k3:kart:K2YA:toplam",
+  "k3:kart:K2YA:odenen",
+  "k3:kart:K2YA:taksit1:odenen",
+  "k3:kart:K2YA:taksit2:odenen",
+  "k3:kart:K2YB:toplam",
+  "k3:kart:K2YB:odenen",
+  "k2:kart:K2YA:toplam",
+  "k2:kart:K2YA:odenen",
+  "k2:kart:K2YA:taksit1:odenen",
+  "k2:kart:K2YA:taksit2:odenen",
+  "k2:kart:K2YB:toplam",
+  "k2:kart:K2YB:odenen",
+  "k2:kart:K3YB:toplam"
+ ],
+ "elleBelirsiz": [],
+ "eskiBeklenen": {
+  "k1:cari:XS:gecikmis": {
+   "eski": 5000,
+   "karar": "S-258-75"
+  },
+  "k1:kart:KAXS:odenen": {
+   "eski": 0,
+   "karar": "S-258-75"
+  },
+  "k1:kart:KAXS:kalan": {
+   "eski": 60000,
+   "karar": "S-258-75"
+  },
+  "k1:kart:KAXS:taksit1:odenen": {
+   "eski": 0,
+   "karar": "S-258-75"
+  },
+  "k1:kart:KBXS:odenen": {
+   "eski": 20000,
+   "karar": "S-258-75"
+  },
+  "k1:kart:KBXS:kalan": {
+   "eski": 30000,
+   "karar": "S-258-75"
+  },
+  "k1:kart:KBXS:taksit1:odenen": {
+   "eski": 20000,
+   "karar": "S-258-75"
+  },
+  "k1:kart:K2ZB:toplam": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2ZB:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2YA:toplam": {
+   "eski": 10000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2YA:odenen": {
+   "eski": 5000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2YA:taksit1:odenen": {
+   "eski": 5000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2YA:taksit2:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2YB:toplam": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:K2YB:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K2YA:toplam": {
+   "eski": 10000,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K2YA:odenen": {
+   "eski": 5000,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K2YA:taksit1:odenen": {
+   "eski": 5000,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K2YA:taksit2:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K2YB:toplam": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k3:kart:K2YB:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k2:kart:K2YA:toplam": {
+   "eski": 10000,
+   "karar": "S-258-71"
+  },
+  "k2:kart:K2YA:odenen": {
+   "eski": 10000,
+   "karar": "S-258-71"
+  },
+  "k2:kart:K2YA:taksit1:odenen": {
+   "eski": 5000,
+   "karar": "S-258-71"
+  },
+  "k2:kart:K2YA:taksit2:odenen": {
+   "eski": 5000,
+   "karar": "S-258-71"
+  },
+  "k2:kart:K2YB:toplam": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k2:kart:K2YB:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k2:kart:K3YB:toplam": {
+   "eski": 40000,
+   "karar": "S-258-71"
+  }
+ }
 }

@@ -149,18 +149,42 @@
   "adim:t-M3:durum": "ret",
   "k1:cari:M1:bakiye": 60000,
   "k1:cari:M1:gecikmis": 30000,
-  "k1:kart:KM1:toplam": 90000,
   "k1:kart:KM1:kalan": 60000,
-  "k1:kart:KM1:odenen": 0,
   "k1:cari:M2:bakiye": 0,
   "k1:cari:M2:gecikmis": 0,
-  "k1:kart:KM2:toplam": 90000,
   "k1:kart:KM2:kalan": 0,
-  "k1:kart:KM2:odenen": 60000,
   "k1:cari:M3:bakiye": 60000,
   "k1:cari:M3:gecikmis": 30000,
-  "k1:kart:KM3:toplam": 90000,
   "k1:kart:KM3:kalan": 60000,
   "k1:kasa": 60000
- }
+ },
+ "eskiBeklenen": {
+  "k1:kart:KM1:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KM1:odenen": {
+   "eski": 0,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KM2:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KM2:odenen": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KM3:toplam": {
+   "eski": 90000,
+   "karar": "S-258-71"
+  }
+ },
+ "elleYok": [
+  "k1:kart:KM1:toplam",
+  "k1:kart:KM1:odenen",
+  "k1:kart:KM2:toplam",
+  "k1:kart:KM2:odenen",
+  "k1:kart:KM3:toplam"
+ ]
 }

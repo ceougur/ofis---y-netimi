@@ -976,27 +976,20 @@
   "k1:kart:K1CA:odenen": 20000,
   "k1:kart:K1CA:kalan": 55000,
   "k1:kart:K1CA:mevcutBorc": false,
-  "k1:kart:K1CA:taksit1:odenen": 20000,
-  "k1:kart:K1CA:taksit2:odenen": 0,
   "k1:kart:K1CA:taksit3:odenen": 0,
   "k1:cari:CB:bakiye": -30000,
   "k1:cari:CB:gecikmis": 0,
-  "k1:kart:K1CB:toplam": 90000,
   "k1:kart:K1CB:odenen": 50000,
   "k1:kart:K1CB:kalan": 0,
   "k1:kart:K1CB:mevcutBorc": false,
   "k1:kart:K1CB:taksit1:odenen": 30000,
-  "k1:kart:K1CB:taksit2:odenen": 20000,
-  "k1:kart:K1CB:taksit3:odenen": 0,
   "k1:cari:CC:bakiye": -5000,
   "k1:cari:CC:gecikmis": 0,
-  "k1:kart:K1CC:toplam": 90000,
   "k1:kart:K1CC:odenen": 85000,
   "k1:kart:K1CC:kalan": 0,
   "k1:kart:K1CC:mevcutBorc": false,
   "k1:kart:K1CC:taksit1:odenen": 30000,
   "k1:kart:K1CC:taksit2:odenen": 30000,
-  "k1:kart:K1CC:taksit3:odenen": 25000,
   "adim:t1-CC:durum": "ok",
   "k1:cari:CD:bakiye": 30000,
   "k1:cari:CD:gecikmis": 0,
@@ -1005,7 +998,6 @@
   "k1:kart:K1CD:kalan": 30000,
   "k1:kart:K1CD:mevcutBorc": true,
   "k1:kart:K1CD:taksit1:odenen": 30000,
-  "k1:kart:K1CD:taksit2:odenen": 20000,
   "k1:kart:K1CD:taksit3:odenen": 0,
   "adim:k1-CD:durum": "ok",
   "adim:k2r1-BA:durum": "ret",
@@ -1041,7 +1033,6 @@
   "k1:kart:K2BB:odenen": 0,
   "k1:kart:K2BB:kalan": 50000,
   "k1:kart:K2BB:mevcutBorc": true,
-  "k1:kart:K2BB:taksit1:odenen": 0,
   "k1:kart:K2BB:taksit2:odenen": 0,
   "k1:kart:K2BB:taksit3:odenen": 0,
   "adim:k3r1-BH:durum": "ret",
@@ -1159,10 +1150,10 @@
   "k1:fatura:F2BJ:acik": 30000,
   "k1:kart:K2BJ:toplam": 60000,
   "k1:kart:K2BJ:odenen": 30000,
-  "k1:kart:K2BJ:kalan": 30000
+  "k1:kart:K2BJ:kalan": 30000,
+  "k1:fatura:F1CD:acik": 30000
  },
  "elleYok": [
-  "k1:fatura:F1CD:acik",
   "k1:cari:BI:gecikmis",
   "k1:kart:K1BI:toplam",
   "k1:kart:K1BI:odenen",
@@ -1173,7 +1164,16 @@
   "k1:cari:DA:gecikmis",
   "k1:kart:K1DA:toplam",
   "k1:kart:K1DA:odenen",
-  "k1:kart:K1DA:kalan"
+  "k1:kart:K1DA:kalan",
+  "k1:kart:K1CA:taksit1:odenen",
+  "k1:kart:K1CA:taksit2:odenen",
+  "k1:kart:K1CB:toplam",
+  "k1:kart:K1CB:taksit2:odenen",
+  "k1:kart:K1CB:taksit3:odenen",
+  "k1:kart:K1CC:toplam",
+  "k1:kart:K1CC:taksit3:odenen",
+  "k1:kart:K1CD:taksit2:odenen",
+  "k1:kart:K2BB:taksit1:odenen"
  ],
  "elleBelirsiz": [
   [
@@ -1184,5 +1184,47 @@
    "F2DA",
    "S244"
   ]
- ]
+ ],
+ "eskiBeklenen": {
+  "k1:kart:K1CA:taksit1:odenen": {
+   "eski": 20000,
+   "karar": "girdi §7 (para dışı kapanış)"
+  },
+  "k1:kart:K1CA:taksit2:odenen": {
+   "eski": 0,
+   "karar": "girdi §7 (para dışı kapanış)"
+  },
+  "k1:kart:K1CB:toplam": {
+   "eski": 90000,
+   "karar": "S-258-70"
+  },
+  "k1:kart:K1CB:taksit2:odenen": {
+   "eski": 20000,
+   "karar": "girdi §7 (para dışı kapanış)"
+  },
+  "k1:kart:K1CB:taksit3:odenen": {
+   "eski": 0,
+   "karar": "girdi §7 (para dışı kapanış)"
+  },
+  "k1:kart:K1CC:toplam": {
+   "eski": 90000,
+   "karar": "S-258-70"
+  },
+  "k1:kart:K1CC:taksit3:odenen": {
+   "eski": 25000,
+   "karar": "girdi §7 (para dışı kapanış)"
+  },
+  "k1:kart:K1CD:taksit2:odenen": {
+   "eski": 20000,
+   "karar": "girdi §7 (para dışı kapanış)"
+  },
+  "k1:kart:K2BB:taksit1:odenen": {
+   "eski": 0,
+   "karar": "girdi §7 (para dışı kapanış)"
+  },
+  "k1:fatura:F1CD:acik": {
+   "eski": "yazılmaz",
+   "karar": "S-258-14"
+  }
+ }
 }

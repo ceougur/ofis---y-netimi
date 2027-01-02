@@ -31,8 +31,6 @@
   "k1:cari:B1:acikEsitBakiye": true,
   "k1:kart:KB1:var": true,
   "k1:kart:KB1:mevcutBorc": true,
-  "k1:kart:KB1:toplam": 60000,
-  "k1:kart:KB1:odenen": 30000,
   "k1:kart:KB1:kalan": 30000,
   "k1:fatura:FB1:acik": 30000,
   "k1:fatura:FB1:gosterilen": 0,
@@ -44,8 +42,6 @@
   "k1:cari:B2:acikEsitBakiye": true,
   "k1:kart:KB2:var": true,
   "k1:kart:KB2:mevcutBorc": true,
-  "k1:kart:KB2:toplam": 60000,
-  "k1:kart:KB2:odenen": 60000,
   "k1:kart:KB2:kalan": 0,
   "k1:fatura:FB2:acik": 0,
   "k1:fatura:FB2:gosterilen": 0,
@@ -78,7 +74,11 @@
   "k1:fatura:FB2:taksitte",
   "k1:kart:KB2:taksit1:odenen",
   "k1:kart:KB2:taksit2:odenen",
-  "k1:kart:KB2:taksit3:odenen"
+  "k1:kart:KB2:taksit3:odenen",
+  "k1:kart:KB1:toplam",
+  "k1:kart:KB1:odenen",
+  "k1:kart:KB2:toplam",
+  "k1:kart:KB2:odenen"
  ],
  "adimlar": [
   {
@@ -190,5 +190,23 @@
    "gecikmis": true,
    "acikToplam": true
   }
- ]
+ ],
+ "eskiBeklenen": {
+  "k1:kart:KB1:toplam": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KB1:odenen": {
+   "eski": 30000,
+   "karar": "S-258-71"
+  },
+  "k1:kart:KB2:toplam": {
+   "eski": 60000,
+   "karar": "S-258-70"
+  },
+  "k1:kart:KB2:odenen": {
+   "eski": 60000,
+   "karar": "S-258-71"
+  }
+ }
 }

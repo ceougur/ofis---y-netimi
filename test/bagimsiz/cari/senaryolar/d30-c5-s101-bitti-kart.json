@@ -23,7 +23,6 @@
   "adim:q4k:durum": "ok",
   "k1:kart:KQ2:var": true,
   "k1:kart:KQ4:var": true,
-  "k1:kart:KQ1:toplam": 60000,
   "k1:kart:KQ1:kalan": 0,
   "k1:kart:KQ1:taksit1:odenen": 30000,
   "k1:kart:KQ1:taksit2:odenen": 30000,
@@ -111,14 +110,8 @@
   "k1:cari:QS:bakiye": 30000,
   "k1:cari:QS:gecikmis": 30000
  },
- "elleYok": ["k1:kart:KQ5:odenen", "k1:kart:KQ5:kalan", "k1:hareket:q5x:kalan", "k1:hareket:q5y:kalan", "k1:cari:Q5:gecikmis", "k1:kart:KQ6:var", "k1:kart:KQ6:toplam", "k1:kart:KQ7:odenen", "k1:kart:KQ7:kalan", "k1:kart:KQ1:mevcutBorc", "k1:kart:KQ7:mevcutBorc", "k1:kart:KQ9A:mevcutBorc", "k1:kart:KQR1:var", "k1:kart:KQR1:toplam", "k1:kart:KQR2:var", "k1:kart:KQR2:toplam", "k1:kart:KQR4:var", "k1:kart:KQR4:toplam", "k1:kart:KQR5:var", "k1:kart:KQR5:toplam", "k1:kart:KQS:var", "k1:kart:KQS:toplam", "k1:takvim:cariKalemSayisi", "k1:projeksiyon:cari", "k1:kart:KQ1:odenen", "k1:kart:KQ3:odenen", "k1:kart:KQ7:toplam"],
- "elleBelirsiz": [
-  ["cari Q5 tanımsız", "SK-14"],
-  ["cari Q7 tanımsız", "EK-2B 32"],
-  ["kart KQ1", "S144 = C"],
-  ["kart KQ3", "S144 = C"],
-  ["kart KQ7 toplamı", "S170 = B"]
- ],
+ "elleYok": ["k1:kart:KQ5:odenen", "k1:kart:KQ5:kalan", "k1:hareket:q5x:kalan", "k1:hareket:q5y:kalan", "k1:cari:Q5:gecikmis", "k1:kart:KQ6:var", "k1:kart:KQ6:toplam", "k1:kart:KQ7:odenen", "k1:kart:KQ7:kalan", "k1:kart:KQ1:mevcutBorc", "k1:kart:KQ7:mevcutBorc", "k1:kart:KQ9A:mevcutBorc", "k1:kart:KQR1:var", "k1:kart:KQR1:toplam", "k1:kart:KQR2:var", "k1:kart:KQR2:toplam", "k1:kart:KQR4:var", "k1:kart:KQR4:toplam", "k1:kart:KQR5:var", "k1:kart:KQR5:toplam", "k1:kart:KQS:var", "k1:kart:KQS:toplam", "k1:takvim:cariKalemSayisi", "k1:projeksiyon:cari", "k1:kart:KQ1:odenen", "k1:kart:KQ3:odenen", "k1:kart:KQ7:toplam", "k1:kart:KQ1:toplam"],
+ "elleBelirsiz": [["cari Q5 tanımsız", "SK-14"], ["cari Q7 tanımsız", "EK-2B 32"], ["kart KQ1", "S144 = C"], ["kart KQ3", "S144 = C"], ["kart KQ7 toplamı", "S170 = B"]],
  "adimlar": [
   {"id": "cq2", "islem": "cari_ac", "ad": "Q2", "isim": "Kısmi Bitti", "tarih": "2026-04-01"},
   {"id": "q2t", "islem": "tahsilat", "cari": "Q2", "tutar": "400", "tarih": "2026-05-01"},
@@ -185,5 +178,8 @@
   {"id": "kqs", "islem": "kart_ac", "ad": "KQS", "cari": "QS", "tutar": "600", "taksit": 2, "ilkVade": "2026-06-01", "tarih": "2026-05-05", "mevcut": true},
   {"id": "k1", "islem": "kontrol", "gecikmis": true, "gorunumToplam": true, "acikToplam": true}
  ],
- "ad": "d30-c5-s101-bitti-kart"
+ "ad": "d30-c5-s101-bitti-kart",
+ "eskiBeklenen": {
+  "k1:kart:KQ1:toplam": {"eski": 60000, "karar": "S-258-70"}
+ }
 }

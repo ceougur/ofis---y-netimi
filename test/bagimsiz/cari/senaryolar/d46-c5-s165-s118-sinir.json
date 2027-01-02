@@ -9,27 +9,18 @@
   "adim:ka7u:durum": "ret",
   "k1:cari:A7:bakiye": 40000,
   "k1:cari:A7:gecikmis": 0,
-  "k1:kart:KA7:odenen": 70000,
   "k1:kart:KA7:kalan": 0,
-  "k1:kart:KA7:taksit1:odenen": 30000,
-  "k1:kart:KA7:taksit2:odenen": 30000,
-  "k1:kart:KA7:taksit3:odenen": 10000,
   "k1:hareket:a7z:kalan": 40000,
   "adim:ka8t:durum": "ok",
   "adim:ka8u:durum": "ok",
   "k1:cari:A8:bakiye": -20000,
   "k1:cari:A8:gecikmis": 0,
-  "k1:kart:KA8:odenen": 130000,
   "k1:kart:KA8:kalan": 0,
-  "k1:kart:KA8:taksit1:odenen": 30000,
-  "k1:kart:KA8:taksit2:odenen": 30000,
-  "k1:kart:KA8:taksit3:odenen": 30000,
   "k1:hareket:a8z:kalan": 0,
   "adim:q7k:durum": "ok",
   "k1:cari:Q7:bakiye": -70000,
   "k1:cari:Q7:gecikmis": 0,
   "k1:cari:Q7:acikToplam": 0,
-  "k1:kart:KQ7:toplam": 60000,
   "k1:kart:KQ7:kalan": 0,
   "k1:kart:KQ7:taksit1:odenen": 30000,
   "k1:kart:KQ7:taksit2:odenen": 30000,
@@ -79,11 +70,8 @@
   "k1:kart:KR3:taksit1:odenen": 50000,
   "k1:kart:KR3:taksit2:odenen": 50000
  },
- "elleYok": ["k1:kart:KQ7:odenen", "k1:kart:KQ8:odenen"],
- "elleBelirsiz": [
-  ["kart KQ7", "S144 = C"],
-  ["kart KQ8", "S144 = C"]
- ],
+ "elleYok": ["k1:kart:KQ7:odenen", "k1:kart:KQ8:odenen", "k1:kart:KA7:odenen", "k1:kart:KA7:taksit1:odenen", "k1:kart:KA7:taksit2:odenen", "k1:kart:KA7:taksit3:odenen", "k1:kart:KA8:odenen", "k1:kart:KA8:taksit1:odenen", "k1:kart:KA8:taksit2:odenen", "k1:kart:KA8:taksit3:odenen", "k1:kart:KQ7:toplam"],
+ "elleBelirsiz": [["kart KQ7", "S144 = C"], ["kart KQ8", "S144 = C"]],
  "adimlar": [
   {"id": "ca7", "islem": "cari_ac", "ad": "A7", "isim": "Ata İade Sonra Ret", "tarih": "2026-03-01"},
   {"id": "ca8", "islem": "cari_ac", "ad": "A8", "isim": "Aysel İade Sonra Avans Yaz", "tarih": "2026-03-01"},
@@ -136,5 +124,16 @@
   {"id": "kr3bt", "islem": "kart_tahsilat", "kayit": "KR3B", "tutar": "300", "tarih": "2026-04-06", "fazlasiniAvansYaz": true},
   {"id": "kr3u", "islem": "kart_tahsilat", "kayit": "KR3", "tutar": "701", "tarih": "2026-05-10", "fazlasiniAvansYaz": true},
   {"id": "k1", "islem": "kontrol", "gecikmis": true, "gorunumToplam": true, "acikToplam": true}
- ]
+ ],
+ "eskiBeklenen": {
+  "k1:kart:KA7:odenen": {"eski": 70000, "karar": "S-258-71"},
+  "k1:kart:KA7:taksit1:odenen": {"eski": 30000, "karar": "S-258-71"},
+  "k1:kart:KA7:taksit2:odenen": {"eski": 30000, "karar": "S-258-71"},
+  "k1:kart:KA7:taksit3:odenen": {"eski": 10000, "karar": "S-258-71"},
+  "k1:kart:KA8:odenen": {"eski": 130000, "karar": "S-258-71"},
+  "k1:kart:KA8:taksit1:odenen": {"eski": 30000, "karar": "S-258-71"},
+  "k1:kart:KA8:taksit2:odenen": {"eski": 30000, "karar": "S-258-71"},
+  "k1:kart:KA8:taksit3:odenen": {"eski": 30000, "karar": "S-258-71"},
+  "k1:kart:KQ7:toplam": {"eski": 60000, "karar": "S-258-70"}
+ }
 }
