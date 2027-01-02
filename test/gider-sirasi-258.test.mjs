@@ -68,6 +68,25 @@ describe("2.5.8 — Gider Ödemesi: kutuların işaretlenme sırası sonucu değ
   });
 
   // Sekizinci bağımsız kontrolün üç bulgusu: not düzeltmesi, kutusuz eklenen büyük ödeme, ikisi birden silinip geri yüklenen ödemeler.
+  it("aynı kişide üçüncü bir işaretli ödeme varken de sıra sonucu değiştirmez: gider 20.000 + 20.000 + 1.000, borcumuz 10.000", async () => {
+    for (const gun of ["2026-08-25", "2026-10-25"]) for (const bastan of [true, false]) for (const ters of [false, true]) {
+      const c = await kisi();
+      const ucuncu = async () => {
+        if (bastan) return giderYaz(c, 1000, gun);
+        const o = await ode(c, 1000, gun);
+        await kutu(c, o);
+        return o;
+      };
+      const once = gun < "2026-09" ? await ucuncu() : null;
+      await al(c, 10000, "2026-09-01");
+      const eski = await ode(c, 50000, "2026-09-10");
+      await go.alis(c, 30000, "2026-09-15");
+      const yeni = await ode(c, 20000, "2026-09-20");
+      const ek = once || await ucuncu();
+      for (const o of ters ? [yeni, eski] : [eski, yeni]) await kutu(c, o);
+      esit(await hal(c, eski, yeni, ek), [-10000, 20000, 20000, 1000], `${gun} ${bastan ? "baştan" : "sonradan"} işaretli, önce ${ters ? "yenisi" : "eskisi"}`);
+    }
+  });
   it("yeninin notu düzeltilse de eskisi silinince eski hâline döner", async () => {
     const c = await ortak();
     const yeni = await giderYaz(c, 4000, "2026-10-20");

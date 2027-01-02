@@ -3072,7 +3072,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
             refundOf,
             glReason, expenseOpenMinor,
           );
-          if (expenseOpenMinor >= 0) expenses.resplit(user, account.id, sharesWere, { paymentId: item.ref, restored: payload.expenseOrdered === true, sign: -1 });
+          if (expenseOpenMinor >= 0) expenses.resplit(user, account.id, sharesWere, { paymentId: item.ref, own: payload.expenseOrdered === true, restored: true, sign: -1 });
           // 2.5.8: tahsilat silinmişken alınan kayıtla birlikte normal borca sığmıyorsa aynı gün kuralı bu tahsilattan kalkar (şüpheliden düşer; geri yükleme reddedilmez).
           const room = doubtfulSkip === SKIP_LATER ? doubtful().headroom(account.id) : null;
           dropped = room?.openMinor > 0 && room.roomMinor < 0;
