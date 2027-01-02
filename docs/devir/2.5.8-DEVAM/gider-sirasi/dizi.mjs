@@ -172,6 +172,8 @@ const t0 = Date.now();
 for (let i = Number(firstText); i < Number(firstText) + Number(countText); i += 1) {
   state = (Number(seedText) * 100003 + i * 7919) | 0;
   const p = plan(FAM);
+  // TARIH=1: yalnız alış / Alacak Yaz satırının tarihi değişen diziler (öbürlerinde "1:kutu" ile "1" aynı kod yoludur).
+  if (process.env.TARIH === "1" && !p.ops.some(op => op.op === "edit" && op.date && p.ops.some(x => x.key === op.key && ["credit", "alis"].includes(x.op)))) continue;
   const row = { i, p };
   try {
     let v = null;

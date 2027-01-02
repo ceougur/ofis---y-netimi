@@ -125,7 +125,7 @@
          k7.capture();
 +        // S-258-35 = A: kutu sonradan işaretlenince / kaldırılınca ya da ödenmiş borcun tarihi değişince öbür işaretli ödemelerin borca giden payı da sıraya uyar.
 +        const boxed = Boolean(expense) && expense.mode !== "keep" && !cariChange;
-+        const resplitFrom = boxed || (!cariChange && previous.kind === "credit" && input.kind === "credit" && input.date !== previous.date) ? (input.date < previous.date ? input.date : previous.date) : "";
++        const resplitFrom = boxed || (!(process.env.GS_TET || "").includes("kutu") && !cariChange && previous.kind === "credit" && input.kind === "credit" && input.date !== previous.date) ? (input.date < previous.date ? input.date : previous.date) : "";
 +        const sharesWere = resplitFrom ? expenses.orderedShares(account.id, resplitFrom, { dated: !boxed }) : null;
          // 2.5.1 M2 tur 4 — S-DKM2T3-1 = A (28.11 04:49 UTC — KULLANICI KARARIYLA ÖNERİ UYGULANDI, 20:26 yetkisi; AYNEN: "Borç Yaz silme / düzeltmesi de aynı kuralla reddedilsin — bakiye 423,55
          // kalır, ileti aynı dört alanlı düzende"): Değersiz Alacak satırı olan caride Borç Yaz satırının düzeltmesi (tutar düşürme, Alacak'a çevirme, başka cariye taşıma) cariyi eksiye götürüyorsa
@@ -185,7 +185,7 @@
        const moves = () => JSON.stringify(store.all("SELECT account_id AS a, kind AS k, date AS d, SUM(amount) AS n FROM account_entries WHERE (source = 'invoice' AND source_id = ?1) OR (source = 'cheque' AND source_id IN (SELECT id FROM cheques WHERE invoice_id = ?1 AND deleted_at IS NULL)) GROUP BY account_id, kind, date ORDER BY account_id, kind, date", existing.id));
        const movesWere = moves();
 +      // S-258-35 = A: ödenmiş alış faturasının tarihi değişince de (Alacak Yaz'ın tarihiyle aynı kural; routes/accounts.mjs).
-+      const resplitFrom = existing.kind === "purchase" && doc.account.id === existing.accountId && doc.date !== existing.issueDate ? [doc.date, existing.issueDate].sort()[0] : "";
++      const resplitFrom = !(process.env.GS_TET || "").includes("kutu") && existing.kind === "purchase" && doc.account.id === existing.accountId && doc.date !== existing.issueDate ? [doc.date, existing.issueDate].sort()[0] : "";
 +      const sharesWere = resplitFrom ? accounts()?.expenses?.orderedShares(existing.accountId, resplitFrom, { dated: true }) : null;
        reverseEffects(user, existing, touched, { force, edit: true, keepPlanId: keepPlan?.id || "" });
        const payment = paymentInput(body, doc, user, { previous: previousLines, keepCheques, existing, at: first?.at || "" });
