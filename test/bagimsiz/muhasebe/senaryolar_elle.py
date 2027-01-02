@@ -8000,7 +8000,7 @@ S("s254-b29-kayit-tarihi-ve-kalani-yeniden-alinan", _K29 + ["S-258-128", "İ29-4
     "ko4/indirilecek": 5455, "b0/supheli": 50000, "b0/gecikmis": 120000, "b0/detay": _gd29(("fatura:F4", "2026-02-15", 70000), ("fatura:F5", "2026-03-15", 50000)),
     "b1/gecikmis": 170000,                                                       # çıkarıldı: F4 120000 + F5 50000
     # 500 yeniden: F5'in açığı 50000'e eşit → F5; pay 10000 − 5455 = 4545 (ESKİ 8333). Gecikmiş F4 1.200
-    "ko5/indirilecek": 4545, "b2/detay": _gd29(("fatura:F4", "2026-02-15", 120000)), "mz/satirlar/120|C2/bakiye": 120000,
+    "ko5/indirilecek": 4545, "b2/gecikmis": 120000, "b2/detay": _gd29(("fatura:F4", "2026-02-15", 70000), ("fatura:F4", "2026-02-15", 50000)),   # Çıkar'ın döndürdüğü 500 ayrı satır (M13) "mz/satirlar/120|C2/bakiye": 120000,
     "mz/satirlar/659/bakiye": 210000, "redler": [],                              # 110000 + 54545 + 45455
 }}, aciklama="Bakım 29: ölçü şüpheli kaydın tarihi; kısmen yazılıp kalanı çıkarılan kayıt yeniden alınınca yine kendi faturasından düşer.")
 # Ders 59: eşitliği kaydın girildiği günde arayan kod ko12 15000, a1 132000; eşitliği faturanın ilk tutarında arayan kod b2'de F4 70000 + F5 50000, ko5 8333.
