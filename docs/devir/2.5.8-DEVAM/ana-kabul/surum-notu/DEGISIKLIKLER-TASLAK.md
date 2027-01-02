@@ -1,4 +1,4 @@
-<!-- TASLAK. Son adayda docs/2.5.8-DEGISIKLIKLER.md olur. Gider Ödemesi'nin sırası (S-258-35) kararından sonra 2. ve 3. bölüme birer satır eklenir. 4. bölüm yedinci incelemeden sonra gözden geçirilir. -->
+<!-- TASLAK. Son adayda docs/2.5.8-DEGISIKLIKLER.md olur. 4. bölüm sekizinci (son) incelemeden sonra gözden geçirilir. -->
 # DestekOfis 2.5.8 — Değişiklikler
 
 Sürüm notu (CHANGELOG / GitHub) kısadır; ayrıntı bu belgede, kullanıcının göreceği diliyle. Nasıl yapılır bilgisi Kullanım Kılavuzu'nda.
@@ -22,7 +22,8 @@ Güncellemeden sonra yapmanız gereken bir şey yoktur. Hiçbir carinin bakiyesi
 - **Fatura:** Kalanın Tamamını Tahsil Et müşterinin avansını ve alacağını yeniden istemez; düzeltilen müşteri adı faturaya geçer; değişmeyen faturada stok sorusu çıkmaz; alışla Mahsup Et yapılmış fatura Düzenle'de mahsup düşülmüş kalanı yazar; her ay düzenlenen faturanın tekrarı yıl sonu devrinden sonra da sürer, aynı işi yeni yılda yeniden kurduysanız ikinci taslak gelmez.
 - **Dar pencere:** fatura ve teklif kalemleri kesilmeden alt alta görünür; telefonda ve küçük pencerede müşteri kutusunun yanındaki düğmeler alta iner.
 - **Şüpheli ve Değersiz Alacak:** değersiz yazılan tutar ve KDV payı kendi faturasından düşer. Değersiz yazılmış borca iade (stok kartından da), iptal ya da silme girerken program durur ve ne yapacağınızı yazar.
-- **Hem alıp hem sattığınız müşteri:** iki tarafta iade varken ödenmiş faturalar "Ödendi" kalır; ödenmiş fatura ya da taksit kartta, takvimde, Vade Takip'te ve hatırlatmada yeniden gecikmiş görünmez.
+- **Hem alıp hem sattığınız müşteri:** iki tarafta iade varken ödenmiş faturalar "Ödendi" kalır; ödenmiş fatura ya da taksit kartta, takvimde, Vade Takip'te ve hatırlatmada yeniden gecikmiş görünmez. Para, aynı gün gelse de önce kendi faturasını kapatır.
+- **Gider Ödemesi:** size para vermiş kişiye (ortak gibi) yaptığınız ödemeleri hangi sırayla işaretlerseniz işaretleyin sonuç aynıdır. Başka bir ödemenin gideri de değişecekse form kaydetmeden önce yazar.
 - **Yıl sonu devri:** Mahsup Et'te ve Kapatılacak Fatura'da geçen yılın faturası kendi numarası ve tarihiyle çıkar; yeni yılda gelen iade kendi işinin kartından düşer; kapora, indirim, teklif ve siparişler yeni yıla doğru geçer.
 - **Raporlar:** Gider Raporu kasa, banka ve kart giderlerini de gösterir; Taksit Kartları'nda iade, alış ya da Alacak Yaz ile kapanan tutar kendi sütunundadır; belgelerde ve raporlarda kişi ekranda görünen adıyla yazar; Mizan'dan Büyük Defter açılır.
 - **Kayda Git** doğru kişiyi açar; kişi tabloda yoksa program sorar.
@@ -37,6 +38,7 @@ Güncellemeden sonra yapmanız gereken bir şey yoktur. Hiçbir carinin bakiyesi
 - Yıl kapandıktan sonra mal iadesi girdiyseniz iade artık kendi işinin taksitinden düşer.
 - Değersiz Alacak'ta yeni kural yalnız güncellemeden sonra yazdıklarınızda geçerlidir; eskiler değişmez.
 - Hem alıp hem sattığınız müşteride ödenmiş satış ya da taksit gecikmiş görünüyorsa düzelir; sayı Fatura Listesi'yle aynı olur.
+- Güncelleme, Gider Ödemesi olarak işaretlediğiniz eski kayıtları değiştirmez. Size para vermiş bir kişide borcunuz eksik görünüyorsa o kişinin Gider Ödemesi kutularını eskiden yeniye doğru birer birer kaldırıp kaydedin, sonra yeniden koyun.
 - İki faturası tek taksit kartında olan müşteriden yeni yılda mal iadesi aldıysanız iade artık o karttan düşer, öbür işin taksidi açık kalır.
 
 ## 4. Bilinen Sınırlar
@@ -54,4 +56,6 @@ Seyrek durumlar (bakiye her birinde doğrudur):
 - İki faturası tek taksit kartında olan müşteri iadeden önce cariden ödeme yaptıysa Gecikmiş Borç eksik çıkabilir.
 - Hem alıp hem sattığınız müşteride iadeden doğan alacak dururken ikinci bir iade gelirse faturalardan biri açık görünebilir.
 - Aynı gün iki taksitli satış yapıp ikisine ayrı kapora aldıysanız ve kaporalardan birini sildiyseniz kartları yeniden taksitlendirdikten sonra tutarları gözden geçirin.
+- Gider Ödemesi'yle kapattığınız borcun tarihini sonradan ileri alırsanız ya da o borcu silerseniz ödemenin gideri kendiliğinden değişmez; kutuyu kaldırıp yeniden koyun.
+- İki faturası iki ayrı taksit kartına bölünmüş müşteriden yeni yılda gelen iade öbür işin taksidinden düşebilir.
 - Listeden sıra numarasıyla yapıştırılmış telefon ("5- 0532 …") yanlış numara sayılabilir; baştaki sayıyı silin.
