@@ -1,0 +1,10 @@
+Betik: hedef.mjs (kos.sh gider-sirasi hedef.mjs <ağaç>); çıktılar hedef-rapor4.txt / hedef-dar7-agac.txt / hedef-eski.txt
+B1 (GERİLEME) S1: al 10.000 (1/10), mal 6.000 (5/10), 20/10 4.000 işaretli, 10/10 8.000 işaretli eklendi, 20/10'un NOTU düzeltildi, 8.000 silindi -> YENİ -16.000 gider 4.000; ÖNCEKİ ve ESKİ -12.000 gider 0 (doğru). Kök: shiftsOf undo koşulu opsOf[0] === "resplit"; not/tür düzeltmesi "update" izi bırakır.
+B2 S2: unutulan eski ödeme 14.000 KUTUSUZ eklendi sonra kutusu kondu: üç ağaçta da -6.000; doğru -10.000 (8.000 ile -10.000). Kök: before!==was (kutusuz eski ödeme mal borcunu kapatınca yeninin ölçüsü değişir).
+B3 S3: eski ve yeni silinip önce eski sonra yeni geri yüklendi: YENİ -6.000, silmeden önce -10.000. Kök: restoreEntry kendi payını yeniden ölçmez.
+B4 (hedef2.mjs T1, T3, T4): kullanıcının tablosundaki 4. satır + aynı kişide üçüncü bir işaretli ödeme (1.000, baştan ya da önceden işaretli): eskiden yeniye işaretleyince YENİ 0 (ÖNCEKİ/ESKİ 0), doğru -10.000. Kök: shiftsOf settled = rows.every(by==="mark" ...).
+B1 ek: T6 (tür düzeltmesi), T7 (başka cariye taşıma) aynı kök: -16.000 / doğru -12.000.
+B5 (GERİLEME, ikiz-21-rapor4.txt FARK 100; hedef3.mjs): aynı gün iki baştan işaretli ödeme: ikincisi yazılınca birincinin gideri yanlış artar. Kök: orderedShares -> payableAt(line.date) aynı günün daha SONRA yazılmış, ölçüm için işaretsiz sayılan ödemesini de katıyor.
+B5 KESİN: hedef3.mjs G1: al 10.000 (1/10), mal 6.000 (5/10), 10/10 aynı gün 4.000 işaretli + 14.000 işaretli -> YENİ -12.000, gider 2.000/12.000, 770 14.000; ÖNCEKİ ve ESKİ -10.000, 0/12.000, 770 12.000 (doğru). Ertesi gün yazılsa (G5) YENİ de doğru. G6: bugün iki ödeme (telefon) aynı hata.
+B5 ek: hedef4.mjs H1: cariden 1.000 alınıp mart ayında GERİ VERİLMİŞ; kira borcu 6.000; 10/10 aynı gün 6.000 + 3.000 işaretli -> YENİ -3.000, gider 3.000/3.000; ÖNCEKİ ve ESKİ 0, 0/3.000 (doğru). H2 aynı (borcunu ödemiş tedarikçi).
+TEMİZ: eskiveri.mjs (2.5.7 koduyla yazılmış dosya yeni ağaçta: L1–L4 doğru), devir.mjs (devredilmiş dosya V1–V5 doğru), hedef4 H5 (kilit), H6 (çek); rastgele (kiyas.py): saf 1, 11; geri 12; isaret 2, 31; sil 2, 32; karisik 33; aynı gün 41.
