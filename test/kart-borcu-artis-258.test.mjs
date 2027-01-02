@@ -4,8 +4,13 @@
 // DERS 59: artışı karta alan kod "500 → 750"nin 26.10'unda (0), geri alınan artışı taksitten kesen kod "500 → 750 → 500"ün taksitlerinde (300 / 550), yalnız tutar farkına bakan kod "aynı Düzenle'de
 // 250 peşin" hücresinde (artış iki kez düşer), yalnız açık farkına bakan kod "karttan önceki ödeme silinir" hücresinde, iki hesaptan birini düzelten kod "sonra 300 iade" hücresinde düşer.
 import assert from "node:assert/strict";
+import { cpSync, mkdtempSync, rmSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { before, describe, it } from "node:test";
-import { DEVIR_GUNU, MAYIS, SUBAT, elle, g, iade, karttan, kos, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
+import { DEVIR_GUNU, MAYIS, SUBAT, borcYaz, elle, g, iade, kart, karttan, kos, tahsilat, taksitIadesi } from "./fixtures/ikiz-255-ortak.mjs";
+import { loginAdmin, startTestServer } from "./helpers.mjs";
 
 const GUNLER = ["2026-10-15", "2026-10-26", "2026-11-25", "2026-12-20", SUBAT];
 const TAKSITLER = [["05.11", 550], ["05.01", 550]];
@@ -167,4 +172,42 @@ describe("2.5.8 — karttaki borçlardan biri büyür: artan kısım kendi vades
       if (ikiz) for (const gun of [...GUNLER, MAYIS]) assert.deepEqual(kisa(r[gun][no]), kisa(r[gun][`${no} — ikiz`]), `ikizi, ${gun}`);
     });
   }
+});
+
+// Önceki sürümle açılmış kartta açılış izi yoktur, borçları güncellemeden sonraki ilk açılışta bulunur. Kart açıldıktan sonra öbür kartın tahsilatı silinip yenisi girilmişse o anın "Taksit İadesi" borcu
+// bugün yoktur: ölçü onu bulamayınca şirketin verisi hiç açılmıyordu (503). Dosya 2.5.7'deki hâline iz silinerek getirilir.
+describe("2.5.8 — önceki sürümle açılmış Mevcut Borç kartı: güncellemeden sonraki ilk açılış", { timeout: 120_000 }, () => {
+  it("öbür kartın ilk tahsilatı silinip yenisi girilmiş: şirket açılır, sayılar aynı, kartın borçları ize yazılır", async () => {
+    const ilkTahsilatiSil = elle("21.11", async (p, o) => {
+      const d = await p.ok("kart", p.api.get(p.w(`plans/${o.k[0]}`)));
+      await p.ok("sil", p.api.del(p.w(`plans/${o.k[0]}/entries/${d.entries.find(row => Number(row.amount) === 500).id}?cashForce=1`)));
+    });
+    const adim = [kart("01.11", 2, 500, "05.01"), borcYaz("06.11", 600), karttan("10.11", 0, 500), taksitIadesi("12.11", 0, 300), mevcutKart("15.11", 600, [["05.12", 300], ["05.01", 300]]), karttan("20.11", 0, 400), ilkTahsilatiSil];
+    const IZ = "SELECT json_extract(payload_json, '$.coverDebt') AS debt FROM audit_events WHERE type = 'plan.created' AND entity_id = ?";
+    const sonra = async ({ p, O: { A: o }, side, dosya }) => {
+      const dataDir = mkdtempSync(path.join(os.tmpdir(), "onceki-surum-"));
+      cpSync(side.server.dataDir, dataDir, { recursive: true, filter: dosyaYolu => !dosyaYolu.endsWith("-shm") }); // -shm Windows'ta kilitlidir; yeniden kurulur
+      const db = new DatabaseSync(path.join(dataDir, path.relative(side.server.dataDir, dosya)));
+      try {
+        db.prepare("UPDATE audit_events SET payload_json = json_remove(payload_json, '$.coverDebt', '$.coverBase') WHERE type = 'plan.created'").run();
+        assert.equal(db.prepare(IZ).get(o.k[1]).debt, null);
+        const server = await startTestServer({ dataDir, now: "2026-12-20T10:00:00+03:00", env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+        try {
+          const api = await loginAdmin(server);
+          const r = await api.get(p.w("accounts"));
+          assert.equal(r.status, 200, JSON.stringify(r.data).slice(0, 300));
+          const [cari] = r.data.data.accounts;
+          // Elle: 1.000 + 600 − 400 + 300; 5 Aralık taksiti geçmiş.
+          assert.deepEqual([Number(cari.balance), Number(cari.overdue)], [1500, 300]);
+          assert.notEqual(db.prepare(IZ).get(o.k[1]).debt, null, "kartın borcu ize yazıldı");
+        } finally {
+          await server.close();
+        }
+      } finally {
+        db.close();
+        rmSync(dataDir, { recursive: true, force: true });
+      }
+    };
+    await kos({ devirli: false, hucreler: { A: { adim } }, okumalar: ["2026-12-20"], raporlu: false, sonra });
+  });
 });
