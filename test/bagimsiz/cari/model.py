@@ -379,7 +379,7 @@ MUTASYONLAR = {
     295: "Ç5 C26 / C27 (S155 sınır): şüpheliyle AYNI günün alacak satırı denetimde şüpheliden düşmemiş ('önceki') sayılır",
     296: "Ç5 C26 / C27 (S145 yarım): şüpheli tarihinden önceki her tahsilat ret (toplam borç yetse de)",
     297: "Ç5 C26 (S151 A): satış kartının 'Tahsil Edilen'i / taksit 'Ödenen'i faturasız stok iadesini sayar",
-    298: "Ç5 C26 (S151 yarım): kartın 'Tahsil Edilen'i iadeyi saymaz ama taksit 'Ödenen'i sayar",
+    # 298: bakım 56'da (§68 Y56-21, S-258-71 = A) KALKTI — taksit Ödenen artık yazılmaz (numara boş)
     # bakım 16 (§27 — S155 / S158)
     299: "Ç5 C27 (S155 B): TARİH ölçüsü — her adımda şüpheli kaydının GÜNÜNDEKİ borç (o günün borç yönlü satırları dahil) şüpheli tutara yetmiyorsa ret; toplam ölçü yok",
     300: "Ç5 C27 (S155 yarım): toplam ölçü yalnız tahsilatta (tahsilat / Taksit Tahsilatı); çek, Alacak Yaz, iade, borç silme, geri yükleme denetlenmez (kabul)",
@@ -395,9 +395,9 @@ MUTASYONLAR = {
     308: "Ç5 C29 (S165 B): kart tahsilatının sınırından kartın taksitlerini kapatan para dışı pay (faturasız iade, iade faturası artanı, Değersiz) da düşülür",
     309: "Ç5 C29 (S118 A dar — avans): kart tahsilatının sınırından kartın avansla ödenmiş sayılan kısmı (S101) da düşülür",
     # bakım 19 (§30 — S162 = B'nin ölçütü)
-    310: "Ç5 C30 (iade her zaman sondan küçültür): S162 = B'nin sondan küçülmesi carinin başka borcu varken de — kart toplamı faturasız iade payı kadar küçülür",
+    # 310: bakım 56'da (§68 Y56-21, S-258-71 = A) KALKTI — Toplam artık yazılmaz (numara boş)
     311: "Ç5 C30 (iade her zaman ilk taksitten): faturasız stok iadesi S2 sırası yerine her zaman önce carinin kartının açık taksitlerini kapatır",
-    312: "Ç5 C30 (S162 ölçütü kontrol anı — bakım 17): alan, kontrol anında kart dışında açık borç yoksa (iadenin yazıldığı andaki durum değil)",
+    # 312: bakım 56'da (§68 Y56-21, S-258-71 = A) KALKTI — Toplam / Ödenen artık yazılmaz, Gecikmiş her hâlde yazılır (numara boş)
     # bakım 20 (KARARLAR.md §31 — S168 = B, S181 = B)
     313: "Ç5 C31 (S168 A / bakım 19): faturaya bağlı tahsilat şüpheliden hiç düşmez; bağlı evrak bağına bakılmadan düşer (pay yok sayılır)",
     314: "Ç5 C31 (pay yok sayılır — tamamı): faturaya bağlı tahsilat / evrak bağsız gibi açık şüphelinin tamamından düşer",
@@ -594,7 +594,7 @@ MUTASYONLAR = {
     492: "2.5.3 C55 (Y43-2, KS42-2 B): 'Fazlasını Avans Yaz'lı aşan tutar önce tamamen karta (bağ sırası), iadenin karta sığmayan artanı iade belgesinde açık",
     493: "2.5.3 C55 (Y43-3, KS42-3 B): Kartı Kapat görmüş, Yeniden Aç ile açılmış kendi kartına Taksit Tahsilatı RET",
     # bakım 44 (§56) — 2.5.3
-    494: "2.5.3 C56 (Y44-1, KS43-1 B): sınıfta avanslı aşan tahsilatlı kartın 'Tahsil Edilen'i kartı kapatan kısım (karttan alınan − fazla), karttan alınan paranın tamamı değil",
+    # 494: bakım 56'da (§68 Y56-21, S-258-71 = A) KALKTI — Tahsil Edilen artık yazılmaz (numara boş)
     495: "2.5.3 C56 (Y44-2, KS43-2 B): sınıf bitince avanslı tahsilat yeniden bölünür (yazıldığı andaki görünen Kalan sınırı bırakılır — sınıfsız S118 B yolu)",
     # bakım 45 (§57) — 2.5.3; 494 yalnız sınıf içindeki / kapanmış kartta (AYNEN)
     496: "2.5.3 C57 (Y45-1, KS44-1 B): sınıfı bitmiş, yeniden açık kartın 'Tahsil Edilen'i karta bağlanan kısım (karttan alınan − yazıldığı anda ayrılan fazla), karttan alınan paranın tamamı değil",
@@ -605,11 +605,11 @@ MUTASYONLAR = {
     500: "2.5.3 C59 (Y47-3 tersi): kilidi sonradan kalkmış iadede kaydın dışındaki artan kartı küçültmez (kart seçilmeden ödenmiş taksit kartta kalır)",
     501: "2.5.3 C59 (Y47-3 / Y47-2 (1) tersi): kilit kalkınca kaydın dışındaki artan KARTTAN alınmış parayı da karttan çıkarır",
     # bakım 48 (§60) — 2.5.4
-    502: "2.5.4 C60 (Y48-6, S-P1-IKIKEZ'in tersi): kilit kalkınca kapsayan Mevcut Borç kartı aynı iade için İKİNCİ kez küçülür",
-    503: "2.5.4 C60 (Y48-5 tersi): kilitli iade kapsayan Mevcut Borç kartının taksitlerine kart tahsilatından ÖNCE yerleşir",
+    # 502: bakım 56'da (§68 Y56-21, S-258-71 = A) KALKTI — Toplam artık yazılmaz; Kalan ve Gecikmiş yeniden yürütmeden okunur (numara boş)
+    # 503: bakım 56'da (§68 Y56-21, S-258-71 = A) KALKTI — taksit Ödenen artık yazılmaz; taksit kalanı yeniden yürütmeden (numara boş)
     504: "2.5.4 C60 (Y48-2, S-MSUX-1'in tersi): şüpheliye alınan tutar faturanın belge açığından da düşer",
     505: "2.5.4 C60 (Y48-1, S-DKKS413-1'in tersi): yeni yıl tarihli kilitsiz iade asıl taksitli faturasına bağlanmaz, kendi gününde bağsız dağılır",
-    506: "2.5.4 C60 (Y48-6): kilit kalkınca uygulanacak küçülme planı, daha önce kilit varken yazılmış öbür iadeleri yok sayar",
+    # 506: bakım 56'da (§68 Y56-21, S-258-71 = A) KALKTI — Toplam artık yazılmaz; Kalan ve Gecikmiş yeniden yürütmeden (numara boş)
     # bakım 49 (§61) — 2.5.5
     507: "2.5.5 C61 (Y49-1 tersi): karşı yönlü kalem (alış, Alacak Yaz) kart taksitlerini kapatmaz — kart Kalan'ı brüt, gecikmiş yazılmaz",
     508: "2.5.5 C61 (Y49-1): karşı yönlü kalem kartı vadesi en SON gelen taksitten kapatır",
@@ -651,12 +651,12 @@ MUTASYONLAR = {
     543: "2.5.8 C66 (Y54-6 tersi): kartın taksitlere bölünmemiş kısmı en son vadeli sayılır",
     544: "2.5.8 C66 (Y54-6 / Y54-7 tersi): kartın taksitlere bölünmemiş kısmı kartın Kalan'ına girmez",
     545: "2.5.8 C66 (Y54-10 tersi): borcu silinen işin kartı kapanmaz, Kalan'ı durur",
-    546: "2.5.8 C66 (Y54-8 tersi): kartın gününde karttan ÖNCE yazılmış indirimde kartın Kalan'ı yazılmaz",
+    # 546: bakım 56'da (§68 Y56-21, S-258-71 = A) KALKTI — kartın Kalan'ı yeniden yürütmeden yazılır (numara boş)
     547: "2.5.8 C66 (Y54-5 tersi): Silinenler'den geri yüklenen şüpheli kayıt o günün sonuna yazılmış sayılır",
     # 2.5.8 bakım 55 (KARARLAR.md §67)
     548: "2.5.8 C67 (S-258-59 tersi): aynı gün, şüpheliye almadan ÖNCE yazılmış faturaya bağlı ödeme de o şüpheli kayıttan düşer",
     549: "2.5.8 C67 (Y55-2 tersi): bir kısmı daha eski kaydı kapatmış ödemenin artanı aynı günün yeni kaydından düşer",
-    550: "2.5.8 C67 (S-258-62 üçüncü satırın tersi): iade edilen işin parası kendi kartında da Alınan görünür",
+    # 550: bakım 56'da (§68 Y56-21, S-258-71 = A) KALKTI — Alınan artık yazılmaz (numara boş)
     551: "2.5.8 C67 (Y55-8 tersi): iade / silme ile serbest kalan para o anda değil, ödendiği gün serbest kalmış sayılır",
     552: "2.5.8 C67 (Y55-9 tersi): karta para gelmiş işin borcu silinince para öbür borçlara geçmez, kuyruk susar",
     553: "2.5.8 C67 (Y55-10 tersi): iadenin ölçüsü silme / geri yükleme sonrasında yenilenmez",
@@ -1219,7 +1219,7 @@ class Defter68:
                     onden_bagla(s)
                     avans_dagit()
                     continue
-                varolan = {b: p for b, p in o["ic"].items() if b in borclar and borclar[b]["s"] < s}
+                varolan = {b: p for b, p in (o["ic"] or {}).items() if b in borclar and borclar[b]["s"] < s}
                 if not varolan or any(b not in borclar and (self.borc(b) or {}).get("tur") == "fatura" for b in o["ic"]):
                     continue  # kartın borcu silinmiş / iptal: kart kapanır; başka borçlarla taşıdığı faturanın iptalinde de (§34 Y22-1 S210 = A AYNEN)
                 tek = next(iter(varolan)) if len(o["ic"]) == 1 else None

@@ -1424,7 +1424,7 @@ def main():
     toplam = gecen + kalan
     if satirlar:
         print("BAŞARISIZ:")
-        print("\n".join(satirlar[:80]))
+        print("\n".join(satirlar[:300]))
     print("# tests %d" % toplam)
     print("# pass %d" % gecen)
     print("# fail %d" % kalan)
