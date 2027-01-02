@@ -539,7 +539,7 @@ try {
   });
 
   // Ekran, formda duran peşini ve vadeyi de sorar: sormasaydı 1. örnekte 200'lük peşin yok sayılır, müşterinin eski borcuna giden 300'ün 200'ü bu faturaya yazılırdı (500); 2. örnekte boşalan yer görülmezdi (200).
-  await adim("18. Taksitlere bölünmüş peşinli faturada Kalanın Tamamını: peşin satırı dururken ve silinince (S-258-145)", async () => {
+  await adim("18. Taksitlere bölünmüş peşinli faturada Kalanın Tamamını: peşin satırı dururken ve silinince (S-258-145); vadesi ileride olan fatura (S-258-92)", async () => {
     const sayi = tutar => Number(tutar.replace("₺", "").replace(/\./g, "").replace(",", "."));
     const hazirla = async (ad, odenen) => {
       const c = await o.cari(ad, "customer");
@@ -575,6 +575,18 @@ try {
     await kaydet();
     await kartaDus();
     esit(await o.bakiye(b), 0, "borcu 0");
+
+    // Taksitsiz fatura, vadesi eski borçtan sonra: vade sorulmasaydı 300 bu faturaya yazılırdı (600).
+    const c = await o.cari("İleri Vadeli", "customer");
+    const f = await must("ileri vadeli fatura", api.post(`${W}/invoices`, { kind: "sale", profile: "KAGIT", accountId: c, issueDate: "2026-11-05", status: "issued", lines: [{ name: "Mobilya", qty: 1, unit: "Adet", unitPrice: 900, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2026-12-25" }, force: true }));
+    await o.hareket(c, { kind: "debt", amount: 300, date: "2026-10-25", dueDate: "2026-11-20" });
+    await o.hareket(c, { kind: "in", amount: 300, date: "2026-11-05", method: "cash" });
+    await faturaKarti(f.id);
+    await page.click(`${F} [data-act="modify"]`);
+    await page.waitForSelector(satir(0, "unitPrice"));
+    await page.waitForFunction(sel => !document.querySelector(sel)?.disabled, `${F} [data-act="pay-rest"]`, { timeout: 8000 });
+    esit(await nakit(0, "Kalan ₺900,00 hangi yolla tahsil edilsin?"), 900, "300'ü eski borcunu kapattı: ileri vadeli faturada 900 yazılır");
+    await o.kapat();
   });
 
   const denge = await must("Mutabakat Testi", api.get(`${W}/ledger/integrity`));
