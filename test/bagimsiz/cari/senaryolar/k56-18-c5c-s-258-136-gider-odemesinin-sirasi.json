@@ -61,6 +61,41 @@
    "cari": "GC"
   },
   {
+   "islem": "tahsilat",
+   "id": "alGD",
+   "tutar": "10000",
+   "tarih": "2026-09-01",
+   "cari": "GD"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "alGE",
+   "tutar": "10000",
+   "tarih": "2026-09-01",
+   "cari": "GE"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "alGF",
+   "tutar": "10000",
+   "tarih": "2026-09-01",
+   "cari": "GF"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "alGG",
+   "tutar": "10000",
+   "tarih": "2026-09-01",
+   "cari": "GG"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "alGH",
+   "tutar": "10000",
+   "tarih": "2026-09-01",
+   "cari": "GH"
+  },
+  {
    "islem": "fatura",
    "tur": "alis",
    "ad": "AGC",
@@ -70,39 +105,6 @@
    "cari": "GC"
   },
   {
-   "islem": "odeme",
-   "id": "o1GC",
-   "tutar": "8000",
-   "tarih": "2026-10-10",
-   "cari": "GC"
-  },
-  {
-   "islem": "odeme",
-   "id": "o2GC",
-   "tutar": "4000",
-   "tarih": "2026-10-20",
-   "cari": "GC"
-  },
-  {
-   "islem": "odeme_duzenle",
-   "odeme": "o1GC",
-   "gider": true,
-   "id": "gc-2"
-  },
-  {
-   "islem": "odeme_duzenle",
-   "odeme": "o2GC",
-   "gider": true,
-   "id": "gc-3"
-  },
-  {
-   "islem": "tahsilat",
-   "id": "alGD",
-   "tutar": "10000",
-   "tarih": "2026-09-01",
-   "cari": "GD"
-  },
-  {
    "islem": "fatura",
    "tur": "alis",
    "ad": "AGD",
@@ -110,39 +112,6 @@
    "tarih": "2026-09-10",
    "id": "gd-1",
    "cari": "GD"
-  },
-  {
-   "islem": "odeme",
-   "id": "o1GD",
-   "tutar": "8000",
-   "tarih": "2026-10-10",
-   "cari": "GD"
-  },
-  {
-   "islem": "odeme",
-   "id": "o2GD",
-   "tutar": "4000",
-   "tarih": "2026-10-20",
-   "cari": "GD"
-  },
-  {
-   "islem": "odeme_duzenle",
-   "odeme": "o2GD",
-   "gider": true,
-   "id": "gd-2"
-  },
-  {
-   "islem": "odeme_duzenle",
-   "odeme": "o1GD",
-   "gider": true,
-   "id": "gd-3"
-  },
-  {
-   "islem": "tahsilat",
-   "id": "alGE",
-   "tutar": "10000",
-   "tarih": "2026-09-01",
-   "cari": "GE"
   },
   {
    "islem": "fatura",
@@ -155,33 +124,26 @@
   },
   {
    "islem": "odeme",
-   "id": "o2GE",
-   "tutar": "4000",
-   "tarih": "2026-10-20",
-   "gider": true,
-   "cari": "GE"
-  },
-  {
-   "islem": "odeme",
-   "id": "o1GE",
-   "tutar": "8000",
-   "tarih": "2026-10-10",
-   "gider": true,
-   "cari": "GE"
-  },
-  {
-   "islem": "tahsilat",
-   "id": "alGF",
-   "tutar": "10000",
-   "tarih": "2026-09-01",
-   "cari": "GF"
-  },
-  {
-   "islem": "odeme",
    "id": "o1GF",
    "tutar": "50000",
    "tarih": "2026-09-10",
    "cari": "GF"
+  },
+  {
+   "islem": "odeme",
+   "id": "o1GG",
+   "tutar": "50000",
+   "tarih": "2026-09-10",
+   "cari": "GG"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AGH",
+   "tutar": "6000",
+   "tarih": "2026-09-10",
+   "id": "gh-1",
+   "cari": "GH"
   },
   {
    "islem": "fatura",
@@ -191,6 +153,15 @@
    "tarih": "2026-09-15",
    "id": "gf-1",
    "cari": "GF"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AGG",
+   "tutar": "30000",
+   "tarih": "2026-09-15",
+   "id": "gg-1",
+   "cari": "GG"
   },
   {
    "islem": "odeme",
@@ -212,29 +183,6 @@
    "id": "gf-3"
   },
   {
-   "islem": "tahsilat",
-   "id": "alGG",
-   "tutar": "10000",
-   "tarih": "2026-09-01",
-   "cari": "GG"
-  },
-  {
-   "islem": "odeme",
-   "id": "o1GG",
-   "tutar": "50000",
-   "tarih": "2026-09-10",
-   "cari": "GG"
-  },
-  {
-   "islem": "fatura",
-   "tur": "alis",
-   "ad": "AGG",
-   "tutar": "30000",
-   "tarih": "2026-09-15",
-   "id": "gg-1",
-   "cari": "GG"
-  },
-  {
    "islem": "odeme",
    "id": "o2GG",
    "tutar": "20000",
@@ -254,20 +202,18 @@
    "id": "gg-3"
   },
   {
-   "islem": "tahsilat",
-   "id": "alGH",
-   "tutar": "10000",
-   "tarih": "2026-09-01",
-   "cari": "GH"
+   "islem": "odeme",
+   "id": "o1GC",
+   "tutar": "8000",
+   "tarih": "2026-10-10",
+   "cari": "GC"
   },
   {
-   "islem": "fatura",
-   "tur": "alis",
-   "ad": "AGH",
-   "tutar": "6000",
-   "tarih": "2026-09-10",
-   "id": "gh-1",
-   "cari": "GH"
+   "islem": "odeme",
+   "id": "o1GD",
+   "tutar": "8000",
+   "tarih": "2026-10-10",
+   "cari": "GD"
   },
   {
    "islem": "odeme",
@@ -284,6 +230,60 @@
    "tarih": "2026-10-10",
    "gider": true,
    "cari": "GH"
+  },
+  {
+   "islem": "odeme",
+   "id": "o2GC",
+   "tutar": "4000",
+   "tarih": "2026-10-20",
+   "cari": "GC"
+  },
+  {
+   "islem": "odeme_duzenle",
+   "odeme": "o1GC",
+   "gider": true,
+   "id": "gc-2"
+  },
+  {
+   "islem": "odeme_duzenle",
+   "odeme": "o2GC",
+   "gider": true,
+   "id": "gc-3"
+  },
+  {
+   "islem": "odeme",
+   "id": "o2GD",
+   "tutar": "4000",
+   "tarih": "2026-10-20",
+   "cari": "GD"
+  },
+  {
+   "islem": "odeme_duzenle",
+   "odeme": "o2GD",
+   "gider": true,
+   "id": "gd-2"
+  },
+  {
+   "islem": "odeme_duzenle",
+   "odeme": "o1GD",
+   "gider": true,
+   "id": "gd-3"
+  },
+  {
+   "islem": "odeme",
+   "id": "o2GE",
+   "tutar": "4000",
+   "tarih": "2026-10-20",
+   "gider": true,
+   "cari": "GE"
+  },
+  {
+   "islem": "odeme",
+   "id": "o1GE",
+   "tutar": "8000",
+   "tarih": "2026-10-10",
+   "gider": true,
+   "cari": "GE"
   },
   {
    "id": "k1",

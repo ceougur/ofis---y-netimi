@@ -85,6 +85,88 @@
    "cari": "YA"
   },
   {
+   "islem": "fatura",
+   "ad": "F1YC",
+   "tutar": "600",
+   "tarih": "2026-09-01",
+   "adet": 6,
+   "id": "yc-1",
+   "cari": "YC"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F1YE",
+   "tutar": "100",
+   "tarih": "2026-09-01",
+   "sonOdeme": "2026-12-01",
+   "id": "ye-1",
+   "cari": "YE"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F1PE",
+   "tutar": "600",
+   "tarih": "2026-09-01",
+   "adet": 6,
+   "id": "pe-1",
+   "cari": "PE"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F1PA",
+   "tutar": "250",
+   "tarih": "2026-09-01",
+   "adet": 5,
+   "id": "pa-1",
+   "cari": "PA"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F1PB",
+   "tutar": "250",
+   "tarih": "2026-09-01",
+   "adet": 5,
+   "id": "pb-1",
+   "cari": "PB"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FJA",
+   "tutar": "600",
+   "tarih": "2026-09-01",
+   "adet": 6,
+   "id": "ja-1",
+   "cari": "JA"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F1JD",
+   "tutar": "600",
+   "tarih": "2026-09-01",
+   "adet": 6,
+   "id": "jd-1",
+   "cari": "JD"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F1JG",
+   "tutar": "600",
+   "tarih": "2026-09-01",
+   "adet": 6,
+   "sonOdeme": "2026-10-02",
+   "id": "jg-1",
+   "cari": "JG"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F1JH",
+   "tutar": "600",
+   "tarih": "2026-09-01",
+   "adet": 6,
+   "id": "jh-1",
+   "cari": "JH"
+  },
+  {
    "islem": "kart_ac",
    "ad": "K1YA",
    "tutar": "600",
@@ -104,50 +186,6 @@
    "cari": "YA"
   },
   {
-   "islem": "fatura",
-   "ad": "F2YA",
-   "tutar": "500",
-   "tarih": "2026-09-03",
-   "adet": 5,
-   "id": "ya-3",
-   "cari": "YA"
-  },
-  {
-   "islem": "kart_ac",
-   "ad": "K2YA",
-   "tutar": "500",
-   "taksitler": [
-    [
-     "2027-02-05",
-     "300"
-    ],
-    [
-     "2027-03-07",
-     "200"
-    ]
-   ],
-   "mevcut": true,
-   "tarih": "2026-09-04",
-   "id": "ya-4",
-   "cari": "YA"
-  },
-  {
-   "islem": "kart_tahsilat",
-   "id": "pYA",
-   "kayit": "K2YA",
-   "tutar": "300",
-   "tarih": "2026-09-05"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F1YC",
-   "tutar": "600",
-   "tarih": "2026-09-01",
-   "adet": 6,
-   "id": "yc-1",
-   "cari": "YC"
-  },
-  {
    "islem": "kart_ac",
    "ad": "K1YC",
    "tutar": "600",
@@ -165,76 +203,6 @@
    "tarih": "2026-09-02",
    "id": "yc-2",
    "cari": "YC"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F2YC",
-   "tutar": "500",
-   "tarih": "2026-09-03",
-   "adet": 5,
-   "id": "yc-3",
-   "cari": "YC"
-  },
-  {
-   "islem": "kart_ac",
-   "ad": "K2YC",
-   "tutar": "500",
-   "taksitler": [
-    [
-     "2027-02-05",
-     "300"
-    ],
-    [
-     "2027-03-07",
-     "200"
-    ]
-   ],
-   "mevcut": true,
-   "tarih": "2026-09-04",
-   "id": "yc-4",
-   "cari": "YC"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F1YE",
-   "tutar": "100",
-   "tarih": "2026-09-01",
-   "sonOdeme": "2026-12-01",
-   "id": "ye-1",
-   "cari": "YE"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F2YE",
-   "tutar": "600",
-   "tarih": "2026-09-03",
-   "adet": 6,
-   "id": "ye-2",
-   "cari": "YE"
-  },
-  {
-   "islem": "kart_ac",
-   "ad": "K2YE",
-   "tutar": "600",
-   "taksitler": [
-    [
-     "2027-02-10",
-     "600"
-    ]
-   ],
-   "mevcut": true,
-   "tarih": "2026-09-04",
-   "id": "ye-3",
-   "cari": "YE"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F1PE",
-   "tutar": "600",
-   "tarih": "2026-09-01",
-   "adet": 6,
-   "id": "pe-1",
-   "cari": "PE"
   },
   {
    "islem": "kart_ac",
@@ -257,101 +225,12 @@
   },
   {
    "islem": "fatura",
-   "ad": "F2PE",
-   "tutar": "500",
-   "tarih": "2026-09-03",
-   "adet": 5,
-   "id": "pe-3",
-   "cari": "PE"
-  },
-  {
-   "islem": "kart_ac",
-   "ad": "K2PE",
-   "tutar": "500",
-   "taksitler": [
-    [
-     "2027-02-05",
-     "250"
-    ],
-    [
-     "2027-04-10",
-     "250"
-    ]
-   ],
-   "mevcut": true,
-   "tarih": "2026-09-04",
-   "id": "pe-4",
-   "cari": "PE"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F1PA",
-   "tutar": "250",
-   "tarih": "2026-09-01",
-   "adet": 5,
-   "id": "pa-1",
-   "cari": "PA"
-  },
-  {
-   "islem": "fatura",
    "ad": "F2PA",
    "tutar": "350",
    "tarih": "2026-09-02",
    "adet": 7,
    "id": "pa-2",
    "cari": "PA"
-  },
-  {
-   "islem": "kart_ac",
-   "ad": "K1PA",
-   "tutar": "600",
-   "taksitler": [
-    [
-     "2027-01-25",
-     "600"
-    ]
-   ],
-   "mevcut": true,
-   "tarih": "2026-09-03",
-   "id": "pa-3",
-   "cari": "PA"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F3PA",
-   "tutar": "600",
-   "tarih": "2026-09-04",
-   "adet": 6,
-   "id": "pa-4",
-   "cari": "PA"
-  },
-  {
-   "islem": "kart_ac",
-   "ad": "K2PA",
-   "tutar": "600",
-   "taksitler": [
-    [
-     "2026-12-15",
-     "300"
-    ],
-    [
-     "2027-02-06",
-     "300"
-    ]
-   ],
-   "mevcut": true,
-   "tarih": "2026-09-05",
-   "id": "pa-5",
-   "cari": "PA"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F1PB",
-   "tutar": "250",
-   "tarih": "2026-09-01",
-   "adet": 5,
-   "id": "pb-1",
-   "cari": "PB"
   },
   {
    "islem": "fatura",
@@ -361,66 +240,6 @@
    "adet": 7,
    "id": "pb-2",
    "cari": "PB"
-  },
-  {
-   "islem": "kart_ac",
-   "ad": "K1PB",
-   "tutar": "600",
-   "taksitler": [
-    [
-     "2027-01-25",
-     "600"
-    ]
-   ],
-   "mevcut": true,
-   "tarih": "2026-09-03",
-   "id": "pb-3",
-   "cari": "PB"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F3PB",
-   "tutar": "600",
-   "tarih": "2026-09-04",
-   "adet": 6,
-   "id": "pb-4",
-   "cari": "PB"
-  },
-  {
-   "islem": "kart_ac",
-   "ad": "K2PB",
-   "tutar": "600",
-   "taksitler": [
-    [
-     "2026-12-15",
-     "300"
-    ],
-    [
-     "2027-02-06",
-     "300"
-    ]
-   ],
-   "mevcut": true,
-   "tarih": "2026-09-05",
-   "id": "pb-5",
-   "cari": "PB"
-  },
-  {
-   "islem": "iade",
-   "ad": "R1PB",
-   "fatura": "F1PB",
-   "adet": 2,
-   "tarih": "2026-10-01",
-   "id": "pb-6"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FJA",
-   "tutar": "600",
-   "tarih": "2026-09-01",
-   "adet": 6,
-   "id": "ja-1",
-   "cari": "JA"
   },
   {
    "islem": "kart_ac",
@@ -436,30 +255,6 @@
    "tarih": "2026-09-02",
    "id": "ja-2",
    "cari": "JA"
-  },
-  {
-   "islem": "kart_ac",
-   "ad": "K2JA",
-   "tutar": "200",
-   "taksitler": [
-    [
-     "2027-02-05",
-     "200"
-    ]
-   ],
-   "mevcut": true,
-   "tarih": "2026-09-03",
-   "id": "ja-3",
-   "cari": "JA"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F1JD",
-   "tutar": "600",
-   "tarih": "2026-09-01",
-   "adet": 6,
-   "id": "jd-1",
-   "cari": "JD"
   },
   {
    "islem": "kart_ac",
@@ -479,44 +274,6 @@
    "tarih": "2026-09-02",
    "id": "jd-2",
    "cari": "JD"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F2JD",
-   "tutar": "500",
-   "tarih": "2026-09-03",
-   "adet": 5,
-   "id": "jd-3",
-   "cari": "JD"
-  },
-  {
-   "islem": "kart_ac",
-   "ad": "K2JD",
-   "tutar": "500",
-   "taksitler": [
-    [
-     "2027-02-05",
-     "300"
-    ],
-    [
-     "2027-03-07",
-     "200"
-    ]
-   ],
-   "mevcut": true,
-   "tarih": "2026-09-04",
-   "id": "jd-4",
-   "cari": "JD"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F1JG",
-   "tutar": "600",
-   "tarih": "2026-09-01",
-   "adet": 6,
-   "sonOdeme": "2026-10-02",
-   "id": "jg-1",
-   "cari": "JG"
   },
   {
    "islem": "kart_ac",
@@ -539,61 +296,6 @@
    "cari": "JG"
   },
   {
-   "islem": "fatura",
-   "ad": "F2JG",
-   "tutar": "300",
-   "tarih": "2026-09-03",
-   "adet": 3,
-   "id": "jg-3",
-   "cari": "JG"
-  },
-  {
-   "islem": "kart_ac",
-   "ad": "K2JG",
-   "tutar": "200",
-   "taksitler": [
-    [
-     "2027-01-25",
-     "200"
-    ]
-   ],
-   "mevcut": true,
-   "tarih": "2026-09-04",
-   "id": "jg-4",
-   "cari": "JG"
-  },
-  {
-   "islem": "kart_ac",
-   "ad": "K3JG",
-   "tutar": "100",
-   "taksitler": [
-    [
-     "2027-03-07",
-     "100"
-    ]
-   ],
-   "mevcut": true,
-   "tarih": "2026-09-05",
-   "id": "jg-5",
-   "cari": "JG"
-  },
-  {
-   "islem": "tahsilat",
-   "id": "pJG",
-   "tutar": "150",
-   "tarih": "2026-09-06",
-   "cari": "JG"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F1JH",
-   "tutar": "600",
-   "tarih": "2026-09-01",
-   "adet": 6,
-   "id": "jh-1",
-   "cari": "JH"
-  },
-  {
    "islem": "kart_ac",
    "ad": "K1JH",
    "tutar": "600",
@@ -614,12 +316,235 @@
   },
   {
    "islem": "fatura",
+   "ad": "F2YA",
+   "tutar": "500",
+   "tarih": "2026-09-03",
+   "adet": 5,
+   "id": "ya-3",
+   "cari": "YA"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2YC",
+   "tutar": "500",
+   "tarih": "2026-09-03",
+   "adet": 5,
+   "id": "yc-3",
+   "cari": "YC"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2YE",
+   "tutar": "600",
+   "tarih": "2026-09-03",
+   "adet": 6,
+   "id": "ye-2",
+   "cari": "YE"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2PE",
+   "tutar": "500",
+   "tarih": "2026-09-03",
+   "adet": 5,
+   "id": "pe-3",
+   "cari": "PE"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K1PA",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2027-01-25",
+     "600"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-09-03",
+   "id": "pa-3",
+   "cari": "PA"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K1PB",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2027-01-25",
+     "600"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-09-03",
+   "id": "pb-3",
+   "cari": "PB"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K2JA",
+   "tutar": "200",
+   "taksitler": [
+    [
+     "2027-02-05",
+     "200"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-09-03",
+   "id": "ja-3",
+   "cari": "JA"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2JD",
+   "tutar": "500",
+   "tarih": "2026-09-03",
+   "adet": 5,
+   "id": "jd-3",
+   "cari": "JD"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2JG",
+   "tutar": "300",
+   "tarih": "2026-09-03",
+   "adet": 3,
+   "id": "jg-3",
+   "cari": "JG"
+  },
+  {
+   "islem": "fatura",
    "ad": "F2JH",
    "tutar": "500",
    "tarih": "2026-09-03",
    "adet": 5,
    "id": "jh-3",
    "cari": "JH"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K2YA",
+   "tutar": "500",
+   "taksitler": [
+    [
+     "2027-02-05",
+     "300"
+    ],
+    [
+     "2027-03-07",
+     "200"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-09-04",
+   "id": "ya-4",
+   "cari": "YA"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K2YC",
+   "tutar": "500",
+   "taksitler": [
+    [
+     "2027-02-05",
+     "300"
+    ],
+    [
+     "2027-03-07",
+     "200"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-09-04",
+   "id": "yc-4",
+   "cari": "YC"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K2YE",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2027-02-10",
+     "600"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-09-04",
+   "id": "ye-3",
+   "cari": "YE"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K2PE",
+   "tutar": "500",
+   "taksitler": [
+    [
+     "2027-02-05",
+     "250"
+    ],
+    [
+     "2027-04-10",
+     "250"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-09-04",
+   "id": "pe-4",
+   "cari": "PE"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F3PA",
+   "tutar": "600",
+   "tarih": "2026-09-04",
+   "adet": 6,
+   "id": "pa-4",
+   "cari": "PA"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F3PB",
+   "tutar": "600",
+   "tarih": "2026-09-04",
+   "adet": 6,
+   "id": "pb-4",
+   "cari": "PB"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K2JD",
+   "tutar": "500",
+   "taksitler": [
+    [
+     "2027-02-05",
+     "300"
+    ],
+    [
+     "2027-03-07",
+     "200"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-09-04",
+   "id": "jd-4",
+   "cari": "JD"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K2JG",
+   "tutar": "200",
+   "taksitler": [
+    [
+     "2027-01-25",
+     "200"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-09-04",
+   "id": "jg-4",
+   "cari": "JG"
   },
   {
    "islem": "kart_ac",
@@ -637,6 +562,66 @@
    "cari": "JH"
   },
   {
+   "islem": "kart_tahsilat",
+   "id": "pYA",
+   "kayit": "K2YA",
+   "tutar": "300",
+   "tarih": "2026-09-05"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K2PA",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-15",
+     "300"
+    ],
+    [
+     "2027-02-06",
+     "300"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-09-05",
+   "id": "pa-5",
+   "cari": "PA"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K2PB",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-15",
+     "300"
+    ],
+    [
+     "2027-02-06",
+     "300"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-09-05",
+   "id": "pb-5",
+   "cari": "PB"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K3JG",
+   "tutar": "100",
+   "taksitler": [
+    [
+     "2027-03-07",
+     "100"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-09-05",
+   "id": "jg-5",
+   "cari": "JG"
+  },
+  {
    "islem": "kart_ac",
    "ad": "K3JH",
    "tutar": "200",
@@ -650,6 +635,13 @@
    "tarih": "2026-09-05",
    "id": "jh-5",
    "cari": "JH"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "pJG",
+   "tutar": "150",
+   "tarih": "2026-09-06",
+   "cari": "JG"
   },
   {
    "islem": "tahsilat",
@@ -676,6 +668,14 @@
    "tarih": "2026-09-08"
   },
   {
+   "islem": "iade",
+   "ad": "R1PB",
+   "fatura": "F1PB",
+   "adet": 2,
+   "tarih": "2026-10-01",
+   "id": "pb-6"
+  },
+  {
    "id": "k1",
    "islem": "kontrol",
    "gecikmis": true
@@ -684,6 +684,21 @@
    "id": "kilit59",
    "islem": "donem_kilitle",
    "tarih": "2026-12-31"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "pJD",
+   "tutar": "300",
+   "tarih": "2027-01-06",
+   "cari": "JD"
+  },
+  {
+   "islem": "iade",
+   "ad": "RPA",
+   "fatura": "F2PA",
+   "adet": 4,
+   "tarih": "2027-01-09",
+   "id": "pa-6"
   },
   {
    "islem": "iade",
@@ -703,14 +718,6 @@
   },
   {
    "islem": "iade",
-   "ad": "R2YC",
-   "fatura": "F2YC",
-   "adet": 1,
-   "tarih": "2027-01-11",
-   "id": "yc-6"
-  },
-  {
-   "islem": "iade",
    "ad": "RYE",
    "fatura": "F2YE",
    "adet": 2,
@@ -723,22 +730,6 @@
    "tutar": "300",
    "tarih": "2027-01-10",
    "cari": "PE"
-  },
-  {
-   "islem": "iade",
-   "ad": "RPE",
-   "fatura": "F1PE",
-   "adet": 3,
-   "tarih": "2027-01-15",
-   "id": "pe-5"
-  },
-  {
-   "islem": "iade",
-   "ad": "RPA",
-   "fatura": "F2PA",
-   "adet": 4,
-   "tarih": "2027-01-09",
-   "id": "pa-6"
   },
   {
    "islem": "iade",
@@ -755,13 +746,6 @@
    "adet": 3,
    "tarih": "2027-01-10",
    "id": "ja-4"
-  },
-  {
-   "islem": "tahsilat",
-   "id": "pJD",
-   "tutar": "300",
-   "tarih": "2027-01-06",
-   "cari": "JD"
   },
   {
    "islem": "iade",
@@ -791,6 +775,22 @@
    "adet": 2,
    "tarih": "2027-01-10",
    "id": "jh-7"
+  },
+  {
+   "islem": "iade",
+   "ad": "R2YC",
+   "fatura": "F2YC",
+   "adet": 1,
+   "tarih": "2027-01-11",
+   "id": "yc-6"
+  },
+  {
+   "islem": "iade",
+   "ad": "RPE",
+   "fatura": "F1PE",
+   "adet": 3,
+   "tarih": "2027-01-15",
+   "id": "pe-5"
   },
   {
    "id": "k2",

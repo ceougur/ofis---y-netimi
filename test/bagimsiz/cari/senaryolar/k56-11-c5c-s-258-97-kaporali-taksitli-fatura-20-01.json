@@ -62,6 +62,55 @@
    "tarih": "2026-01-02"
   },
   {
+   "islem": "tahsilat",
+   "id": "kpHB",
+   "tutar": "15000",
+   "tarih": "2026-10-01",
+   "cari": "HB"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "kpHC",
+   "tutar": "5000",
+   "tarih": "2026-10-01",
+   "cari": "HC"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "kpHE",
+   "tutar": "5000",
+   "tarih": "2026-10-01",
+   "cari": "HE"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "kpHF",
+   "tutar": "5000",
+   "tarih": "2026-10-01",
+   "cari": "HF"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "kpHG",
+   "tutar": "5000",
+   "tarih": "2026-10-01",
+   "cari": "HG"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "kpHH",
+   "tutar": "5000",
+   "tarih": "2026-10-01",
+   "cari": "HH"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "kpHI",
+   "tutar": "5000",
+   "tarih": "2026-10-01",
+   "cari": "HI"
+  },
+  {
    "islem": "fatura",
    "ad": "FHA",
    "tutar": "30000",
@@ -81,28 +130,6 @@
    "id": "ha-2"
   },
   {
-   "islem": "tahsilat",
-   "id": "pHA",
-   "tutar": "6000",
-   "tarih": "2026-11-10",
-   "cari": "HA"
-  },
-  {
-   "islem": "taksitlendir",
-   "fatura": "FHA",
-   "sayi": 5,
-   "ilkVade": "2026-12-10",
-   "tarih": "2026-11-20",
-   "id": "ha-3"
-  },
-  {
-   "islem": "tahsilat",
-   "id": "kpHB",
-   "tutar": "15000",
-   "tarih": "2026-10-01",
-   "cari": "HB"
-  },
-  {
    "islem": "fatura",
    "ad": "FHB",
    "tutar": "30000",
@@ -115,35 +142,6 @@
    "kapora": "15000",
    "id": "hb-1",
    "cari": "HB"
-  },
-  {
-   "islem": "iade",
-   "ad": "R1HB",
-   "fatura": "FHB",
-   "adet": 5,
-   "tarih": "2026-10-12",
-   "id": "hb-2"
-  },
-  {
-   "islem": "iade",
-   "ad": "R2HB",
-   "fatura": "FHB",
-   "adet": 1,
-   "tarih": "2026-10-13",
-   "id": "hb-3"
-  },
-  {
-   "islem": "fatura_iptal",
-   "fatura": "R1HB",
-   "tarih": "2026-10-14",
-   "id": "hb-4"
-  },
-  {
-   "islem": "tahsilat",
-   "id": "kpHC",
-   "tutar": "5000",
-   "tarih": "2026-10-01",
-   "cari": "HC"
   },
   {
    "islem": "fatura",
@@ -165,28 +163,6 @@
    "id": "hc-2"
   },
   {
-   "islem": "taksitlendir",
-   "fatura": "FHC",
-   "sayi": 5,
-   "ilkVade": "2026-11-10",
-   "tarih": "2026-10-06",
-   "id": "hc-3"
-  },
-  {
-   "islem": "fatura_duzenle",
-   "fatura": "FHC",
-   "adet": 12,
-   "tarih": "2026-10-07",
-   "id": "hc-4"
-  },
-  {
-   "islem": "tahsilat",
-   "id": "kpHE",
-   "tutar": "5000",
-   "tarih": "2026-10-01",
-   "cari": "HE"
-  },
-  {
    "islem": "fatura",
    "ad": "FHE",
    "tutar": "30000",
@@ -199,13 +175,6 @@
    "kapora": "5000",
    "id": "he-1",
    "cari": "HE"
-  },
-  {
-   "islem": "tahsilat",
-   "id": "kpHF",
-   "tutar": "5000",
-   "tarih": "2026-10-01",
-   "cari": "HF"
   },
   {
    "islem": "fatura",
@@ -225,28 +194,6 @@
    "islem": "hareket_sil",
    "hareket": "kpHF",
    "id": "hf-2"
-  },
-  {
-   "islem": "tahsilat",
-   "id": "pHF",
-   "tutar": "6000",
-   "tarih": "2026-11-10",
-   "cari": "HF"
-  },
-  {
-   "islem": "taksitlendir",
-   "fatura": "FHF",
-   "sayi": 5,
-   "ilkVade": "2026-12-10",
-   "tarih": "2026-11-20",
-   "id": "hf-3"
-  },
-  {
-   "islem": "tahsilat",
-   "id": "kpHG",
-   "tutar": "5000",
-   "tarih": "2026-10-01",
-   "cari": "HG"
   },
   {
    "islem": "fatura",
@@ -275,20 +222,6 @@
    "id": "hg-3"
   },
   {
-   "islem": "fatura_duzenle",
-   "fatura": "FHG",
-   "adet": 12,
-   "tarih": "2026-10-07",
-   "id": "hg-4"
-  },
-  {
-   "islem": "tahsilat",
-   "id": "kpHH",
-   "tutar": "5000",
-   "tarih": "2026-10-01",
-   "cari": "HH"
-  },
-  {
    "islem": "fatura",
    "ad": "FHH",
    "tutar": "30000",
@@ -301,27 +234,6 @@
    "kapora": "5000",
    "id": "hh-1",
    "cari": "HH"
-  },
-  {
-   "islem": "hareket_duzenle",
-   "hareket": "kpHH",
-   "tarih": "2026-10-12",
-   "id": "hh-2"
-  },
-  {
-   "islem": "taksitlendir",
-   "fatura": "FHH",
-   "sayi": 5,
-   "ilkVade": "2026-12-10",
-   "tarih": "2026-10-20",
-   "id": "hh-3"
-  },
-  {
-   "islem": "tahsilat",
-   "id": "kpHI",
-   "tutar": "5000",
-   "tarih": "2026-10-01",
-   "cari": "HI"
   },
   {
    "islem": "fatura",
@@ -344,11 +256,99 @@
    "id": "hi-2"
   },
   {
+   "islem": "taksitlendir",
+   "fatura": "FHC",
+   "sayi": 5,
+   "ilkVade": "2026-11-10",
+   "tarih": "2026-10-06",
+   "id": "hc-3"
+  },
+  {
+   "islem": "fatura_duzenle",
+   "fatura": "FHC",
+   "adet": 12,
+   "tarih": "2026-10-07",
+   "id": "hc-4"
+  },
+  {
+   "islem": "fatura_duzenle",
+   "fatura": "FHG",
+   "adet": 12,
+   "tarih": "2026-10-07",
+   "id": "hg-4"
+  },
+  {
+   "islem": "iade",
+   "ad": "R1HB",
+   "fatura": "FHB",
+   "adet": 5,
+   "tarih": "2026-10-12",
+   "id": "hb-2"
+  },
+  {
+   "islem": "hareket_duzenle",
+   "hareket": "kpHH",
+   "tarih": "2026-10-12",
+   "id": "hh-2"
+  },
+  {
+   "islem": "iade",
+   "ad": "R2HB",
+   "fatura": "FHB",
+   "adet": 1,
+   "tarih": "2026-10-13",
+   "id": "hb-3"
+  },
+  {
+   "islem": "fatura_iptal",
+   "fatura": "R1HB",
+   "tarih": "2026-10-14",
+   "id": "hb-4"
+  },
+  {
+   "islem": "taksitlendir",
+   "fatura": "FHH",
+   "sayi": 5,
+   "ilkVade": "2026-12-10",
+   "tarih": "2026-10-20",
+   "id": "hh-3"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "pHA",
+   "tutar": "6000",
+   "tarih": "2026-11-10",
+   "cari": "HA"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "pHF",
+   "tutar": "6000",
+   "tarih": "2026-11-10",
+   "cari": "HF"
+  },
+  {
    "islem": "tahsilat",
    "id": "pHI",
    "tutar": "6000",
    "tarih": "2026-11-10",
    "cari": "HI"
+  },
+  {
+   "islem": "taksitlendir",
+   "fatura": "FHA",
+   "sayi": 5,
+   "ilkVade": "2026-12-10",
+   "tarih": "2026-11-20",
+   "id": "ha-3"
+  },
+  {
+   "islem": "taksitlendir",
+   "fatura": "FHF",
+   "sayi": 5,
+   "ilkVade": "2026-12-10",
+   "tarih": "2026-11-20",
+   "id": "hf-3"
   },
   {
    "islem": "taksitlendir",

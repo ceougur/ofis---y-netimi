@@ -62,28 +62,73 @@
   },
   {
    "islem": "fatura",
-   "ad": "F2EA",
-   "tutar": "5000",
-   "tarih": "2026-07-02",
-   "sonOdeme": "2026-10-01",
-   "id": "ea-2",
-   "cari": "EA"
-  },
-  {
-   "islem": "kart_tahsilat",
-   "id": "p1EA",
-   "fatura": "FEA",
-   "tutar": "2000",
-   "tarih": "2026-08-01"
-  },
-  {
-   "islem": "fatura",
    "ad": "FEB",
    "tutar": "1000",
    "tarih": "2026-07-01",
    "adet": 100,
    "id": "eb-1",
    "cari": "EB"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FEC",
+   "tutar": "12000",
+   "tarih": "2026-07-01",
+   "adet": 12,
+   "taksit": {
+    "sayi": 6,
+    "ilkVade": "2026-08-01"
+   },
+   "id": "ec-1",
+   "cari": "EC"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FED",
+   "tutar": "12000",
+   "tarih": "2026-07-01",
+   "adet": 12,
+   "taksit": {
+    "sayi": 6,
+    "ilkVade": "2026-08-01"
+   },
+   "id": "ed-1",
+   "cari": "ED"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FGA",
+   "tutar": "1200",
+   "tarih": "2026-07-01",
+   "adet": 12,
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2026-08-01"
+   },
+   "id": "ga-1",
+   "cari": "GA"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FGB",
+   "tutar": "1200",
+   "tarih": "2026-07-01",
+   "adet": 12,
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2026-08-01"
+   },
+   "id": "gb-1",
+   "cari": "GB"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2EA",
+   "tutar": "5000",
+   "tarih": "2026-07-02",
+   "sonOdeme": "2026-10-01",
+   "id": "ea-2",
+   "cari": "EA"
   },
   {
    "islem": "kart_ac",
@@ -113,47 +158,6 @@
    "cari": "EB"
   },
   {
-   "islem": "kart_indirim",
-   "id": "iEB",
-   "tutar": "90",
-   "bolme": "son",
-   "tarih": "2026-07-06",
-   "kart": "KEB"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FEC",
-   "tutar": "12000",
-   "tarih": "2026-07-01",
-   "adet": 12,
-   "taksit": {
-    "sayi": 6,
-    "ilkVade": "2026-08-01"
-   },
-   "id": "ec-1",
-   "cari": "EC"
-  },
-  {
-   "islem": "alacak",
-   "id": "alEC",
-   "tutar": "1200",
-   "tarih": "2026-07-10",
-   "cari": "EC"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FED",
-   "tutar": "12000",
-   "tarih": "2026-07-01",
-   "adet": 12,
-   "taksit": {
-    "sayi": 6,
-    "ilkVade": "2026-08-01"
-   },
-   "id": "ed-1",
-   "cari": "ED"
-  },
-  {
    "islem": "fatura",
    "tur": "alis",
    "ad": "AED",
@@ -163,24 +167,26 @@
    "cari": "ED"
   },
   {
+   "islem": "kart_indirim",
+   "id": "iEB",
+   "tutar": "90",
+   "bolme": "son",
+   "tarih": "2026-07-06",
+   "kart": "KEB"
+  },
+  {
+   "islem": "alacak",
+   "id": "alEC",
+   "tutar": "1200",
+   "tarih": "2026-07-10",
+   "cari": "EC"
+  },
+  {
    "islem": "alacak",
    "id": "alED",
    "tutar": "1200",
    "tarih": "2026-07-10",
    "cari": "ED"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FGA",
-   "tutar": "1200",
-   "tarih": "2026-07-01",
-   "adet": 12,
-   "taksit": {
-    "sayi": 3,
-    "ilkVade": "2026-08-01"
-   },
-   "id": "ga-1",
-   "cari": "GA"
   },
   {
    "islem": "kart_indirim",
@@ -191,47 +197,26 @@
    "fatura": "FGA"
   },
   {
-   "islem": "kart_tahsilat",
-   "id": "p1GA",
-   "fatura": "FGA",
-   "tutar": "1000",
-   "tarih": "2026-08-01"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F2GA",
-   "tutar": "5000",
-   "tarih": "2026-08-02",
-   "id": "ga-2",
-   "cari": "GA"
-  },
-  {
-   "islem": "tahsilat",
-   "id": "p2GA",
-   "tutar": "5000",
-   "tarih": "2026-08-03",
-   "cari": "GA"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FGB",
-   "tutar": "1200",
-   "tarih": "2026-07-01",
-   "adet": 12,
-   "taksit": {
-    "sayi": 3,
-    "ilkVade": "2026-08-01"
-   },
-   "id": "gb-1",
-   "cari": "GB"
-  },
-  {
    "islem": "kart_indirim",
    "id": "iGB",
    "tutar": "200",
    "bolme": "esit",
    "tarih": "2026-07-10",
    "fatura": "FGB"
+  },
+  {
+   "islem": "kart_tahsilat",
+   "id": "p1EA",
+   "fatura": "FEA",
+   "tutar": "2000",
+   "tarih": "2026-08-01"
+  },
+  {
+   "islem": "kart_tahsilat",
+   "id": "p1GA",
+   "fatura": "FGA",
+   "tutar": "1000",
+   "tarih": "2026-08-01"
   },
   {
    "islem": "tahsilat",
@@ -242,6 +227,14 @@
   },
   {
    "islem": "fatura",
+   "ad": "F2GA",
+   "tutar": "5000",
+   "tarih": "2026-08-02",
+   "id": "ga-2",
+   "cari": "GA"
+  },
+  {
+   "islem": "fatura",
    "ad": "F2GB",
    "tutar": "5000",
    "tarih": "2026-08-02",
@@ -249,9 +242,23 @@
    "cari": "GB"
   },
   {
+   "islem": "tahsilat",
+   "id": "p2GA",
+   "tutar": "5000",
+   "tarih": "2026-08-03",
+   "cari": "GA"
+  },
+  {
    "id": "k1",
    "islem": "kontrol",
    "gecikmis": true
+  },
+  {
+   "islem": "tahsilat",
+   "id": "pEB",
+   "tutar": "910",
+   "tarih": "2026-07-10",
+   "cari": "EB"
   },
   {
    "islem": "kart_indirim",
@@ -260,13 +267,6 @@
    "bolme": "esit",
    "tarih": "2026-08-10",
    "fatura": "FEA"
-  },
-  {
-   "islem": "tahsilat",
-   "id": "pEB",
-   "tutar": "910",
-   "tarih": "2026-07-10",
-   "cari": "EB"
   },
   {
    "id": "k2",

@@ -52,42 +52,6 @@
   },
   {
    "islem": "fatura",
-   "ad": "F2BA",
-   "tutar": "600",
-   "tarih": "2026-09-02",
-   "adet": 6,
-   "sonOdeme": "2026-12-15",
-   "id": "ba-2",
-   "cari": "BA"
-  },
-  {
-   "islem": "kart_ac",
-   "ad": "KBA",
-   "tutar": "1100",
-   "taksitler": [
-    [
-     "2026-11-05",
-     "550"
-    ],
-    [
-     "2027-01-05",
-     "550"
-    ]
-   ],
-   "mevcut": true,
-   "tarih": "2026-09-05",
-   "id": "ba-3",
-   "cari": "BA"
-  },
-  {
-   "islem": "fatura_duzenle",
-   "fatura": "F1BA",
-   "adet": 15,
-   "tarih": "2026-09-06",
-   "id": "ba-4"
-  },
-  {
-   "islem": "fatura",
    "ad": "F1BB",
    "tutar": "500",
    "tarih": "2026-09-01",
@@ -95,49 +59,6 @@
    "sonOdeme": "2026-10-20",
    "id": "bb-1",
    "cari": "BB"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F2BB",
-   "tutar": "600",
-   "tarih": "2026-09-02",
-   "adet": 6,
-   "sonOdeme": "2026-12-15",
-   "id": "bb-2",
-   "cari": "BB"
-  },
-  {
-   "islem": "kart_ac",
-   "ad": "KBB",
-   "tutar": "1100",
-   "taksitler": [
-    [
-     "2026-11-05",
-     "550"
-    ],
-    [
-     "2027-01-05",
-     "550"
-    ]
-   ],
-   "mevcut": true,
-   "tarih": "2026-09-05",
-   "id": "bb-3",
-   "cari": "BB"
-  },
-  {
-   "islem": "fatura_duzenle",
-   "fatura": "F1BB",
-   "adet": 15,
-   "tarih": "2026-09-06",
-   "id": "bb-4"
-  },
-  {
-   "islem": "fatura_duzenle",
-   "fatura": "F1BB",
-   "adet": 10,
-   "tarih": "2026-09-07",
-   "id": "bb-5"
   },
   {
    "islem": "borc",
@@ -159,6 +80,46 @@
   },
   {
    "islem": "fatura",
+   "ad": "FBD",
+   "tutar": "500",
+   "tarih": "2026-09-01",
+   "adet": 10,
+   "sonOdeme": "2026-10-20",
+   "id": "bd-1",
+   "cari": "BD"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FBF",
+   "tutar": "500",
+   "tarih": "2026-09-01",
+   "adet": 10,
+   "sonOdeme": "2026-10-20",
+   "id": "bf-1",
+   "cari": "BF"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2BA",
+   "tutar": "600",
+   "tarih": "2026-09-02",
+   "adet": 6,
+   "sonOdeme": "2026-12-15",
+   "id": "ba-2",
+   "cari": "BA"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2BB",
+   "tutar": "600",
+   "tarih": "2026-09-02",
+   "adet": 6,
+   "sonOdeme": "2026-12-15",
+   "id": "bb-2",
+   "cari": "BB"
+  },
+  {
+   "islem": "fatura",
    "ad": "F2BC",
    "tutar": "600",
    "tarih": "2026-09-02",
@@ -171,40 +132,6 @@
    "islem": "hareket_sil",
    "hareket": "bBC",
    "id": "bc-3"
-  },
-  {
-   "islem": "kart_ac",
-   "ad": "KBC",
-   "tutar": "1100",
-   "taksitler": [
-    [
-     "2026-11-05",
-     "550"
-    ],
-    [
-     "2027-01-05",
-     "550"
-    ]
-   ],
-   "mevcut": true,
-   "tarih": "2026-09-05",
-   "id": "bc-4",
-   "cari": "BC"
-  },
-  {
-   "islem": "hareket_geri_yukle",
-   "hareket": "bBC",
-   "id": "bc-5"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FBD",
-   "tutar": "500",
-   "tarih": "2026-09-01",
-   "adet": 10,
-   "sonOdeme": "2026-10-20",
-   "id": "bd-1",
-   "cari": "BD"
   },
   {
    "islem": "kart_ac",
@@ -224,37 +151,6 @@
    "tarih": "2026-09-02",
    "id": "bd-2",
    "cari": "BD"
-  },
-  {
-   "islem": "stok_iade",
-   "id": "rBD",
-   "tutar": "150",
-   "tarih": "2026-09-05",
-   "cari": "BD"
-  },
-  {
-   "islem": "fatura_duzenle",
-   "fatura": "FBD",
-   "adet": 15,
-   "tarih": "2026-09-06",
-   "id": "bd-3"
-  },
-  {
-   "islem": "fatura_duzenle",
-   "fatura": "FBD",
-   "adet": 12,
-   "tarih": "2026-09-07",
-   "id": "bd-4"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FBF",
-   "tutar": "500",
-   "tarih": "2026-09-01",
-   "adet": 10,
-   "sonOdeme": "2026-10-20",
-   "id": "bf-1",
-   "cari": "BF"
   },
   {
    "islem": "kart_ac",
@@ -283,11 +179,101 @@
    "cari": "BF"
   },
   {
+   "islem": "kart_ac",
+   "ad": "KBA",
+   "tutar": "1100",
+   "taksitler": [
+    [
+     "2026-11-05",
+     "550"
+    ],
+    [
+     "2027-01-05",
+     "550"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-09-05",
+   "id": "ba-3",
+   "cari": "BA"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KBB",
+   "tutar": "1100",
+   "taksitler": [
+    [
+     "2026-11-05",
+     "550"
+    ],
+    [
+     "2027-01-05",
+     "550"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-09-05",
+   "id": "bb-3",
+   "cari": "BB"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KBC",
+   "tutar": "1100",
+   "taksitler": [
+    [
+     "2026-11-05",
+     "550"
+    ],
+    [
+     "2027-01-05",
+     "550"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-09-05",
+   "id": "bc-4",
+   "cari": "BC"
+  },
+  {
+   "islem": "hareket_geri_yukle",
+   "hareket": "bBC",
+   "id": "bc-5"
+  },
+  {
+   "islem": "stok_iade",
+   "id": "rBD",
+   "tutar": "150",
+   "tarih": "2026-09-05",
+   "cari": "BD"
+  },
+  {
    "islem": "stok_iade",
    "id": "rBF",
    "tutar": "150",
    "tarih": "2026-09-05",
    "cari": "BF"
+  },
+  {
+   "islem": "fatura_duzenle",
+   "fatura": "F1BA",
+   "adet": 15,
+   "tarih": "2026-09-06",
+   "id": "ba-4"
+  },
+  {
+   "islem": "fatura_duzenle",
+   "fatura": "F1BB",
+   "adet": 15,
+   "tarih": "2026-09-06",
+   "id": "bb-4"
+  },
+  {
+   "islem": "fatura_duzenle",
+   "fatura": "FBD",
+   "adet": 15,
+   "tarih": "2026-09-06",
+   "id": "bd-3"
   },
   {
    "islem": "fatura_duzenle",
@@ -300,6 +286,20 @@
    "islem": "hareket_sil",
    "hareket": "pBF",
    "id": "bf-4"
+  },
+  {
+   "islem": "fatura_duzenle",
+   "fatura": "F1BB",
+   "adet": 10,
+   "tarih": "2026-09-07",
+   "id": "bb-5"
+  },
+  {
+   "islem": "fatura_duzenle",
+   "fatura": "FBD",
+   "adet": 12,
+   "tarih": "2026-09-07",
+   "id": "bd-4"
   },
   {
    "id": "k1",

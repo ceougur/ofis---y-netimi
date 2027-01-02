@@ -37,6 +37,23 @@
   },
   {
    "islem": "fatura",
+   "ad": "F1KB",
+   "tutar": "100",
+   "tarih": "2026-09-01",
+   "sonOdeme": "2026-10-02",
+   "id": "kb-1",
+   "cari": "KB"
+  },
+  {
+   "islem": "borc",
+   "id": "bKC",
+   "tutar": "900",
+   "tarih": "2026-09-01",
+   "vade": "2026-10-02",
+   "cari": "KC"
+  },
+  {
+   "islem": "fatura",
    "ad": "F2KA",
    "tutar": "600",
    "tarih": "2026-09-10",
@@ -44,6 +61,26 @@
    "sonOdeme": "2026-11-01",
    "id": "ka-2",
    "cari": "KA"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2KB",
+   "tutar": "600",
+   "tarih": "2026-09-10",
+   "adet": 6,
+   "sonOdeme": "2026-11-01",
+   "id": "kb-2",
+   "cari": "KB"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2KC",
+   "tutar": "600",
+   "tarih": "2026-09-10",
+   "adet": 6,
+   "sonOdeme": "2026-11-01",
+   "id": "kc-1",
+   "cari": "KC"
   },
   {
    "islem": "kart_ac",
@@ -65,25 +102,6 @@
    "cari": "KA"
   },
   {
-   "islem": "fatura",
-   "ad": "F1KB",
-   "tutar": "100",
-   "tarih": "2026-09-01",
-   "sonOdeme": "2026-10-02",
-   "id": "kb-1",
-   "cari": "KB"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F2KB",
-   "tutar": "600",
-   "tarih": "2026-09-10",
-   "adet": 6,
-   "sonOdeme": "2026-11-01",
-   "id": "kb-2",
-   "cari": "KB"
-  },
-  {
    "islem": "kart_ac",
    "ad": "KKB",
    "tutar": "600",
@@ -103,31 +121,6 @@
    "cari": "KB"
   },
   {
-   "islem": "fatura_duzenle",
-   "fatura": "F2KB",
-   "adet": 7,
-   "tarih": "2026-09-12",
-   "id": "kb-4"
-  },
-  {
-   "islem": "borc",
-   "id": "bKC",
-   "tutar": "900",
-   "tarih": "2026-09-01",
-   "vade": "2026-10-02",
-   "cari": "KC"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F2KC",
-   "tutar": "600",
-   "tarih": "2026-09-10",
-   "adet": 6,
-   "sonOdeme": "2026-11-01",
-   "id": "kc-1",
-   "cari": "KC"
-  },
-  {
    "islem": "kart_ac",
    "ad": "KKC",
    "tutar": "600",
@@ -145,6 +138,13 @@
    "tarih": "2026-09-11",
    "id": "kc-2",
    "cari": "KC"
+  },
+  {
+   "islem": "fatura_duzenle",
+   "fatura": "F2KB",
+   "adet": 7,
+   "tarih": "2026-09-12",
+   "id": "kb-4"
   },
   {
    "id": "k1",

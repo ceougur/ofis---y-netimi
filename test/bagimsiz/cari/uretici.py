@@ -1261,7 +1261,7 @@ def uret_k56(tohum, islem):
     sen = {"dil": M.DIL, "ad": "rastgele-k56-%d" % tohum, "aciklama": "uretici.py --tur k56 --tohum %d --islem %d" % (tohum, islem),
            "dayanak": "KARARLAR.md §68 (bakım 56); ders 17, 64", "bugun": rnd.choice(["2026-07-15", "2026-10-26", "2026-12-20"]), "adimlar": []}
     hepsi, no = [], [0]
-    for n_c in range(1, max(24, islem // 3) + 1):
+    for n_c in range(1, max(28, islem // 3) + 1):
         c, yaz = "R%d" % n_c, []
         sen["adimlar"].append({"id": "c-%d" % n_c, "islem": "cari_ac", "ad": c, "isim": "Rastgele K56 %d Cari %d" % (tohum, n_c), "tarih": "2026-01-02"})
         g = date(2026, 1, 10)

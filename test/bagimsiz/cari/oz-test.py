@@ -286,7 +286,12 @@ def _ay_sonra(iso, n):
     return "%04d-%02d-%02d" % (y, a, min(g, son))
 
 
-def saf_net(m, cari, netles=True, kesim=None, zincir=None):
+def isaretli_say(m, cari):
+    """Bakım 56 (§68 Y56-31): carinin duran işaretli ödemeleri — tamamı gider yazılmış (borca giden kısmı 0) olan da sayılır."""
+    return sum(1 for o in m.odemeler.values() if o["cari"] == cari and o.get("gider") and (o["aktif"] or not o["tutar"]))
+
+
+def saf_net(m, cari, netles=True, kesim=None, zincir=None, alinan_son=None):
     """C16.2 / C16.3 + bakım 5 (§17 Y5-1) + bakım 6 (§18 Y6-1 / Y6-2 / Y6-3)'ün saf okuması (model.py'den bağımsız yazıldı). Bakım 6: S102 A — ödeme önceki GÜNLERİN netleşmesini
     en yeniden başlayarak geri alır, aynı günün netleşmesi kalır; açılan karşı kalem ödeme bitince o gün açık karşı satırlara uygulanır (bakım 5'in K1 "en sonda yeniden kur" okuması
     S102 B'dir — kaldırıldı); S103 A — verilen avansın kalemle kapanışı kesin (geri alınan yalnız iki kalemin netleşmesi); S104 A — tek vade sırası; S99 A — taksitli faturanın
@@ -339,6 +344,11 @@ def saf_net(m, cari, netles=True, kesim=None, zincir=None):
             sinirler[Lb] = saf_net(m, cari, netles=False, kesim=Lb, zincir=(Z if zincir is not None else None))[3]  # L_b itibarıyla açık kısım: kalemler netleşmeden (belge görünümü)
         return sinirler[Lb]
     kalem = {s[6]: s for s in S if s[1]}
+    for s in sorted((x for x in S if (m.tahsilatlar.get(x[6]) or {}).get("fkart")), key=lambda x: (x[2], x[4])):
+        for h_ in sorted((x for x in S if x[8] == s[7]), key=lambda x: (x[3], x[4])):  # taksitli faturanın kendi kartından tahsilat önce kendi taksitlerini kapatır
+            x = min(h_[5], s[5])
+            h_[5] -= x
+            s[5] -= x
     for s in sorted((x for x in S if not x[1] and x[7] in kalem), key=lambda x: (x[2], x[4])):
         hedef = kalem[s[7]]
         if hedef[0] == s[0] or s[7] not in m.faturalar:
@@ -360,9 +370,12 @@ def saf_net(m, cari, netles=True, kesim=None, zincir=None):
 
     # bakım 52 (§64 Y52-1) [KULLANICI S-PG-3 = A + S-255-37 = A]: işaretli ödeme (Gider Ödemesi) önce açık borçları, cariden alınan parayı (tahsilat satırı) EN SON kapatır; işaretsizde S104 A
     isaretli = {on for on, o in m.odemeler.items() if o.get("gider")}
+    if alinan_son is None:  # bakım 56 (§68 Y56-31): en az iki işaretli ödemede alınan para, sonradan gelen mal alışından da SONRA kapanır
+        alinan_son = isaretli_say(m, cari) >= 2
 
     def uygula(i, gun):
-        for j in sorted((j for j in gelen if S[j][0] != S[i][0] and r[j] > 0), key=anahtar):
+        # bakım 56 (§68 Y56-27, S-258-122 = A): gelen satış önce alınmış parayla (kapora / avans), sonra karşı kalemle kapanır
+        for j in sorted((j for j in gelen if S[j][0] != S[i][0] and r[j] > 0), key=lambda j: (S[i][1] and S[i][0] == 1 and S[j][1],) + anahtar(j)):
             if r[i] <= 0:
                 return
             iki = S[i][1] and S[j][1]
@@ -386,7 +399,9 @@ def saf_net(m, cari, netles=True, kesim=None, zincir=None):
         for j in sorted((j for j in gelen if S[j][0] != S[i][0]), key=lambda j: (S[i][6] in isaretli and not S[j][1],) + anahtar(j)):
             if r[i] <= 0:
                 break
-            geri = [e for e in defter if j in (e[0], e[1]) and e[4] and e[3] < gun and e[2] > 0]  # S95 + S97 + S102: yalnız ÖNCEKİ günlerin iki kalem netleşmesi
+            if alinan_son and not S[j][1] and {S[i][6], S[j][6]} & isaretli:
+                continue  # işaretli ödeme ↔ alınan para: en sonda
+            geri = [e for e in defter if j in (e[0], e[1]) and e[4] and e[3] <= gun and e[2] > 0]  # S95; bakım 56 (§68 Y56-28, S-258-133 = A): AYNI günün iki kalem netleşmesi de (S97 = A ve S102 = A'nın "aynı gün kalır"ı kalktı)
             al = min(r[i], r[j] + sum(e[2] for e in geri))
             if al <= 0:
                 continue
@@ -407,6 +422,12 @@ def saf_net(m, cari, netles=True, kesim=None, zincir=None):
         for k in sorted(set(acilan), key=lambda k: (S[k][2], S[k][4])):
             if r[k] > 0:
                 uygula(k, gun)
+    for i in sira if alinan_son else ():
+        for j in sira if S[i][6] in isaretli else ():
+            if not S[j][1] and S[j][0] != S[i][0]:
+                x = min(r[i], r[j])
+                r[i] -= x
+                r[j] -= x
     belge = {}
     for i in range(len(S)):
         if S[i][1] and (S[i][6] in m.faturalar or S[i][8]):
@@ -420,6 +441,8 @@ def yalin_saf(m, cari):
     """saf_net'in alanı: yalnız fatura (satış — bakım 6: taksitli dahil — / alış), elle kayıt, Açılış, stok veresiye, tahsilat, ödeme — kart, evrak, iade / değersiz kapatıcı, şüpheli, tablo bağı YOK."""
     if m.cariler[cari].get("kayit") is not None or any(kt["cari"] == cari for kt in m.kartlar.values()):
         return False
+    if any(h["cari"] == cari and h["aktif"] and h.get("indirim") for h in m.hareketler.values()):
+        return False  # bakım 56 (§68): karta bağlı indirim
     if any(f["cari"] == cari and (f.get("planTutar") is not None or f.get("artis") or f.get("duzFazla")) for f in m.faturalar.values()):
         return False  # bakım 25 (§37): Düzenle görmüş fatura saf simülasyonun alanı dışında (artış / fazla avans / plan tutarı — 2.5.1'e)
     if any(f["cari"] == cari and f["durum"] == "kesildi" and f["tur"] not in ("satis", "alis") for f in m.faturalar.values()):
@@ -449,7 +472,7 @@ def saf_gider_olcu(sen, denetle_, ad):
         kayit = [r for k_ in (m0.faturalar, m0.hareketler, m0.odemeler, m0.tahsilatlar, m0.kapaticilar) for r in k_.values() if r["cari"] == cari]
         if not yalin_saf(m0, cari) or any((r.get("tarih") or "") > t or (r in list(m0.odemeler.values()) and r["tarih"] == t) for r in kayit):
             continue
-        kalan, _av, bak, _b = saf_net(m0, cari)
+        kalan, _av, bak, _b = saf_net(m0, cari, alinan_son=True if isaretli_say(m1, cari) >= 2 else None)
         borc_ = sum(v for k_, v in kalan.items() if (k_ in m0.faturalar and m0.faturalar[k_]["tur"] == "alis") or (k_ in m0.hareketler and m0.hareketler[k_]["yon"] == "alacak"))
         say_ += 1
         denetle_("%s adım %s: A = o gün açık duran ödenecekler (saf)" % (ad, a["id"]), o["acik"] == min(P, borc_), "model %d · saf %d (P %d)" % (o["acik"], borc_, P))
@@ -519,6 +542,12 @@ def m2_degismez(m):
                     kalan[a_] -= d_
                     x -= d_
     return kalan
+
+
+def iadeli_mi(sen, son, cari):
+    """Bakım 56 (§68 Y56-21): müşterinin ilk `son` adımında iadesi (iptal edilmiş olsa da) var mı."""
+    fat = {a["ad"] for a in sen["adimlar"] if a["islem"] == "fatura" and a["cari"] == cari}
+    return any(a["islem"] == "stok_iade" and a["cari"] == cari or a["islem"] == "iade" and a["fatura"] in fat for a in sen["adimlar"][:son])
 
 
 def saf_kart55(sen, son):
@@ -1164,7 +1193,15 @@ def main():
                 if dur == "ok":
                     denetle("%s kabul — saf koşul tutmuyor" % nm, not K, "önce %d · Δ %d · ΣD %d" % (B0, Dl, SD))
                 elif dur == "ret" and ned == "S-DKM2-2":
-                    denetle("%s S-DKM2-2 reddi — saf koşul tutuyor, bakiye aynı" % nm, K and B1 == B0, "önce %d · sonra %d · Δ %d · ΣD %d" % (B0, B1, Dl, SD))
+                    # bakım 56 (§68 Y56-24; S-258-27, S-258-99 = A): eksiye düşmese de, değişiklik borcun Değersiz yazılmamış kısmını aşıyorsa — borcun tutarı − (yeni tutarı ya da iadeleri) saf okunur
+                    if a["islem"] in ("hareket_sil", "hareket_duzenle"):
+                        T_, yeni_ = h0["tutar"], M.kurus(a["tutar"]) if "tutar" in a else 0
+                        hedef_ = a["hareket"]
+                    else:
+                        T_, hedef_ = f0["tutar"] if f0 else 0, a.get("fatura")
+                        yeni_ = 0 if a["islem"] == "fatura_iptal" else T_ - sum(x["tutar"] for x in m0.faturalar.values() if x["tur"] == "iade" and x["durum"] == "kesildi" and x["asil"] == hedef_) - T_ * int(a.get("adet", 1)) // f0.get("adet", 1)
+                    K2 = yeni_ < sum((x.get("hedef68") or {}).get(hedef_, 0) for x in m0.kapaticilar.values() if x["aktif"] and x["tur"] == "degersiz")
+                    denetle("%s S-DKM2-2 reddi — saf koşul tutuyor, bakiye aynı" % nm, (K or K2) and B1 == B0, "önce %d · sonra %d · Δ %d · ΣD %d" % (B0, B1, Dl, SD))
                 else:
                     denetle("%s başka kuralla ret ya da SUS — S-DKM2-2 değil" % nm, ned != "S-DKM2-2", "durum %r neden %r" % (dur, ned))
             else:
@@ -1289,7 +1326,7 @@ def main():
                 a_, b_ = _cari_anahtar(out, sahip, "k2", c), _cari_anahtar(out_k, sahip, "k2", c)
                 # bakım 47 (§59 Y47-3; KS41-3 = A geri alındı): bakım 41 / 42 / 43'ün kendi kart Toplam'ı istisnası ('değer ↔ SUS (1.6)', sonra 'değer ↔ değer (1.3 ↔ Y41-1 (d))') KALKTI — kilitsiz yazılmış
                 # iade ile kilidi sonradan kalkmış iade BÜTÜN anahtarlarda aynı
-                fark = sorted(k for k in set(a_) | set(b_) if a_.get(k, "YOK") != b_.get(k, "YOK"))
+                fark = sorted(k for k in set(a_) | set(b_) if a_.get(k, "YOK") != b_.get(k, "YOK") and not (k.endswith(":kalan") and ":taksit" in k and (k in a_) != (k in b_)))  # bakım 56: taksit kalanı yalnız yeniden yürütülen caride yazılır
                 if ("kart:fatura:%s:toplam" % F["ad"]) in a_:
                     k47_top += 1
                 denetle("k40 tohum %d k2 cari %s: kilit faturayı kapsamıyor → kilitsiz kopya ile aynı (Y40-3)" % (t, c), not fark, "; ".join("%s %s ↔ %s" % (k, a_.get(k, "YOK"), b_.get(k, "YOK")) for k in fark[:4]))
@@ -1356,10 +1393,14 @@ def main():
                                 if j or k["p"]:
                                     bek["kart:%s:%s:odenen" % (no, "taksit%d" % j if j else "bolunmemis")] = x
                 for anahtar, x in bek.items():
-                    say54["denetim"] += 1
                     g = out.get("%s:%s" % (a["id"], anahtar), {}).get("b")
+                    if g is None and anahtar.endswith((":toplam", ":odenen")) and (c["bakiye"] < 0 or iadeli_mi(sen, i_, cari)):
+                        say54["susan56"] += 1  # bakım 56 (§68 Y56-20 … Y56-22): iadeli ya da alacaklı müşteride Tutar / Alınan / Ödenen yazılmaz; sayısı yazılır
+                        continue
+                    say54["denetim"] += 1
                     denetle("k54 tohum %d %s:%s saf" % (t, a["id"], anahtar), g == x, "saf %s · model %s" % (x, g))
     print("  k54 (bakım 54): %d saf denetim; cari × kontrol %d (ayrıca faturasız iadeli %d)" % (say54["denetim"], say54["cari"], say54["stok"]))
+    print("  k54: bakım 56'dan beri yazılmayan %d değer" % say54["susan56"])
     denetle("bakım 54 saf denetim boş değil", say54["denetim"] >= 2000 and say54["stok"] > 0, str(dict(say54)))
     # 18. bakım 55 (§67): iki / üç işli müşteri — SAF simülasyon ↔ model ve İKİZ, rastgele k55
     say55 = defaultdict(int)
@@ -1381,14 +1422,25 @@ def main():
                     if c["tutar"][no] is not None:
                         bek["kart:%s:toplam" % no], bek["kart:%s:odenen" % no] = c["tutar"][no], c["tutar"][no] - x
                 for anahtar, x in bek.items():
-                    say55["denetim"] += 1
                     g = out.get("%s:%s" % (a["id"], anahtar), {}).get("b")
+                    if g is None and (anahtar.endswith((":toplam", ":odenen")) and (c["bakiye"] < 0 or iadeli_mi(sen, i_, cari))
+                                      or any(b_.startswith("%s: cari %s — üç karttan" % (a["id"], cari)) for b_ in _m.son_belirsiz)):
+                        say55["susan56"] += 1  # bakım 56 (§68 Y56-20 … Y56-22)
+                        continue
+                    say55["denetim"] += 1
                     denetle("k55 tohum %d %s:%s saf" % (t, a["id"], anahtar), g == x, "saf %s · model %s" % (x, g))
-        _m, ikiz = calistir(ikiz55(sen))
-        fark = [k for k in sorted(set(out) | set(ikiz)) if k.startswith("k4:") and (out.get(k) or {}).get("b") != (ikiz.get(k) or {}).get("b") and not (k.startswith("k4:hareket:") or k.startswith("k4:fatura:RI"))]
+        _m2, ikiz = calistir(ikiz55(sen))
+        # bakım 56: üç karttan birine iadeden sonra alınan paranın sırası belirsizse model o müşteride susar (girdi §8b KURULMAZ) — ikizde karşılaştırılmaz, sayısı yazılır
+        susan = {b_.split(": cari ")[1].split(" — ")[0][1:] for b_ in _m.son_belirsiz + _m2.son_belirsiz if " — üç karttan" in b_}
+        say55["susan cari"] += len(susan)
+        for d_ in (out, ikiz):
+            for k in [k for k in d_ if any(p_ == "R" + n_ or p_.startswith(("RK%s_" % n_, "RF%s_" % n_)) for n_ in susan for p_ in k.split(":"))]:
+                del d_[k]
+        fark = [k for k in sorted(set(out) | set(ikiz)) if k.startswith("k4:") and (out.get(k) or {}).get("b") != (ikiz.get(k) or {}).get("b") and not (k.startswith("k4:hareket:") or k.startswith("k4:fatura:RI"))
+                and not (k.endswith(":kalan") and (":taksit" in k or ":bolunmemis" in k) and (k in out) != (k in ikiz))]  # bakım 56: taksit kalanı yalnız yeniden yürütülen caride yazılır
         say55["ikiz"] += sum(1 for k in ikiz if k.startswith("k4:"))
         denetle("k55 tohum %d: İKİZ aynı" % t, not fark, " · ".join("%s %s ↔ %s" % (k, (out.get(k) or {}).get("b"), (ikiz.get(k) or {}).get("b")) for k in fark[:6]))
-    print("  k55 (bakım 55): %d saf denetim, %d ikiz anahtarı" % (say55["denetim"], say55["ikiz"]))
+    print("  k55 (bakım 55): %d saf denetim, %d ikiz anahtarı; susan %d değer, %d müşteri" % (say55["denetim"], say55["ikiz"], say55["susan56"], say55["susan cari"]))
     denetle("bakım 55 saf denetim boş değil", say55["denetim"] >= 2000 and say55["ikiz"] >= 1000, str(dict(say55)))
     # 19. bakım 56 (§68): indirim / Mahsup Et / iki-üç iade ve geri alınmaları — SAF hesap (uretici.saf56) ↔ model, rastgele k56. Silinen kayıt saf hesapta hiç yoktur: İKİZ karşılaştırmasıdır.
     say56 = defaultdict(int)

@@ -99,6 +99,105 @@
    "cari": "DA"
   },
   {
+   "islem": "fatura",
+   "ad": "FDB",
+   "tutar": "710",
+   "tarih": "2026-09-01",
+   "adet": 71,
+   "id": "db-1",
+   "cari": "DB"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FDC",
+   "tutar": "710",
+   "tarih": "2026-09-01",
+   "adet": 71,
+   "id": "dc-1",
+   "cari": "DC"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FDD",
+   "tutar": "710",
+   "tarih": "2026-09-01",
+   "adet": 71,
+   "id": "dd-1",
+   "cari": "DD"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FDE",
+   "tutar": "710",
+   "tarih": "2026-09-01",
+   "adet": 71,
+   "id": "de-1",
+   "cari": "DE"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FDF",
+   "tutar": "710",
+   "tarih": "2026-09-01",
+   "adet": 71,
+   "id": "df-1",
+   "cari": "DF"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FDG",
+   "tutar": "710",
+   "tarih": "2026-09-01",
+   "adet": 71,
+   "id": "dg-1",
+   "cari": "DG"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FDP",
+   "tutar": "900",
+   "tarih": "2026-09-01",
+   "adet": 90,
+   "id": "dp-1",
+   "cari": "DP"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FDH",
+   "tutar": "710",
+   "tarih": "2026-09-01",
+   "adet": 71,
+   "id": "dh-1",
+   "cari": "DH"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FDI",
+   "tutar": "710",
+   "tarih": "2026-09-01",
+   "adet": 71,
+   "id": "di-1",
+   "cari": "DI"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FDK",
+   "tutar": "710",
+   "tarih": "2026-09-01",
+   "adet": 71,
+   "id": "dk-1",
+   "cari": "DK"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FDL",
+   "tutar": "710",
+   "tarih": "2026-09-01",
+   "adet": 71,
+   "id": "dl-1",
+   "cari": "DL"
+  },
+  {
    "islem": "kart_ac",
    "ad": "KDA",
    "tutar": "710",
@@ -120,44 +219,6 @@
    "tarih": "2026-09-02",
    "id": "da-2",
    "cari": "DA"
-  },
-  {
-   "islem": "iade",
-   "ad": "R1DA",
-   "fatura": "FDA",
-   "adet": 16,
-   "tarih": "2026-09-09",
-   "id": "da-3"
-  },
-  {
-   "islem": "iade",
-   "ad": "R2DA",
-   "fatura": "FDA",
-   "adet": 18,
-   "tarih": "2026-09-11",
-   "id": "da-4"
-  },
-  {
-   "islem": "fatura_iptal",
-   "fatura": "R1DA",
-   "tarih": "2026-09-12",
-   "id": "da-5"
-  },
-  {
-   "islem": "tahsilat",
-   "id": "pDA",
-   "tutar": "60",
-   "tarih": "2026-09-13",
-   "cari": "DA"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FDB",
-   "tutar": "710",
-   "tarih": "2026-09-01",
-   "adet": 71,
-   "id": "db-1",
-   "cari": "DB"
   },
   {
    "islem": "kart_ac",
@@ -183,44 +244,6 @@
    "cari": "DB"
   },
   {
-   "islem": "iade",
-   "ad": "R1DB",
-   "fatura": "FDB",
-   "adet": 16,
-   "tarih": "2026-09-09",
-   "id": "db-3"
-  },
-  {
-   "islem": "iade",
-   "ad": "R2DB",
-   "fatura": "FDB",
-   "adet": 18,
-   "tarih": "2026-09-11",
-   "id": "db-4"
-  },
-  {
-   "islem": "iade_duzenle",
-   "iade": "R1DB",
-   "adet": 6,
-   "id": "db-5"
-  },
-  {
-   "islem": "tahsilat",
-   "id": "pDB",
-   "tutar": "60",
-   "tarih": "2026-09-13",
-   "cari": "DB"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FDC",
-   "tutar": "710",
-   "tarih": "2026-09-01",
-   "adet": 71,
-   "id": "dc-1",
-   "cari": "DC"
-  },
-  {
    "islem": "kart_ac",
    "ad": "KDC",
    "tutar": "710",
@@ -242,41 +265,6 @@
    "tarih": "2026-09-02",
    "id": "dc-2",
    "cari": "DC"
-  },
-  {
-   "islem": "stok_iade",
-   "id": "r1DC",
-   "tutar": "50",
-   "tarih": "2026-09-09",
-   "cari": "DC"
-  },
-  {
-   "islem": "stok_iade",
-   "id": "r2DC",
-   "tutar": "120",
-   "tarih": "2026-09-10",
-   "cari": "DC"
-  },
-  {
-   "islem": "stok_iade",
-   "id": "r3DC",
-   "tutar": "90",
-   "tarih": "2026-09-11",
-   "cari": "DC"
-  },
-  {
-   "islem": "stok_iade_sil",
-   "iade": "r2DC",
-   "id": "dc-3"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FDD",
-   "tutar": "710",
-   "tarih": "2026-09-01",
-   "adet": 71,
-   "id": "dd-1",
-   "cari": "DD"
   },
   {
    "islem": "kart_ac",
@@ -302,46 +290,6 @@
    "cari": "DD"
   },
   {
-   "islem": "stok_iade",
-   "id": "r1DD",
-   "tutar": "50",
-   "tarih": "2026-09-09",
-   "cari": "DD"
-  },
-  {
-   "islem": "stok_iade",
-   "id": "r2DD",
-   "tutar": "120",
-   "tarih": "2026-09-10",
-   "cari": "DD"
-  },
-  {
-   "islem": "stok_iade",
-   "id": "r3DD",
-   "tutar": "90",
-   "tarih": "2026-09-11",
-   "cari": "DD"
-  },
-  {
-   "islem": "stok_iade_sil",
-   "iade": "r2DD",
-   "id": "dd-3"
-  },
-  {
-   "islem": "stok_iade_geri_yukle",
-   "iade": "r2DD",
-   "id": "dd-4"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FDE",
-   "tutar": "710",
-   "tarih": "2026-09-01",
-   "adet": 71,
-   "id": "de-1",
-   "cari": "DE"
-  },
-  {
    "islem": "kart_ac",
    "ad": "KDE",
    "tutar": "710",
@@ -363,73 +311,6 @@
    "tarih": "2026-09-02",
    "id": "de-2",
    "cari": "DE"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F2DE",
-   "tutar": "500",
-   "tarih": "2026-09-03",
-   "adet": 50,
-   "id": "de-3",
-   "cari": "DE"
-  },
-  {
-   "islem": "kart_ac",
-   "ad": "K2DE",
-   "tutar": "500",
-   "taksitler": [
-    [
-     "2026-11-10",
-     "250"
-    ],
-    [
-     "2027-01-10",
-     "250"
-    ]
-   ],
-   "mevcut": true,
-   "tarih": "2026-09-04",
-   "id": "de-4",
-   "cari": "DE"
-  },
-  {
-   "islem": "iade",
-   "ad": "R1DE",
-   "fatura": "FDE",
-   "adet": 16,
-   "tarih": "2026-09-09",
-   "id": "de-5"
-  },
-  {
-   "islem": "iade",
-   "ad": "R2DE",
-   "fatura": "F2DE",
-   "adet": 10,
-   "tarih": "2026-09-10",
-   "id": "de-6"
-  },
-  {
-   "islem": "iade",
-   "ad": "R3DE",
-   "fatura": "FDE",
-   "adet": 18,
-   "tarih": "2026-09-11",
-   "id": "de-7"
-  },
-  {
-   "islem": "fatura_iptal",
-   "fatura": "R1DE",
-   "tarih": "2026-09-12",
-   "id": "de-8"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FDF",
-   "tutar": "710",
-   "tarih": "2026-09-01",
-   "adet": 71,
-   "id": "df-1",
-   "cari": "DF"
   },
   {
    "islem": "kart_ac",
@@ -455,44 +336,6 @@
    "cari": "DF"
   },
   {
-   "islem": "iade",
-   "ad": "R1DF",
-   "fatura": "FDF",
-   "adet": 16,
-   "tarih": "2026-09-09",
-   "id": "df-3"
-  },
-  {
-   "islem": "iade",
-   "ad": "R2DF",
-   "fatura": "FDF",
-   "adet": 18,
-   "tarih": "2026-09-11",
-   "id": "df-4"
-  },
-  {
-   "islem": "fatura_iptal",
-   "fatura": "R1DF",
-   "tarih": "2026-09-12",
-   "id": "df-5"
-  },
-  {
-   "islem": "tahsilat",
-   "id": "pDF",
-   "tutar": "100",
-   "tarih": "2026-09-13",
-   "cari": "DF"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FDG",
-   "tutar": "710",
-   "tarih": "2026-09-01",
-   "adet": 71,
-   "id": "dg-1",
-   "cari": "DG"
-  },
-  {
    "islem": "kart_ac",
    "ad": "KDG",
    "tutar": "710",
@@ -516,96 +359,11 @@
    "cari": "DG"
   },
   {
-   "islem": "iade",
-   "ad": "R1DG",
-   "fatura": "FDG",
-   "adet": 30,
-   "tarih": "2026-09-09",
-   "id": "dg-3"
-  },
-  {
-   "islem": "kart_indirim",
-   "id": "iDG",
-   "tutar": "90",
-   "bolme": "esit",
-   "tarih": "2026-09-10",
-   "kart": "KDG"
-  },
-  {
-   "islem": "fatura_iptal",
-   "fatura": "R1DG",
-   "tarih": "2026-09-12",
-   "id": "dg-4"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FDP",
-   "tutar": "900",
-   "tarih": "2026-09-01",
-   "adet": 90,
-   "id": "dp-1",
-   "cari": "DP"
-  },
-  {
    "islem": "tahsilat",
    "id": "pDP",
    "tutar": "200",
    "tarih": "2026-09-02",
    "cari": "DP"
-  },
-  {
-   "islem": "kart_ac",
-   "ad": "KDP",
-   "tutar": "700",
-   "taksitler": [
-    [
-     "2026-11-03",
-     "230"
-    ],
-    [
-     "2026-12-01",
-     "230"
-    ],
-    [
-     "2027-01-07",
-     "240"
-    ]
-   ],
-   "mevcut": true,
-   "tarih": "2026-09-03",
-   "id": "dp-2",
-   "cari": "DP"
-  },
-  {
-   "islem": "iade",
-   "ad": "R1DP",
-   "fatura": "FDP",
-   "adet": 16,
-   "tarih": "2026-09-09",
-   "id": "dp-3"
-  },
-  {
-   "islem": "iade",
-   "ad": "R2DP",
-   "fatura": "FDP",
-   "adet": 18,
-   "tarih": "2026-09-11",
-   "id": "dp-4"
-  },
-  {
-   "islem": "fatura_iptal",
-   "fatura": "R1DP",
-   "tarih": "2026-09-12",
-   "id": "dp-5"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FDH",
-   "tutar": "710",
-   "tarih": "2026-09-01",
-   "adet": 71,
-   "id": "dh-1",
-   "cari": "DH"
   },
   {
    "islem": "kart_ac",
@@ -631,34 +389,6 @@
    "cari": "DH"
   },
   {
-   "islem": "tahsilat",
-   "id": "pDH",
-   "tutar": "230",
-   "tarih": "2026-09-05",
-   "cari": "DH"
-  },
-  {
-   "islem": "stok_iade",
-   "id": "rDH",
-   "tutar": "100",
-   "tarih": "2026-09-09",
-   "cari": "DH"
-  },
-  {
-   "islem": "hareket_sil",
-   "hareket": "pDH",
-   "id": "dh-3"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FDI",
-   "tutar": "710",
-   "tarih": "2026-09-01",
-   "adet": 71,
-   "id": "di-1",
-   "cari": "DI"
-  },
-  {
    "islem": "kart_ac",
    "ad": "KDI",
    "tutar": "710",
@@ -682,35 +412,6 @@
    "cari": "DI"
   },
   {
-   "islem": "tahsilat",
-   "id": "pDI",
-   "tutar": "230",
-   "tarih": "2026-09-05",
-   "cari": "DI"
-  },
-  {
-   "islem": "stok_iade",
-   "id": "rDI",
-   "tutar": "100",
-   "tarih": "2026-09-09",
-   "cari": "DI"
-  },
-  {
-   "islem": "hareket_duzenle",
-   "hareket": "pDI",
-   "tutar": "30",
-   "id": "di-3"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FDK",
-   "tutar": "710",
-   "tarih": "2026-09-01",
-   "adet": 71,
-   "id": "dk-1",
-   "cari": "DK"
-  },
-  {
    "islem": "kart_ac",
    "ad": "KDK",
    "tutar": "710",
@@ -732,36 +433,6 @@
    "tarih": "2026-09-02",
    "id": "dk-2",
    "cari": "DK"
-  },
-  {
-   "islem": "evrak",
-   "ad": "CDK",
-   "tutar": "230",
-   "tur": "cek",
-   "tarih": "2026-09-05",
-   "id": "dk-3",
-   "cari": "DK"
-  },
-  {
-   "islem": "stok_iade",
-   "id": "rDK",
-   "tutar": "100",
-   "tarih": "2026-09-09",
-   "cari": "DK"
-  },
-  {
-   "islem": "evrak_sil",
-   "evrak": "CDK",
-   "id": "dk-4"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FDL",
-   "tutar": "710",
-   "tarih": "2026-09-01",
-   "adet": 71,
-   "id": "dl-1",
-   "cari": "DL"
   },
   {
    "islem": "kart_ac",
@@ -788,6 +459,80 @@
   },
   {
    "islem": "fatura",
+   "ad": "F2DE",
+   "tutar": "500",
+   "tarih": "2026-09-03",
+   "adet": 50,
+   "id": "de-3",
+   "cari": "DE"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KDP",
+   "tutar": "700",
+   "taksitler": [
+    [
+     "2026-11-03",
+     "230"
+    ],
+    [
+     "2026-12-01",
+     "230"
+    ],
+    [
+     "2027-01-07",
+     "240"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-09-03",
+   "id": "dp-2",
+   "cari": "DP"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K2DE",
+   "tutar": "500",
+   "taksitler": [
+    [
+     "2026-11-10",
+     "250"
+    ],
+    [
+     "2027-01-10",
+     "250"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-09-04",
+   "id": "de-4",
+   "cari": "DE"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "pDH",
+   "tutar": "230",
+   "tarih": "2026-09-05",
+   "cari": "DH"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "pDI",
+   "tutar": "230",
+   "tarih": "2026-09-05",
+   "cari": "DI"
+  },
+  {
+   "islem": "evrak",
+   "ad": "CDK",
+   "tutar": "230",
+   "tur": "cek",
+   "tarih": "2026-09-05",
+   "id": "dk-3",
+   "cari": "DK"
+  },
+  {
+   "islem": "fatura",
    "tur": "alis",
    "ad": "ADL",
    "tutar": "230",
@@ -804,6 +549,105 @@
    "tarih": "2026-09-06"
   },
   {
+   "islem": "iade",
+   "ad": "R1DA",
+   "fatura": "FDA",
+   "adet": 16,
+   "tarih": "2026-09-09",
+   "id": "da-3"
+  },
+  {
+   "islem": "iade",
+   "ad": "R1DB",
+   "fatura": "FDB",
+   "adet": 16,
+   "tarih": "2026-09-09",
+   "id": "db-3"
+  },
+  {
+   "islem": "stok_iade",
+   "id": "r1DC",
+   "tutar": "50",
+   "tarih": "2026-09-09",
+   "cari": "DC"
+  },
+  {
+   "islem": "stok_iade",
+   "id": "r1DD",
+   "tutar": "50",
+   "tarih": "2026-09-09",
+   "cari": "DD"
+  },
+  {
+   "islem": "iade",
+   "ad": "R1DE",
+   "fatura": "FDE",
+   "adet": 16,
+   "tarih": "2026-09-09",
+   "id": "de-5"
+  },
+  {
+   "islem": "iade",
+   "ad": "R1DF",
+   "fatura": "FDF",
+   "adet": 16,
+   "tarih": "2026-09-09",
+   "id": "df-3"
+  },
+  {
+   "islem": "iade",
+   "ad": "R1DG",
+   "fatura": "FDG",
+   "adet": 30,
+   "tarih": "2026-09-09",
+   "id": "dg-3"
+  },
+  {
+   "islem": "iade",
+   "ad": "R1DP",
+   "fatura": "FDP",
+   "adet": 16,
+   "tarih": "2026-09-09",
+   "id": "dp-3"
+  },
+  {
+   "islem": "stok_iade",
+   "id": "rDH",
+   "tutar": "100",
+   "tarih": "2026-09-09",
+   "cari": "DH"
+  },
+  {
+   "islem": "hareket_sil",
+   "hareket": "pDH",
+   "id": "dh-3"
+  },
+  {
+   "islem": "stok_iade",
+   "id": "rDI",
+   "tutar": "100",
+   "tarih": "2026-09-09",
+   "cari": "DI"
+  },
+  {
+   "islem": "hareket_duzenle",
+   "hareket": "pDI",
+   "tutar": "30",
+   "id": "di-3"
+  },
+  {
+   "islem": "stok_iade",
+   "id": "rDK",
+   "tutar": "100",
+   "tarih": "2026-09-09",
+   "cari": "DK"
+  },
+  {
+   "islem": "evrak_sil",
+   "evrak": "CDK",
+   "id": "dk-4"
+  },
+  {
    "islem": "stok_iade",
    "id": "rDL",
    "tutar": "100",
@@ -816,10 +660,166 @@
    "id": "dl-4"
   },
   {
+   "islem": "stok_iade",
+   "id": "r2DC",
+   "tutar": "120",
+   "tarih": "2026-09-10",
+   "cari": "DC"
+  },
+  {
+   "islem": "stok_iade",
+   "id": "r2DD",
+   "tutar": "120",
+   "tarih": "2026-09-10",
+   "cari": "DD"
+  },
+  {
+   "islem": "iade",
+   "ad": "R2DE",
+   "fatura": "F2DE",
+   "adet": 10,
+   "tarih": "2026-09-10",
+   "id": "de-6"
+  },
+  {
+   "islem": "kart_indirim",
+   "id": "iDG",
+   "tutar": "90",
+   "bolme": "esit",
+   "tarih": "2026-09-10",
+   "kart": "KDG"
+  },
+  {
+   "islem": "iade",
+   "ad": "R2DA",
+   "fatura": "FDA",
+   "adet": 18,
+   "tarih": "2026-09-11",
+   "id": "da-4"
+  },
+  {
+   "islem": "iade",
+   "ad": "R2DB",
+   "fatura": "FDB",
+   "adet": 18,
+   "tarih": "2026-09-11",
+   "id": "db-4"
+  },
+  {
+   "islem": "iade_duzenle",
+   "iade": "R1DB",
+   "adet": 6,
+   "id": "db-5"
+  },
+  {
+   "islem": "stok_iade",
+   "id": "r3DC",
+   "tutar": "90",
+   "tarih": "2026-09-11",
+   "cari": "DC"
+  },
+  {
+   "islem": "stok_iade_sil",
+   "iade": "r2DC",
+   "id": "dc-3"
+  },
+  {
+   "islem": "stok_iade",
+   "id": "r3DD",
+   "tutar": "90",
+   "tarih": "2026-09-11",
+   "cari": "DD"
+  },
+  {
+   "islem": "stok_iade_sil",
+   "iade": "r2DD",
+   "id": "dd-3"
+  },
+  {
+   "islem": "stok_iade_geri_yukle",
+   "iade": "r2DD",
+   "id": "dd-4"
+  },
+  {
+   "islem": "iade",
+   "ad": "R3DE",
+   "fatura": "FDE",
+   "adet": 18,
+   "tarih": "2026-09-11",
+   "id": "de-7"
+  },
+  {
+   "islem": "iade",
+   "ad": "R2DF",
+   "fatura": "FDF",
+   "adet": 18,
+   "tarih": "2026-09-11",
+   "id": "df-4"
+  },
+  {
+   "islem": "iade",
+   "ad": "R2DP",
+   "fatura": "FDP",
+   "adet": 18,
+   "tarih": "2026-09-11",
+   "id": "dp-4"
+  },
+  {
+   "islem": "fatura_iptal",
+   "fatura": "R1DA",
+   "tarih": "2026-09-12",
+   "id": "da-5"
+  },
+  {
+   "islem": "fatura_iptal",
+   "fatura": "R1DE",
+   "tarih": "2026-09-12",
+   "id": "de-8"
+  },
+  {
+   "islem": "fatura_iptal",
+   "fatura": "R1DF",
+   "tarih": "2026-09-12",
+   "id": "df-5"
+  },
+  {
+   "islem": "fatura_iptal",
+   "fatura": "R1DG",
+   "tarih": "2026-09-12",
+   "id": "dg-4"
+  },
+  {
+   "islem": "fatura_iptal",
+   "fatura": "R1DP",
+   "tarih": "2026-09-12",
+   "id": "dp-5"
+  },
+  {
    "islem": "fatura_iptal",
    "fatura": "ADL",
    "tarih": "2026-09-12",
    "id": "dl-5"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "pDA",
+   "tutar": "60",
+   "tarih": "2026-09-13",
+   "cari": "DA"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "pDB",
+   "tutar": "60",
+   "tarih": "2026-09-13",
+   "cari": "DB"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "pDF",
+   "tutar": "100",
+   "tarih": "2026-09-13",
+   "cari": "DF"
   },
   {
    "id": "k1",

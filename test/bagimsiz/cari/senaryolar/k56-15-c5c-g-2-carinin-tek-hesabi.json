@@ -38,28 +38,10 @@
   },
   {
    "islem": "fatura",
-   "tur": "alis",
-   "ad": "AMM",
-   "tutar": "4000",
-   "tarih": "2026-09-02",
-   "id": "mm-2",
-   "cari": "MM"
-  },
-  {
-   "islem": "fatura",
    "ad": "FMT",
    "tutar": "2000",
    "tarih": "2026-09-01",
    "id": "mt-1",
-   "cari": "MT"
-  },
-  {
-   "islem": "fatura",
-   "tur": "alis",
-   "ad": "AMT",
-   "tutar": "5000",
-   "tarih": "2026-09-02",
-   "id": "mt-2",
    "cari": "MT"
   },
   {
@@ -69,6 +51,24 @@
    "tarih": "2026-09-01",
    "id": "md-1",
    "cari": "MD"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AMM",
+   "tutar": "4000",
+   "tarih": "2026-09-02",
+   "id": "mm-2",
+   "cari": "MM"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AMT",
+   "tutar": "5000",
+   "tarih": "2026-09-02",
+   "id": "mt-2",
+   "cari": "MT"
   },
   {
    "islem": "tahsilat",

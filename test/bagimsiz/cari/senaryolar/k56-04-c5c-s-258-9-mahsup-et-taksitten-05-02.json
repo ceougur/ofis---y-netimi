@@ -84,12 +84,189 @@
   },
   {
    "islem": "fatura",
+   "ad": "F1MG",
+   "tutar": "600",
+   "tarih": "2026-10-01",
+   "adet": 6,
+   "id": "mg-1",
+   "cari": "MG"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F1MH",
+   "tutar": "600",
+   "tarih": "2026-10-01",
+   "adet": 6,
+   "id": "mh-1",
+   "cari": "MH"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F1MI",
+   "tutar": "600",
+   "tarih": "2026-10-01",
+   "adet": 6,
+   "id": "mi-1",
+   "cari": "MI"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K1MG",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "300"
+    ],
+    [
+     "2027-01-01",
+     "300"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-10-02",
+   "id": "mg-2",
+   "cari": "MG"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K1MH",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "300"
+    ],
+    [
+     "2027-01-01",
+     "300"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-10-02",
+   "id": "mh-2",
+   "cari": "MH"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "K1MI",
+   "tutar": "600",
+   "taksitler": [
+    [
+     "2026-12-01",
+     "300"
+    ],
+    [
+     "2027-01-01",
+     "300"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-10-02",
+   "id": "mi-2",
+   "cari": "MI"
+  },
+  {
+   "islem": "fatura",
    "ad": "FMA",
    "tutar": "900",
    "tarih": "2026-10-10",
    "adet": 9,
    "id": "ma-1",
    "cari": "MA"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FMB",
+   "tutar": "900",
+   "tarih": "2026-10-10",
+   "adet": 9,
+   "id": "mb-1",
+   "cari": "MB"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FMC",
+   "tutar": "900",
+   "tarih": "2026-10-10",
+   "adet": 9,
+   "id": "mc-1",
+   "cari": "MC"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FMD",
+   "tutar": "900",
+   "tarih": "2026-10-10",
+   "adet": 9,
+   "id": "md-1",
+   "cari": "MD"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FME",
+   "tutar": "900",
+   "tarih": "2026-10-10",
+   "adet": 9,
+   "sonOdeme": "2026-11-01",
+   "id": "me-1",
+   "cari": "ME"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FMF",
+   "tutar": "900",
+   "tarih": "2026-10-10",
+   "adet": 9,
+   "sonOdeme": "2027-03-01",
+   "id": "mf-1",
+   "cari": "MF"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2MG",
+   "tutar": "500",
+   "tarih": "2026-10-10",
+   "adet": 5,
+   "id": "mg-3",
+   "cari": "MG"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2MH",
+   "tutar": "500",
+   "tarih": "2026-10-10",
+   "adet": 5,
+   "id": "mh-3",
+   "cari": "MH"
+  },
+  {
+   "islem": "fatura",
+   "ad": "F2MI",
+   "tutar": "500",
+   "tarih": "2026-10-10",
+   "adet": 5,
+   "id": "mi-3",
+   "cari": "MI"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FMK",
+   "tutar": "900",
+   "tarih": "2026-10-10",
+   "adet": 9,
+   "sonOdeme": "2027-01-15",
+   "id": "mk-1",
+   "cari": "MK"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FML",
+   "tutar": "900",
+   "tarih": "2026-10-10",
+   "adet": 9,
+   "id": "ml-1",
+   "cari": "ML"
   },
   {
    "islem": "kart_ac",
@@ -115,32 +292,6 @@
    "cari": "MA"
   },
   {
-   "islem": "fatura",
-   "tur": "alis",
-   "ad": "AMA",
-   "tutar": "300",
-   "tarih": "2026-11-20",
-   "id": "ma-3",
-   "cari": "MA"
-  },
-  {
-   "islem": "mahsup",
-   "id": "mMA",
-   "fatura": "FMA",
-   "karsi": "AMA",
-   "tutar": "300",
-   "tarih": "2026-11-21"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FMB",
-   "tutar": "900",
-   "tarih": "2026-10-10",
-   "adet": 9,
-   "id": "mb-1",
-   "cari": "MB"
-  },
-  {
    "islem": "kart_ac",
    "ad": "KMB",
    "tutar": "900",
@@ -162,24 +313,6 @@
    "tarih": "2026-10-11",
    "id": "mb-2",
    "cari": "MB"
-  },
-  {
-   "islem": "fatura",
-   "tur": "alis",
-   "ad": "AMB",
-   "tutar": "300",
-   "tarih": "2026-11-20",
-   "id": "mb-3",
-   "cari": "MB"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FMC",
-   "tutar": "900",
-   "tarih": "2026-10-10",
-   "adet": 9,
-   "id": "mc-1",
-   "cari": "MC"
   },
   {
    "islem": "kart_ac",
@@ -205,32 +338,6 @@
    "cari": "MC"
   },
   {
-   "islem": "fatura",
-   "tur": "alis",
-   "ad": "AMC",
-   "tutar": "250",
-   "tarih": "2026-11-20",
-   "id": "mc-3",
-   "cari": "MC"
-  },
-  {
-   "islem": "mahsup",
-   "id": "mMC",
-   "fatura": "FMC",
-   "karsi": "AMC",
-   "tutar": "250",
-   "tarih": "2026-11-21"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FMD",
-   "tutar": "900",
-   "tarih": "2026-10-10",
-   "adet": 9,
-   "id": "md-1",
-   "cari": "MD"
-  },
-  {
    "islem": "kart_ac",
    "ad": "KMD",
    "tutar": "900",
@@ -252,47 +359,6 @@
    "tarih": "2026-10-11",
    "id": "md-2",
    "cari": "MD"
-  },
-  {
-   "islem": "fatura",
-   "tur": "alis",
-   "ad": "AMD",
-   "tutar": "300",
-   "tarih": "2026-11-20",
-   "id": "md-3",
-   "cari": "MD"
-  },
-  {
-   "islem": "tahsilat",
-   "id": "p1MD",
-   "tutar": "100",
-   "tarih": "2026-11-21",
-   "cari": "MD"
-  },
-  {
-   "islem": "mahsup",
-   "id": "mMD",
-   "fatura": "FMD",
-   "karsi": "AMD",
-   "tutar": "300",
-   "tarih": "2026-11-22"
-  },
-  {
-   "islem": "tahsilat",
-   "id": "p2MD",
-   "tutar": "150",
-   "tarih": "2026-11-23",
-   "cari": "MD"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FME",
-   "tutar": "900",
-   "tarih": "2026-10-10",
-   "adet": 9,
-   "sonOdeme": "2026-11-01",
-   "id": "me-1",
-   "cari": "ME"
   },
   {
    "islem": "kart_ac",
@@ -319,33 +385,6 @@
    "cari": "ME"
   },
   {
-   "islem": "fatura",
-   "tur": "alis",
-   "ad": "AME",
-   "tutar": "250",
-   "tarih": "2026-11-20",
-   "id": "me-3",
-   "cari": "ME"
-  },
-  {
-   "islem": "mahsup",
-   "id": "mME",
-   "fatura": "FME",
-   "karsi": "AME",
-   "tutar": "250",
-   "tarih": "2026-11-21"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FMF",
-   "tutar": "900",
-   "tarih": "2026-10-10",
-   "adet": 9,
-   "sonOdeme": "2027-03-01",
-   "id": "mf-1",
-   "cari": "MF"
-  },
-  {
    "islem": "kart_ac",
    "ad": "KMF",
    "tutar": "900",
@@ -370,60 +409,6 @@
    "cari": "MF"
   },
   {
-   "islem": "fatura",
-   "tur": "alis",
-   "ad": "AMF",
-   "tutar": "250",
-   "tarih": "2026-11-20",
-   "id": "mf-3",
-   "cari": "MF"
-  },
-  {
-   "islem": "mahsup",
-   "id": "mMF",
-   "fatura": "FMF",
-   "karsi": "AMF",
-   "tutar": "250",
-   "tarih": "2026-11-21"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F1MG",
-   "tutar": "600",
-   "tarih": "2026-10-01",
-   "adet": 6,
-   "id": "mg-1",
-   "cari": "MG"
-  },
-  {
-   "islem": "kart_ac",
-   "ad": "K1MG",
-   "tutar": "600",
-   "taksitler": [
-    [
-     "2026-12-01",
-     "300"
-    ],
-    [
-     "2027-01-01",
-     "300"
-    ]
-   ],
-   "mevcut": true,
-   "tarih": "2026-10-02",
-   "id": "mg-2",
-   "cari": "MG"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F2MG",
-   "tutar": "500",
-   "tarih": "2026-10-10",
-   "adet": 5,
-   "id": "mg-3",
-   "cari": "MG"
-  },
-  {
    "islem": "kart_ac",
    "ad": "K2MG",
    "tutar": "500",
@@ -441,60 +426,6 @@
    "tarih": "2026-10-11",
    "id": "mg-4",
    "cari": "MG"
-  },
-  {
-   "islem": "fatura",
-   "tur": "alis",
-   "ad": "AMG",
-   "tutar": "250",
-   "tarih": "2026-11-20",
-   "id": "mg-5",
-   "cari": "MG"
-  },
-  {
-   "islem": "mahsup",
-   "id": "mMG",
-   "fatura": "F2MG",
-   "karsi": "AMG",
-   "tutar": "250",
-   "tarih": "2026-11-21"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F1MH",
-   "tutar": "600",
-   "tarih": "2026-10-01",
-   "adet": 6,
-   "id": "mh-1",
-   "cari": "MH"
-  },
-  {
-   "islem": "kart_ac",
-   "ad": "K1MH",
-   "tutar": "600",
-   "taksitler": [
-    [
-     "2026-12-01",
-     "300"
-    ],
-    [
-     "2027-01-01",
-     "300"
-    ]
-   ],
-   "mevcut": true,
-   "tarih": "2026-10-02",
-   "id": "mh-2",
-   "cari": "MH"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F2MH",
-   "tutar": "500",
-   "tarih": "2026-10-10",
-   "adet": 5,
-   "id": "mh-3",
-   "cari": "MH"
   },
   {
    "islem": "kart_ac",
@@ -516,65 +447,6 @@
    "cari": "MH"
   },
   {
-   "islem": "fatura",
-   "tur": "alis",
-   "ad": "AMH",
-   "tutar": "250",
-   "tarih": "2026-11-20",
-   "id": "mh-5",
-   "cari": "MH"
-  },
-  {
-   "islem": "mahsup",
-   "id": "mMH",
-   "fatura": "F2MH",
-   "karsi": "AMH",
-   "tutar": "250",
-   "tarih": "2026-11-21"
-  },
-  {
-   "islem": "mahsup_kaldir",
-   "mahsup": "mMH",
-   "id": "mh-6"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F1MI",
-   "tutar": "600",
-   "tarih": "2026-10-01",
-   "adet": 6,
-   "id": "mi-1",
-   "cari": "MI"
-  },
-  {
-   "islem": "kart_ac",
-   "ad": "K1MI",
-   "tutar": "600",
-   "taksitler": [
-    [
-     "2026-12-01",
-     "300"
-    ],
-    [
-     "2027-01-01",
-     "300"
-    ]
-   ],
-   "mevcut": true,
-   "tarih": "2026-10-02",
-   "id": "mi-2",
-   "cari": "MI"
-  },
-  {
-   "islem": "fatura",
-   "ad": "F2MI",
-   "tutar": "500",
-   "tarih": "2026-10-10",
-   "adet": 5,
-   "id": "mi-3",
-   "cari": "MI"
-  },
-  {
    "islem": "kart_ac",
    "ad": "K2MI",
    "tutar": "500",
@@ -594,46 +466,6 @@
    "cari": "MI"
   },
   {
-   "islem": "fatura",
-   "tur": "alis",
-   "ad": "AMI",
-   "tutar": "250",
-   "tarih": "2026-11-20",
-   "id": "mi-5",
-   "cari": "MI"
-  },
-  {
-   "islem": "mahsup",
-   "id": "mMI",
-   "fatura": "F2MI",
-   "karsi": "AMI",
-   "tutar": "250",
-   "tarih": "2026-11-21"
-  },
-  {
-   "islem": "mahsup_kaldir",
-   "mahsup": "mMI",
-   "id": "mi-6"
-  },
-  {
-   "islem": "mahsup",
-   "id": "m2MI",
-   "fatura": "F2MI",
-   "karsi": "AMI",
-   "tutar": "250",
-   "tarih": "2026-11-22"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FMK",
-   "tutar": "900",
-   "tarih": "2026-10-10",
-   "adet": 9,
-   "sonOdeme": "2027-01-15",
-   "id": "mk-1",
-   "cari": "MK"
-  },
-  {
    "islem": "kart_ac",
    "ad": "KMK",
    "tutar": "500",
@@ -651,32 +483,6 @@
    "tarih": "2026-10-11",
    "id": "mk-2",
    "cari": "MK"
-  },
-  {
-   "islem": "fatura",
-   "tur": "alis",
-   "ad": "AMK",
-   "tutar": "250",
-   "tarih": "2026-11-20",
-   "id": "mk-3",
-   "cari": "MK"
-  },
-  {
-   "islem": "mahsup",
-   "id": "mMK",
-   "fatura": "FMK",
-   "karsi": "AMK",
-   "tutar": "250",
-   "tarih": "2026-11-21"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FML",
-   "tutar": "900",
-   "tarih": "2026-10-10",
-   "adet": 9,
-   "id": "ml-1",
-   "cari": "ML"
   },
   {
    "islem": "kart_ac",
@@ -719,6 +525,96 @@
   {
    "islem": "fatura",
    "tur": "alis",
+   "ad": "AMA",
+   "tutar": "300",
+   "tarih": "2026-11-20",
+   "id": "ma-3",
+   "cari": "MA"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AMB",
+   "tutar": "300",
+   "tarih": "2026-11-20",
+   "id": "mb-3",
+   "cari": "MB"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AMC",
+   "tutar": "250",
+   "tarih": "2026-11-20",
+   "id": "mc-3",
+   "cari": "MC"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AMD",
+   "tutar": "300",
+   "tarih": "2026-11-20",
+   "id": "md-3",
+   "cari": "MD"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AME",
+   "tutar": "250",
+   "tarih": "2026-11-20",
+   "id": "me-3",
+   "cari": "ME"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AMF",
+   "tutar": "250",
+   "tarih": "2026-11-20",
+   "id": "mf-3",
+   "cari": "MF"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AMG",
+   "tutar": "250",
+   "tarih": "2026-11-20",
+   "id": "mg-5",
+   "cari": "MG"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AMH",
+   "tutar": "250",
+   "tarih": "2026-11-20",
+   "id": "mh-5",
+   "cari": "MH"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AMI",
+   "tutar": "250",
+   "tarih": "2026-11-20",
+   "id": "mi-5",
+   "cari": "MI"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
+   "ad": "AMK",
+   "tutar": "250",
+   "tarih": "2026-11-20",
+   "id": "mk-3",
+   "cari": "MK"
+  },
+  {
+   "islem": "fatura",
+   "tur": "alis",
    "ad": "AML",
    "tutar": "250",
    "tarih": "2026-11-20",
@@ -727,11 +623,115 @@
   },
   {
    "islem": "mahsup",
+   "id": "mMA",
+   "fatura": "FMA",
+   "karsi": "AMA",
+   "tutar": "300",
+   "tarih": "2026-11-21"
+  },
+  {
+   "islem": "mahsup",
+   "id": "mMC",
+   "fatura": "FMC",
+   "karsi": "AMC",
+   "tutar": "250",
+   "tarih": "2026-11-21"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "p1MD",
+   "tutar": "100",
+   "tarih": "2026-11-21",
+   "cari": "MD"
+  },
+  {
+   "islem": "mahsup",
+   "id": "mME",
+   "fatura": "FME",
+   "karsi": "AME",
+   "tutar": "250",
+   "tarih": "2026-11-21"
+  },
+  {
+   "islem": "mahsup",
+   "id": "mMF",
+   "fatura": "FMF",
+   "karsi": "AMF",
+   "tutar": "250",
+   "tarih": "2026-11-21"
+  },
+  {
+   "islem": "mahsup",
+   "id": "mMG",
+   "fatura": "F2MG",
+   "karsi": "AMG",
+   "tutar": "250",
+   "tarih": "2026-11-21"
+  },
+  {
+   "islem": "mahsup",
+   "id": "mMH",
+   "fatura": "F2MH",
+   "karsi": "AMH",
+   "tutar": "250",
+   "tarih": "2026-11-21"
+  },
+  {
+   "islem": "mahsup_kaldir",
+   "mahsup": "mMH",
+   "id": "mh-6"
+  },
+  {
+   "islem": "mahsup",
+   "id": "mMI",
+   "fatura": "F2MI",
+   "karsi": "AMI",
+   "tutar": "250",
+   "tarih": "2026-11-21"
+  },
+  {
+   "islem": "mahsup_kaldir",
+   "mahsup": "mMI",
+   "id": "mi-6"
+  },
+  {
+   "islem": "mahsup",
+   "id": "mMK",
+   "fatura": "FMK",
+   "karsi": "AMK",
+   "tutar": "250",
+   "tarih": "2026-11-21"
+  },
+  {
+   "islem": "mahsup",
    "id": "mML",
    "fatura": "FML",
    "karsi": "AML",
    "tutar": "250",
    "tarih": "2026-11-21"
+  },
+  {
+   "islem": "mahsup",
+   "id": "mMD",
+   "fatura": "FMD",
+   "karsi": "AMD",
+   "tutar": "300",
+   "tarih": "2026-11-22"
+  },
+  {
+   "islem": "mahsup",
+   "id": "m2MI",
+   "fatura": "F2MI",
+   "karsi": "AMI",
+   "tutar": "250",
+   "tarih": "2026-11-22"
+  },
+  {
+   "islem": "tahsilat",
+   "id": "p2MD",
+   "tutar": "150",
+   "tarih": "2026-11-23",
+   "cari": "MD"
   },
   {
    "id": "k1",

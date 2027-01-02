@@ -57,62 +57,6 @@
    "cari": "RA"
   },
   {
-   "islem": "kart_ac",
-   "ad": "KRA",
-   "tutar": "1000",
-   "taksitler": [
-    [
-     "2026-09-01",
-     "250"
-    ],
-    [
-     "2026-10-01",
-     "250"
-    ],
-    [
-     "2026-11-01",
-     "250"
-    ],
-    [
-     "2026-12-01",
-     "250"
-    ]
-   ],
-   "mevcut": true,
-   "tarih": "2026-07-05",
-   "id": "ra-2",
-   "cari": "RA"
-  },
-  {
-   "islem": "kart_indirim",
-   "id": "i0RA",
-   "tutar": "100",
-   "bolme": "esit",
-   "tarih": "2026-07-04",
-   "kart": "KRA"
-  },
-  {
-   "islem": "kart_indirim",
-   "id": "i1RA",
-   "tutar": "1000,01",
-   "bolme": "son",
-   "tarih": "2026-07-06",
-   "kart": "KRA"
-  },
-  {
-   "islem": "kart_indirim",
-   "id": "iRA",
-   "tutar": "100",
-   "bolme": "esit",
-   "tarih": "2026-07-06",
-   "kart": "KRA"
-  },
-  {
-   "islem": "kart_sil",
-   "kart": "KRA",
-   "id": "ra-3"
-  },
-  {
    "islem": "fatura",
    "ad": "FRB",
    "tutar": "12000",
@@ -126,27 +70,6 @@
    "cari": "RB"
   },
   {
-   "islem": "kart_indirim",
-   "id": "iRB",
-   "tutar": "1200",
-   "bolme": "esit",
-   "tarih": "2026-07-10",
-   "fatura": "FRB"
-  },
-  {
-   "islem": "fatura_iptal",
-   "fatura": "FRB",
-   "tarih": "2026-07-11",
-   "id": "rb-2"
-  },
-  {
-   "islem": "fatura_duzenle",
-   "fatura": "FRB",
-   "adet": 1,
-   "tarih": "2026-07-11",
-   "id": "rb-3"
-  },
-  {
    "islem": "fatura",
    "ad": "FRC",
    "tutar": "1000",
@@ -154,25 +77,6 @@
    "adet": 100,
    "id": "rc-1",
    "cari": "RC"
-  },
-  {
-   "islem": "kart_ac",
-   "ad": "KRC",
-   "tutar": "1000",
-   "taksitler": [],
-   "mevcut": true,
-   "tarih": "2026-07-05",
-   "taksitli": "0",
-   "id": "rc-2",
-   "cari": "RC"
-  },
-  {
-   "islem": "kart_indirim",
-   "id": "i0RC",
-   "tutar": "100",
-   "bolme": "esit",
-   "tarih": "2026-07-06",
-   "kart": "KRC"
   },
   {
    "islem": "fatura",
@@ -188,25 +92,6 @@
    "cari": "RD"
   },
   {
-   "islem": "kart_indirim",
-   "id": "iRD",
-   "tutar": "1200",
-   "bolme": "esit",
-   "tarih": "2026-07-10",
-   "fatura": "FRD"
-  },
-  {
-   "islem": "fatura_acik",
-   "fatura": "FRD",
-   "id": "rd-2"
-  },
-  {
-   "islem": "fatura_iptal",
-   "fatura": "FRD",
-   "tarih": "2026-07-11",
-   "id": "rd-3"
-  },
-  {
    "islem": "fatura",
    "ad": "FRE",
    "tutar": "12000",
@@ -214,6 +99,15 @@
    "adet": 12,
    "id": "re-1",
    "cari": "RE"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FRF",
+   "tutar": "1200",
+   "tarih": "2026-07-01",
+   "adet": 12,
+   "id": "rf-1",
+   "cari": "RF"
   },
   {
    "islem": "kart_ac",
@@ -251,40 +145,6 @@
    "cari": "RE"
   },
   {
-   "islem": "kart_indirim",
-   "id": "iRE",
-   "tutar": "1200",
-   "bolme": "esit",
-   "tarih": "2026-07-10",
-   "kart": "KRE"
-  },
-  {
-   "islem": "hareket_sil",
-   "hareket": "iRE",
-   "id": "re-3"
-  },
-  {
-   "islem": "kart_tahsilat",
-   "id": "pRE",
-   "kayit": "KRE",
-   "tutar": "11500",
-   "tarih": "2026-07-12"
-  },
-  {
-   "islem": "hareket_geri_yukle",
-   "hareket": "iRE",
-   "id": "re-4"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FRF",
-   "tutar": "1200",
-   "tarih": "2026-07-01",
-   "adet": 12,
-   "id": "rf-1",
-   "cari": "RF"
-  },
-  {
    "islem": "kart_ac",
    "ad": "KRF",
    "tutar": "1200",
@@ -300,6 +160,115 @@
    "cari": "RF"
   },
   {
+   "islem": "kart_ac",
+   "ad": "KRA",
+   "tutar": "1000",
+   "taksitler": [
+    [
+     "2026-09-01",
+     "250"
+    ],
+    [
+     "2026-10-01",
+     "250"
+    ],
+    [
+     "2026-11-01",
+     "250"
+    ],
+    [
+     "2026-12-01",
+     "250"
+    ]
+   ],
+   "mevcut": true,
+   "tarih": "2026-07-05",
+   "id": "ra-2",
+   "cari": "RA"
+  },
+  {
+   "islem": "kart_indirim",
+   "id": "i0RA",
+   "tutar": "100",
+   "bolme": "esit",
+   "tarih": "2026-07-04",
+   "kart": "KRA"
+  },
+  {
+   "islem": "kart_ac",
+   "ad": "KRC",
+   "tutar": "1000",
+   "taksitler": [],
+   "mevcut": true,
+   "tarih": "2026-07-05",
+   "taksitli": "0",
+   "id": "rc-2",
+   "cari": "RC"
+  },
+  {
+   "islem": "kart_indirim",
+   "id": "i1RA",
+   "tutar": "1000,01",
+   "bolme": "son",
+   "tarih": "2026-07-06",
+   "kart": "KRA"
+  },
+  {
+   "islem": "kart_indirim",
+   "id": "iRA",
+   "tutar": "100",
+   "bolme": "esit",
+   "tarih": "2026-07-06",
+   "kart": "KRA"
+  },
+  {
+   "islem": "kart_sil",
+   "kart": "KRA",
+   "id": "ra-3"
+  },
+  {
+   "islem": "kart_indirim",
+   "id": "i0RC",
+   "tutar": "100",
+   "bolme": "esit",
+   "tarih": "2026-07-06",
+   "kart": "KRC"
+  },
+  {
+   "islem": "kart_indirim",
+   "id": "iRB",
+   "tutar": "1200",
+   "bolme": "esit",
+   "tarih": "2026-07-10",
+   "fatura": "FRB"
+  },
+  {
+   "islem": "kart_indirim",
+   "id": "iRD",
+   "tutar": "1200",
+   "bolme": "esit",
+   "tarih": "2026-07-10",
+   "fatura": "FRD"
+  },
+  {
+   "islem": "fatura_acik",
+   "fatura": "FRD",
+   "id": "rd-2"
+  },
+  {
+   "islem": "kart_indirim",
+   "id": "iRE",
+   "tutar": "1200",
+   "bolme": "esit",
+   "tarih": "2026-07-10",
+   "kart": "KRE"
+  },
+  {
+   "islem": "hareket_sil",
+   "hareket": "iRE",
+   "id": "re-3"
+  },
+  {
    "islem": "kart_indirim",
    "id": "iRF",
    "tutar": "500",
@@ -311,6 +280,37 @@
    "islem": "taksit_sil",
    "kart": "KRF",
    "id": "rf-3"
+  },
+  {
+   "islem": "fatura_iptal",
+   "fatura": "FRB",
+   "tarih": "2026-07-11",
+   "id": "rb-2"
+  },
+  {
+   "islem": "fatura_duzenle",
+   "fatura": "FRB",
+   "adet": 1,
+   "tarih": "2026-07-11",
+   "id": "rb-3"
+  },
+  {
+   "islem": "fatura_iptal",
+   "fatura": "FRD",
+   "tarih": "2026-07-11",
+   "id": "rd-3"
+  },
+  {
+   "islem": "kart_tahsilat",
+   "id": "pRE",
+   "kayit": "KRE",
+   "tutar": "11500",
+   "tarih": "2026-07-12"
+  },
+  {
+   "islem": "hareket_geri_yukle",
+   "hareket": "iRE",
+   "id": "re-4"
   },
   {
    "islem": "kart_tahsilat",

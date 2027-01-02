@@ -29,6 +29,15 @@
    "cari": "IQ"
   },
   {
+   "islem": "fatura",
+   "ad": "FIR",
+   "tutar": "12000",
+   "tarih": "2026-11-01",
+   "adet": 12,
+   "id": "ir-1",
+   "cari": "IR"
+  },
+  {
    "islem": "kart_ac",
    "ad": "KIQ",
    "tutar": "12000",
@@ -62,30 +71,6 @@
    "tarih": "2026-11-02",
    "id": "iq-2",
    "cari": "IQ"
-  },
-  {
-   "islem": "tahsilat",
-   "id": "p1IQ",
-   "tutar": "4000",
-   "tarih": "2026-11-05",
-   "cari": "IQ"
-  },
-  {
-   "islem": "kart_indirim",
-   "id": "iIQ",
-   "tutar": "1200",
-   "bolme": "esit",
-   "tarih": "2026-11-06",
-   "kart": "KIQ"
-  },
-  {
-   "islem": "fatura",
-   "ad": "FIR",
-   "tutar": "12000",
-   "tarih": "2026-11-01",
-   "adet": 12,
-   "id": "ir-1",
-   "cari": "IR"
   },
   {
    "islem": "kart_ac",
@@ -124,10 +109,25 @@
   },
   {
    "islem": "tahsilat",
+   "id": "p1IQ",
+   "tutar": "4000",
+   "tarih": "2026-11-05",
+   "cari": "IQ"
+  },
+  {
+   "islem": "tahsilat",
    "id": "p1IR",
    "tutar": "4000",
    "tarih": "2026-11-05",
    "cari": "IR"
+  },
+  {
+   "islem": "kart_indirim",
+   "id": "iIQ",
+   "tutar": "1200",
+   "bolme": "esit",
+   "tarih": "2026-11-06",
+   "kart": "KIQ"
   },
   {
    "islem": "kart_indirim",
