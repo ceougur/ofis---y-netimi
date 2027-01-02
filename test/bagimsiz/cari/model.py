@@ -1098,7 +1098,7 @@ class Defter68:
             if son > taban:
                 olaylar.append((hist[-1][0], "buyume", dict(o, tutar=son - taban)))
         olaylar.sort(key=lambda x: x[0])
-        kuculen = {}
+        kuculen, kayan = {}, []
         # C13.4 (3) "bağlar önce" (§40 Y28-1, §44 Y32-4 AYNEN): karta / faturaya bağlı para, hedefi doğduğu andan başlayarak yerini tutar; arada iade / indirim / mahsup / taksit değişikliği yazılmışsa
         # yazıldığı anda, o taksitlere düşmüş bağsız parayı yerinden ederek. Kilit gününden sonra kilitli karta alınan para yalnız açık kısmı kapatır (yerinden etmez).
         zincir = self.m._zincir250()
@@ -1270,8 +1270,13 @@ class Defter68:
                                 giden.append([kp[0], kp[1], y])
                                 if not kp[2]:
                                     q["kap"].remove(kp)
-                    for kp in sorted(giden):
-                        serbest(*kp)
+                    if giden and sum(1 for q in ol if q["t"] == "kart" or q.get("plan") and q["t"] == "borc") > 2 and any(q["t"] == "iade" and q["s"] < s for q in ol):
+                        kayan.append(s)
+                    for kay, tur, y in sorted(giden):
+                        # yerinden olan para kendi geldiği günün borçlarına (o gün açık olanlara) yeniden sayılır, artanı sonrakilere
+                        y = kapat(acikta(lambda q: q["o"][0] < kay), kay, tur, y)
+                        if y > 0:
+                            serbest(kay, tur, y)
                 if x > 0:
                     serbest(s, "para", x)
             elif t == "alacak":
@@ -1405,7 +1410,7 @@ class Defter68:
         for q in dilim if self.mut == 557 else ():
             q["acik"] += q.pop("sil557", 0) + sum(kp[2] for kp in q["kap"] if kp[0] in {s_ for s_, _d in geri557})
             q["kap"] = [kp for kp in q["kap"] if kp[0] not in {s_ for s_, _d in geri557}]
-        return {"dilim": dilim, "avans": avans, "ind": ind, "pay": pay, "borc": borclar, "olay": ol, "kuculen": kuculen}
+        return {"dilim": dilim, "avans": avans, "ind": ind, "pay": pay, "borc": borclar, "olay": ol, "kuculen": kuculen, "kayan": kayan}
 
 
 class Model:
@@ -7546,7 +7551,15 @@ class Model:
             if self.cariler[cari].get("silindi"):
                 continue
             r = self._alan68(cari, hep=True)
-            if r is not None and r["tetik"]:
+            if r is not None and r["tetik"] and r["kayan"]:
+                # üç ve daha çok kartlı müşteride iadeden sonra karttan alınan para, iadeyle serbest kalmış parayı yerinden ediyor: zincirin sırası kararlarda yok — kâhinin sınırı
+                adlar = self._nesneler68(cari)
+                for x in [x for x in self.out if x.startswith(k + ":") and not x.endswith((":bakiye", ":var", ":kapali", ":mevcutBorc", ":durum")) and any(p_ in adlar for p_ in x.split(":")[2:4])]:
+                    del self.out[x]
+                for x in ("takvim:cariKalemSayisi", "projeksiyon:cari"):
+                    self.out.pop("%s:%s" % (k, x), None)
+                self.belirsiz.append("%s: cari %s — üç karttan birine iadeden sonra alınan para iadeyle serbest kalan parayı yerinden ediyor — kâhinin sınırı (§68)" % (k, cari))
+            elif r is not None and r["tetik"]:
                 self._yaz68(k, a, cari, r)
             elif r is not None and self._capraz250(cari):
                 # Y56-7 [KULLANICI S-258-14 = A]: karşı yönlü kalemli caride kartlı faturanın açığı = kartının Kalan'ı + alışın kapattığı pay (§61'in susması kalkar)
