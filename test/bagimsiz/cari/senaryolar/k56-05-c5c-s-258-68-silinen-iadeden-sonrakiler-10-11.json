@@ -739,7 +739,8 @@
    "tutar": "230",
    "tur": "cek",
    "tarih": "2026-09-05",
-   "id": "dk-3"
+   "id": "dk-3",
+   "cari": "DK"
   },
   {
    "islem": "stok_iade",
@@ -750,7 +751,7 @@
   },
   {
    "islem": "evrak_sil",
-   "evrak": "C",
+   "evrak": "CDK",
    "id": "dk-4"
   },
   {

@@ -668,7 +668,7 @@ C5C_DIS = ("WhatsApp Mesajı İstemiyor", "Numara", "Zaten Kuyrukta", "Sonucu Be
 # 2.4.9 C1.6: silinmiş cariye yazılamayan para adımları (hedef cari adımın `cari`'si) ve carisi silinmişken yapılamayan Silinenler geri yüklemeleri (hedef kaydın carisi)
 # bakım 15 (§26 Y15-6) S145: denetlenmeyen adımlar (durumu kendi kuralıyla kuran / para satırı yazmayan) ve geri alma kopyasının dışında kalan alanlar (yedek_al ile aynı)
 S145_DISI = ("cari_ac", "kullanici_ac", "supheli_al", "yedek_al", "yedek_geri_yukle", "donem_kilitle", "sunucu_yeniden", "tablo_yukle")
-S145_SNAP_DISI = ("s", "out", "belirsiz", "yedekler", "mut", "kural", "k246", "v3", "anahtar", "seq", "kullanicilar", "_onbellek", "_artik", "_iz", "k249", "c1_izlenen",
+S145_SNAP_DISI = ("s", "d68", "_s68", "out", "belirsiz", "yedekler", "mut", "kural", "k246", "v3", "anahtar", "seq", "kullanicilar", "_onbellek", "_artik", "_iz", "k249", "c1_izlenen",
                   "fatura_sil_izlenen", "_ok_etiket", "k250", "sus_kart", "sus_s145", "sus_k51", "_iz15", "sus_kapali", "sus_duz", "sus_m2", "_m2_okuma", "_m2_alt", "sus_dkm", "sus_y39", "_y39_don", "sus_k42", "_y53_alt")
 C1_YAZIM = ("tahsilat", "odeme", "borc", "alacak", "fatura", "evrak", "kart_ac", "stok_iade", "alis_iade", "stok_satis_hesap", "supheli_al", "ciro", "stok_satis_taksit")
 C1_GERI = ("hareket_geri_yukle", "evrak_geri_yukle", "fatura_geri_yukle")
@@ -848,6 +848,537 @@ YOK = "yok"  # satırda borç tutarı sütunu yok, yalnız Ödeme Sözü (söz t
 NOT = "not"  # Y1/Y3: borç kolonu yok ya da ana tutar belirlenemiyor — borç YOK (bütün raporlarda 0) ve satır görünür ya da raporda görünür not
 
 
+def re_taksit_kalan(anahtar):
+    """`…:taksit<n>:kalan` / `…:bolunmemis:kalan` (bakım 56'nın yeni anahtarı) mı."""
+    p = anahtar.split(":")
+    return p[-1] == "kalan" and (p[-2].startswith("taksit") or p[-2] == "bolunmemis")
+
+
+class Defter68:
+    """Bakım 56 (KARARLAR.md §68) — YENİDEN YÜRÜTME: carinin bugün geçerli kayıtları yazım sırasıyla baştan yürütülür (silinen / iptal edilen kayıt hiç yazılmamış, düzeltilen baştan son hâliyle).
+    Para, geldiği anda açık dilimlere vadesi önce gelenden sayılır ve orada kalır, artanı avans; iade ve indirim yazıldığı andaki açığı keser. Yeniden ölçülmeyen iki şey: kartın hangi borcun kartı
+    olduğu (`ic`, açıldığı anda) ve karttan / iadeden sonra büyümüş borcun artan kısmı (kendi vadesiyle ayrı dilim).
+    Kayıt (olay): {s yazım sırası, t tür, c cari, ...}. Dilim: {is borç | None (çok borçlu kart), kart, v vade, o doğum sırası, tutar, acik, kap [[kaynak sırası, tür, tutar]], p bölünmemiş mi}."""
+    PARA = ("para",)
+
+    def __init__(self, m):
+        self.m, self.mut, self.olay, self.alan_disi, self.iz = m, m.mut, [], {}, defaultdict(set)
+
+    # ── kayıt
+    def bul(self, **k):
+        return next((o for o in self.olay if all(o.get(a) == v for a, v in k.items())), None)
+
+    def borc(self, ad):
+        return next((o for o in self.olay if o["t"] == "borc" and o["ad"] == ad), None)
+
+    def ekle(self, t, c, tarih, **k):
+        o = dict(k, t=t, c=c, tarih=tarih or self.m.bugun, s=self.m.yeni_sira68(), aktif=True)
+        self.olay.append(o)
+        return o
+
+    def kaydet(self, a):
+        """Kabul edilmiş adımın kaydı. Dilin bu hesapta karşılığı olmayan adımı cariyi alan dışı yapar (önceki bölümler AYNEN)."""
+        i, K, m = a["islem"], kurus, self.m
+        c = a.get("cari")
+        d = a.get("tarih")
+        if i == "cari_ac":
+            if kurus(a.get("acilis") or "0"):
+                self.alan_disi[a["ad"]] = "açılış bakiyesi"
+        elif i == "fatura":
+            if a.get("taslak") or a.get("evrak") or a.get("tur", "satis") not in ("satis", "alis"):
+                self.alan_disi[c] = "taslak / kendi evraklı fatura"
+            elif a.get("tur") == "alis":
+                self.ekle("alis", c, d, ad=a["ad"], tutar=K(a["tutar"]))
+            else:
+                o = self.ekle("borc", c, d, ad=a["ad"], tur="fatura", hist=[], vade=a.get("sonOdeme") or d, plan=None)
+                o["hist"].append((o["s"], K(a["tutar"])))
+                if a.get("taksit"):
+                    tk, kap = a["taksit"], K(a.get("kapora") or "0")
+                    o["plan"] = {"sayi": int(tk.get("sayi", 1)), "ilk": tk.get("ilkVade") or d, "kapora": kap}
+        elif i in ("borc", "stok_satis_hesap"):
+            o = self.ekle("borc", c, d, ad=a["id"], tur="stok" if i[0] == "s" else "borc", hist=[], vade=a.get("vade") or d, plan=None)
+            o["hist"].append((o["s"], K(a["tutar"])))
+        elif i == "alacak":
+            self.ekle("alacak", c, d, ad=a["id"], tutar=K(a["tutar"]))
+        elif i == "kart_indirim":
+            kim = a.get("kart") or "f:" + a["fatura"]
+            self.ekle("indirim", self.hedef_cari(kim), d, ad=a["id"], tutar=K(a["tutar"]), kart=kim, bolme=a["bolme"])
+        elif i == "tahsilat":
+            self.ekle("para", c, d, ad=a["id"], tutar=K(a["tutar"]), bag=("fatura", a["fatura"]) if a.get("fatura") else None)
+        elif i == "kart_tahsilat":
+            kim = a.get("kayit") or "f:" + a["fatura"]
+            self.ekle("para", self.hedef_cari(kim), d, ad=a["id"], tutar=K(a["tutar"]), bag=("kart", kim))
+        elif i == "evrak":
+            if c is not None:
+                self.ekle("para", c, d, ad="evrak:" + a["ad"], tutar=K(a["tutar"]), bag=("fatura", a["fatura"]) if a.get("fatura") else None, evrak=True)
+        elif i in ("evrak_sil", "evrak_geri_yukle"):
+            o = self.bul(t="para", ad="evrak:" + a["evrak"])
+            if o:
+                o["aktif"] = i == "evrak_geri_yukle"
+                self.iz[o["c"]].add("geri")
+        elif i == "kart_ac":
+            kt = m.kartlar.get(a["ad"])
+            if kt is None or not kt.get("items") or kt.get("satis") is not None:
+                self.alan_disi[c] = "tutarsız / satış kartı"
+                return
+            p = kt.get("p54")
+            items = [(v, t) for j, (v, t) in enumerate(kt["items"]) if j != p]
+            o = self.ekle("kart", c, d, ad=a["ad"], items=items, P=(kt["items"][p][1] if p is not None else 0), toplam=kt["toplam"], mevcut=kt["mevcut"], ic=None)
+            if kt["mevcut"]:
+                o["ic"] = self.kart_borcu(o, kt)
+                if o["ic"] is None:
+                    self.alan_disi[c] = "kartın neyi taşıdığı belirsiz"
+                else:
+                    kt["ic68"] = o["ic"]
+        elif i in ("kart_sil", "kart_geri_yukle"):
+            o = self.bul(t="kart", ad=a["kart"])
+            if o:
+                o["aktif"] = i == "kart_geri_yukle"
+                self.iz[o["c"]].add("geri")
+        elif i == "iade":
+            f = self.borc(a["fatura"])
+            if f is None or a.get("geri"):
+                self.alan_disi[m.faturalar[a["ad"]]["cari"]] = "parası geri verilen iade"
+                return
+            self.ekle("iade", f["c"], d, ad=a["ad"], f=a["fatura"], tutar=m.faturalar[a["ad"]]["tutar"], kilit=bool(getattr(m, "kilit", "")))
+        elif i == "stok_iade":
+            self.ekle("stok", c, d, ad=a["id"], tutar=K(a["tutar"]))
+        elif i == "iade_duzenle":
+            o = next(o for o in self.olay if o["t"] in ("iade", "stok") and o["ad"] == a["iade"])
+            o["tutar"] = m.faturalar[a["iade"]]["tutar"] if o["t"] == "iade" else m.kapaticilar[a["iade"]]["tutar"]
+            self.iz[o["c"]].add("geri")
+        elif i in ("stok_iade_sil", "stok_iade_geri_yukle"):
+            o = self.bul(t="stok", ad=a["iade"])
+            o["aktif"] = i.endswith("yukle")
+            self.iz[o["c"]].add("geri")
+        elif i == "fatura_iptal":
+            o = next((o for o in self.olay if o["t"] in ("borc", "iade", "alis") and o["ad"] == a["fatura"]), None)
+            if o:
+                o["aktif"] = False
+                self.iz[o["c"]].add("iptal" if o["t"] != "iade" else "geri")
+        elif i in ("hareket_sil", "hareket_geri_yukle"):
+            o = next((o for o in self.olay if o.get("ad") == a["hareket"] and o["t"] in ("borc", "alacak", "indirim", "para")), None)
+            if o:
+                o["aktif"] = i != "hareket_sil"
+                self.iz[o["c"]].add("geri" if o["t"] != "borc" else "borcgeri")
+        elif i in ("kart_tahsilat_sil", "kart_tahsilat_geri_yukle"):
+            o = self.bul(t="para", ad=a["tahsilat"])
+            o["aktif"] = i.endswith("yukle")
+            self.iz[o["c"]].add("geri")
+        elif i == "hareket_duzenle":
+            o = next((o for o in self.olay if o.get("ad") == a["hareket"] and o["t"] in ("borc", "alacak", "para")), None)
+            if o:
+                self.iz[o["c"]].add("geri")
+                if "tarih" in a:
+                    o["tarih"] = a["tarih"]
+                if o["t"] == "borc":
+                    h = m.hareketler[a["hareket"]]
+                    o["vade"] = h.get("vade") or h["tarih"]
+                    if "tutar" in a:
+                        o["hist"].append((m.yeni_sira68(), K(a["tutar"])))
+                elif "tutar" in a:
+                    o["tutar"] = K(a["tutar"])
+        elif i == "fatura_duzenle":
+            o = self.borc(a["fatura"])
+            if o:
+                o["hist"].append((m.yeni_sira68(), m.faturalar[a["fatura"]]["tutar"]))
+                self.iz[o["c"]].add("duzenle")
+        elif i == "mahsup":
+            F, A_ = a["fatura"], a["karsi"]
+            if m.faturalar[F]["tur"] == "alis":
+                F, A_ = A_, F
+            self.ekle("mahsup", m.faturalar[F]["cari"], d, ad=a["id"], f=F, a=A_, tutar=K(a["tutar"]))
+        elif i == "mahsup_kaldir":
+            o = self.bul(t="mahsup", ad=a["mahsup"])
+            o["aktif"] = False
+            self.iz[o["c"]].add("geri")
+        elif i in ("taksit_azalt", "taksitlendir", "taksit_ekle", "taksit_sil"):
+            kim = a.get("kart") or "f:" + a["fatura"]
+            cc = self.hedef_cari(kim)
+            o = dict(ne=i, kart=kim)
+            if i == "taksit_azalt":
+                o["taksitli"] = K(a["taksitli"])
+            elif i == "taksit_ekle":
+                o["v"], o["x"] = a["vade"], K(a["tutar"])
+            elif i == "taksitlendir":
+                f = self.borc(a["fatura"])
+                D = sum(x["tutar"] for x in self.yurut(cc)["dilim"] if x["kart"] == kim)
+                kap = min(f["plan"]["kapora"] if self.mut != 565 else 10 ** 12, sum(p["tutar"] for p in self.olay if p["t"] == "para" and p["c"] == cc and p["aktif"] and p["bag"] is None
+                                                                                    and (p["tarih"] <= f["tarih"] or self.mut == 565)))
+                o["items"] = m._esit_taksit(D - kap, int(a["sayi"]), a["ilkVade"])
+            self.ekle("plan", cc, d, **o)
+            self.iz[cc].add("plan")
+        elif i == "fatura_acik":
+            self.alan_disi[self.borc(a["fatura"])["c"]] = "taksitli fatura açık hesaba çevrildi"
+        elif i in ("supheli_al", "odeme", "alis_iade", "kayit_tahsilat", "aktar", "stok_satis_taksit", "tahsilat_iade", "kart_kapat", "kart_yeniden_ac", "karsiliksiz", "ciro", "bag_degistir", "tahsil",
+                   "cari_geri_yukle", "yedek_geri_yukle", "fatura_sil", "fatura_geri_yukle", "nihai_tuketici"):
+            kimler = [c] if c in m.cariler else []
+            for al, tablo in (("kart", m.kartlar), ("fatura", m.faturalar), ("evrak", m.evraklar), ("tahsilat", m.tahsilatlar)):
+                if a.get(al) in tablo:
+                    kimler.append(tablo[a[al]]["cari"])
+            for x in kimler or list(m.cariler):
+                if i != "tahsil" and x is not None:
+                    self.alan_disi[x] = i
+
+    def hedef_cari(self, kim):
+        if kim.startswith("f:"):
+            return self.borc(kim[2:])["c"] if self.borc(kim[2:]) else self.m.faturalar[kim[2:]]["cari"]
+        return self.m.kartlar[kim]["cari"]
+
+    def kart_borcu(self, o, kt):
+        """Y56-13 / Y56-14: kartın borcu — açık tutarı kart tutarına eşit TEK borç; değilse önceki kuralın (S110 / S120 / S122) seçtiği kalemler. Mutant 560: önce en eski borç."""
+        r = self.yurut(o["c"], o["s"])
+        acik = defaultdict(int)
+        for x in r["dilim"]:
+            if x["kart"] is None and x["acik"] > 0:
+                acik[x["is"]] += x["acik"]
+        esit = [b for b, x in acik.items() if x == o["toplam"]]
+        if len(esit) == 1 and self.mut != 560:
+            return {esit[0]: o["toplam"]}
+        if self.mut == 560:
+            out, kalan = {}, o["toplam"]
+            for x in sorted((x for x in r["dilim"] if x["kart"] is None and x["acik"] > 0), key=self.sira):
+                y = min(kalan, x["acik"])
+                if y:
+                    out[x["is"]] = out.get(x["is"], 0) + y
+                    kalan -= y
+            return out
+        if sum(acik.values()) == o["toplam"]:
+            return dict(acik)
+        ic = kt.get("ic54")
+        if not ic or any(self.borc(b) is None for b in ic) or sum(ic.values()) != o["toplam"]:
+            return None
+        return dict(ic)
+
+    # ── yürütme
+    @staticmethod
+    def sira(x):
+        return (x["v"], x["o"])
+
+    def yurut(self, cari, once=None):
+        """Carinin geçerli kayıtları (s < once) yazım sırasıyla. Dönüş {dilim, avans [[sıra, tür, tutar]], indirim {kayıt: dağılan}, artan: iadeyle karşılıksız kalan}."""
+        ol = [o for o in self.olay if o["c"] == cari and o["aktif"] and (once is None or o["s"] < once)]
+        borclar = {o["ad"]: o for o in ol if o["t"] == "borc"}
+        mahsup = defaultdict(int)
+        for o in ol:
+            if o["t"] == "mahsup" and o["f"] in borclar and self.bul(t="alis", ad=o["a"])["aktif"]:
+                mahsup[o["a"]] += o["tutar"]
+        dilim, avans, ind, pay = [], [], {}, {}
+        olaylar = []
+        for o in ol:
+            if o["t"] != "borc":
+                olaylar.append((o["s"], o["t"], o))
+                continue
+            hist = [(s, x) for s, x in o["hist"] if once is None or s < once]
+            son, taban = hist[-1][1], hist[-1][1]
+            if len(hist) > 1:
+                if o["plan"]:
+                    capa = [q["s"] for q in ol if q["t"] == "plan" and q["kart"] == "f:" + o["ad"]]
+                else:
+                    capa = [q["s"] for q in ol if (q["t"] == "kart" and o["ad"] in (q["ic"] or {})) or (q["t"] == "iade" and q["f"] == o["ad"]) or q["t"] == "stok"]
+                if capa:
+                    anda = [x for s, x in hist if s < min(capa)]
+                    taban = min(son, anda[-1] if anda else son)
+            olaylar.append((o["s"], "borc", dict(o, tutar=taban)))
+            if son > taban:
+                olaylar.append((hist[-1][0], "buyume", dict(o, tutar=son - taban)))
+        olaylar.sort(key=lambda x: x[0])
+        kuculen = {}
+        # C13.4 (3) "bağlar önce" (§40 Y28-1, §44 Y32-4 AYNEN): karta / faturaya bağlı para, hedefi doğduğu andan başlayarak yerini tutar; arada iade / indirim / mahsup / taksit değişikliği yazılmışsa
+        # yazıldığı anda, o taksitlere düşmüş bağsız parayı yerinden ederek. Kilit gününden sonra kilitli karta alınan para yalnız açık kısmı kapatır (yerinden etmez).
+        zincir = self.m._zincir250()
+        onden, yerinden, gelen = defaultdict(list), set(), defaultdict(int)
+        for o in ol:
+            if o["t"] != "para" or not o["bag"]:
+                continue
+            ne, kim = o["bag"]
+            hedef = next((q for q in ol if q["s"] < o["s"] and (q["t"] == "kart" and q["ad"] == kim or q["t"] == "borc" and kim == "f:" + q["ad"])), None) if ne == "kart" else borclar.get(kim)
+            if hedef is None or any(o["tarih"] > L >= hedef["tarih"] for L in zincir):
+                continue
+            s0 = max([hedef["s"]] + [q["s"] for q in ol if ne == "fatura" and q["t"] == "kart" and q["s"] < o["s"] and kim in (q["ic"] or {})])
+            if any(s0 < q["s"] < o["s"] and q["t"] in ("iade", "stok", "indirim", "mahsup", "plan") for q in ol):
+                yerinden.add(o["s"])
+            else:
+                onden[s0].append(o)
+
+        def kapat(hedef, kay, tur, x):
+            for q in hedef:
+                y = min(x, q["acik"])
+                if y > 0:
+                    q["acik"] -= y
+                    q["kap"].append([kay, tur, y])
+                    x -= y
+            return x
+
+        def acikta(f=lambda q: True):
+            return sorted((q for q in dilim if q["acik"] > 0 and f(q)), key=self.sira)
+
+        def serbest(kay, tur, x):
+            x = kapat(acikta(), kay, tur, x)
+            if x > 0:
+                avans.append([kay, tur, x])
+
+        def dogur(q):
+            dilim.append(q)
+
+        def bag_hedefi(o):
+            ne, kim = o["bag"]
+            return kart_dilim(kim) if ne == "kart" else sorted((q for q in dilim if q["is"] == kim and q["kart"] is None), key=self.sira)
+
+        def onden_bagla(s):
+            for o in onden.get(s, ()):
+                gelen[o["s"]] = o["tutar"] - kapat([q for q in bag_hedefi(o) if q["acik"] > 0], o["s"], "para", o["tutar"])
+
+        def avans_dagit():
+            for av in list(avans):
+                av[2] = kapat(acikta(), av[0], av[1], av[2])
+                if not av[2]:
+                    avans.remove(av)
+
+        def kes(hedef, x):
+            """Tutarı x kadar azalt: önce açık kısımdan (vade sırası), artanı döner."""
+            for q in hedef:
+                y = min(x, q["acik"])
+                q["acik"] -= y
+                q["tutar"] -= y
+                x -= y
+            return x
+
+        def coz(hedef, x, sira_):
+            """İadeyle karşılıksız kalan parayı (x) dilimlerden çıkarır; serbest kalan o anda öbür borçlara geçer. Karşılığı kalmayan artan döner."""
+            giden = []
+            for q in hedef:
+                for kp in list(q["kap"]):
+                    if x <= 0:
+                        break
+                    if kp[1] in ("stok",):
+                        continue
+                    y = min(x, kp[2])
+                    kp[2] -= y
+                    q["tutar"] -= y
+                    x -= y
+                    giden.append([kp[0], kp[1], y])
+                    if not kp[2]:
+                        q["kap"].remove(kp)
+            for kay, tur, y in giden:
+                serbest(sira_, tur, y)
+            return x
+
+        def yeni(is_, kart, v, o, x, p=False):
+            return {"is": is_, "kart": kart, "v": v, "o": o, "tutar": x, "acik": x, "kap": [], "p": p, "ind": 0}
+
+        def kart_dilim(kim):
+            return sorted((q for q in dilim if q["kart"] == kim), key=self.sira)
+
+        for s, t, o in olaylar:
+            if t == "borc":
+                T = o["tutar"]
+                if o["plan"]:
+                    pl = o["plan"]
+                    kap = min(pl["kapora"], T)
+                    if kap:
+                        dogur(yeni(o["ad"], "f:" + o["ad"], o["tarih"], (s, 0), kap, True))
+                    for j, (v, x) in enumerate(self.m._esit_taksit(T - kap, pl["sayi"], pl["ilk"])):
+                        dogur(yeni(o["ad"], "f:" + o["ad"], v, (s, j + 1), x))
+                else:
+                    dogur(yeni(o["ad"], None, o["vade"], (s, 0), T))
+                onden_bagla(s)
+                avans_dagit()
+            elif t == "buyume":
+                if o["plan"]:
+                    q = max((q for q in dilim if q["kart"] == "f:" + o["ad"] and not q["p"]), key=self.sira)
+                    q["tutar"] += o["tutar"]
+                    q["acik"] += o["tutar"]
+                else:
+                    dogur(yeni(o["ad"], None, o["vade"], (s, 0), o["tutar"]))
+                avans_dagit()
+            elif t == "kart":
+                items = [[v, x, False] for v, x in o["items"]] + ([[None, o["P"], True]] if o["P"] else [])
+                if not o["mevcut"]:
+                    ad = "kart:" + o["ad"]
+                    for j, (v, x, p) in enumerate(items):
+                        dogur(yeni(ad, o["ad"], v or o["tarih"], (s, j + 1), x, p))
+                    onden_bagla(s)
+                    avans_dagit()
+                    continue
+                varolan = {b: p for b, p in o["ic"].items() if b in borclar and borclar[b]["s"] < s}
+                if not varolan or any(b not in borclar and (self.borc(b) or {}).get("tur") == "fatura" for b in o["ic"]):
+                    continue  # kartın borcu silinmiş / iptal: kart kapanır; başka borçlarla taşıdığı faturanın iptalinde de (§34 Y22-1 S210 = A AYNEN)
+                tek = next(iter(varolan)) if len(o["ic"]) == 1 else None
+                eksik, tasinan, pay[o["ad"]] = 0, [], {}
+                for b, x in o["ic"].items():
+                    al = 0
+                    if b in varolan:
+                        for q in sorted((q for q in dilim if q["kart"] is None and q["is"] == b), key=self.sira):
+                            y = min(x - al, q["acik"])
+                            q["acik"] -= y
+                            q["tutar"] -= y
+                            al += y
+                        for q in sorted((q for q in dilim if q["kart"] is None and q["is"] == b), key=self.sira):
+                            for kp in list(q["kap"]):
+                                y = min(x - al, kp[2])
+                                if y <= 0:
+                                    continue
+                                kp[2] -= y
+                                q["tutar"] -= y
+                                al += y
+                                tasinan.append([kp[0], kp[1], y])
+                                if not kp[2]:
+                                    q["kap"].remove(kp)
+                    pay[o["ad"]][b] = al
+                    eksik += x - al
+                pv = borclar[next(iter(varolan))]["vade"]
+                for j, (v, x, p) in enumerate(items):
+                    dogur(yeni(tek, o["ad"], v or pv, (s, j + 1), x, p))
+                kes(kart_dilim(o["ad"]), eksik)
+                kuculen[o["ad"]] = eksik
+                for kay, tur, x in sorted(tasinan):
+                    kapat(kart_dilim(o["ad"]), kay, tur, x)
+                dilim[:] = [q for q in dilim if q["kart"] is not None or q["tutar"] > 0]
+                onden_bagla(s)
+            elif t == "para":
+                x = o["tutar"] - gelen[s]
+                if o["bag"] and x > 0 and not any(o in l for l in onden.values()):
+                    bagli = {q["s"] for q in ol if q["t"] == "para" and q["bag"]}
+                    giden = []
+                    for q in bag_hedefi(o):
+                        x = kapat([q], s, "para", x)
+                        for kp in list(q["kap"]) if s in yerinden else ():
+                            y = min(x, kp[2]) if kp[0] not in bagli and kp[0] != s and kp[1] in ("para", "alacak") else 0
+                            if y > 0:
+                                kp[2] -= y
+                                x -= y
+                                q["kap"].append([s, "para", y])
+                                giden.append([kp[0], kp[1], y])
+                                if not kp[2]:
+                                    q["kap"].remove(kp)
+                    for kp in sorted(giden):
+                        serbest(*kp)
+                if x > 0:
+                    serbest(s, "para", x)
+            elif t == "alacak":
+                serbest(s, "alacak", o["tutar"])
+            elif t == "alis":
+                x = o["tutar"] - mahsup.get(o["ad"], 0)
+                if x > 0:
+                    serbest(s, "alis", x)
+            elif t == "mahsup":
+                if o["f"] not in borclar or not self.bul(t="alis", ad=o["a"])["aktif"]:
+                    continue
+                ters = self.mut == 558
+                x = kapat(acikta(lambda q: q["is"] == o["f"] and q["kart"] is None), s, "mahsup", o["tutar"])
+                h = acikta(lambda q: q["is"] == o["f"] or (q["kart"] in pay and o["f"] in pay[q["kart"]]))
+                x = kapat(h[::-1] if ters else h, s, "mahsup", x)
+                if x > 0:
+                    serbest(s, "mahsup", x)
+            elif t == "stok":
+                serbest(s, "stok", o["tutar"])
+            elif t == "iade":
+                if o["f"] not in borclar:
+                    continue
+                if self.mut == 559 and o["kilit"]:
+                    serbest(s, "stok", o["tutar"])
+                    continue
+                x = kes(acikta(lambda q: q["is"] == o["f"] and q["kart"] is None), o["tutar"])
+                x = kes(acikta(lambda q: q["is"] == o["f"]), x)
+                cok = [k_ for k_ in pay if o["f"] in pay[k_] and len(pay[k_]) > 1]
+                for k_ in cok:
+                    y = min(x, pay[k_][o["f"]])
+                    z = y - kes([q for q in kart_dilim(k_) if q["acik"] > 0], y)
+                    pay[k_][o["f"]] -= z
+                    x -= z
+                if x > 0:
+                    hedef = sorted((q for q in dilim if q["is"] == o["f"] or q["kart"] in cok), key=self.sira)
+                    x = coz(hedef, x, s)
+                    if x > 0:
+                        serbest(s, "stok", x)
+            elif t == "indirim":
+                h = [q for q in kart_dilim(o["kart"]) if q["acik"] > 0]
+                x = o["tutar"]
+                if self.mut == 556:
+                    serbest(s, "alacak", x)
+                    ind[o["ad"]] = x
+                    continue
+                tk = [q for q in h if not q["p"]]
+                if o["bolme"] == "son":
+                    for q in tk[::-1]:
+                        y = min(x, q["acik"])
+                        q["acik"] -= y
+                        q["tutar"] -= y
+                        q["ind"] += y
+                        x -= y
+                else:
+                    if self.mut == 555 and tk:
+                        top = sum(q["acik"] for q in tk) - x
+                        for j, q in enumerate(tk):
+                            y = top // len(tk) if j < len(tk) - 1 else top - top // len(tk) * (len(tk) - 1)
+                            q["ind"] += q["acik"] - y
+                            q["tutar"] += y - q["acik"]
+                            q["acik"] = y
+                        x = 0
+                    ac = list(tk)
+                    while x > 0 and ac:
+                        # payı kendi kalanından büyük çıkan taksit kalanı kadar küçülür; artan indirim öbür taksitlere eşit
+                        pays = [x // len(ac)] * (len(ac) - 1) + [x - x // len(ac) * (len(ac) - 1)]
+                        dolan = [q for q, y in zip(ac, pays) if y > q["acik"]]
+                        for q, y in [(q, q["acik"]) for q in dolan] or list(zip(ac, pays)):
+                            q["acik"] -= y
+                            q["tutar"] -= y
+                            q["ind"] += y
+                            x -= y
+                        ac = [q for q in ac if q["acik"] > 0]
+                for q in h:
+                    y = min(x, q["acik"])
+                    q["acik"] -= y
+                    q["tutar"] -= y
+                    q["ind"] += y
+                    x -= y
+                ind[o["ad"]] = o["tutar"] - x
+                if x > 0:
+                    avans.append([s, "alacak", x])
+            elif t == "plan":
+                h = kart_dilim(o["kart"])
+                if not h:
+                    continue
+                kaps = sorted(kp for q in h for kp in q["kap"])
+                is_, f = h[0]["is"], borclar.get(h[0]["is"])
+                v0 = f["tarih"] if f and f["plan"] else (next((q["v"] for q in h if q["p"]), None) or (f["vade"] if f else h[0]["v"]))
+                P = sum(q["tutar"] for q in h if q["p"])
+                tk = [[q["v"], q["tutar"], q["o"], q["ind"]] for q in h if not q["p"]]
+                if o["ne"] == "taksit_azalt":
+                    fazla = sum(x[1] for x in tk) - o["taksitli"]
+                    P += fazla
+                    for x in tk[::-1]:
+                        y = min(x[1], fazla)
+                        x[1] -= y
+                        fazla -= y
+                elif o["ne"] == "taksit_sil":
+                    P += sum(x[1] for x in tk)
+                    tk = []
+                elif o["ne"] == "taksit_ekle":
+                    tk.append([o["v"], o["x"], (s, 1), 0])
+                    P -= o["x"]
+                else:
+                    D = P + sum(x[1] for x in tk)
+                    tk = [[v, x, (s, j + 1), 0] for j, (v, x) in enumerate(o["items"])]
+                    P = D - sum(x[1] for x in tk)
+                if P < 0:
+                    for x in tk:
+                        y = min(-P, x[1])
+                        x[1] -= y
+                        P += y
+                dilim[:] = [q for q in dilim if q["kart"] != o["kart"]]
+                if P > 0:
+                    dilim.append(yeni(is_, o["kart"], v0, (s, 0), P, True))
+                for v, x, o_, i_ in tk:
+                    dilim.append(dict(yeni(is_, o["kart"], v, o_, x), ind=i_))
+                for kay, tur, x in kaps:
+                    x = kapat([q for q in kart_dilim(o["kart"]) if q["acik"] > 0], kay, tur, x)
+                    if x > 0:
+                        avans.append([kay, tur, x])
+        return {"dilim": dilim, "avans": avans, "ind": ind, "pay": pay, "borc": borclar, "olay": ol, "kuculen": kuculen}
+
+
 class Model:
     def __init__(self, senaryo, mut=0, kural=VARSAYILAN_KURAL):
         if senaryo.get("dil") not in DILLER:
@@ -868,6 +1399,8 @@ class Model:
         self.sus_kapali = []       # bakım 24 (§36 Y24-9 (v)): kapanmış karta Taksit Tahsilatı — kararda yok, iki dünya [(adım id, kart, cari)]
         self.sus_duz = []          # bakım 26 (§38 Y26-9) SK-50: iadesi olan faturanın Düzenle'si — kabulü kararda yok, iki dünya [(adım id, fatura, cari)]
         self._kc37 = {}            # bakım 38 (§50 Y38-1): kilitli dönemde bağlı POS tahsilatının ayrı kaleme dönmüş iadeleri {iade adım id: (cari, tahsilat tarihi)}
+        self._s68 = 0              # bakım 56 (§68): yeniden yürütmenin yazım sırası
+        self.d68 = Defter68(self)
         self._y53_alt = False      # bakım 53 (§65 Y53-7): yazılmış işaretli ödemenin ikinci okuması (yalnız karşılaştırma dünyası)
         self.supheliSilinen = {}   # bakım 54 (§66 Y54-5): Silinenler'deki şüpheli kayıtlar
         self.sus_dkm = []          # bakım 33 (§45 Y33-2 (ç) / Y33-3 / Y33-5): iki dünyalı SUS adımları [(adım id, cari, kod, neden metni)] — SK-61, SK-62, S-DKM2-3, şüpheli silme, şüpheli caride Mahsup Et
@@ -1816,6 +2349,17 @@ class Model:
                                 ek["pd"].setdefault(a_, defaultdict(int))[para_disi[ad]] += x
                     if kalan_q[ad] > 0 and ek is not None:
                         ek["s140"][ad] = kalan_q[ad]
+                for b68, x68 in (q.get("hedef68") or {}).items():
+                    for a_ in sorted((a_ for a_ in acik if self._kalem68(a_, kalemler[a_], b68)), key=sira):
+                        x = min(kalan_q[ad], kalemler[a_]["kalan"], x68)
+                        if x > 0:
+                            kalan_q[ad] -= x
+                            x68 -= x
+                            kalemler[a_]["kalan"] -= x
+                            odenen[a_] += x
+                            iz[ad].add(a_)
+                            if para_disi and ad in para_disi and ek is not None:
+                                ek["pd"].setdefault(a_, defaultdict(int))[para_disi[ad]] += x
                 if q.get("hedef") in kalemler:
                     # mutant 213 ((2) B "ilk gelen kazanır"): bağ geldiği anda hedefin kalanını kapatır, fazlası bağsız
                     k = kalemler[q["hedef"]]
@@ -2403,6 +2947,8 @@ class Model:
             if x["aktif"] and x["cari"] == cari and x["tur"] in ("stok_iade", "degersiz"):
                 net = x["tutar"] - (G.get(xn, 0) if x["tur"] == "stok_iade" else 0)
                 kaynaklar.append({"ad": "kap:" + xn, "d": x["tarih"], "s": (x["seq"], 0), "tutar": net, "havuz": "d"})
+                if x.get("hedef68"):
+                    kaynaklar[-1]["hedef68"] = x["hedef68"]  # bakım 56 (§68 Y56-23): Değersiz, yazılırken belli olan borçtan düşer
                 para_disi["kap:" + xn] = "stok" if x["tur"] == "stok_iade" else "deg"
                 if x["tur"] == "stok_iade":
                     stok.append(xn)
@@ -3210,6 +3756,13 @@ class Model:
                             "kararda yok — BİLİNEN SINIR (kullanıcı kararı SK-60 = C) SK-60 (§44, §45 Y33-4)" % (had, Li_)
                 sev28.append({"L": Li_, "cap": dict(capB)})
                 self._iz15[cari].add("m28")
+        if self.k250:
+            # bakım 56 (§68): taksitli faturanın KENDİ kartına alınan para önce o kartın taksitlerini vade sırasıyla kapatır (C13.4 (3) "bağlar önce") — net görünümde de
+            for q in sorted((r for r in R if (self.tahsilatlar.get(r["ad"]) or {}).get("fkart") and r["sinif"] == "t"), key=lambda r: (r["d"], r["s"])):
+                for hk in sorted((r for r in R if r.get("taksit_of") == self.tahsilatlar[q["ad"]]["fatura"] and not r["ad"].startswith("artis:")), key=lambda r: (r["v"], r["s"])):
+                    x = min(hk["kalan"], q["kalan"])
+                    hk["kalan"] -= x
+                    q["kalan"] -= x
         for hedefler in (satis, alis):
             for had, hk in hedefler.items():
                 for q in sorted((r for r in R if r.get("hedef") == had), key=lambda r: (r["d"], r["s"])):
@@ -4617,6 +5170,14 @@ class Model:
         """Bakım 51 (§63 Y51-4) dil eki: `hareket_duzenle {hareket: <tahsilat>, tutar?, tarih?}` — YALNIZ kilitten önce yazılmış, kilidin kapsadığı faturaya bağlı, şüpheli kaydı açık carideki tahsilat.
         Aşan kısım (tutar − faturanın açığı, tahsilat hariç) büyürse RET; öbür değişiklikler alınır ve kayıt kilitten önce yazılmış sayılmayı sürdürür. Mutant 527: büyütme de alınır."""
         r = self._hareket_ref(h)
+        if "k51" not in r and not getattr(self, "kilit", "") and not r.get("fatura") and not self.supheliler and not set(a) - {"id", "islem", "hareket", "tutar", "tarih", "aciklama"}:
+            # bakım 56 (§68 Y56-8) dil eki: cariden alınmış bağsız tahsilat düzeltilir — baştan bu hâliyle yazılmış gibi
+            T, yt = kurus(a["tutar"]) if "tutar" in a else r["tutar"], a.get("tarih", r["tarih"])
+            if r.get("nakit", True):
+                self.kasa += T - r["tutar"]
+                self.kasa_hareket = [x for x in self.kasa_hareket if x[3] != a["hareket"]] + [(yt, T, 0, a["hareket"])]
+            r["tutar"], r["tarih"] = T, yt
+            return "ok"
         if "k51" not in r or r["k51"]["kilitli"] or not self._k51_kilitli(r["fatura"]) or set(a) - {"id", "islem", "hareket", "tutar", "tarih", "aciklama"}:
             if self.mut:
                 return ("ret", "MUTANT", "mutantın sonucu: senaryo hatası durumu (bakım 51 — mutant çökmez, ret sayılır)")
@@ -5859,6 +6420,8 @@ class Model:
             return ("ret", "PLAN")
         self.supheliler[a["ad"]] = {"cari": a["cari"], "tutar": kurus(a["tutar"]), "tarih": a.get("tarih", self.bugun), "seq": self.yeni_seq()}
         self.mizanBilinir = False
+        if self.k250:
+            self.supheliler[a["ad"]]["borc68"] = self._sup_borc68(a["ad"])
         if self.k250 and self.mut != 367:
             self._m2_geriye(a)
         return "ok"
@@ -6190,6 +6753,7 @@ class Model:
                 return ("ret", et)
             r = self._kapatici(dict(a, cari=sp["cari"]), "degersiz")
             self.kapaticilar[a["id"]]["supheli"] = a["supheli"]
+            self._degersiz68(a["id"], a["supheli"])
             if et == "KULLANICI":
                 self._ok_etiket[a["id"]] = ("KULLANICI", "§42 Y30-2 / Y30-3 (S264 / S269 / S270 / S-M2-1): Değersiz ≤ sınır(kayıt, tarih) = %d — kabul" % sinir)
             return r
@@ -6222,7 +6786,7 @@ class Model:
     def yedek_al(self, a):
         """/3 K6.4: yerel yedek — o anki bütün durum."""
         import copy
-        self.yedekler[a["ad"]] = copy.deepcopy({k: v for k, v in self.__dict__.items() if k not in ("s", "out", "belirsiz", "yedekler", "mut", "kural", "k246", "v3", "anahtar", "seq", "kullanicilar", "_onbellek", "_artik", "_iz", "k249", "c1_izlenen", "fatura_sil_izlenen", "_ok_etiket", "k250", "sus_kart", "sus_s145", "sus_k51", "_iz15", "sus_kapali", "sus_duz", "sus_m2", "_m2_okuma", "_m2_alt", "sus_dkm", "sus_y39", "_y39_don", "sus_k42", "_y53_alt")})
+        self.yedekler[a["ad"]] = copy.deepcopy({k: v for k, v in self.__dict__.items() if k not in ("s", "d68", "_s68", "out", "belirsiz", "yedekler", "mut", "kural", "k246", "v3", "anahtar", "seq", "kullanicilar", "_onbellek", "_artik", "_iz", "k249", "c1_izlenen", "fatura_sil_izlenen", "_ok_etiket", "k250", "sus_kart", "sus_s145", "sus_k51", "_iz15", "sus_kapali", "sus_duz", "sus_m2", "_m2_okuma", "_m2_alt", "sus_dkm", "sus_y39", "_y39_don", "sus_k42", "_y53_alt")})
         return "ok"
 
     def yedek_geri_yukle(self, a):
@@ -6258,14 +6822,15 @@ class Model:
             return "ok"
         pay = [T // n] * n
         pay[-1] += T - sum(pay)
-        items = [] if a.get("taksitler") else [(self._ay_ekle(a["ilkVade"], i), pay[i]) for i in range(n)]
+        bos68 = a.get("taksitler") == []  # bakım 56 (§68) dil eki: kart açılırken taksiti yazılmadı — tutarın tamamı bölünmemiş
+        items = [] if a.get("taksitler") or bos68 else [(self._ay_ekle(a["ilkVade"], i), pay[i]) for i in range(n)]
         if a.get("taksitler"):
             items = [(v_, kurus(x_)) for v_, x_ in a["taksitler"]]  # bakım 55 (§67) dil eki: elle verilen taksitler (vade, tutar)
             if sum(x_ for _v, x_ in items) != kurus(a.get("taksitli") or a["tutar"]):
                 raise SystemExit("kart_ac %s: taksitler toplamı taksitli tutara eşit değil (senaryo hatası)" % a["id"])
         kucuk54 = kurus(a["taksitli"]) if (self.k250 and a.get("taksitli") is not None) else T
         if kucuk54 < T:
-            items = (items if a.get("taksitler") else self._esit_taksit(kucuk54, n, a["ilkVade"])) if kucuk54 > 0 else []  # bakım 54 (§66 Y54-6): yalnız `taksitli` kadarı taksitlere bölünür; kalanı aşağıda _p54_yerlestir
+            items = (items if a.get("taksitler") or bos68 else self._esit_taksit(kucuk54, n, a["ilkVade"])) if kucuk54 > 0 else []  # bakım 54 (§66 Y54-6): yalnız `taksitli` kadarı taksitlere bölünür; kalanı aşağıda _p54_yerlestir
         kapali163 = []
         if self.k250 and a.get("mevcut", True) and not a.get("_satis_kart") and a["cari"] in self.cariler:
             # bakım 17 (§28 Y17-6) [KULLANICI S163 = C — BİLİNEN SINIR]: kart adımı anında carinin TAMAMEN kapanmış (tek kuyruk kalanı 0, bir kartın içine alınmamış) elle borçları (elle Borç /
@@ -6612,6 +7177,462 @@ class Model:
             return "indirim karttan önce yazılmış ve borç silinmiş; karar yalnız Kalan'ı söylüyor (§67 Y55-12)"
         return None
 
+    # ───────────────────────── bakım 56 (2.5.8, KARARLAR.md §68)
+    def yeni_sira68(self):
+        self._s68 += 1
+        return self._s68
+
+    def _ret68(self, metin):
+        return ("ret", "KULLANICI", "§68 " + metin)
+
+    def _kart68(self, kim):
+        """`kim`: kart adı ya da "f:<taksitli fatura>". Dönüş (kartın dilimleri, kartın kendisine yazılmış etkin indirimler)."""
+        c = self.d68.hedef_cari(kim)
+        return [q for q in self.d68.yurut(c)["dilim"] if q["kart"] == kim], [o for o in self.d68.olay if o["t"] == "indirim" and o["aktif"] and o["kart"] == kim]
+
+    def _once68(self, a):
+        """Adımdan ÖNCEKİ retler: indirimi duran kart / fatura (Y56-3, Y56-19), Değersiz yazılmış borç (Y56-24; mutant 562). None: önceki kurallar."""
+        i, d = a["islem"], self.d68
+        kim, yeni = None, None
+        if i == "kart_sil":
+            kim = [a["kart"]]
+        elif i in ("fatura_iptal", "fatura_duzenle"):
+            f = self.faturalar.get(a["fatura"])
+            if not f or f["tur"] != "satis" or f["durum"] != "kesildi":
+                return None
+            kim = ["f:" + a["fatura"]] + [o["ad"] for o in d.olay if o["t"] == "kart" and o["aktif"] and set(o["ic"] or ()) == {a["fatura"]}]
+            yeni = 0 if i == "fatura_iptal" else f["tutar"] * int(a["adet"]) // int(f.get("adet", 1))
+            dg = self._deg68(a["fatura"])
+            if dg > yeni and self.mut != 562:
+                return self._ret68("Y56-24 S-258-27 = A: faturanın %d'i Değersiz yazılmış — iptal edilmez, altına düşürülmez ('önce Değersiz satırını silin')" % dg)
+        elif i == "hareket_sil":
+            kim = [o["ad"] for o in d.olay if o["t"] == "kart" and o["aktif"] and set(o["ic"] or ()) == {a["hareket"]}]
+            yeni = 0
+        if kim:
+            ind = sum(o["tutar"] for o in d.olay if o["t"] == "indirim" and o["aktif"] and o["kart"] in kim)
+            if ind > (yeni or 0):
+                return self._ret68("Y56-3: kartta %d indirim var — 'önce indirimi silin'" % ind)
+        if self.mut != 562:
+            if i in ("hareket_sil", "hareket_duzenle") and (self.hareketler.get(a["hareket"]) or {}).get("tur") == "borc":
+                yeni = 0 if i == "hareket_sil" else kurus(a["tutar"]) if "tutar" in a else None
+                dg = self._deg68(a["hareket"])
+                if yeni is not None and dg > yeni:
+                    return self._ret68("Y56-24 S-258-99 = A: borcun %d'i Değersiz yazılmış — silinmez, altına düşürülmez" % dg)
+            elif i == "iade" and a["fatura"] in self.faturalar:
+                f = self.faturalar[a["fatura"]]
+                dg = self._deg68(a["fatura"])
+                x = f["tutar"] * int(a.get("adet", f.get("adet", 1))) // f.get("adet", 1)
+                once = sum(r["tutar"] for r in self.faturalar.values() if r["tur"] == "iade" and r["durum"] == "kesildi" and r["asil"] == a["fatura"])
+                if dg and x > f["tutar"] - once - dg:
+                    return self._ret68("Y56-24 S-258-27 = A: iade faturanın Değersiz yazılmamış kısmını aşıyor")
+            elif i == "stok_iade":
+                satis = {n: x["tutar"] for n, x in self.kapaticilar.items() if x["aktif"] and x["cari"] == a["cari"] and x["tur"] == "stok_satis"}
+                if any(self._deg68(n) for n in satis):
+                    bos = sum(x if not self._deg68(n) else min(y["bos68"].get(n, 0) for y in self.kapaticilar.values() if y["aktif"] and n in (y.get("hedef68") or {})) for n, x in satis.items())
+                    bos -= sum(x["tutar"] for x in self.kapaticilar.values() if x["aktif"] and x["cari"] == a["cari"] and x["tur"] == "stok_iade")
+                    if kurus(a["tutar"]) > bos:
+                        return self._ret68("Y56-24 S-258-116 / S-258-128 = A: iade stok satışının Değersiz yazılmamış, ödenmemiş kısmını (%d) aşıyor" % bos)
+        if i == "hareket_geri_yukle":
+            o = d.bul(t="indirim", ad=a["hareket"])
+            if o and not o["aktif"] and o["tutar"] > sum(q["acik"] for q in self._kart68(o["kart"])[0]):
+                return self._ret68("Y56-3 S-258-101 = A: indirim kartın bugünkü kalanına sığmıyor — geri yüklenmez")
+        if i == "kart_tahsilat":
+            kim = a.get("kayit") or "f:" + a.get("fatura", "")
+            ind = sum(o["tutar"] for o in d.olay if o["t"] == "indirim" and o["aktif"] and o["kart"] == kim)
+            if ind and not a.get("fazlasiniAvansYaz"):
+                q, _i = self._kart68(kim)
+                if kurus(a["tutar"]) > sum(x["tutar"] for x in q) - sum(o["tutar"] for o in d.olay if o["t"] == "para" and o["aktif"] and o["bag"] == ("kart", kim)):
+                    return self._ret68("Y56-3: karttan alınabilecek en çok tutar indirimli kalandır")
+        return None
+
+    def kart_indirim(self, a):
+        """§68 Y56-1 [KULLANICI S-258-7 = A] dil eki `kart_indirim {kart | fatura, tutar, bolme: esit | son, tarih}`: carinin borcunu o gün düşüren tek satır (bakiye: Alacak Yaz gibi), kartın
+        taksitlerine bağlı; Alınan'a girmez."""
+        kim, x, t = a.get("kart") or "f:" + a["fatura"], kurus(a["tutar"]), a.get("tarih", self.bugun)
+        f = self.faturalar.get(a["fatura"]) if a.get("fatura") else None
+        kt = self.kartlar.get(a["kart"]) if a.get("kart") else None
+        if not (f and f["taksitli"] and f["durum"] == "kesildi") and not (kt and kt["aktif"]):
+            return ("ret", "YAYGIN", "indirim yapılacak açık kart yok")
+        q, _i = self._kart68(kim)
+        if not any(not y["p"] for y in q):
+            return self._ret68("Y56-3 S-258-91 = A: kartın taksiti yazılmamış — 'Önce kartı taksitlendirin'")
+        if t < (f or kt)["tarih"]:
+            return self._ret68("Y56-3: indirimin günü kartın açılışından önce olamaz")
+        if x <= 0 or x > sum(y["acik"] for y in q):
+            return self._ret68("Y56-3: indirim kartın kalanını aşamaz")
+        r = self.borc(dict(id=a["id"], cari=(f or kt)["cari"], tutar=a["tutar"], tarih=t), tur="alacak")
+        self.hareketler[a["id"]]["indirim"] = kim
+        return r
+
+    def mahsup_kaldir(self, a):
+        """§68 Y56-5 dil eki: Mahsup Et kaldırılır — hiç yapılmamış gibi."""
+        x = self.tahsilatlar.get(a["mahsup"] + ":a")
+        if not x or not x["aktif"]:
+            return ("ret", "YAYGIN", "kaldırılacak mahsup yok")
+        x["aktif"] = self.odemeler[a["mahsup"] + ":b"]["aktif"] = False
+        return "ok"
+
+    def iade_duzenle(self, a):
+        """§68 Y56-8 dil eki: iadenin miktarı / tutarı düzeltilir — baştan bu hâliyle yazılmış gibi (yazım sırası aynı)."""
+        f = self.faturalar.get(a["iade"])
+        if f:
+            asil = self.faturalar[f["asil"]]
+            yeni = asil["tutar"] * int(a["adet"]) // asil.get("adet", 1) if "adet" in a else kurus(a["tutar"])
+            if f.get("s234") and f["s234"]["tur"] != "dis55":
+                self._s234_uygula(f["s234"], +1)
+            f.pop("s234", None)
+            f["tutar"] = yeni
+            return "ok"
+        x = self.kapaticilar.get(a["iade"])
+        if not x or not x["aktif"]:
+            return ("ret", "YAYGIN", "düzeltilecek iade yok")
+        x["tutar"] = kurus(a["tutar"])
+        return "ok"
+
+    def taksitlendir(self, a):
+        """§68 Y56-16 dil eki: taksitli faturanın kendi kartı elle yeniden taksitlendirilir (yalnız yeniden yürütme hesabında)."""
+        f = self.faturalar.get(a["fatura"])
+        return "ok" if f and f["taksitli"] and f["durum"] == "kesildi" else ("ret", "YAYGIN", "taksitlendirilecek kart yok")
+
+    taksit_ekle = taksitlendir
+
+    def taksit_sil(self, a):
+        """§68 Y56-3 dil eki: kartın bütün taksitleri silinir, kart durur (tutar bölünmemiş kalır)."""
+        return "ok" if (self.kartlar.get(a["kart"]) or {}).get("aktif") else ("ret", "YAYGIN", "kart yok")
+
+    def fatura_acik(self, a):
+        """§68 Y56-19 dil eki: taksitli fatura açık hesaba çevrilir."""
+        return "ok"
+
+    def kart_tahsilat_geri_yukle(self, a):
+        """§68 Y56-15 dil eki: silinmiş Taksit Tahsilatı aynı gün, aynı yazım sırasıyla döner."""
+        t = self.tahsilatlar.get(a["tahsilat"])
+        if not t or t["aktif"] or not t.get("silindi"):
+            return ("ret", "YAYGIN", "Silinenler'de bu tahsilat yok")
+        t["aktif"] = True
+        t.pop("silindi")
+        if t.get("kart"):
+            self.kartlar[t["kart"]]["tasinan"].append(t)
+        if t.get("nakit", True):
+            self.kasa += t["tutar"]
+            self.kasa_hareket.append((t["tarih"], t["tutar"], 0, a["tahsilat"] if t.get("fkart") else None))
+        return "ok"
+
+    def supheli_cikar(self, a):
+        """§68 Y56-23 dil eki: şüpheli kaydın KALANI normale döner; yazılmış Değersiz durur. Kalanı bitmiş / çıkarılmış kayıt borç tutmaz."""
+        ad = a["supheli"]
+        if ad not in self.supheliler:
+            return ("ret", "YAYGIN", "çıkarılacak şüpheli kayıt yok")
+        sp = self.supheliler[ad]
+        k_ = self.supheli_kalan(ad)
+        if k_ <= 0:
+            return ("ret", "YAYGIN", "kaydın kalanı yok")
+        if not any(x["aktif"] and x["tur"] == "degersiz" and x.get("supheli") == ad for x in self.kapaticilar.values()):
+            self.supheliSilinen[ad] = self.supheliler.pop(ad)
+            return "ok"
+        sp["tutar"] -= k_
+        return "ok"
+
+    def _deg68(self, b):
+        """Borca (`b`: fatura, Borç Yaz, stok satışı) yazılmış etkin Değersiz."""
+        return sum((x.get("hedef68") or {}).get(b, 0) for x in self.kapaticilar.values() if x["aktif"] and x["tur"] == "degersiz")
+
+    def _kalem68(self, ad, k_, b):
+        """Kuyruk kalemi `b` borcunun mu (fatura, artışı, kendi taksitleri, içine alındığı tek borçlu kart)."""
+        kart = k_.get("kart")
+        if ad == b or ad == "artis:" + b or kart == "fatura:" + b or (kart and "kart:" + str(kart) == b):
+            return True
+        kt = self.kartlar.get(kart) if kart else None
+        return bool(kt) and set(kt.get("ic68") or kt.get("ic54") or ()) == {b}
+
+    def _borc68(self, cari, gun):
+        """Carinin `gun` tarihine kadarki açık borçları [(vade, sıra, borç, açık)] — taksitli fatura ve tek borçlu kart, borcun kendisidir. Kuyruk tanımsızsa None."""
+        self._onbellek = {}
+        t = self.tyk250(cari)
+        self._onbellek = {}
+        if t["neden"]:
+            return None
+        top = {}
+        for ad, k_ in t["kalemler"].items():
+            x = t["kuyruk"].get(ad, 0)
+            if k_["tur"] != "n" or x <= 0 or k_["d"] > gun:
+                continue
+            b, kart = ad, k_.get("kart")
+            if kart and str(kart).startswith("fatura:"):
+                b = kart[7:]
+            elif kart:
+                ic = self.kartlar[kart].get("ic68") or self.kartlar[kart].get("ic54") or {}
+                b = next(iter(ic)) if len(ic) == 1 else "kart:" + kart
+            elif ad.startswith("artis:"):
+                b = ad[6:]
+            g = top.setdefault(b, [k_["v"], k_["s"], b, 0])
+            g[0], g[1] = min((g[0], g[1]), (k_["v"], k_["s"]))
+            g[3] += x
+        return sorted(tuple(g) for g in top.values())
+
+    def _sup_borc68(self, ad):
+        """Y56-23 [KULLANICI S-258-120 = A]: kaydın borçları {borç: tutar} — tutarı kaydınkine eşit TEK borç; yoksa tam toplamı eşit borçlar; yoksa en eskiden (başka açık kaydın borcu hariç)."""
+        sp = self.supheliler[ad]
+        liste = self._borc68(sp["cari"], sp["tarih"])
+        if liste is None:
+            return None
+        tutulan = defaultdict(int)
+        for n, o in self.supheliler.items():
+            if n != ad and o["cari"] == sp["cari"] and o.get("borc68") and self.supheli_kalan(n) > 0:
+                for b, x in o["borc68"].items():
+                    yazilan = sum((y.get("hedef68") or {}).get(b, 0) for y in self.kapaticilar.values() if y["aktif"] and y.get("supheli") == n)
+                    tutulan[b] += max(0, x - yazilan)
+        liste = [(v, s, b, x - tutulan[b]) for v, s, b, x in liste if x - tutulan[b] > 0]
+        T = sp["tutar"]
+        if self.mut != 561:
+            for _v, _s, b, x in liste:
+                if x == T:
+                    return {b: T}
+            import itertools
+            for n in range(2, min(len(liste), 10) + 1):
+                for alt in itertools.combinations(liste[:10], n):
+                    if sum(y[3] for y in alt) == T:
+                        return {y[2]: y[3] for y in alt}
+        out = {}
+        for _v, _s, b, x in liste:
+            y = min(x, T)
+            if y > 0:
+                out[b] = y
+                T -= y
+        return out
+
+    def _degersiz68(self, aid, ad):
+        """Değersiz satırının düştüğü borçlar: kaydın borçlarından, vadesi önce gelenden, borcun o andaki açığı kadar; sığmayan kısım en eski açıktan. Satırla birlikte saklanır (Y56-25)."""
+        x = self.kapaticilar[aid]
+        sp = self.supheliler[ad]
+        x["aktif"] = False
+        liste = self._borc68(sp["cari"], x["tarih"])
+        x["aktif"] = True
+        self._onbellek = {}
+        if liste is None or sp.get("borc68") is None:
+            return
+        kalan, out = x["tutar"], {}
+        pay = {b: t - sum((y.get("hedef68") or {}).get(b, 0) for y in self.kapaticilar.values() if y["aktif"] and y.get("supheli") == ad) for b, t in sp["borc68"].items()}
+        for tur in (0, 1):
+            for _v, _s, b, acik in liste:
+                y = min(kalan, acik - out.get(b, 0), max(0, pay.get(b, 0) - out.get(b, 0)) if tur == 0 else acik)
+                if y > 0:
+                    out[b] = out.get(b, 0) + y
+                    kalan -= y
+        x["hedef68"] = out
+        x["bos68"] = {b: acik - out.get(b, 0) for _v, _s, b, acik in liste}
+
+    def _kontrol68(self, k, a):
+        """§68: yeniden yürütmenin alanındaki carilerde kart / gecikmiş / fatura açığı denetimleri; §7'nin susmaları bütün carilerde."""
+        for cari in self.cariler:
+            if self.cariler[cari].get("silindi"):
+                continue
+            r = self._alan68(cari, hep=True)
+            if r is not None and r["tetik"]:
+                self._yaz68(k, a, cari, r)
+            elif r is not None and self._capraz250(cari):
+                # Y56-7 [KULLANICI S-258-14 = A]: karşı yönlü kalemli caride kartlı faturanın açığı = kartının Kalan'ı + alışın kapattığı pay (§61'in susması kalkar)
+                for x, v in self._degerler68(k, cari, r).items():
+                    if ":fatura:" in x and x.endswith(":acik") and x not in self.out:
+                        self.d(x, v, "KULLANICI", "§68 Y56-7 S-258-14 = A: kartlı faturanın açığı")
+        self._sus68(k)
+
+    def _alan68(self, cari, hep=False):
+        """Alan: kartı olan, dilin bu hesapta karşılığı olan kayıtlarla yazılmış, yazım sırası tarih sırası olan cari; ve kararların değiştirdiği bir hâl (tetik)."""
+        d = self.d68
+        if cari in d.alan_disi or any(sp["cari"] == cari for sp in self.supheliler.values()) or any(x["cari"] == cari and x["tur"] == "degersiz" for x in self.kapaticilar.values()):
+            return None
+        ol = [o for o in d.olay if o["c"] == cari]
+        if not any(o["t"] == "kart" or (o["t"] == "borc" and o["plan"]) for o in ol):
+            return None
+        kartlar = [o for o in ol if o["t"] == "kart" and o["aktif"]]
+        taksitli = [o for o in ol if o["t"] == "borc" and o["plan"] and o["aktif"]]
+        stok = any(o["t"] == "stok" and o["aktif"] for o in ol)
+        if stok and (len(kartlar) + len(taksitli) != 1):
+            return None  # S254 = C: faturasız iade iki kartta — önceki bölümler
+        kilitli = [o for o in ol if o["t"] == "iade" and o["kilit"]]
+        if kilitli and d.iz[cari] and any((d.borc(o["f"]) or {}).get("plan") for o in kilitli):
+            return None  # Y56-12 sınırı: taksitli faturanın kendi kartında kilitli iadenin kestiği taksit kaydı DEĞİŞMEZ (§53 Y41-1 / Y41-2; girdi §4 KURMAYIN) — önceki bölümler
+        if any(t.get("k42cap") is not None for t in self.tahsilatlar.values() if t["cari"] == cari):
+            return None  # §56 Y44-2 KS43-2 = A: kilitli iadeli kartta 'Fazlasını Avans Yaz' bir kez bölünür — önceki bölümler
+        for L in self._zincir250():
+            for o in ol:
+                ft = o["f"] if o["t"] == "mahsup" else o["bag"][1] if o["t"] == "para" and o["bag"] and o["bag"][0] == "fatura" else None
+                if o["aktif"] and ft and o["tarih"] > L >= (d.borc(ft) or {"tarih": "9999"})["tarih"]:
+                    return None  # §44 Y32-4: kilitten sonra kilitli faturaya bağlı para yalnız kilit gününde açık kısmı kapatır — önceki bölümler
+        gun = ""
+        for o in ol:
+            if o["aktif"] and o["t"] in ("borc", "para", "alacak", "alis", "kart", "iade", "stok"):
+                if o["tarih"] < gun and not d.iz[cari]:
+                    return None
+                gun = max(gun, o["tarih"])
+        r = d.yurut(cari)
+        if sum(q["acik"] for q in r["dilim"]) - sum(x for _s, _t, x in r["avans"]) != self.bakiye(cari):
+            self.belirsiz.append("cari %s: yeniden yürütmenin bakiyesi tutmuyor — kâhinin sınırı (§68)" % cari)
+            return None
+        iadeli = any(o["t"] in ("iade", "stok") for o in ol)
+        iz = d.iz[cari]
+        tetik = []
+        if any(o["t"] == "indirim" for o in ol):
+            tetik.append("indirim")
+        if any(o["t"] == "mahsup" for o in ol) and kartlar:
+            tetik.append("mahsup")
+        if "plan" in iz or any(o["t"] == "borc" and o["plan"] and o["plan"]["kapora"] for o in ol):
+            tetik.append("kapora")
+        if iadeli and ("geri" in iz or "iptal" in iz):
+            tetik.append("geri")
+        if "borcgeri" in iz and (kartlar or any(o["t"] == "kart" for o in ol)):
+            tetik.append("borc-silme")
+        if any(o["t"] == "iade" and o["kilit"] for o in ol) and kartlar:
+            tetik.append("kilit")
+        isler = defaultdict(int)
+        for o in kartlar:
+            for b in o["ic"] or ():
+                isler[b] += 1
+        if any(n > 1 for n in isler.values()):
+            tetik.append("iki-kart")
+        if "iptal" in iz and len([o for o in ol if o["t"] == "kart"]) > 1:
+            tetik.append("iptal")
+        if kartlar and any(o["t"] == "borc" and any(y > x for (_s, x), (_t, y) in zip(o["hist"], o["hist"][1:])) for o in ol):
+            tetik.append("artis")
+        for o in kartlar:
+            if o["ic"] and set(o["ic"]) != set(self.kartlar[o["ad"]].get("ic54") or ()):
+                tetik.append("kartin-borcu")
+        if stok and kartlar:
+            tetik.append("stok")
+        if any(o["P"] and not o["items"] for o in kartlar):
+            tetik.append("taksitsiz-kart")
+        r["tetik"] = tetik
+        return r if tetik or hep else None
+
+    def _degerler68(self, k, cari, r):
+        """Yeniden yürütmenin yazdığı denetimler {anahtar: (değer, kural)}."""
+        out, d = {}, self.d68
+        dl, ol = r["dilim"], [o for o in d.olay if o["c"] == cari]
+        b = self.bakiye(cari)
+        out["%s:cari:%s:gecikmis" % (k, cari)] = min(max(0, b), sum(q["acik"] for q in dl if q["v"] < self.bugun))
+        stok = any(o["t"] == "stok" and o["aktif"] for o in ol)
+        capraz = any(o["t"] in ("alis", "alacak") and o["aktif"] for o in ol)
+        kartli = defaultdict(list)
+        for q in dl:
+            if q["kart"]:
+                kartli[q["kart"]].append(q)
+        for o in ol:
+            if o["t"] == "kart" and o["aktif"]:
+                no, on, mevcut = o["ad"], "%s:kart:%s" % (k, o["ad"]), o["mevcut"]
+                isler = set(o["ic"] or ())
+                T = o["toplam"] - r["kuculen"].get(o["ad"], 0)  # Düzenle ile küçülen işin kartı (§36 S234 AYNEN)
+            elif o["t"] == "borc" and o["plan"] and o["aktif"]:
+                no, on, mevcut = "f:" + o["ad"], "%s:kart:fatura:%s" % (k, o["ad"]), False
+                isler = {o["ad"]}
+                T = None
+            else:
+                continue
+            ks = sorted(kartli.get(no, []), key=d.sira)
+            out[on + ":kalan"] = sum(q["acik"] for q in ks)
+            if not ks:
+                continue
+            ind = sum(r["ind"].get(x["ad"], 0) for x in ol if x["t"] == "indirim" and x["aktif"] and x["kart"] == no)
+            if ind:
+                out[on + ":indirim"] = ind
+            iadeli = stok or any(x["t"] == "iade" and x["aktif"] and x["f"] in isler for x in ol)
+            para = [sum(x for _s, t, x in q["kap"] if t == "para") for q in ks]
+            disi = [q["ind"] > 0 or any(t != "para" for _s, t, _x in q["kap"]) for q in ks]
+            # Alınan: kartın taksitlerine sayılmış para; Toplam ilk hâli (S-258-71: iadeli kartta ikisi de yazılmaz; S-258-70: alacaklı caride Toplam yazılmaz)
+            if T is not None and not iadeli:
+                if b >= 0:
+                    out[on + ":toplam"] = T
+                # karttan alınan para kartı aşıp avansa düştüyse Tahsil Edilen alınanın tamamıdır (§28 Y17-3 S154 = B AYNEN)
+                out[on + ":odenen"] = max(sum(para), sum(x["tutar"] for x in ol if x["t"] == "para" and x["aktif"] and x["bag"] == ("kart", no)))
+            n = 0
+            for q, p, x in zip(ks, para, disi):
+                if q["p"]:
+                    ad = "bolunmemis"
+                else:
+                    n += 1
+                    ad = "taksit%d" % n
+                out["%s:%s:kalan" % (on, ad)] = q["acik"]
+                if T is not None and not iadeli and not x:
+                    out["%s:%s:odenen" % (on, ad)] = p
+        cok = {b_ for k_, p_ in r["pay"].items() if len(p_) > 1 for b_ in p_}
+        if not capraz:
+            for ad, o in r["borc"].items():
+                if o["tur"] == "borc" and ad not in cok:
+                    out["%s:hareket:%s:kalan" % (k, ad)] = sum(q["acik"] for q in dl if q["is"] == ad)
+        for ad, o in r["borc"].items():
+            if o["tur"] != "fatura" or ad in cok:
+                continue
+            bz = [q for q in dl if q["is"] == ad]
+            if capraz and any(not q["kart"] for q in bz):
+                continue  # taksitsiz faturanın (ya da kart dışında kalan kısmın) açığı karşı yönlü kalemle — önceki bölümler
+            out["%s:fatura:%s:acik" % (k, ad)] = sum(q["acik"] + sum(x for _s, t, x in q["kap"] if t == "alis") for q in bz)
+        return out
+
+    def _nesneler68(self, cari):
+        ad = [cari]
+        for tablo in (self.faturalar, self.hareketler, self.kartlar, self.kapaticilar, self.evraklar, self.odemeler, self.tahsilatlar):
+            ad += [n for n, x in tablo.items() if x.get("cari") == cari]
+        return set(ad)
+
+    def _yaz68(self, k, a, cari, r):
+        degerler = self._degerler68(k, cari, r)
+        if not a.get("gecikmis"):
+            degerler.pop("%s:cari:%s:gecikmis" % (k, cari))
+        adlar = self._nesneler68(cari)
+        fark = []
+        for anahtar in [x for x in self.out if x.startswith(k + ":")]:
+            p = anahtar.split(":")
+            if anahtar in degerler or not any(x in adlar for x in p[2:4]) or p[1] == "adim":
+                continue
+            if anahtar.endswith((":bakiye", ":var", ":kapali", ":mevcutBorc", ":silinenlerde", ":silinebilir", ":pasif", ":durum")):
+                continue
+            fark.append(anahtar)
+        eski = {x: self.out[x]["b"] for x in self.out if x in degerler}
+        temel = [x for x in degerler if not x.endswith((":indirim",)) and not re_taksit_kalan(x)]
+        if all(eski.get(x) == degerler[x] for x in temel):
+            fark = []  # önceki kurallarla aynı sayılar: takvim, Vade Takip ve öbür görünümler AYNEN
+        for anahtar in fark:
+            del self.out[anahtar]
+        if fark:
+            self.out.pop("%s:takvim:cariKalemSayisi" % k, None)
+            self.out.pop("%s:projeksiyon:cari" % k, None)
+            self.belirsiz.append("%s: cari %s yeniden yürütme alanında (%s) — takvim / Vade Takip / projeksiyon satırları yazılmadı (§68)" % (k, cari, ", ".join(r["tetik"])))
+        for anahtar, v in degerler.items():
+            self.d(anahtar, v, "KULLANICI", "§68 yeniden yürütme (%s)" % ", ".join(r["tetik"]))
+
+    def _sus68(self, k):
+        """Y56-20 … Y56-22: iadesi olan Mevcut Borç kartında Toplam / Tahsil Edilen / taksit Ödenen; alacaklı carinin kartında Toplam; para dışı kapanışlı taksidin Ödenen'i yazılmaz. Yerine taksit Kalan'ı."""
+        for no, kt in self.kartlar.items():
+            on = "%s:kart:%s:" % (k, no)
+            if not kt["aktif"] or on + "kalan" not in self.out:
+                continue
+            cari = kt["cari"]
+            t = self.tyk250(cari)
+            ic = set(kt.get("ic68") or kt.get("ic54") or (t.get("tuketilen") or {}).get(no) or ())
+            iadeli = kt["mevcut"] and any((f["tur"] == "iade" and f["durum"] == "kesildi" and f["cari"] == cari and f["asil"] in ic) for f in self.faturalar.values())
+            iadeli = iadeli or any(x["aktif"] and x["cari"] == cari and x["tur"] == "stok_iade" for x in self.kapaticilar.values())
+            silinen = []
+            if self.bakiye(cari) < 0:
+                silinen.append("toplam")
+            if iadeli:
+                silinen += ["toplam", "odenen"]
+            kalemler = self._kart_kalemleri(no, kt)
+            capraz = self._capraz250(cari)
+            nk = self._net_kart(cari) if capraz else None
+            pd = t.get("pd") or {}
+            kalan_yaz = iadeli or capraz or bool(pd) or any(f["cari"] == cari and f["tur"] == "iade" and f["durum"] == "kesildi" for f in self.faturalar.values())
+            for i in range(len(kalemler)):
+                ad, kad = self._tk_ad(kt, i), "kart:%s#%d" % (no, i + 1)
+                if on + ad + ":kalan" not in self.out and not t["neden"] and not (capraz and nk is None):
+                    v = nk["kalan"].get(kad) if nk else t["kuyruk"].get(kad)
+                    if v is not None and kalan_yaz:
+                        self.d(on + ad + ":kalan", v, "KULLANICI", "§68 Y56-21 S-258-71 = A: taksitin kalanı")
+                brut = t["kuyruk"].get(kad) if not t["neden"] else None
+                if iadeli or sum((pd.get(kad) or {}).values()) > 0 or (nk and brut is not None and nk["kalan"].get(kad) != brut):
+                    silinen.append(ad + ":odenen")
+            for x in silinen:
+                self.out.pop(on + x, None)
+
     def _g2b_okumalar(self, no, T):
         """Bakım 7 (§19 Y7-3): elle Mevcut Borç kartının (tutar T) kabulü iki okumayla — (kalem okuması, bakiye okuması); None = okunamıyor. Kart adımı sırasında (yalnız o ana kadar
         girilmiş kayıtlarla) çağrılır; durumu değiştirmez (kart geri konur, önbellek boşalır).
@@ -6718,6 +7739,16 @@ class Model:
         if not self.k250:
             return ("ret", "YAYGIN")  # dil eki yalnız 2.5.0 kural setinde (kart_tahsilat {fatura} ≤ 2.4.9'da ret — silinecek tahsilat yok)
         t = self.tahsilatlar.get(a["tahsilat"])
+        if t and t.get("kart") and not (getattr(self, "kilit", "") and t["tarih"] <= self.kilit):
+            # bakım 56 (§68 Y56-15) dil eki: kart_ac kartının tahsilatı da silinir — hiç alınmamış gibi
+            if not t["aktif"]:
+                return ("ret", "YAYGIN", "tahsilat zaten silinmiş")
+            t["aktif"], t["silindi"] = False, True
+            self.kartlar[t["kart"]]["tasinan"] = [x for x in self.kartlar[t["kart"]]["tasinan"] if x is not t]
+            if t.get("nakit", True):
+                self.kasa -= t["tutar"]
+                self.kasa_hareket = [x for x in self.kasa_hareket if x[3] != a["tahsilat"]]
+            return "ok"
         if not t or not t.get("fkart"):
             raise SystemExit("kart_tahsilat_sil yalnız faturanın kendi kartına yazılmış kart tahsilatı (senaryo kurmaz): %s" % a["tahsilat"])
         if (getattr(self, "kilit", "") or "") and t["tarih"] <= self.kilit:
@@ -7045,6 +8076,8 @@ class Model:
         self.faturalar[a["ad"]] = {"cari": a["cari"], "tutar": kurus(a["tutar"]), "tarih": a.get("tarih", self.bugun),
                                    "seq": self.yeni_seq(), "tur": tur, "durum": "taslak" if taslak else "kesildi",
                                    "taksitli": bool(a.get("taksit")), "asil": a.get("asil"), "adet": int(a.get("adet", 1))}
+        if a.get("sonOdeme"):
+            self.faturalar[a["ad"]]["vade"] = a["sonOdeme"]  # bakım 56 (§68) dil eki: faturanın son ödeme günü (yoksa faturanın günü)
         if self.k250 and a.get("taksit"):
             self.faturalar[a["ad"]]["taksit"] = a["taksit"]  # C13.4 (1): faturanın kendi kartının taksitleri kuyrukta (sayi, ilkVade)
         if a.get("evrak"):
@@ -9193,6 +10226,7 @@ class Model:
         if self.k250:
             self._sus17(k)
             self._kontrol54(k)
+            self._kontrol68(k, a)
         if self.k250 and a.get("hatirlatma") is not None:
             self.kontrol_hatirlatma(a, k)
         if self.kayitlar:
@@ -9445,7 +10479,10 @@ class Model:
             self._onbellek = {}  # durum değişecek — kuyruk önbelleği boşalır
             fn = getattr(self, islem)
             hedef = self._c1_hedef(a) if self.k249 else None
-            if hedef and self.cariler.get(hedef, {}).get("silindi") and not (
+            on68 = self._once68(a) if self.k250 else None
+            if on68 is not None:
+                sonuc = on68
+            elif hedef and self.cariler.get(hedef, {}).get("silindi") and not (
                     (self.mut == 155 and islem == "tahsilat") or (self.mut == 168 and islem in C1_GERI) or (self.mut == 174 and islem in C1_YAZIM and islem != "tahsilat")):
                 # C1.6 [BAŞ MİMAR §13 değişmez; §4 S1 A gerekçesi]: silinmiş cariye para hareketi yazılamaz / Silinenler'den geri yüklenemez — hiçbir satır yazılmaz, Kasa aynı
                 sonuc = ("ret", "BAŞ MİMAR", "C1.6 §13: silinmiş caride para hareketi olmaz (yazım ve Silinenler'den geri yükleme reddedilir; 'Önce cariyi geri yükleyin')")
@@ -9453,6 +10490,10 @@ class Model:
                 sonuc = self._s145_adim(a, fn)
             else:
                 sonuc = fn(a)
+            if self.k250 and not isinstance(sonuc, tuple):
+                self._onbellek = {}
+                self.d68.kaydet(a)
+                self._onbellek = {}
             if (islem == "tablo_yukle" or islem == "cari_ac") and not isinstance(sonuc, tuple):
                 self.d("adim:%s:durum" % a["id"], "ok", "PLAN", "adım kabul edilir")
                 continue
