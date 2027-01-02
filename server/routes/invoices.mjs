@@ -5076,6 +5076,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const list = cheques()?.invoiceCheques ? cheques().invoiceCheques.portfolio() : [];
     ok(res, { cheques: seesPlans(user) ? list : list.map(cheque => ({ ...cheque, planName: "" })) });
   });
+  /** Formdaki peşin satırların ve evrakın toplamı (kaydedilmemiş form: tutar metin de olabilir). */
+  const formCash = payment => [payment.cash, payment.cheques].flatMap(list => (Array.isArray(list) ? list : [])).reduce((total, item) => total + (Number(typeof item?.amount === "number" ? item.amount : parseAmount(item?.amount)) || 0), 0);
   /**
    * 2.5.8 Satış formunun avans bilgisi (taksitli satışta ve siparişten gelen faturada; kayıtla aynı işlev — ekranda ikinci hesap yok; taksitsizde yalnız usable ve note): usable: bu faturaya düşecek avans, checked: kutunun durumu, amount: düşülen,
    * split: taksitlere bölünecek. note (S-258-56): siparişten gelende sipariş gününden bu yana, siparişsizde son gün alınan paranın başka borçlara sayılan kısmı. Bilgi yoksa null.
@@ -5084,8 +5086,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const p = body.payment && typeof body.payment === "object" ? body.payment : {};
     const planned = p.rest === "installments" && canUser(user, "plans.manage");
     if (doc.kind !== "sale" || !doc.account.id || !(planned || (doc.order && body.payment))) return null;
-    const sum = list => (Array.isArray(list) ? list : []).reduce((total, item) => total + (Number(typeof item?.amount === "number" ? item.amount : parseAmount(item?.amount)) || 0), 0);
-    const rest = roundMoney(c2(doc.money.payable) - sum(p.cash) - sum(p.cheques));
+    const rest = roundMoney(c2(doc.money.payable) - formCash(p));
     if (!(rest > 0.005)) return null;
     const existing = editedId ? store.get("SELECT id, status, account_id AS accountId, try_payable AS tryPayable, payment_json AS paymentJson FROM invoices WHERE id = ?", editedId) || null : null;
     const issued = existing?.status === "issued";
@@ -5108,8 +5109,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   }
   /** "Kalanın Tamamını …" için: belgeyi kapatacak avans ve ona kalan alacak (TL; lib/invoice-advance.mjs creditFor). Belge deftere yazılacağı yerde, vadesiyle ölçülür. */
   function creditView(body, doc, issuedId) {
-    const due = openDueOf(body.payment && typeof body.payment === "object" ? body.payment : {}, doc);
-    const own = issuedId ? { exceptId: issuedId, total: c2(doc.money.payable), at: firstLineAt(issuedId, doc.account.id), ownCheques: ownCheques(issuedId).map(item => item.id) } : {};
+    const payment = body.payment && typeof body.payment === "object" ? body.payment : {};
+    const due = openDueOf(payment, doc);
+    const own = issuedId ? { exceptId: issuedId, total: c2(doc.money.payable), at: firstLineAt(issuedId, doc.account.id), ownCheques: ownCheques(issuedId).map(item => item.id), cash: roundMoney(formCash(payment)) } : {};
     return measuredCredit({ accountId: doc.account.id, accountType: doc.account.type, kind: doc.kind, date: doc.date, dueDate: validDate(due) && due > doc.date ? due : doc.date, day: today(), ...own });
   }
   // Ön hesap her değişiklikte koşar: aynı veri durumunda aynı ölçüm yinelenmez.

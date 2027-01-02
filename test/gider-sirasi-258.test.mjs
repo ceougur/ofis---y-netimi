@@ -224,6 +224,22 @@ describe("2.5.8 — Gider Ödemesi: kutuların işaretlenme sırası sonucu değ
     await kutu(c, ilk, false);
     esit(await hal(c, ilk, son), [0, 0, 2000], "kutu kalkınca");
   });
+  for (const [ilkTutar, sonTutar, kutulu, kutusuz] of [[8000, 4000, [-10000, 2000, 4000], [-6000, 2000, 0]], [4000, 3000, [-10000, 0, 1000], [-9000, 0, 0]]]) it(`aynı gün iki kutulu ödeme (${ilkTutar} ve ${sonTutar}), ikincinin kutusu kalkar: birincinin gideri değişmez, baştan kutusuz yazılmış gibi`, async () => {
+    const sayilar = [];
+    for (const kaldir of [true, false]) {
+      const c = await kisi();
+      await go.alis(c, 6000, "2026-10-01");
+      await al(c, 10000, "2026-10-05");
+      const ilk = await giderYaz(c, ilkTutar, "2026-10-10");
+      const son = await (kaldir ? giderYaz : ode)(c, sonTutar, "2026-10-10");
+      if (kaldir) {
+        esit(await hal(c, ilk, son), kutulu, "iki kutu");
+        await kutu(c, son, false);
+      }
+      sayilar.push(await hal(c, ilk, son));
+    }
+    esit(sayilar, [kutusuz, kutusuz], "kutusu kalkan ve baştan kutusuz");
+  });
   for (const ters of [false, true]) it(`kişide kutusuz duran ödeme varken unutulan iki ödeme, önce ${ters ? "yenisi" : "eskisi"}: gider 2.000 + 4.000, borcumuz 9.000`, async () => {
     const c = await kisi();
     await al(c, 10000, "2026-09-01");

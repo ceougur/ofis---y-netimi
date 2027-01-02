@@ -189,7 +189,23 @@ describe("2.5.8 S-258-92 — Kalanın Tamamını Tahsil Et / Öde carinin avans�
       const a = bekle(await k.admin.post(`${W}/invoices`, govde(id, 300, { kind: "purchase", issueDate: "2026-11-08" }))).id;
       bekle(await k.admin.post(`${W}/invoices/${f}/offsets`, { counterType: "invoice", counterId: a, amount: 300, date: "2026-11-08" }));
     };
-    for (const [ad, toplam, { once = [], pesin = 0, kart, sonra = [], yeni = toplam, tip = "customer" }, beklenen, kalan = 0] of [
+    // On birinci kontrol: geri verilen para hiç alınmamış gibidir — hangi borcu kapattıysa o açılır, Alacak Yaz ile birlikteyken bir kez düşer; formda silinen peşinin yerine öbür para girer.
+    const karttan = (plan, amount, date) => k.admin.post(`${W}/plans/${plan}/entries`, { kind: "in", amount: String(amount), date, method: "cash", cashForce: true, similarOk: true }).then(bekle);
+    const ikinciIs = async (id, { plan }) => {
+      bekle(await k.admin.post(`${W}/invoices`, govde(id, 600, { issueDate: "2026-11-07" })));
+      const b = bekle(await k.admin.post(`${W}/plans`, { name: "İkinci İş", registeredOn: "2026-11-07", total: "600", accountId: id, coversBalance: true, mode: "auto", count: "2", firstDue: "2026-11-09" })).id;
+      await karttan(plan, 300, "2026-11-10");
+      await karttan(b, 300, "2026-11-11");
+    };
+    for (const [ad, toplam, { once = [], pesin = 0, kart, sonra = [], yeni = toplam, tip = "customer", form = pesin }, beklenen, kalan = 0] of [
+      ["eski borcun 300'ü alınıp geri verildi, sonra ilk taksit karttan alındı", 900, { once: eski300, kart: 900, sonra: [id => kayit(id, "in", 300, "2026-11-10"), id => kayit(id, "out", 300, "2026-11-12"), (id, { plan }) => karttan(plan, 300, "2026-11-14")] }, 600, 300],
+      ["iki taksitli işin ikisinden de 300 alındı, ikincisininki geri verildi", 900, { kart: 900, sonra: [ikinciIs, id => kayit(id, "out", 300, "2026-11-12")] }, 600, 600],
+      ["300 alındı, 100 Alacak Yaz, 100 geri verildi", 900, { kart: 900, sonra: [id => kayit(id, "in", 300, "2026-11-10"), id => kayit(id, "credit", 100, "2026-11-11"), id => kayit(id, "out", 100, "2026-11-12")] }, 600],
+      ["300 Alacak Yaz parayla geri verildi", 900, { kart: 900, sonra: [id => kayit(id, "credit", 300, "2026-11-10"), id => kayit(id, "out", 300, "2026-11-12")] }, 900],
+      ["300 alınıp geri verildi, arada 100 Alacak Yaz", 900, { kart: 900, sonra: [id => kayit(id, "in", 300, "2026-11-10"), id => kayit(id, "credit", 100, "2026-11-11"), id => kayit(id, "out", 300, "2026-11-12")] }, 800],
+      ["tamamı ödendi, 200'ü geri verildi", 900, { kart: 900, sonra: [id => kayit(id, "in", 900, "2026-11-10"), id => kayit(id, "out", 200, "2026-11-12")] }, 200],
+      ["ondan 100'lük mal alındı, 300 alındı, 250 ödendi (100'ü malın)", 900, { kart: 900, tip: "both", sonra: [id => kayit(id, "in", 300, "2026-11-10"), async id => bekle(await k.admin.post(`${W}/invoices`, govde(id, 100, { kind: "purchase", issueDate: "2026-11-11" }))), id => kayit(id, "out", 250, "2026-11-12")] }, 750],
+      ["peşin 200, taksitlere 800 geldi; peşin satırı formda silindi", 900, { pesin: 200, form: 0, kart: 700, sonra: [id => kayit(id, "in", 800, "2026-11-10")] }, 100],
       ["taksitleri ödendi, 500 kapora daha verildi, tutar 1.500 oldu", 900, { kart: 900, yeni: 1500, sonra: [id => kayit(id, "in", 900, "2026-11-10"), id => kayit(id, "in", 500, "2026-11-12")] }, 100],
       ["300'lük alışla Mahsup Et, 300 eski borcu kapattı", 900, { once: eski300, kart: 900, tip: "both", sonra: [alisla, id => kayit(id, "in", 300, "2026-11-10")] }, 600],
       ["300 eski borç Alacak Yaz ile kapandı", 900, { once: eski300, kart: 900, sonra: [id => kayit(id, "credit", 300, "2026-11-10")] }, 900],
@@ -209,11 +225,11 @@ describe("2.5.8 S-258-92 — Kalanın Tamamını Tahsil Et / Öde carinin avans�
         const plan = bekle(await k.admin.post(`${W}/plans`, { name: "Taksit", registeredOn: "2026-11-06", total: String(kart), accountId: id, coversBalance: true, mode: "auto", count: "3", firstDue: "2026-11-08" })).id;
         k.server.clock.advance({ days: 8 });
         for (const is of sonra) { await is(id, { f: f.id, plan }); sonraki(); }
-        const { credit = 0, owed, offset = 0 } = bekle(await k.admin.post(`${W}/invoices/calc`, { ...govde(id, yeni), askCredit: true, existingId: f.id }));
-        const dugme = Math.round((yeni - credit - (owed?.amount || 0) - offset - pesin) * 100) / 100;
+        const { credit = 0, owed, offset = 0 } = bekle(await k.admin.post(`${W}/invoices/calc`, { ...govde(id, yeni, { pesin: form }), askCredit: true, existingId: f.id }));
+        const dugme = Math.round((yeni - credit - (owed?.amount || 0) - offset - form) * 100) / 100;
         assert.equal(dugme, beklenen);
         const d = bekle(await k.admin.get(`${W}/invoices/${f.id}`));
-        bekle(await k.admin.post(`${W}/invoices/${f.id}/edit`, { ...govde(id, yeni, { pesin: Math.round((dugme + pesin) * 100) / 100 }), number: d.number, updatedAt: d.updatedAt, cashForce: true, force: true }));
+        bekle(await k.admin.post(`${W}/invoices/${f.id}/edit`, { ...govde(id, yeni, { pesin: Math.round((dugme + form) * 100) / 100 }), number: d.number, updatedAt: d.updatedAt, cashForce: true, force: true }));
         assert.equal(await bakiye(id), kalan);
       });
     }
