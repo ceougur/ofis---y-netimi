@@ -2971,6 +2971,16 @@ class BakimB29(unittest.TestCase):
         # son taksitten 850: 800 + 50 → ilk taksit 50
         self.assertEqual(self.oku(bas + [dict(ay, tutar=85000, indirim_bicimi="son")])[1], {"kart:T": 5000})
 
+    def test_taksit_indirimi_devirli(self):
+        # Aralık'ta 3 × 400'lük kart, Ocak'ta 300 eşit indirim: her taksit 300 → 16.02'de 600, 16.03'te 900; devirli = devirsiz; fiş Ocak'ta 611 300
+        bas = [E._by29("B", "2026-12-05", "C1", 120000, "2026-12-20"), o("taksit_karti", "2026-12-06", id="T", cari="C1", kaynak="mevcut_borc", toplam=120000,
+                                                                        taksitler=[{"vade": f"2027-0{a}-15", "tutar": 40000} for a in (1, 2, 3)])]
+        son = [o("alacak_yaz", "2027-01-10", cari="C1", tutar=30000, neden="indirim", taksit_karti="T", indirim_bicimi="esit"), E.R("g1", "gecikmis", cari="C1", tarih="2027-02-16"),
+               E.R("g2", "gecikmis", cari="C1", tarih="2027-03-16"), E.MZ("mz", "2027-01-01", "2027-01-31")]
+        for dv in ([o("devir", K="2026-12-31")], []):
+            r = self.kos(bas + dv + son)["raporlar"]
+            self.assertEqual((r["g1"]["gecikmis"], r["g2"]["gecikmis"], r["mz"]["satirlar"]["611"]["bakiye"]), (60000, 90000, 30000), dv)
+
 
 class Dosyalar(unittest.TestCase):
     def test_senaryo_ve_beklenen_dosyalari_guncel(self):
