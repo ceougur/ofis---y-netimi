@@ -231,6 +231,8 @@ await step("T5 Stok: miktar = API; stok kartı hareketleri", async () => {
   ok((await text("[data-detail-balance]")) === "33 Adet", `stok kartı ${await text("[data-detail-balance]")}`);
   const moves = await page.$$eval(".entry-row strong.in, .entry-row strong.out", rows => rows.map(row => row.textContent.trim()));
   ok(moves.length === 2 && moves.includes("−7 Adet") && moves.includes("+40 Adet"), `hareketler ${moves.join(", ")}`);
+  const dates = await page.$$eval(".entry-row small", rows => rows.map(row => row.textContent.trim())); // S-258-138: cari kartındaki gibi gg.aa.yyyy
+  ok(dates.length === 2 && dates.every(date => /^\d{2}\.\d{2}\.\d{4}$/.test(date)), `hareketlerin tarihi ${dates.join(", ")}`);
   await amountsOneLine("[data-detail-balance], .entry-row > strong", "Stok kartı miktarları");
   await noOverflow("Stok kartı");
   await shot("06-stok-karti");
