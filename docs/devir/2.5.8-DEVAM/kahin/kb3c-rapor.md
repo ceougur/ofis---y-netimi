@@ -8,10 +8,13 @@ SÜREN KOŞU: öz testin tamamı (UTC). Bitince buraya yazılır.
 ## 2. Sayılar
 | Denetim | Sonuç |
 |---|---|
-| Bütün elle tablolar (var olan + k56), `TZ=UTC` ve `TZ=Europe/Istanbul` | iki saat diliminde de 16.131 geçen, 0 kalan |
-| Yalnız k56 (33 dosya), iki saat dilimi | 3.725 / 3.725 |
-| Rastgele k56, tohum 1–20 (saf hesap ↔ model) | 17.152 eşit, 0 fark; modelin yazmadığı 758 (732'si kararların değiştirmediği carinin taksit satırı, 26'sı iki yönlü cari) |
+| Bütün elle tablolar (var olan + k56), `TZ=UTC` ve `TZ=Europe/Istanbul` | iki saat diliminde de 16.149 geçen, 0 kalan |
+| Yalnız k56 (33 dosya), iki saat dilimi | 3.743 / 3.743 |
+| Rastgele k56, tohum 1–20 (saf hesap ↔ model) | 19.970 eşit, 0 fark; modelin yazmadığı 877 (851'i kararların değiştirmediği carinin taksit satırı, 26'sı iki yönlü cari) |
 | Var olan sekiz üretici sınıfı, tohum 1–3 | çıktı bakım 55'le bayt bayt aynı |
+
+**Önceki mutantlar:** dokuzu kalktı (298, 310, 312, 494, 502, 503, 506, 546, 550): gösterdikleri sayı S-258-71 ile artık yazılmıyor ya da o sayı artık başka yoldan hesaplanıyor; değerlerin kendisi elle tabloda duruyor. 409, 413, 417, 418 yeni Değersiz reddinin arkasında kalmıştı; iki elle müşteriyle (k56-14 ZI, ZJ) yeniden yakalanıyorlar.
+**Öz testin saf hesapları** yeni kararlara göre değişti: aynı günün parası (S-258-133), kaporalı satış (S-258-122), iki işaretli ödemede alınan para (Y56-31), Değersiz reddinin ikinci koşulu (S-258-27, S-258-99), iadeli kartta yazılmayan sütunlar (S-258-71).
 
 ### Yeni mutantlar (k56 elle tablolarında kırmızı hücre ve ilk neden)
 | Mutant | Kırmızı | İlk kırmızı (beklenen → mutant; TL) |
@@ -22,7 +25,7 @@ SÜREN KOŞU: öz testin tamamı (UTC). Bitince buraya yazılır.
 | 558 Mahsup Et son taksitten | 102 | MA gecikmiş 300 → 600 |
 | 559 kilitli iade en eski borca | 202 | YA K1 1. taksit 100 → 0 |
 | 560 kart en eski borçtan | 11 | KA 1. taksit 300 → yazılmıyor |
-| 561 Değersiz en eski borçtan | 23 | WE F1 açığı 0 → 1.100 |
+| 561 Değersiz en eski borçtan | 24 | WE F1 açığı 0 → 1.100 |
 | 562 Değersiz yazılmış borçta iade kabul | 22 | ZA iade ret → kabul |
 | 563 alış hep 320 | 3 | mizan 120: 6.000 → yazılmıyor |
 | 564 yalnız kendi ödemesi yeniden ölçülür | 6 | GD bakiye −10.000 → −6.000 |
@@ -50,13 +53,13 @@ SÜREN KOŞU: öz testin tamamı (UTC). Bitince buraya yazılır.
 | k56-11 | HB HE | — | HA HC HF HG HH HI | — |
 | k56-12 | — | BA BB BC BD BF | — | — |
 | k56-13 | WE WF WG WH WI WJ WL WM | — | WA WB WC WD WK WO | — |
-| k56-14 | ZA ZB ZC ZD ZE ZF ZG | — | — | ZS |
+| k56-14 | ZA ZB ZC ZD ZE ZF ZG ZI | — | — | ZJ ZS |
 | k56-15 | MM+MT+MD (mizan) | — | — | — |
 | k56-16 | OA OD OE OF | OB | — | OG |
 | k56-17 | — | OC | — | — |
 | k56-18 | GD GE | GC GF GG GH | — | — |
 
-Toplam: kırmızı 32, yazmıyor 49, dil yok 47, zaten doğruydu 2.
+Toplam: kırmızı 33, yazmıyor 49, dil yok 47, zaten doğruydu 3.
 
 ## 4. S-258-146 (senaryo DEĞİL; önce elle, sonra model)
 | Örnek | Elle: bakiye (borcumuz) | Model | Elle: gider | Model |
@@ -92,7 +95,7 @@ Girdi dosyaları (kahin-bakim-1, 2, 3-girdi), görev metni, `test/bagimsiz/cari/
 **Kural kaymaları:** (1) `git show f2e17b0c7 --stat` çıktısında o commit'in iletisinin GÖVDESİ istemeden göründü (iki yönlü müşteri sınamalarının sayıları; kural metni değil); hiçbir beklenen ondan alınmadı. (2) `YAPIM-ASAMASI.json`'un yalnız boyutuna bakıldı, içeriği okunmadı. Program kodu, programın testleri, `kos.mjs` ve sürücü açılmadı, koşulmadı.
 
 ## 9. Fark listesi
-Girdiyle açıklanmayan fark: 0. Her satırın eski değeri senaryonun `eskiBeklenen` alanındadır. Elle tabloda yer almayan model çıktısında da değişenler aynı carilerdedir; yeni yazılan `taksit<n>:kalan` satırları (Y56-21) ve kartlı, alışlı carilerin fatura açıkları (Y56-7) buna eklenir. Yeni beklenenler: k56-01 … k56-18 (33 dosya, 3.725 hücre).
+Girdiyle açıklanmayan fark: 0. Her satırın eski değeri senaryonun `eskiBeklenen` alanındadır. Elle tabloda yer almayan model çıktısında da değişenler aynı carilerdedir; yeni yazılan `taksit<n>:kalan` satırları (Y56-21) ve kartlı, alışlı carilerin fatura açıkları (Y56-7) buna eklenir. Yeni beklenenler: k56-01 … k56-18 (33 dosya, 3.743 hücre).
 
 **Değeri değişen elle beklenenler (85; TL):**
 | Senaryo | Anahtar | Eski | Yeni | Karar |
