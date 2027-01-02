@@ -1,0 +1,31 @@
+TAMAM sade: 450 al, 450 alacak, 100 geri (tek satış) => düğme 100 (doğru 100) düşen 450,350,0 | önce bakiye 100 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM sade2: 300 al, 100 Alacak Yaz, 300 geri => düğme 800 (doğru 800) düşen 100,0,0 | önce bakiye 800 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM sade3: 300 al, 100 Alacak Yaz, 100 geri => düğme 600 (doğru 600) düşen 300,0,0 | önce bakiye 600 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM iki satış: 450 al, 300 geri, 200 al => düğme 600 (doğru 600) düşen 300,0,0 | önce bakiye 1450 | sonra bakiye 850 fatura açığı 0 paid 
+  ?   iki satış E'siz: B taksidi 200 karttan, A taksidi 300 karttan, 200 cariden geri => düğme 600 (doğru undefined) düşen 300,0,0 | önce bakiye 1200 | sonra bakiye 600 fatura açığı 0 paid 
+TAMAM iade yazıldı, parası verildi (B faturası)  => düğme 600 (doğru 600) düşen 300,0,0 | önce bakiye 600 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM iade parası 200 kısmen => düğme 600 (doğru 600) düşen 300,0,0 | önce bakiye 600 | sonra bakiye 0 fatura açığı 0 paid 
+FARK  borç verildi 500 (Ödeme), A taksidi 300 => düğme 900 (doğru 600) düşen 0,0,0 | önce bakiye 1100 | sonra bakiye 200 fatura açığı 0 paid 
+TAMAM S-124: E 3000 vade 25.11, bugün 3000 ödedi, A 900, kart A => düğme 900 (doğru 900) düşen 0,0,0 | önce bakiye 900 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM S-124 + sonra 300 => düğme 600 (doğru 600) düşen 300,0,0 | önce bakiye 600 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM S-124 + sonra 300 cari => düğme 600 (doğru 600) düşen 300,0,0 | önce bakiye 600 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM S-124 + tutar 1200 => düğme 1200 (doğru 1200) düşen 0,0,0 | önce bakiye 900 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM S-124 alacak: E 3000 vade 25.11, alacak 3000 önce => düğme 900 (doğru 900) düşen 0,0,0 | önce bakiye 900 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM eski taksitli B 600 vade 01.12, 200 önce öd => düğme 900 (doğru 900) düşen 0,0,0 | önce bakiye 1300 | sonra bakiye 400 fatura açığı 0 paid 
+TAMAM eski taksitli B 600 vade 01.12, 200 önce cari => düğme 900 (doğru 900) düşen 0,0,0 | önce bakiye 1300 | sonra bakiye 400 fatura açığı 0 paid 
+FARK  SMM kartlı 300 öd => {"ok":false,"error":"Carinin taksitlendirilebilecek borcu 720,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin.","code":"cover-exceeds","free":720}
+
+400 
+FARK  alış kartlı => {"ok":false,"error":"Bu carinin taksitlendirilecek borcu yok (bakiye sıfır ya da borcun tamamı zaten bir taksit kartında). Yeni satış ya da hizmet için \"Yeni borç\" seçin."}
+
+400 !== 200
+
+  ?   both: alacak 100 => düğme 800 (doğru undefined) düşen 0,100,0 | önce bakiye 800 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM both: alış 300 kendiliğinden => düğme 900 (doğru 900) düşen 0,0,0 | önce bakiye 600 | sonra bakiye -300 fatura açığı 0 paid 
+TAMAM both: alış 300 ödendi cariden, 300 taksit => düğme 600 (doğru 600) düşen 300,0,0 | önce bakiye 600 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM customer alış 300 ödendi cariden, 300 taksit => düğme 600 (doğru 600) düşen 300,0,0 | önce bakiye 600 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM both: alış 300 peşin 300, 300 taksit => düğme 600 (doğru 600) düşen 300,0,0 | önce bakiye 600 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM both: alış 300 kısmi 200 cari öde, 300 karttan => düğme 600 (doğru 600) düşen 300,0,0 | önce bakiye 500 | sonra bakiye -100 fatura açığı 0 paid 
+TAMAM alacak mahsup 100 (entry) => düğme 800 (doğru 800) düşen 0,100,0 | önce bakiye 800 | sonra bakiye 0 fatura açığı 0 paid 
+  ?   alacak 300'ün 100'ü mahsup, E 300 => düğme 800 (doğru undefined) düşen 0,100,0 | önce bakiye 900 | sonra bakiye 100 fatura açığı 0 paid 
+[kos] çıkış 0

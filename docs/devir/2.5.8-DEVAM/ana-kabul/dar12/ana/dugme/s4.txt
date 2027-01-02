@@ -1,0 +1,6 @@
+TAMAM çek 300 alındı => düğme 600 (doğru 600) düşen 300,0,0 | önce bakiye 600 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM çek 300 alındı, karşılıksız => düğme 900 (doğru 900) düşen 0,0,0 | önce bakiye 900 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM çek 300 karşılıksız, 300 nakit geldi => düğme 600 (doğru 600) düşen 300,0,0 | önce bakiye 600 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM kendi çeki 200, kart 700, 300 öd => düğme 600 (doğru 600) düşen 300,0,0 | önce bakiye 400 | sonra bakiye undefined fatura açığı undefined  
+TAMAM kendi çeki 200 karşılıksız, 300 öd => düğme 600 (doğru 600) düşen 300,0,0 | önce bakiye 600 | sonra bakiye undefined fatura açığı undefined  
+[kos] çıkış 0

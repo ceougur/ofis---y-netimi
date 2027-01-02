@@ -1,0 +1,16 @@
+TAMAM soru1: 300 al 300 ver [900] => düğme 900 (doğru 900) düşen 0,0,0 | önce bakiye 900 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM soru2: 300 + 100 ind [500] => düğme 500 (doğru 500) düşen 300,100,0 | önce bakiye 500 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM 141: eski 300 ödendi [900] => düğme 900 (doğru 900) düşen 0,0,0 | önce bakiye 900 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM a: E öd, geri ver, sonra A taksidi karttan 300 [600, bakiye 300] => düğme 600 (doğru 600) düşen 300,0,0 | önce bakiye 900 | sonra bakiye 300 fatura açığı 0 paid 
+TAMAM b: A taksidi karttan 300, sonra E öd geri ver [600, bakiye 300] => düğme 600 (doğru 600) düşen 300,0,0 | önce bakiye 900 | sonra bakiye 300 fatura açığı 0 paid 
+TAMAM c: karttan 300, karttan geri 300 [900] => düğme 900 (doğru 900) düşen 0,0,0 | önce bakiye 900 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM d: karttan 300, cariden geri 300 [900] => düğme 900 (doğru 900) düşen 0,0,0 | önce bakiye 900 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM e: Alacak Yaz 300, 300 parayla geri verildi [900] => düğme 900 (doğru 900) düşen 0,0,0 | önce bakiye 900 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM f: 300 al ver al [600] => düğme 600 (doğru 600) düşen 300,0,0 | önce bakiye 600 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM g: iki kart, B taksidi öd + cariden iade, A taksidi 300 [600, bakiye 900] => düğme 600 (doğru 600) düşen 300,0,0 | önce bakiye 1500 | sonra bakiye 900 fatura açığı 0 paid 
+TAMAM h: pesin 200 silinip yeniden; 800 para geldi [100] => düğme 100 (doğru 100) düşen 800,0,0 | önce bakiye -100 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM h2: aynı, peşin formda [0] => düğme 0 (doğru 0) düşen 700,0,0 | önce bakiye -100 | sonra bakiye -100 fatura açığı 0 paid 
+TAMAM i: kapora 500 önce, kart 400, 133.33 öd [266.67] => düğme 266.67 (doğru 266.67) düşen 633.33,0,0 | önce bakiye 266.67 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM j: kapora 500 önce, kart 400, 500 geri [900] => düğme 900 (doğru 900) düşen 0,0,0 | önce bakiye 900 | sonra bakiye 0 fatura açığı 0 paid 
+TAMAM k: iade %20 (180) [720] => düğme 720 (doğru 720) düşen 180,0,0 | önce bakiye 720 | sonra bakiye undefined fatura açığı undefined  {"ok":false,"error":"Bu faturanın 1 iade faturası var; düzenlenmez. Önce iadeleri iptal edin.","code":"invoice-locked"}
+[kos] çıkış 0

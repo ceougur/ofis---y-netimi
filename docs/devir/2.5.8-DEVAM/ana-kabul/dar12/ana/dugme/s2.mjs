@@ -1,0 +1,35 @@
+import { tablo } from "./ortak.mjs";
+const A = (o = {}) => ["05.11", "inv", "A", 900, o], K = (t = 900, o) => ["06.11", "kart", "K", t, o];
+const E = (due = "07.11", t = 300) => ["25.09", "debt", t, { due }];
+const S = {
+ "ikiz a (E hiç ödenmedi)": { dogru: 600, adim: [E(), A(), K(), ["14.11", "kgir", "K", 300]] },
+ "A'ya bağlı tahsilat 300, E öd + geri": { dogru: 600, adim: [E(), A(), K(), ["08.11", "in", 300, { bag: "A" }], ["10.11", "in", 300], ["12.11", "out", 300]] },
+ "ikiz e (alacak yok)": { dogru: 900, adim: [A(), K()] },
+ "kart E+A 1200, 300 öd": { dogru: 900, adim: [E(), A(), K(1200), ["10.11", "in", 300]] },
+ "kart E+A 1200, 600 öd": { dogru: 600, adim: [E(), A(), K(1200), ["10.11", "in", 600]] },
+ "kart E+A 1200, 600 öd 300 geri": { dogru: 900, adim: [E(), A(), K(1200), ["10.11", "in", 600], ["12.11", "out", 300]] },
+ "kart E+A 1200, 600 öd 100 ind, tutar 1000": { adim: [E(), A(), K(1200), ["10.11", "in", 600], ["11.11", "ind", "K", 100]], yeni: 1000 },
+ "kart E+A 1200, 600 karttan 300 karttan geri": { dogru: 900, adim: [E(), A(), K(1200), ["10.11", "kgir", "K", 600], ["12.11", "kver", "K", 300]] },
+ "tutar 900->600, 300 öd": { dogru: 300, adim: [A(), K(), ["10.11", "in", 300]], yeni: 600 },
+ "tutar 900->600, 300 öd, E 300 vade 7": { dogru: 600, adim: [E(), A(), K(), ["10.11", "in", 300]], yeni: 600 },
+ "tutar 900->1200, 300 karttan": { dogru: 900, adim: [A(), K(), ["10.11", "kgir", "K", 300]], yeni: 1200 },
+ "tutar 900->1200, 300+ind 100": { dogru: 800, adim: [A(), K(), ["10.11", "in", 300], ["11.11", "ind", "K", 100]], yeni: 1200 },
+ "tutar 900->1200, credit 100": { dogru: 1100, adim: [A(), K(), ["10.11", "credit", 100]], yeni: 1200 },
+ "ind 100 tek": { dogru: 800, adim: [A(), K(), ["11.11", "ind", "K", 100]] },
+ "ind 100 + 300 al ver": { dogru: 800, adim: [A(), K(), ["09.11", "ind", "K", 100], ["10.11", "in", 300], ["12.11", "out", 300]] },
+ "ind 100 + credit 200 + 300 al": { dogru: 300, adim: [A(), K(), ["09.11", "ind", "K", 100], ["10.11", "credit", 200], ["11.11", "in", 300]] },
+ "iki kart ind B'de 100": { dogru: 900, adim: [A(), K(), ["07.11", "inv", "B", 600], ["07.11", "kart", "KB", 600, { first: "09.11" }], ["10.11", "ind", "KB", 100]] },
+ "iki kart ind A 90 B 60, 300 cari": { dogru: 510, adim: [A(), K(), ["07.11", "inv", "B", 600], ["07.11", "kart", "KB", 600, { first: "09.11" }], ["10.11", "ind", "K", 90], ["10.11", "ind", "KB", 60], ["11.11", "in", 300]] },
+ "kapora 500 + kart 400 + 400 cari": { dogru: 0, adim: [["03.11", "in", 500], A(), K(400), ["10.11", "in", 400]] },
+ "aynı gün önce kapora 500, kart 400": { dogru: 400, adim: [["05.11", "in", 500], A(), K(400)] },
+ "kapora 500, E 300 (vade 25.12)": { adim: [E("25.12"), ["03.11", "in", 500], A(), K(700)] },
+ "kapora 500 tam 900 al, tutar 1200": { dogru: 300, adim: [["03.11", "in", 500], A(), K(400), ["10.11", "in", 400]], yeni: 1200 },
+ "peşin 200->0, 300 öd": { dogru: 600, adim: [A({ pesin: 200 }), K(700), ["10.11", "in", 300]], form: { pesin: 0 } },
+ "peşin 200->0, 700 öd": { dogru: 200, adim: [A({ pesin: 200 }), K(700), ["10.11", "in", 700]], form: { pesin: 0 } },
+ "peşin 200->100, 800 öd": { dogru: 0, adim: [A({ pesin: 200 }), K(700), ["10.11", "in", 800]], form: { pesin: 100 } },
+ "peşin 900 kart yok 200 in": { dogru: 0, adim: [A({ pesin: 900 }), ["10.11", "in", 200]] },
+ "vade 30.12 fatura, 300 öd": { dogru: 600, adim: [A({ due: "30.12" }), K(), ["10.11", "in", 300]] },
+ "vade 30.12, kısmi kart 600, 300 öd": { dogru: 600, adim: [A({ due: "30.12" }), K(600), ["10.11", "in", 300]] },
+ "vade 30.12, E 300 25.12, 900 öd": { dogru: 0, adim: [E("25.12"), A({ due: "30.12" }), K(900, { first: "08.11", count: 1 }), ["10.11", "in", 900]] },
+};
+await tablo(S);
