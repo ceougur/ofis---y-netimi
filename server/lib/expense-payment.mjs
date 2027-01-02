@@ -192,9 +192,11 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
     const shares = new Map();
     for (const { line, by } of marked) {
       const pay = cents(line.debit);
-      // Yazılırken işaretlenen ödeme, aynı gün kendisinden sonra yazılan işaretli ödeme daha yokken ölçülür.
-      const open = by === "create" ? Math.min(pay, payableAt(accountId, line.date, line.id, lines.filter(row => !ids.has(row.id) || shares.has(row.id))).open) : pay - markableOf(accountId, line.id, line.date, pay, lines).expense;
-      const kept = keep(line.id, open, by);
+      // Kendisinden sonraki işaretli ödemeler daha yokken: yazılırken işaretlenen ödeme hep böyle ölçülür (aynı gün yazılan sonraki ödeme).
+      const placed = () => lines.filter(row => !ids.has(row.id) || shares.has(row.id) || row.id === line.id);
+      const markedOpen = given => pay - markableOf(accountId, line.id, line.date, pay, given).expense;
+      const open = by === "create" ? Math.min(pay, payableAt(accountId, line.date, line.id, placed()).open) : markedOpen(lines);
+      const kept = keep(line.id, open, by, () => markedOpen(placed()));
       shares.set(line.id, open);
       lines = kept > 0 ? lines.map(row => (row.id === line.id ? { ...row, debit: kept / 100, debtFirst: true, keepMoney: true } : row)) : lines.filter(row => row.id !== line.id);
     }
@@ -221,11 +223,11 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
     const lock = [period?.lockedUntil?.() || "", period?.devirBase?.() || ""].sort().at(-1);
     const rows = new Map(rowsOf(store.all("SELECT id FROM account_entries WHERE account_id = ? AND expense_open_minor >= 0", accountId).map(row => row.id)).map(row => [row.id, row]));
     const others = [];
-    const after = orderedShares(accountId, (id, next, by) => {
+    const after = orderedShares(accountId, (id, next, by, alone) => {
       const row = rows.get(id);
       if (id === paymentId || !row) return own || !row ? next : Number(row.expenseOpen);
       const was = Number(row.expenseOpen);
-      const moves = next !== was && before.some(shares => shares?.get(id) === was) && !(lock && row.date <= lock) && !(undo && lastShareOp(id) !== "resplit") && (by !== "create" || (next - was) * sign > 0);
+      const moves = next !== was && before.some(shares => shares?.get(id) === was) && !(lock && row.date <= lock) && !(undo && lastShareOp(id) !== "resplit") && (by === "create" ? (next - was) * sign > 0 : undo || alone() !== was);
       if (moves) others.push({ row, was, next });
       return moves ? next : was;
     }, { wanted });
