@@ -57,6 +57,7 @@ Seyrek durumlar (bakiye her birinde doğrudur):
 - Hem alıp hem sattığınız müşteride iadeden doğan alacak dururken ikinci bir iade gelirse faturalardan biri açık görünebilir.
 - Hem alıp hem sattığınız müşteride, yılı kilitledikten ya da devrettikten sonra geçen yılın işi tümüyle geri gelirse o işin taksit kartında bir miktar borç kalabilir ve Gecikmiş Borç o kadar eksik çıkar.
 - Aynı gün iki taksitli satış yapıp ikisine ayrı kapora aldıysanız ve kaporalardan birini sildiyseniz kartları yeniden taksitlendirdikten sonra tutarları gözden geçirin.
-- Gider Ödemesi'yle kapattığınız borcun tarihini sonradan ileri alırsanız ya da o borcu silerseniz ödemenin gideri kendiliğinden değişmez; kutuyu kaldırıp yeniden koyun.
+- Gider Ödemesi'yle kapattığınız borcun tarihini sonradan ileri alırsanız ya da o borcu silerseniz ödemenin gideri kendiliğinden değişmez; kutuyu kaldırıp yeniden koyun. Aynı kişiye birden çok Gider Ödemesi yapıp kutuları karışık sırayla koyduysanız ve bakiye beklediğiniz gibi değilse son ödemenin kutusunu kaldırıp yeniden koyun.
+- Güncellemeden önce tutarını değiştirdiğiniz taksitli işi olan, iki ya da daha çok borçlu müşteride Gecikmiş Borç fazla ya da eksik çıkabilir.
 - İki faturası iki ayrı taksit kartına bölünmüş müşteriden yeni yılda gelen iade öbür işin taksidinden düşebilir.
 - Listeden sıra numarasıyla yapıştırılmış telefon ("5- 0532 …") yanlış numara sayılabilir; baştaki sayıyı silin.
