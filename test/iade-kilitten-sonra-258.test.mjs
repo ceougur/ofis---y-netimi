@@ -42,6 +42,8 @@ const tekKart = tutar => kart("04.09", tutar, [["25.01", tutar]]);
 Object.assign(H, {
   "iki faturası bir kartta, ikincisinden 200 iade": { adim: [...ikiFatura, tekKart(600), ...obur, iade("10.01", 1, 200)], bekle: [[300, 1000, 1000, 1000], [400], [300, 300]] },
   "iki faturası bir kartta, birincisinden 100, ikincisinden 200 iade": { adim: [...ikiFatura, tekKart(600), ...obur, iade("10.01", 0, 100), iade("12.01", 1, 200)], bekle: [[300, 900, 900, 900], [300], [300, 300]] },
+  // S-258-134 = A: birinci iade yıl açıkken kartı 500'e indirdi; ikinci faturanın kartta 350'lik payı durur, 300'ün tamamı bu karttan düşer (iptal hücresi yalnız yeni yılın iadesini geri alır).
+  "iki faturası bir kartta, yıl içinde birincisinden 100, sonra ikincisinden 300 iade": { adim: [...ikiFatura, tekKart(600), ...obur, iade("01.10", 0, 100), elle("02.10", (p, o) => { o.i = []; }), iade("10.01", 1, 300)], bekle: [[300, 800, 800, 800], [200], [300, 300]] },
   "iki faturası bir kartta, birincisi önceden 200 ödenmiş, ondan 150 iade": { adim: [parcaliFatura("01.09", 250, "05.12"), parcaliFatura("02.09", 350, "25.01"), parcaliFatura("03.09", 600, "15.12"), kart("04.09", 600, [["15.12", 300], ["06.02", 300]]), tahsilat("05.09", 200), kart("06.09", 400, [["25.01", 400]]), iade("10.01", 0, 150)], bekle: [[200, 850, 850, 850], [200, 300], [350]] },
   "iki borcu bir kartta, birincisi (400) bölünmemiş ve ödenmiş, ondan 200 iade": { adim: [parcaliFatura("01.09", 350, "20.09"), kart("02.09", 350, [["15.12", 350]]), parcaliFatura("04.09", 400, "05.11"), borcYaz("06.09", 600), kart("06.09", 1000, [["25.01", 300], ["15.02", 300]]), tahsilat("10.09", 600), iade("10.01", 1, 200)], bekle: [[0, 250, 550, 550], [0], [250, 300]] },
 });

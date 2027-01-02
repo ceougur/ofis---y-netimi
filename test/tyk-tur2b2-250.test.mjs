@@ -48,19 +48,19 @@ describe("Ç5-B tur 2b-2 — S95 / S97 / S102 / S103 (karşı yönlü kalemler, 
     assert.equal(r.invoices.get("A").state, "paid", "fatura durumu: alış Ödendi");
     assert.equal(sigma(r), balanceOf(docs, lines));
   });
-  it("S97 = A: aynı gün Borç 1.000 + Alacak 300 + tahsilat 1.000 ⇒ Alacak 0 + müşterinin 300 avansı; ERTESİ gün tahsilat ⇒ Alacak 300 açık (S95; D 10.11 18:25 (1))", () => {
+  it("S-258-133 = A (S97 = A'nın yerine): aynı gün Borç 1.000 + Alacak 300 + tahsilat 1.000 ⇒ ERTESİ gün tahsilattaki gibi: Borç ödendi, Alacak 300 açık (S95)", () => {
     for (const order of [["B", "Y", "P"], ["P", "Y", "B"]]) {
       const all = { B: borc("B", "2026-06-01", 1000), Y: alacak("Y", "2026-06-01", 300), P: tahsilat("P", "2026-06-01", 1000) };
       const r = build({ lines: order.map(k => all[k]), today: "2026-06-10" });
-      assert.deepEqual([left(r, "B"), left(r, "Y"), left(r, "P")], [0, 0, 300], `aynı gün (yazım sırası ${order.join(" → ")})`);
+      assert.deepEqual([left(r, "B"), left(r, "Y"), left(r, "P")], [0, 300, 0], `aynı gün (yazım sırası ${order.join(" → ")})`);
     }
     const r = build({ lines: [borc("B", "2026-06-01", 1000), alacak("Y", "2026-06-01", 300), tahsilat("P", "2026-06-02", 1000)], today: "2026-06-10" });
     assert.deepEqual([left(r, "B"), left(r, "Y"), left(r, "P")], [0, 300, 0], "ertesi gün: Alacak 300 açık ('Ödenecek Borç'), avans yok");
   });
-  it("S102 = A: 01.06 Borç 1.000 · 02.06 Alacak X 300 · 03.06 Alacak Y 300 + aynı gün tahsilat 1.000 ⇒ X 300 açık, Y 0, müşterinin avansı 300", () => {
+  it("S-258-133 = A (S102 = A'nın yerine): 01.06 Borç 1.000 · 02.06 Alacak X 300 · 03.06 Alacak Y 300 + aynı gün tahsilat 1.000 ⇒ Borç ödendi, X 300 ve Y 300 açık", () => {
     const lines = [borc("B", "2026-06-01", 1000), alacak("X", "2026-06-02", 300), alacak("Y", "2026-06-03", 300), tahsilat("P", "2026-06-03", 1000)];
     const r = build({ lines, today: "2026-06-10" });
-    assert.deepEqual([left(r, "B"), left(r, "X"), left(r, "Y"), left(r, "P")], [0, 300, 0, 300]);
+    assert.deepEqual([left(r, "B"), left(r, "X"), left(r, "Y"), left(r, "P")], [0, 300, 300, 0]);
     assert.equal(sigma(r), balanceOf([], lines));
   });
   it("S102 iki önceki gün: en YENİ önceki gün netleşmesi önce geri alınır (01.06 B 1.000 · 02.06 X 300 · 03.06 Y 300 · 04.06 tahsilat 700 ⇒ Y 300 açık, X 0)", () => {

@@ -1407,15 +1407,16 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     for (const { card, parts } of holders) {
       const id = `${card.planId}|${target.key}`;
       if (coverShare.has(id) || parts.every(([key]) => key === target.key)) continue;
-      // Taksitlerin aldığı paylar sırayla; taksitleri aşanı bölünmemiş kısımdır.
-      let room = card.installments.reduce((sum, inst) => sum + inst.amount, 0);
+      // Taksitlerin aldığı paylar sırayla; taksitleri aşanı bölünmemiş kısımdır. Paylar kartın açıldığı andadır: önceki iadelerin kestiği tutar toplama geri eklenir, faturanın kendi iadeleri kendi payından düşer.
+      const cuts = returnCutsOf(input).filter(row => row.cuts.has(card.planId));
+      let room = card.installments.reduce((sum, inst) => sum + inst.amount, 0) + cuts.reduce((sum, row) => sum + row.cuts.get(card.planId), 0);
       let share = 0;
       for (const { key, take } of forced.get(card.planId).entries) {
         const part = Math.min(take, room);
         room -= part;
         if (key === target.key) share += part;
       }
-      coverShare.set(id, share);
+      coverShare.set(id, Math.max(0, share - cuts.reduce((sum, row) => (row.original === target.invoiceId ? sum + row.cuts.get(card.planId) : sum), 0)));
     }
     return holders.map(({ card }) => card);
   };
@@ -2009,8 +2010,8 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     const list = listFor(target, true);
     if (!list.includes(target)) list.push(target);
   };
-  // S95 = A, S102 = A: bağsız ödeme kendi tarafının borçlarını olağan sırasıyla kapatır; önceki günlerde karşı tarafla netleşmiş tutar da sıradadır. Borcun açık kısmı yetmezse netleşmesi geri alınır
-  // (en yenisi önce); böylece açılan karşı kalemler ödeme bitince kalanlarla yeniden netleşir. O günün netleşmesi yerinde kalır (S97 = A). Kart açılırken borçtan düşülmüş netleşme (kart kalanı
+  // S95 = A, S102 = A: bağsız ödeme kendi tarafının borçlarını olağan sırasıyla kapatır; karşı tarafla netleşmiş tutar da, o gün netleşmiş olsa bile, sıradadır (S-258-133 = A; S97 ve S102'nin aynı gün istisnası kalktı). Borcun açık kısmı yetmezse netleşmesi geri alınır
+  // (en yenisi önce); böylece açılan karşı kalemler ödeme bitince kalanlarla yeniden netleşir. Kart açılırken borçtan düşülmüş netleşme (kart kalanı
   // taşır) en son çözülür.
   const payOwn = (item, list, against) => {
     const [own, other] = item.sign < 0 ? ["debit", "credit"] : ["credit", "debit"];
@@ -2018,7 +2019,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     const freed = new Set();
     for (const late of [false, true]) {
       // 2.5.2 KİLİT TUR 4b-2 (S-KS35-6 = A): Mahsup Et'in kilitle kesilen kısmının kalemi kilitli dönemdeki (≤ L) netleşmeyi geri almaz — kilit anındaki kapanış yerinde kalır.
-      const loose = row => row.date < item.born && !(item.offsetCut && row.date <= item.lockDay) && Boolean(row.card) === late;
+      const loose = row => !(item.offsetCut && row.date <= item.lockDay) && Boolean(row.card) === late;
       const lent = new Map();
       let need = whole ? Infinity : item.left;
       for (const debt of matched[own]) {
