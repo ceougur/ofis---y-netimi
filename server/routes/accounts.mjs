@@ -1693,7 +1693,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         if (expense) {
           // Gider Ödemesi (S-PG-3): önce ödeme gününün sonundaki açık borç kapanır (A), kalanı gider karşılığı olur (K). Karşılık önce yazılır; Kasa / banka / kilit reddi ikisini de geri alır.
           const payMinor = Math.round(input.amount * 100);
-          const openMinor = Math.min(payMinor, expenses.openPayableAt(account.id, input.date));
+          const openMinor = Math.min(payMinor, expenses.openPayableAt(account.id, input.date).open);
           Object.assign(extra, { id: newId("aentry"), createdAt: now(), glReason: expense.code, expenseOpenMinor: openMinor });
           expenses.writePair(user, { id: extra.id, accountId: account.id, date: input.date, note: input.note, createdAt: extra.createdAt }, { kMinor: payMinor - openMinor, openMinor, code: expense.code, op: "create" });
           expenseWritten = { amount: roundMoney((payMinor - openMinor) / 100), open: roundMoney(openMinor / 100) };
@@ -1834,7 +1834,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
           const payment = { id: previous.id, accountId: party.id, date: input.date, note: input.note, createdAt: previous.createdAt };
           if (expense.mode === "clear") expenses.mark(user, payment, { kMinor: 0, openMinor: -1, code: "", op: "clear" });
           else {
-            const openMinor = cariChange ? Math.min(payMinor, expenses.openPayableAt(party.id, input.date, previous.id)) : expense.mode === "keep" ? Number(previous.expenseOpen) : payMinor - expenses.markableOf(party.id, previous.id, input.date, payMinor).expense;
+            const openMinor = cariChange ? Math.min(payMinor, expenses.openPayableAt(party.id, input.date, previous.id).open) : expense.mode === "keep" ? Number(previous.expenseOpen) : payMinor - expenses.markableOf(party.id, previous.id, input.date, payMinor).expense;
             const kMinor = Math.max(0, payMinor - openMinor);
             expenses.mark(user, payment, { kMinor, openMinor, code: expense.code, op: expense.mode === "set" ? "mark" : "update" });
             step.expenseWritten = { amount: roundMoney(kMinor / 100), open: roundMoney((payMinor - kMinor) / 100) };
@@ -2155,7 +2155,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       const { expense, received, returned, others } = expenses.previewOf(account.id, { id: paymentId, date, payMinor: Math.round(amount * 100), on });
       return ok(res, { date, ...(on ? { expense: expense / 100, received: received / 100, ...(returned ? { returned: returned / 100 } : {}) } : {}), ...othersOf(others) });
     }
-    const { open, received } = expenses.payableAt(account.id, date);
+    const { open, received } = expenses.openPayableAt(account.id, date);
     const amount = parseAmount(url.searchParams.get("amount"));
     ok(res, { date, open: open / 100, received: received / 100, ...(amount > 0 ? othersOf(expenses.previewOf(account.id, { id: "", date, payMinor: Math.round(amount * 100), on: true }).others) : {}) });
   });

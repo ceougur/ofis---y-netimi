@@ -14,6 +14,7 @@ const cents = value => Math.round((Number(value) || 0) * 100);
 const PROBE = Object.freeze({ id: "expense-probe", origin: "account", kind: "out", at: "9999-12-31T23:59:59.999Z", label: "", note: "", method: "cash", sourceId: "", debit: 1e12, credit: 0, debtFirst: true, measure: true });
 // Ön izlemedeki yeni ödeme (yazılmaz): günün son kaydı, gerçek satır gibi.
 const NEW_PAYMENT = Object.freeze({ ...PROBE, id: "expense-new", debtFirst: false, measure: false });
+const UNMARKED = "*"; // orderedShares: kutusuz ödemelerin hiçbiri yokken
 const ADVANCE_TYPES = new Set(["supplier", "other"]);
 /** Karşılığı girilmemiş ödemenin görünen adı (Vade Takip, Nakit Akış, takvim, zil — S-PG-6). */
 export const ADVANCE_LABEL = "Verilen Avans (Karşılığı Girilmedi)";
@@ -81,7 +82,15 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
     const result = buildObligations(input().withExtras(settle, input().obligationExtras(accountId, null, { history: "all" }), accountId));
     return { open: spent(result, PROBE.id, closure => !isMoney(closure)), received: spent(result, PROBE.id, isMoney) };
   }
-  const openPayableAt = (accountId, date, exceptId = "") => payableAt(accountId, date, exceptId).open;
+  /**
+   * Yeni işaretli ödemenin gününde açık borcumuz: ondan önceki işaretli ödemeler sıradaki ölçüleriyle yerindeyken (orderedShares). Kutusu sonradan konmuş ödemenin kapattığı mal, yeni ödeme yazılırken
+   * bir daha açık sayılmaz. Sıralı ölçünün olmadığı caride payableAt'in kendisi.
+   */
+  function openPayableAt(accountId, date, exceptId = "") {
+    const seen = {};
+    orderedShares(accountId, storedShares(accountId), { wanted: { id: "", date, payMinor: cents(PROBE.debit), on: true }, withoutId: exceptId, seen });
+    return seen.own || payableAt(accountId, date, exceptId);
+  }
   /** Ödemenin bugün açık kalan (karşılığı girilmemiş) kısmı (kuruş); kalemi yoksa 0. */
   const openAdvanceOf = (accountId, paymentId) => sumOf(buildObligations(input().accountInput(accountId, today(), linesOf(accountId))), item => item.lineId === paymentId && item.side === "receivable" && item.kind === "payment");
 
@@ -176,9 +185,9 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
    * para borç kalır (S-255-37 = A). Cariden para alınmamışsa (sıra sonucu değiştirmez) ve iadesi olan caride (ölçü bugünkü gibi kalır) null: gündelik caride ek hesap yok.
    * wanted: daha yazılmamış kutu (ön izleme) — { id ('' = yeni ödeme), date, payMinor, on }. withoutId: o ödeme hiç yokmuş gibi.
    */
-  function orderedShares(accountId, keep, { wanted = null, withoutId = "" } = {}) {
+  function orderedShares(accountId, keep, { wanted = null, withoutId = "", seen = null } = {}) {
     const own = wanted ? wanted.id || NEW_PAYMENT.id : "";
-    const stored = linesOf(accountId).filter(line => !withoutId || (line.id !== withoutId && !(line.origin === "expense" && line.sourceId === withoutId)));
+    const stored = linesOf(accountId).filter(line => withoutId === UNMARKED ? !(line.origin === "account" && line.kind === "out" && !line.debtFirst) : !withoutId || (line.id !== withoutId && !(line.origin === "expense" && line.sourceId === withoutId)));
     const all = !wanted ? stored : [...stored.filter(line => !(line.origin === "expense" && line.sourceId === own)), ...(wanted.id ? [] : [NEW_PAYMENT])].map(line => (line.id === own ? { ...line, date: wanted.date, debit: wanted.payMinor / 100, debtFirst: wanted.on } : line));
     // Devredilmiş yılda alınmış para açılış satırlarının içinde taşınır; geri verilmemiş kalanını aynı ölçü söyler.
     const opening = store.get("SELECT MIN(date) AS date FROM account_entries WHERE account_id = ? AND devir_run <> ''", accountId)?.date || "";
@@ -195,7 +204,9 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
       // Kendisinden sonraki işaretli ödemeler daha yokken: yazılırken işaretlenen ödeme hep böyle ölçülür (aynı gün yazılan sonraki ödeme).
       const placed = () => lines.filter(row => !ids.has(row.id) || shares.has(row.id) || row.id === line.id);
       const markedOpen = given => pay - markableOf(accountId, line.id, line.date, pay, given).expense;
-      const open = by === "create" ? Math.min(pay, payableAt(accountId, line.date, line.id, placed()).open) : markedOpen(lines);
+      const payable = by === "create" ? payableAt(accountId, line.date, line.id, placed()) : null;
+      if (seen && line.id === own) seen.own = payable;
+      const open = payable ? Math.min(pay, payable.open) : markedOpen(lines);
       const kept = keep(line.id, open, by, () => markedOpen(placed()));
       shares.set(line.id, open);
       lines = kept > 0 ? lines.map(row => (row.id === line.id ? { ...row, debit: kept / 100, debtFirst: true, keepMoney: true } : row)) : lines.filter(row => row.id !== line.id);
@@ -206,10 +217,13 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
    * Değişiklikten önceki ölçüler; öbür ödemeler yazılı paylarıyla durur. unmarkedId (kutusu daha konmamış ödeme): öbürlerinin payı o ödemenin bugünkü hâline de, hiç yazılmamış hâline de
    * uyuyor olabilir (kutusuz eklenen ödeme öbürlerini yeniden ölçmez).
    */
-  function sharesBefore(accountId, unmarkedId = "") {
+  const storedShares = accountId => {
     const stored = new Map(store.all("SELECT id, expense_open_minor AS open FROM account_entries WHERE account_id = ? AND expense_open_minor >= 0", accountId).map(row => [row.id, Number(row.open)]));
-    const keep = id => stored.get(id);
-    return [orderedShares(accountId, keep), unmarkedId ? orderedShares(accountId, keep, { withoutId: unmarkedId }) : null];
+    return id => stored.get(id);
+  };
+  function sharesBefore(accountId, unmarkedId = "") {
+    const keep = storedShares(accountId);
+    return [orderedShares(accountId, keep), ...(unmarkedId ? [unmarkedId, UNMARKED].map(withoutId => orderedShares(accountId, keep, { withoutId })) : [])];
   }
   /** Son gider izi; not ya da tür düzeltmesi ("update") payı değiştirmez, sayılmaz. */
   const lastShareOp = id => opsOf(id).find(op => op !== "update");
@@ -227,7 +241,7 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
       const row = rows.get(id);
       if (id === paymentId || !row) return own || !row ? next : Number(row.expenseOpen);
       const was = Number(row.expenseOpen);
-      const moves = next !== was && before.some(shares => shares?.get(id) === was) && !(lock && row.date <= lock) && !(undo && lastShareOp(id) !== "resplit") && (by === "create" ? (next - was) * sign > 0 : undo || alone() !== was);
+      const moves = next !== was && before.some(shares => shares?.get(id) === was) && !(lock && row.date <= lock) && !(undo && lastShareOp(id) !== "resplit") && (by === "create" ? (next - was) * sign > 0 || (sign > 0 && !undo && others.length > 0) : undo || alone() !== was);
       if (moves) others.push({ row, was, next });
       return moves ? next : was;
     }, { wanted });

@@ -176,14 +176,50 @@ describe("2.5.8 — Gider Ödemesi: kutuların işaretlenme sırası sonucu değ
   });
 
   // S-258-137 = A (BİLİNEN SINIR): kapattığı borcun tarihi ya da kendisi sonradan değişen ödeme yerinde kalır, sonraki ödeme eklenince de; kılavuzdaki yol (kutuyu kaldırıp yeniden koymak) doğrusunu verir.
-  it("kapattığı borç sonradan ileri alınan ya da silinen ödeme yerinde kalır (42.000); kutusu kaldırılıp konunca 50.000", async () => {
+  // Dokuzuncu bağımsız kontrol: kutusu sonradan konmuş ödemenin kapattığı mal, ondan sonra yazılan işaretli ödemede bir daha açık sayılıyordu (borç 5.000, gider 9.000).
+  it("kutusu sonradan konmuş ödemeden sonra işaretli yeni ödeme: 11.000'in tamamı gider, borcumuz 7.000; form da açık borç 0 der", async () => {
+    const c = await kisi();
+    await al(c, 7000, "2026-09-02");
+    const eski = await ode(c, 9000, "2026-09-08");
+    await go.alis(c, 2000, "2026-09-12");
+    await kutu(c, eski);
+    const soz = await sor(c, { amount: 11000, date: "2026-09-26" });
+    esit([soz.open, soz.received], [0, 7000], "formun söylediği");
+    const yeni = await giderYaz(c, 11000, "2026-09-26");
+    esit(await hal(c, eski, yeni), [-7000, 7000, 11000], "yazılınca");
+  });
+  // 8.000 kutusuz kalınca alınan 10.000'in 8.000'ini geri verir; 4.000'lik mal bir kez kapanır: baştan işaretli son ödeme de yeniden ölçülmezse iki kez kapanıp +2.000 çıkar.
+  it("eski ödemenin kutusu kalkınca arkadaki iki ödeme de sırayla ölçülür: gider 2.000 + 4.000, borcumuz 2.000", async () => {
+    const c = await kisi();
+    await al(c, 10000, "2026-09-01");
+    const ilk = await giderYaz(c, 8000, "2026-09-05");
+    const orta = await ode(c, 6000, "2026-09-10");
+    await kutu(c, orta);
+    await go.alis(c, 4000, "2026-09-15");
+    const son = await giderYaz(c, 4000, "2026-09-20");
+    esit(await hal(c, ilk, orta, son), [-10000, 8000, 6000, 0], "kutu kalkmadan");
+    const soz = await sor(c, ilk, "&box=clear");
+    esit(soz.others, [{ date: "2026-09-10", amount: 6000, from: 6000, to: 2000 }, { date: "2026-09-20", amount: 4000, from: 0, to: 4000 }], "ekranın cümlesi");
+    await kutu(c, ilk, false);
+    esit(await hal(c, ilk, orta, son), [-2000, 0, 2000, 4000], "kutu kalkınca");
+  });
+  for (const ters of [false, true]) it(`unutulan İKİ eski ödeme kutusuz yazılıp kutuları sonra konur, önce ${ters ? "yenisi" : "eskisi"}: borcumuz 10.000`, async () => {
+    const c = await kisi();
+    await go.alis(c, 6000, "2026-10-01");
+    await al(c, 10000, "2026-10-05");
+    const yeni = await giderYaz(c, 4000, "2026-10-20");
+    const unutulan = [await ode(c, 5000, "2026-10-08"), await ode(c, 3000, "2026-10-10")];
+    for (const o of ters ? unutulan.slice().reverse() : unutulan) await kutu(c, o);
+    esit(await hal(c, ...unutulan, yeni), [-10000, 0, 2000, 4000], "iki kutudan sonra");
+  });
+  it("kapattığı borç ileri alınan ödeme yerinde kalır, sonra yazılanın gideri tamdır (50.000); borcu silinende 42.000, kutusu kaldırılıp konunca 50.000", async () => {
     const c = await kisi();
     await al(c, 50000, "2026-09-02");
     const borc = (await go.alacak(c, 8000, "2026-09-05")).entryId;
     const eski = await giderYaz(c, 20000, "2026-09-26");
     await go.duzelt(c, borc, { kind: "credit", amount: 8000, date: "2026-09-27", note: "x" });
     const yeni = await giderYaz(c, 20000, "2026-10-26");
-    esit(await hal(c, eski, yeni), [-42000, 12000, 12000], "tarihi ileri alındı");
+    esit(await hal(c, eski, yeni), [-50000, 12000, 20000], "tarihi ileri alındı");
     await kutu(c, eski, false);
     await kutu(c, eski);
     esit(await hal(c, eski, yeni), [-50000, 20000, 12000], "kutu kaldırılıp konunca");

@@ -180,6 +180,33 @@ describe("2.5.8 S-258-92 — Kalanın Tamamını Tahsil Et / Öde carinin avans�
         assert.equal(await bakiye(id), 0);
       });
     }
+    // Dokuzuncu bağımsız kontrol: kartlı faturada ölçü belgesi kartla birlikte kendi gününe alınınca S-258-124 (eski borca giden, geri verilen para) ve S-258-111 (alacak) kartta sayılmıyor,
+    // kayıtlı peşin de ikinci kez düşülüyordu. Düşülen para, faturanın listede görünen Ödenen'ini geçmez; gerisi kartsız faturadaki ölçüdür.
+    const eski3000 = [id => kayit(id, "debt", 3000, "2026-10-01", { dueDate: "2026-11-25" }), id => kayit(id, "in", 500, BUGUN)];
+    for (const [ad, toplam, { once = [], pesin = 0, kart, sonra = [] }, beklenen, kalan = 0] of [
+      ["alınan 300 iki gün sonra geri verildi", 900, { kart: 900, sonra: [id => kayit(id, "in", 300, "2026-11-10"), id => kayit(id, "out", 300, "2026-11-12")] }, 900],
+      ["alınan 600'ün 400'ü geri verildi", 900, { kart: 900, sonra: [id => kayit(id, "in", 600, "2026-11-10"), id => kayit(id, "out", 400, "2026-11-12")] }, 700],
+      ["aynı gün önce 500 eski borca ödendi, kart iki borcun", 1000, { once: eski3000, kart: 3500 }, 1000, 2500],
+      ["100 Alacak Yaz", 900, { kart: 900, sonra: [id => kayit(id, "credit", 100, "2026-11-10")] }, 800],
+      ["peşin 200, kart kalan 700'ün; 300 eski borcu kapattı", 900, { once: [id => kayit(id, "debt", 300, "2026-09-25", { dueDate: "2026-11-07" })], pesin: 200, kart: 700, sonra: [id => kayit(id, "in", 300, "2026-11-10")] }, 700],
+      ["peşin 200, kart kalan 700'ün; ilk taksidi ödendi", 900, { pesin: 200, kart: 700, sonra: [id => kayit(id, "in", 233.33, "2026-11-10")] }, 466.67],
+    ]) {
+      it(`Düzenle: Mevcut Borç kartına bölünmüş ${toplam}'lük fatura, ${ad}: düğme ${beklenen} yazar`, async () => {
+        const id = await cari();
+        for (const is of once) { await is(id); sonraki(); }
+        const f = bekle(await k.admin.post(`${W}/invoices`, { ...govde(id, toplam, { pesin }), cashForce: true }));
+        k.server.clock.advance({ days: 1 });
+        bekle(await k.admin.post(`${W}/plans`, { name: "Taksit", registeredOn: "2026-11-06", total: String(kart), accountId: id, coversBalance: true, mode: "auto", count: "3", firstDue: "2026-11-08" }));
+        k.server.clock.advance({ days: 8 });
+        for (const is of sonra) { await is(id); sonraki(); }
+        const { credit = 0, owed } = bekle(await k.admin.post(`${W}/invoices/calc`, { ...govde(id, toplam), askCredit: true, existingId: f.id }));
+        const dugme = Math.round((toplam - credit - (owed?.amount || 0) - pesin) * 100) / 100;
+        assert.equal(dugme, beklenen);
+        const d = bekle(await k.admin.get(`${W}/invoices/${f.id}`));
+        bekle(await k.admin.post(`${W}/invoices/${f.id}/edit`, { ...govde(id, toplam, { pesin: Math.round((dugme + pesin) * 100) / 100 }), number: d.number, updatedAt: d.updatedAt, cashForce: true, force: true }));
+        assert.equal(await bakiye(id), kalan);
+      });
+    }
     it("Düzenle: faturaya bağlı tahsilat, daha eski borç dururken de bu faturanındır", async () => {
       const id = await cari();
       await kayit(id, "debt", 500, "2026-10-20", { dueDate: "2026-11-01" });

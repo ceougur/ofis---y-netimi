@@ -282,7 +282,8 @@ describe("2.5.5 Gider Ödemesi — cariden alınmış para açık borç sayılma
     const cumle = await must("ön okuma", go.api.get(`${ACC}/${id}/open-payable?date=2026-10-16&payment=${entryId}&amount=12000`));
     esit([cumle, (await go.duzelt(id, entryId, { expense: true, expenseCode: "rent" })).expenseWritten], [{ date: "2026-10-16", expense: 10000, received: 8000 }, { amount: 10000, open: 2000 }]);
     const sonra = await must("open-payable", go.api.get(`${ACC}/${id}/open-payable?date=2026-10-20`));
-    esit([sonra.received, sonra.open + sonra.received, await go.bakiye(id)], [cumle.received, 11000, -11000]);
+    // 2.5.8 (dokuzuncu bağımsız kontrol): yeni ödemenin formu sıradaki ölçüyü söyler: 3.000'lik malın 2.000'ini bu ödeme kapattı; açık 1.000, alınan 10.000'in tamamı borçtur.
+    esit([sonra.open, sonra.received, await go.bakiye(id)], [1000, 10000, -11000]);
     await go.mutabakat("A16");
   });
   it("17 — tahsil edilmeden iade alınmış satıştan SONRA alınan para o satışın değildir: 50.000 alınan paradır, iki kez 20.000 ödeme 20.000'er gider, borcumuz 50.000", async () => {

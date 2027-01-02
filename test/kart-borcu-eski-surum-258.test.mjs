@@ -18,8 +18,8 @@ const satir = tutar => [{ name: "Hizmet", qty: 1, unitPrice: tutar, discountRate
 describe("2.5.7 ile açılmış taksit kartının borcu ilk açılışta yazılır (S-258-81)", { concurrency: false, skip: tagsAvailable([ESKI]) ? false : `${ESKI} etiketi yok` }, () => {
   const acilan = [];
   after(async () => { for (const o of acilan) { await o.D?.close().catch(() => {}); removeTestDir(o.yer.root); } });
-  /** 2.5.7 ile açılmış bir şirket: her cariye bir eski 100'lük (vade 2 Ekim) ve bir yeni fatura. */
-  async function ofis(yeniler, vade) {
+  /** 2.5.7 ile açılmış bir şirket: her cariye bir eski (eskiler'de yoksa 100'lük; vade 2 Ekim) ve bir yeni fatura. */
+  async function ofis(yeniler, vade, eskiler = {}) {
     const o = { yer: klasor(), C: {}, F: {}, K: {} };
     acilan.push(o);
     o.ac = async (gun, surum = CURRENT) => { await o.D?.close(); o.D = await dosyaAc(gun, { yer: o.yer, surum }); if (o.sirket) o.p = islemler(o.D.srv.app, o.D.api, { adres: url => at(url, o.sirket) }); };
@@ -38,12 +38,16 @@ describe("2.5.7 ile açılmış taksit kartının borcu ilk açılışta yazıl�
       const d = await o.p.oku(`invoices/${id}`);
       await o.p.yaz("düzenle", `invoices/${id}/edit`, { kind: d.kind, accountId: d.accountId, number: d.number, issueDate: d.issueDate, updatedAt: d.updatedAt, lines: satir(tutar), payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: d.dueDate }, force: true, cashForce: true });
     };
+    o.iade = async (id, tutar, gun) => {
+      const d = await o.p.oku(`invoices/${id}`);
+      await o.p.yaz("iade", "invoices", { kind: "sale_return", accountId: d.accountId, originalId: id, issueDate: gun, lines: [{ originLineId: d.lines[0].id, name: "Hizmet", qty: tutar / d.lines[0].unitPrice, unitPrice: d.lines[0].unitPrice, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true, cashForce: true });
+    };
     o.ode = async (ad, gun, invoiceId) => { o.odeme = (await o.p.yaz("bağlı ödeme", `accounts/${o.C[ad]}/entries`, { kind: "in", amount: "100", date: gun, method: "cash", note: "peşinat", invoiceId, similarOk: true })).entryId; };
     o.odemeSil = ad => o.p.yaz("ödeme sil", `accounts/${o.C[ad]}/entries/${o.odeme}?cashForce=1`, undefined, "del");
     await o.ac("2026-09-01", ESKI);
     o.sirket = (await o.D.ok("şirket", o.D.api.post("/api/companies", { name: "Örnek Servis", select: false }))).company.id;
     o.p = islemler(o.D.srv.app, o.D.api, { adres: url => at(url, o.sirket) });
-    for (const ad of Object.keys(yeniler)) { o.C[ad] = await o.p.cari(ad); await o.p.fatura(o.C[ad], "2026-09-01", { lines: satir(100), vade: "2026-10-02" }); }
+    for (const ad of Object.keys(yeniler)) { o.C[ad] = await o.p.cari(ad); await o.p.fatura(o.C[ad], "2026-09-01", { lines: satir(eskiler[ad] || 100), vade: "2026-10-02" }); }
     o.D.gun("2026-09-10");
     for (const [ad, tutar] of Object.entries(yeniler)) o.F[ad] = await o.p.fatura(o.C[ad], "2026-09-10", { lines: satir(tutar), vade });
     return o;
@@ -113,12 +117,8 @@ describe("2.5.7 ile açılmış taksit kartının borcu ilk açılışta yazıl�
     o.D.gun("2026-10-12");
     for (const ad of iki) { await o.kart(ad, "2026-10-12", [["2026-12-11", 300], ["2027-01-11", 300]]); o.K[`${ad} (ilk)`] = ilk[ad]; }
     o.D.gun("2026-10-20");
-    const iade = async (id, tutar) => {
-      const d = await o.p.oku(`invoices/${id}`);
-      await o.p.yaz("iade", "invoices", { kind: "sale_return", accountId: d.accountId, originalId: id, issueDate: "2026-10-20", lines: [{ originLineId: d.lines[0].id, name: "Hizmet", qty: tutar / d.lines[0].unitPrice, unitPrice: d.lines[0].unitPrice, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true, cashForce: true });
-    };
-    await iade(o.F["Tek Kart"], 300);
-    await iade(F2["İki Kart"], 150);
+    await o.iade(o.F["Tek Kart"], 300, "2026-10-20");
+    await o.iade(F2["İki Kart"], 150, "2026-10-20");
     await o.buyut(F2["İki Kart, Düzenle"], 400);
     const gunler = ["2026-10-26", "2026-11-25", "2026-12-20", "2027-01-20"];
     const oku = async () => { const sonuc = {}; for (const gun of gunler) { o.D.gun(gun); sonuc[gun] = await o.gecikmis(); } return sonuc; };
@@ -130,6 +130,33 @@ describe("2.5.7 ile açılmış taksit kartının borcu ilk açılışta yazıl�
     once["2026-10-26"].Dokunulmamış = 100; // S-258-81 = A: kartı başka işin olan müşteride vadesi 2 Ekim'de geçmiş eski 100 görünür
     assert.deepEqual(await oku(), once, "öbürlerinde her gün 2.5.7'deki Gecikmiş Borç");
     for (const [ad, iz] of Object.entries(izler)) assert.equal(iz, ad === "Dokunulmamış" ? o.F[ad] : "", ad);
+  });
+
+  // Dokuzuncu bağımsız kontrol: değişiklik yalnız kartın kendi tutarından ya da bulunan borcunun iadesinden okununca iki kartlı müşteride kartlardan biri borcunu biliyor, öbürü bilmiyordu (Gecikmiş Borç 300 fazla).
+  it("iki kartlı müşteride kart açıldıktan sonra bir fatura düşürülmüş, tamamı iade edilmiş ya da eşit tutarlı borcu olanın malı geri gelmişse 2.5.7'nin sayısı sürer", async () => {
+    const o = await ofis({ Düşürülmüş: 900, "Tam İade": 900, "Eşit Borç": 300 }, "2026-12-15", { Düşürülmüş: 600, "Tam İade": 600, "Eşit Borç": 300 });
+    const ikinci = { Düşürülmüş: 300, "Tam İade": 300, "Eşit Borç": 600 };
+    const F2 = {};
+    const ilk = {};
+    const ilkKart = async (gun, ad, tutar) => { o.D.gun(gun); await o.kart(ad, gun, ["2026-11-05", "2026-12-05", "2027-01-05"].map(vade => [vade, tutar / 3])); ilk[ad] = o.K[ad]; };
+    await ilkKart("2026-09-11", "Düşürülmüş", 900);
+    await ilkKart("2026-09-11", "Tam İade", 900);
+    o.D.gun("2026-09-12");
+    for (const [ad, tutar] of Object.entries(ikinci)) F2[ad] = await o.p.fatura(o.C[ad], "2026-09-12", { lines: satir(tutar), vade: "2027-01-08" });
+    await ilkKart("2026-09-13", "Eşit Borç", 300); // iki iş de kartlardan önce: eski 300 ile yeni 300 ayırt edilemez
+    o.D.gun("2026-09-14");
+    for (const [ad, tutar] of Object.entries(ikinci)) { await o.kart(ad, "2026-09-14", ["2026-11-11", "2026-12-11"].map(gun => [gun, tutar / 2])); o.K[`${ad} (ilk)`] = ilk[ad]; }
+    o.D.gun("2026-10-20");
+    await o.buyut(F2["Düşürülmüş"], 220);
+    await o.iade(F2["Tam İade"], 300, "2026-10-20");
+    await o.iade(F2["Eşit Borç"], 200, "2026-10-20");
+    const gunler = ["2026-10-26", "2026-11-15", "2026-11-25", "2026-12-20", "2027-01-20"];
+    const oku = async () => { const sonuc = {}; for (const gun of gunler) { o.D.gun(gun); sonuc[gun] = await o.gecikmis(); } return sonuc; };
+    await o.ac("2026-10-26", ESKI);
+    const once = await oku();
+    assert.deepEqual([once["2026-11-15"], once["2026-11-25"]["Eşit Borç"]], [{ Düşürülmüş: 450, "Tam İade": 450, "Eşit Borç": 400 }, 400], "2.5.7'nin sayısı");
+    await o.ac("2026-10-26");
+    assert.deepEqual(await oku(), once);
   });
 
   it("yıl sonu 2.5.7 ile devredilmiş dosya: yeni yılda devreden faturaya açılan kartın borcu yazılır; devirle gelen kart aranmaz", async () => {
