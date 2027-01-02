@@ -174,32 +174,31 @@ describe("2.5.8 — karttaki borçlardan biri büyür: artan kısım kendi vades
   }
 });
 
-// Önceki sürümle açılmış kartta açılış izi yoktur, borçları güncellemeden sonraki ilk açılışta bulunur. Kart açıldıktan sonra öbür kartın tahsilatı silinip yenisi girilmişse o anın "Taksit İadesi" borcu
-// bugün yoktur: ölçü onu bulamayınca şirketin verisi hiç açılmıyordu (503). Dosya 2.5.7'deki hâline iz silinerek getirilir.
+// Önceki sürümle açılmış kartta açılış izi yoktur, borçları güncellemeden sonraki ilk açılışta bulunup yazılır. Dosya 2.5.7'deki hâline iz silinerek getirilir.
+// - Kart açıldıktan sonra öbür kartın tahsilatı silinip yenisi girilmişse o anın "Taksit İadesi" borcu bugün yoktur: ölçü onu bulamayınca şirketin verisi hiç açılmıyordu (503).
+// - Borçlar bulunurken kurulan sıra bellekte kalıyor, ekranlar o gün boyunca izsiz hesabı gösteriyordu: kart eşit tutarlı faturanın sanılıyor, fatura Açık Faturalar'dan düşüyordu.
 describe("2.5.8 — önceki sürümle açılmış Mevcut Borç kartı: güncellemeden sonraki ilk açılış", { timeout: 120_000 }, () => {
-  it("öbür kartın ilk tahsilatı silinip yenisi girilmiş: şirket açılır, sayılar aynı, kartın borçları ize yazılır", async () => {
-    const ilkTahsilatiSil = elle("21.11", async (p, o) => {
-      const d = await p.ok("kart", p.api.get(p.w(`plans/${o.k[0]}`)));
-      await p.ok("sil", p.api.del(p.w(`plans/${o.k[0]}/entries/${d.entries.find(row => Number(row.amount) === 500).id}?cashForce=1`)));
-    });
-    const adim = [kart("01.11", 2, 500, "05.01"), borcYaz("06.11", 600), karttan("10.11", 0, 500), taksitIadesi("12.11", 0, 300), mevcutKart("15.11", 600, [["05.12", 300], ["05.01", 300]]), karttan("20.11", 0, 400), ilkTahsilatiSil];
-    const IZ = "SELECT json_extract(payload_json, '$.coverDebt') AS debt FROM audit_events WHERE type = 'plan.created' AND entity_id = ?";
-    const sonra = async ({ p, O: { A: o }, side, dosya }) => {
+  const IZ = "SELECT json_extract(payload_json, '$.coverDebt') AS debt FROM audit_events WHERE type = 'plan.created' AND entity_id = ?";
+  /** adim'ın dosyasını izleri silinmiş hâliyle yeniden açar; bak(oku, O.A) ilk okumaları yapar. Kartların borcu ize yazılmış olmalı. */
+  const ilkAcilis = (adim, bak) => kos({
+    devirli: false, hucreler: { A: { adim } }, okumalar: ["2026-12-20"], raporlu: false,
+    sonra: async ({ p, O: { A: o }, side, dosya }) => {
       const dataDir = mkdtempSync(path.join(os.tmpdir(), "onceki-surum-"));
       cpSync(side.server.dataDir, dataDir, { recursive: true, filter: dosyaYolu => !dosyaYolu.endsWith("-shm") }); // -shm Windows'ta kilitlidir; yeniden kurulur
       const db = new DatabaseSync(path.join(dataDir, path.relative(side.server.dataDir, dosya)));
       try {
         db.prepare("UPDATE audit_events SET payload_json = json_remove(payload_json, '$.coverDebt', '$.coverBase') WHERE type = 'plan.created'").run();
-        assert.equal(db.prepare(IZ).get(o.k[1]).debt, null);
+        const kart = o.k.at(-1);
+        assert.equal(db.prepare(IZ).get(kart).debt, null);
         const server = await startTestServer({ dataDir, now: "2026-12-20T10:00:00+03:00", env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
         try {
           const api = await loginAdmin(server);
-          const r = await api.get(p.w("accounts"));
-          assert.equal(r.status, 200, JSON.stringify(r.data).slice(0, 300));
-          const [cari] = r.data.data.accounts;
-          // Elle: 1.000 + 600 − 400 + 300; 5 Aralık taksiti geçmiş.
-          assert.deepEqual([Number(cari.balance), Number(cari.overdue)], [1500, 300]);
-          assert.notEqual(db.prepare(IZ).get(o.k[1]).debt, null, "kartın borcu ize yazıldı");
+          await bak(async url => {
+            const r = await api.get(p.w(url));
+            assert.equal(r.status, 200, JSON.stringify(r.data).slice(0, 300));
+            return r.data.data;
+          }, o);
+          assert.notEqual(db.prepare(IZ).get(kart).debt, null, "kartın borcu ize yazıldı");
         } finally {
           await server.close();
         }
@@ -207,7 +206,25 @@ describe("2.5.8 — önceki sürümle açılmış Mevcut Borç kartı: güncelle
         db.close();
         rmSync(dataDir, { recursive: true, force: true });
       }
-    };
-    await kos({ devirli: false, hucreler: { A: { adim } }, okumalar: ["2026-12-20"], raporlu: false, sonra });
+    },
+  });
+  it("öbür kartın ilk tahsilatı silinip yenisi girilmiş: şirket açılır, sayılar aynı", async () => {
+    const ilkTahsilatiSil = elle("21.11", async (p, o) => {
+      const d = await p.ok("kart", p.api.get(p.w(`plans/${o.k[0]}`)));
+      await p.ok("sil", p.api.del(p.w(`plans/${o.k[0]}/entries/${d.entries.find(row => Number(row.amount) === 500).id}?cashForce=1`)));
+    });
+    await ilkAcilis([kart("01.11", 2, 500, "05.01"), borcYaz("06.11", 600), karttan("10.11", 0, 500), taksitIadesi("12.11", 0, 300), mevcutKart("15.11", 600, [["05.12", 300], ["05.01", 300]]), karttan("20.11", 0, 400), ilkTahsilatiSil], async oku => {
+      const [cari] = (await oku("accounts")).accounts;
+      assert.deepEqual([Number(cari.balance), Number(cari.overdue)], [1500, 300], "1.000 + 600 − 400 + 300; 5 Aralık taksiti geçmiş");
+    });
+  });
+  it("kartın tutarı, içinde olmayan bir faturaya eşit: fatura ilk okumada da açık", async () => {
+    // Alacak 550 vadesi en eski olan faturanın 550'sini karşılar; 650'lik kart elle yazılan borçları taksitlendirir (S120 = A). Faturaya para gelmedi: 650 açık (S-258-14 = A: alacak ödeme değildir).
+    const alacak = elle("13.10", (p, o) => p.kayit(o.C, "credit", 550, g("13.10")));
+    await ilkAcilis([borcYaz("06.10", 350, "18.10"), borcYaz("07.10", 450, "10.12"), FATURA.yaz("08.10", 650, "15.10"), alacak, mevcutKart("28.10", 650, [["17.11", 200], ["08.12", 200], ["12.01", 250]])], async (oku, o) => {
+      const rapor = await oku(`report-center/acik-faturalar?account=${o.C}`);
+      assert.deepEqual(rapor.rows.map(row => row[rapor.headers.indexOf("Kalan")]), ["650,00 TL"], "Açık Faturalar");
+      assert.equal(Number((await oku(`invoices/${o.f[0].id}`)).open), 650, "faturanın kalanı");
+    });
   });
 });

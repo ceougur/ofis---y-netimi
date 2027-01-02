@@ -2840,7 +2840,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     if (!rows.length) return 0;
     const module = invoices();
     const queues = accountId ? new Map([[accountId, queueByLedger(accountId, accounts()?.detail?.(accountId, AUDITOR, { withRemaining: false })?.ledger)]]) : module?.legacyView ? null : module?.allObligations?.();
-    const found = rows.map(row => ({ seq: row.seq, cover: queues?.get(row.accountId)?.coverage?.get(row.id) })).filter(row => row.cover);
+    const found = rows.map(row => ({ accountId: row.accountId, seq: row.seq, cover: queues?.get(row.accountId)?.coverage?.get(row.id) })).filter(row => row.cover);
     const write = () => {
       for (const { seq, cover } of found) {
         const debt = cover.sole && !(cover.sole.outside > 0.005) ? debtIdOf(cover.sole.key) : "";
@@ -2852,6 +2852,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     };
     if (store.inTransaction) write();
     else store.tx(write);
+    module?.forgetSettled?.(found.map(row => row.accountId));
     return found.length;
   }
   // Carinin toplu taksitlendirmesi (routes/accounts.mjs): kartı cariye bağlı açar, isterse taksitleri dağıtır.
