@@ -2,7 +2,7 @@
 
 Kapsam: S-258-122 ve 124 … 132'nin düzeltmeleri, Silineni Kurtarma'nın yedinci turu; üç inceleme, 17 bulgu. Hepsini ana oturum kendi koşusunda yeniden üretti. Tam metinler `sonuc.json`.
 Sütunlar: **Sınıf** inceleyenindir. Karar: **DÜZELTİLDİ** = bu turun ya da onaylı işin eksik yeri / kendi gerilemesi · **SORULACAK** = üç şıkla sorulur (docs/devir/2.5.8-SORULAR-14.md) · **BİLİNEN SINIR** = teslim notuna yazılır.
-h66 = ad828e493, h67 iş listesindeki kayıtta.
+h66 = ad828e493, h67 = 4760070ab.
 
 | Bulgu | Konu | Sınıf | Karar |
 |---|---|---|---|
