@@ -5111,7 +5111,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   function creditView(body, doc, issuedId) {
     const payment = body.payment && typeof body.payment === "object" ? body.payment : {};
     const due = openDueOf(payment, doc);
-    const own = issuedId ? { exceptId: issuedId, total: c2(doc.money.payable), at: firstLineAt(issuedId, doc.account.id), ownCheques: ownCheques(issuedId).map(item => item.id), cash: roundMoney(formCash(payment)) } : {};
+    const own = issuedId ? { exceptId: issuedId, total: c2(doc.money.payable), at: firstLineAt(issuedId, doc.account.id), ownCheques: ownCheques(issuedId).map(item => item.id), cash: body.payment ? roundMoney(formCash(payment)) : null } : {};
     return measuredCredit({ accountId: doc.account.id, accountType: doc.account.type, kind: doc.kind, date: doc.date, dueDate: validDate(due) && due > doc.date ? due : doc.date, day: today(), ...own });
   }
   // Ön hesap her değişiklikte koşar: aynı veri durumunda aynı ölçüm yinelenmez.

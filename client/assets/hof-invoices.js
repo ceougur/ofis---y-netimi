@@ -2227,7 +2227,7 @@
     installments: { count: form.pay.installments.count, firstDue: firstDueOf(form), everyMonths: form.pay.installments.everyMonths },
     ...(form.pay.rest === "installments" && form.pay.deductAdvance !== undefined ? { deductAdvance: form.pay.deductAdvance } : {}),
   });
-  // Ön hesap ödeme bilgisini yalnız avansın sorulduğu formda alır: taksitli satış ve siparişten gelen fatura.
+  // Ön hesap ödeme bilgisini yalnız avansın sorulduğu formda (taksitli satış, siparişten gelen fatura) ve "Kalanın Tamamını …" düğmesine basılınca alır: düğme vadeye ve formda duran peşine bakar.
   const asksAdvance = form => form.kind === "sale" && (form.pay.rest === "installments" || Boolean(form.order));
   // 2.5.8 (S-258-121 = A): Düzenle'yi açıp hiçbir şey değiştirmeden Vazgeç'e basana "kaydedilmedi" sorulmaz. Ölçü formun göndereceği bilgi ve satır sayılarıdır (boş eklenen satır da değişikliktir);
   // açılıştan sonra ön hesabın doldurduğu belge türü, iade referansı ve vade (carinin vade günü) kullanıcının değişikliği değildir.
@@ -2306,7 +2306,7 @@
     try {
       // 2.4.3 (uzman UX2): düzenlenen iadenin kimliği — sunucu iadenin kendi miktarını "önce iade edilen" saymaz (tam iade Düzenle'de kaydedilir).
       // 2.4.4 (UX15): Düzenle'de her belgenin kimliği — sunucu numara/tarih çakışmasını Düzenle kuralıyla söyler.
-      const calc = await HOF.api("/api/workspace/invoices/calc", { method: "POST", body: { ...docBody(form), ...(asksAdvance(form) ? { payment: payBody(form) } : {}), ...(form.askCredit ? { askCredit: true } : {}), ...(form.modifyId || ((isReturn(form.kind) || asksAdvance(form)) && form.id) ? { existingId: form.modifyId || form.id } : {}) } });
+      const calc = await HOF.api("/api/workspace/invoices/calc", { method: "POST", body: { ...docBody(form), ...(asksAdvance(form) || form.askCredit ? { payment: payBody(form) } : {}), ...(form.askCredit ? { askCredit: true } : {}), ...(form.modifyId || ((isReturn(form.kind) || asksAdvance(form)) && form.id) ? { existingId: form.modifyId || form.id } : {}) } });
       if (ticket !== calcTicket || view.form !== form) return;
       form.calc = calc;
       form.calcError = "";
@@ -2498,7 +2498,7 @@
       else form.pay[group] = target.value;
       if (group === "dueDate") Object.assign(form.pay, { dueFollows: false, dueAuto: 0 });
       if (key === "firstDue") form.pay.installments.firstAuto = false;
-      return asksAdvance(form) ? scheduleCalc() : undefined;
+      return asksAdvance(form) || form.askCredit ? scheduleCalc() : undefined;
     }
     if (target.dataset.f && HEAD_FIELDS.has(target.dataset.f)) {
       form[target.dataset.f] = target.value;
@@ -2511,7 +2511,7 @@
   function refreshRest() {
     renderRest();
     // Peşin değişince düşecek avans ve taksitlere bölünen tutar sunucudan yenilenir.
-    if (asksAdvance(view.form)) scheduleCalc();
+    if (asksAdvance(view.form) || view.form.askCredit) scheduleCalc();
   }
   function formChange(event) {
     const form = view.form;

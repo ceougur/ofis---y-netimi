@@ -538,6 +538,45 @@ try {
     await o.kapat();
   });
 
+  // Ekran, formda duran peşini ve vadeyi de sorar: sormasaydı 1. örnekte 200'lük peşin yok sayılır, müşterinin eski borcuna giden 300'ün 200'ü bu faturaya yazılırdı (500); 2. örnekte boşalan yer görülmezdi (200).
+  await adim("18. Taksitlere bölünmüş peşinli faturada Kalanın Tamamını: peşin satırı dururken ve silinince (S-258-145)", async () => {
+    const sayi = tutar => Number(tutar.replace("₺", "").replace(/\./g, "").replace(",", "."));
+    const hazirla = async (ad, odenen) => {
+      const c = await o.cari(ad, "customer");
+      const f = await must("peşinli fatura", api.post(`${W}/invoices`, { kind: "sale", profile: "KAGIT", accountId: c, issueDate: "2026-11-05", status: "issued", lines: [{ name: "Mobilya", qty: 1, unit: "Adet", unitPrice: 900, vatRate: 0 }], payment: { cash: [{ amount: 200, method: "cash", lineKey: "p" }], cheques: [], endorse: [], rest: "open", dueDate: "2026-11-05" }, cashForce: true, force: true }));
+      await must("taksitler", api.post(`${W}/plans`, { name: "Taksit", registeredOn: "2026-11-05", total: "700", accountId: c, coversBalance: true, mode: "auto", count: "3", firstDue: "2026-12-01" }));
+      if (odenen === 300) await o.hareket(c, { kind: "debt", amount: 300, date: "2026-10-25", dueDate: "2026-11-20" });
+      await o.hareket(c, { kind: "in", amount: odenen, date: "2026-11-05", method: "cash" });
+      await faturaKarti(f.id);
+      await page.click(`${F} [data-act="modify"]`);
+      await page.waitForSelector(satir(0, "unitPrice"));
+      await page.waitForFunction(sel => !document.querySelector(sel)?.disabled, `${F} [data-act="pay-rest"]`, { timeout: 8000 });
+      return c;
+    };
+    const nakit = async (sira, soru) => {
+      await page.click(`${F} [data-act="pay-rest"]`);
+      await yazi(`${F} [data-pay-choose]`, soru, "soru");
+      await page.click(`${F} [data-act="pay-rest-method"][data-method="cash"]`);
+      const yer = `${F} [data-pay="cash"][data-i="${sira}"][data-f="amount"]`;
+      await page.waitForFunction(sel => document.querySelector(sel)?.value, yer, { timeout: 8000 });
+      return sayi(await page.inputValue(yer));
+    };
+    await hazirla("Peşinli Taksitli", 300);
+    esit(await nakit(1, "Kalan ₺700,00 hangi yolla tahsil edilsin?"), 700, "300'ü eski borcunu kapattı: 200 peşinin yanına 700 yazılır");
+    await shot("18-pesinli-taksitli");
+    await o.kapat();
+
+    const b = await hazirla("Peşini Silinen", 800);
+    await sormaz("Kalan tutar yok: 700,00 TL avans düşüldü.", "200 peşin, 800 ödeme: istenecek para yok");
+    await page.click(`${F} [data-act="pay-remove"][data-pay="cash"][data-i="0"]`);
+    await page.waitForSelector(`${F} [data-pay="cash"][data-i="0"]`, { state: "detached" });
+    esit(await nakit(0, "Kalan ₺100,00 (800,00 TL avans düşüldü) hangi yolla tahsil edilsin?"), 100, "peşin satırı silinince yalnız 100 istenir");
+    await shot("18-pesin-silinince");
+    await kaydet();
+    await kartaDus();
+    esit(await o.bakiye(b), 0, "borcu 0");
+  });
+
   const denge = await must("Mutabakat Testi", api.get(`${W}/ledger/integrity`));
   esit(denge.ok, true, "Mutabakat Testi");
   esit(o.hatalar, [], "sayfa hatası yok");
