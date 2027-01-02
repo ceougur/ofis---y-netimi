@@ -8,32 +8,32 @@ Koşucu: `kos.mjs` · Rastgele üretici: `uretici.py` · Elle senaryolar: `senar
 ## GÜNCEL KURALLAR DİZİNİ (bakım 48'de eklendi, 22.12.2026)
 
 Her satır: konu — geçerli metnin yeri — o metni değiştiren / tamamlayan bölüm. Dizin kural KOYMAZ; metin ile dizin ayrışırsa bölüm metni geçer. Yeni bakım yalnız bu dizini ve kendi bölümünü okur, gereken satırın
-bölümüne gider; dizini aynı commit'te günceller. §0 – §67'nin metinleri aşağıda yerinde ve AYNEN durur (bakım geçmişi).
+bölümüne gider; dizini aynı commit'te günceller. §0 – §68'in metinleri aşağıda yerinde ve AYNEN durur (bakım geçmişi).
 
 | Konu | Geçerli bölüm | Değiştiren / tamamlayan |
 |---|---|---|
 | Temiz oda, etiketler, fark sınıfı | §0, §1 | — |
 | Tablodan Aktar, Tablodaki Kişiler, tablo bağı, takvim kalemi | §3 (B1, B3 – B3p) | §8 C2 / C4 (kapılar, uyarı kapısı) |
 | Kayıt tahsilatı kapısı | §8 C1 | karşılık 336.90 ve geçiş günü: §32 Y21-1 / Y21-2 |
-| Faturasız iade ve bağsız ödeme (KS7) | §8 KS7 | §9 KS9, §17 Y5-5 |
+| Faturasız iade ve bağsız ödeme (KS7) | §8 KS7 | §9 KS9, §17 Y5-5; Değersiz bağsız kapatıcı DEĞİLDİR §68 Y56-23 (S-258-50 = A) |
 | İade geri ödemesi (KS8), sıra K-b | §11 | §9 KS8 ve §10 KS8.1 / KS8.2; §10'un KS8.3'ü geri alındı |
 | Projeksiyonda cari vadeli kalem (KS10) | §9 KS10 | §15 C15.1, §16 C16.1 |
 | Hareketli cari silinemez, Silinenler, pasife alma | §12 C1.1 – C1.12 | §50 Y38-3 |
 | Açılış karşı hesabı 519; yüklenen taksit kartı açılıştır | §13 C13.1, C13.2 | — |
 | Carisiz evrak ve karşılıksızı | §13 C13.3 | §14 C14.3 |
-| TEK YÜKÜMLÜLÜK KUYRUĞU (kapama sırası) | §13 C13.4 | borç tarafı §14 C14.1; kilit sınırı §44 Y32-4; avans §17 |
+| TEK YÜKÜMLÜLÜK KUYRUĞU (kapama sırası) | §13 C13.4 | borç tarafı §14 C14.1; kilit sınırı §44 Y32-4; avans §17; kartlı caride silinen / düzeltilen kayıttan sonra YENİDEN YÜRÜTME §68 (tek ilke; Y56-8 … Y56-11) |
 | Elle kaydın takvim kalemi, söz günü | §14 C14.2, §15 C15.1 | §13 C13.6'nın yerine; vadesiz kayıt §16 C16.1 |
-| Net görünüm (karşı yönlü kalem), gecikmiş tutarı | §16 C16.2 – C16.4 | §17 Y5-1, §18 Y6-1; şüphelide §26 Y15-4; KARTLI caride kart Kalan'ı ve gecikmiş §61 Y49-1 |
+| Net görünüm (karşı yönlü kalem), gecikmiş tutarı | §16 C16.2 – C16.4 | §17 Y5-1, §18 Y6-1; şüphelide §26 Y15-4; KARTLI caride kart Kalan'ı ve gecikmiş §61 Y49-1; aynı günün parası önce kendi yönünü kapatır §68 Y56-28 (S-258-133 = A; S97 = A ve S102 = A KALKTI); faturadan iadeli cari ve kaporalı taksit §68 Y56-27 (S-258-122 = A; S109 = C KALKTI) |
 | Verilen avans kalemi ve etiketi | §17 Y5-2, Y5-6 | yalın olmayan caride alınan avans §41 Y29-1 – Y29-3; etiket §47 Y35-7 |
 | Taksitli fatura kuyrukta; fatura belge durumu | §18 Y6-2, Y6-3 | karşı yönlü kalemli caride kendi kartının Kalan'ı §61 Y49-1; düzenlenen faturanın sırası §61 Y49-9 |
 | Avansla kapanmış borca kart ("Bitti") | §18 Y6-4, Y6-5 | §19 Y7-4 |
 | Satışla birlikte açılan kart | §19 Y7-2 | §26 Y15-5, §30 Y19-2 |
 | Elle Mevcut Borç kartının kabul sınırı | §62 Y50-6 (sınır = bakiye − bütün kartların gösterilen Kalan'ı) | §44 Y32-2, §19 Y7-3, §43 Y31-14 |
-| Kart kendi borcunu taşır (açık borç > kart) | §20 Y8-1 – Y8-5 | elle borçlar §21; yalnız faturalar §38 Y26-6; S200 sırası §35 Y23-5 |
+| Kart kendi borcunu taşır (açık borç > kart) | §20 Y8-1 – Y8-5 | elle borçlar §21; yalnız faturalar §38 Y26-6; S200 sırası §35 Y23-5; tutarı tek bir borcun açığına eşit kart §68 Y56-13, açılışta taşıdığını hep taşır Y56-14, sonradan büyüyen borç Y56-17 |
 | Çok kalemli karta gelen ödemenin dağılımı | §22 Y10-1, §23 Y11-2, §24 Y12-2 | taksitlere bölünmemiş kalan §61 Y49-3; kısmen bölünmüş kart §66 Y54-6 (bölünmemiş kısım taşıdığı borcun kendi vadesinde tek taksit) |
 | Kısmen bölünmüş kart: Kalan, gecikmiş, karttan ve cariden tahsilat, iade; kartların Kalan toplamı; faturanın silinen son taksitleri | §66 Y54-6, Y54-7, Y54-9 | faturasız iadede §40 Y28-7 (S254 = C) ve §28 Y17-5 (S162 = B) AYNEN |
-| Borcu silinen / geri yüklenen işin kartı | §66 Y54-10 | karta para ya da iade gelmişse SUS; bu SUS §67 Y55-9 ile KALKTI: kart kapanır (Kalan 0), para öbür borçlara geçer, borç geri yüklenince hiç silinmemiş gibi |
-| Mevcut Borç kartlı müşteride iade: hangi taksitten düşer, açığı aşan kısmın parası nereye geçer | §67 Y55-7, Y55-8 (S-258-62 = A) | iade §36 Y24-3; karttan önce ödenmiş kısım §51 Y39-3 (KS38-3 = A) AYNEN; faturasız iade iki kartta §40 Y28-7 (S254 = C) AYNEN |
+| Borcu silinen / geri yüklenen işin kartı | §66 Y54-10 | karta para ya da iade gelmişse SUS; bu SUS §67 Y55-9 ile KALKTI: kart kapanır (Kalan 0), para öbür borçlara geçer, borç geri yüklenince hiç silinmemiş gibi; silinen borcun parası geldiği günden baştan sayılır §68 Y56-11 (S-258-75 = A; Y55-8 / Y55-9'un "silme anında" ölçüsünün yerine) |
+| Mevcut Borç kartlı müşteride iade: hangi taksitten düşer, açığı aşan kısmın parası nereye geçer | §67 Y55-7, Y55-8 (S-258-62 = A) | iade §36 Y24-3; karttan önce ödenmiş kısım §51 Y39-3 (KS38-3 = A) AYNEN; faturasız iade iki kartta §40 Y28-7 (S254 = C) AYNEN; Toplam / Tahsil Edilen / taksit Ödenen yazılmaz, Kalan'lar yazılır §68 Y56-21 (S-258-71 = A) |
 | Silinip geri yüklenen kart, borç, iade: hiç silinmemiş gibi | §67 Y55-10, Y55-11 (S-258-12 = A, S-258-14 = A, S-258-37 = A) | §63 Y51-6'nın "arada para alınmışsa ret" kolunun yerine; ret yalnız borç arada başka karta alınmışsa |
 | Kartın gününde yazılmış indirim (Alacak Yaz) | §66 Y54-8 | §61 Y49-1; sonra borç silinirse Tutar / Alınan SUS §67 Y55-12 |
 | Şüpheli Alacağa alınan tutarın görünümü | §25 Y14-1 – Y14-8 | §26 Y15-1 – Y15-3; belge açığı değişmez §60 Y48-2 |
@@ -42,32 +42,38 @@ bölümüne gider; dizini aynı commit'te günceller. §0 – §67'nin metinleri
 | Şüpheli alacak sınırı (toplam borç ölçüsü) | §27 Y16-1 | §28 Y17-1 |
 | Şüpheliye aktarılmış faturaya bağlı tahsilat / evrak | §31 Y20-1 – Y20-3 | §33 Y21b-5, §42 Y30-1; TAHSİLATTA faturanın açığını aşan kısım §62 Y50-1 / Y50-2 (S-255-31 = A; §61 Y49-2'nin yalnız "tutar faturanın tutarını aşmıyor, başka normal borç yok" kolu sürer), bu kol DÖNEM KİLİDİ yürürlükteyken yazılan tahsilatta KAPALI §63 Y51-1 – Y51-3 (S-255-33 = A); evrakta §31 / §32 AYNEN |
 | Kilitten önce yazılmış bağlı tahsilatın düzeltilmesi, silinip geri yüklenmesi | §63 Y51-3, Y51-4 | SUS alanları §63 Y51-5 |
-| Değersiz Alacak sınırı | §42 Y30-2 – Y30-4 | §45 Y33-2, §46 Y34-1 – Y34-3 |
+| Değersiz Alacak sınırı | §42 Y30-2 – Y30-4 | §45 Y33-2, §46 Y34-1 – Y34-3; Değersiz yazılmış borçta iade / iptal / silme / azaltma reddi §68 Y56-24; S-258-78 = A kutusu SUS |
 | Kartın 'Tahsil Edilen'i (iade tahsilat değildir) | §27 Y16-8 | §28 Y17-3, §56 Y44-1, §57 Y45-1 |
 | Karttan tahsilat sınırı, 'Fazlasını Avans Yaz' | §29 Y18-1 | §28 Y17-2; kendi kart §53 Y41-2, §54 Y42-4 |
 | Kartı Kapat 'Borçta Kalsın' | §33 Y21b-3, Y21b-6 | §32 Y21-3, §36 Y24-2; borcu yalnız Yeniden Aç ile taksitlenir §63 Y51-8; tahsilat §54 Y42-5, §55 Y43-3 |
 | Kartın içine aldığı faturanın iptali | §33 Y21b-7 | §32 Y21-4, §34 Y22-1 / Y22-2 |
-| Faturanın GÖSTERİLEN açığı ve 'Taksitte' | §35 Y23-2 – Y23-4 | — |
+| Faturanın GÖSTERİLEN açığı ve 'Taksitte' | §35 Y23-2 – Y23-4 | —; alışlı / Alacak Yaz'lı caride kartlı faturanın açığı §68 Y56-7 (S-258-14 = A; §61 Y49-1'in SUS'u kalktı) |
 | Kilitsiz iade: Mevcut Borç kartı küçülür | §36 Y24-3 | §37 Y25-3 / Y25-4, "bağlar önce" ölçüsü §51 Y39-3 (kart dışını bağlı para kapatmışsa SUS §62 Y50-7) |
 | Kilitsiz iade: taksitli faturanın kendi kartı | §36 Y24-4 | §59 Y47-1 (§54 Y42-3 kalktı); yeni yıl tarihli iade §60 Y48-1 |
 | Faturasız iade: iki Mevcut Borç kartı | §40 Y28-7 (S254 = C, SUS) | tek kartta tutar §28 Y17-5 (S162 = B); §62 Y50-7 |
 | Karttan alınan paranın geri ödenmesi | §62 Y50-3 (dilde yok, elle tablo) | §61 1.6 (c)'nin yerine; "ödenmiş taksit" okuması §63 Y51-7 ile doğrulandı |
-| İade iptali (küçülmenin tersi) | §36 Y24-5 | §37 Y25-2 |
+| İade iptali (küçülmenin tersi) | §36 Y24-5 | §37 Y25-2; silinen / düzeltilen iadeden sonrakiler yeniden paylaştırılır §68 Y56-8 (S-258-68 = A) |
 | Kesilmiş faturayı Düzenle — Mevcut Borç kartı | §36 Y24-6, §37 Y25-5 / Y25-6 | — |
 | Kesilmiş faturayı Düzenle — kendi kartı | §38 Y26-1 / Y26-2, §39 Y27-1 | iadesi olan faturada ret §39 Y27-3 |
 | Kartın içine aldığı faturaya bağlı tahsilat (önce gösterilen açık) | §40 Y28-1 – Y28-5 | kilit sınırı §44 Y32-4 |
 | Ödeme Hatırlatma: kime, hangi tutar, hangi vade | §43 Y31-1 – Y31-12 | söz süren §44 Y32-1; Tedarikçi / Diğer'in karşılığı yazılmamış ödemesi §61 Y49-4 |
 | Karta girmemiş açık borç, ikinci kart | §44 Y32-3 | §45 Y33-1, SUS §46 Y34-5; kart geri yükleme §63 Y51-6 (§62 Y50-6 (f)'nin SUS'u kalktı) |
 | Kilit sınırında bağ, kilit zinciri (faturanın AÇIĞI; şüpheli payının kilidi §63 Y51-1) | §44 Y32-4, §46 Y34-6 | §47 Y35-12, §58 Y46-1 |
-| Mahsup Et | §45 Y33-5, §46 Y34-4 | alış yönü §48 Y36-2, §49 Y37-1 |
+| Mahsup Et | §45 Y33-5, §46 Y34-4 | alış yönü §48 Y36-2, §49 Y37-1; kartta vadesi önce gelen taksitten, önce kart dışındaki kısım §68 Y56-5, Y56-6 (S-258-9, S-258-90, S-258-108 = A) |
 | Gider Ödemesi ve karşılığı | §47 Y35-1 – Y35-7 | §61 Y49-5 (cari değişimi), Y49-6 (Müşteri, şüpheli pay), Y49-7 (sonradan işaretleme); sınırlar §47 Y35-9'un kalanı |
-| Gider Ödemesi: borç sırasındaki yeri (alınan para EN SON) | §64 Y52-1, §65 Y53-4 | Karşılığını Yaz listesi §47 Y35-6 AYNEN; işaretsiz ödeme §18 S104 AYNEN; önce alınan para + sonraki borç §65 Y53-7 (SUS, KS53-1) |
+| Gider Ödemesi: borç sırasındaki yeri (alınan para EN SON) | §64 Y52-1, §65 Y53-4 | Karşılığını Yaz listesi §47 Y35-6 AYNEN; işaretsiz ödeme §18 S104 AYNEN; önce alınan para + sonraki borç §65 Y53-7 (SUS, KS53-1); daha yeni işaretli ödemeler yeniden ölçülür §68 Y56-29, Y56-31 (KS53-1'in SUS'u yalnız TEK işaretli ödemede sürer) |
 | Gider Ödemesi: A'nın ölçüsü (o gün AÇIK duran borç; kapanmış çift açılmaz; iade borcu alınmış para kadar) | §65 Y53-1, Y53-2 (§64 Y52-2, Y52-3 ve §47 Y35-2'nin ölçüsünün yerine) | cari değişince §64 Y52-6 (ölçü §65); kutuyu sonradan işaretleme §65 Y53-3 (§64 Y52-4'ün netleşmeyi açan okumasının yerine); yıl sınırı §65 Y53-6 |
 | POS iadesi | §47 Y35-10 | §50 Y38-1, §51 Y39-1 / Y39-2, §53 Y41-7 |
-| Kilit VARKEN yazılan iade: Mevcut Borç kartı küçülmez | §47 Y35-13 (a) | §54 Y42-2, §55 Y43-1 / Y43-2, §56 Y44-2; yerleşim §60 Y48-5 |
+| Kilit VARKEN yazılan iade: Mevcut Borç kartı küçülmez | §47 Y35-13 (a) | §54 Y42-2, §55 Y43-1 / Y43-2, §56 Y44-2; yerleşim §60 Y48-5; kartın Kalan'ında iade kendi işinin taksitinden düşer §68 Y56-12, Y56-18 (S-258-76 = A, S-258-125 = A) |
 | Kilit VARKEN yazılan iade: taksitli faturanın kendi kartı | §52 Y40-2 | §53 Y41-1, artanı §54 Y42-1 |
 | Kilit kalkınca kart BİR KEZ küçülür, yeniden konunca geri büyür | §52 Y40-3, Y40-4 | §55 Y43-4, §59 Y47-3, §60 Y48-6 (aynı caride birden çok kilitli iade) |
-| SUS / BİLİNEN SINIR kayıtları | §25 Y14-11 – Y14-14, §26 Y15-10 – Y15-16 | §28 Y17-5 / Y17-6, §29 Y18-4, §40 Y28-7, §41 Y29-6, §45 Y33-3 / Y33-4, §60 Y48-8, §62 Y50-2 (ii) / Y50-7, §63 Y51-5; §26 Y15-13'ün S143 (a)'sı §61 Y49-1 ile KALKTI |
+| Taksitte pazarlık indirimi (`kart_indirim`), silinmesi, retleri | §68 Y56-1 – Y56-4 | Y56-19 (fatura açık hesaba çevrilse de), S-258-101 = A |
+| Bir işin iki kartı; bir işteki işlem öbür işin kartını değiştirmez | §68 Y56-15 (S-258-87, S-258-100 = A) | — |
+| Kaporalı taksitli fatura, elle taksitlendirilmiş kart | §68 Y56-16 (S-258-97, S-258-102 = A) | elle dokunulmamış kartta S246 = B (§38 Y26-1) AYNEN |
+| Değersiz yazılan tutar hangi borçtan düşer, orada kalır | §68 Y56-23, Y56-25 (S-258-50, S-258-104 = A) | — |
+| Mizanda carinin tek hesabı (Müşteri 120, Tedarikçi 320, Diğer 336) | §68 Y56-26 (kural kitabı G-2) | §3.11a'nın "satış 120, alış 320"si yalnız müşteri ↔ tedarikçi ayrımında |
+| Kartlı müşteride taksit taksit kalan (`taksit<n>:kalan`) | §68 Y56-21 | — |
+| SUS / BİLİNEN SINIR kayıtları | §25 Y14-11 – Y14-14, §26 Y15-10 – Y15-16 | §28 Y17-5 / Y17-6, §29 Y18-4, §40 Y28-7, §41 Y29-6, §45 Y33-3 / Y33-4, §60 Y48-8, §62 Y50-2 (ii) / Y50-7, §63 Y51-5; §26 Y15-13'ün S143 (a)'sı §61 Y49-1 ile KALKTI; §68 Y56-20 – Y56-22, Y56-27 (S-258-123 = C), Y56-30 ve 'Kod sırasında netleşen' |
 
 ## 0. Temiz oda
 
@@ -9247,3 +9253,40 @@ devir eşi: 31.12.2026. k56-09'un dizilerinde yeni yıl adımları (iade, para, 
 | WA | 1.100'ü en eskiden düşen yol borcu 1.200 bırakır; açıklar 100 / 1.100 olur |
 | WH | üç faturanın toplamına bakan yol 1.200 + 1.100'ü kapatır; gecikmiş ikisinde de 2.300 → açık ayırır |
 | GC | tek ödemelik yolda doğru çıkar; GD (ters sıra) ayırır |
+
+### Kod sırasında netleşen (bakım 56 — KODDAN SONRA; yukarıdaki yorum ve elle tablolar DEĞİŞTİRİLMEDİ)
+- **Elle hesap düzeltmesi (model görülünce bulundu, hesap yeniden elle yapıldı):** PA ve PB'nin 7 Şubat'taki Gecikmiş'i 700 / 500 yazılmıştı; 6 Şubat taksiti 7 Şubat'ta geçmiştir → 1.000 / 800. Başka elle sayı değişmedi.
+- **Y56-11'in "etkilenen" sütunu daraldı:** k55-06 … 10'da yalnız XS değişti (KAXS 600 → 400, KBXS 300 → 500; 15 Temmuz'da gecikmiş 50 → 250). YA k2, YB k2, ZC ve QE k1 iki kuralda aynı sayıyı verir.
+- **Yeniden yürütme nerede geçerli:** kararların değiştirdiği hâl (indirim, mahsup, geri alınan kayıt, kilitli iade, bir işin iki kartı, kapora, büyüyen borç, kartın borcu, iki faturasız iade) bulunan kartlı caride. Öbür kartlı carilerde de koşulur, yalnız yazmaz; senaryolarda ve k55'in 40 tohumunda eski motorla karşılaştırıldı, Y56-11'in bilerek değiştirdikleri dışında ayrılan tek aile
+  aşağıdaki sınırdır. Dışında kalanlar (önceki bölümler AYNEN): şüpheli / Değersizli cari, Ödeme'li cari, açılış, satış kartı, faturasız iade + iki kart (S254 = C), yazım sırası tarih sırasından ayrı cari, S245 = C, KS43-2 = A, §44 Y32-4, kendi kartında kilitli iade + geri alma (girdi §4 KURMAYIN).
+- **Kartın parası yerini geri isteyince (C13.4 (3) "bağlar önce"):** yerinden olan bağsız para önce kendi geldiği gün açık olan borçlara, artanı sonrakilere geçer. Üç ve daha çok kartta, iadeden sonra karttan alınan paranın iadeyle boşalmış parayı da yerinden ettiği hâlde sıra iki türlü okunur → SUS (girdi §8b "üç iş bir aradayken serbest kalan paranın yeri" KURULMAZ).
+- **Y56-27'nin okunuşu:** "ödenmiş kalem yeniden açılmaz" genel uygulandı: önce alınmış para, sonra gelen iade ya da karşı kalemle yerinden edilmez. SK-17'nin iki okumalı susması (S109 = C) bu yüzden bütünüyle kalktı; d33 T17 ve r01 C25 artık değer yazar.
+- **Y56-31 (baş mimar görsün):** KS53-1 "önce alınan para + sonraki borç" kutusunda SUS der. 9k'nin "hangi sırayla işaretlerseniz işaretleyin aynı sonuç çıksın"ı en az iki işaretli ödemede tek okuma bırakır: alınan para EN SON. Tek işaretli ödemede KS53-1 AYNEN SUS. Girdi 9k'nin yorumundaki "cariden para alınmamışsa sıra sonucu zaten değiştirmez"
+  cümlesi S-258-146'nın (3)'üyle uyuşmuyor; kural o caride de uygulanır. Yeni anahtar `<k>:gider:<ödeme>` yalnız en az iki işaretli ödemesi ve alınmış parası olan caride yazılır.
+- **§7'nin susmaları** (Toplam, Tahsil Edilen, taksit Ödenen) yalnız Mevcut Borç kartındadır; satış kartında ve taksitli faturanın kendi kartında önceki gibi yazılır.
+- **S-258-78 = A:** şüpheliye alındığı gün, faturasının açığından büyük bağlı çek / senet varsa ertesi günden sonra, "sınır − fazlalık" ile kaydın tutarı arasında yazılan Değersiz adımı ve carinin sayıları susar (k56-14 ZS). Aynı gün yazılan Değersiz önceki kuralladır.
+- **Mutantlar:** planlanan 555 … 565'in hepsi elle tabloda kırmızı, ilk nedenleri plandaki hücreler (55, 159, 54, 102, 202, 11, 23, 22, 3, 6, 48 kırmızı hücre; 557'nin DC'si yanında DA 160). Kod sırasında üç eklendi: **567** (Y56-27 tersi: SK-17'nin eski sırası → OC), **568** (S-258-123'ün susması kalkar → OG; susmayla), **569** (S-258-78'in susması kalkar → ZS; susmayla). 566 kullanılmadı.
+- **Rastgele `--tur k56`** (müşteri = işlem / 3, en az 24): bir ya da iki iş, indirim eşit / son ve silinip geri yüklenmesi, Mahsup Et ve kaldırılması, iki / üç iade ve silinmesi / düzeltilmesi / (faturasızda) geri yüklenmesi, araya giren ödeme. Saf hesap `uretici.saf56`, modelin işlevini kullanmaz; adımın geçerliliğini de o söyler. Faturadan iadenin
+  Silinenler'den dönmesi dilde yeniden yürütme dışındadır, üretilmez. Öbür sekiz sınıfın çıktısı (tohum 1 … 3) bakım 55'teki üreticiyle BAYT BAYT aynı.
+
+### SÜRÜCÜ İÇİN (bakım 56)
+- `kart_indirim {id, kart | fatura, tutar, bolme: "esit" | "son", tarih}`: taksit kartında İndirim; `fatura` verilirse taksitli faturanın kendi kartı. Silme / geri yükleme `hareket_sil` / `hareket_geri_yukle {hareket: <indirimin id'si>}`.
+- `mahsup_kaldir {mahsup}` · `iade_duzenle {iade, adet}` (faturadan) ya da `{iade, tutar}` (faturasız) · `hareket_duzenle {hareket, tutar?, tarih?}` artık cariden alınan tahsilatta da · `kart_tahsilat_geri_yukle {tahsilat}` · `supheli_cikar {supheli}` (kaydın kalanı normale döner).
+- `fatura {kapora, sonOdeme}` (sonOdeme: son ödeme günü; eski dosyalardaki faturada `vade` yok sayılmaya devam eder) · `taksitlendir {fatura, sayi, ilkVade, tarih}`, `taksit_ekle {fatura, vade, tutar}` taksitli faturanın kendi kartında · `taksit_sil {kart}`: bütün taksitler silinir, kart durur · `fatura_acik {fatura}`: taksitli fatura açık hesaba çevrilir.
+- Yeni anahtarlar: `<k>:kart:<no>:indirim`, `:taksit<n>:kalan`, `:bolunmemis:kalan`; `<k>:kart:fatura:<ad>:taksit<n>:kalan`, `:kalan`, `:indirim`; `<k>:gider:<ödeme>` (o ödemenin gider yazılan kısmı). Taksit numarası vade sırasıyladır; kalanı 0 olan ya da listeden kalkmış taksit 0 sayılır.
+- Senaryodaki `eskiBeklenen` {anahtar: {eski, karar}} yalnız belgedir; sürücü okumaz.
+
+### KULLANICIYA SORULMALI (bakım 56)
+1. **İndirim yapılmış satışın malı geri gelince müşteri, hiç ödemediği indirim kadar alacaklı çıkıyor (Uç durum değil).** 12.000 TL'lik taksitli satışa 1.200 TL pazarlık indirimi yaptınız; müşteri hiç ödeme yapmadan malın tamamını geri getirdi. İade fatura fiyatıyla (12.000) düşer, borç 10.800'dü → müşteri **1.200 TL alacaklı** görünür.
+   Müşteri 10.800'ün hepsini ödemiş olsaydı geri verilecek para **12.000** görünürdü (1.200 fazla). Malın 12'de 11'i dönerse 200 alacaklı. Girdi iki şey söylüyor: "Mal iadesinde ret yoktur" (§1) ve "Taksit indiriminden sonra müşteri alacaklı çıkmaz" (§8k; örneklerinde iade yok).
+   **A (öneri):** iade, müşteriyi yapılan indirim yüzünden alacaklı çıkaracaksa program durur: "Önce indirimi silin"; indirim silinip iade girilince borç 0 (ödemişse alacağı 10.800). **B:** iade kabul edilir, sığmayan indirim kendiliğinden küçülür: borç 0 (ödemişse 10.800). **C:** Böyle kalsın: 1.200 (ödemişse 12.000) alacaklı.
+   Aynı soru, indirimden önceki iadenin adedi sonradan büyütülünce de çıkar; yanıt ona da uygulanır. Kâhin bugün C'yi hesaplar; senaryo KURULMADI, üretici bu hâli üretmez.
+
+### BAŞ MİMAR GÖRSÜN (bakım 56)
+- Y56-31 ve Y56-27'nin genel okunuşu (yukarıda). Kaporalı faturada S246 = B ile S-258-97 = A'nın sınırı "kart elle taksitlendirilmiş mi" ölçüsüdür (yukarıdaki ESKİ KARARLA KESİŞEN YER (1)).
+- S-258-146'nın dört örneği elle ve modelle aynı: (1) 2.000, gider 2.000 + 4.000 · (2) 7.000, gider 7.000 + 11.000 · (3) 10.000, gider 0 + 2.000 + 4.000 (iki işaretleme sırasında da) · (4) 0, gider 2.000. Yanıt gelmedi; senaryo yok.
+
+### DENENMEYEN / BİLİNEN SINIRLAR (bakım 56)
+- Alıştan iadenin simetriği (S-258-122'nin alış yüzü); indirimli kartın ve indirim satırının başka cariye taşınması; karttan ve kayıttan SONRA taksite bölünen borcun Değersiz'i (§9b); faturada ödenmiş + Değersiz + iade birlikte; §8b (1) (§9e KURULMAZ diyor); `fatura_acik`ten sonraki hesap yürütmesi (yalnız ret sınandı).
+- Yılı devredilmiş ikiz dilde yok: yalnız "devir eşi" satırı. Dönem kilidi rastgele k56'da yok (kilitli on dizi elle: k56-08, kilitsiz eşi k56-09).
+- Saf hesabı da aynı el yazdı: bağımsız kâhin sayılmaz, modelin iç tutarlılığını tutar. Programa karşı hiçbir koşu yapılmadı. Tam mutasyon ve tohum taraması ana oturumun.
