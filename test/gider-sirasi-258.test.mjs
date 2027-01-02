@@ -67,6 +67,39 @@ describe("2.5.8 — Gider Ödemesi: kutuların işaretlenme sırası sonucu değ
     await go.mutabakat("unutulan ödeme");
   });
 
+  // Sekizinci bağımsız kontrolün üç bulgusu: not düzeltmesi, kutusuz eklenen büyük ödeme, ikisi birden silinip geri yüklenen ödemeler.
+  it("yeninin notu düzeltilse de eskisi silinince eski hâline döner", async () => {
+    const c = await ortak();
+    const yeni = await giderYaz(c, 4000, "2026-10-20");
+    const eski = await giderYaz(c, 8000, "2026-10-10");
+    await go.duzelt(c, yeni.id, { kind: "out", amount: 4000, date: "2026-10-20", note: "ekim kirası", expense: true, expenseCode: "rent" });
+    await go.sil(c, eski.id);
+    esit(await hal(c, yeni), [-12000, 0]);
+  });
+  for (const tutar of [8000, 14000, 18000]) it(`unutulan eski ödeme (${tutar}) önce kutusuz yazılır, kutusu sonra konur: borcumuz 10.000`, async () => {
+    const c = await ortak();
+    const yeni = await giderYaz(c, 4000, "2026-10-20");
+    const eski = await ode(c, tutar, "2026-10-10");
+    const soz = await sor(c, eski);
+    esit([soz.expense, soz.received, { others: soz.others }], [tutar - 6000, 10000, digeri(0, 4000)], "kaydetmeden önce");
+    await kutu(c, eski);
+    esit(await hal(c, eski, yeni), [-10000, tutar - 6000, 4000]);
+  });
+  for (const [ad, silme, geri] of [["eskisi önce silinir, önce döner", [0, 1], [0, 1]], ["eskisi önce silinir, sonra döner", [0, 1], [1, 0]], ["yenisi önce silinir, önce döner", [1, 0], [1, 0]], ["yenisi önce silinir, sonra döner", [1, 0], [0, 1]]]) {
+    it(`ikisi birden silinip geri yüklenir (${ad}): ilk hâl`, async () => {
+      for (const sirali of [false, true]) {
+        const c = await ortak();
+        const yaz = { eski: () => giderYaz(c, 8000, "2026-10-10"), yeni: () => giderYaz(c, 4000, "2026-10-20") };
+        const o = {};
+        for (const ad2 of sirali ? ["eski", "yeni"] : ["yeni", "eski"]) o[ad2] = await yaz[ad2]();
+        const liste = [o.eski, o.yeni];
+        for (const i of silme) await go.sil(c, liste[i].id);
+        for (const i of geri) await go.geriAl(liste[i].id);
+        esit(await hal(c, ...liste), [-10000, 2000, 4000], sirali ? "tarih sırasıyla yazılmış" : "önce yenisi yazılmış");
+      }
+    });
+  }
+
   for (const ters of [false, true]) it(`mal iki ödemenin arasında alındı, önce ${ters ? "yenisi" : "eskisi"}: gider 20.000 + 20.000, borcumuz 10.000`, async () => {
     const c = await kisi();
     await al(c, 10000, "2026-09-01");
@@ -174,12 +207,23 @@ describe("2.5.8 — Gider Ödemesi: kutuların işaretlenme sırası sonucu değ
           const once = new Map(odemeler.map(x => [x.id, go.tutar(x.id)]));
           const soz = await sor(c, o);
           await kutu(c, o);
-          const oteki = odemeler.filter(x => x !== o && once.get(x.id) !== go.tutar(x.id)).map(x => ({ date: x.date, amount: x.amount, from: once.get(x.id), to: go.tutar(x.id) }));
+          const oteki = odemeler.filter(x => x !== o && once.get(x.id) !== go.tutar(x.id)).map(x => ({ date: x.date, amount: x.amount, from: once.get(x.id), to: go.tutar(x.id) })).sort((x, y) => x.date.localeCompare(y.date));
           esit([soz.expense, soz.others || []], [go.tutar(o.id), oteki], `${i} ${yon}: ön okuma ${JSON.stringify(isler)}`);
           degisen += oteki.length;
         }
         const { totals } = await go.kart(c);
-        sonuc.push([totals.balance, totals.overdueDebt, odemeler.map(o => go.tutar(o.id)).join("/")]);
+        const son = [totals.balance, totals.overdueDebt, odemeler.map(o => go.tutar(o.id)).join("/")];
+        sonuc.push(son);
+        // İkiz: birkaç ödeme karışık sırayla silinip karışık sırayla geri yüklenir; biri kutusundan çıkıp geri konur. Sonuç hiç yapılmamışla aynı.
+        const secilen = odemeler.filter(() => r() < 0.6);
+        for (const o of [...secilen].sort(() => r() - 0.5)) await go.sil(c, o.id);
+        for (const o of [...secilen].sort(() => r() - 0.5)) await go.geriAl(o.id);
+        const oku = async () => { const k = (await go.kart(c)).totals; return [k.balance, k.overdueDebt, odemeler.map(o => go.tutar(o.id)).join("/")]; };
+        esit(await oku(), son, `${i} ${yon}: sil + geri yükle (${secilen.length}) ${JSON.stringify(isler)}`);
+        const biri = odemeler[Math.floor(r() * odemeler.length)];
+        await kutu(c, biri, false);
+        await kutu(c, biri);
+        esit(await oku(), son, `${i} ${yon}: kutuyu kaldır + koy ${JSON.stringify(isler)}`);
       }
       esit(sonuc.slice(1), [sonuc[0], sonuc[0]], `${i}: ${JSON.stringify(isler)}`);
     }
