@@ -22,9 +22,15 @@ Ağaç: ortak uç a4e689774 + `../deneme.patch` (ajan) + `ek.patch` (ana oturum)
 Komut: `kos-son.sh B:31:600 B:33:600 A:56:400 A:51:300`, `kos-son.sh B:57:600 A:57:400 B:53:500 A:53:300`; sayım `../karsilastir.mjs`, `arasi.py`.
 "Eskiden yeniye işaretleme"nin bugünkü sonucundan ayrılan 20 dizi: 20'si de "baştan işaretli" yönünde (alınan para borç kalır).
 
-### İstisnasız biçim (`…+hep`: kişiden hiç para alınmamışsa da yeniden ölçülür) — SÜREN KOŞU: B 57 (600), B 58 (500)
-A 56 (400 dizi): düzelen 17 (istisnalı 16), bozulan 0, sıraya göre bakiye farkı 0 (istisnalı 1). A 58 (300 dizi, yeni tohum): iki biçim aynı; düzelen 5, "baştan işaretli"den uzaklaşan 1, sıraya göre fark 0. Modelle kıyas s56: istisnalı biçimle aynı. Kod bir koşul kısalır → B ailesi de temizse bu biçim yazılır.
+### İstisnasız biçim (`…+hep`: kişiden hiç para alınmamışsa da yeniden ölçülür) — ELENDİ
+1.800 dizide (A 56, A 58, B 57, B 58) düzelen 31 (istisnalı 29), bozulan 2 (istisnalı 1). B 58 #392 gerçek hata: 7.000 borç, aynı gün işaretli 3.000 ve 11.500 ödeme, hiç para alınmamış → gider 3.000 + 7.500 yazıyor (doğrusu 0 + 7.500; `aynigun.mjs`). Kişiden para alınmamışsa bugünkü gibi yeniden ölçme YAPILMAZ.
 A 58 #249 (0 ↔ −1.000,35): 19 Kasım'daki 5.000'lik ödeme, kendisinden SONRA (27 Kasım) yazılan 2.500'lük borcun 1.000,35'ini kapatmış durumda. S-PG-6 = A (sonradan işaretlenen ödemede yalnız KALAN kısım gider olur) gereği gider 3.999,65'tir; bugünkü program da kutular eskiden yeniye konunca aynı sayıyı (0) verir. Ayrılan, borç doğmadan önce işaretli girilmiş olmasıdır: kural farkı, hesap hatası değil.
+
+### Sonradan alınan para ve aynı gün iki ödeme (`sonrapara.mjs`, `aynigun.mjs`; akan saat)
+Son biçimde işaret sırası hiçbir örnekte sonucu değiştirmez. Para ödemelerden SONRA alınmışsa bugünkü kural durur: sonradan işaretlenen ödemenin, sonradan alınan parayla dönmüş kısmı gider değildir (S-PG-6); yazarken işaretlenen ödemede giderdir.
+Karışık ailede (B) "arada işaretle" ile "sonda işaretle" 600 dizinin 164'ünde ayrılır (bugün 170): aynı kural farkı, sıra değil.
+DERS: `bootGO` DONUK saatle açılır; donuk saatte yazım ve düzeltme anı eşit olduğundan "baştan mı, sonradan mı işaretlendi" ayrımı bozulur ve yanlış sayı görünür (−1.000 / −4.000). Rastgele diziler akan saatle koşar, sonuçları geçerlidir. Küçük örnekler akan saatle yinelendi: 136 ve 137'nin sayıları aynı.
+AŞAMA 2'YE: "nasıl işaretlendi" izi, gideri 0 olan ödemede de yazılır (bugün iz kalmıyor, ayrım düzeltme anından tahmin ediliyor; baştan işaretli ödemenin notu düzeltilince "sonradan" sayılır).
 
 ## Modelin bakım listesine (T3-kahin-bakim-3-girdi 9k)
 Kişiden para alınmış + mal alınmış + o da bize borçlu iken kutu SONRADAN işaretlenince model hiç gider yazmıyor: 3.500 alındı, 6.000'lik mal, o 1.000 borçlu, 10.500 ödeme → model bakiye +2.000 (gider 0); kural (S-PG-3, S-255-37) gider 4.500, bakiye −2.500. Program 2.5.7'den beri −2.500. Üç öğeden biri çıkınca model de doğru söylüyor.

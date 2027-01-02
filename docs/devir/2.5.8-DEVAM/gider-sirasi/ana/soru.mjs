@@ -1,7 +1,7 @@
 // soru.mjs <ağaç>: S-258-136 / 137'nin örnekleri, sorudaki sayılarla
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const { bootGO } = await import(`${process.argv[2]}/test/gider-odemesi-255-ortak.mjs`);
-const go = await bootGO();
+const go = await bootGO({ now: { time: "2026-11-05T10:00:00+03:00" } });
 const ode = (c, a, d) => go.odeme(c, a, d).then(r => r.entryId), gid = (c, a, d) => go.gider(c, a, d, "rent").then(r => r.entryId);
 const kutu = (c, id, a, d, v = true) => go.duzelt(c, id, { kind: "out", amount: a, date: d, method: "cash", expense: v, ...(v ? { expenseCode: "rent" } : {}) });
 const al = (c, a, d) => go.yaz(c, { kind: "in", amount: a, date: d });
