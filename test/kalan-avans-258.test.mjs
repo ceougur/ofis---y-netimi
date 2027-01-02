@@ -162,6 +162,24 @@ describe("2.5.8 S-258-92 — Kalanın Tamamını Tahsil Et / Öde carinin avans�
       await kayit(id, "in", 400, BUGUN);
       assert.equal(await avans(govde(id, 1000), f.id), 400);
     });
+    // Sekizinci bağımsız kontrol: fatura ölçüden çıkınca onun kartı eski borcu kendine sayıyor, onu kapatan 300 avans görünüyordu (faturanın vadesi ilk taksitten önceyken düğme 600 yazar, müşteride 300 borç kalır).
+    for (const [ad, eskiBorc, kart, beklenen] of [["kart faturanın, 300 eski borcu kapattı", 300, 900, 0], ["kart iki borcun, 300 eskisini kapattı", 300, 1200, 0], ["300 bu faturanın taksidine ödendi", 0, 900, 300]]) {
+      it(`Düzenle: Mevcut Borç kartına bölünmüş 900'lük fatura, ${ad}: düğme ${900 - beklenen} yazar`, async () => {
+        const id = await cari();
+        if (eskiBorc) await kayit(id, "debt", eskiBorc, "2026-09-25", { dueDate: "2026-10-19" });
+        const belge = ek => { const g = govde(id, 900, { issueDate: "2026-10-12", ...ek }); return { ...g, payment: { ...g.payment, dueDate: "2026-11-08" } }; };
+        const f = bekle(await k.admin.post(`${W}/invoices`, belge()));
+        k.server.clock.advance({ days: 1 });
+        bekle(await k.admin.post(`${W}/plans`, { name: "Taksit", registeredOn: "2026-10-30", total: String(kart), accountId: id, coversBalance: true, mode: "auto", count: "3", firstDue: "2026-11-10" }));
+        k.server.clock.advance({ days: 8 }); // ilk taksidin günü geçti
+        await kayit(id, "in", 300, "2026-11-14");
+        assert.equal(await avans(belge(), f.id), beklenen);
+        k.server.clock.advance({ days: 1 });
+        const d = bekle(await k.admin.get(`${W}/invoices/${f.id}`));
+        bekle(await k.admin.post(`${W}/invoices/${f.id}/edit`, { ...belge({ pesin: 900 - beklenen }), number: d.number, updatedAt: d.updatedAt, cashForce: true, force: true }));
+        assert.equal(await bakiye(id), 0);
+      });
+    }
     it("Düzenle: faturaya bağlı tahsilat, daha eski borç dururken de bu faturanındır", async () => {
       const id = await cari();
       await kayit(id, "debt", 500, "2026-10-20", { dueDate: "2026-11-01" });

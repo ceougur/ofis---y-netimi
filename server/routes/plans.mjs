@@ -2833,17 +2833,22 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // (`coverSame`). Devirle gelen kartın payı devirde yazılmıştır, aranmaz. accountId boşsa borcu yazılmamış bütün kartlar (Toplu Taksit; önceki sürümün kartları ilk açılışta): sıralar tek okumada (ders 47).
   function nameCoverDebts(accountId = "") {
     const rows = store.all(
-      `SELECT p.id, p.account_id AS accountId, e.rowid AS seq FROM plans p JOIN audit_events e ON e.entity_id = p.id AND e.type = 'plan.created'
+      `SELECT p.id, p.account_id AS accountId, p.created_at AS createdAt, e.rowid AS seq, ABS(p.total - COALESCE(CASE WHEN json_valid(e.payload_json) THEN json_extract(e.payload_json, '$.total') END, p.total)) > 0.005 AS resized
+       FROM plans p JOIN audit_events e ON e.entity_id = p.id AND e.type = 'plan.created'
        WHERE p.covers_balance = 1 AND p.deleted_at IS NULL AND COALESCE(p.invoice_id, '') = '' AND COALESCE(p.import_id, '') = '' AND COALESCE(p.devir_run, '') = '' AND p.account_id <> '' AND (?1 = '' OR p.account_id = ?1)
          AND CASE WHEN json_valid(e.payload_json) THEN json_type(e.payload_json, '$.coverDebt') IS NULL ELSE 0 END`, accountId,
     );
     if (!rows.length) return 0;
     const module = invoices();
     const queues = accountId ? new Map([[accountId, queueByLedger(accountId, accounts()?.detail?.(accountId, AUDITOR, { withRemaining: false })?.ledger)]]) : module?.legacyView ? null : module?.allObligations?.();
-    const found = rows.map(row => ({ accountId: row.accountId, seq: row.seq, cover: queues?.get(row.accountId)?.coverage?.get(row.id) })).filter(row => row.cover);
+    const found = rows.map(row => ({ ...row, cover: queues?.get(row.accountId)?.coverage?.get(row.id) })).filter(row => row.cover);
+    // S-258-81 = A: güncellemeden önce tutarı değişmiş ya da faturasından iade yazılmış kartın borcu bilinemez. O müşterinin eski kartlarının hepsi boş yazılır: biri borcunu bilip öbürü bilmezse
+    // iki kartın payı karışır; önceki sürümün sayısı sürer.
+    const returned = ({ cover, createdAt }) => cover.sole && store.get("SELECT 1 AS found FROM invoices WHERE original_id = ? AND kind = 'sale_return' AND status = 'issued' AND created_at > ?", debtIdOf(cover.sole.key), createdAt);
+    const changed = new Set(found.filter(row => row.resized || returned(row)).map(row => row.accountId));
     const write = () => {
-      for (const { seq, cover } of found) {
-        const debt = cover.sole && !(cover.sole.outside > 0.005) ? debtIdOf(cover.sole.key) : "";
+      for (const { seq, cover, accountId: owner } of found) {
+        const debt = !changed.has(owner) && cover.sole && !(cover.sole.outside > 0.005) ? debtIdOf(cover.sole.key) : "";
         // Borcu belli kartta yalnız o borcun tutarı; değilse carinin bütün borçlarınınki.
         const kept = debt && !cover.near ? (cover.base?.[debt] ? { [debt]: cover.base[debt] } : null) : cover.base;
         const base = kept ? [JSON.stringify(kept)] : [];
