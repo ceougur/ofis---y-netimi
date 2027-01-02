@@ -249,4 +249,24 @@ KURULMAZ: (3)'te malın art arda iki kısmi stok iadesiyle dönmesi.
 BAŞ MİMAR YORUMU: geri alınan kayıttan sonraki iade yeniden paylaştırılırken (8c) iadeden sonra büyümüş borç, iadenin yazıldığı andaki tutarıyla sayılır; azalmışsa bugünkü tutarıyla.
 
 ### 9k. Gider Ödemesi'nin sırası — S-258-35 = A
-AYNEN: "İkinci adımda düzelsin: hangi sırayla işaretlerseniz işaretleyin aynı sonuç çıksın. Çözümünü yazmadan önce size gösteririm." Çözüm kullanıcıya gösterilip onaylandıktan sonra burası yazılır.
+AYNEN: "İkinci adımda düzelsin: hangi sırayla işaretlerseniz işaretleyin aynı sonuç çıksın. Çözümünü yazmadan önce size gösteririm." Çözüm gösterildi ve onaylandı (S-258-136 = A, 02.01.2027).
+S-258-136 AYNEN (karar): "Nasıl: bir ödemenin kutusunu koyduğunuzda, kaldırdığınızda ya da geriye tarihli işaretli ödeme eklediğinizde, aynı kişinin daha yeni işaretli ödemelerinin gider tutarı da yeniden hesaplanır; eklediğinizi silerseniz eski hâline döner. Program kaydetmeden önce yazar: "20.10.2026 tarihli 4.000,00 TL ödemenin gider tutarı da 0,00 TL'den 4.000,00 TL'ye çıkar." Kasa ve banka değişmez. Kilitli günler değişmez. Güncelleme eski kayıtları değiştirmez; siz bir kutuya dokununca düzelir."
+Kural değişmez: S-255-37 = A (alınan para borç kalır), S-PG-3 = A (önce açık borç), S-PG-6 = A (sonradan işaretlenende yalnız kalan kısım gider).
+Sınama sayıları (sorunun tablosu): ortaktan 10.000 alındı, 6.000'lik mal alındı, 10 Ekim 8.000 ve 20 Ekim 4.000 ödeme.
+- İkisi de sonradan işaretlendi, önce eskisi ya da önce yenisi: borcumuz 10.000; gider 2.000 + 4.000.
+- 20 Ekim işaretli yazıldı, 10 Ekim sonradan işaretli eklendi: borcumuz 10.000; eklenen silinince 12.000 (gider 0).
+- Mal iki ödemenin arasında alındı (1 Eylül 10.000 alındı; 10 Eylül 50.000 ödeme, 15 Eylül 30.000'lik mal, 20 Eylül 20.000 ödeme), ikisi de sonradan işaretlendi: her iki sırada borcumuz 10.000, gider 20.000 + 20.000.
+KURULMAZ (S-258-137 = A, BİLİNEN SINIR): işaretli ödemenin kapattığı borcun tarihini sonradan ileri almak; o borcu silmek ya da küçültmek (42.000 görünür, doğrusu 50.000; kutu kaldırılıp yeniden konunca 50.000).
+BAŞ MİMAR YORUMU: cariden para alınmamışsa sıra sonucu zaten değiştirmez; iadesi olan kişide (kullanıcının istisna saydığı 1.4) ve "Karşılığını Yaz" ile yazılmış ödemede yeniden hesap yapılmaz. İşaretli ödeme başka cariye taşınırsa eski cari silme, yeni cari ekleme gibi sayılır. Baştan işaretli yazılmış iki ödemeden eskisi silinirse yenisinin gideri değişmez (yalnız bu kuralın değiştirdiği ödeme eski hâline döner).
+
+### 9p. Hem mal satılan hem mal alınan müşteride aynı günün parası — S-258-133 = A (S97 = A ve S102 = A'nın YERİNE GEÇER)
+10.11.2026'daki S97 ve S102 ("aynı gün önce o günün kalemleri iki yönde netleşir, sonra o günün ödemeleri") artık geçerli DEĞİLDİR. Modelde S97 = B okuması vardı; asıl okuma odur.
+AYNEN: "Para, aynı gün gelse de önce kendi faturasını kapatsın. İki örnek de düzelir. Eski kararın örneğinde takvim de fatura listesi gibi 300'ü "ödenecek" gösterir (bugün liste 300 açık der, takvim göstermez; bakiye aynı)."
+(1) 13 Eylül'de ondan 6.000'lik alış (vade 6 Ekim); 15 Ekim'de ona 3.000 satış, parası aynı gün alındı; 30 Ekim'de 8.000 satış (vade 20 Ocak); 4 Kasım'da 6.000 ödendi → 25 Kasım'da Gecikmiş 0.
+(2) Ondan 5.000'lik iki alış (vade 15 ve 20 Ekim), ona 5.000'lik satış (vade 20 Ocak); 24 Ekim'de iki alış iki ayrı ödemeyle kapatıldı → 25 Kasım'da Gecikmiş 0.
+(3) Aynı gün Borç 1.000, Alacak 300, tahsilat 1.000 → ödenecek 300, müşterinin avansı 300; bakiye aynı.
+Değişmeyenler: S95, S96, S98, S99, S103 … S108.
+
+### 9r. İki faturası tek kartta olan müşteriden biri yıl içinde, biri yıl kapanınca iki iade — S-258-134 = A
+AYNEN: "Düzelsin." 250 (vade 5 Aralık) ve 350 (25 Ocak) iki fatura tek kartta, 25 Ocak'ta 600; ayrı işi 600 (15 Aralık 300, 6 Şubat 300). 1 Ekim'de ilk faturadan 100'lük, yıl kilitlendikten ya da devredildikten sonra 10 Ocak'ta ikinci faturadan 300'lük mal geri geldi → 20 Ocak'ta Gecikmiş 300, kartlar 200 ve 600; kilit kalkınca da aynı.
+KURULMAZ (S-258-135 = A, BİLİNEN SINIR): iki faturası İKİ karta bölünmüş müşteriden yeni yılda gelen iade · satılıp parası alınmış mal + kısmen iade edilmiş alış + yeni yılda iade + yeni satış (liste 3.000, kart 6.000) · faturasız stok iadesinin sonraki alışverişi aşması.
