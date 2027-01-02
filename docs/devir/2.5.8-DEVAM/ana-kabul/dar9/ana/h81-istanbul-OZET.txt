@@ -1,0 +1,15 @@
+0 gider-sirasi-258 tests 22 · pass 22 · fail 0 · cancelled 0 · skipped 0 · 
+0 gider-alinan-para-255 tests 22 · pass 22 · fail 0 · cancelled 0 · skipped 0 · 
+0 gider-fatura-uyari-258 tests 4 · pass 4 · fail 0 · cancelled 0 · skipped 0 · 
+0 gider-formu-255 tests 30 · pass 30 · fail 0 · cancelled 0 · skipped 0 · 
+0 gider-hakem-255 tests 2 · pass 2 · fail 0 · cancelled 0 · skipped 0 · 
+0 gider-iade-257 tests 4 · pass 4 · fail 0 · cancelled 0 · skipped 0 · 
+0 gider-kilit-izi-255 tests 3 · pass 3 · fail 0 · cancelled 0 · skipped 0 · 
+0 gider-odemesi-255 tests 22 · pass 22 · fail 0 · cancelled 0 · skipped 0 · 
+0 gider-odemesi-toplu-255 tests 10 · pass 10 · fail 0 · cancelled 0 · skipped 0 · 
+0 gider-raporu-258 tests 9 · pass 9 · fail 0 · cancelled 0 · skipped 0 · 
+0 gider-turu-255 tests 4 · pass 4 · fail 0 · cancelled 0 · skipped 0 · 
+0 kalan-avans-258 tests 26 · pass 26 · fail 0 · cancelled 0 · skipped 0 · 
+0 avans-hatirlatma-255 tests 3 · pass 3 · fail 0 · cancelled 0 · skipped 0 · 
+0 devir-karsiliksiz-255 tests 4 · pass 4 · fail 0 · cancelled 0 · skipped 0 · 
+0 duzenle-korunur-254 tests 8 · pass 8 · fail 0 · cancelled 0 · skipped 0 · 
